@@ -1,0 +1,13 @@
+# Five-W reconstruction objective: three-domain matched ablation
+
+Three fits only: GSM8K, KiCad, NanoCoder. No new rollout generation and no new AR/native/AUF measurements. Default five full 2560×2560 matrices, identity initialization, 32,768,000 trainable parameters. Target, original fusion, RMSNorm and draft body remain frozen.
+
+For cached adapted-target features h and paired base-target features y on identical saved IDs, D(u,v)=||u-v||²/(||v||²+1e-6). Per-position loss is mean_i D(W_i h_i,y_i) + D(N(sum F_i W_i h_i), N(sum F_i y_i)). Average positions per example, then average examples. This reuses the old cross-size/pilot reconstruction objective, not the old optimizer recipe. Base Qwen is used for offline labels only; evaluation always uses active target LoRA.
+
+Training: existing 4096 unique examples/domain, response cap4096, 32 uniformly sampled response positions (excluding final position, without replacement, bounded by L−1), one epoch, global batch8 (2/GPU×2GPUs×2accumulation),512updates,seed42,AdamW1e-4,weight decay0,clip1,5%warmup/cosine,final checkpoint. FP32 reconstruction/maps; cached features and folded export BF16. Sampling positions is not DFlash block supervision; the label count differs from AUF. This is a fixed-recipe objective comparison, not a convergence-tuned verdict against all MSE.
+
+Reuse exact saved token IDs from the existing cache. Recompute both active-LoRA and base hidden features with Transformers BF16 SDPA, using the pinned DFlash extract_context_feature helper. Persist only 32 paired response positions. No decoding and no dense-cache duplication. The earlier AUF fits used vLLM-captured features; this feature-backend difference is explicitly recorded rather than described as a perfectly isolated loss-only comparison.
+
+Scripts: capture.py (bounded gate or full paired capture), objective.py (loss + analytic checks), train.py (DDP fit + fold export), job.sh, launch.py (budget-aware idempotent scheduler). Full release requires domain-specific validation/*_approved.json after manual audit. Each domain follows capture→fit→eight 16-prompt eval shards. Runs are confined to node08/node09 (four GPUs each), at most eight concurrent GPUs across this family. Every allocation <=120minutes. Evaluation reuses ready/dflash_benchmark.py on 128 fixed prompts, BF16/SDPA/nonthinking/greedy, caps2048/8192/2048, mean per-request TPS. No production mixture or other experiments launched.
+
+Validation details and failed bounded attempts remain in validation/; experiment_logs contains the substantive experiment recipe and final measurements, not verbose preflight logs. Collector/report script preserves per-domain fitting/preparation times and native/AUF comparisons.

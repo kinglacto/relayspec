@@ -1,0 +1,58 @@
+{
+  "math": {
+    "evaluation_source": "dflash_workload_transfer_20260908/setup/math_eval.json",
+    "examples": 128,
+    "cap": 2048,
+    "probe_indices": [
+      48,
+      113,
+      0
+    ],
+    "probe_output_lengths": [
+      56,
+      491,
+      239
+    ],
+    "termination_types": [
+      "stop"
+    ]
+  },
+  "kicad": {
+    "evaluation_source": "dflash_kicad_mapping_20260908/setup/eval.json",
+    "examples": 128,
+    "cap": 8192,
+    "probe_indices": [
+      72,
+      6,
+      0
+    ],
+    "probe_output_lengths": [
+      553,
+      8192,
+      1647
+    ],
+    "termination_types": [
+      "length",
+      "stop"
+    ]
+  },
+  "rust": {
+    "evaluation_source": "dflash_coding_lora_20260908/setup/eval.json",
+    "examples": 128,
+    "cap": 2048,
+    "probe_indices": [
+      105,
+      26,
+      0
+    ],
+    "probe_output_lengths": [
+      149,
+      2048,
+      333
+    ],
+    "termination_types": [
+      "length",
+      "stop"
+    ]
+  }
+}

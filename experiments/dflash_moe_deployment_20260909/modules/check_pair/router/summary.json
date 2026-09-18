@@ -1,0 +1,48 @@
+{
+  "trainable_parameters": 25604,
+  "optimizer_steps": 8,
+  "training_seconds": 2.9183846418745816,
+  "training_gpu_hours": 0.0016213248010414343,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "router",
+  "domains": [
+    "math",
+    "kicad"
+  ],
+  "examples_per_domain": 4096,
+  "epochs": 3,
+  "expert_initialization": "frozen fitted r56 experts",
+  "router_initialization": "zero feature weights, diagonal target-ID bias +2/off-diagonal -2; fresh in both variants",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.3113539218902588,
+      "microbatches": 32,
+      "seconds": 2.915295164100826
+    }
+  ],
+  "peak_cuda_bytes_rank0": 4085688832,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "launch.py": "9a285be5be817f4dc334cd82266a3e42863b81b8bab91888d6d5b8cacb73c8c4",
+    "common.py": "3f36500b75ffbaa9a01b12e8542055bffbc49a798776f1c3e2185ab32748ab3a",
+    "check.py": "30efb9d993659858845219abf01b3be1331f6010fcd470500d4081636aeb6a71",
+    "prepare_bank.py": "2998a8cf3b9c0ee2fd866eed44e7f08325ea275156e502f5ead1e48753a1aed7",
+    "schedule.py": "5552532cd5c50674076bc4947c0ca5a0823d75415e03d18c8873c8840f86e0dc",
+    "build_graph.py": "2e726c39b035093eb9c5d48a2abdcd4488469c190911f3909fc4111c05588db8",
+    "serve.py": "c9338556e1ef37cd27a3b85d0d5bfcab9728c2e5d7e3e9afabf2f7fa926e34c4",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "9a0de784c465cd621a1affdb909da2e8c9346710fb7daa2795872d397e5f5f94",
+    "model.py": "eb2c6cd578c9b63fb8c4e71b8fb904fff44f6e6881c5f27621082872861e1bc1",
+    "deployment_runtime.py": "b046a706687ad3f1b4dfbfa2cc4947fa1368eef873bfc3c638cf124329a29af0",
+    "deployment_worker.py": "826ffcef85d395be62e7831c00c96bf545639a1001336a1ea0ce8236a59c7a34",
+    "mixture.py": "2a1cac24342b108e78ea1e7a870b64f35c219583ff7655360c0bba7d0c0320a5"
+  }
+}
+

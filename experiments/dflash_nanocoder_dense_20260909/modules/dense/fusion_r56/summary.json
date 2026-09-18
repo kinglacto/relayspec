@@ -1,0 +1,62 @@
+{
+  "trainable_parameters": 860160,
+  "optimizer_steps": 6756,
+  "training_seconds": 2683.365313512739,
+  "training_gpu_hours": 1.490758507507077,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "fusion_r56",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.9594813585281372,
+      "microbatches": 9008,
+      "seconds": 894.2692429157905
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 1.921865701675415,
+      "microbatches": 9008,
+      "seconds": 893.7713916208595
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 1.9081003665924072,
+      "microbatches": 9008,
+      "seconds": 895.3230004659854
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3715112960,
+  "lr": 0.0001,
+  "anchors_per_example": "dense tiling stride15",
+  "supervised_tokens_rank0": 5522661,
+  "supervised_tokens_global": 15727668,
+  "coverage": "Every response token after the initial clean anchor exactly once per epoch",
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "initial_checkpoint_sha256": "796caf147d18fe6478c84db04ab60252692120be3cac46ceba699878aff3526b",
+  "count": 18016,
+  "continued_training": true,
+  "optimizer_reset": true,
+  "source_sha256": {
+    "dense.py": "e4120d615398ac3d8094d138924b1f20ae393b3b2425bae027616531c5d3e8ba",
+    "benchmark_chunks.py": "4fce0fd3bb97c1d589c4f58cc8e87be4b560c32b63e131030c2af5abb078d406",
+    "audit_resources.py": "05004fb1f2660be2c2fc1155f87aec0857d857c70fb5ceb19639f56bc4559c0b",
+    "launch.py": "4ff2a88d243542ca8fff10c747ae91a091d23583eab6c825c301807e43e7c100",
+    "run.py": "0c1421a16799dd3eb47a56aab304e7dcacce13f263d4dde1bc01bd93b6538cf5",
+    "probe_model.py": "db883575842b9069d74ac5c082ee2fcc4547012b3d73cee3515ed2fac839b42d",
+    "evaluate_variants.py": "a27f88df66c206fac261b4406a40221f41d27d17bf5a8d1482fe8c6c436b6dd5",
+    "common.py": "44273142e47ed7df79ae5f2a1fa29ddfe58655464e411e20bb2bce92bb3ba507",
+    "gate_fp32.py": "9177dcf79dc4f2062a5d228019fc452778ebabfd534ef527e09e46178b6ff847",
+    "runtime.py": "86c034ae313c0507c5c3d222ef4cba94499d096df178d7832d07c572af7e09b0",
+    "analyze_probe.py": "1eb769190af0e8818f657ecbbc3df68d3283643a982dceed539f8c82fb39c215",
+    "fetch.py": "84e9fdec80e9af7b9bfbc9de8c6e8e4f438a6a558717edcccba0afc9b54e04cc",
+    "gate.py": "bbf75fc0824a4c9ea3b52f6250a36e9e1ecfe72ad57dfd890b7f97622cca16c2",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "dccb050785a862dcb8581d5ce96158204aed3eb6628bbb5beecee4e8a74565d2",
+    "model.py": "8d2a28db6c85a6102c0c40e1a3be094d815955a86926fcbf8c48146492f94e7c",
+    "probe.py": "917cbe4b1eca87edfe3973074a14b7de1be5076140fa9affe10c6fb4596eecb0"
+  }
+}

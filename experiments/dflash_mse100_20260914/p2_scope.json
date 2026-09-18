@@ -1,0 +1,175 @@
+{
+  "section": "P2",
+  "scope": "T1 only",
+  "fits": [
+    {
+      "pair": "T1",
+      "kind": "fusion",
+      "loss": "auf",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "fusion",
+      "loss": "decay7",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "ba28",
+      "loss": "auf",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "ba28",
+      "loss": "decay7",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "ba56",
+      "loss": "auf",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "ba56",
+      "loss": "decay7",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "ba128",
+      "loss": "auf",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "ba128",
+      "loss": "decay7",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "joint",
+      "loss": "auf",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    },
+    {
+      "pair": "T1",
+      "kind": "joint",
+      "loss": "decay7",
+      "eval_tasks": [
+        "math",
+        "code"
+      ],
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "lr": 0.0001,
+        "anchors": 32
+      },
+      "status": "queued; fits follow GPU availability and cache readiness, full eval requires reviewed export checks"
+    }
+  ],
+  "fit_count": 10,
+  "excluded_pairs": [
+    "T2",
+    "T3",
+    "T4"
+  ],
+  "source_architecture_implementation": "experiments/dflash_phase2_20260913/assets.py and interfaces.py",
+  "launch_blocker": null,
+  "warning": "Do not invoke the historical plan.py generator: its broader P2/P3 grid is superseded. Preserve its source while current jobs use its pinned code hash."
+}

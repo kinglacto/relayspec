@@ -1,0 +1,16 @@
+\begin{table}[t]\centering\small
+\caption{Final-AUF causal interventions: mean consecutive matching draft slots on the same fixed prefixes (no verifier token). These are not live acceptance lengths or speedups. Constants use training features only. All interventions inherit the listed two-GPU fitting minutes; none is retrained.}
+\begin{tabular}{lrrrr}\toprule
+Correction & GSM8K & KiCad & NanoCoder & Parent fit min\\\midrule
+Native & 4.688 & 6.363 & 4.430 & ---\\
+Individual: full & 5.430 & 8.469 & 5.184 & 3.83 / 10.51 / 4.54\\
+Individual: training mean & 5.320 & 8.016 & 4.871 & 3.83 / 10.51 / 4.54\\
+Individual: centered & 4.922 & 7.742 & 4.945 & 3.83 / 10.51 / 4.54\\
+Individual: top two & 5.465 & 8.188 & 5.199 & 3.83 / 10.51 / 4.54\\
+Individual: remove top two & 4.684 & 7.043 & 4.500 & 3.83 / 10.51 / 4.54\\
+Pooled: full & 5.516 & 8.414 & 5.238 & 27.12 shared\\
+Pooled: training mean & 5.250 & 7.973 & 4.832 & 27.12 shared\\
+Pooled: centered & 5.035 & 7.680 & 4.723 & 27.12 shared\\
+Pooled: top two & 5.238 & 8.051 & 4.711 & 27.12 shared\\
+Pooled: remove top two & 5.117 & 7.234 & 4.934 & 27.12 shared\\
+\bottomrule\end{tabular}\label{tab:aufprobe}\end{table}

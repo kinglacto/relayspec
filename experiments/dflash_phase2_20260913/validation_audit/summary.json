@@ -1,0 +1,138 @@
+{
+  "full_jobs_launched": false,
+  "full_launch_authorization_created": false,
+  "gpu_allocations_released": true,
+  "allocated_gpu_hours": 4.8563888888888895,
+  "pairs": {
+    "T1": {
+      "fit_preflights_passed": 22,
+      "inference_cases": 22,
+      "inference_prompt_checks": 68,
+      "exact_greedy_matches": 65,
+      "numerical_argmax_differences": 3,
+      "all_differences_diagnosed": true,
+      "causality_and_layer_offset_passed": true,
+      "max_observed_logit_delta": 0.25,
+      "probe_preflights_passed": 14
+    },
+    "T2": {
+      "fit_preflights_passed": 5,
+      "inference_cases": 8,
+      "inference_prompt_checks": 40,
+      "exact_greedy_matches": 27,
+      "numerical_argmax_differences": 13,
+      "all_differences_diagnosed": true,
+      "causality_and_layer_offset_passed": true,
+      "max_observed_logit_delta": 0.25
+    },
+    "T3": {
+      "fit_preflights_passed": 13,
+      "inference_cases": 15,
+      "inference_prompt_checks": 48,
+      "exact_greedy_matches": 44,
+      "numerical_argmax_differences": 4,
+      "all_differences_diagnosed": true,
+      "causality_and_layer_offset_passed": true,
+      "max_observed_logit_delta": 0.140625,
+      "probe_preflights_passed": 14
+    }
+  },
+  "serving": [
+    {
+      "method": "mapped",
+      "clients": 1,
+      "requests": 4,
+      "timing_valid": true
+    },
+    {
+      "method": "mapped",
+      "clients": 8,
+      "requests": 8,
+      "timing_valid": true
+    },
+    {
+      "method": "mapped",
+      "clients": 4,
+      "requests": 4,
+      "timing_valid": true
+    },
+    {
+      "method": "mapped",
+      "clients": 32,
+      "requests": 32,
+      "timing_valid": true
+    },
+    {
+      "method": "mapped",
+      "clients": 16,
+      "requests": 16,
+      "timing_valid": true
+    },
+    {
+      "method": "native",
+      "clients": 1,
+      "requests": 4,
+      "timing_valid": true
+    },
+    {
+      "method": "ar",
+      "clients": 8,
+      "requests": 8,
+      "timing_valid": true
+    },
+    {
+      "method": "native",
+      "clients": 16,
+      "requests": 16,
+      "timing_valid": true
+    },
+    {
+      "method": "ar",
+      "clients": 1,
+      "requests": 4,
+      "timing_valid": true
+    },
+    {
+      "method": "native",
+      "clients": 8,
+      "requests": 8,
+      "timing_valid": true
+    },
+    {
+      "method": "native",
+      "clients": 4,
+      "requests": 4,
+      "timing_valid": true
+    },
+    {
+      "method": "ar",
+      "clients": 32,
+      "requests": 32,
+      "timing_valid": true
+    },
+    {
+      "method": "ar",
+      "clients": 16,
+      "requests": 16,
+      "timing_valid": true
+    },
+    {
+      "method": "ar",
+      "clients": 4,
+      "requests": 4,
+      "timing_valid": true
+    },
+    {
+      "method": "native",
+      "clients": 32,
+      "requests": 32,
+      "timing_valid": true
+    }
+  ],
+  "blockers": {
+    "T2": "No base-Qwen4B-generated full training cohort verified; eight Qwen8B trajectories were borrowed only for pipeline checks.",
+    "T3_native_controls": "No native Llama3B DFlash checkpoint found; two body128 fits and native baseline not certified.",
+    "T4": "Archived tokenizer bridge fails exact per-target-position AUF contract; not released.",
+    "full_feature_extraction": "Only eight-example Transformer reconstruction per available pair ran; full extraction is still required before full fitting."
+  }
+}

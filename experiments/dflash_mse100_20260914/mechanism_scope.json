@@ -1,0 +1,37 @@
+{
+  "scope": "T1 P4 only; T3 confirmation remains paused",
+  "checkpoints": {
+    "mse": "T1_mse50_n8192_e3_lr0.001",
+    "auf": "T1_sweep_auf_n8192_a32_e3",
+    "decay7": "T1_sweep_decay7_n8192_a32_e3"
+  },
+  "intervention_parent": "auf",
+  "variants": [
+    "delta1",
+    "delta2",
+    "delta32",
+    "delta128",
+    "radial",
+    "perpendicular",
+    "fusion_remove",
+    "random_remove",
+    "restore0",
+    "restore1",
+    "restore2",
+    "restore3",
+    "restore4"
+  ],
+  "controls": [
+    "unmodified",
+    "hook_control"
+  ],
+  "geometry_sampling": "64 training records; up to64 fixed MSE50 feature positions from each prompt/response segment, pooled and reported separately; eight records for preflight",
+  "evaluation": "128 original MATH prompts,2048 output cap; principal finding subsequently confirmed on code",
+  "training": false,
+  "status": "Geometry and all15 exports complete; all15 small inference gates individually reviewed and approved;17 full MATH evaluations queued (13 interventions and4 same-node control measurements). Principal finding code confirmation remains pending.",
+  "qualifications": [
+    "AUF checkpoint does not improve native on current standalone tasks; do not interpret percentage native-latency-reduction retention with a nonpositive denominator. Report direct latency/acceptance and ratios to the unmodified AUF control.",
+    "Raw matrix energy and empirical activation correction energy are descriptive. Causal speed and acceptance must come from separate live inference measurements.",
+    "Current recipe was selected using these benchmarks; this is not independent untouched confirmation."
+  ]
+}

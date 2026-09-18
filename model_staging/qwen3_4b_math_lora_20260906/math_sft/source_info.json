@@ -1,0 +1,1958 @@
+{
+  "_id": "689fdb8874a34dcb4c708544",
+  "id": "tahamajs/Qwen3-4b-gsm8k-Qlora-SFT",
+  "private": false,
+  "pipeline_tag": "text-generation",
+  "library_name": "peft",
+  "tags": [
+    "peft",
+    "safetensors",
+    "base_model:adapter:unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "grpo",
+    "lora",
+    "transformers",
+    "trl",
+    "unsloth",
+    "qwen3",
+    "bitsandbytes",
+    "4bit",
+    "text-generation",
+    "conversational",
+    "en",
+    "dataset:openai/gsm8k",
+    "license:other",
+    "region:us"
+  ],
+  "downloads": 6,
+  "likes": 1,
+  "modelId": "tahamajs/Qwen3-4b-gsm8k-Qlora-SFT",
+  "author": "tahamajs",
+  "sha": "d6bd938670deb484c3c3e6f18b2b0ac7e13ac235",
+  "lastModified": "2025-08-17T18:09:13.000Z",
+  "gated": false,
+  "disabled": false,
+  "widgetData": [
+    {
+      "text": "Hi, what can you help me with?"
+    },
+    {
+      "text": "What is 84 * 3 / 2?"
+    },
+    {
+      "text": "Tell me an interesting fact about the universe!"
+    },
+    {
+      "text": "Explain quantum computing in simple terms."
+    }
+  ],
+  "model-index": null,
+  "config": {
+    "tokenizer_config": {
+      "bos_token": null,
+      "eos_token": "<|im_end|>",
+      "pad_token": "<|endoftext|>",
+      "unk_token": null
+    },
+    "chat_template_jinja": "{%- if tools %}\n    {{- '<|im_start|>system\\n' }}\n    {%- if messages[0].role == 'system' %}\n        {{- messages[0].content + '\\n\\n' }}\n    {%- endif %}\n    {{- \"# Tools\\n\\nYou may call one or more functions to assist with the user query.\\n\\nYou are provided with function signatures within <tools></tools> XML tags:\\n<tools>\" }}\n    {%- for tool in tools %}\n        {{- \"\\n\" }}\n        {{- tool | tojson }}\n    {%- endfor %}\n    {{- \"\\n</tools>\\n\\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\\n<tool_call>\\n{\\\"name\\\": <function-name>, \\\"arguments\\\": <args-json-object>}\\n</tool_call><|im_end|>\\n\" }}\n{%- else %}\n    {%- if messages[0].role == 'system' %}\n        {{- '<|im_start|>system\\n' + messages[0].content + '<|im_end|>\\n' }}\n    {%- endif %}\n{%- endif %}\n{%- set ns = namespace(multi_step_tool=true, last_query_index=messages|length - 1) %}\n{%- for message in messages[::-1] %}\n    {%- set index = (messages|length - 1) - loop.index0 %}\n    {%- if ns.multi_step_tool and message.role == \"user\" and message.content is string and not(message.content.startswith('<tool_response>') and message.content.endswith('</tool_response>')) %}\n        {%- set ns.multi_step_tool = false %}\n        {%- set ns.last_query_index = index %}\n    {%- endif %}\n{%- endfor %}\n{%- for message in messages %}\n    {%- if message.content is string %}\n        {%- set content = message.content %}\n    {%- else %}\n        {%- set content = '' %}\n    {%- endif %}\n    {%- if (message.role == \"user\") or (message.role == \"system\" and not loop.first) %}\n        {{- '<|im_start|>' + message.role + '\\n' + content + '<|im_end|>' + '\\n' }}\n    {%- elif message.role == \"assistant\" %}\n        {%- set reasoning_content = '' %}\n        {%- if message.reasoning_content is string %}\n            {%- set reasoning_content = message.reasoning_content %}\n        {%- else %}\n            {%- if '</think>' in content %}\n                {%- set reasoning_content = content.split('</think>')[0].rstrip('\\n').split('<think>')[-1].lstrip('\\n') %}\n                {%- set content = content.split('</think>')[-1].lstrip('\\n') %}\n            {%- endif %}\n        {%- endif %}\n        {%- if loop.index0 > ns.last_query_index %}\n            {%- if loop.last or (not loop.last and reasoning_content) %}\n                {{- '<|im_start|>' + message.role + '\\n<think>\\n' + reasoning_content.strip('\\n') + '\\n</think>\\n\\n' + content.lstrip('\\n') }}\n            {%- else %}\n                {{- '<|im_start|>' + message.role + '\\n' + content }}\n            {%- endif %}\n        {%- else %}\n            {{- '<|im_start|>' + message.role + '\\n' + content }}\n        {%- endif %}\n        {%- if message.tool_calls %}\n            {%- for tool_call in message.tool_calls %}\n                {%- if (loop.first and content) or (not loop.first) %}\n                    {{- '\\n' }}\n                {%- endif %}\n                {%- if tool_call.function %}\n                    {%- set tool_call = tool_call.function %}\n                {%- endif %}\n                {{- '<tool_call>\\n{\"name\": \"' }}\n                {{- tool_call.name }}\n                {{- '\", \"arguments\": ' }}\n                {%- if tool_call.arguments is string %}\n                    {{- tool_call.arguments }}\n                {%- else %}\n                    {{- tool_call.arguments | tojson }}\n                {%- endif %}\n                {{- '}\\n</tool_call>' }}\n            {%- endfor %}\n        {%- endif %}\n        {{- '<|im_end|>\\n' }}\n    {%- elif message.role == \"tool\" %}\n        {%- if loop.first or (messages[loop.index0 - 1].role != \"tool\") %}\n            {{- '<|im_start|>user' }}\n        {%- endif %}\n        {{- '\\n<tool_response>\\n' }}\n        {{- content }}\n        {{- '\\n</tool_response>' }}\n        {%- if loop.last or (messages[loop.index0 + 1].role != \"tool\") %}\n            {{- '<|im_end|>\\n' }}\n        {%- endif %}\n    {%- endif %}\n{%- endfor %}\n{%- if add_generation_prompt %}\n    {{- '<|im_start|>assistant\\n' }}\n    {%- if enable_thinking is defined and enable_thinking is false %}\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}\n{%- endif %}",
+    "peft": {
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "task_type": "CAUSAL_LM"
+    }
+  },
+  "cardData": {
+    "base_model": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "library_name": "peft",
+    "pipeline_tag": "text-generation",
+    "tags": [
+      "base_model:adapter:unsloth/qwen3-4b-unsloth-bnb-4bit",
+      "grpo",
+      "lora",
+      "transformers",
+      "trl",
+      "unsloth",
+      "qwen3",
+      "bitsandbytes",
+      "4bit"
+    ],
+    "license": "other",
+    "language": [
+      "en"
+    ],
+    "datasets": [
+      "openai/gsm8k"
+    ]
+  },
+  "transformersInfo": {
+    "auto_model": "AutoModel"
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "da0b0bb5dc723bd244d729bb7c479f599e05f905",
+      "size": 2678
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "ac7653244f598385a43add0b1fe0dfaa9fbfa055",
+      "size": 5010
+    },
+    {
+      "rfilename": "adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-10/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-10/adapter_config.json",
+      "blobId": "07eb05dfb34ad14e6d63df8eca0fcf5d9d8fb0f7",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-10/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-10/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-10/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-10/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-10/optimizer.pt",
+      "blobId": "2fa3d4bcd9a66bf7c754a90e5e5cf9bcc8a05d5d",
+      "size": 1657,
+      "lfs": {
+        "sha256": "5f9ec38955deaab55b3d83df61dcd30e2ad4d43280f60aa9025cb89a398c72c2",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-10/rng_state.pth",
+      "blobId": "83829b7e918aba825c9676ef926b890679922aee",
+      "size": 14645,
+      "lfs": {
+        "sha256": "60acd6512bb8fe303011f706dd41b9beb5b087d3441dd7d0cc588c912c334e70",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-10/scheduler.pt",
+      "blobId": "202515efb439349ea7e1bda384c5bede0f999394",
+      "size": 1465,
+      "lfs": {
+        "sha256": "60155ff3973f8610f61cdc8b6d0164f31dd036860bc690aaa7b52d1e73f9182b",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-10/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-10/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-10/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-10/trainer_state.json",
+      "blobId": "1b5b62f9fac9c4a7564894b0a2611ca42c5ba130",
+      "size": 1359
+    },
+    {
+      "rfilename": "checkpoint-10/training_args.bin",
+      "blobId": "a92e76f305a1941584aa5300318736df21c62a9b",
+      "size": 6097,
+      "lfs": {
+        "sha256": "40d583866b453d00ba165a232264d42c35eecfa6326d8c6e6293d4460324fd62",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-10/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-104/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-104/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-104/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-104/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-104/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-104/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-104/optimizer.pt",
+      "blobId": "75fd53d68bbf2ae5b4cc235b04c6f208d66bc9bc",
+      "size": 1657,
+      "lfs": {
+        "sha256": "1c7c458d02a9062172618fb61d1640fe19f2d3b0cff44bd129db378ffe259a84",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-104/rng_state.pth",
+      "blobId": "14e864a17e0d4a70f52a882bd857caf2266fd7be",
+      "size": 14645,
+      "lfs": {
+        "sha256": "f5b9149a2ff3b9bbb183958466b4869a022cc842a397e57d9777d2aec3d64a4e",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-104/scheduler.pt",
+      "blobId": "be8c2edb271d27d7c9077bb726d579b3b87a4465",
+      "size": 1465,
+      "lfs": {
+        "sha256": "a1004c2849daf5c6d09dd207efa9abfd307ad4d0db66729ce9d35b8e5d14f02f",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-104/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-104/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-104/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-104/trainer_state.json",
+      "blobId": "bc92f874a65577b94ba60a7afef6019e9ee78c5a",
+      "size": 28659
+    },
+    {
+      "rfilename": "checkpoint-104/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-104/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-112/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-112/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-112/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-112/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-112/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-112/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-112/optimizer.pt",
+      "blobId": "abadec9559a8e891cd9a7ee5d12a9056bf6f956c",
+      "size": 1657,
+      "lfs": {
+        "sha256": "90015061752d0baba1db0fa6f7e59e90c725e2b1ea0eba8c957dac08919abe9a",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-112/rng_state.pth",
+      "blobId": "784f8dfa6e5b3947d2553c74640a99fb58c870b8",
+      "size": 14645,
+      "lfs": {
+        "sha256": "a3b9eed879834d1d4092a6977aa94a62d6df515236e4d331ad7e3d3cfee6303e",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-112/scheduler.pt",
+      "blobId": "374f16b28e45bf2635bd5485dd81ac981aafea17",
+      "size": 1465,
+      "lfs": {
+        "sha256": "692e75b462ad9e26fb1ee0bbaf926bfad5e4c3a862cc43fb14213031160a2bca",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-112/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-112/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-112/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-112/trainer_state.json",
+      "blobId": "0446a35cca6311ded2efc72bdc914232fedd1965",
+      "size": 30806
+    },
+    {
+      "rfilename": "checkpoint-112/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-112/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-120/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-120/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-120/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-120/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-120/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-120/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-120/optimizer.pt",
+      "blobId": "3a250280a2cf67d154fac048ad495659f636cf7b",
+      "size": 1657,
+      "lfs": {
+        "sha256": "51ac0295f17688575d615ef1427a00a8c447e1b307c98bc6db12f24afe691cd0",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-120/rng_state.pth",
+      "blobId": "b0bb465582858f1a0423140917158545be36ca5d",
+      "size": 14645,
+      "lfs": {
+        "sha256": "f0db005826bd038c32480c448528dd6fe80090e8215209f1f885953c38f25125",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-120/scheduler.pt",
+      "blobId": "e221865bf3493cc338f2fd0614a50f4cd207a3a5",
+      "size": 1465,
+      "lfs": {
+        "sha256": "6d40624125e33b282d510ea9ff62fce8eaea417c9de3c54eb1f865299c6bae03",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-120/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-120/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-120/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-120/trainer_state.json",
+      "blobId": "47a21b147b8043f01027d60664179f4d1446f4f0",
+      "size": 32956
+    },
+    {
+      "rfilename": "checkpoint-120/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-120/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-128/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-128/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-128/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-128/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-128/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-128/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-128/optimizer.pt",
+      "blobId": "370d5cb354eee1e99df9d526a2904a7618659016",
+      "size": 1657,
+      "lfs": {
+        "sha256": "c7c7a397d024433d2235d5d5a5d935875d37953810e50312c35b915caf1c2c2c",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-128/rng_state.pth",
+      "blobId": "aba1371a7d978f14649664e7a47a9100787b98cf",
+      "size": 14645,
+      "lfs": {
+        "sha256": "d29395d215758fe67b61c2e9694fc879611d2631119976766a3ee3c32579ac6c",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-128/scheduler.pt",
+      "blobId": "cd476bfbfce5de3c041d7aa69af27fb10b516ffb",
+      "size": 1465,
+      "lfs": {
+        "sha256": "e718a0baccc2e53d509db4939d07f9944a1aff1f43c62211aae2cf3ff4f4255a",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-128/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-128/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-128/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-128/trainer_state.json",
+      "blobId": "b4fda44fc5916089f43453752cb2c7b81e0dbf04",
+      "size": 35106
+    },
+    {
+      "rfilename": "checkpoint-128/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-128/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-16/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-16/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-16/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-16/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-16/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-16/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-16/optimizer.pt",
+      "blobId": "f11efce97a2cddf04d1a622375183615b9f44062",
+      "size": 1657,
+      "lfs": {
+        "sha256": "e14941d39f2320cf9602e5c912cfe7f972f8e7a9128f6a0bd4cdbf96c644ebb7",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-16/rng_state.pth",
+      "blobId": "5a13e5f1ef1ad06d9ff9870b633865de0b919677",
+      "size": 14645,
+      "lfs": {
+        "sha256": "1a601410a9a68d574d723332db58c0a92e91d0b6fbec8068c73fe3b32b15d285",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-16/scheduler.pt",
+      "blobId": "7380a33e4175e717ef71669589bee024da938998",
+      "size": 1465,
+      "lfs": {
+        "sha256": "3007aeae101a29c6d4b842e0dcba0322e1f51935cc60419d8de20cd59ba5dce0",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-16/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-16/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-16/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-16/trainer_state.json",
+      "blobId": "8ae1dadcef00692904f5d060969889d35699c750",
+      "size": 5054
+    },
+    {
+      "rfilename": "checkpoint-16/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-16/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-24/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-24/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-24/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-24/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-24/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-24/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-24/optimizer.pt",
+      "blobId": "dc5408b653c5e46c5b04131e49143e583ce9e145",
+      "size": 1657,
+      "lfs": {
+        "sha256": "ba679c1a681d2dedfd019b9d2ebb73c8f5f5fd18000c52eb883766801c7a4f60",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-24/rng_state.pth",
+      "blobId": "d286d2d1de3861a5fb60cdf5dcbd2ed1a90f58fe",
+      "size": 14645,
+      "lfs": {
+        "sha256": "fc1ebd87b35f36af93f46d09a0894faefc6f4822c4203d3f07d5d0e61714e294",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-24/scheduler.pt",
+      "blobId": "db2b071dc39239859d94cd8e63848f5fca80aa01",
+      "size": 1465,
+      "lfs": {
+        "sha256": "150256f7bc43f4b90b4a3b5b0b5d43d11eb48a236f3b1f2a96aa8e9495d758d1",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-24/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-24/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-24/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-24/trainer_state.json",
+      "blobId": "37fd35e8b70d1053f1851903072e0d8e5720b3d7",
+      "size": 7195
+    },
+    {
+      "rfilename": "checkpoint-24/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-24/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-32/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-32/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-32/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-32/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-32/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-32/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-32/optimizer.pt",
+      "blobId": "391a968f4a6b97203f1e53391daa486d4692cee1",
+      "size": 1657,
+      "lfs": {
+        "sha256": "8d435b84a7496b1b87187ba26cd083ee768ac55277c1cab0fe4ece5415e27bb1",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-32/rng_state.pth",
+      "blobId": "082a7d165f3b301f28278978c71ad007539d1857",
+      "size": 14645,
+      "lfs": {
+        "sha256": "b0ddfe89835448fcb47a1264e1e248d621ad5592ec6010ef3e80791237d7d857",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-32/scheduler.pt",
+      "blobId": "aa914b55aad5c1ce6185b4d614f513a1f26025cc",
+      "size": 1465,
+      "lfs": {
+        "sha256": "102a1d0948b1f8e1aa1483a774a034c383552e37db28f4fc955e7fa9a4f79a7e",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-32/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-32/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-32/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-32/trainer_state.json",
+      "blobId": "084f053c8c7c54ba2f05e0fefe5d79726b31265d",
+      "size": 9332
+    },
+    {
+      "rfilename": "checkpoint-32/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-32/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-40/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-40/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-40/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-40/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-40/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-40/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-40/optimizer.pt",
+      "blobId": "01458b7a09ce22780a9f216d3cfdbf222d4c8fad",
+      "size": 1657,
+      "lfs": {
+        "sha256": "b477846907df66f7fd2b0deb97be3cb00c1e413508ada0771f8dd291ea6b513f",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-40/rng_state.pth",
+      "blobId": "592bb9d7e9d4f4965c32144409a6083d5f00b1db",
+      "size": 14645,
+      "lfs": {
+        "sha256": "9ff7ac4056153b037e1fa8c9298e36e42bd3eca9e444aa95b07bfa8d780b5d83",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-40/scheduler.pt",
+      "blobId": "14afada482d800a16442714ba5680984f73903a0",
+      "size": 1465,
+      "lfs": {
+        "sha256": "d880a8202dbc011d93aa3b65b666cc4633ccddb251030258609569d20e6e8b47",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-40/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-40/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-40/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-40/trainer_state.json",
+      "blobId": "d75fd0bec893fe7427c78331983ac59b4d5c3cb1",
+      "size": 11473
+    },
+    {
+      "rfilename": "checkpoint-40/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-40/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-48/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-48/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-48/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-48/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-48/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-48/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-48/optimizer.pt",
+      "blobId": "fcac1710bedf965b22c3e8110fd7ede0cdf4bdd1",
+      "size": 1657,
+      "lfs": {
+        "sha256": "109485ec8f80b69fb63347236b25c3660aea0878d966e802b90a20a1e9aabd9f",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-48/rng_state.pth",
+      "blobId": "d28a9502840fc07650ff813f3d8dff9f306ce446",
+      "size": 14645,
+      "lfs": {
+        "sha256": "118df5b95c218d7e2709b198923b5a2a9624cd8095b0ad4c9d3cf713bfd2b0d2",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-48/scheduler.pt",
+      "blobId": "ebda5b8af67493ee03f881af0ea77f6ffd0becc5",
+      "size": 1465,
+      "lfs": {
+        "sha256": "6888be7157c772ea088f5abc3ae640fa1872fac1be656c64057f328e18975dbc",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-48/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-48/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-48/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-48/trainer_state.json",
+      "blobId": "f49ebdaa46fc3f502b42bfccf924e78671070ca2",
+      "size": 13624
+    },
+    {
+      "rfilename": "checkpoint-48/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-48/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-56/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-56/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-56/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-56/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-56/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-56/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-56/optimizer.pt",
+      "blobId": "4adac94aeb8a94a330ed3856e2fb3852e89e0a66",
+      "size": 1657,
+      "lfs": {
+        "sha256": "6a6e591cae400e81d87b98c7e0e239b240e5dd47c9b30ce2dbe98e4d2b3fac63",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-56/rng_state.pth",
+      "blobId": "af286dac2fbba301bfb68068289dbc28076480a1",
+      "size": 14645,
+      "lfs": {
+        "sha256": "e30ebdf368f3726517d7e32dfc6b295f9923f0edaa20f9d0d929227351a8d067",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-56/scheduler.pt",
+      "blobId": "aefa06163096a6cee0b65a16e8b860a4e008905a",
+      "size": 1465,
+      "lfs": {
+        "sha256": "a73eb2066399ce1d1a11594778ecd593ed68bb543621fe1fcc092b1645ec7213",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-56/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-56/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-56/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-56/trainer_state.json",
+      "blobId": "405e2eda916e354ac4b8be9a65a35ca2cfb3adaa",
+      "size": 15769
+    },
+    {
+      "rfilename": "checkpoint-56/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-56/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-64/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-64/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-64/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-64/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-64/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-64/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-64/optimizer.pt",
+      "blobId": "2335a405070507e5d90788a4eed9c26b36e42eaf",
+      "size": 1657,
+      "lfs": {
+        "sha256": "d1f60a4512f27a6fe8d7ee8b4acb6640f807544c8299612e3b530afcaf744b56",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-64/rng_state.pth",
+      "blobId": "1c0aa79d78faa93f2990599a1f89987e4d2fb967",
+      "size": 14645,
+      "lfs": {
+        "sha256": "0812333252968f0b06369813043f4f1abf3527d51cacace1f45df11458e56681",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-64/scheduler.pt",
+      "blobId": "2da6f4e810396dbfea7c45f898d8ee4e01d554c0",
+      "size": 1465,
+      "lfs": {
+        "sha256": "6534d1ed5785309ab6877a0247d715e582b8412f5949c875c5a65ada62194165",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-64/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-64/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-64/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-64/trainer_state.json",
+      "blobId": "2755809f273cd878e6c535e347ac7595e7193582",
+      "size": 17917
+    },
+    {
+      "rfilename": "checkpoint-64/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-64/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-72/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-72/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-72/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-72/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-72/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-72/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-72/optimizer.pt",
+      "blobId": "b0bdddf495263475420316825b67af589e606461",
+      "size": 1657,
+      "lfs": {
+        "sha256": "4e48fd6c4121acc4815c771761e6e7f45b36ad8f722038ac0181be9351c3d80a",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-72/rng_state.pth",
+      "blobId": "7a605a5538e35c0a2323a8f9252845ba0fa69397",
+      "size": 14645,
+      "lfs": {
+        "sha256": "743c775f93c383168e8e9d0db469ad3567f977683b381c88aae7199a5fce894d",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-72/scheduler.pt",
+      "blobId": "fc179446906e01877a3b2a26726a2c7dac7b0e3a",
+      "size": 1465,
+      "lfs": {
+        "sha256": "9f71475330cd40b65d8352cd67baf8871f19a6d51b8fa61416a5e44e527700d7",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-72/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-72/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-72/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-72/trainer_state.json",
+      "blobId": "98a1d67c247915875ed34e8ededa23fd141060f4",
+      "size": 20067
+    },
+    {
+      "rfilename": "checkpoint-72/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-72/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-8/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-8/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-8/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-8/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-8/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-8/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-8/optimizer.pt",
+      "blobId": "3c92d5ede86feeccf184b06e5154ecb4023f1959",
+      "size": 1657,
+      "lfs": {
+        "sha256": "ee798dd4fbd47fb75d02ea70edc9a34efc5de5b07981c6b319f323ae0422b006",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-8/rng_state.pth",
+      "blobId": "eb60f5b6ea3aa367e638b31a6fcc22beccf5577f",
+      "size": 14645,
+      "lfs": {
+        "sha256": "879399f994314ba3fb3efbb4ff1368704c89c32c92fe2b11eebc6e8ab0b4ece0",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-8/scheduler.pt",
+      "blobId": "73d386a035d672113deb4050eb0b5c586a16bfac",
+      "size": 1465,
+      "lfs": {
+        "sha256": "1466cef65ebfbb01df27f76c82382214bb664313c696ac969712116dd7b14720",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-8/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-8/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-8/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-8/trainer_state.json",
+      "blobId": "af330a44ece06c84b741aef5d9778bfa42d4e57e",
+      "size": 2913
+    },
+    {
+      "rfilename": "checkpoint-8/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-8/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-80/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-80/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-80/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-80/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-80/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-80/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-80/optimizer.pt",
+      "blobId": "b51bf1d2c3f8ff79c740e12500cf620a27141c26",
+      "size": 1657,
+      "lfs": {
+        "sha256": "d84fab9babd6428c40fb1a9503421d87c18d350fbdea51ef16ec66aa8c7dea1a",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-80/rng_state.pth",
+      "blobId": "43c53955a8b6cbbb7676ff155445f240c47062e9",
+      "size": 14645,
+      "lfs": {
+        "sha256": "0f36ecac189aad7bd327246d9a0b03cf66da1f488c6698cc8a130c9cc3ec5229",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-80/scheduler.pt",
+      "blobId": "252ca61e365087c15759dadfc494839078cf5819",
+      "size": 1465,
+      "lfs": {
+        "sha256": "6f7cf70db097e52ec4f2a01494382a7341dd0eebe5a5b4ef918cb13352a795c0",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-80/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-80/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-80/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-80/trainer_state.json",
+      "blobId": "42671406f7a747eb8ed63f3db8c91430827d6da1",
+      "size": 22219
+    },
+    {
+      "rfilename": "checkpoint-80/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-80/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-88/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-88/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-88/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-88/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-88/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-88/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-88/optimizer.pt",
+      "blobId": "5377e65b5e4b4914fb884dbc9df5d2c751a6a8b9",
+      "size": 1657,
+      "lfs": {
+        "sha256": "f87f0e0dce9cb51025729ae874299ad28b96f82ffa98e6cd5f9811af3614c289",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-88/rng_state.pth",
+      "blobId": "a1fdfc559b5a448c326d8d657b425faf446da0e5",
+      "size": 14645,
+      "lfs": {
+        "sha256": "a6c492429d215264fed97c6bda429d377b5d643a0c61936cd94cebec7b932027",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-88/scheduler.pt",
+      "blobId": "b950da5586cff7fbbb261502ead668d2c7516b0b",
+      "size": 1465,
+      "lfs": {
+        "sha256": "c12c088192b5e229b584d774b153dbbf0173a7613030f76945ab25461faa524a",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-88/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-88/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-88/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-88/trainer_state.json",
+      "blobId": "5fb80bdbacdb5ff693d5e9df36d79afe0771636f",
+      "size": 24366
+    },
+    {
+      "rfilename": "checkpoint-88/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-88/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "checkpoint-96/README.md",
+      "blobId": "a186d5380b8ec47b109f6118418529a2db9c3a7b",
+      "size": 5192
+    },
+    {
+      "rfilename": "checkpoint-96/adapter_config.json",
+      "blobId": "4dbd368afa564ddaeb5a4b7082cb7a7e3aebe35a",
+      "size": 926
+    },
+    {
+      "rfilename": "checkpoint-96/adapter_model.safetensors",
+      "blobId": "b0ff636fdef0ec2dbd75ff7802ae4f222ffa1401",
+      "size": 528550256,
+      "lfs": {
+        "sha256": "8c87cd4f4e05199dffddc2fcc7bd873b3a480c7092f5d61a579c081b57c80aa5",
+        "size": 528550256,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "checkpoint-96/added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "checkpoint-96/chat_template.jinja",
+      "blobId": "01be9b307daa2d425f7c168c9fb145a286e0afb4",
+      "size": 4168
+    },
+    {
+      "rfilename": "checkpoint-96/merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "checkpoint-96/optimizer.pt",
+      "blobId": "a983e22c32850158d34450836d4f2b8dc6a2a271",
+      "size": 1657,
+      "lfs": {
+        "sha256": "44a8a2deb6401a62d842522490cee34899fd315a86459d0a1f221794cb46c962",
+        "size": 1657,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-96/rng_state.pth",
+      "blobId": "9fc401284f49e15d762de45c8d527d0542dd2e72",
+      "size": 14645,
+      "lfs": {
+        "sha256": "c96e84db5b5157edc9b314950c79ddee8f8b8d2dc3c528901d7d0abcd909e6bd",
+        "size": 14645,
+        "pointerSize": 130
+      }
+    },
+    {
+      "rfilename": "checkpoint-96/scheduler.pt",
+      "blobId": "81606a217b587ceeafa36f5609c55f9c7af9408f",
+      "size": 1465,
+      "lfs": {
+        "sha256": "25781b40d25fae5a02a3169444d852ef2109b6d70ef85f3f6b729946028c5942",
+        "size": 1465,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-96/special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "checkpoint-96/tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "checkpoint-96/tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "checkpoint-96/trainer_state.json",
+      "blobId": "7a021ee2ab5ddf070122d94fd70ea29364096014",
+      "size": 26508
+    },
+    {
+      "rfilename": "checkpoint-96/training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "checkpoint-96/vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    },
+    {
+      "rfilename": "merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "6f89bda926404a3cddbe8df9e8ad486a2ac268d2",
+      "size": 11422921,
+      "lfs": {
+        "sha256": "54ec749ca99d64278f665b71b4fc366ff283b7c7b7c277eb747b1fa479a0f3dd",
+        "size": 11422921,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "ddaf69808214a44fdd26d3785b66c1367c78277a",
+      "size": 5404
+    },
+    {
+      "rfilename": "trainer_state.json",
+      "blobId": "65422df79c34420a66157e9f75e52e161f24146d",
+      "size": 35106
+    },
+    {
+      "rfilename": "training_args.bin",
+      "blobId": "e96a0a574bb87a6e0e818fa265888c2703078eef",
+      "size": 6097,
+      "lfs": {
+        "sha256": "ab629eec0290c94a7733d7084a9223fd13878d64753456a85684c69b75258c0d",
+        "size": 6097,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    }
+  ],
+  "spaces": [],
+  "createdAt": "2025-08-16T01:14:48.000Z",
+  "usedStorage": 551710064
+}

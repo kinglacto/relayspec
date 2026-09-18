@@ -1,0 +1,449 @@
+{
+  "scope": "T1 P5 only",
+  "status": "Manual graph-mode gate passed. Each full stage must first pass exact uninstrumented reference check; full-cohort output audit remains required.",
+  "client_sha256": "f7515bb0dfdf76a2748672c5f8460876f5262899073c11f9aef89d3eba4ec8e4",
+  "runtime": "BF16, pinned vLLM, FLASH_ATTN, upstream batch invariance, compilation0, fullCUDAgraphs; unchanged greedy token verifier.",
+  "priority": "Concurrency1 first to reduce long single-request tail; no tensor-parallel change or altered workload.",
+  "cells": [
+    {
+      "id": "T1_graph_serving_ar_c1_full",
+      "node": "node08",
+      "gpus": 1,
+      "method": "ar",
+      "clients": 1,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "1"
+      ],
+      "requires": [
+        "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_ar_c1_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_eagle3_c1_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "eagle3",
+      "clients": 1,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "1"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_eagle3_c1_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_mapped_c1_full",
+      "node": "node08",
+      "gpus": 1,
+      "method": "mapped",
+      "clients": 1,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "1"
+      ],
+      "requires": [
+        "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_mapped_c1_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_native_c1_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "native",
+      "clients": 1,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "1"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_native_c1_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_ar_c4_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "ar",
+      "clients": 4,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "4"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_ar_c4_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_eagle3_c4_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "eagle3",
+      "clients": 4,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "4"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_eagle3_c4_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_mapped_c4_full",
+      "node": "node08",
+      "gpus": 1,
+      "method": "mapped",
+      "clients": 4,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "4"
+      ],
+      "requires": [
+        "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_mapped_c4_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_native_c4_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "native",
+      "clients": 4,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "4"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_native_c4_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_ar_c8_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "ar",
+      "clients": 8,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "8"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_ar_c8_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_eagle3_c8_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "eagle3",
+      "clients": 8,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "8"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_eagle3_c8_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_mapped_c8_full",
+      "node": "node08",
+      "gpus": 1,
+      "method": "mapped",
+      "clients": 8,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "8"
+      ],
+      "requires": [
+        "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_mapped_c8_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_native_c8_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "native",
+      "clients": 8,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "8"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_native_c8_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_ar_c16_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "ar",
+      "clients": 16,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "16"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_ar_c16_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_eagle3_c16_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "eagle3",
+      "clients": 16,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "16"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_eagle3_c16_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_mapped_c16_full",
+      "node": "node08",
+      "gpus": 1,
+      "method": "mapped",
+      "clients": 16,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "16"
+      ],
+      "requires": [
+        "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_mapped_c16_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_native_c16_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "native",
+      "clients": 16,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "16"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_native_c16_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_ar_c32_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "ar",
+      "clients": 32,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "32"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_ar_c32_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_eagle3_c32_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "eagle3",
+      "clients": 32,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "32"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_eagle3_c32_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_mapped_c32_full",
+      "node": "node08",
+      "gpus": 1,
+      "method": "mapped",
+      "clients": 32,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "32"
+      ],
+      "requires": [
+        "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_mapped_c32_approved.json"
+      ]
+    },
+    {
+      "id": "T1_graph_serving_native_c32_full",
+      "node": "node09",
+      "gpus": 1,
+      "method": "native",
+      "clients": 32,
+      "prompts": 512,
+      "output_cap": 2048,
+      "command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_mse100_20260914/serve_graph_benchmark.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "32"
+      ],
+      "requires": [
+        "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/graph_serving_native_c32_approved.json"
+      ]
+    }
+  ]
+}

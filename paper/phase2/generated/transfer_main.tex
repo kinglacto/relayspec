@@ -1,0 +1,20 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Selected 16k/25\% recipe, Transformers, 128 prompts per task, cap 2,048. All TPS values are arithmetic means of request rates. All standalone AR controls are complete; a dash denotes the unavailable native drafter for T3.}\label{tab:transfer}
+\resizebox{\linewidth}{!}{\begin{tabular}{lllllllll}\toprule
+Pair & Task & AR TPS & Native TPS & Mapped TPS & Map / AR & Map / native & Native $\tau$ & Mapped $\tau$\\\midrule
+T1 & math & 37.84 & 219.79 & 220.26 & 5.821 & 1.0022\ensuremath{\times} & 8.2108 & 7.9841\\
+T1 & gsm & 37.76 & 177.94 & 176.87 & 4.684 & 0.9940\ensuremath{\times} & 6.4788 & 6.2416\\
+T1 & code & 37.50 & 151.63 & 127.61 & 3.403 & 0.8416\ensuremath{\times} & 5.6441 & 4.7391\\
+T1 & chat & 35.09 & 89.50 & 80.93 & 2.306 & 0.9043\ensuremath{\times} & 3.3236 & 2.8868\\
+T2 & math & 39.42 & 224.52 & 216.37 & 5.489 & 0.9637\ensuremath{\times} & 8.0911 & 7.6596\\
+T2 & gsm & 39.72 & 177.32 & 169.53 & 4.268 & 0.9561\ensuremath{\times} & 6.3415 & 5.9874\\
+T2 & code & 39.60 & 171.68 & 130.83 & 3.304 & 0.7621\ensuremath{\times} & 6.2619 & 4.8890\\
+T2 & chat & 40.48 & 95.34 & 81.16 & 2.005 & 0.8512\ensuremath{\times} & 3.3608 & 2.8289\\
+T3 & math & 61.90 & --- & 145.43 & 2.350 & --- & --- & 4.7798\\
+T3 & gsm & 64.45 & --- & 140.60 & 2.182 & --- & --- & 4.1593\\
+T3 & code & 63.09 & --- & 118.57 & 1.879 & --- & --- & 3.4400\\
+T3 & chat & 64.72 & --- & 104.43 & 1.613 & --- & --- & 2.9735\\
+T4 & math & 41.00 & 130.07 & 121.94 & 2.974 & 0.9374\ensuremath{\times} & 5.1211 & 4.6341\\
+T4 & gsm & 41.11 & 127.35 & 90.84 & 2.210 & 0.7133\ensuremath{\times} & 4.4245 & 3.2257\\
+T4 & code & 40.79 & 122.44 & 80.60 & 1.976 & 0.6583\ensuremath{\times} & 4.5230 & 3.0537\\
+T4 & chat & 40.96 & 114.42 & 60.52 & 1.478 & 0.5289\ensuremath{\times} & 3.9538 & 2.0640\\\bottomrule\end{tabular}}\end{table}

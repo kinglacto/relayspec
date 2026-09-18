@@ -1,0 +1,11 @@
+# KiCad AUF scaling with distinct training prompts
+
+Expand the original4096 unique KiCad training prompts toward16000 unique prompts, retaining original prompt order/split, frozen active KiCad target LoRA, nonthinking greedy vLLM DFlash generation and4096 maximum response tokens. No existing run is canceled. Reuse the original4096 rollouts; generate only added distinct prompt IDs. Target and prompt contracts are those in dflash_kicad_mapping_20260908. Canonical publisher data reconstruction is reused with its <=8192 full-reference filter and2% split seed42; verify the entire original4096 prefix and zero overlap with fixed128 eval prompts. Source assistant references are not used as generation labels.
+
+Generation uses batch32 on each of four L40S GPUs, audited target/drafter embedding/head sharing,15 speculative proposals, unchanged vLLM verifier. Persist prompt/output/full token IDs, text, finish reasons, per-shard wall time, and generation provenance. A4096-length ending is recorded as length, without synthetic EOS. The cap is not a fixed response length.
+
+Data-size checkpoints requested:4k/8k/12k/16k distinct training examples, with only8k/16k checkpoint evaluations; the separate GSM8K request uses cumulative repeated examples. The completed KiCad repeated4096-example study does not fulfill this distinct-data expansion. Collection completion must audit exact IDs, coverage, finish reasons and shapes before downstream training. Reconstruct pool size before asserting16000 eligible unique prompts.
+
+## Launched downstream recipe
+
+The final endpoint is15,366 unique examples, not16,000. One unique-data pass, checkpoints4000/8000/12000/15366, evaluations8000/15366 only. Fusion-r56 AUF with eight sampled block anchors, unchanged from previous KiCad training; dense feature persistence does not imply dense training labels. Preserve all old4096 feature shards by symlink, extract only new shards. Four one-GPU capture workers, then two-GPU training, then four one-GPU evaluation workers; no overlap above four GPUs. Separate bounded feature/reference, optimizer/snapshot and six-example DDP-tail checks gate scaling. Full exact recipe and pinned revisions:setup/training_protocol.json. Finalizer writes results/report.md plus metrics, acceptance counters and agreement audit.

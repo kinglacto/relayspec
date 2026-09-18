@@ -1,0 +1,42 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "our_base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "downloaded_utc": "2026-09-06T12:07:08.231856+00:00",
+  "adapters": [
+    {
+      "name": "math_grpo",
+      "repo": "witcheer/qwen3-4b-gsm8k-grpo",
+      "revision": "f52e1ed1b3accd404d37a9621db0536dd99bdfc5",
+      "rank": 32,
+      "alpha": 32,
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 2410,
+          "sha256": "10bb5e7bce7fb183383bfa496a38deac251ef28b330130dd66c5c8699bd8c837",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_config.json",
+          "bytes": 1248,
+          "sha256": "620a780c771fb845bd4cfc02e61a2c712bf815af8a22285853b8e3f11ba3c753",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_model.safetensors",
+          "bytes": 264308896,
+          "sha256": "2968014ca16ebf6d4041992d3016e9c28fb91f1eb608cba48f7b3e6d7af59196",
+          "upstream_lfs_sha256": "2968014ca16ebf6d4041992d3016e9c28fb91f1eb608cba48f7b3e6d7af59196"
+        }
+      ],
+      "total_bytes": 264312554,
+      "structural_checks_passed": true,
+      "task_quality_verified": false,
+      "base_revision_declared_by_author": null
+    }
+  ],
+  "total_upstream_bytes": 264312554,
+  "base_commit_caveat": "Authors declare correct base repository but do not pin its training commit; structural compatibility is verified, exact training commit is not.",
+  "scope": "acquisition only; no GPU inference, training, or task quality conclusions",
+  "complete": true
+}

@@ -1,0 +1,21 @@
+{
+  "README.md": {
+    "url": "https://raw.githubusercontent.com/z-lab/dflash/07ebd93db9f472af339b644bb70221ad8428328a/README.md",
+    "sha256": "e39074de245d5893f1812b18755fd3a232fedeb38ed2608d9dfd0b5b4db8780b"
+  },
+  "dflash/benchmark.py": {
+    "url": "https://raw.githubusercontent.com/z-lab/dflash/07ebd93db9f472af339b644bb70221ad8428328a/dflash/benchmark.py",
+    "sha256": "d19d3c1688768e13783150ce23178fcf2ed4c94d9ad7960e96f50c99d8a9d48f"
+  },
+  "data": {
+    "url": "https://raw.githubusercontent.com/openai/grade-school-math/master/grade_school_math/data/test.jsonl",
+    "sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "selection": "first five test problems, bounded diagnostic"
+  },
+  "deviations": [
+    "Qwen3-4B existing local model pair instead of README Qwen3.5 example",
+    "one L40S, installed vLLM rather than unspecified upstream exact hardware/build",
+    "five prompts instead of 128; first five GSM8K rather than shuffled full benchmark",
+    "return_token_ids enabled solely to inspect exact server outputs"
+  ]
+}

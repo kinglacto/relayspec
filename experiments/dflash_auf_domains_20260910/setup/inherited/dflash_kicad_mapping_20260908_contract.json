@@ -1,0 +1,15 @@
+{
+  "target": "Qwen3-4B with frozen AbijahKaj/qwen3-4b-kicad-netlist ba1878e0777bf02c22bcef1c3e9b79095181d455 active in all target calls",
+  "train_examples": 4096,
+  "train_selection": "seed42 unique direct prompts from reconstructed author training split; disjoint exact prompts from evaluation",
+  "rollout_cap": 4096,
+  "features": "dense BF16 five target layers, persisted alongside original tokens; generated continuations may reach cap, supervised only within captured sequence",
+  "mapper": "fusion-r56, alpha56,860160 parameters; frozen drafter body/head/embeddings/norm",
+  "loss": "Pinned SpecForge DFlash token CE,8 response anchors/example,15 prediction slots; local valid-token mean; no MSE/KL/decay",
+  "fit": "3 epochs, final checkpoint,1536 steps; two GPUs, microbatch2, accumulation2; AdamW1e-4,5%warmup/cosine,weight_decay0,clip1,seed42",
+  "compression": "raw FP32 BA leading rank2 eigenspace projection,30720 parameters; merged BF16 inference",
+  "eval": "128 fixed prompts; active same KiCad target LoRA with AR, original DFlash, trained fusion-r56, compressed fusion-r2;8192 cap, greedy, thinking off; vLLM L40S, isolated draft weights, exact AR token and finish equality",
+  "large_scale_gate": "bounded collection, feature shape/identity/finite checks, loss gradient/mask/merge checks and four-way eight-prompt token equality; no functional quality labels required for lossless inference comparison",
+  "concurrency_gpu_cap": 4,
+  "rollout_acceleration": "First32 cached LoRA-target AR rollouts reused; remaining use native DFlash with the same active LoRA target. Bounded32-prompt exact match confirmed; native verifier supplies target tokens."
+}

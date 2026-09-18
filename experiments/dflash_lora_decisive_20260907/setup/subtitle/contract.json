@@ -1,0 +1,25 @@
+{
+  "adapter": "Hookem22/qwen3-4b-subtitle-es-v4adv-lora",
+  "adapter_revision": "3b0b976a76472013b9bc99bbae52d11e1c221776",
+  "training_dataset": "Hookem22/subtitle-es-v4adv",
+  "training_revision": "56c15228d70ccc8c5d4def53a0c9fcee8aeb30c4",
+  "train_count": 1536,
+  "eval_dataset": "Helsinki-NLP/opus-100",
+  "eval_revision": "805090dc28bf78897da9641cdf08b61287580df9",
+  "eval_split": "en-es test",
+  "eval_count": 128,
+  "source_lines_per_prompt": 8,
+  "selection": "Random20260908; unique nonempty English single lines <=80 characters, excluding author training lines; eight unrelated sentences per request",
+  "deviations": [
+    "Independent batched translation workload, not coherent author scenes or replication of reported36scene score",
+    "Author target is Unsloth4bit derivative; deploy BF16 original Qwen3-4B",
+    "No author verifier source found; do not claim canonical task-quality replication",
+    "OPUS references are unconstrained translations, not <=42-character gold outputs"
+  ],
+  "prompt": "Translate these subtitles from English to Spanish. Output exactly one Spanish line per source line, and keep every line to 42 characters or fewer.",
+  "thinking": false,
+  "temperature": 0,
+  "eval_cap": 2048,
+  "training_cap": 4096,
+  "stage": "bounded runtime validation only"
+}

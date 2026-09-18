@@ -1,0 +1,31 @@
+{
+  "trainable_parameters": 39321600,
+  "optimizer_steps": 512,
+  "training_seconds": 164.91425615223125,
+  "training_gpu_hours": 0.09161903119568403,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "maps_full",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.45444273948669434,
+      "microbatches": 2048,
+      "seconds": 164.9115711809136
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3957691392,
+  "lr": 0.0001,
+  "bias_lr": 0.01,
+  "initialization": "Identity W, Xavier A, zero B",
+  "processed_examples": 4096,
+  "total_schedule_steps": 512,
+  "objective": "AUF first error inclusive; pinned parent implementation",
+  "anchors_per_example": 32,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {},
+  "architecture": "five residual MLP maps; bottleneck256",
+  "preflight_only": false
+}

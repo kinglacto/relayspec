@@ -1,0 +1,165 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{../style/iclr2027_conference,times}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,graphicx,microtype}
+\usepackage[hyphens]{url}
+\usepackage{xurl}
+\usepackage[colorlinks=true,allcolors=blue,breaklinks=true]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\D}{\mathcal D}
+\title{Teach the Interface, Keep the Drafter:\\Cross-Model Speculative Decoding}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A feature-conditioned speculative drafter is usually coupled to the language model that supplied its training features. Can it be reused when the target changes size or family, without retraining the draft transformer? We study five linear maps that reconstruct the source model's feature interface and fold into the drafter's existing fusion projection. On Qwen3-8B, a Qwen3-4B drafter adapted with 16,384 examples and 25\% token coverage retains 100.2\% and 99.4\% of native-drafter mean throughput on Math and GSM8K, but only 84.2\% and 90.4\% on Code and Chat. Fitting takes 24.9 minutes on two L40S GPUs, excluding data collection. Optimized concurrent serving reaches 1.025--1.160 times native aggregate throughput on the two mathematical workloads, with weaker transfer elsewhere. Reverse-size and cross-family transfers establish important limits rather than universal native parity. A controlled-input diagnostic and live weight-interpolation interventions support representation compatibility as a mechanism: moving token-trained maps halfway toward an MSE solution improves Code throughput by 37.6--39.9\%. Yet AUF refinement improves GSM8K while degrading other workloads, and initialization and optimization affect the comparison. We provide complete recipe, cost, architecture and intervention results, separating native-relative throughput, acceptance and runtime metrics. The evidence supports inexpensive reuse of pretrained drafting computation under a measurable compatibility constraint.
+\end{abstract}
+
+\section{Introduction}
+Speculative decoding replaces serial target-model generation with fast proposals followed by parallel verification \citep{leviathan,chen}. Feature-conditioned drafters such as DFlash \citep{dflash} make this economical by consuming hidden states that the target has already computed. This creates a deployment dependency: a drafter trained on one model's representations need not understand those of a different model, even when the vocabulary is shared. Rebuilding a drafter for every target spends adaptation compute and fragments a pretrained asset.
+
+We investigate a narrow alternative: retain the entire source drafter, including its fusion, normalization, embeddings and vocabulary head, and learn how to translate the new target's features into its expected interface. The source language model supplies paired supervision offline; it is absent from mapped inference. Five bias-free maps operate on corresponding layer slots. Their products with the original fusion are precomputed, so the deployed interface is one projection followed by the inherited normalization. The method does not introduce a new verifier or require an extra live source-model pass.
+
+The central question is not simply whether a linear map fits hidden vectors. It is whether the resulting proposals preserve useful inference performance. We therefore connect three types of evidence: multi-workload timing and acceptance; adaptation cost versus data coverage; and interventions on representations that are subsequently evaluated in live decoding. Our primary transfer, T1, reuses the Qwen3-4B drafter for Qwen3-8B. T2 reverses this direction, T3 transfers within Llama, and T4 crosses both model family and tokenization. All four use the same selected fitting budget; architecture and loss exploration are concentrated on T1.
+
+Three findings organize the paper. First, feature reconstruction is a strong practical recipe for T1, approaching native throughput on mathematical workloads without updating the draft body. Second, compatibility is workload-dependent: Code and Chat expose residual deficiencies, and the larger transferred drafter in T2 does not beat the smaller native one. Third, the objective contrast is conditional. MSE outperforms the tested cold AUF and decaying-CE recipes, but they receive different supervision and initially use a lower learning rate. Warm AUF and an initialization intervention rule out an unconditional story that reconstruction is always the best endpoint.
+
+This complements adapter specialization: when a target LoRA changes, an existing same-model interface can start from identity; cross-model transfer must first establish compatibility between distinct feature spaces. Our contribution is the measured boundary between these settings, a reproducible foldable interface, and evidence about why reconstruction is useful.
+
+\section{Related work}
+Speculative sampling preserves the intended target distribution through verification rather than trusting draft tokens \citep{leviathan,chen}. DFlash uses target features to condition parallel masked-block proposals \citep{dflash}. EAGLE-3 instead emphasizes token prediction and multi-layer feature fusion \citep{eagle3}. Our reconstruction objective translates the inputs of an already pretrained draft network; it is not a claim that feature prediction should replace token prediction when training a new drafter.
+
+Efficient Draft Adaptation studies parameter- and data-efficient retargeting after target fine-tuning \citep{eda}. LoRA provides a standard means of updating a small trainable factorization while retaining a pretrained backbone \citep{lora}. The distinction here is that the frozen consumer expects features from another model, potentially of another width or vocabulary. Related RelaySpec experiments also examine linear interfaces \citep{relayspecartifact}; we retain only their independently trained five-map confirmation as supplementary evidence, with its different batching and evaluation cohort explicitly separated.
+
+AUF truncates masked-block CE after the first predicted failure \citep{specauf}. We use that published objective as a comparator, alongside DFlash's positional decay. Neither loss is a contribution of this work. The question is when a token objective can discover a useful cross-model interface through a frozen body, compared with direct reconstruction of the interface it already knows.
+
+\section{Method}
+\subsection{Five maps before a frozen source fusion}
+Let $S$ denote the source language model whose pretrained drafter $D_S$ is reused, and $T$ the new target. At prefix position $p$, target layer slot $i$ supplies $h^t_{pi}\in\R^{d_t}$; the source counterpart is $h^s_{pi}\in\R^{d_s}$. There are five slots, indexed $i=1,\ldots,5$. Write the frozen source fusion as $F=[F_1,\ldots,F_5]$, where $F_i\in\R^{d_s\times d_s}$, and let $N_s$ denote its original RMSNorm \citep{rmsnorm}. We train
+\begin{equation}
+W_i\in\R^{d_s\times d_t},\qquad
+\hat c_p=N_s\!\left(\sum_{i=1}^5F_iW_i h^t_{pi}\right),\qquad
+c^s_p=N_s\!\left(\sum_{i=1}^5F_i h^s_{pi}\right).\label{eq:interface}
+\end{equation}
+Both language models, the draft transformer, $F$, the RMSNorm gain, and the source embedding/head are frozen. The selected initialization is independently drawn Xavier-uniform matrices with seed 42. A rectangular identity is a separate ablation, not the selected method.
+
+At export we form
+\begin{equation}
+G=[F_1W_1,\ldots,F_5W_5]\in\R^{d_s\times5d_t}.\label{eq:fold}
+\end{equation}
+The runtime applies $N_s(G[h^t_{p1};\ldots;h^t_{p5}])$. Five-map training adds no sequential mapper multiplication after folding. This does not imply equal cost to every native drafter: hidden width, draft-body capacity, kernel shapes and tokenizer conversion can differ. T1 trains 52,428,800 entries; interface-only adaptation is not synonymous with a tiny parameter count.
+
+\subsection{Paired feature reconstruction}
+The target generates each training response once. Both frozen models then process the same saved prefix causally; they do not independently generate different responses. With different tokenizers, pairing instead uses eligible common text-prefix endpoints. Features are computed with their full causal context before persistence selects positions.
+
+For $\epsilon_D=10^{-6}$, define relative squared error
+\begin{equation}
+D(u,v)=\frac{\norm{u-v}_2^2}{\norm{v}_2^2+\epsilon_D}.
+\end{equation}
+For example $b$ and its fixed selected positions $S_b$, the objective is
+\begin{equation}
+L_{\mathrm{MSE}}=\frac1B\sum_{b=1}^B\frac1{|S_b|}\sum_{p\in S_b}
+\left[\frac15\sum_{i=1}^5D(W_i h^t_{bpi},h^s_{bpi})+D(\hat c_{bp},c^s_{bp})\right].\label{eq:mse}
+\end{equation}
+Each example receives equal total weight. The denominator compares error with reference-vector magnitude, and the two terms constrain individual features and the normalized context consumed by the draft body. Reconstruction gradients stop at this interface; they do not traverse the draft transformer or vocabulary head.
+
+\subsection{Token objectives and warm refinement}
+For token training, choose 32 response anchors per example. Each block contains a clean anchor and 15 masked prediction slots. Target context is strictly before the anchor; attention is bidirectional within a block and absent between blocks. Offset $j$ predicts the saved token $x_{b,a+j}$, for $j=1,\ldots,15$. Define valid-label mask $m_{baj}$ and CE $\ell_{baj}=-\log q_{baj}(x_{b,a+j})$. The microbatch loss is
+\begin{equation}
+L(w)=\frac{\sum_{b,a,j}m_{baj}w_{baj}\ell_{baj}}{\sum_{b,a,j}m_{baj}w_{baj}},\qquad
+w^{\mathrm{decay}}_{baj}=e^{-(j-1)/7},\quad
+w^{\mathrm{AUF}}_{baj}=\operatorname{stopgrad}\!\prod_{k<j}r_{bak}.\label{eq:token}
+\end{equation}
+Here $r_{bak}=1$ for a correct argmax or invalid label. AUF includes the first wrong token and removes subsequent labels; decay retains every valid label. Both backpropagate through the frozen draft body. We also refine an MSE checkpoint with AUF on overlapping or previously unseen examples, charging both training stages. Exact reduction and optimizer schedules appear in Appendix~\ref{app:methods}.
+
+\section{Experimental design}
+\paragraph{Transfers and workloads.}
+The arrow indicates the drafter's source model $\to$ new target, not inference order:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Pair & Source $\to$ target & Each map shape\\\midrule
+T1 & Qwen3-4B $\to$ Qwen3-8B & $2560\times4096$\\
+T2 & Qwen3-8B $\to$ Qwen3-4B & $4096\times2560$\\
+T3 & Llama-3.1-8B $\to$ Llama-3.2-3B & $4096\times3072$\\
+T4 & Qwen3-4B $\to$ Llama-3.1-8B & $2560\times4096$\\\bottomrule
+\end{tabular}\end{center}
+Each selected fit uses 16,384 NuminaMath-derived training examples and target-generated responses capped at 4,096 tokens. Evaluation uses four distinct 128-prompt cohorts: MATH test \citep{mathdata}, GSM8K test \citep{gsmdata}, LiveCodeBench \citep{lcb}, and UltraFeedback-derived instructions \citep{ultra}. These are separate workloads, not a pooled mixture. Canonical standalone evaluation is BF16 Transformers/DFlash on one L40S, greedy decoding, thinking disabled where supported, natural stopping and a 2,048-token response cap. This is a throughput evaluation; we do not report benchmark answer accuracy. Public-data provenance limitations and model pins are explicit in the appendix.
+
+\paragraph{Fitting and selection.}
+The main recipe uses 25\% of prompt and response positions, three epochs, AdamW LR $10^{-3}$, and the last checkpoint. Two GPUs with two examples per microbatch and two accumulation rounds give global batch eight. The T1 size/coverage study reuses the same saved cohort, with 4k/8k subsets nested in 16k. Half and quarter coverage are deterministic and fixed across epochs; quarter coverage is nested inside the half sample. Token objectives initially use LR $10^{-4}$ and 32 response anchors. Thus we compare complete recipes, not losses under identical information and optimization. The evaluation cohorts have been inspected repeatedly during recipe selection; they are training holdouts, not untouched confirmatory tests. Most settings have one seed and one timing pass.
+
+\paragraph{Metrics.}
+For request $b$, let $o_b$ be returned tokens and $t_b$ measured latency. We distinguish
+\begin{equation}
+\overline v=\frac1n\sum_b\frac{o_b}{t_b},\quad
+v_{\mathrm{pool}}=\frac{\sum_b o_b}{\sum_b t_b},\quad
+R=\frac{\overline v_{\mathrm{mapped}}}{\overline v_{\mathrm{native}}},\quad
+\rho=1-\frac{\sum_b t_b^{\mathrm{mapped}}}{\sum_b t_b^{\mathrm{native}}}.\label{eq:metrics}
+\end{equation}
+$R$ is native-throughput retention, not retention of the improvement over AR. Acceptance $\tau$ pools emitted block lengths per verification step, including the target contribution and terminal truncation. It is not answer accuracy. Concurrent serving instead uses returned tokens divided by workload wall time, including drain. We never substitute one denominator for another.
+
+\paragraph{AR timing controls.}
+Saved T1 AR measurements are available: mean TPS is 37.84/37.76/37.50/35.09 across Math/GSM8K/Code/Chat; Table~\ref{tab:t1ar} reports these controls and the descriptive AR-relative ratios. Complete saved T3 AR rates are 61.90/64.45/63.09/64.72 TPS across the same four tasks; Table~\ref{tab:transfer} includes their descriptive ratios.
+
+\section{Results: useful reuse with a workload boundary}
+\input{generated/transfer_main}
+\paragraph{T1 retains mathematical-workload throughput.}
+The selected 16k/25\% mapper reaches 220.26 tokens/s on Math and 176.87 on GSM8K, retaining 1.0022 and 0.9940 times native mean TPS (Table~\ref{tab:transfer}). Its acceptance is slightly lower than native: 7.984 versus 8.211 on Math. Comparable speed therefore need not mean identical proposal quality; the two pretrained drafters have different execution costs. The Code and Chat ratios fall to 0.8416 and 0.9043. Feature compatibility is sufficient for useful reuse here, but does not preserve every domain's native performance.
+
+\paragraph{The reverse and cross-family transfers constrain generality.}
+T2 retains 0.9637/0.9561 on Math/GSM8K and 0.7621/0.8512 on Code/Chat. A larger source drafter is not automatically advantageous for a smaller target. T4 reaches 0.9374 on Math but only 0.5289 on Chat, including tokenizer-bridge costs. T3 demonstrates working proposals with mean rates 104.43--145.43 tokens/s, but no native-drafter comparator is established. These findings do not support a claim of universal acceleration across all model pairs.
+
+\input{generated/scaling_main}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/scaling.pdf}
+\caption{T1 coverage and example-count sensitivity. Points are measured runs; lines connect observations rather than fit a scaling law. Timing is from separate passes; no unmeasured confidence interval is implied.}\label{fig:scaling}\end{figure}
+\paragraph{More coverage is not automatically worth its fitting cost.}
+At 16k, quarter coverage takes 24.91 minutes versus 37.21 for half coverage, a 33\% reduction. Acceptance changes by less than 0.3\% on every task. At 8k, complete-token reconstruction takes 53.90 minutes versus 17.79 for half coverage without a consistent acceptance improvement. Increasing examples helps Code/Chat more clearly than increasing coverage. The nonmonotone timing points, especially at 4k, caution against a fitted power-law interpretation. Our choice of 16k/25\% is a practical point on this measured tradeoff, not a universal optimum.
+
+\paragraph{Architecture and objective are both material.}
+At 8k, MSE50 reaches 0.9986/0.9753/0.8322/0.8882 native-relative mean TPS across the four tasks. AUF reaches 0.8837/0.9107/0.3850/0.5578 and decay CE 0.8858/0.9187/0.4060/0.5733. Under the same token objectives, a joint map offers little Math improvement; direct-fusion training reaches only about 0.365 on Math and 0.222--0.223 on Code. Low-rank whole-map replacements underperform full five-map training. These controls change optimization geometry or the initial function; they are not evidence that an identity-preserving low-rank residual must fail. Updating the larger native drafter body gives the best selected architecture-control rates, including 1.0502 on Math with AUF. It is a different backbone and does not invalidate the narrower benefit of reusing the smaller frozen drafter. All architecture rows, fitting times and native EAGLE-3 controls are in Appendix~\ref{app:architecture}.
+
+\section{Mechanism: reconstructing a usable interface}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/mechanism.pdf}
+\caption{Common-input probe: eight held-out examples and 64 identical draft blocks per task per variant. Context error is reconstruction; correct prefix is offline token agreement without a verifier bonus. Neither is live acceptance or measured latency.}\label{fig:mechanism}\end{figure}
+\paragraph{Compatibility improves actual predictions, not only the training metric.}
+On training-feature diagnostics, MSE has response context error 0.136 versus 0.940 for AUF and 0.900 for decay; response layer cosines are 0.944--0.985 versus 0.121--0.267 for AUF. This is expected from reconstruction training. More discriminating evidence uses the same held-out prefixes and block anchors across all maps. On Code, MSE improves full CE from 5.508 to 2.604 and correct prefix from 1.422 to 4.875 relative to AUF. On Chat, CE changes from 6.209 to 3.807 and prefix from 0.844 to 2.906. These improvements agree with the full live workload ranking.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/intervention.pdf}
+\caption{Live Code interventions, 128 prompts each. The midpoint averages all five token-trained and MSE maps without retraining. It improves throughput and acceptance for both token objectives, without reaching MSE. Endpoints were measured in separate passes.}\label{fig:intervention}\end{figure}
+\paragraph{Moving toward reconstruction improves live decoding.}
+Set $W_i^{1/2}=(W_i^{\mathrm{token}}+W_i^{\mathrm{MSE}})/2$ and change nothing else. Code mean TPS rises from 58.37 to 81.64 for AUF and from 61.56 to 84.68 for decay: factors 1.3986 and 1.3756. Acceptance rises from 2.346 to 3.251 and 2.449 to 3.337. Summed latency falls 27.53\% and 26.39\%, respectively. Math also improves, by 6.48\% and 7.25\% in mean TPS. This intervention supports a useful direction toward the MSE solution, but changes all branches and their scales together; it does not isolate one geometric cause.
+
+\paragraph{Warm token training exposes a tradeoff, not a universal ranking.}
+From the 8k/MSE50 parent, AUF refinement on 4k/8k seen or unseen examples improves GSM8K but reduces Math, Code and Chat throughput. Unseen-8k refinement reaches 1.0606 times native GSM8K throughput with acceptance 6.622, at 47.42 minutes total fitting. The same fit gives 0.7051 on Code, below its MSE parent's 0.8322. Warm seen-8k improves the small Math probe's correct prefix from 6.766 to 7.563, yet its full live throughput remains below the MSE parent. An offline diagnostic is not a substitute for a workload measurement.
+
+\paragraph{Initialization helps token recipes but does not explain away the gap.}
+A separate retry starts all maps at $[I_{2560}\;0]$, with 8,192 examples and LR $10^{-3}$. Relative to the old AUF/decay recipes, both initialization and LR change. Code/Chat mean TPS improves roughly 19--25\%, but both remain below MSE25 acceptance on every task. The MSE comparison changes only initialization: measured TPS declines 2.31--5.15\%, while Math/GSM acceptance is almost unchanged and Code/Chat acceptance falls. In the retry, AUF is faster than MSE on GSM8K despite lower acceptance. Thus acceptance alone does not determine timing, and the experiment cannot assign the token-recipe gain separately to LR or initialization.
+
+\paragraph{The learned update is used, but is not a tiny universal correction.}
+Live interventions on the \emph{AUF} parent show that restoring the last map to its random initialization reduces Math mean TPS to 0.3643 times the parent; restoring the first costs much less. Removing 32 fusion-sensitive input directions reduces TPS to 0.1978 of the parent, whereas removing 32 random directions retains 0.9983. Keeping only rank two of each learned map update leaves acceptance 1.078, and even rank 128 retains only 0.7902 of parent TPS. These are not MSE compression results. Perpendicular-only correction retains 0.8029 of matched-control TPS; radial-only correction retains 0.1458. The reference direction is the random initial fused context, so this does not imply that radial changes are universally useless. Complete spectra and all live interventions appear in Appendix~\ref{app:probes}.
+
+\section{Deployment accounting and scope}
+\input{generated/serving_main}
+For an approximate stationary decoding regime, let $c_D$ and $c_V$ be per-step draft and verification time. Decode throughput is approximately $\tau/(c_D+c_V)$; end-to-end latency additionally includes prefill, stopping and host overhead. Thus lower acceptance can coexist with higher speed if draft computation is sufficiently cheaper. With a fraction $f$ of original latency improved by factor $s$, Amdahl's relation is $S=1/[(1-f)+f/s]$. We do not infer $f$ from acceptance or claim measured multi-client gains from standalone results.
+
+The separate optimized vLLM study \citep{vllm} uses the same selected checkpoints, four workloads, 128 requests per cell, and clients 1/8/16/32 for T1 and 16 for T2--T4. The profile uses BF16, FlashAttention, 15 proposals, compilation mode 3, automatic async scheduling, prefix caching reset before each cell and a 32,768-token batch budget. T4 uses the required cross-tokenizer bridge and a different model-runner generation; its overhead remains timed. All 80 method cells, including 28 AR baselines, are complete (Table~\ref{tab:serving}). T1 Math/GSM8K retain 1.025--1.160 times native aggregate throughput across the tested client counts, while Code/Chat retain 0.886--0.977. At 16 clients, T2 retains 0.705--0.974 and T4 0.364--0.630. All T1--T4 AR serving measurements are complete; the tables report their throughput ratios.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/serving.pdf}
+\caption{T1 optimized concurrent serving. Left: mapped/native aggregate throughput. Right: mapped aggregate throughput. Each point contains 128 requests, includes workload drain, and is a single timing pass.}\label{fig:serving}
+\end{figure}
+\paragraph{Nonlinear and EAGLE extensions.} Under the selected reconstruction recipe, five residual MLP maps change mean throughput by $-2.07\%$, $-1.31\%$, $+0.63\%$, and $-0.20\%$ on Math, GSM8K, Code, and Chat relative to the five linear maps; acceptance changes are small. Fitting increases from 24.9 to 26.7 minutes. Three linear maps also transfer the smaller EAGLE drafter: native-EAGLE-relative mean throughput is 1.0805, 1.0663, 1.0257, and 1.0257, respectively. These ratios do not imply the same cohort-latency improvement because generated lengths differ; Appendix~\ref{sec:extensions-new} reports the counts, latency, acceptance, recipe and costs. The data do not establish a consistent nonlinear advantage.
+
+\section{Limitations and conclusion}
+The experiments isolate a practical reuse strategy more strongly than they isolate a loss function. MSE has paired-source supervision over prompt and response positions; token objectives use response blocks, another learning rate, and gradients through a frozen body. The identity retry is not a complete factorial control. Most results use one seed, and repeatedly inspected 128-prompt cohorts limit generalization and statistical confidence. Public dataset reconstruction is less fully pinned than the saved-token artifacts, and the Llama drafter was pretrained at a different block length. Native-body and EAGLE controls use other pretrained assets and cannot establish a matched-pretraining comparison.
+
+Within those boundaries, a folded linear interface can reuse a pretrained drafter across target models at modest fitting cost. Mathematical workloads approach native throughput; other workloads reveal missing compatibility and tokenizer costs. Reconstruction, live interpolation, warm refinement and destructive interventions jointly support a concrete interpretation: a frozen drafter first needs a usable feature interface, after which task-directed optimization can help or harm according to workload. This is the basis for extending shared-drafter adaptation beyond same-model LoRA changes, without claiming that all target changes require the same objective.
+
+\bibliography{references}
+\bibliographystyle{../style/iclr2027_conference}
+\clearpage\appendix
+\input{agreement_note}
+\input{appendix}
+\input{extensions_new}
+\end{document}

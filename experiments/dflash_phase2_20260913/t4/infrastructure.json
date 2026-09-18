@@ -1,0 +1,16 @@
+{
+  "preflight_job": "33940",
+  "issues_resolved": [
+    {
+      "issue": "Login-node whole-file hashing exceeded memory limit",
+      "fix": "Stream SHA256 in 8MiB blocks; full data audit then passed"
+    },
+    {
+      "issue": "Implicit Slurm task count spawned multiple copies in one preflight step, causing GPU OOM",
+      "fix": "Cancelled only those steps; reran with --ntasks=1 --exact; prepared full launcher explicitly requests one task",
+      "affected": "Discarded functional attempt only; no scientific performance results used"
+    }
+  ],
+  "raw_logs_remote": "/home/yashas.kotre/spec_decode/phase2_shared_audit/T4-*",
+  "full_jobs_launched": false
+}

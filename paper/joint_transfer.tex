@@ -1,0 +1,32 @@
+\section{Cross-target extension: reuse beyond LoRA}\label{sec:joint}
+The shared object is the conditioning interface, not one universal parameterization. A rectangular interface can connect a new target to a frozen source drafter; source-model features supervise fitting offline. The deployed mapped path does not execute the source teacher. We integrate the independently collected RelaySpec campaigns with our experiments, preserving their separate recipes and controls \citep{relayspecartifact}. They are not reruns under our long-rollout training recipe.
+
+\begin{table}[t]\centering\small
+\begin{tabular}{llrrrr}\toprule
+Target & Draft family & AR & Source-live & Mapped & Native\\\midrule
+Qwen8B & DFlash &37.37&121.81&186.49&206.58\\
+Qwen14B & DFlash &22.88&92.15&116.88&---\\
+Qwen8B & EAGLE-3 &36.15&66.44&84.92&94.12\\
+Qwen14B & EAGLE-3 &22.88&53.96&59.18&66.39\\\bottomrule
+\end{tabular}
+\caption{RelaySpec primary transfer, recomputed from all four raw 500-request MATH-500 campaigns. Values are pooled end-to-end request tokens/s, one L40S per request, BF16 Transformers, cap2,048. Every transferred drafter originates at Qwen4B. Source-live includes source-model execution. These are observed-generation timings: mapped/AR sequence-hash matches are117/113/135/106 of500, respectively.}\label{tab:relayprimary}
+\end{table}
+
+The primary direct context maps use4,096 supplied math problem/solution records truncated to192 total rendered tokens, all valid positions,1,024 updates at batch4 and learning rate$6\cdot10^{-4}$, seed1729. DFlash uses fixed input RMS and frozen output normalization; EAGLE uses an unnormalized projection. Warm fitting takes85.6/118.0s for DFlash8B/14B and86.7/118.5s for EAGLE on four RTX6000 Ada GPUs, including teacher passes but excluding model load. This boundary differs from our cached-feature fit costs. The EAGLE source is DeepSpec ttt7; our LoRA EAGLE baseline uses the separate AngelSlim release without new fitting.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/joint_transfer.pdf}
+\caption{Within-campaign pooled throughput ratios from Table~\ref{tab:relayprimary}. Native throughput retention is about90.3\%,90.2\%,89.1\% where a native comparator exists. Unequal generated sequences mean these ratios are not certified equal-output latency savings.}\end{figure}
+
+Stronger output-matched confirmations are separate experiments. RelaySpec J trains five rectangular maps on16,384 generated4,096-cap NuminaMath responses,25\% prompt/response positions, three epochs and learning rate$10^{-3}$. Its batch-invariant vLLM confirmation gives AR/native/mapped26.0503/163.5698/167.8297 pooled TPS on128 prompts, with all outputs identical. The mapped/native ratio is1.0260; the accepted-plus-bonus counters are7.0785 mapped versus7.2741 native. Higher acceptance is therefore not necessary for higher speed when drafter costs differ.
+
+RelaySpec K demonstrates Llama8B-drafter to Llama3B-target and Qwen4B-drafter to Llama8B-target transfer, including a tokenizer bridge. With FP32 target/map and BF16 drafts, its selected checkpoints give115.4449 and59.4127 TPS, or2.5244 and2.7494 times their companion AR, both128/128 identical. These are standalone feasibility results, not a demonstrated continuously batched cross-tokenizer system. Their16k/8k supplied records,1,024-token caps and at most32 aligned character-offset positions are distinct from our dense-coverage studies.
+
+\subsection{Compatibility and specialization require different evidence}
+Our T1 maps connect4096-wide Qwen8B features to a2560-wide Qwen4B drafter through five Xavier-initialized matrices. Unlike the square identity-initialized LoRA interface, this starts without a compatible source representation. The8k MSE50 recipe fits three epochs on half of each prompt and response segment using layer-plus-normalized-context reconstruction. Cold AUF/decay use response blocks and a ten-times-smaller learning rate. Thus their contrast is a comparison of recipes, not isolation of loss choice.
+
+A common-input diagnostic evaluates32 held-out trajectories, eight per domain selected across prompt-length quantiles, with the same eight response anchors per trajectory. It compares initializer, MSE, cold AUF/decay, four warm endpoints and two weight-space midpoints. The full initializer has nearly zero correct proposal-prefix length; MSE substantially improves context compatibility and out-of-domain prefix correctness. On Code, mean correct prefixes are4.875 MSE versus1.422 AUF and1.562 decay; on Chat,2.906 versus0.844 and1.219. GSM8K does not follow a universal MSE ordering:6.875 versus7.078 and6.531. Ordinary CE likewise differs by domain.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/joint_mechanism.pdf}
+\caption{Common-input T1 diagnostic. Left: post-normalization source-context reconstruction error on response positions. Right: consecutive correct draft predictions, excluding the verifier bonus. These are offline block measurements, not live acceptance counters or inferred latency. Eight sequences/domain; no claim of statistical universality.}\end{figure}
+
+The compatible-initialization explanation is consistent with these observations: MSE supplies source-space supervision throughout the sampled sequence, whereas AUF truncates support after the first error. It is not proved by them. Different learning rates, coverage, source-teacher information and optimization paths remain confounds. Warm AUF can further specialize GSM8K while harming Code/Chat; reconstruction is not necessarily the optimal final objective for every workload. Two midpoint live interventions are being evaluated and are not counted as completed evidence here.

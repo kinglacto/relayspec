@@ -1,0 +1,10 @@
+from math_metrics import MetricsWorker
+class AuditWorker(MetricsWorker):
+ def fingerprints(self):
+  import hashlib,torch
+  model=self.model_runner.model
+  out={}
+  for name,t in list(model.named_parameters())+list(model.named_buffers()):
+   a=t.detach().contiguous().cpu()
+   out[name]={'shape':list(a.shape),'dtype':str(a.dtype),'sha256':hashlib.sha256(a.view(torch.uint8).numpy().tobytes()).hexdigest()}
+  return {'tensors':out,'class':str(type(model)),'loaded_loras':list(self.list_loras()),'gpu':self.sd_stats()}

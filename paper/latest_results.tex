@@ -1,0 +1,81 @@
+\section{A matched mapper recipe across three targets}\label{app:matchedhistory}
+The dense NanoCoder experiment establishes an objective effect, but differs from the original Math/KiCad recipe in data, coverage and optimization. We therefore separate a loss comparison from a matched deployment-bank comparison. Every condition below adapts only the fusion interface; target and draft transformer weights remain fixed.
+
+\paragraph{First-failure weighting transfers to two stronger domains.}
+With 4,096 cached examples, eight sampled anchors, three epochs and the same random-$A$/zero-$B$ initialization, AUF raises Math from $1.2074\times$ uniform-CE speed to $1.2490\times$ native, or $1.0344\times$ uniform [1.0229, 1.0460]. KiCad rises from $1.2665\times$ to $1.3227\times$, or $1.0444\times$ uniform [1.0400, 1.0488]. Live acceptance length increases from 5.4482 to 5.6604 and from 7.5045 to 7.8209. AUF fitting takes 3.41/8.93 minutes on two GPUs, versus 3.22/10.00 for the reused uniform fits. These are within-domain loss comparisons; neither hidden-feature density nor target-token labels change. All 768 timed outputs match the fixed adapted-target references. AUF is an established first-failure rule, not a proposed new objective.
+
+\begin{table}[t]
+\centering\small
+\caption{Final standalone mapper bank: one architecture and training contract across all three target LoRAs. Each fit uses 4,096 unique examples, a 4,096 response cap, eight sampled anchors, 2,000 updates and 16,000 cumulative example presentations. Training starts from native DFlash and adapts only rank-56 fusion. Fit times exclude generation, feature capture and evaluation. Native is DFlash with the same active target LoRA.}
+\begin{tabular}{lrrrrr}
+\toprule
+Target & Native tok/s & Mapper tok/s & $\times$ native & $\tau$: native / mapper & Fit min\\\midrule
+GSM8K & 121.85 & 153.44 & 1.2593 & 4.477 / 5.691 & 3.83\\
+KiCad & 159.37 & 213.37 & 1.3389 & 5.953 / 7.912 & 10.51\\
+NanoCoder & 139.34 & 147.55 & 1.0590 & 5.042 / 5.356 & 4.54\\\bottomrule
+\end{tabular}\label{tab:matchedhistory}
+\end{table}
+
+\paragraph{Equal recipes do not imply equal gains or equal token budgets.}
+Table~\ref{tab:matchedhistory} fixes rank 56, $\alpha=56$, AUF, seed 42, global batch eight, 100-update warmup and cosine decay to 2,000 updates. It cycles each domain's 4,096 unique examples to 16,000 presentations. The Math/KiCad controls are inherited complete L40S timings; NanoCoder has a fresh native/mapped pair. Sampled supervision is not a fixed fraction of response tokens: up to eight blocks contribute at most 120 eligible label occurrences per example before boundary and AUF masks, with possible overlap. Domain lengths and AUF support differ. NanoCoder's paired-prompt speed interval is [1.0477, 1.0720]; its accepted/proposed fraction rises from 26.94\% to 29.04\%. The small gain remains visible under the common recipe and is not hidden by the stronger domains.
+
+\paragraph{Optimization duration and new unique data have different costs.}
+Math's 8,000/16,000-presentation checkpoints yield $1.2538/1.2593\times$ native and take 1.94/3.83 fitting minutes. KiCad yields $1.3184/1.3389\times$ and takes 5.37/10.51 minutes. The Math 8,000 and 16,000 checkpoints have $\tau=5.6587/5.6914$; KiCad has $\tau=7.7954/7.9123$. These snapshots share the full 2,000-update schedule; the earlier three-epoch AUF fit ends its schedule at 1,536 updates. They are not independently converged fits at each sample count.
+
+A separate KiCad expansion adds 11,270 generated trajectories to the original 4,096, giving 15,366 unique examples. One pass through that pool yields $1.3196\times$ at 8,000 unique examples and $1.3358\times$ at 15,366; live $\tau$ is 7.7954/7.8950, and fitting takes 7.82/15.75 minutes. The latter point is close to the repeated-4,096 fit's $1.3389\times$ and $\tau=7.9123$, despite requiring additional decoding and feature storage. New coverage, schedule and presentation counts differ, so this is evidence of a modest observed return on extra collection under these recipes, not statistical equivalence or a saturation theorem.
+
+NanoCoder's sampled matched fit takes 4.54 minutes from native initialization and reaches $1.0590\times$; the larger dense AUF continuation reaches approximately $1.072\times$ but costs 46.53 additional fitting minutes plus its initial 3.29-minute fit. Data, coverage, schedule and initialization all differ. This cost comparison motivates a common inexpensive deployment bank, not a causal estimate of sampling efficiency.
+
+\paragraph{A deployment-mismatched objective can destroy the benefit.}
+We also retain all nine NanoCoder causal-objective results as a substantive negative experiment. On 18,019 unique examples with a 16,384 response cap, we train rank-56 linear residuals, a full fusion matrix, or a rank-56 SiLU residual using clean causal next-token CE, normalized final-hidden-state MSE, or their unweighted sum. All initialize from the initial fitted fusion and supervise every next-token response position for three epochs. The causal draft stream differs from the masked-block stream used in deployment. None succeeds: native-relative speeds range from $0.2659\times$ to $0.6690\times$, with the best full-fusion CE model reaching $\tau=3.3212$ versus 5.0415 native; each fit takes 36.81--41.87 minutes on two GPUs. All 1,408 outputs still match the selected target. This diagnoses a harmful training/deployment contract under the tested objectives, not an impossibility result for MLPs, hidden-state losses or causal draft models. Exact objectives, the full grid and timing are retained in the appendix.
+
+\section{Serving and the cost of adaptation}\label{app:servinghistory}
+\paragraph{A known target does not require a soft expert mixture.}
+An independent two-target Math/KiCad study compares direct target-ID selection with a dense fusion mixture. Training only its router over frozen experts gives $0.9806\times$ direct-selection speed; jointly fitting fresh experts and router gives $1.0088\times$. The router-only/scratch fits take 13.36/13.37 minutes on two GPUs; router-only also inherits 2.997/10.615 minutes for the Math/KiCad expert fits. Routing is already concentrated on the matching expert. Extra mixture computation can outweigh verification savings, and the small scratch gain is confounded with expert retraining. These are alternating single-request measurements, not heterogeneous concurrent serving. They motivate selecting one mapper when the target is known; complete pair-study results remain in Appendix~\ref{study:2026-09-09_dflash_moe_deployment}.
+
+\paragraph{One shared target, one shared drafter, three active target LoRAs.}
+The final deployment uses exactly the three sampled-AUF checkpoints in Table~\ref{tab:matchedhistory}. No mapper is retrained for serving. A fixed body can produce different proposals because the learned context changes its activations; improved agreement does not require changing the target's capabilities. One vLLM engine holds the BF16 base target, its three target LoRAs, one frozen draft body and three fusion corrections. The target's request ID also selects the mapper. Grouped shrink/expand kernels apply the residual to the corresponding context rows; rank 56 is zero-padded to 64, and the original fusion remains shared. This preserves heterogeneous batching without swapping a global draft matrix between simultaneous requests. Static standalone exports fold the update into BF16 weights, whereas serving executes the factors; deployment is measured directly rather than extrapolated from static timings.
+
+\begin{table}[t]
+\centering\small
+\caption{Twelve-client streaming deployment on L40S, 384 requests per trial. Each row is a paired native/mapped trial with identical requests and order; repetition reverses condition order. Throughput includes workload drain. Mapper fitting is reused: GSM8K 3.83, KiCad 10.51, NanoCoder 4.54 two-GPU minutes; the learned target router additionally takes 0.944 CPU seconds. These are repeated observations, not confidence intervals.}
+\begin{tabular}{llrrrr}
+\toprule
+Target selection & Repeat & Native tok/s & Mapper tok/s & $\times$ native & p95 s: native / mapper\\\midrule
+Explicit ID & 0 & 1273.98 & 1678.61 & 1.3176 & 63.98 / 46.27\\
+Explicit ID & 1 & 1273.32 & 1691.96 & 1.3288 & 64.94 / 46.69\\
+Learned & 0 & 1280.52 & 1691.87 & 1.3212 & 63.83 / 45.91\\
+Learned & 1 & 1285.61 & 1702.59 & 1.3243 & 64.43 / 46.39\\\bottomrule
+\end{tabular}\label{tab:servinghistory}
+\end{table}
+
+Explicit selection raises pooled $\tau$ from 5.8553 to 7.6782; learned selection raises it from 5.8560 to 7.6798. All 3,072 timed outputs and finish reasons match AR references for the actually selected target, including the one source-domain misroute. Loading and JIT warmup are excluded from steady timing and retained separately. Fresh concurrent AR controls and a pooled-mapper comparison are reported below. TTFT, TPOT, allocator observations, accepted/proposed fractions and full 15-position survival are included in the deployment appendix.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/serving.pdf}
+\caption{The final matched-bank deployment. Each marker is one paired repetition at twelve clients. Both target-selection policies retain the mapper gain with one shared draft body. Within each pair, targets and generated outputs are identical. Between explicit and learned policies, one selected target differs; their throughputs are not a pure router-overhead comparison. Training costs are in Table~\ref{tab:matchedhistory}.}
+\label{fig:serving}
+\end{figure}
+
+\paragraph{The workload is balanced by requests, not computation.}
+The pool contains 128 unique requests from each domain, with their existing output caps and stopping behavior. The aggregate throughput is a property of this workload, concurrency and length distribution; it need not equal the arithmetic mean of standalone gains. Under contention, the explicit-policy per-domain ratios of summed request latencies are 1.2519--1.2625 for Math, 1.3369--1.3422 for KiCad and 1.0632--1.0713 for NanoCoder. These are latency ratios, not additive throughputs or per-domain acceptance estimates. They retain the weaker coding benefit even within the useful aggregate result.
+
+For baseline fractions $f_d$ of serial work, Amdahl's additive-work estimate is $S=(\sum_d f_d/s_d)^{-1}$. Concurrent batching and drain violate an exact decomposition, and token fractions cannot replace time fractions. At the application level, if LLM serving occupies fraction $f$ of elapsed time, $S_{\mathrm{app}}=[(1-f)+f/S_{\mathrm{LLM}}]^{-1}$; a $1.32\times$ service gain becomes only $1.138\times$ at $f=0.5$. This calculation is illustrative, not a measured end-to-end application result.
+
+\paragraph{Automatic target selection is a separate, inexpensive decision.}
+A prompt-only TF-IDF multinomial classifier fits 12,288 user requests, 4,096/domain, and chooses one target LoRA and its corresponding mapper for the entire response. No target weights are mixed and no token-level target router is trained. Held-out source-domain accuracy is 383/384 (99.740\%): Math 128/128, KiCad 128/128, NanoCoder 127/128. The lone mismatch is a factual question about Scottish islands in the coding-source test pool, assigned to Math. Source membership is not a quality-optimal expert label; this example makes that distinction concrete. The classifier has no abstention or open-set guarantee. Its 48 fitting iterations take 0.944 CPU seconds. Routing, rendering and streaming overhead are included in Table~\ref{tab:servinghistory}. The automatic policy preserves the measured mapper speedup relative to its own matching native policy; it does not establish free quality-aware routing.
+
+\paragraph{Preparation cost remains separate from fit cost.}
+The final three mapper fits total 18.88 wall minutes on two GPUs, or 0.629 fitting GPU-hours. Dense features and target continuations are reused, so these figures are marginal fitting costs, not total adaptation cost. In the original KiCad collection, preparation including generation, capture, fitting and validation amortizes after approximately 1,937 comparable requests for rank 56 under that study's single-request timings. That earlier preparation calculation is not a measured break-even point for the current concurrent bank. Reused checkpoints, data and control measurements are not charged repeatedly. Small trainable parameter count also does not establish whole-server memory savings: the frozen draft still participates in training computation, and serving allocator snapshots include caches and workspaces.
+
+\paragraph{Connecting the historical controls to the final mappers.}
+The final AUF mean, residual, SVD and first-failure interventions now directly test both the separate bank and pooled mapper (Section~\ref{sec:mechanism}). Earlier feature-shift projections and calibrated-reader experiments remain specific to uniform-CE checkpoints. They are retained as complementary controls rather than attributed to AUF. The NanoCoder and subtitle results also show why spectral concentration alone is not a reliable prediction of live gain.
+
+\paragraph{A single pooled mapper nearly matches three separate corrections.}
+We fit one rank-56 fusion correction on the exact union of the three training cohorts, retaining 16,000 presentations per domain. Across two repetitions, explicit-ID throughput reaches $1.3123$--$1.3147\times$ native; learned selection reaches $1.3136$--$1.3188\times$. This is 98.94--99.60\% of the separate-bank throughput for explicit selection and 99.42--99.58\% for learned selection. Thus, these workloads do not establish a substantial benefit from target-specific draft corrections over a pooled interface. One folded correction offers a simpler deployment while the target still uses its request-selected LoRA. It removes draft-factor selection, not target routing. Acceptance length is 7.6170/7.6188 (explicit/learned), versus 7.6782/7.6798 for the separate bank.
+
+\paragraph{Fresh AR controls and the scope of the speed claim.}
+The identical twelve-client workloads yield 194.40--195.59 tokens/s with active target LoRAs and no drafter. The pooled mapper reaches $8.5565$--$8.6687\times$ this AR throughput; inherited native DFlash reaches $6.5200$--$6.5729\times$. These large ratios are specific to this long-output workload and configured stack: synchronous scheduling, Torch compilation disabled, full CUDA graphs requested, and batch-invariant target computation. They are not comparisons against the fastest independently tuned AR server. All four retained AR passes have zero detected JIT events, and all 3,072 new pooled/AR outputs and finish reasons match their selected-target references. Appendix~\ref{app:pooled} preserves every repeat and the timing audit. Native/separate controls are inherited, so their ratios to fresh AR are cross-trial comparisons.
+
+\paragraph{Minutes of fitting, with a simpler deployment option.}
+The separate bank requires 3.83, 10.51 and 4.54 two-GPU fitting minutes (18.88 combined, approximately 0.629 GPU-hours) and supports roughly 32\% more throughput than native DFlash. This is a practical marginal adaptation cost when target rollouts and features already exist. Pooled fitting costs 27.12 minutes on two GPUs (0.904 GPU-hours), so its advantage here is deployment simplicity rather than cheaper optimization. Neither number includes generation, capture or evaluation; no speedup over full-drafter training is claimed without such a training baseline. A deployment-cost argument should distinguish this measured fitting investment from total preparation and from savings at a particular production request volume.

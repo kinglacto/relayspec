@@ -1,0 +1,27 @@
+{
+  "previous_jobs": [
+    "28332",
+    "28333",
+    "28334",
+    "28335"
+  ],
+  "preserved_rows": {
+    "ar_part0": 24,
+    "ar_part1": 23,
+    "native": 92,
+    "mapped": 93
+  },
+  "missing_rows": {
+    "ar_part0": 40,
+    "ar_part1": 41,
+    "native": 36,
+    "mapped": 35
+  },
+  "protocol": "Same corrected runtime and128 GSM8K prompts;2048-token cap; LoRA enabled; no thinking. Resume matching saved prefixes only.",
+  "validation": "Actual partial files pass ownership/order checks; wrong cap rejected; llm/request/inputs AST identical to benchmark_safe_r1. Existing eight-prompt twice numeric gate remains applicable.",
+  "source_sha256": {
+    "benchmark_safe_r2.py": "43747533d1c460d83e764f99e00ee745334ff54aca76f97070e55f9bdadd2319",
+    "resume_state.py": "cb4584cc2da26d8fa8b8c9ac7655a7d030de941b8ed09247fb8d7628e9f913c2",
+    "run_safe_resume.py": "d0583c10e08c6900b86b725418aa128b2d87379314f3e10ee80475de87fc82b0"
+  }
+}

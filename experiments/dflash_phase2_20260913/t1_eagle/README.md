@@ -1,0 +1,13 @@
+# Required T1 EAGLE-3 baseline
+
+Target: the same pinned base Qwen3-8B as T1, with **no target LoRA**. Draft: the existing AngelSlim/Qwen3-8B_eagle3 revision9629dfce7a4a10564dd48d3e5485c3976095653c. This is a released target-compatible external baseline, not a transferred or newly trained EAGLE mapper.
+
+`evaluate.py` reuses the pinned `dflash_ready_20260913/compat/EAGLE` EaModel generator and its documented Qwen3 head-dimension compatibility patch. Tree settings60/7/10, greedy, saved nonthinking prompt IDs, synchronized single-request timing including prefill. The EAGLE environment and exact Torch/Transformers versions are recorded in outputs. Do not imply its custom KV target implementation is identical to the DFlash Transformers target implementation.
+
+Upstream's stopping test is `new_token > max_new_tokens`, performed after accepting a whole tree branch. Therefore raw output can exceed the requested cap, and can include a tail after EOS. The reporting harness retains raw IDs and reports the response prefix ending at first EOS or the requested2048 tokens; **all upstream computation remains timed**, including tail work. This is conservative for EAGLE, not a modification of its verifier. `output_contract.py` has explicit EOS/empty/cap checks. `diagnose.py` records chosen-branch target logits and AR logits for each first content divergence. Functional64-token gates are separate from full128-prompt task measurements.
+
+`serve.py` and `server.py` retain the phase2 closed-loop vLLM HTTP contract, using the native `eagle3` method with3 speculative tokens. Clients1/4/8/16/32 use exactly the same512-request four-task mix, target precision and caps as other P5 rows. Warmup is excluded, canonical scheduler acceptance counters are retained, and timed JIT makes a result ineligible as a headline measurement. The old invariant profile is not used here.
+
+`readiness.json` separately releases standalone and serving after their own evidence is reviewed. Existing LoRA-target results are not reused as base-target performance measurements. No fitting is required; external draft pretraining cost is unknown, while our adaptation training cost is zero.
+
+Development audit: all eight cases were inspected. Three agree through the comparison prefix; five first differences have measured target-logit ties in one execution, with at most0.25 change in the compared-token margin. Each emitted token is the argmax of its actual target execution. `results/node08/t1_eagle/validation/diagnosis.json` retains raw tokens and top logits; `audit.json` records each finding. This establishes the cause of the observed numerical differences, not bitwise equality. Both runtime gates are released.

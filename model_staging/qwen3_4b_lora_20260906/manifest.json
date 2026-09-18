@@ -1,0 +1,206 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "our_base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "downloaded_utc": "2026-09-06T10:29:17.689222+00:00",
+  "adapters": [
+    {
+      "name": "translation",
+      "repo": "Neobe/dhivehi-en-qwen3-4b-lora-paragraph",
+      "revision": "09889ee9e7750a11afe2b764ffd7378d38fc5390",
+      "rank": 16,
+      "alpha": 32,
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 5114,
+          "sha256": "2e92a6a8f2c375cc44e6289bd946a6294e5c53536762e36919a3d5d34e222fd3",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_config.json",
+          "bytes": 1092,
+          "sha256": "fece673f3cc7543f097f298303439bdfbb22184c8250a68294a24e3e4b4be052",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_model.safetensors",
+          "bytes": 132187888,
+          "sha256": "806c396ba69a0e2ec7be550705ce7f48ae284a43249d081f6635f5a33c1e465f",
+          "upstream_lfs_sha256": "806c396ba69a0e2ec7be550705ce7f48ae284a43249d081f6635f5a33c1e465f"
+        },
+        {
+          "file": "added_tokens.json",
+          "bytes": 707,
+          "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "chat_template.jinja",
+          "bytes": 4168,
+          "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 613,
+          "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "upstream_lfs_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 5404,
+          "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "upstream_lfs_sha256": null
+        }
+      ],
+      "total_bytes": 148076326,
+      "structural_checks_passed": true,
+      "task_quality_verified": false,
+      "base_revision_declared_by_author": null
+    },
+    {
+      "name": "creative_writing",
+      "repo": "TanXS/Qwen3-4B-LoRA-ZH-WebNovelty-v0.0",
+      "revision": "b55efbbb1fb5fb5de475e2ec16d27cd565029e49",
+      "rank": 16,
+      "alpha": 8,
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 4417,
+          "sha256": "55a385a4ff039ba71e45c73f021e020430173311e57255faffe2462450cc7629",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_config.json",
+          "bytes": 949,
+          "sha256": "b6a241a590472da71bbf2f9f0b4d0d6472c5245a62a5aff4ad8ea7af48c6c385",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_model.safetensors",
+          "bytes": 132187888,
+          "sha256": "47da19a1def8d6a60d55ad218d60c0a2b2017eb90cd58dfe97b6867e174922a5",
+          "upstream_lfs_sha256": "47da19a1def8d6a60d55ad218d60c0a2b2017eb90cd58dfe97b6867e174922a5"
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 613,
+          "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "upstream_lfs_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 9708,
+          "sha256": "0199d0b8e2e5509e4439d30e924c17b715d80f0e9d63710ae41ab4a9e4bcc1c9",
+          "upstream_lfs_sha256": null
+        }
+      ],
+      "total_bytes": 143626229,
+      "structural_checks_passed": true,
+      "task_quality_verified": false,
+      "base_revision_declared_by_author": null
+    },
+    {
+      "name": "function_calling",
+      "repo": "minpeter/LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-02",
+      "revision": "425e2952ba33765726850153fd636369b374e046",
+      "rank": 16,
+      "alpha": 32,
+      "files": [
+        {
+          "file": "README.md",
+          "bytes": 3912,
+          "sha256": "5a51618249d0fffbb8868dbb9ebb10a2cd5d7386e27e2835d3fcfac47e83346a",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_config.json",
+          "bytes": 827,
+          "sha256": "4dc7d8a2e3fe0b7b275410d2ccdd3a8e2915abb05d74083aacd93f92ed401ca1",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "adapter_model.safetensors",
+          "bytes": 103866632,
+          "sha256": "e9c586d049305526dc843ec085a997c5e83e9db465a294f9d901b7e388dce98c",
+          "upstream_lfs_sha256": "e9c586d049305526dc843ec085a997c5e83e9db465a294f9d901b7e388dce98c"
+        },
+        {
+          "file": "added_tokens.json",
+          "bytes": 707,
+          "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "config.json",
+          "bytes": 1226,
+          "sha256": "c3148283e5597c07f00ed579ea26e306d4570b1e8b0a3342b6d474155f5aeb83",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "merges.txt",
+          "bytes": 1671853,
+          "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "special_tokens_map.json",
+          "bytes": 613,
+          "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "tokenizer.json",
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "upstream_lfs_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        {
+          "file": "tokenizer_config.json",
+          "bytes": 11149,
+          "sha256": "d7f0c6953459bebcff04da32f3f5c6e7afe5bd9d4a384f7b2d179adc0487f697",
+          "upstream_lfs_sha256": null
+        },
+        {
+          "file": "vocab.json",
+          "bytes": 2776833,
+          "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+          "upstream_lfs_sha256": null
+        }
+      ],
+      "total_bytes": 119756406,
+      "structural_checks_passed": true,
+      "task_quality_verified": false,
+      "base_revision_declared_by_author": null
+    }
+  ],
+  "total_upstream_bytes": 411458961,
+  "base_commit_caveat": "Authors declare correct base repository but do not pin its training commit; structural compatibility is verified, exact training commit is not.",
+  "scope": "acquisition only; no GPU inference, training, or task quality conclusions",
+  "complete": true
+}

@@ -1,0 +1,38 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrlrrrrl}
+\caption{Qwen3-4b serving: primary per-request throughput. Fit times are per-domain minutes, not one pooled fitting cost. Explicit capacity32 except the4B12-client reference (capacity12); router capacity12.}\\
+\toprule
+Routing & Clients & Method & Mean TPS & Gain (\%) & $\times$ AR & $\tau$ & Fit min/domain \\ \midrule
+\endfirsthead
+\toprule
+Routing & Clients & Method & Mean TPS & Gain (\%) & $\times$ AR & $\tau$ & Fit min/domain \\ \midrule
+\endhead
+learned & 12 & AR & 43.80 & -68.81 & 1.000 &  & 0 \\
+learned & 12 & EAGLE-3 & 78.71 & -43.96 & 1.797 & 2.561 & 0 \\
+learned & 12 & Five W & 201.98 & 43.82 & 4.611 & 10.459 & 2.66/5.32/2.76 \\
+learned & 12 & DFlash & 140.44 & 0.00 & 3.206 & 5.827 & 0 \\
+oracle & 1 & AR & 64.39 & -76.17 & 1.000 &  & 0 \\
+oracle & 1 & EAGLE-3 & 135.14 & -49.99 & 2.099 & 2.542 & 0 \\
+oracle & 1 & Five W & 390.71 & 44.60 & 6.067 & 10.463 & 2.66/5.32/2.76 \\
+oracle & 1 & DFlash & 270.21 & 0.00 & 4.196 & 5.784 & 0 \\
+oracle & 4 & AR & 55.44 & -71.24 & 1.000 &  & 0 \\
+oracle & 4 & EAGLE-3 & 111.32 & -42.25 & 2.008 & 2.539 & 0 \\
+oracle & 4 & Five W & 283.22 & 46.93 & 5.109 & 10.507 & 2.66/5.32/2.76 \\
+oracle & 4 & DFlash & 192.75 & 0.00 & 3.477 & 5.793 & 0 \\
+oracle & 8 & AR & 49.44 & -71.23 & 1.000 &  & 0 \\
+oracle & 8 & EAGLE-3 & 92.52 & -46.16 & 1.871 & 2.545 & 0 \\
+oracle & 8 & Five W & 246.99 & 43.75 & 4.996 & 10.464 & 2.66/5.32/2.76 \\
+oracle & 8 & DFlash & 171.82 & 0.00 & 3.476 & 5.906 & 0 \\
+oracle & 12 & AR & 43.81 & -68.48 & 1.000 &  & 0 \\
+oracle & 12 & EAGLE-3 & 78.53 & -43.50 & 1.793 & 2.563 & 0 \\
+oracle & 12 & Five W & 202.42 & 45.64 & 4.621 & 10.497 & 2.66/5.32/2.76 \\
+oracle & 12 & DFlash & 138.99 & 0.00 & 3.173 & 5.868 & 0 \\
+oracle & 16 & AR & 40.91 & -67.18 & 1.000 &  & 0 \\
+oracle & 16 & EAGLE-3 & 73.87 & -40.75 & 1.806 & 2.534 & 0 \\
+oracle & 16 & Five W & 175.93 & 41.12 & 4.300 & 10.496 & 2.66/5.32/2.76 \\
+oracle & 16 & DFlash & 124.67 & 0.00 & 3.047 & 5.832 & 0 \\
+oracle & 32 & AR & 31.01 & -58.78 & 1.000 &  & 0 \\
+oracle & 32 & EAGLE-3 & 58.31 & -22.48 & 1.880 & 2.547 & 0 \\
+oracle & 32 & Five W & 108.14 & 43.77 & 3.488 & 10.576 & 2.66/5.32/2.76 \\
+oracle & 32 & DFlash & 75.22 & 0.00 & 2.426 & 5.790 & 0 \\
+\bottomrule\end{longtable}\endgroup

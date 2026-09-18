@@ -1,0 +1,72 @@
+{
+  "status": "launched_after_gpu_preflight",
+  "domains": [
+    "math",
+    "kicad",
+    "nanocoder"
+  ],
+  "target": "Qwen3-4B with existing domain LoRA active",
+  "mlp": {
+    "layers": 5,
+    "width": 2560,
+    "bottleneck": 256,
+    "initialization": "identity W / Xavier A / zero B",
+    "loss": "AUF32",
+    "examples": 4096,
+    "epochs": 1,
+    "lr": 0.0001
+  },
+  "eagle": {
+    "layers": 3,
+    "width": 2560,
+    "initialization": "identity",
+    "loss": "normalized layer + frozen normalized context MSE",
+    "token_coverage": 1.0,
+    "examples": 4096,
+    "epochs": 1,
+    "lr": 0.0001,
+    "feature_indices": [
+      2,
+      18,
+      33
+    ]
+  },
+  "source_sha256": {
+    "experiments/dflash_auf32_20260912/train.py": "43b30e1459784568655a22ed0a90749c06fc7c3a9b6245f34e01adc600c16263",
+    "experiments/dflash_auf32_20260912/model.py": "05c2ff574730fda16f1d562dd870820623078022766350daf42229f41d1f0565",
+    "experiments/dflash_auf32_20260912/objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "experiments/dflash_auf32_20260912/common.py": "7ab8b573c70006aa126e5b4e792fddd529ed1c54527301ce5765d1c8b6c35a09",
+    "experiments/dflash_extensions_20260916/modules.py": "4d6770de116eedcf722747102b8b373e4c810eccde8ab485ab02a221f99fc18e",
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/model/ea_model.py": "f834fc37d350b9109ad91ac27a29eb2be59153dc0aac48ab753c6e43aa91d506",
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/model/modeling_qwen3_kv.py": "a3cc5ce2f78239da5d26c0dc19a5a6293a1ba330f0e43675fc857bb6a7957a46"
+  },
+  "chains": {
+    "math": {
+      "mlp_fit": "34606",
+      "eagle_capture": "34607",
+      "mlp_eval": "34608",
+      "eagle_fit": "34609",
+      "eagle_eval": "34610"
+    },
+    "kicad": {
+      "mlp_fit": "34600",
+      "eagle_capture": "34601",
+      "mlp_eval": "34602",
+      "eagle_fit": "34603",
+      "eagle_eval": "34604"
+    },
+    "nanocoder": {
+      "mlp_fit": "34611",
+      "eagle_capture": "34612",
+      "mlp_eval": "34613",
+      "eagle_fit": "34614",
+      "eagle_eval": "34615"
+    }
+  },
+  "preflight_jobs": {
+    "math": "34599",
+    "kicad": "34597",
+    "nanocoder": "34605"
+  },
+  "preflight": "All three end-to-end gates passed; short/long cases and NanoCoder EOS case manually reviewed against saved same-engine controls."
+}

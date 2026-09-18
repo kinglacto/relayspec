@@ -1,0 +1,19 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.190cm}>{\raggedright\arraybackslash}p{1.595cm}>{\raggedright\arraybackslash}p{1.595cm}>{\raggedright\arraybackslash}p{1.595cm}>{\raggedright\arraybackslash}p{1.595cm}>{\raggedright\arraybackslash}p{1.595cm}>{\raggedright\arraybackslash}p{1.595cm}@{}}
+\caption{First check: is the MSE advantage real in decoding?}\\
+\toprule Task & Recipe & Mean TPS & Pooled TPS & \ensuremath{\times} native & Latency reduction & $\tau$ \\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Task & Recipe & Mean TPS & Pooled TPS & \ensuremath{\times} native & Latency reduction & $\tau$ \\\midrule\endhead
+\bottomrule\endfoot
+math & MSE & 219.48 & 216.72 & 0.9986\ensuremath{\times} & +0.32\% & 7.9776 \\
+math & Decay CE & 194.69 & 187.71 & 0.8858\ensuremath{\times} & -15.09\% & 6.9474 \\
+math & AUF & 194.22 & 186.76 & 0.8837\ensuremath{\times} & -15.67\% & 6.8923 \\
+gsm & MSE & 173.55 & 170.79 & 0.9753\ensuremath{\times} & -1.80\% & 6.2568 \\
+gsm & Decay CE & 163.47 & 158.50 & 0.9187\ensuremath{\times} & -9.70\% & 5.6926 \\
+gsm & AUF & 162.05 & 157.39 & 0.9107\ensuremath{\times} & -10.46\% & 5.6773 \\
+code & MSE & 126.18 & 124.01 & 0.8322\ensuremath{\times} & -16.54\% & 4.6912 \\
+code & Decay CE & 61.56 & 64.80 & 0.4060\ensuremath{\times} & -123.03\% & 2.4489 \\
+code & AUF & 58.37 & 61.90 & 0.3850\ensuremath{\times} & -133.47\% & 2.3456 \\
+chat & MSE & 79.49 & 76.54 & 0.8882\ensuremath{\times} & -14.51\% & 2.8125 \\
+chat & Decay CE & 51.31 & 49.11 & 0.5733\ensuremath{\times} & -78.46\% & 1.8115 \\
+chat & AUF & 49.93 & 47.84 & 0.5578\ensuremath{\times} & -83.19\% & 1.7667 \\
+\end{longtable}\endgroup

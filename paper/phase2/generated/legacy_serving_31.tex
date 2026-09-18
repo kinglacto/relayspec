@@ -1,0 +1,22 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.577cm}>{\raggedright\arraybackslash}p{1.577cm}>{\raggedright\arraybackslash}p{1.577cm}>{\raggedright\arraybackslash}p{1.577cm}>{\raggedright\arraybackslash}p{1.577cm}>{\raggedright\arraybackslash}p{1.577cm}>{\raggedright\arraybackslash}p{1.577cm}@{}}
+\caption{Earlier serving profile: T1 vLLM concurrent serving --- selected 16k / 25\% mapper. Not pooled with optimized measurements.}\\
+\toprule Dataset & Clients & Native tok/s & Mapped tok/s & Mapped / native & Native $\tau$ & Mapped $\tau$\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Dataset & Clients & Native tok/s & Mapped tok/s & Mapped / native & Native $\tau$ & Mapped $\tau$\\\midrule\endhead
+\bottomrule\endfoot
+math & 1 & 184.17 & 189.84 & 1.0308\ensuremath{\times} & 8.0856 & 7.9319\\
+math & 8 & 1489.24 & 1552.06 & 1.0422\ensuremath{\times} & 8.0856 & 7.9319\\
+math & 16 & 2221.08 & 2325.92 & 1.0472\ensuremath{\times} & 8.0856 & 7.9319\\
+math & 32 & 2533.49 & 2716.26 & 1.0721\ensuremath{\times} & 8.0856 & 7.9319\\
+gsm & 1 & 144.40 & 148.03 & 1.0251\ensuremath{\times} & 6.4725 & 6.2847\\
+gsm & 8 & 1143.84 & 1170.43 & 1.0232\ensuremath{\times} & 6.4725 & 6.2847\\
+gsm & 16 & 1839.15 & 1904.40 & 1.0355\ensuremath{\times} & 6.4725 & 6.2847\\
+gsm & 32 & 2220.14 & 2337.06 & 1.0527\ensuremath{\times} & 6.4725 & 6.2847\\
+code & 1 & 131.26 & 117.00 & 0.8913\ensuremath{\times} & 5.8005 & 4.8945\\
+code & 8 & 1037.92 & 924.55 & 0.8908\ensuremath{\times} & 5.8005 & 4.8945\\
+code & 16 & 1559.34 & 1394.86 & 0.8945\ensuremath{\times} & 5.8005 & 4.8945\\
+code & 32 & 1851.73 & 1653.06 & 0.8927\ensuremath{\times} & 5.8005 & 4.8945\\
+chat & 1 & 76.17 & 69.90 & 0.9177\ensuremath{\times} & 3.3027 & 2.8734\\
+chat & 8 & 651.22 & 601.48 & 0.9236\ensuremath{\times} & 3.3027 & 2.8734\\
+chat & 16 & 1023.80 & 961.20 & 0.9389\ensuremath{\times} & 3.3027 & 2.8734\\
+chat & 32 & 1149.97 & 1103.12 & 0.9593\ensuremath{\times} & 3.3027 & 2.8734\\\end{longtable}\endgroup

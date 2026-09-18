@@ -1,0 +1,579 @@
+Preprint
+
+
+
+
+O NE D RAFTER , M ANY L O RA S : A DAPTING THE
+C ONDITIONING I NTERFACE
+
+                                             A BSTRACT
+
+           Serving specialized language models with target LoRA adapters shares most target
+           weights, but leaves a second adaptation problem: how should a pretrained specu-
+           lative drafter follow those targets? We investigate whether adaptation can be con-
+           ﬁned to the drafter’s conditioning interface. A low-rank residual on DFlash’s exist-
+           ing feature-fusion layer changes its proposals while keeping its transformer body
+           frozen. Using the established accept-until-fail objective, 4,096 target-generated
+           training examples per domain and the same ﬁtting recipe, this mapper improves
+           standalone speed over native DFlash by 1.259× on GSM8K, 1.339× on KiCad
+           and 1.059× on NanoCoder. Fits take 3.83–10.51 minutes on two GPUs with
+           cached features. In twelve-client multi-LoRA serving, separate mappers improve
+           throughput by 1.318–1.329×; one pooled mapper retains 98.94–99.60% of their
+           throughput. All 6,144 timed serving outputs match their selected targets’ refer-
+           ences. Causal interventions on the ﬁnal mappers identify a substantial steering
+           component and a useful input-dependent residual: a training-derived constant pre-
+           serves 59–85% of incremental ﬁxed-preﬁx acceptance gain, but cannot replace
+           the complete correction. Together, the results support sharing a pretrained draft
+           body through a trainable conditioning interface, while identifying the limits of
+           constant steering, low-rank compression and ordinary prediction loss as proxies
+           for decoding speed.
+
+
+
+1   I NTRODUCTION
+
+A deployment may serve several specialized versions of one language model: a mathematical as-
+sistant, a circuit-design assistant and a programming assistant, each selected by a target LoRA.
+Multi-LoRA serving avoids a separate copy of the target’s base weights for every specialization.
+Speculative decoding introduces another model into this system. A pretrained drafter can propose
+several tokens cheaply, but its value depends on how many the selected target accepts. The practical
+question is therefore not only how to share target weights, but how much of the drafter must be
+specialized along with them.
+One approach adapts the draft transformer itself. This offers ﬂexibility, but places target-dependent
+parameters throughout its computation. Feature-conditioned drafters suggest a more localized al-
+ternative. DFlash receives intermediate target states through a learned fusion layer before its draft
+blocks (Chen et al., 2026). Those states already contain information about the selected target and the
+current preﬁx. If a frozen draft body can use that information more effectively after a small transfor-
+mation, specialization need not be distributed throughout its layers. The transformation could also
+remain shared across targets if their useful conditioning directions are compatible.
+We study this hypothesis by adapting only the existing feature-fusion interface. For ﬁve concatenated
+target states h, we add a low-rank correction BAh to the native fusion output. The target, vocabulary
+interface, normalization and draft transformer remain frozen. Supervision comes from the actual
+adapted target’s continuations; gradients pass through the frozen drafter to train the mapper. This
+is functional adaptation of draft proposals. It neither changes the target’s answers nor requires the
+correction to reconstruct the base target’s representations.
+Three questions determine whether this is useful. First, does the small interface improve live decod-
+ing enough to justify ﬁtting it? Second, can one draft body and its corrections operate under real
+heterogeneous request batching, and is a separate correction per target necessary? Third, what does
+the learned correction change that makes the target accept longer proposal preﬁxes? Answering
+the third question requires more than a low training loss or a concentrated weight spectrum: only
+predictions before the ﬁrst rejection contribute to a speculative decoding step.
+
+
+                                                    1
+Preprint
+
+
+
+
+Our experiments connect these questions. A common rank-56 mapper trained with the published
+accept-until-fail (AUF) rule (Yang & Li, 2026) improves native-DFlash speed by 25.9%, 33.9% and
+5.9% on three specialized targets. The method adapts 860,160 parameters and ﬁts in minutes when
+target trajectories and features are cached. An actual vLLM deployment shares the target base and
+draft body across twelve clients. Both request-selected mapper banks and a single pooled mapper
+retain useful throughput improvements. The pooled result is particularly informative: near-parity
+with separate mappers supports sharing the conditioning transformation itself, rather than requiring
+a draft expert for every target.
+Interventions then explain part of this behavior. On the ﬁnal AUF checkpoints, the learned correction
+is dominated in energy by a mean component, but the mean does not preserve all acceptance beneﬁt.
+Removing it leaves a useful residual; reversing or randomizing correction directions destroys the
+gain. Moreover, a pooled matrix produces different mean corrections on different domains, and its
+leading two singular directions are less sufﬁcient than those of the individual ﬁts. The evidence
+favors steering plus conditional correction, rather than universal rank-two sufﬁciency or simple
+undoing of a target LoRA.
+The paper contributes a localized adaptation strategy, a measured shared-serving realization, and
+controlled evidence about its mechanism and limits. LoRA and AUF are established tools used to
+test this strategy. Earlier architecture, data-scaling and objective controls are retained to show where
+it fails: body adaptation can be stronger under some recipes, and substantial NanoCoder training
+expansion produces modest additional speed. The claim is that a frozen draft body has a useful,
+shareable adaptation interface, not that interface adaptation dominates every alternative.
+
+
+2     P ROBLEM AND METHOD
+
+2.1   S PECIALIZE PROPOSALS WHILE KEEPING VERIFICATION FIXED
+
+Let Te be the base target with specialization e active, and let Dϕ be the pretrained draft transformer.
+A speculative step proposes a block that Te veriﬁes from left to right (Leviathan et al., 2022; Chen
+et al., 2023a). Our experiments use greedy decoding. The veriﬁer commits the longest matching
+proposal preﬁx and its veriﬁer token; adapting the proposer does not change the intended target
+sequence. We test that numerical contract by comparing output token IDs and ﬁnish reasons against
+the same selected target’s reference.
+The optimization target is inference efﬁciency, not task accuracy. We compare three deployment
+choices: the native drafter, a shared body with target-selected interface corrections, and a shared
+body with one pooled interface correction. The target LoRA remains active in every principal LoRA
+comparison. No vocabulary bridge is needed: the targets and draft use the same token IDs, and the
+tested target adapters leave embedding and head weights unchanged.
+
+2.2   A RESIDUAL MAPPER AT THE EXISTING FUSION LAYER
+                                                                     (1)       (5)
+At position t, concatenate ﬁve selected target-layer states, ht = [ht ; . . . ; ht ] ∈ R5d . The native
+fusion is F0 ∈ Rd×5d and its frozen normalization is N0 . We replace its context input by
+                                     α        
+                   zt = N0 F0 ht + BAht ,              A ∈ Rr×5d , B ∈ Rd×r .                       (1)
+                                      r
+For Qwen3-4B, d = 2560 and the ﬁnal recipe uses r = α = 56, so the scale is one and 6dr =
+860,160 parameters train. Initialize A randomly and B = 0: the initial model is the native drafter.
+Only A, B receive updates. The target, F0 , normalization, draft blocks, embedding and head remain
+frozen. Gradients still propagate through the frozen blocks, so a small parameter count is not a
+proportional reduction in ﬁtting compute.
+Why can this work without changing the body? The draft distribution is a function of both its weights
+and its conditioning, qϕ,A,B = Dϕ (z). Learning A, B changes z and hence the proposals even with
+ϕ ﬁxed. Token supervision can teach this interface to expose useful information to the body; there
+is no requirement that BAh equal a base-versus-adapted feature difference. Whether the interface
+has enough capacity is an empirical question addressed by the architecture and domain controls.
+
+
+                                                   2
+Preprint
+
+
+
+
+                    5 layer states                                                 draft block
+
+
+      Selected target            Native fusion + BAh            Frozen draft                      Selected target
+       base + LoRA              then frozen RMSNorm             transformer                      verifies proposals
+
+
+
+                                     Train A, B only                                             Keep target outputs
+
+                                                          AUF gradient through frozen body
+
+  Serving: select a mapper per target, or share one pooled mapper across all targets.
+
+
+
+
+Figure 1: Interface adaptation. The selected target supplies features and remains the veriﬁer. Only
+the fusion residual is ﬁtted; gradients traverse the frozen draft body. Deployment can select one
+residual per request or use one pooled residual for every target.
+
+
+2.3     T RAINING ON THE DEPLOYED BLOCK CONTRACT WITH AUF
+
+We ﬁrst generate and persist greedy continuations from Te , then replay the exact token IDs through
+the same target to cache its ﬁve-layer states in BF16. For response anchor a, a training block contains
+clean token xa followed by ﬁfteen masks. It sees target context strictly before a; attention within
+the draft block is bidirectional, and different blocks are isolated. Slot j predicts xa+j , not a causal
+next-token label on an unmasked stream. Eight distinct eligible anchors are sampled per example
+presentation.
+Let mbj ∈ {0, 1} identify valid response labels in block b, and ℓbj = − log qbj (xab +j ). Uniform
+block CE gives                               P
+                                                 b,j mbj ℓbj
+                                     LCE = P                 .                                  (2)
+                                                   b,j mbj
+A later-slot improvement can lower this loss even when an earlier error prevents that slot from being
+accepted. We therefore use Spec-AUF’s published ﬁrst-failure support rule (Yang & Li, 2026) for
+the ﬁnal mapper:
+                                                                                    
+                                  Y                                               
+                wbj = stopgrad        1 − mbi + mbi 1[arg max qbi (v) = xab +i ]  ,              (3)
+                                                                           v
+                                            i<j
+                              P
+                                       mbj wbj ℓbj
+                 LAUF = P
+                        b,j
+                                                     .                                                                 (4)
+                                     b,j mbj wbj
+
+The ﬁrst failed prediction contributes loss; subsequent slots do not. Clean anchors, prompts and
+padding are excluded. This is an established objective applied to a frozen-body mapper, using our
+implementation of its formula atop pinned SpecForge modules. It adds no veriﬁer rollout during
+ﬁtting and changes no inference rule. Section 6 tests its effect against uniform CE.
+The ﬁnal individual ﬁts use 4,096 unique examples per domain, a 4,096 response-token cap, and
+2,000 updates comprising 16,000 cumulative presentations. AdamW peaks at 10−4 , with 100
+warmup updates, cosine decay, zero weight decay and gradient clipping at one. Two GPUs, mi-
+crobatch two and two accumulation steps give batch eight. Four locally normalized microbatch
+losses are averaged equally. We use seed 42 and the ﬁnal checkpoint. Dense feature storage sup-
+ports context attention; it does not mean dense anchor supervision. Full prompts, pins, masking,
+normalization and earlier-study exceptions are in Appendices F–H.
+
+2.4     S EPARATE INTERFACES OR ONE POOLED INTERFACE
+
+For known target ID e, a bank uses z = N0 ((F0 +Be Ae )he ). Our vLLM integration associates each
+draft-context row with its request’s target ID and applies the corresponding residual with existing
+grouped adapter kernels. This avoids globally swapping a draft matrix while heterogeneous requests
+
+
+                                                          3
+Preprint
+
+
+
+
+Table 1: Final individual fusion mappers. The target LoRA is active for both native and mapped
+drafting. All ﬁts use AUF,4,096 unique examples, a4,096 training response cap and 16,000 presen-
+tations. Fit minutes use two GPUs and exclude trajectory generation, capture and evaluation.
+           Target       Native tok/s   Mapper tok/s    Speedup   τ : native / mapper   Fit min
+           GSM8K             121.85          153.44     1.2593        4.477 / 5.691      3.83
+           KiCad             159.37          213.37     1.3389        5.953 / 7.912     10.51
+           NanoCoder         139.34          147.55     1.0590        5.042 / 5.356      4.54
+
+
+
+are active. Rank56 is zero-padded to 64 for the serving kernels. The base target and draft body are
+shared.
+The pooled alternative ﬁts one (A, B) on the union of all three cohorts. Round-robin domain batches
+retain 16,000 presentations per domain, totaling 48,000 presentations and 6,000 updates. Each triplet
+uses the corresponding per-domain learning rate; shared optimizer moments are the intentional dif-
+ference from separate ﬁts. The pooled update folds into one BF16 fusion matrix for all requests. It
+removes draft-side adapter selection while preserving target-LoRA selection. A prompt classiﬁer
+can optionally select the target ﬁrst; it is a separate request-level decision, not a token-level target
+mixture.
+
+3     E XPERIMENTAL DESIGN
+
+The principal targets are Qwen3-4B with public GSM8K, KiCad netlist and NanoCoder LoRAs.
+Training uses target-generated trajectories on GSM8K, the publisher’s KiCad dataset, and CodeAl-
+paca respectively. Each standalone comparison uses 128 prompts held out from our ﬁtting. Targets
+use their released chat templates with thinking disabled, temperature zero, top-p one and top-k dis-
+abled. Evaluation caps are 2,048/8,192/2,048 for the three domains. These settings are held ﬁxed
+within each comparison.
+All principal inference measurements use L40S and vLLM. Standalone throughput divides gener-
+ated tokens by summed single-request wall time. Serving throughput divides all output tokens by
+the twelve-client workload makespan, including drain. Setup and warmup are outside timing, and
+retained passes are checked for new JIT events. We report native-DFlash-relative speed because it
+isolates the value of adaptation; conﬁgured AR controls are reported separately. Mean acceptance
+length is τ = 1 + accepted draft tokens/veriﬁcation iterations, including the veriﬁer-token conven-
+tion.
+We distinguish three sources of evidence: the ﬁnal matched AUF recipe and its deployment, interven-
+tions on those same ﬁtted mappers, and earlier uniform-CE architecture/scaling controls. Historical
+results retain their own controls and do not substitute for a matched AUF body comparison. Re-
+peated serving trials reverse condition order; paired-prompt intervals elsewhere measure prompt
+resampling rather than timing-repeat or training-seed uncertainty. All scientiﬁc tables, including
+weaker and negative outcomes, remain in the evidence appendix.
+
+4     D OES INTERFACE ADAPTATION DELIVER USEFUL ACCELERATION ?
+
+4.1   M ATCHED STANDALONE ADAPTATION
+
+Table 1 answers the ﬁrst question with one common architecture and optimization budget. The gain
+is substantial on GSM8K and KiCad and smaller on NanoCoder. The latter matters: specialization
+of the target alone does not imply a large opportunity for this mapper. Each ﬁt nevertheless improves
+acceptance while leaving the draft body unchanged.
+The three ﬁts total 18.88 two-GPU minutes, or 0.629 ﬁtting GPU-hours. This is the marginal cost
+of ﬁtting from reusable trajectories and features. It is a practical short-ﬁt result, not a measurement
+of total preparation or a demonstrated training-speed advantage over body adaptation. Increasing
+KiCad’s unique training pool to 15,366 gives 1.3358× native speed under that separate recipe, close
+to the repeated 4,096-example ﬁt, while requiring additional collection. NanoCoder’s larger dense
+
+
+                                                   4
+Preprint
+
+
+
+
+Table 2: Shared serving, two repetitions per policy. Separate-bank/native controls are paired; pooled
+ﬁts are evaluated on identical manifests in a subsequent paired pooled/AR study. Fit cost is reused
+across repetitions:18.88 two-GPU minutes for the separate bank and 27.12 for the pooled mapper;
+learned target selection adds 0.944 CPU ﬁtting seconds.
+                Target selection   Draft adaptation       Speed / native       τ    Fit min
+                Explicit ID        Separate bank          1.3176–1.3288    7.6782    18.88
+                Explicit ID        Pooled mapper          1.3123–1.3147    7.6170    27.12
+                Learned target     Separate bank          1.3212–1.3243    7.6798    18.88
+                Learned target     Pooled mapper          1.3136–1.3188    7.6188    27.12
+
+
+
+AUF continuation reaches 1.0718×, but costs 46.5 additional ﬁtting minutes. These comparisons
+motivate the compact common bank; their changed schedules and initialization prevent a causal
+scaling-law interpretation.
+
+4.2   S HARED MULTI -L O RA SERVING
+
+We next test the deployment, rather than extrapolate standalone gains. One engine serves 384 re-
+quests,128 from each domain, through twelve closed-loop clients. Explicit target IDs select the
+corresponding mapper; alternatively, a ﬁxed prompt classiﬁer selects the target and mapper once per
+request. The workload, prompt contracts and caps are unchanged across each paired comparison.
+A single pooled mapper retains 98.94–99.60% of separate-bank throughput. This directly tests
+whether each specialization needs its own draft correction: on these workloads, the extra separation
+has little measured throughput value. The pooled ﬁt takes 27.12 minutes rather than the separate
+ﬁts’ combined 18.88; its beneﬁt is a simpler draft deployment, not cheaper optimization. Individual
+mappers remain useful controls for diagnosing domain-dependent behavior.
+The frozen prompt classiﬁer reaches 383/384 source-domain accuracy, with per-domain counts
+128/128,128/128 and 127/128. It ﬁts in 0.944 CPU seconds and its execution is included in serv-
+ing time. These are source-domain labels, not ground truth about which expert gives the best answer.
+Each learned-policy output is checked against the selected target, including the one source-domain
+mismatch. Across the separate-bank and pooled/AR studies, all 6,144 timed outputs and ﬁnish rea-
+sons match their corresponding references. Detailed per-repeat throughput, latency, TTFT, TPOT,
+memory observations, acceptance survival and confusion counts are retained in Appendices I and K.
+Fresh AR measurements yield 194.40–195.59 tokens/s; the pooled mapper yields 1,671.89–1,695.52
+tokens/s, or 8.56–8.67× this conﬁgured AR stack. This secondary denominator uses synchronous
+scheduling, batch-invariant computation, compilation mode zero and requested full CUDA graphs.
+It is not an independently optimized AR server comparison. The primary result remains the roughly
+32% gain over native DFlash on the measured mixture. At the application level, an LLM-serving
+speedup s contributes [(1 − f ) + f /s]−1 when serving occupies fraction f of wall time; for s =
+1.32, f = 0.5, the application gain is 1.138×. This is an illustrative Amdahl calculation, not an
+application benchmark.
+
+5     W HY DOES A FROZEN BODY ACCEPT MORE TOKENS ?
+
+A spectral summary alone cannot answer this question: directions with little weight energy can still
+affect a rejection. We therefore intervene on the correction while holding the actual target-generated
+preﬁx, features, anchors and labels ﬁxed. The new study tests both the ﬁnal individual AUF mappers
+and the ﬁnal pooled mapper on 32 preﬁxes per domain, with up to eight ﬁxed anchors each. These
+are diagnostic ﬁxed-preﬁx measurements; they do not visit exactly the anchor distribution of live
+decoding.
+
+5.1   A STEERING COMPONENT PLUS A USEFUL RESIDUAL
+
+Write c(h) = BAh and calibrate µ = Etrain [c(h)] from response positions in 128 ﬁxed training
+examples per domain. Compare full c, constant µ, and centered c − µ before frozen RMSNorm. No
+
+
+                                                      5
+Preprint
+
+
+
+
+Table 3: Final-AUF causal interventions: mean consecutive matching draft slots on the same ﬁxed
+preﬁxes (no veriﬁer token). These are not live acceptance lengths or speedups. Constants use train-
+ing features only. All interventions inherit the listed two-GPU ﬁtting minutes; none is retrained.
+           Correction                   GSM8K        KiCad     NanoCoder         Parent ﬁt min
+           Native                         4.688       6.363          4.430                    —
+           Individual: full               5.430       8.469          5.184   3.83 / 10.51 / 4.54
+           Individual: training mean      5.320       8.016          4.871   3.83 / 10.51 / 4.54
+           Individual: centered           4.922       7.742          4.945   3.83 / 10.51 / 4.54
+           Individual: top two            5.465       8.188          5.199   3.83 / 10.51 / 4.54
+           Individual: remove top two     4.684       7.043          4.500   3.83 / 10.51 / 4.54
+           Pooled: full                   5.516       8.414          5.238         27.12 shared
+           Pooled: training mean          5.250       7.973          4.832         27.12 shared
+           Pooled: centered               5.035       7.680          4.723         27.12 shared
+           Pooled: top two                5.238       8.051          4.711         27.12 shared
+           Pooled: remove top two         5.117       7.234          4.934         27.12 shared
+
+
+evaluation feature is used to ﬁt the constant. The heldout descriptive mean-energy fraction is
+                                                    n∥c̄∥2
+                                        η = Pn                   .                                 (5)
+                                                  t=1 ∥c(ht )∥
+                                                               2
+
+For individual AUF ﬁts, η is 87.0%,91.3% and 86.3%. Despite this concentration, the training mean
+preserves only 85.3%,78.5% and 58.5% of the incremental ﬁxed-preﬁx draft-length gain, computed
+relative to native. A low-energy residual is therefore not necessarily unimportant for the decoding
+decision.
+The full individual mapper repairs the native ﬁrst failure, without breaking its earlier correct preﬁx,
+on 32.1%,53.1% and 31.2% of eligible failed blocks. It also causes earlier regressions on 9.4%,2.0%
+and 7.4% of all probe blocks. These denominators differ and are reported explicitly: usefulness
+depends on the net preﬁx-length change, not on counting corrected tokens alone. Signed random
+permutations preserve each correction norm but return draft length near or below native; reversing
+the correction is worse. Thus, improvement is directional rather than a consequence of adding
+arbitrary activation energy.
+A constant before normalization need not cause a constant change afterwards. For N (u) = g ⊙ u/ρ,
+ρ2 = ∥u∥2 /d + ϵ, the standard derivative gives
+                                                              
+                                             g         u(u⊤ c)
+                                JN (u)c = ⊙ c −                  .                            (6)
+                                             ρ           dρ2
+Even when c = µ, the normalized perturbation depends on u. Earlier uniform-CE radial/tangential
+interventions are consistent with this geometric explanation. They do not establish that normaliza-
+tion alone causes the gain, nor do we present this identity as new theory. Their live mean substi-
+tutions retain only 62%/71% of incremental speedup on Math/KiCad, supplying a separate runtime
+check that a useful constant is not an equivalent mapper (Appendix B).
+
+5.2   O NE POOLED MAP CAN PRODUCE DOMAIN - DEPENDENT CORRECTIONS
+
+The pooled map is identical for every target, but its inputs are not. Its mean corrections have cross-
+domain cosines 0.452 (Math/KiCad),0.683 (Math/NanoCoder) and 0.381 (KiCad/NanoCoder). One
+linear operator can therefore supply distinct steering directions without choosing a separate expert.
+The pooled full correction gives ﬁxed-preﬁx draft lengths 5.516,8.414 and 5.238, close to the indi-
+vidual ﬁts’5.430,8.469 and 5.184. The pooled training means retain 67.9%,78.5% and 49.8% of its
+incremental gain, leaving an appreciable role for input dependence.
+Compression further distinguishes shared and individual adaptation. The leading two singular di-
+rections contain 99.95%,96.27% and 99.82% of the individual updates’ squared weight energy, but
+only 83.03% of the pooled update’s. On NanoCoder, keeping only the pooled top two directions
+reduces draft length from 5.238 to 4.711; the discarded complement alone reaches 4.934 against
+4.430 native. The pooled map cannot be adequately described as the same rank-two shortcut for
+
+
+                                                    6
+Preprint
+
+
+
+
+every domain. This is functional evidence about these checkpoints, not a theorem that pooling must
+increase useful rank.
+
+
+5.3   ACCEPTANCE IS A PREFIX EVENT, NOT AVERAGE TOKEN ACCURACY
+
+If L ∈ {0, . . . , K} counts consecutive matching draft proposals, then
+                                                                    P
+                                    X
+                                    K
+                                                                        j Cj
+                           E[L] =         Pr(L ≥ j),     τb = 1 +              ,                   (7)
+                                    j=1
+                                                                     V
+
+where Cj counts veriﬁcation events accepting at least j proposals and V counts veriﬁcation events.
+No independence assumption is needed. A correction can reduce CE without crossing an argmax
+boundary; it can also ﬁx late tokens that remain unreachable after an earlier rejection. Conversely,
+a targeted early repair can lengthen a preﬁx while worsening average CE. This explains why we
+report survival, ﬁrst-failure repairs and regressions alongside geometry. The identity is standard;
+the empirical contribution is testing the corresponding interventions on the ﬁnal shared and separate
+interfaces.
+
+
+6     O BJECTIVE AND ARCHITECTURE CONTROLS
+
+Why use AUF for the ﬁnal recipe? Matched three-epoch comparisons improve GSM8K
+from 1.2074× native under uniform CE to 1.2490× with AUF, and KiCad from 1.2665× to
+1.3227×. These are 1.0344× and 1.0444× improvements over uniform, with acceptance increasing
+5.4482→5.6604 and 7.5045→7.8209. Fitting takes 3.41/8.93 two-GPU minutes. These compar-
+isons hold the training positions ﬁxed; the ﬁnal table uses the longer 2,000-update schedule. The
+objective is useful at the interface, but remains the established AUF rule.
+NanoCoder makes the distinction between prediction loss and acceptance especially clear. On the
+same expanded dense data and initialization, AUF has worse ordinary heldout CE than uniform train-
+ing (2.1542 versus 1.8514), yet higher live acceptance (5.4251 versus 5.2810) and speed (1.0718×
+versus 1.0464× native). Fits take 46.5/44.7 additional two-GPU minutes, respectively, and both in-
+herit the same initial ﬁt. Increasing sampled data to 18,016 examples or replacing sampled anchors
+with dense tiling does not by itself produce a large gain. Nine clean causal-CE/state-MSE architec-
+ture variants are slower still: their best speed is 0.6690× native. They change the training stream
+away from the deployed masked-block contract, so the failure is not evidence against all causal
+objectives or nonlinear maps. Appendix C and the complete tables retain these negative outcomes.
+
+
+Does the fusion location dominate body adaptation? No universal superiority is established.
+Earlier matched-parameter uniform-CE controls give nearly equal Math speeds for fusion-r56
+and body-r3 (1.2019× and 1.2032×), while KiCad body-r3 is stronger (1.4136× versus fusion’s
+1.2660×). These completed comparisons show that the frozen interface trades ﬂexibility for local-
+ized, shareable adaptation. They are not an AUF-matched comparison and do not justify a claim
+that the mapper is always faster or cheaper to train. Full maps, replacement maps, direct fusion ﬁts,
+multiple ranks and seeds remain in Appendix A.
+
+
+Is the mapper merely restoring base-model features? Earlier uniform-CE projections place only
+0.23%/0.49% of correction energy along the adapted-minus-base target shift on Math/KiCad; the
+orthogonal correction retains most loss beneﬁt. On math, base-generated training also performs
+similarly to adapted-target training when evaluated with the adapted target. These controls challenge
+a necessary LoRA-repair interpretation and favor learning useful workload conditioning. They do
+not establish the same feature-shift geometry for the ﬁnal AUF checkpoints. A separate cross-size
+experiment connects Qwen3-8B features to the frozen 4B drafter and reaches 1.027× the native 8B
+drafter’s speed; different draft sizes and pretraining make it supporting evidence for interface reuse
+rather than a clean estimate of the mapper’s isolated gain.
+
+
+                                                   7
+Preprint
+
+
+
+
+7   R ELATED WORK
+Speculative decoding separates proposal generation from target veriﬁcation (Leviathan et al., 2022;
+Chen et al., 2023a). EAGLE-3 and DFlash use intermediate target features to improve proposals
+(Li et al., 2025; Chen et al., 2026). DFlare studies greater block-draft capacity and layer-wise target
+conditioning (Zhang et al., 2026). Our question concerns the adaptability of an already pretrained
+draft body through its existing fusion layer, rather than designing and training a larger drafter.
+Efﬁcient Draft Adaptation separates shared and private draft components and studies regenerated
+target data and sample selection (Lin et al., 2026). It establishes that efﬁcient target-speciﬁc draft
+adaptation is a broader research direction. Our scope is more localized: a residual on the exist-
+ing feature-fusion matrix, its separate-versus-pooled behavior under concurrent serving, and causal
+tests of the resulting conditioning. We do not claim to have reproduced EDA. LoRA supplies the
+factorization (Hu et al., 2021), and Spec-AUF supplies the ﬁrst-failure objective (Yang & Li, 2026);
+neither is introduced here.
+Activation steering, BitFit, representation editing and ReFT motivate examining compact activation
+interventions (Turner et al., 2023; Ben Zaken et al., 2022; Wu et al., 2024a;b). Our mean, residual
+and spectral tests ask which parts of such a correction improve accepted proposal preﬁxes. Page-
+dAttention, Punica and S-LoRA supply serving and heterogeneous-adapter primitives (Kwon et al.,
+2023; Chen et al., 2023b; Sheng et al., 2023). We use those primitives in a veriﬁed request-indexed
+DFlash integration. The deployment experiment measures the value of adapting and sharing the
+draft interface, not a new general-purpose adapter kernel.
+
+8   D ISCUSSION AND CONCLUSION
+The results support a speciﬁc design choice: retain the pretrained draft transformer and learn how
+it receives target context. A compact fusion mapper improves three specialized targets under one
+recipe, and one pooled mapper nearly matches a separate bank in actual multi-LoRA serving. The
+ﬁnal-checkpoint interventions strengthen the explanation: useful steering is concentrated but not
+wholly constant, and pooled adaptation uses directions that an individual rank-two narrative would
+miss. AUF helps train this interface for preﬁx acceptance; it is a means to that result rather than the
+paper’s loss contribution.
+The evidence remains scoped to one Qwen family, one pretrained draft architecture and the tested
+workloads. Evaluation prompts are held out from our ﬁts; publisher target-training overlap is not gen-
+erally excluded. Most standalone ﬁts have one seed, and repeated architecture exploration does not
+supply independent conﬁrmations. Fixed-preﬁx gains are not live speedups, and equal request counts
+do not make a serving result workload-independent. Parameter counts do not establish end-to-end
+preparation savings or isolated resident-memory savings. The prompt router learns source domains,
+not quality-optimal expertise. The conﬁgured AR comparison is secondary to native-DFlash-relative
+speed. Within these limits, the paper demonstrates a practical adaptation boundary and provides ex-
+perimental tools for understanding when preserving the body is enough.
+
+
+
+
+                                                  8
+Preprint
+
+
+
+
+R EPRODUCIBILITY STATEMENT
+
+The appendices specify model and dataset revisions, prompt templates, cached-target generation,
+mask contracts, exact losses, optimization, checkpoint selection, serving integration and timing.
+Every retained quantitative table is generated from a frozen completed-study report. The evidence
+manifest records source and snapshot SHA256 hashes. The source archive compiles the paper; raw
+measurements, cached features and checkpoints remain in the referenced experiment families and
+are not represented as publicly released. Ongoing evaluations are excluded from numerical claims.
+
+AI USE STATEMENT
+
+AI coding assistants supported implementation, orchestration, analysis and manuscript preparation.
+Target models generated the continuations used for adaptation and ﬁdelity checks. Tables and plots
+derive from preserved measurement records; this disclosure does not assert an independent human
+audit.
+
+E THICS STATEMENT
+
+Output ﬁdelity preserves the selected target’s behavior, including its errors. It does not certify the
+correctness or safety of generated code or circuits. The work measures inference efﬁciency rather
+than target-task quality.
+
+R EFERENCES
+Elad Ben Zaken, Yoav Goldberg, and Shauli Ravfogel. BitFit: Simple Parameter-efﬁcient Fine-
+  tuning for Transformer-based Masked Language-models. In Proceedings of the 60th Annual
+  Meeting of the Association for Computational Linguistics (Volume 2: Short Papers), pp. 1–9.
+  Association for Computational Linguistics, 2022. URL https://aclanthology.org/2
+  022.acl-short.1/.
+
+Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau, Laurent Sifre, and John
+  Jumper. Accelerating Large Language Model Decoding with Speculative Sampling. arXiv
+  preprint arXiv:2302.01318, 2023a. URL https://arxiv.org/abs/2302.01318.
+
+Jian Chen, Yesheng Liang, and Zhijian Liu. DFlash: Block Diffusion for Flash Speculative Decod-
+   ing. arXiv preprint arXiv:2602.06036, 2026. URL https://arxiv.org/abs/2602.060
+   36.
+
+Lequn Chen, Zihao Ye, Yongji Wu, Danyang Zhuo, Luis Ceze, and Arvind Krishnamurthy. Punica:
+  Multi-Tenant LoRA Serving. arXiv preprint arXiv:2310.18547, 2023b. URL https://arxi
+  v.org/abs/2310.18547.
+
+Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang,
+  and Weizhu Chen. LoRA: Low-Rank Adaptation of Large Language Models. arXiv preprint
+  arXiv:2106.09685, 2021. URL https://arxiv.org/abs/2106.09685.
+
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody Hao Yu, Joseph E.
+ Gonzalez, Hao Zhang, and Ion Stoica. Efﬁcient Memory Management for Large Language Model
+ Serving with PagedAttention. arXiv preprint arXiv:2309.06180, 2023. URL https://arxiv.
+ org/abs/2309.06180.
+
+Yaniv Leviathan, Matan Kalman, and Yossi Matias. Fast Inference from Transformers via Specula-
+  tive Decoding. arXiv preprint arXiv:2211.17192, 2022. URL https://arxiv.org/abs/
+  2211.17192.
+
+Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang. EAGLE-3: Scaling up Inference Ac-
+  celeration of Large Language Models via Training-Time Test. arXiv preprint arXiv:2503.01840,
+  2025. URL https://arxiv.org/abs/2503.01840.
+
+
+                                                  9
+

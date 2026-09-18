@@ -1,0 +1,35 @@
+{
+  "examples": 4096,
+  "requested_positions": 32,
+  "generated_tokens": 0,
+  "prefill_seconds_this_attempt": 464.0650159046054,
+  "wall_seconds_this_attempt": 501.8525402848609,
+  "base_model": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+  "adapter": "model_staging/qwen3_4b_math_lora_20260906/math_grpo",
+  "layer_ids": [
+    1,
+    9,
+    17,
+    25,
+    33
+  ],
+  "selection": "Uniform response positions without replacement; exclude final position; seed SHA256(42:token_hash)",
+  "audit": [],
+  "unit_checks": {
+    "zero_reference": true,
+    "column_orientation": true,
+    "folding": true,
+    "finite_gradient": true,
+    "padding_invariance": true,
+    "loss": 3.966055154800415
+  },
+  "source_code": {
+    "capture.py": "cb4905ba80877dc79aaee9bce81fcbe2be306becb73e5087700b76ff4b16eceb",
+    "train.py": "bb2550eaf7e431985c911e3da02c2018006faadae40ebde9570fcca2849bbd42",
+    "collect.py": "2c5565f0c0405199a8882f2d9ccbd460e6e5abef67dc385a036c5e023f832a1c",
+    "objective.py": "4c468e8ff9dd7bc6b71d1bbdb6817650bb86a531f6481aed8b67194ff41ca330",
+    "launch.py": "6562bb1d058730159edeba57c3d72095a04e3fc3a0c738ad6cc9ec2a9a2da9b2",
+    "common.py": "b049e4c4718860db22d13220628a9bcf532f50d93c187f865c066c46352e8028",
+    "report.py": "072795b0da75d9928e4e3d2f1e4907c85b7b447380f4c8a11b0d2bcc0663372b"
+  }
+}

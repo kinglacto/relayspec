@@ -1,0 +1,15 @@
+\section{Scope of comparisons to related methods}\label{app:related}
+Published cross-paper speedups are not interchangeable with our measured controls: workloads, target adapters, hardware, draft sizes, precision and proposal budgets differ. The following table records the methodological distinction and whether a numerical reproduction exists in this study. It is not a performance leaderboard.
+\begingroup\small
+\begin{longtable}{p{0.17\linewidth}p{0.37\linewidth}p{0.37\linewidth}}
+\toprule Work & Relevant contribution & Comparison and evidence boundary\\\midrule\endhead
+DFlash \citep{dflash} & Parallel masked-block drafting conditioned on target features. & Native DFlash is the primary same-target comparator; our interface modifies its conditioning, not its verifier.\\
+EAGLE-3 \citep{eagle3} & Feature-conditioned draft model and training-time testing. & Published drafts evaluated without fitting. Separate runtime/proposal contracts and cap overshoots prevent an algorithm-only ranking.\\
+EDA \citep{eda} & Shared/private draft adaptation, target-regenerated data and sample selection. & Closest adaptation problem; no complete EDA reproduction. Our body LoRA is an explicit control, not EDA.\\
+RepSpec \citep{repspec} & Redundant linear training structures merged into draft weights for inference. & Folding and optimization-coordinate effects are prior ideas. We test localization to a frozen body's feature interface; no RepSpec reproduction.\\
+Spec-AUF \citep{specauf} & Detached CE support through the first draft failure. & The objective is credited to this work; we compare its interaction with adaptation architecture against DFlash decay.\\
+DFlare \citep{dflare} & Richer per-draft-layer target fusion, deeper drafts and expanded training data. & Contrasts with adapting a fixed pretrained body. No matched DFlare checkpoint or training comparison is claimed.\\
+OmniDraft \citep{omnidraft} & Online draft distillation, cross-vocabulary translation and adaptive drafting. & Our main LoRA deployment is offline-fitted and same-tokenizer. External cross-family transfer is separately labeled; no numerical OmniDraft reproduction.\\
+Punica / S-LoRA \citep{punica,slora} & Shared-target heterogeneous LoRA execution and memory management. & Complementary serving infrastructure. We align request identity with draft fusion; no claim to replace their schedulers or scale to thousands of adapters.\\
+\bottomrule\end{longtable}\endgroup
+The absence of matched EDA, RepSpec and DFlare reproductions limits claims of superiority to those methods. Our supported comparisons are native DFlash, the implemented architecture/objective controls, published EAGLE configurations with disclosed differences, and the separately attributed transfer campaigns.

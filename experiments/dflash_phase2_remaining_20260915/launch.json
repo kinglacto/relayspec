@@ -1,0 +1,600 @@
+[
+  {
+    "job": "34133",
+    "stage": "T2 saved trajectory import",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34134",
+    "stage": "T2 generation preflight",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34135",
+    "stage": "T2 output inspection",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34136",
+    "stage": "T2 vLLM generation check",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34137",
+    "stage": "T3 vLLM generation check",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34138",
+    "stage": "T4 vLLM generation check",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34172",
+    "stage": "T1 Chat mapped serving resume",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34173",
+    "stage": "T2 rollout shard 0",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34174",
+    "stage": "T2 rollout shard 1",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34175",
+    "stage": "T2 rollout shard 2",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34176",
+    "stage": "T2 rollout shard 3",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34177",
+    "stage": "T3/T4 saved rollout import",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34178",
+    "stage": "T3 pinned-date generation check",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34180",
+    "stage": "T3 rollout shard 0",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34181",
+    "stage": "T3 rollout shard 1",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34182",
+    "stage": "T4 rollout shard 0",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34183",
+    "stage": "T4 rollout shard 1",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34184",
+    "stage": "T2 feature extraction check",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34185",
+    "stage": "T3 feature extraction check",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34186",
+    "stage": "T4 feature extraction check",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34187",
+    "stage": "T2 rollout manifest audit",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34188",
+    "stage": "T3 rollout manifest audit",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34189",
+    "stage": "T4 rollout manifest audit",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34190",
+    "stage": "T4 missing-only continuation 0",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34191",
+    "stage": "T4 missing-only continuation 1",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34192",
+    "stage": "T2 persisted feature audit",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34193",
+    "stage": "T2 full paired feature capture",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34194",
+    "stage": "T2 optimizer check",
+    "gpus": 2,
+    "node": "node08"
+  },
+  {
+    "job": "34195",
+    "stage": "T2 full five-map MSE fit",
+    "gpus": 2,
+    "node": "node08"
+  },
+  {
+    "job": "34196",
+    "stage": "T3 persisted feature audit",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34197",
+    "stage": "T4 persisted feature audit",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34198",
+    "stage": "T3 optimizer check",
+    "gpus": 2,
+    "node": "node09"
+  },
+  {
+    "job": "34199",
+    "stage": "T3 full paired feature capture",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34200",
+    "stage": "T3 full five-map MSE fit",
+    "gpus": 2,
+    "node": "node09"
+  },
+  {
+    "job": "34201",
+    "stage": "T4 CPU alignment equivalence check",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34202",
+    "stage": "T4 prepared capture equivalence check",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34203",
+    "stage": "T4 CPU alignment replaced due automatic GPU billing",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_PENDING_ELAPSED0"
+  },
+  {
+    "job": "34204",
+    "stage": "T4 sharded CPU alignment check",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34205",
+    "stage": "T4 CPU alignment shard0",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34206",
+    "stage": "T4 CPU alignment shard1",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34207",
+    "stage": "T4 CPU alignment shard2",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34208",
+    "stage": "T4 CPU alignment shard3",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34209",
+    "stage": "T4 CPU alignment shard4",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34210",
+    "stage": "T4 CPU alignment shard5",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34211",
+    "stage": "T4 CPU alignment shard6",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34212",
+    "stage": "T4 CPU alignment shard7",
+    "gpus": 0,
+    "node": "node09",
+    "status": "CANCELLED_REPARTITIONED_SAVED_RECORDS_REUSED"
+  },
+  {
+    "job": "34213",
+    "stage": "T4 aligned cohort join",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34214",
+    "stage": "T4 optimizer check",
+    "gpus": 2,
+    "node": "node09"
+  },
+  {
+    "job": "34215",
+    "stage": "T4 full prepared feature capture",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34216",
+    "stage": "T2 first native Transformers/vLLM checks; no compatible saved native cohorts found",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34217",
+    "stage": "T4 full five-map MSE fit",
+    "gpus": 2,
+    "node": "node09"
+  },
+  {
+    "job": "34218",
+    "stage": "T2 native output/isolation audit",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34219",
+    "stage": "T2 mapped checks",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34220",
+    "stage": "T2 native CPU audit; cached vocabulary size",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34221",
+    "stage": "T3 mapped checks; cached TF AR and small vLLM AR correctness reference",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34222",
+    "stage": "T2 mapped output comparison",
+    "gpus": 0,
+    "node": "node08"
+  },
+  {
+    "job": "34223",
+    "stage": "T3 mapped output comparison",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34224",
+    "stage": "T4 first native checks; no compatible saved native cohorts",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34225",
+    "stage": "T2 full standalone native",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34226",
+    "stage": "T2 full standalone mapped",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34227",
+    "stage": "T2 full serving native",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34228",
+    "stage": "T2 full serving mapped",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "job": "34229",
+    "stage": "T3 full vLLM mapped serving",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34230",
+    "stage": "T3 initial logit trace, includes rejected prefixes; superseded",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34231",
+    "stage": "T3 accepted-prefix numerical discrepancy audit",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34232",
+    "stage": "T3 full Transformers mapped, descriptive metrics; no certified AR ratio",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34233",
+    "stage": "T4 alignment24 shard0; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34234",
+    "stage": "T4 alignment24 shard1; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34235",
+    "stage": "T4 alignment24 shard2; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34236",
+    "stage": "T4 alignment24 shard3; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34237",
+    "stage": "T4 alignment24 shard4; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34238",
+    "stage": "T4 alignment24 shard5; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34239",
+    "stage": "T4 alignment24 shard6; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34240",
+    "stage": "T4 alignment24 shard7; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34241",
+    "stage": "T4 alignment24 shard8; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34242",
+    "stage": "T4 alignment24 shard9; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34243",
+    "stage": "T4 alignment24 shard10; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34244",
+    "stage": "T4 alignment24 shard11; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34245",
+    "stage": "T4 alignment24 shard12; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34246",
+    "stage": "T4 alignment24 shard13; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34247",
+    "stage": "T4 alignment24 shard14; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34248",
+    "stage": "T4 alignment24 shard15; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34249",
+    "stage": "T4 alignment24 shard16; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34250",
+    "stage": "T4 alignment24 shard17; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34251",
+    "stage": "T4 alignment24 shard18; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34252",
+    "stage": "T4 alignment24 shard19; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34253",
+    "stage": "T4 alignment24 shard20; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34254",
+    "stage": "T4 alignment24 shard21; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34255",
+    "stage": "T4 alignment24 shard22; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34256",
+    "stage": "T4 alignment24 shard23; reuse saved per-record alignment",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34257",
+    "stage": "T3 full same-prefix logit audit",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34258",
+    "stage": "T4 native saved-output CPU audit",
+    "gpus": 0,
+    "node": "node09"
+  },
+  {
+    "job": "34259",
+    "stage": "T4 mapped small checks after fit34217; saved native references",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34276",
+    "stage": "T4 request-identity bridge small serving retry",
+    "gpus": 1,
+    "node": "node09",
+    "monitor_started": 1789446406.5117483
+  },
+  {
+    "job": "34280",
+    "stage": "T4 full tf-native",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34281",
+    "stage": "T4 full tf-mapped",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34282",
+    "stage": "T4 full vllm-native",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "job": "34283",
+    "stage": "T4 full vllm-mapped",
+    "gpus": 1,
+    "node": "node09"
+  }
+]

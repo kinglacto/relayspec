@@ -1,0 +1,1459 @@
+{
+  "mode": "ar4",
+  "config": {
+    "worker_extension_cls": "worker_metrics.MetricsWorker",
+    "model": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+    "dtype": "bfloat16",
+    "max_model_len": 2048,
+    "max_num_seqs": 8,
+    "max_num_batched_tokens": 2048,
+    "gpu_memory_utilization": 0.8,
+    "enable_prefix_caching": false,
+    "seed": 42,
+    "attention_config": {
+      "backend": "FLASH_ATTN"
+    },
+    "compilation_config": {
+      "cudagraph_capture_sizes": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ]
+    },
+    "disable_log_stats": false
+  },
+  "args": {
+    "mode": "ar4",
+    "split": "dev",
+    "count": 32,
+    "repeat": 0,
+    "tag": "cost32r1",
+    "cap": 512
+  },
+  "setup_wall_seconds": 17.15958117879927,
+  "warmup_wall_seconds": 5.690277702175081,
+  "measurement_wall_seconds": 173.42471972107887,
+  "gpu_before": [
+    {
+      "allocated": 37834015232,
+      "reserved": 37891342336,
+      "teacher_graph_captures": 0,
+      "teacher_eager_prefills": 0
+    }
+  ],
+  "gpu_after": [
+    {
+      "allocated": 37860644864,
+      "reserved": 37935382528,
+      "teacher_graph_captures": 0,
+      "teacher_eager_prefills": 0
+    }
+  ],
+  "metrics_before": [
+    {
+      "name": "vllm:estimated_flops_per_gpu",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:estimated_read_bytes_per_gpu",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:estimated_write_bytes_per_gpu",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:num_requests_running",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:num_requests_waiting",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:num_requests_waiting_by_reason",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "reason": "capacity"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:num_requests_waiting_by_reason",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "reason": "deferred"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:engine_sleep_state",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "sleep_state": "awake"
+      },
+      "value": 1.0
+    },
+    {
+      "name": "vllm:engine_sleep_state",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "sleep_state": "weights_offloaded"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:engine_sleep_state",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "sleep_state": "discard_all"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:kv_cache_usage_perc",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:prefix_cache_queries",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prefix_cache_hits",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:external_prefix_cache_queries",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:external_prefix_cache_hits",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:mm_cache_queries",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:mm_cache_hits",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:num_preemptions",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prompt_tokens",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 319
+    },
+    {
+      "name": "vllm:prompt_tokens_by_source",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "source": "local_compute"
+      },
+      "value": 319
+    },
+    {
+      "name": "vllm:prompt_tokens_by_source",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "source": "local_cache_hit"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prompt_tokens_by_source",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "source": "external_kv_transfer"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prompt_tokens_cached",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:generation_tokens",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 463
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "stop"
+      },
+      "value": 1
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "length"
+      },
+      "value": 3
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "abort"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "error"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "repetition"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:request_prompt_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 319.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 4,
+        "200.0": 4,
+        "500.0": 4,
+        "1000.0": 4,
+        "2000.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_generation_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 463.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 1,
+        "200.0": 4,
+        "500.0": 4,
+        "1000.0": 4,
+        "2000.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:iteration_tokens_total",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 463,
+      "sum": 782.0,
+      "buckets": {
+        "1.0": 459,
+        "8.0": 459,
+        "16.0": 459,
+        "32.0": 459,
+        "64.0": 461,
+        "128.0": 463,
+        "256.0": 463,
+        "512.0": 463,
+        "1024.0": 463,
+        "2048.0": 463,
+        "4096.0": 463,
+        "8192.0": 463,
+        "16384.0": 463,
+        "+Inf": 463
+      }
+    },
+    {
+      "name": "vllm:request_max_num_generation_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 463.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 1,
+        "200.0": 4,
+        "500.0": 4,
+        "1000.0": 4,
+        "2000.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_params_n",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 4.0,
+      "buckets": {
+        "1.0": 4,
+        "2.0": 4,
+        "5.0": 4,
+        "10.0": 4,
+        "20.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_params_max_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 512.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 0,
+        "200.0": 4,
+        "500.0": 4,
+        "1000.0": 4,
+        "2000.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:time_to_first_token_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 0.17847657203674316,
+      "buckets": {
+        "0.001": 0,
+        "0.005": 0,
+        "0.01": 0,
+        "0.02": 0,
+        "0.04": 1,
+        "0.06": 4,
+        "0.08": 4,
+        "0.1": 4,
+        "0.25": 4,
+        "0.5": 4,
+        "0.75": 4,
+        "1.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "7.5": 4,
+        "10.0": 4,
+        "20.0": 4,
+        "40.0": 4,
+        "80.0": 4,
+        "160.0": 4,
+        "640.0": 4,
+        "2560.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:inter_token_latency_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 459,
+      "sum": 5.50893056858331,
+      "buckets": {
+        "0.01": 0,
+        "0.025": 459,
+        "0.05": 459,
+        "0.075": 459,
+        "0.1": 459,
+        "0.15": 459,
+        "0.2": 459,
+        "0.3": 459,
+        "0.4": 459,
+        "0.5": 459,
+        "0.75": 459,
+        "1.0": 459,
+        "2.5": 459,
+        "5.0": 459,
+        "7.5": 459,
+        "10.0": 459,
+        "20.0": 459,
+        "40.0": 459,
+        "80.0": 459,
+        "+Inf": 459
+      }
+    },
+    {
+      "name": "vllm:request_time_per_output_token_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 0.04800521424295922,
+      "buckets": {
+        "0.01": 0,
+        "0.025": 4,
+        "0.05": 4,
+        "0.075": 4,
+        "0.1": 4,
+        "0.15": 4,
+        "0.2": 4,
+        "0.3": 4,
+        "0.4": 4,
+        "0.5": 4,
+        "0.75": 4,
+        "1.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "7.5": 4,
+        "10.0": 4,
+        "20.0": 4,
+        "40.0": 4,
+        "80.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:e2e_request_latency_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 5.6872944831848145,
+      "buckets": {
+        "0.3": 0,
+        "0.5": 0,
+        "0.8": 0,
+        "1.0": 1,
+        "1.5": 1,
+        "2.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "10.0": 4,
+        "15.0": 4,
+        "20.0": 4,
+        "30.0": 4,
+        "40.0": 4,
+        "50.0": 4,
+        "60.0": 4,
+        "120.0": 4,
+        "240.0": 4,
+        "480.0": 4,
+        "960.0": 4,
+        "1920.0": 4,
+        "7680.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_queue_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 0.00012022769078612328,
+      "buckets": {
+        "0.3": 4,
+        "0.5": 4,
+        "0.8": 4,
+        "1.0": 4,
+        "1.5": 4,
+        "2.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "10.0": 4,
+        "15.0": 4,
+        "20.0": 4,
+        "30.0": 4,
+        "40.0": 4,
+        "50.0": 4,
+        "60.0": 4,
+        "120.0": 4,
+        "240.0": 4,
+        "480.0": 4,
+        "960.0": 4,
+        "1920.0": 4,
+        "7680.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_inference_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 5.649633363354951,
+      "buckets": {
+        "0.3": 0,
+        "0.5": 0,
+        "0.8": 0,
+        "1.0": 1,
+        "1.5": 1,
+        "2.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "10.0": 4,
+        "15.0": 4,
+        "20.0": 4,
+        "30.0": 4,
+        "40.0": 4,
+        "50.0": 4,
+        "60.0": 4,
+        "120.0": 4,
+        "240.0": 4,
+        "480.0": 4,
+        "960.0": 4,
+        "1920.0": 4,
+        "7680.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_prefill_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 0.1407027947716415,
+      "buckets": {
+        "0.3": 4,
+        "0.5": 4,
+        "0.8": 4,
+        "1.0": 4,
+        "1.5": 4,
+        "2.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "10.0": 4,
+        "15.0": 4,
+        "20.0": 4,
+        "30.0": 4,
+        "40.0": 4,
+        "50.0": 4,
+        "60.0": 4,
+        "120.0": 4,
+        "240.0": 4,
+        "480.0": 4,
+        "960.0": 4,
+        "1920.0": 4,
+        "7680.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_decode_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 5.50893056858331,
+      "buckets": {
+        "0.3": 0,
+        "0.5": 0,
+        "0.8": 0,
+        "1.0": 1,
+        "1.5": 1,
+        "2.0": 4,
+        "2.5": 4,
+        "5.0": 4,
+        "10.0": 4,
+        "15.0": 4,
+        "20.0": 4,
+        "30.0": 4,
+        "40.0": 4,
+        "50.0": 4,
+        "60.0": 4,
+        "120.0": 4,
+        "240.0": 4,
+        "480.0": 4,
+        "960.0": 4,
+        "1920.0": 4,
+        "7680.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:request_prefill_kv_computed_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 4,
+      "sum": 319.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 4,
+        "200.0": 4,
+        "500.0": 4,
+        "1000.0": 4,
+        "2000.0": 4,
+        "+Inf": 4
+      }
+    },
+    {
+      "name": "vllm:cache_config_info",
+      "labels": {
+        "block_size": "16",
+        "user_specified_block_size": "False",
+        "user_specified_mamba_block_size": "False",
+        "prefix_match_unit": "None",
+        "gpu_memory_utilization": "0.8",
+        "cache_dtype": "auto",
+        "is_attention_free": "False",
+        "num_gpu_blocks_override": "None",
+        "sliding_window": "None",
+        "enable_prefix_caching": "False",
+        "prefix_caching_hash_algo": "sha256",
+        "kv_cache_dtype_skip_layers": "[]",
+        "mamba_page_size_padded": "None",
+        "skip_page_size_padded": "None",
+        "mamba_block_size": "None",
+        "mamba_cache_dtype": "auto",
+        "mamba_ssm_cache_dtype": "auto",
+        "mamba_cache_mode": "none",
+        "replayssm_buffer_len": "16",
+        "use_replayssm": "False",
+        "num_gpu_blocks": "12563",
+        "num_cpu_blocks": "None",
+        "kv_cache_size_tokens": "201008",
+        "kv_cache_max_concurrency": "98.1484375",
+        "kv_sharing_fast_prefill": "False",
+        "kv_cache_memory_bytes": "None",
+        "kv_offloading_size": "None",
+        "kv_offloading_backend": "native",
+        "_block_size_resolved": "True",
+        "engine": "0"
+      },
+      "value": 1.0
+    }
+  ],
+  "metrics_after": [
+    {
+      "name": "vllm:estimated_flops_per_gpu",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:estimated_read_bytes_per_gpu",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:estimated_write_bytes_per_gpu",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:num_requests_running",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:num_requests_waiting",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:num_requests_waiting_by_reason",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "reason": "capacity"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:num_requests_waiting_by_reason",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "reason": "deferred"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:engine_sleep_state",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "sleep_state": "awake"
+      },
+      "value": 1.0
+    },
+    {
+      "name": "vllm:engine_sleep_state",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "sleep_state": "weights_offloaded"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:engine_sleep_state",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "sleep_state": "discard_all"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:kv_cache_usage_perc",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0.0
+    },
+    {
+      "name": "vllm:prefix_cache_queries",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prefix_cache_hits",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:external_prefix_cache_queries",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:external_prefix_cache_hits",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:mm_cache_queries",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:mm_cache_hits",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:num_preemptions",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prompt_tokens",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 4584
+    },
+    {
+      "name": "vllm:prompt_tokens_by_source",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "source": "local_compute"
+      },
+      "value": 4584
+    },
+    {
+      "name": "vllm:prompt_tokens_by_source",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "source": "local_cache_hit"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prompt_tokens_by_source",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "source": "external_kv_transfer"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:prompt_tokens_cached",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:generation_tokens",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0"
+      },
+      "value": 14771
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "stop"
+      },
+      "value": 15
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "length"
+      },
+      "value": 21
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "abort"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "error"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:request_success",
+      "labels": {
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+        "engine": "0",
+        "finished_reason": "repetition"
+      },
+      "value": 0
+    },
+    {
+      "name": "vllm:request_prompt_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 4584.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 20,
+        "200.0": 32,
+        "500.0": 35,
+        "1000.0": 36,
+        "2000.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_generation_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 14771.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 1,
+        "200.0": 5,
+        "500.0": 17,
+        "1000.0": 36,
+        "2000.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:iteration_tokens_total",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 14771,
+      "sum": 19355.0,
+      "buckets": {
+        "1.0": 14735,
+        "8.0": 14735,
+        "16.0": 14735,
+        "32.0": 14735,
+        "64.0": 14739,
+        "128.0": 14759,
+        "256.0": 14769,
+        "512.0": 14770,
+        "1024.0": 14771,
+        "2048.0": 14771,
+        "4096.0": 14771,
+        "8192.0": 14771,
+        "16384.0": 14771,
+        "+Inf": 14771
+      }
+    },
+    {
+      "name": "vllm:request_max_num_generation_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 14771.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 1,
+        "200.0": 5,
+        "500.0": 17,
+        "1000.0": 36,
+        "2000.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_params_n",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 36.0,
+      "buckets": {
+        "1.0": 36,
+        "2.0": 36,
+        "5.0": 36,
+        "10.0": 36,
+        "20.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_params_max_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 16896.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 0,
+        "200.0": 4,
+        "500.0": 4,
+        "1000.0": 36,
+        "2000.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:time_to_first_token_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 1.9208946228027344,
+      "buckets": {
+        "0.001": 0,
+        "0.005": 0,
+        "0.01": 0,
+        "0.02": 0,
+        "0.04": 3,
+        "0.06": 30,
+        "0.08": 35,
+        "0.1": 36,
+        "0.25": 36,
+        "0.5": 36,
+        "0.75": 36,
+        "1.0": 36,
+        "2.5": 36,
+        "5.0": 36,
+        "7.5": 36,
+        "10.0": 36,
+        "20.0": 36,
+        "40.0": 36,
+        "80.0": 36,
+        "160.0": 36,
+        "640.0": 36,
+        "2560.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:inter_token_latency_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 14735,
+      "sum": 177.14948258874938,
+      "buckets": {
+        "0.01": 0,
+        "0.025": 14735,
+        "0.05": 14735,
+        "0.075": 14735,
+        "0.1": 14735,
+        "0.15": 14735,
+        "0.2": 14735,
+        "0.3": 14735,
+        "0.4": 14735,
+        "0.5": 14735,
+        "0.75": 14735,
+        "1.0": 14735,
+        "2.5": 14735,
+        "5.0": 14735,
+        "7.5": 14735,
+        "10.0": 14735,
+        "20.0": 14735,
+        "40.0": 14735,
+        "80.0": 14735,
+        "+Inf": 14735
+      }
+    },
+    {
+      "name": "vllm:request_time_per_output_token_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 0.4327030834699222,
+      "buckets": {
+        "0.01": 0,
+        "0.025": 36,
+        "0.05": 36,
+        "0.075": 36,
+        "0.1": 36,
+        "0.15": 36,
+        "0.2": 36,
+        "0.3": 36,
+        "0.4": 36,
+        "0.5": 36,
+        "0.75": 36,
+        "1.0": 36,
+        "2.5": 36,
+        "5.0": 36,
+        "7.5": 36,
+        "10.0": 36,
+        "20.0": 36,
+        "40.0": 36,
+        "80.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:e2e_request_latency_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 179.06595921516418,
+      "buckets": {
+        "0.3": 0,
+        "0.5": 0,
+        "0.8": 0,
+        "1.0": 1,
+        "1.5": 2,
+        "2.0": 5,
+        "2.5": 5,
+        "5.0": 13,
+        "10.0": 36,
+        "15.0": 36,
+        "20.0": 36,
+        "30.0": 36,
+        "40.0": 36,
+        "50.0": 36,
+        "60.0": 36,
+        "120.0": 36,
+        "240.0": 36,
+        "480.0": 36,
+        "960.0": 36,
+        "1920.0": 36,
+        "7680.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_queue_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 0.0011495347134768963,
+      "buckets": {
+        "0.3": 36,
+        "0.5": 36,
+        "0.8": 36,
+        "1.0": 36,
+        "1.5": 36,
+        "2.0": 36,
+        "2.5": 36,
+        "5.0": 36,
+        "10.0": 36,
+        "15.0": 36,
+        "20.0": 36,
+        "30.0": 36,
+        "40.0": 36,
+        "50.0": 36,
+        "60.0": 36,
+        "120.0": 36,
+        "240.0": 36,
+        "480.0": 36,
+        "960.0": 36,
+        "1920.0": 36,
+        "7680.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_inference_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 178.8259305381216,
+      "buckets": {
+        "0.3": 0,
+        "0.5": 0,
+        "0.8": 0,
+        "1.0": 1,
+        "1.5": 2,
+        "2.0": 5,
+        "2.5": 5,
+        "5.0": 13,
+        "10.0": 36,
+        "15.0": 36,
+        "20.0": 36,
+        "30.0": 36,
+        "40.0": 36,
+        "50.0": 36,
+        "60.0": 36,
+        "120.0": 36,
+        "240.0": 36,
+        "480.0": 36,
+        "960.0": 36,
+        "1920.0": 36,
+        "7680.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_prefill_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 1.676447949372232,
+      "buckets": {
+        "0.3": 36,
+        "0.5": 36,
+        "0.8": 36,
+        "1.0": 36,
+        "1.5": 36,
+        "2.0": 36,
+        "2.5": 36,
+        "5.0": 36,
+        "10.0": 36,
+        "15.0": 36,
+        "20.0": 36,
+        "30.0": 36,
+        "40.0": 36,
+        "50.0": 36,
+        "60.0": 36,
+        "120.0": 36,
+        "240.0": 36,
+        "480.0": 36,
+        "960.0": 36,
+        "1920.0": 36,
+        "7680.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_decode_time_seconds",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 177.14948258874938,
+      "buckets": {
+        "0.3": 0,
+        "0.5": 0,
+        "0.8": 0,
+        "1.0": 1,
+        "1.5": 2,
+        "2.0": 5,
+        "2.5": 5,
+        "5.0": 13,
+        "10.0": 36,
+        "15.0": 36,
+        "20.0": 36,
+        "30.0": 36,
+        "40.0": 36,
+        "50.0": 36,
+        "60.0": 36,
+        "120.0": 36,
+        "240.0": 36,
+        "480.0": 36,
+        "960.0": 36,
+        "1920.0": 36,
+        "7680.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:request_prefill_kv_computed_tokens",
+      "labels": {
+        "engine": "0",
+        "model_name": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target"
+      },
+      "count": 36,
+      "sum": 4584.0,
+      "buckets": {
+        "1.0": 0,
+        "2.0": 0,
+        "5.0": 0,
+        "10.0": 0,
+        "20.0": 0,
+        "50.0": 0,
+        "100.0": 20,
+        "200.0": 32,
+        "500.0": 35,
+        "1000.0": 36,
+        "2000.0": 36,
+        "+Inf": 36
+      }
+    },
+    {
+      "name": "vllm:cache_config_info",
+      "labels": {
+        "block_size": "16",
+        "user_specified_block_size": "False",
+        "user_specified_mamba_block_size": "False",
+        "prefix_match_unit": "None",
+        "gpu_memory_utilization": "0.8",
+        "cache_dtype": "auto",
+        "is_attention_free": "False",
+        "num_gpu_blocks_override": "None",
+        "sliding_window": "None",
+        "enable_prefix_caching": "False",
+        "prefix_caching_hash_algo": "sha256",
+        "kv_cache_dtype_skip_layers": "[]",
+        "mamba_page_size_padded": "None",
+        "skip_page_size_padded": "None",
+        "mamba_block_size": "None",
+        "mamba_cache_dtype": "auto",
+        "mamba_ssm_cache_dtype": "auto",
+        "mamba_cache_mode": "none",
+        "replayssm_buffer_len": "16",
+        "use_replayssm": "False",
+        "num_gpu_blocks": "12563",
+        "num_cpu_blocks": "None",
+        "kv_cache_size_tokens": "201008",
+        "kv_cache_max_concurrency": "98.1484375",
+        "kv_sharing_fast_prefill": "False",
+        "kv_cache_memory_bytes": "None",
+        "kv_offloading_size": "None",
+        "kv_offloading_backend": "native",
+        "_block_size_resolved": "True",
+        "engine": "0"
+      },
+      "value": 1.0
+    }
+  ],
+  "timing_valid": true
+}

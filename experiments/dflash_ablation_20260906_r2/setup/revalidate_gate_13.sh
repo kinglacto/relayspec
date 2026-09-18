@@ -1,0 +1,20 @@
+#!/bin/bash
+set -euo pipefail
+cd /tmp/yashas.kotre/spec_decode/experiments/dflash_ablation_20260906_r2
+export PATH=/home/yashas.kotre/opsd/.venv/bin:$PATH
+export PYTHONPATH=/tmp/yashas.kotre/spec_decode/experiments/dflash_ablation_20260906_r2
+export PYTHONDONTWRITEBYTECODE=1
+export HF_HOME=/tmp/yashas.kotre/spec_decode/datasets/hf_cache
+export XDG_CACHE_HOME=/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_cost_pilot_20260905/setup/cache
+export VLLM_CACHE_ROOT=$XDG_CACHE_HOME/vllm
+export TORCHINDUCTOR_CACHE_DIR=$XDG_CACHE_HOME/inductor
+export TRITON_CACHE_DIR=$XDG_CACHE_HOME/triton
+export TMPDIR=/tmp/yashas.kotre/spec_decode/ipc
+export OMP_NUM_THREADS=8
+export VLLM_USE_V2_MODEL_RUNNER=0
+export VLLM_NO_USAGE_STATS=1
+export VLLM_CONFIG_ROOT=$XDG_CACHE_HOME/vllm_config
+export VLLM_BATCH_INVARIANT=1
+unset SD_VERIFIER_AUDIT
+unset SD_EQ_EAGER
+python benchmark_revalidate_r1.py /tmp/yashas.kotre/spec_decode/experiments/dflash_ablation_20260906_r2/setup/variants/C_l4096_n8192_added_linear.json --split eval --count 4 --cap 256 --tag revalidate_gate

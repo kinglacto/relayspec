@@ -1,0 +1,79 @@
+{
+  "parent": "T1_sweep_auf_n8192_a32_e3",
+  "task": "math",
+  "prompts": 128,
+  "output_cap": 2048,
+  "evaluations": [
+    {
+      "mode": "delta1",
+      "node": "node08"
+    },
+    {
+      "mode": "delta2",
+      "node": "node09"
+    },
+    {
+      "mode": "delta32",
+      "node": "node08"
+    },
+    {
+      "mode": "delta128",
+      "node": "node09"
+    },
+    {
+      "mode": "radial",
+      "node": "node08"
+    },
+    {
+      "mode": "perpendicular",
+      "node": "node09"
+    },
+    {
+      "mode": "fusion_remove",
+      "node": "node08"
+    },
+    {
+      "mode": "random_remove",
+      "node": "node09"
+    },
+    {
+      "mode": "restore0",
+      "node": "node08"
+    },
+    {
+      "mode": "restore1",
+      "node": "node09"
+    },
+    {
+      "mode": "restore2",
+      "node": "node08"
+    },
+    {
+      "mode": "restore3",
+      "node": "node09"
+    },
+    {
+      "mode": "restore4",
+      "node": "node08"
+    },
+    {
+      "mode": "unmodified",
+      "node": "node08"
+    },
+    {
+      "mode": "hook_control",
+      "node": "node08"
+    },
+    {
+      "mode": "unmodified",
+      "node": "node09"
+    },
+    {
+      "mode": "hook_control",
+      "node": "node09"
+    }
+  ],
+  "intervention_count": 13,
+  "control_evaluations": 4,
+  "note": "Unmodified and hook controls are measured on both nodes for same-node comparisons. Each intervention uses its same-node control. Separate GPU timing passes remain a qualification. Full release requires each probe target-logit audit. Principal finding code confirmation remains separate."
+}

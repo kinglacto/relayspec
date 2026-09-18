@@ -1,0 +1,143 @@
+{
+  "pair": "T1",
+  "architecture": "fivew",
+  "fits": [
+    {
+      "id": "T1_sweep_auf_n4096_a32_e3",
+      "loss": "auf",
+      "examples": 4096,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_auf_n8192_a32_e3",
+      "loss": "auf",
+      "examples": 8192,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_priority_auf_n16384_e3_lr1e4",
+      "loss": "auf",
+      "examples": 16384,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": true,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_decay7_n4096_a32_e3",
+      "loss": "decay7",
+      "examples": 4096,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_decay7_n8192_a32_e3",
+      "loss": "decay7",
+      "examples": 8192,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_decay7_n16384_a32_e3",
+      "loss": "decay7",
+      "examples": 16384,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_priority_mse_n4096_e3_lr1e3",
+      "loss": "mse",
+      "examples": 4096,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": true,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_mse_n8192_a32_e3",
+      "loss": "mse",
+      "examples": 8192,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_priority_mse_n16384_e3_lr1e3",
+      "loss": "mse",
+      "examples": 16384,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": true,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    }
+  ],
+  "total_cells": 9,
+  "priority": "Only4096/8192/16384,32anchors,3epochs,all3losses,all4workloads. Choose recipe after results. No other cells authorized to proceed meanwhile."
+}

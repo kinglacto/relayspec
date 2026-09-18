@@ -1,0 +1,47 @@
+{
+  "scope": "fixed training diagnostic only: first row in first four sorted feature shards, up to128 uniformly spaced context positions/row",
+  "domains": {
+    "math": {
+      "positions": 512,
+      "mean_expert_probabilities": [
+        0.9980930089950562,
+        0.0017873907927423716,
+        0.00011962794815190136
+      ],
+      "argmax_fractions": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "mean_entropy_nats": 0.0070882379077374935
+    },
+    "kicad": {
+      "positions": 512,
+      "mean_expert_probabilities": [
+        0.0009164844523184001,
+        0.9990161657333374,
+        6.736473005730659e-05
+      ],
+      "argmax_fractions": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mean_entropy_nats": 0.0051405588164925575
+    },
+    "cs": {
+      "positions": 508,
+      "mean_expert_probabilities": [
+        0.21541665494441986,
+        0.23849229514598846,
+        0.5460910797119141
+      ],
+      "argmax_fractions": [
+        0.15157480537891388,
+        0.25984251499176025,
+        0.5885826945304871
+      ],
+      "mean_entropy_nats": 0.5230820775032043
+    }
+  }
+}

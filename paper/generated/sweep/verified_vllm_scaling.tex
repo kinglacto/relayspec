@@ -1,0 +1,34 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrr}
+\caption{All 24  five-map vLLM cells. Speed is inherited native summed time divided by mapped summed time; fit seconds exclude cache preparation. This is not the 96-cell Transformers campaign.}\\
+\toprule
+Domain & Presented & Unique & Anchors & Speed/native & $\tau$ & Fit s\\ \midrule
+\endfirsthead
+\toprule
+Domain & Presented & Unique & Anchors & Speed/native & $\tau$ & Fit s\\ \midrule
+\endhead
+GSM8K & 4096 & 4096 & 8 & 1.2637 & 5.7336 & 70.20\\
+GSM8K & 4096 & 4096 & 24 & 1.2977 & 5.8984 & 121.09\\
+GSM8K & 4096 & 4096 & 32 & 1.3172 & 5.9840 & 159.76\\
+GSM8K & 4096 & 4096 & 64 & 1.3208 & 6.0202 & 293.66\\
+GSM8K & 4096 & 4096 & 128 & 1.3282 & 6.0526 & 548.78\\
+GSM8K & 8192 & 4096 & 32 & 1.3368 & 6.0844 & 309.52\\
+GSM8K & 12288 & 4096 & 32 & 1.3411 & 6.1023 & 466.97\\
+GSM8K & 16384 & 4096 & 32 & 1.3505 & 6.1997 & 618.88\\
+KiCad & 4096 & 4096 & 8 & 1.6671 & 9.9357 & 178.18\\
+KiCad & 4096 & 4096 & 24 & 1.8505 & 11.0734 & 260.22\\
+KiCad & 4096 & 4096 & 32 & 1.8815 & 11.2774 & 319.25\\
+KiCad & 4096 & 4096 & 64 & 1.9501 & 11.6779 & 448.98\\
+KiCad & 4096 & 4096 & 128 & 1.9850 & 11.9066 & 788.16\\
+KiCad & 8192 & 8192 & 32 & 2.0121 & 12.0614 & 662.57\\
+KiCad & 12288 & 12288 & 32 & 2.0705 & 12.4166 & 1034.44\\
+KiCad & 16384 & 15366 & 32 & 2.0993 & 12.6120 & 1426.56\\
+NanoCoder & 4096 & 4096 & 8 & 1.0407 & 5.2446 & 69.94\\
+NanoCoder & 4096 & 4096 & 24 & 1.0783 & 5.4408 & 125.28\\
+NanoCoder & 4096 & 4096 & 32 & 1.0872 & 5.4929 & 165.37\\
+NanoCoder & 4096 & 4096 & 64 & 1.0894 & 5.4964 & 298.66\\
+NanoCoder & 4096 & 4096 & 128 & 1.0969 & 5.5348 & 586.43\\
+NanoCoder & 8192 & 8192 & 32 & 1.1013 & 5.5495 & 327.32\\
+NanoCoder & 12288 & 12288 & 32 & 1.0974 & 5.5311 & 490.16\\
+NanoCoder & 16384 & 16384 & 32 & 1.1128 & 5.6300 & 656.52\\
+\bottomrule\end{longtable}\endgroup

@@ -1,0 +1,81 @@
+import os,json,time,sys,dataclasses
+from pathlib import Path
+from vllm import LLM,SamplingParams
+P=Path("/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_cost_pilot_20260905")
+R=Path("/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_confirm512_20260905")
+ROOT=R.parents[1]
+def gpu_stats(worker):
+ import torch
+ d=getattr(worker.model_runner,"drafter",None)
+ t=getattr(d,"transfer_teacher",None)
+ return dict(allocated=torch.cuda.max_memory_allocated(),reserved=torch.cuda.max_memory_reserved(),
+  teacher_graph_captures=getattr(t,"graph_captures",0),teacher_eager_prefills=getattr(t,"eager_prefills",0))
+def serial(x):
+ if dataclasses.is_dataclass(x):return dataclasses.asdict(x)
+ if hasattr(x,"__dict__"):return vars(x)
+ return str(x)
+def main():
+ import argparse
+ ap=argparse.ArgumentParser();ap.add_argument("mode",choices=["native4","native8","naive","mapped"]);ap.add_argument("--split",default="dev")
+ ap.add_argument("--count",type=int,default=32);ap.add_argument("--repeat",type=int,default=0)
+ ap.add_argument("--tag",default="cost32");ap.add_argument("--cap",type=int,default=512)
+ ap.add_argument("offset",nargs="?",type=int,default=128);ap.add_argument("--worker-index",type=int,choices=[0,1],required=True)
+ args=ap.parse_args();mode=args.mode
+ outdir=R/"evaluation"/args.tag;outdir.mkdir(parents=True,exist_ok=True)
+ outpath=outdir/(mode+"-r"+str(args.repeat)+".jsonl")
+ assert not outpath.exists(),"Never overwrite measurements"
+ rows=[json.loads(x) for x in (P/"common/dataset"/(args.split+".jsonl")).read_text().splitlines()][args.offset:args.offset+args.count][args.worker_index::2]
+ warm=[json.loads(x) for x in (P/"common/dataset/dev.jsonl").read_text().splitlines()][-4:]
+ size="4" if mode in ("ar4","native4") else "8"
+ pair=ROOT/"model_staging"/("dflash_qwen3_"+size+"b")
+ kw=dict(worker_extension_cls="worker_metrics_r2.MetricsWorker",model=str(pair/"target"),dtype="bfloat16",max_model_len=2048,max_num_seqs=8,
+  max_num_batched_tokens=2048,gpu_memory_utilization=.8,enable_prefix_caching=False,
+  seed=42,attention_config={"backend":"FLASH_ATTN"},
+  compilation_config={"cudagraph_capture_sizes":[1,2,4,8,16,32,64]},disable_log_stats=False)
+ if mode not in ("ar4","ar8"):
+  draft=pair/"draft"
+  if mode=="naive":draft=ROOT/"model_staging/dflash_qwen3_4b/draft"
+  if mode=="mapped":draft=P/"variants/context_linear_16k/export"
+  kw["speculative_config"]={"method":"dflash","model":str(draft),"num_speculative_tokens":15}
+ if mode=="naive":kw["hf_overrides"]={"architectures":["NaiveQwen3ForCausalLM"]}
+ t=time.perf_counter();llm=LLM(**kw);setup=time.perf_counter()-t
+ params=SamplingParams(temperature=0,max_tokens=args.cap)
+ llm.collective_rpc("sd_install_monitor")
+ t=time.perf_counter()
+ for x in warm:
+  llm.generate([{"prompt_token_ids":x["prompt_token_ids"]}],
+   SamplingParams(temperature=0,max_tokens=args.cap),use_tqdm=False)
+ warmtime=time.perf_counter()-t
+ before=llm.collective_rpc("sd_stats")
+ metrics_before=llm.get_metrics()
+ totalstart=time.perf_counter()
+ with outpath.open("x") as f:
+  for i,x in enumerate(rows):
+   status0=llm.collective_rpc("sd_stats")[0]
+   start=time.perf_counter()
+   o=llm.generate([{"prompt_token_ids":x["prompt_token_ids"]}],params,use_tqdm=False)[0]
+   wall=time.perf_counter()-start
+   status1=llm.collective_rpc("sd_stats")[0]
+   cold_wall=None
+   if any(status0[k]!=status1[k] for k in ("jit_events","teacher_graph_captures")):
+    cold_wall=wall
+    start=time.perf_counter()
+    o=llm.generate([{"prompt_token_ids":x["prompt_token_ids"]}],params,use_tqdm=False)[0]
+    wall=time.perf_counter()-start
+    status2=llm.collective_rpc("sd_stats")[0]
+    assert all(status1[k]==status2[k] for k in ("jit_events","teacher_graph_captures")),"Repeated runtime compilation"
+   row=dict(cold_wall_seconds=cold_wall,timing_valid=True,index=args.offset+2*i+args.worker_index,worker_index=args.worker_index,row_id=x["row_id"],group_id=x["group_id"],mode=mode,
+    repeat=args.repeat,wall_seconds=wall,prompt_tokens=len(x["prompt_token_ids"]),
+    output_tokens=len(o.outputs[0].token_ids),output_ids=list(o.outputs[0].token_ids),
+    finish_reason=o.outputs[0].finish_reason,metrics=serial(o.metrics) if o.metrics else None)
+   f.write(json.dumps(row,default=serial)+"\n");f.flush()
+   if (i+1)%16==0:print("PROGRESS",mode,i+1,"elapsed",time.perf_counter()-totalstart,flush=True)
+ after=llm.collective_rpc("sd_stats")
+ summary=dict(mode=mode,config=kw,args=vars(args),setup_wall_seconds=setup,
+  warmup_wall_seconds=warmtime,measurement_wall_seconds=time.perf_counter()-totalstart,
+  gpu_before=before,gpu_after=after,metrics_before=metrics_before,metrics_after=llm.get_metrics(),
+  slurm_job_id=os.environ.get("SLURM_JOB_ID"),cuda_visible_devices=os.environ.get("CUDA_VISIBLE_DEVICES"),
+  timing_valid=True,timing_contract="Per-request generate wall; compile/capture-affected request retried once, cold time retained; prefix cache off")
+ (outdir/(mode+"-r"+str(args.repeat)+".summary.json")).write_text(json.dumps(summary,default=serial,indent=2))
+ print("BENCH_DONE",mode,summary["measurement_wall_seconds"],summary["timing_valid"],flush=True)
+if __name__=="__main__":main()

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "training_seconds_cpu": 0.9440501210046932,
+  "training_examples": 12288,
+  "evaluation_examples": 384,
+  "accuracy": 0.9973958333333334,
+  "confusion_matrix": [
+    [
+      128,
+      0,
+      0
+    ],
+    [
+      0,
+      128,
+      0
+    ],
+    [
+      1,
+      0,
+      127
+    ]
+  ],
+  "optimizer_iterations": [
+    48
+  ],
+  "parameters": 98307,
+  "features": 32768,
+  "sklearn_version": "1.5.2",
+  "export_max_probability_error": 7.771561172376096e-16,
+  "export_parity_examples": 12672,
+  "bulk_inference_seconds_cpu": 0.4432911209878512,
+  "model_sha256": {
+    "vocabulary.json": "8c9d0127d27fac9e538e0fd16cd1fe9af826ec2dd099b108a1dbc3c99034852d",
+    "sklearn.joblib": "5b2c815a789705d1b46d4dce542a8d7b835258b67d998208986ae5d3c4f7cc15",
+    "router.npz": "64ec3fc154117eaa8fd8c40a2ebc5d44f454cfcd4c9f3291f41ccacb7245caab"
+  }
+}

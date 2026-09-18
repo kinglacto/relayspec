@@ -1,0 +1,49 @@
+{
+  "objective": "auf",
+  "normalization": "weighted mean within each microbatch, equal microbatch and rank average",
+  "trainable_parameters": 860160,
+  "optimizer_steps": 2,
+  "training_seconds": 1.2890257528051734,
+  "training_gpu_hours": 0.0007161254182250963,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "fusion_r56",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.5309503674507141,
+      "microbatches": 8,
+      "seconds": 1.2865440649911761
+    }
+  ],
+  "peak_cuda_bytes_rank0": 2299272192,
+  "lr": 0.0001,
+  "anchors_per_example": "dense tiling stride15",
+  "supervised_tokens_rank0": 800,
+  "supervised_tokens_global": 1764,
+  "coverage": "Every response token after the initial clean anchor exactly once per epoch",
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "initial_checkpoint_sha256": "796caf147d18fe6478c84db04ab60252692120be3cac46ceba699878aff3526b",
+  "count": 32,
+  "continued_training": true,
+  "optimizer_reset": true,
+  "source_sha256": {
+    "dense.py": "e4120d615398ac3d8094d138924b1f20ae393b3b2425bae027616531c5d3e8ba",
+    "launch.py": "4ff2a88d243542ca8fff10c747ae91a091d23583eab6c825c301807e43e7c100",
+    "probe_model.py": "db883575842b9069d74ac5c082ee2fcc4547012b3d73cee3515ed2fac839b42d",
+    "evaluate_variants.py": "a27f88df66c206fac261b4406a40221f41d27d17bf5a8d1482fe8c6c436b6dd5",
+    "common.py": "44273142e47ed7df79ae5f2a1fa29ddfe58655464e411e20bb2bce92bb3ba507",
+    "runtime.py": "86c034ae313c0507c5c3d222ef4cba94499d096df178d7832d07c572af7e09b0",
+    "analyze_probe.py": "1eb769190af0e8818f657ecbbc3df68d3283643a982dceed539f8c82fb39c215",
+    "fetch.py": "84e9fdec80e9af7b9bfbc9de8c6e8e4f438a6a558717edcccba0afc9b54e04cc",
+    "gate.py": "158ed772ee549fc468f0f67b006bc154f0d9f1aa48ac299b8984cdf09d309ae5",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "f65a340dac7bce852be8a8a110e7b3f7b8bd2884f2dce56a17b3d50226213efb",
+    "objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "model.py": "8d2a28db6c85a6102c0c40e1a3be094d815955a86926fcbf8c48146492f94e7c",
+    "probe.py": "917cbe4b1eca87edfe3973074a14b7de1be5076140fa9affe10c6fb4596eecb0"
+  }
+}

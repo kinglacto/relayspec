@@ -1,0 +1,53 @@
+{
+  "status": "bounded validation before scale",
+  "parent": "dflash_lora_rank_20260907",
+  "upstream_revision": "953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef",
+  "training": {
+    "examples": 4096,
+    "epochs": 3,
+    "anchors": 8,
+    "block": 16,
+    "cap": 4096,
+    "loss": "uniform upstream hard-token CE",
+    "lr": 0.0001,
+    "effective_batch": 8,
+    "checkpoint": "final"
+  },
+  "primary": {
+    "training_targets": [
+      "base",
+      "adapted"
+    ],
+    "eval_targets": [
+      "base",
+      "adapted"
+    ],
+    "variants": [
+      "fusion_r56",
+      "draft_r3"
+    ],
+    "matched_questions": true,
+    "continuations": "each training target generates its own continuations; representation and continuation effects are not separately identified"
+  },
+  "direct_rank2": {
+    "variants": [
+      "fusion_r2"
+    ],
+    "training_targets": [
+      "adapted",
+      "base"
+    ],
+    "comparison": "prior compressed rank2 and source rank56; same recipe, not individually tuned"
+  },
+  "eval": {
+    "count": 128,
+    "subset": "rank study fresh confirmation subset, now reused for follow-up comparisons",
+    "temperature": 0,
+    "cap": 2048,
+    "thinking": false,
+    "correctness": "exact IDs and finish reasons versus target-specific AR"
+  },
+  "second_domain": "user requests a new domain-specific target LoRA; selection ongoing",
+  "serving": "shared frozen drafter deployment experiment requires separate bounded runtime validation",
+  "max_gpus": 4
+}

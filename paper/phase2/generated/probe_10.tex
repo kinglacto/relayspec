@@ -1,0 +1,23 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.033cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}>{\raggedright\arraybackslash}p{1.017cm}@{}}
+\caption{Full Math intervention results}\\
+\toprule Intervention & Node & Control & Mean TPS & \ensuremath{\times} native (TPS) & Summed request seconds & $\tau$ & TPS \ensuremath{\times} control & Latency speedup \ensuremath{\times} control & Latency reduction\\\midrule\endfirsthead
+\multicolumn{10}{l}{\textit{Continued}}\\\toprule Intervention & Node & Control & Mean TPS & \ensuremath{\times} native (TPS) & Summed request seconds & $\tau$ & TPS \ensuremath{\times} control & Latency speedup \ensuremath{\times} control & Latency reduction\\\midrule\endhead
+\bottomrule\endfoot
+parent & node08 & parent & 195.3339 & 0.8887 & 469.13 & 6.8923 & 1.0000 & 1.0000 & 0.00\%\\
+parent & node09 & parent & 194.7817 & 0.8862 & 470.59 & 6.8923 & 1.0000 & 1.0000 & 0.00\%\\
+random\_\allowbreak{}remove & node09 & parent & 194.4424 & 0.8847 & 470.94 & 6.8735 & 0.9983 & 0.9993 & -0.07\%\\
+hook\_\allowbreak{}control & node08 & hook\_\allowbreak{}control & 193.6967 & 0.8813 & 472.79 & 6.8956 & 1.0000 & 1.0000 & 0.00\%\\
+hook\_\allowbreak{}control & node09 & hook\_\allowbreak{}control & 193.4648 & 0.8802 & 473.26 & 6.8956 & 1.0000 & 1.0000 & 0.00\%\\
+restore1 & node09 & parent & 189.0736 & 0.8603 & 482.30 & 6.7770 & 0.9707 & 0.9757 & -2.49\%\\
+restore0 & node08 & parent & 188.0331 & 0.8555 & 488.25 & 6.6363 & 0.9626 & 0.9608 & -4.07\%\\
+restore2 & node08 & parent & 180.0708 & 0.8193 & 511.39 & 6.3676 & 0.9219 & 0.9174 & -9.01\%\\
+perpendicular & node09 & hook\_\allowbreak{}control & 155.3280 & 0.7067 & 601.45 & 5.4175 & 0.8029 & 0.7869 & -27.09\%\\
+delta128 & node09 & parent & 153.9099 & 0.7003 & 601.05 & 5.4182 & 0.7902 & 0.7829 & -27.72\%\\
+restore3 & node09 & parent & 100.1638 & 0.4557 & 905.34 & 3.5735 & 0.5142 & 0.5198 & -92.39\%\\
+restore4 & node08 & parent & 71.1581 & 0.3238 & 1386.93 & 2.3407 & 0.3643 & 0.3383 & -195.64\%\\
+delta32 & node08 & parent & 58.2957 & 0.2652 & 1542.19 & 2.1151 & 0.2984 & 0.3042 & -228.73\%\\
+fusion\_\allowbreak{}remove & node08 & parent & 38.6362 & 0.1758 & 2288.12 & 1.4086 & 0.1978 & 0.2050 & -387.73\%\\
+delta2 & node09 & parent & 29.2849 & 0.1332 & 3067.04 & 1.0780 & 0.1503 & 0.1534 & -551.75\%\\
+delta1 & node08 & parent & 29.0863 & 0.1323 & 3112.75 & 1.0377 & 0.1489 & 0.1507 & -563.51\%\\
+radial & node08 & hook\_\allowbreak{}control & 28.2457 & 0.1285 & 3185.37 & 1.0155 & 0.1458 & 0.1484 & -573.73\%\\\end{longtable}\endgroup

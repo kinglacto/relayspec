@@ -1,0 +1,58 @@
+{
+  "trainable_parameters": 860160,
+  "optimizer_steps": 1536,
+  "training_seconds": 290.5110971238464,
+  "training_gpu_hours": 0.16139505395769246,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "fusion_r56",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.9443511962890625,
+      "microbatches": 2048,
+      "seconds": 102.10999953513965
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 1.794396162033081,
+      "microbatches": 2048,
+      "seconds": 95.96733670402318
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 1.7811923027038574,
+      "microbatches": 2048,
+      "seconds": 92.43202933575958
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3950764032,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "full_pipeline.py": "5a819aff11ff4bcb755d348d3a7d885aa7ed9ac664e8a8f4c59ef66488117396",
+    "download.py": "58fb3d8bcdb056bbec23c36c36c5cd5e9e50a6cda3be4a1e4d867fd786a044b6",
+    "launch.py": "5bb6ae5baa444a62ff2d8d7df240eb9fd1bb8543d8ee4abe3e8a6c1668797571",
+    "generate.py": "a8ba94324464d308c4816631eaf8669cbe46f095a1019d332985b1f708ce5309",
+    "probe_controller.py": "30a86eda1f0bcbbcfe4f580950c8eac3e7a3b2ceb1f5708ca0277178a15ee4d4",
+    "capture.py": "0a3c3d1cf7aa1e10274422f4d47493e0a696fd9053f1b93e414e23fdcfb743ce",
+    "report.py": "60a29b3cfab1b1d42744690a6946adf03b109d54eb2ff99e45f4af50c60e865e",
+    "evaluate_variants.py": "a27f88df66c206fac261b4406a40221f41d27d17bf5a8d1482fe8c6c436b6dd5",
+    "common.py": "44273142e47ed7df79ae5f2a1fa29ddfe58655464e411e20bb2bce92bb3ba507",
+    "check.py": "dac119756c3e95dc60f4fbbbb50ddcee9e5c05d43f6910516292fa9484c0318a",
+    "runtime.py": "39bc39042753fab566db6186bbfe2c76311e6ae2d02b910c3d11d734452139ea",
+    "collect.py": "0345b14d92d49e7d1372442e26ccbd9b1679757c6d687b88275f55fafee97591",
+    "boundary.py": "3488cb037b03d3b08311304379fa03fa4a6f4fbae6b2fde3fc1be96d4362d062",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "d7752e812414b5faac6f3175de543f6a17cd4178539e844f6c46a2443d74e46e",
+    "quantized_worker.py": "6913b1d914380f25661ec024479bb28e121516a32808ac2a9e17b968975fe288",
+    "validate_collection.py": "ada2608cc514d9f0e95467c0335cf501f6d812ec5909843c2c164fd8e357f2d9",
+    "model.py": "277e8da589b340aa4725081e76fef5974546d8dbc7d7ac6d33c6a64081096e5e",
+    "prepare_data.py": "7a4194522959aed424062ae61cb00f4ea1fa7c537082deca8069247771e79645",
+    "probe.py": "76a620171e6d4f0184ee72109c2f70333c296b75dafb2258a0fb7e50c3d1a3e3"
+  }
+}

@@ -1,0 +1,8 @@
+\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Saved T1 Transformers AR controls and selected 16k/25\% mapper, 128 prompts per task, cap 2,048. Rates are arithmetic means of request TPS. These are not vLLM concurrent-serving measurements.}\label{tab:t1ar}
+\resizebox{\linewidth}{!}{\begin{tabular}{llllll}\toprule
+Task & AR TPS & Native TPS & Mapped TPS & Native / AR & Mapped / AR\\\midrule
+math & 37.8373 & 219.7874 & 220.2604 & 5.8087 & 5.8212\\
+gsm & 37.7622 & 177.9411 & 176.8707 & 4.7121 & 4.6838\\
+code & 37.4970 & 151.6250 & 127.6082 & 4.0437 & 3.4032\\
+chat & 35.0880 & 89.5033 & 80.9335 & 2.5508 & 2.3066\\\bottomrule\end{tabular}}\end{table}

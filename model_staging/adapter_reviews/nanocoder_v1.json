@@ -1,0 +1,29 @@
+{
+  "repository": "usernamebetter/nanocoder-v1",
+  "revision": "f078bfc2722bdb7bf644906cc7d81662ab3de9d2",
+  "review_only": true,
+  "weights_downloaded": false,
+  "runtime_tested": false,
+  "format": "PEFT LoRA, r32 alpha32, seven standard attention/MLP projection types,504 tensors with compatible Qwen3-4B shapes",
+  "base_model": "unsloth/Qwen3-4B-unsloth-bnb-4bit",
+  "inference_note": "BF16 base plus adapter is dimensionally compatible but differs from publisher quantized-base target; requires bounded runtime/output checks",
+  "thinking": "template supports enable_thinking=False; agent output style explicitly includes Thought/Action/Patch/Reasoning",
+  "publisher_claims": {
+    "samples_approximately": 13700,
+    "best_step": 150,
+    "effective_batch": 8,
+    "humaneval_pass1": 0.494,
+    "livecodebench_public_tests_30": 0.133
+  },
+  "limitations": [
+    "No matched base benchmark",
+    "Custom combined metric not comparable to standard coding accuracy",
+    "Exact mixture and custom examples not fully released",
+    "Substantial target capability gain not established"
+  ],
+  "tokenizer_review": {
+    "vocabulary_merges_and_added_tokens_match": true,
+    "observed_pretokenizer_difference": "ByteLevel trim_offsets true versus false; same regex",
+    "token_ids_equal_in_six_bounded_offset_setting_tests": true
+  }
+}

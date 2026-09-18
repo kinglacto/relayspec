@@ -1,0 +1,19 @@
+{
+  "all": {
+    "tokens": 930941,
+    "mean_squared_correction": 1003755.5177943889,
+    "constant_squared_norm": 447262.4997928001,
+    "constant_energy_fraction": 0.44558908206611536,
+    "residual_energy_fraction": 0.5544109179338846
+  },
+  "response": {
+    "tokens": 544585,
+    "mean_squared_correction": 447185.10315509216,
+    "constant_squared_norm": 413699.2548901956,
+    "constant_energy_fraction": 0.9251185962398147,
+    "residual_energy_fraction": 0.07488140376018526
+  },
+  "seconds": 17.379165783058852,
+  "source_sha256": "f35cc0be33af1618fedcce0d8b05ae2d8c635d377157c6911a7b035a37ba9233",
+  "definition": "mu=mean_training(BA h); E||BAh||^2=||mu||^2+E||BAh-mu||^2; all positions primary because fusion consumes prefix context"
+}

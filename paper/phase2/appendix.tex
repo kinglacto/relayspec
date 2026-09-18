@@ -1,0 +1,229 @@
+\section{Reproducible training and evaluation contract}\label{app:methods}
+\subsection{Models, layers and parameter ownership}
+All main transferred models train five maps, retain the source fusion and RMSNorm gain, and retain the source draft body, embedding and head. Source/target widths and direction are defined in the main text. Qwen3 models use source and target slots [1,9,17,25,33]. T3 uses source [1,8,15,22,29] and target [1,7,13,19,25]. T4 uses Qwen source slots and Llama target slots [1,8,15,22,29]. Indices are zero-based transformer block outputs; a library's hidden-state tuple may include the embedding and must not silently shift these positions.
+
+\begin{center}\small
+\begin{tabular}{ll}\toprule
+Asset & Pinned revision or content hash\\\midrule
+Qwen/Qwen3-4B & \path{1cfa9a7208912126459214e8b04321603b3df60c}\\
+Qwen/Qwen3-8B & \path{b968826d9c46dd6066d109eabc6255188de91218}\\
+Qwen3-4B DFlash & \path{b74e3a329c4d963783143b1e970d95b002be72bd}\\
+Qwen3-8B DFlash & \path{9b41424b7109f9c5413454f481b09a82b85333f4}\\
+Unsloth Llama-3.1-8B-Instruct & \path{4699cc75b550f9c6f3173fb80f4703b62d946aa5}\\
+Unsloth Llama-3.2-3B-Instruct & \path{006f5dcd1393c3add266de40994ba96225e9689d}\\\bottomrule
+\end{tabular}\end{center}
+The inherited Llama drafter is content-pinned by SHA-256
+\path{738b12235328a8f3323b69e7d56bb7847c70908481fb86a209d12ca9d6cc1f3c}.
+Its pretrained block size is 10; the selected evaluation uses block size 16, an explicit deviation from that pretraining contract. The Qwen mask ID is 151669; the Llama source draft uses 128002. T4 retains the Qwen draft mask and source vocabulary. There is no compatible pinned native drafter for the Llama-3.2-3B target in this study.
+
+The native DFlash/PyTorch evaluation is based on DFlash 0.1.0, distribution hash
+\path{b3fe38d9413efc30a952c8b38b34f1dcc696ba6d7b865acbf540a34cc53afaa2}.
+The masked-block training implementation is the pinned SpecForge DFlash family implementation, with source files hashed in the accompanying manifest. The known training-source revision is 953d43a for the inherited DFlash training contract; local objective/integration changes are hashed separately. AUF is an implementation of the published support formula, not a claim of using author-released AUF training code. Full file hashes, per-pair model configurations and frozen source snapshots accompany the manuscript build.
+
+\subsection{Data and sampling}
+The selected corpus consists of 16,384 saved target-generated NuminaMath-derived trajectories \citep{numina}. T1 takes the same ordered saved cohort for all current size/coverage comparisons. A 4k or 8k fit takes its first 4,096 or 8,192 unique records. The normalized T1 cohort preserves token hashes, source row IDs and original shard hashes, but does not itself fully specify the public dataset revision. We therefore distinguish saved-token reproducibility from complete public-data regeneration; the unrelated earlier NuminaMath split is not silently substituted for this manifest.
+
+T2/T3 reuse 4,096 compatible trajectories each and generate the remaining 12,288 with vLLM; the selected total remains 16,384. T2 contains 19,569,631 response tokens and T3 15,554,236. T3 retains the historical chat-template date (11 September 2026). The maximum-generation setting of the reused T3 subset was not recorded; new generation uses a 4,096-token cap. This is a provenance limitation, not evidence of independently generated 4,096-token responses for every example. Public dataset revision and full text-template provenance must be supplied with a release before claiming regeneration from the public source alone.
+
+Let $P_b$ and $R_b$ be the prompt and response position sets. Half coverage samples $\lceil|P_b|/2\rceil$ and $\lceil|R_b|/2\rceil$ without replacement, independently by segment. Seeds derive from the token hash and segment. Quarter coverage takes $\lceil|P_b|/4\rceil$ and $\lceil|R_b|/4\rceil$ positions from the corresponding half samples using a separate deterministic seed. Every token position is used at 100\% coverage; padding is excluded. Sampling is fixed across epochs and both teachers use identical selected positions. Source and target process the full causal sequence before sampled features are persisted in BF16. Thus sampled supervision does not remove context from the teacher computation.
+
+For T4, a source-token boundary and target-token boundary must represent the same eligible text prefix. Positions are selected at 25\% of those eligible endpoints within each segment, not at 25\% of arbitrary target tokens. At inference the bridge converts source proposals into target-token candidates and verifies with the target. Text conversion, source-prefix bookkeeping and synchronization are included in timing. T4 is not a vocabulary-identical test of only the linear maps.
+
+Evaluation uses fixed 128-prompt MATH, GSM8K, LiveCodeBench and UltraFeedback instruction cohorts with target-appropriate saved prompt IDs. Chat is single-turn generation, not a multi-turn benchmark. No accuracy verifier is used to select outputs or score task success in these throughput tables. The same saved benchmark prompts recur across fitting comparisons; repeated inspection makes these development measurements even though the diagnostic examples are outside the training manifest. The accompanying hashes pin the available concrete workload files and their ordering.
+
+\paragraph{Standalone timing boundary.}
+After model loading, two separate warmup prompts generate up to 64 tokens each. Input tokenization and host-to-device placement precede timing. A GPU synchronization brackets the complete DFlash generation call; latency includes target prefill, draft construction, verification and decoding-loop overhead. Output transfer to CPU, text decoding and result serialization occur afterward. Requests are processed one at a time per GPU, including when the cohort is partitioned among workers. For Qwen, sampling arguments are temperature 0, top-$p$ 1 and top-$k$ 0; target and draft use PyTorch SDPA. The maximum context is 8,192 tokens, with an evaluation response cap of 2,048 and natural EOS stopping. No answer extraction or task-verifier pass enters the timed region.
+
+\subsection{Optimizer and exact reductions}
+All selected fits initialize independently at seed 42, use three epochs, no development-loss checkpoint selection, and export the final checkpoint. Trainable maps, relative-MSE arithmetic and optimizer state use FP32. Draft computation for token objectives uses BF16 autocast and a frozen vocabulary head. The selected MSE matrix multiplications disable TF32. AdamW uses zero weight decay and global gradient-norm clipping at 1. The peak learning rate is $10^{-3}$ for MSE and $10^{-4}$ for the original AUF/decay recipes; the identity retry uses $10^{-3}$ for all three.
+
+With $K$ total updates, the learning rate for update $k\in\{1,\ldots,K\}$ is
+\begin{equation}
+\eta_k=\eta_{\max}\min\left(1,\frac{k}{0.05K}\right)
+\frac{1+\cos\left(\pi\max\left(0,\frac{k-0.05K}{0.95K}\right)\right)}{2}.
+\end{equation}
+For 4,096/8,192/16,384 examples and three epochs, $K=1536/3072/6144$. Each epoch uses a deterministic permutation seeded by $42+e$, with $e=0,1,2$. Two GPUs each load two examples, repeated over two accumulation rounds. After each local loss is divided by two, DDP averages gradients over the two GPUs. Consequently
+\begin{equation}
+L_{\mathrm{step}}=\frac14\sum_{g=1}^{2}\sum_{u=1}^{2}L_{g,u}.
+\end{equation}
+AdamW uses its default momentum coefficients $(0.9,0.999)$ and optimizer epsilon $10^{-8}$. For MSE this is equal-example weighting over the eight records. For token objectives it is the mean of four locally token-normalized microbatch losses; it is not a single global token-normalized loss when support counts differ. CE is computed over the full vocabulary in two-block chunks, accumulating numerator and denominator before microbatch division. The denominator is clamped below by the floating-point type's smallest positive normal value; all supervised blocks here have positive support. Padding, the clean anchor and nonsupervised labels have zero loss.
+
+\paragraph{Complete selected training loop.}
+\begin{enumerate}
+\item Freeze both teachers and the source drafter. Generate and persist each target response once; preserve prompt/response lengths and token IDs.
+\item Causally extract the five source/target feature sequences, align token or text-prefix positions, and persist the fixed selected BF16 feature rows.
+\item Initialize the five FP32 maps. For each deterministic eight-record update, compute Eq.~\ref{eq:mse} with equal-example weighting, accumulate four local losses, average gradients, clip, set $\eta_k$, and update only the maps.
+\item For AUF/decay comparators, sample response anchors, build the clean-anchor plus mask blocks, compute Eq.~\ref{eq:token}, and backpropagate through the frozen draft transformer to the trainable interface. Recompute detached AUF support at each forward pass.
+\item After three epochs, form Eq.~\ref{eq:fold}, cast the folded export to BF16, preserve source embeddings/head and normalization, and evaluate the final checkpoint. Warm refinement instead loads the MSE epoch-three maps, starts a fresh AUF optimizer/schedule, and trains three further epochs.
+\end{enumerate}
+
+\subsection{Fitting versus collection cost}
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Transfer & Fit minutes & Fit GPU-hours & Updates & Last minibatch MSE\\\midrule
+T1 &24.91&0.8303&6144&0.239890\\
+T2 &19.09&0.6363&6144&0.270358\\
+T3 &20.58&0.6861&6144&0.421100\\
+T4 &\multicolumn{4}{l}{20m33s fit allocation; optimizer-only time not substituted}\\\bottomrule
+\end{tabular}\end{center}
+T4's allocation duration includes setup and is not comparable with the other optimizer-loop times. Last-minibatch MSE is not an epoch mean or held-out loss. A shared earlier T1 16k feature extraction took 3,325.78 seconds on one GPU; earlier 4k T2/T3 captures took 1,032.78/890.90 seconds. These are specific recorded captures, not the cost of the entire final adaptation campaign. One cache serves multiple fits and should be charged once. None of the 24.9-minute fitting claim includes rollout generation, extraction, setup, export or evaluation.
+
+\begin{figure}[h]\centering\includegraphics[width=.78\linewidth]{figures/cost.pdf}
+\caption{Measured T1 adaptation tradeoff, excluding collection. Labels give example counts in units of 1,024. The vertical quantity is the equally weighted geometric mean of four standalone TPS ratios, not a measured mixture throughput.}\end{figure}
+
+\input{generated/collection_costs}
+
+\section{Analytical interpretation with explicit assumptions}\label{app:theory}
+\subsection{Why interface error can matter for token decisions}
+Stack all context features that a particular draft block consumes into $C$, and write its frozen downstream logit function as $f(C)$. Suppose $f$ is locally $L$-Lipschitz in a stated neighborhood from Euclidean context norm to maximum logit error. Then
+\begin{equation}
+\norm{f(\hat C)-f(C_s)}_\infty\le L\norm{\hat C-C_s}_2.
+\end{equation}
+If the source-context logit winner has margin $m$ over the next token and $m>2L\norm{\hat C-C_s}_2$, its argmax is unchanged. The proof applies the error bound once to the winning logit and once to the competing logit. This is a sufficient local condition, not a measured bound in these experiments. Preserving the source drafter's decision also does not guarantee agreement with the new target. Mean reconstruction loss does not control every position or supply a universal lower bound on $m$. The result explains why compatibility is a plausible mechanism, not why MSE must maximize acceptance.
+
+For a block with $K$ proposals, let $L_a\in\{0,\ldots,K\}$ be the number of consecutive accepted draft tokens. The identity
+\begin{equation}
+\E[L_a]=\sum_{j=1}^K\Pr(L_a\ge j)
+\end{equation}
+follows by writing $L_a$ as a sum of threshold indicators; it requires no independence assumption. AUF focuses supervision on this prefix support. However, when a random interface predicts almost no correct leading tokens, the supported fraction can be near $1/K$. In the held-out initializer diagnostic it is 6.81--7.48\% for $K=15$. This is a post-hoc diagnostic of support, not a measured training-gradient history, and does not prove that AUF is unable to learn from that initialization.
+
+\subsection{The factorization changes optimization even when exports have the same shape}
+For a branch with effective matrix $G_i=F_iW_i$ and fixed $F_i$, the chain rule gives
+\begin{equation}
+\nabla_{W_i}L=F_i^\top\nabla_{G_i}L.
+\end{equation}
+For one plain SGD step of size $\eta$, this induces
+\begin{equation}
+\Delta G_i=-\eta F_iF_i^\top\nabla_{G_i}L.
+\end{equation}
+A directly optimized $G_i$ instead takes $-\eta\nabla_{G_i}L$. Thus the pretrained fusion changes the optimization geometry of five-map training. If $F_i$ is nonsingular, the effective linear function class need not be smaller; if singular, accessible outputs are constrained to its range. The actual experiments use AdamW and different objectives, so the SGD relation is explanatory algebra, not an exact account of their optimizer trajectories or proof that conditioning caused the observed gap.
+
+\subsection{Energy is neither variance nor acceptance retention}
+For an update matrix $A$ with singular values $\sigma_j$, the recorded energy is $E_k=\sum_{j\le k}\sigma_j^2/\sum_j\sigma_j^2$. Activation correction energy is measured on uncentered vectors, so a mean offset contributes to it. With feature second moment $S=\E[hh^\top]$, residual update $A-A_k$ has mean squared action
+\begin{equation}
+\E\norm{(A-A_k)h}_2^2=\operatorname{tr}\big((A-A_k)S(A-A_k)^\top\big).
+\end{equation}
+Matrix energy ignores $S$, and feature energy ignores downstream decision margins. Neither is a throughput guarantee. Our AUF rank truncations directly test deployment and show severe losses even though some activation spectra are concentrated.
+
+For RMSNorm, write $N(z)=\Gamma z/r$, where $r=\sqrt{\norm z^2/d+\epsilon_N}$ and $\Gamma$ is diagonal gain. Its Jacobian is
+\begin{equation}
+J_N(z)=\Gamma\left(\frac I r-\frac{zz^\top}{d r^3}\right).
+\end{equation}
+When $\epsilon_N=0$, the radial direction is locally annihilated. Finite corrections relative to a random $z_0$ need not behave like small positive rescalings; radial removal can change the normalized direction of a combined update. This is why the radial/perpendicular interventions cannot establish that the parallel component of a trained map is globally useless.
+
+\subsection{Speed, retention and amortization}
+Native throughput retention $R=v_m/v_n$ is not the fraction of AR-relative savings retained. For a common-work denominator, a latency-savings retention would be $(T_{AR}-T_m)/(T_{AR}-T_n)$, which requires a valid AR reference. These are not interchanged in our tables. If adaptation costs $C$ GPU-seconds and saves $\delta$ GPU-seconds per deployed request relative to a declared feasible alternative, break-even requires $N\delta>C$. When mapped decoding is slower than an already available native drafter, $\delta<0$ for that comparator and there is no inference-time payback against it. Reuse can still avoid the cost of training or maintaining another drafter, but that avoided pretraining cost is not measured here.
+
+\section{All size, coverage and objective measurements}\label{app:scaling}
+All following standalone rows use complete 128-prompt cohorts. Results from incomplete cohorts are not extrapolated. Quarter/half/full coverage refers to prompt and response feature supervision; the token-objective block-anchor budget is a different axis. No new main-study rollout-cap sweep was performed: all selected main fits use the recorded 4,096 cap. Earlier tiny-position reconstruction experiments are excluded from the approved coverage study.
+\input{generated/ar_inventory}
+\input{generated/t1_ar}
+\input{generated/transfer_pooled}
+\input{generated/scaling_all}
+\input{generated/result_05}
+The 4k complete-coverage fit was timed on a different L40S node from the corresponding half-coverage control. Separate timing passes, node placement and one-seed variation limit attribution of small differences to token coverage.
+
+\section{Architecture controls and their costs}\label{app:architecture}
+Five-W is Eq.~\ref{eq:interface}. Direct fusion trains $G\in\R^{2560\times20480}$ initialized to the same folded initial function. A joint map trains $J\in\R^{12800\times20480}$ before frozen $F$, initialized block-diagonally from the five initial maps. BA28/56/128 replace each entire $W_i$ by $B_iA_i$, initialized by the rank-$r$ SVD approximation of the Xavier map with square-root singular values split between factors. They are not low-rank residual updates around a retained full matrix. The native-body rank-128 LoRA uses alpha 256, dropout zero, and attention/MLP projections in the larger Qwen3-8B-native drafter; its fusion is excluded.
+
+Five-W/direct fusion have 52,428,800 trainable entries; joint mapping has 262,144,000; BA28/56/128 have 931,840/1,863,680/4,259,840; the native-body control has 48,496,640. The architecture sweep evaluates Math and Code, while the reused five-W and native-body endpoints cover all four tasks. Absent GSM/Chat architecture-control cells were not run and are not inferred.
+
+The EAGLE-3 control is a native external checkpoint under its pinned Transformers tree implementation; it is not a transferred EAGLE mapper trained in this campaign. Its emitted/verification accounting is EOS/cap-trimmed and overshoot work remains timed.
+\input{generated/result_08}
+\input{generated/result_09}
+
+\section{Warm refinement: final endpoints and additional complete cohorts}\label{app:warm}
+The four principal warm refinements start from the same 8k/MSE50 epoch-three checkpoint. ``Seen 4k/8k'' means the first 4,096/8,192 parent records; ``unseen'' means the next disjoint 4,096/8,192. They train three AUF epochs at LR $10^{-4}$ with a fresh optimizer, 32 anchors, seed 42 and global batch eight. Fitting time includes the MSE parent once. Native comparisons are made independently for each workload; no selection of one checkpoint per workload is presented as a single general solution.
+\input{generated/probe_09}
+The additional early trajectories below provide every completed 128-prompt observation from that refinement inventory. Epoch-one/two checkpoints belong to a three-epoch schedule, not separately optimized shorter schedules. Some trajectories lack complete downstream evaluation; missing observations are not zeros. Row IDs connect the split tables. In the ``TPS change'' column, the historical denominator is native, not the MSE parent; the separately named parent ratio is the parent comparison. The reported fit cost is cumulative through the checkpoint.
+\input{generated/result_00_performance}
+\input{generated/result_00_comparisons}
+\input{generated/result_00_cost}
+
+\section{Complete mechanistic evidence}\label{app:probes}
+\subsection{Live endpoints and feature reconstruction}
+The primary diagnostic parents are 8k/three-epoch Xavier MSE50 (LR $10^{-3}$), AUF and decay CE (LR $10^{-4}$). Feature geometry uses 64 training examples and 7,090 sampled positions: 2,994 prompt and 4,096 response. The tables below report live throughput/acceptance separately from reconstruction error and layer cosine. Slot 0--4 is a layer-slot index, not a token position. Lower normalized reconstruction error is favorable, but MSE directly optimizes it.
+\input{generated/probe_01}
+\input{generated/probe_02}
+\input{generated/probe_03}
+
+\subsection{Held-out, common-input comparisons}
+Eight prompt-length quantiles per workload give 32 held-out examples, with eight fixed anchors per example (64 blocks per task). Each variant sees the same saved native continuation. Full CE averages all valid labels irrespective of training objective. AUF support is the fraction of labels that would receive AUF loss, including the first wrong label; it is not token accuracy. Correct prefix excludes the verifier bonus. Prompt/response context errors average positions within each record, then records equally. Midpoints average all five maps without fitting. These small probes are not a new final test set.
+\input{generated/probe_04}
+\input{generated/probe_05}
+\input{generated/probe_06}
+\input{generated/probe_07}
+\subsection{All four live midpoint interventions}
+The reference for parent-relative latency reduction is the named cold AUF/decay endpoint. All four midpoint evaluations contain 128 requests. Timing passes are separate. The interpolation changes all five maps, not one isolated feature statistic.
+\input{generated/probe_08}
+
+\subsection{AUF branch, rank and directional interventions}
+Let $\Delta W_i=W_i-W_{0,i}$. Restoring slot $i$ replaces $W_i$ by $W_{0,i}$. A rank-$k$ intervention truncates $\Delta W_i$ by SVD and adds it back to the full random $W_{0,i}$. Fusion-sensitive removal takes 32 leading right-singular directions $Q_i$ of $F_i\Delta W_i$ and uses $W_{0,i}+\Delta W_i(I-Q_iQ_i^\top)$. Random removal uses 32 random orthonormal directions per slot: a rank-matched, not energy-matched control.
+
+For $z_0=\sum_iF_iW_{0,i}h_i$ and $\delta=\sum_iF_i\Delta W_i h_i$, define
+\begin{equation}
+\delta_\parallel=\frac{\delta^\top z_0}{\max(\norm{z_0}^2,10^{-12})}z_0,
+\qquad\delta_\perp=\delta-\delta_\parallel.
+\end{equation}
+Radial/perpendicular interventions feed $N(z_0+\delta_\parallel)$ or $N(z_0+\delta_\perp)$; the matched hook control reconstructs $N(z_0+\delta)$. In the table, parent denotes the unmodified AUF checkpoint. Nodes denote separate L40S measurements, not distinct training seeds. The unmodified Code parent completed at 58.5547 TPS, 0.3862 times native, 1,138.60 summed seconds, and acceptance 2.3456. Code sensitive/random-removal cohorts were incomplete; there is no complete cross-domain replication of those two destructive interventions.
+\input{generated/probe_10}
+
+\subsection{All recorded energy spectra}
+For each objective and slot, matrices $W_i$, $\Delta W_i$ and $F_i\Delta W_i$ have distinct spectra. Correction activations are $F_i\Delta W_i h_i$, evaluated separately on prompt and response positions and not centered. Each complete-spectrum cell lists rank 1/2/32/128 percentages in that order. Energy concentration is not substituted for a live speed measurement. In particular, none of the MSE energy rows establishes a successful compressed MSE deployment.
+\input{generated/probe_11}
+\input{generated/probe_12}
+
+\subsection{Rectangular identity and learning rate}
+All new maps start at $[I_{2560}\;0_{2560\times1536}]$; all three fits use 8,192 examples, three epochs and LR $10^{-3}$. MSE uses quarter coverage, and token objectives use 32 response anchors. Training cap remains 4,096 and evaluation cap 2,048. The old MSE25 comparison has the same LR and differs only in initialization; the token comparisons also change LR by tenfold. Four disjoint GPU shards are combined for each 128-request cohort; each request is still generated serially. All 12 cohorts match saved native outputs on 128/128. There are no repeated timing trials to prove that the GSM8K timing reversal is noise.
+\input{generated/probe_13}
+\input{generated/probe_14}
+\input{generated/probe_15}
+
+\section{Additional complete Phase 2 observations}\label{app:inventory}
+This inventory retains completed earlier one-epoch and continued-training observations separately from the selected three-epoch recipe, rather than pooling them into the headline comparison. A run identifier records pair, architecture, objective, example count, anchor budget and epochs where present. ``Plus2'' denotes two additional epochs of a continued run, not an independent fresh three-epoch fit. Its fitting time is the recorded continuation duration. ``Historical'' denotes a separately recorded pass whose physical node is not present in the consolidated row. Neither shared names nor copied files create independent replications. The selected T1--T4 table takes precedence over these earlier recipes.
+\input{generated/result_26}
+\subsection{Complete fits, including those without a complete evaluation}
+A completed optimizer loop does not imply that a full inference cohort exists. The following training inventory reports those fits without inventing downstream performance. Setup, interface initialization and export durations remain separate from optimizer-loop time. Each checkpoint may serve multiple workload evaluations, so fitting costs are not multiplied by the number of task rows.
+\input{generated/result_27}
+
+\subsection{Separate LoRA coverage controls}
+For completeness, the Phase 2 inventory also records six same-model LoRA-target coverage controls. They are not additional cross-model transfer pairs. All use 4,096 examples, one epoch, 512 updates, LR $10^{-4}$ and 32,768,000 trainable parameters. Prompt and response features receive 50\% or 100\% coverage. Evaluation has 128 prompts per domain, with response caps 2,048/8,192/2,048 for GSM8K/KiCad/NanoCoder. Fitting seconds exclude collection, setup and export. The mean-throughput change versus AUF also changes feature backend and supervision structure; it is not an isolated loss comparison.
+\input{generated/lora_coverage}
+
+\section{Independent five-map confirmation (supplementary only)}\label{app:independent}
+The supplied RelaySpec report's Appendix J \citep{relayspecartifact} independently trains five rectangular maps for T1 using 16,384 newly generated NuminaMath responses capped at 4,096, 25\% segment-stratified positions, three epochs, Xavier seed 42 and normalized layer-plus-context MSE. It uses batches of 2,048 positions (7,911 updates), rather than our eight-example batches. It reports 5,398,695 selected positions per epoch and no validation-based checkpoint selection. Its NuminaMath evaluation cohort and vLLM runtime differ from our four-workload Transformers study; neither its weights nor its results are pooled into our canonical curves.
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrr}\toprule
+Assignment & AR pooled TPS & Native pooled TPS & Mapped pooled TPS & Mapped/native [95\% CI]\\\midrule
+Original &26.05&163.57&167.83&1.026 [1.018,1.034]\\
+Reversed GPUs &26.05&163.67&167.97&1.026 [1.018,1.034]\\\bottomrule
+\end{tabular}}\end{center}
+This is single-request, not a concurrent-serving result. It uses BF16 batch-invariant vLLM 0.28 on L40S, greedy nonthinking decoding, no prefix cache, 128 prompts and cap 2,048. All arms return the same 124,899 tokens, with 104 natural stops and 24 cap stops; the AR measurement is reused across the two speculative passes. Native/mapped acceptance in the original comparison is 7.2741/7.0785, including the bonus. Paired request intervals are conditional on one trained checkpoint, not training-seed uncertainty. Source-reported fitting is 14.4 minutes on one GPU, with generation 96.4 minutes on two GPUs and capture/validation 52.0 minutes on two GPUs. These times have different boundaries from our fitting-only values. The independent report's other transfer and short-context scaling campaigns are not included in this manuscript.
+
+\section{Complete optimized concurrent-serving measurements}\label{app:serving}
+All 52 non-AR method/workload/concurrency cells are complete: 32 for T1, eight for T2, four for T3 and eight for T4. Each contains 128 requests, for 6,656 requests total. T3 has no native arm; all 28 concurrent AR cells are complete, adding 3,584 requests for 10,240 requests overall. All retained cells have zero observed JIT events and use vLLM 0.28.0+cu129, PyTorch 2.13.0+cu129 and Transformers 5.16.1.
+
+Use one vLLM engine per arm on an L40S, with the same selected checkpoint as standalone. BF16, FlashAttention, 15 draft proposals, mode-3 compilation, automatically supported async scheduling/graphs, 32 engine slots, 32,768 batched tokens and 80\% GPU-memory fraction are fixed. T1--T3 use the V1 model runner; T4 uses V2 for its tokenizer bridge. The published DFlash integration command supplies the 32,768-token budget, FlashAttention and 15 proposals; the complete profile is an adapted version-pinned experiment, not an exact reproduction of every upstream setting. Prefix caching is enabled and reset before every measured cell. No numerical-output-equality certificate is assumed for the optimized profile.
+
+Aggregate throughput is total returned tokens divided by measured workload wall time, including workload drain. Per-request latency starts after acquisition of the client concurrency semaphore; it includes the actual inference and local HTTP streaming, not waiting for a client slot. TTFT is time to first returned token; TPOT excludes that first-token latency and is defined only when more than one token is returned. vLLM acceptance is $1+$ accepted draft tokens divided by verification steps using timed counter deltas. Allocation and reservation memory snapshots are not peak memory.
+
+Warmup precedes timing. If observed JIT enters a measured cell, preserve the complete cold attempt, reset prefix cache and repeat in the same engine; accept the first zero-observed-JIT attempt, not the fastest one. Stop after three contaminated attempts. All attempt durations count toward experiment cost. This excludes detected compilation contamination, not every possible source of system noise.
+\input{generated/serving_t1}
+\input{generated/serving_other}
+\input{generated/serving_ar_comparisons}
+\input{generated/serving_latency}
+\input{generated/serving_accounting}
+\input{generated/serving_survival}
+
+\subsection{Earlier serving profile, reported separately}
+These completed measurements use the earlier compilation-mode-0 profile: async scheduling disabled, FULL\_DECODE\_ONLY CUDA graphs, 8,192 batched tokens, capacity32, memory fraction0.8 and prefix caching enabled/reset per cell. They are retained for completeness, not combined with the optimized campaign or used for its headline ratios. The optimized tables above are the canonical serving results. The T3 table also repeats standalone rates to identify the shared checkpoint; its vLLM columns are the older serving measurements. Each cohort contains 128 prompts. These are distinct timing profiles, not independent repeats of the same configuration.
+\input{generated/legacy_serving_31}
+\input{generated/legacy_serving_35}
+\input{generated/legacy_serving_37}
+\input{generated/legacy_serving_38}
+
+\section{Reproducibility, ethics and evidence boundaries}
+The manuscript's source snapshot, table extraction, raw quarter-coverage result copies, figure generation and source-file hashes are packaged together. Numerical tables are generated from explicit completed-result tables and raw rows for every coverage setting in the scaling study. A build check verifies required evidence coverage, complete serving cells and citation/reference resolution. The draft does not claim that its data artifacts contain redistributable model weights or that all public-data generation metadata has been recovered.
+
+No additional model training is performed to write this paper. These experiments optimize inference rather than measure improved task quality; they do not establish safety properties of generated content. Model and dataset releases retain their respective licenses. The paper has no author names or identifying acknowledgments. The remaining provenance/uncertainty limitations mean that a final submission needs a numerical and release audit; formatting a manuscript is not evidence that those scientific obligations have been fulfilled.

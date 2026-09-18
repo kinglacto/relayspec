@@ -1,0 +1,232 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{style/iclr2027_conference, times}
+\usepackage{amsmath, amssymb, booktabs, array, longtable, graphicx, microtype}
+\usepackage[hyphens]{url}
+\usepackage{xurl}
+\usepackage[colorlinks=true, allcolors=blue, breaklinks=true]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title{One Drafter, Many LoRAs:\\Shared Drafting through Feature Adaptation}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Multi-LoRA services share a language-model backbone across specializations, but speculative decoding introduces a second adaptation problem: how should one shared drafter follow different target behaviors? We study specialization at the target-feature interface while freezing the pretrained draft transformer. Five identity-initialized linear maps train through the frozen drafter and fold into its fusion matrix for inference. A 42-cell architecture/objective comparison and 96-cell supervision-budget study characterize when this interface is useful and when body adaptation or decaying cross-entropy is stronger. On three Qwen3-4B LoRA workloads, the selected interface improves pooled standalone throughput by 30.6\%, 87.5\% and 5.3\% over native DFlash. Shared-serving evidence distinguishes a rank-56 fusion bank, improving twelve-client throughput by 31.8--32.9\%, from a newer five-map implementation with larger observed throughput gains. A pooled fusion adapter nearly matches separate experts, limiting claims that specialization must be target-specific. Mechanistic interventions distinguish identity preservation, directional correction and optimization geometry; they do not support simple cancellation of the target LoRA's feature shift. The contribution is a measured adaptation and deployment strategy, not a new speculative verifier or acceptance-aware loss.
+\end{abstract}
+
+\section{Introduction}
+LoRA makes it practical to offer several specialized assistants from one language-model backbone \citep{lora}. The same server can host mathematical reasoning, circuit design and coding adapters without replicating the target's full weights. Speculative decoding introduces a further deployment decision. A fast draft model proposes a block, and the selected target verifies it \citep{leviathan,chen}. If the drafter follows one specialization poorly, the server spends computation proposing tokens that will be discarded. Maintaining a separate draft transformer for every specialization would erode the sharing that makes multi-LoRA serving attractive.
+
+Draft adaptation is already a studied problem. Efficient Draft Adaptation separates shared and private draft components \citep{eda}; OmniDraft adapts a drafter online across target vocabularies \citep{omnidraft}. We ask a narrower architectural question: \emph{how much specialization can be placed entirely in the interface that converts target features into draft context?} DFlash conditions a parallel block drafter on intermediate target states \citep{dflash}. Those states already reflect the active target LoRA. Changing how the frozen draft body reads them may improve its proposals without changing the body's parameters.
+
+Our primary parameterization inserts five full linear maps before DFlash's frozen fusion blocks. Identity initialization preserves the native starting function. After training, matrix multiplication folds the maps into the existing projection: standalone inference adds no sequential mapping layer. A shared engine associates each request's target identity with its corresponding fusion bank. This is localization of adaptation, not a claim of tiny parameter count: the 4B interface has 32.768 million trainable entries and training still differentiates through the frozen body.
+
+We organize the evidence around three questions. First, does this interface compete with draft-body adaptation under matched data and optimization? Second, do extra training examples and proposal anchors justify their fitting cost? Third, can interface adaptation benefit a heterogeneous service once routing, batching and verification are included? We distinguish measured inference contracts throughout.Serving demonstrates a 31.8--32.9\% throughput improvement for a rank-56 fusion bank; newer five-map serving measurements broaden concurrency and model size under their own execution configuration.
+
+Three findings constrain the story. The full interface is useful, but body LoRA wins the default NanoCoder comparison and decaying CE wins default KiCad. A pooled rank-56 adapter approaches separate experts on the tested mixture, so the evidence favors sharing draft computation more strongly than requiring a private adapter for every target. Finally, the five-map mechanism study supports useful directional conditioning and parameterization-dependent updates, not an explanation that the mapper simply reverses the target LoRA. These qualifications define the contribution: an experimentally characterized, foldable interface for reusing draft computation, with explicit evidence about its limits.
+
+\section{Method: specialize the conditioning, preserve the draft body}
+\subsection{Fixed target verification and feature-conditioned proposals}
+Let $T_e$ denote the base target with LoRA $e$ active, and $D_\phi$ a pretrained drafter. In greedy speculative decoding, a draft block is verified by $T_e$, accepting a matching prefix and committing a verifier token \citep{leviathan, chen}. Changing proposals leaves the intended verification rule unchanged.
+
+At prefix position $t$, the target supplies five states $h_{it}\in\R^d$. The native interface concatenates them and applies frozen fusion $F=[F_1,\ldots, F_5]\in\R^{d\times 5d}$, then frozen normalization $N$:
+\begin{equation}
+z_{0t}=\sum_{i=1}^{5}F_i h_{it},\qquad u_{0t}=N(z_{0t}).
+\end{equation}
+We learn five $W_i\in\R^{d\times d}$ and replace the conditioning by
+\begin{equation}
+z_t=\sum_{i=1}^{5}F_iW_i h_{it},\qquad u_t=N(z_t),\qquad W_i^{(0)}=I.\label{eq:fivew}
+\end{equation}
+The target, embeddings/head, normalization and draft transformer remain frozen. Gradients traverse the frozen draft computation to update $W_i$. For Qwen3-4B, $d=2560$ and $5d^2=32{,}768{,}000$ parameters; for 8B, $d=4096$ and $5d^2=83{,}886{,}080$. The two sizes have different widths: the 8B study adapts its native 8B drafter, not the 4B draft transferred across widths.
+
+At export, precompute
+\begin{equation}
+G=[F_1W_1,\ldots, F_5W_5].\label{eq:fold}
+\end{equation}
+Inference applies the original-shaped $Gh$. There is no additional mapper matrix multiplication. Multi-target serving retains one folded $G_e$ per target specialization, one target backbone and one draft body. Per-row bank selection must follow request ownership; a global mutable matrix swap is insufficient under heterogeneous batching.
+
+\subsection{Architecture controls}
+The matched study compares seven architectures under each loss. Five-W uses Eq.~\ref{eq:fivew}. A \emph{joint W} instead learns $W\in\R^{5d\times 5d}$ on the concatenation, giving $FWh$ and $25d^2=163.84$M parameters at 4B. A \emph{full fusion residual} learns $\Delta F\in\R^{d\times 5d}$, giving $(F+\Delta F)h$, with the same 32.768M parameters as five-W. Its residual starts at zero.
+
+Three \emph{five-BA replacement} variants use $W_i=B_iA_i$ at ranks $r\in\{28, 56,128\}$, with $A_i\in\R^{r\times d}$ and $B_i\in\R^{d\times r}$. Their effective scale is one; the implementation directly uses $B_iA_i$. Initialization uses cached training-feature PCA bases $Q_i$, with $B_i=Q_i$ and $A_i=Q_i^T$. Thus these start as rank-$r$ projectors, not identity plus a small residual. They have $10dr$ parameters. Their failures do not establish that an identity-preserving low-rank residual would fail.
+
+The competing \emph{body LoRA} uses rank 128, alpha 256, zero dropout on all draft attention/MLP projections: q/k/v/o and gate/up/down. Fusion is excluded. It trains 36.700M parameters at 4B, exceeding the mapper's count; we do not weaken it to match a smaller parameter budget. All exportable static changes are merged for standalone evaluation.
+
+\subsection{Masked-block training and two objectives}
+We generate continuations from each active target and persist the exact token IDs and target features. Fitting uses those caches; the target does not decode again at each update. Given a response anchor $a$, a DFlash block has one clean anchor token and fifteen masked prediction positions. It sees prefix target features, with the pinned upstream block attention/masking contract. This is block prediction, not ordinary causal next-word CE on an unmasked token stream.
+
+Let $m_{bj}$ be the valid response-label mask, excluding the anchor and padding, and $\ell_{bj}=-\log q_{bj}(y_{bj})$. Positions are zero-based, with the known anchor at $j=0$. The pinned upstream DFlash decaying CE is
+\begin{equation}
+v_{bj}=m_{bj}\exp\!\left[-\frac{\max(j-1, 0)}{7}\right],\qquad
+L_{\mathrm{decay}}=\frac{\sum_{b, j}v_{bj}\ell_{bj}}{\sum_{b, j}v_{bj}}.\label{eq:decay}
+\end{equation}
+The first masked slot has weight one. Predictions after a mistake continue to contribute, with exponential position decay.
+
+AUF uses the published accept-until-fail support rule \citep{specauf}, implemented here on top of pinned SpecForge:
+\begin{align}
+ c_{bj}&=\mathbf 1[\arg\max_v q_{bj}(v)=y_{bj}\ \lor\ m_{bj}=0],\\
+ s_{bj}&=\operatorname{stopgrad}\!\left(\prod_{k<j}c_{bk}\right),\\
+ L_{\mathrm{AUF}}&=\frac{\sum_{b, j}m_{bj}s_{bj}\ell_{bj}}{\sum_{b, j}m_{bj}s_{bj}}.\label{eq:auf}
+\end{align}
+The first failure remains supervised; only later positions are removed. The support is recomputed from current predictions and has no gradient. We introduce neither AUF nor DFlash; our experiments test these objectives across adaptation parameterizations. Chunk numerators/denominators are aggregated within microbatches before the implemented accumulation/DDP average, not as one global dataset ratio.
+
+Why might support matter? If $L$ is the number of consecutive accepted proposals out of $K$, then
+\begin{equation}
+\E[L]=\sum_{j=1}^{K}\Pr(L\ge j).\label{eq:survival}
+\end{equation}
+No independence assumption is required. Fixing an unreachable late slot can lower token CE without affecting the accepted prefix. AUF addresses that mismatch, but Eq.~\ref{eq:survival} does not prove that AUF maximizes speed: verifier cost, draft cost and batching also matter.
+
+\section{Experimental design}
+\paragraph{Targets and workloads.}
+The 4B targets are the existing GSM8K math adapter, KiCad netlist adapter and NanoCoder adapter. Each uses its task-specific frozen training/evaluation cohort; the same 128 held-out prompts per domain are reused across comparisons. The 8B study uses published math and CodeAlpaca target adapters, with 4,096 unique training prompts and 128 evaluation prompts each. The 8B math adapter is published as OpenMathSFT adaptation; it is not claimed to have been trained on GSM8K. Adapter paths, pins and prompts are recorded in Appendix~\ref{app:recipe}.
+
+\paragraph{Matched fitting.}
+The initial 42 cells use 4,096 examples, 32 sampled anchor blocks, one epoch and a 4,096-token response cap. AdamW uses learning rate $10^{-4}$, zero weight decay, norm clipping 1, 5\% warmup then cosine decay, seed 42. Two GPUs, two examples per GPU and two accumulation steps give global batch 8 and 512 updates. The final checkpoint is used, with no dev-set selection. Fitting times exclude previously generated rollouts/features. Frozen-body backpropagation remains substantial, so parameter savings are not asserted to imply proportional compute savings.
+
+\paragraph{Scaling.}
+For five-W and body-r128, under both objectives, we sweep anchors $\{8, 24, 32, 64,128\}$ at 4,096 examples and examples $\{4096, 8192, 12288, 16384\}$ at 32 anchors. The intersecting cell is counted once: eight cells per architecture/loss/domain, 96 total. Each fit starts independently and runs one epoch, giving 512/1,024/1,536/2,048 updates. This is not a full factorial interaction study or a validated scaling law. GSM8K repeats only after exhausting the compatible 4,096-example cache; KiCad uses its 15,366 unique cached examples before repetition at the largest budget; NanoCoder has sufficient unique examples. Requested anchors are bounded by available positions.
+
+\paragraph{Inference and metrics.}
+Standalone measurements use pinned DFlash Transformers, BF16/default SDPA on L40S, greedy decoding, thinking disabled and one request at a time. Response caps are 2,048/8,192/2,048 for math/KiCad/NanoCoder and 2,048 for both 8B domains. For $n$ requests with output lengths $o_i$ and times $t_i$, report
+\begin{equation}
+\overline{\mathrm{TPS}}=\frac 1n\sum_i\frac{o_i}{t_i},\quad
+S=\frac{\overline{\mathrm{TPS}}_{\mathrm{method}}}{\overline{\mathrm{TPS}}_{\mathrm{reference}}},\quad
+g=100(S-1).\label{eq:metrics}
+\end{equation}
+These give each request equal weight. Aggregate serving throughput is $\sum_i o_i/T_{\rm workload}$, a separate metric. Acceptance includes committed bonus tokens according to each upstream counter convention. Live vLLM acceptance is computed from timed counter deltas; DFlash standalone uses its recorded acceptance-length lists. We retain raw counts rather than pretending backend counter implementations are identical.
+
+The evaluation cohort has been repeatedly inspected for architecture choice and probe design; findings are exploratory, despite its training holdout. Paired prompt bootstrap intervals quantify within-cohort timing uncertainty, not seed or hardware variability. Excluded scaling repeats do not support any claim in this paper.
+
+\section{Results}
+\subsection{A full interface is useful; no objective wins universally}
+\input{generated/sweep/main_arch}
+The selected five-W AUF gains 37.58\%, 89.52\%, 8.07\% over native on GSM8K, KiCad, NanoCoder. Its fits take 2.66, 5.32, 2.76 minutes, respectively. Under the same AUF recipe, body-r128 gains 36.41\%, 75.46\%, 9.82\%. The mapper's benefit over that body baseline is domain-dependent; NanoCoder is a counterexample to universal superiority. The body comparator has 36.700M parameters versus 32.768M for five-W, a modest difference rather than an order-of-magnitude advantage.
+
+Decaying CE is also competitive. Five-W CE reaches 36.84\%, 93.53\%, 3.11\% native-relative gains. AUF improves the math and coding entries at this recipe but loses on KiCad. Consequently the deployment results establish the usefulness of the chosen AUF interface, not that this choice is the optimal objective for every domain.
+
+The parameterization controls matter. Direct full fusion adaptation is relatively competitive on NanoCoder but much weaker than five-W on KiCad. Joint W has five times as many parameters yet is weaker than five-W in the matched cells. Low-rank replacement severely hurts math and coding, including negative native-relative gains. Because it deletes identity directions at initialization, this result should not be read as evidence against all low-rank adaptation. Appendix~\ref{app:ablation} gives all 42 cells, including negative outcomes and every fit cost.
+
+\paragraph{Dense reconstruction preserves the coverage study's conclusion.}
+We fit five-W using normalized intermediate-feature and post-RMSNorm context reconstruction on 4,096 examples for one epoch. With every prompt and response token supervised, mean throughput changes versus native DFlash are $-1.83$\%, $+20.50$\%, and $-1.37$\% for GSM8K, KiCad, and NanoCoder. Fitting takes 34.12, 381.61, and 37.45 seconds on two GPUs, excluding paired feature extraction and setup. Acceptance is nearly unchanged from 50\% coverage: 4.4696 versus 4.4665, 7.2064 versus 7.2083, and 4.9742 versus 4.9573. Thus denser reconstruction does not close the gap to the tested AUF recipe; feature backend and supervision structure remain confounds. Appendix~\ref{app:reconstruction} retains all six coverage/domain results, the exact objective and timing limitations.
+
+\subsection{More supervision produces domain-dependent tradeoffs}
+The complete 96-cell sweep is in Appendix~\ref{app:scaling}. At 4,096 examples, increasing five-W AUF anchors from 8 to 128 changes native-relative gains from 34.85\% to 43.47\% on GSM8K, 59.65\% to 102.24\% on KiCad, and exposes much smaller coding improvements. At 32 anchors, the highest observed five-W AUF data-sweep gains are 46.98\% on math (12,288 presentations), 112.96\% on KiCad (16,384), and 14.67\% on NanoCoder (8,192). They cost 7.78, 23.78, 5.46 fitting minutes, respectively.
+
+These maxima are descriptive choices after observing the sweep. They are not new independently confirmed checkpoints or the banks used in serving. We keep the fixed 4,096-by 32 AUF banks for deployment, making serving comparisons interpretable. Body adaptation catches up or wins at several higher budgets, and decaying CE can define competitive points. We do not fit an asymptotic law to two intersecting one-dimensional sweeps.
+
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{figures/sweep_pareto.pdf}
+\caption{Observed throughput gain versus fitting time across all 96 cells. Both objectives and both architectures are retained, including dominated points. Curves describe this experiment; cache preparation is excluded and small ordering differences are not confirmed Pareto improvements.}\label{fig:pareto}\end{figure}
+
+\subsection{Shared serving: benefit depends on the execution contract}
+An earlier deployment uses rank-56 residual fusion adaptation, $F_e=F+ B_eA_e$, rather than five full maps. It retains the same shared-body principle but uses eight anchors, 2,000 AUF updates and 4,096 unique cached examples per domain. On the fixed three-domain mixture, twelve streaming clients yield the following aggregate rates; both repeats reverse native/mapped order.
+\begin{table}[t]\centering\small
+\begin{tabular}{llrrr}\toprule
+Selection & Repeat & Native tok/s & Bank tok/s & Ratio\\\midrule
+Explicit ID & 0 & 1273.98 & 1678.61 & 1.3176\\
+Explicit ID & 1 & 1273.32 & 1691.96 & 1.3288\\
+Learned & 0 & 1280.52 & 1691.87 & 1.3212\\
+Learned & 1 & 1285.61 & 1702.59 & 1.3243\\\bottomrule
+\end{tabular}
+\caption{rank-56 bank serving, one L40S per engine. Fits cost 3.83/10.51/4.54 two-GPU minutes for Math/KiCad/NanoCoder, excluding data preparation. These are repeated measurements, not confidence intervals.}\label{tab:verifiedserving}
+\end{table}
+
+A single pooled rank-56 correction reaches 98.94--99.60\% of separate-bank aggregate throughput for explicit selection and 99.42--99.58\% for learned selection. Thus these workloads do not establish a substantial need for per-target draft experts. The pooled control still requires the correct target LoRA; it removes draft-adapter selection, not target selection. Appendix~\ref{app:verifiedhistory} supplies recipes, acceptance and pooled measurements.
+
+The newer five-map deployment uses 384 requests at 4B and 256 at 8B, with explicit-ID clients 1/4/8/16/32 (capacity 32), plus a twelve-client learned-router test. The target's request identity selects both target LoRA and draft fusion bank. No fitting is repeated across client counts. These optimized BF16 runs disable batch invariance; their output differences prevent treating their larger observed rates as lossless gains.
+
+\input{generated/sweep/main_serving}
+At one client, AR, native DFlash and five-W achieve 64.39, 270.21 and 390.71 mean tokens/s: native is $4.196\times$ AR and the mapper is $6.067\times$ AR. The 4B mapper retains 41.12--46.93\% higher mean request TPS than native across the concurrency sweep. Its aggregate throughput rises from 516 to 4,324 tokens/s while mean request TPS falls from 391 to 108 as clients share the GPU. These are different summaries, not contradictory measurements. The two-domain 8B engine gains 13.03--17.02\% in mean request TPS, but its aggregate gain becomes negative at 16/32 clients. The learned router yields 43.82\% improvement at 4B and 15.07\% at 8B. Router accuracy is 383/384 and 255/256, respectively; this measures domain selection, not answer correctness.
+
+Router fitting takes 0.889 CPU seconds for 12,288 labeled prompts at 4B and 3.233 seconds for 8,192 at 8B. All methods within a router comparison receive the same selected target assignments, so a routing error is not credited as draft speedup. The router is a frozen TF--IDF/logistic classifier, not a token-level mixture of expert weights. Main and operational tables, including TTFT, TPOT, latency, memory and fitting costs, appear in Appendix~\ref{app:serving}.
+
+\paragraph{Performance interpretation.}
+Under an unchanged workload, a simplified Amdahl expression is $S=[(1-p)+p/s]^{-1}$ when fraction$p$ of baseline latency is accelerated by factor$s$. We do not infer a measured$p$ from acceptance alone. At the block level, cost per emitted token is approximately $(C_{\rm draft}+C_{\rm verify})/\tau$; improving$\tau$ need not translate linearly into end-to-end speed when costs, batching or scheduling change. Our folded mapper removes a separate mapping operation, but adds bank storage and dispatch. The  serving experiment establishes a benefit on its measured workload; unchecked or mis curves remain descriptive. Neither extrapolates to thousands of adapters or arbitrary traffic.
+
+\subsection{Transfer to 8B and comparison with EAGLE-3}
+At 8B, five-W AUF gains 35.1\% over native DFlash on math and 6.2\% on CodeAlpaca; it fits in 4.06 and 4.02 minutes, with 83.886M parameters per domain. This extends the deployment observation to another model width and two published target adapters, not a controlled 4B-to 8B causal scaling comparison: adapter identities and coding datasets differ.
+
+We also evaluate published EAGLE-3 drafts \citep{eagle3}. Standalone uses its canonical custom-KV implementation and tree 60/depth 7/top-k 10, with a documented Qwen3 head-dimension compatibility patch. Its separate Transformers environment receives an AR companion; serving uses vLLM EAGLE with three speculative tokens versus DFlash's fifteen. These are disclosed implementation/proposal differences, so the measurements do not establish a budget-matched algorithm ranking. Appendix~\ref{app:eight} reports all standalone entries; the serving tables include EAGLE for every completed workload.
+
+\section{Mechanism: distinguish representation, capacity and optimization}
+\subsection{Low-rank maps and low-rank corrections are different}
+Write $D_i=W_i-I$. Whole-W SVD truncation uses $[W_i]_r$, while identity-preserving truncation uses $I+[D_i]_r$. If $W_i=I+D_i$, a low-rank replacement is constrained to erase most input directions even when$D_i$ itself is small. In contrast, retaining identity leaves the pretrained channel intact. This algebra explains why whole-map rank 1/2 failures cannot identify the intrinsic rank of the learned correction.
+
+We measure live speed after folding every static intervention into the same dense fusion kernel. Define retained latency reduction
+\begin{equation}
+R_r=\frac{T_0-T_r}{T_0-T_*},\qquad T=\sum_i t_i,\label{eq:retention}
+\end{equation}
+where$0$ is native and$*$ is full mapper from the matching execution group: static, dynamic-hook, or repeat round. Native and full therefore define retention zero and one within each group. It is not a singular-value energy percentage. Whole-W rank 1/2 greatly reduce acceptance on math and NanoCoder. Identity-preserving ranks improve the outcome, but do not establish universal rank-two sufficiency. Math rank 128 reaches about 95.1\% and 99.6\% retention in two matched mechanistic timing rounds. NanoCoder rank 1024/2048 nearly preserve acceptance but not the initial full-run latency reduction. These discrepancies limit claims about a stable 98\% compression threshold. No faster low-rank inference kernel is evaluated.
+
+\subsection{Direction helps; a simple target-LoRA reversal does not follow}
+For native pre-norm$z_0$ and correction$\delta=z-z_0$, decompose
+\begin{equation}
+\delta_{\parallel}=\frac{\delta^Tz_0}{\max(\norm{z_0}^2,\epsilon_p)}z_0,\qquad
+\delta_{\perp}=\delta-\delta_{\parallel}.\label{eq:radial}
+\end{equation}
+RMSNorm is $N(z)=g\odot z/s$, with $s=\sqrt{\norm{z}^2/d+\epsilon}$ and Jacobian
+\begin{equation}
+J_N(z)=\operatorname{diag}(g)\left(I/s-zz^T/(d s^3)\right).\label{eq:rms}
+\end{equation}
+The projection uses a denominator floor $\epsilon_p=10^{-20}$, distinct from RMSNorm's $\epsilon=10^{-6}$. Positive rescaling is invariant when RMSNorm epsilon is zero, irrespective of the frozen gain; finite epsilon and arithmetic make it approximate. General finite corrections can also change direction or reverse sign. Dynamic hooks benchmark their own native/full endpoints. Radial-only acceptance stays near native (math 4.466 versus 4.472; NanoCoder 5.114 versus 5.111), whereas perpendicular-only approaches full (5.924 versus 5.988; 5.527 versus 5.552).
+
+Using dynamic endpoints in Eq.~\ref{eq:retention}, perpendicular-only retains 93.8\% of the measured full time saving on math and 196.6\% on NanoCoder. The latter is not stronger functional retention: NanoCoder's full-hook saving is only 9.218 seconds, versus 18.118 seconds for perpendicular-only, despite slightly lower acceptance. Hook-full and static-full also have different times at matching reported acceptance. Thus the directionality conclusion rests on the acceptance interventions, not a stable latency-retention threshold. Appendix~\ref{app:probes} reports matching controls and normalization explicitly.
+
+To test literal target-LoRA reversal, teacher-force identical cached tokens through base and adapted targets offline. Set $b=\sum_iF_i h_i^{\rm base}$, $z_0=\sum_iF_i h_i^{\rm LoRA}$, and $t=z_0-b$. The mapper supplies $z=z_0+\delta=b+t+\delta$; exact restoration before normalization would require $\delta=-t$. Across 1,024 training response positions/domain, mean positionwise $\cos(\delta,t)$ is $-0.0429$ on math and $0.1248$ on NanoCoder; shuffled-position controls give $-0.0413$ and $0.1052$. These means do not support consistent token-specific cancellation, but neither a single shuffle nor a mean cosine rules out heterogeneous effects. Cosine ignores correction magnitude, and cancellation before RMSNorm is stronger than functional recovery after it.
+
+Offline radial energy fractions are 25.22\% and 34.82\%, despite little radial-only acceptance benefit. The pooled relative norm error of the first-order RMSNorm prediction is 17.55\% and 14.88\%; a local geometric approximation is informative but not exact at full correction strength. These are neither token-error rates nor speedup-retention percentages. Fixed training-derived shift-subspace projections are tested live: their complements retain higher acceptance than their leading spaces in both domains. Useful correction is therefore not confined to the dominant sampled target-shift space, subject to unequal subspace dimensions and nonlinear downstream processing.
+
+\subsection{Equivalent effective maps can have different update geometry}
+If$F_i$ is invertible, unrestricted$W_i$ and unrestricted additive$\Delta F_i$ span the same effective block,$G_i=F_iW_i=F_i+\Delta F_i$. This is a conditional algebraic proposition, not a numerical assumption: measured fusion blocks can be poorly conditioned. Exact reparameterization of an already fitted checkpoint tests algebra/export behavior without retraining; BF16 rounding can still alter greedy trajectories.
+
+For$H_i=\partial L/\partial G_i$, plain SGD on$W_i$ gives
+\begin{equation}
+\frac{\partial L}{\partial W_i}=F_i^TH_i,\qquad
+\Delta G_i=-\eta F_iF_i^TH_i.\label{eq:sgd}
+\end{equation}
+Thus the parameterization induces a fusion-dependent preconditioner in effective coordinates. AdamW does not inherit this identity unchanged because its elementwise moments and clipping depend on coordinates. We capture an actual AUF gradient and compare one zero-moment AdamW step at identical fitted effective weights. The resulting directions differ; the diagnostic is not a resumed optimizer trajectory or proof of why a final checkpoint wins. Conditioning, subspace projections, leave-one-stream-out, correction-strength and cross-domain bank tests are fully reported for math/NanoCoder in Appendix~\ref{app:probes}. Remaining KiCad probes were stopped and contribute no paper claim.
+
+\section{Related work and limitations}
+\paragraph{Draft adaptation and reusable computation.}
+EDA is the closest problem-level comparison: it adapts a lightweight private draft component, regenerates data using the fine-tuned target, and selects training examples \citep{eda}. Our contribution is not the first shared/private draft design. We study a frozen DFlash transformer with foldable feature maps, matched full-fusion/body controls, and request-indexed serving. We did not reproduce EDA's complete method; our body-LoRA baseline is not labeled EDA. OmniDraft combines online distillation, vocabulary translation and adaptive drafting \citep{omnidraft}; our LoRA experiments instead fit offline and share a tokenizer. Its published speedups do not form a matched numerical baseline here.
+
+\paragraph{Reparameterization and conditioning.}
+RepSpec trains redundant linear structures and merges them at inference \citep{repspec}. Consequently neither folding nor the observation that training parameterization matters is new by itself. Our contribution tests where adaptation can be localized while freezing the pretrained draft body. DFlare learns richer layer-wise target conditioning and scales draft capacity and data \citep{dflare}; our fixed-body study asks what can be gained without that retraining. Representation finetuning also changes model behavior through intermediate activations \citep{reft}; here only speculative proposals change and target verification remains responsible for commitment.
+
+\paragraph{Objectives and serving.}
+DFlash and EAGLE-3 provide the underlying drafting algorithms \citep{dflash,eagle3}. Spec-AUF introduced the detached first-failure support objective \citep{specauf}; we evaluate it rather than claim a new loss, and preserve cases where DFlash's decaying CE wins. Punica and S-LoRA provide heterogeneous target-adapter batching and memory management \citep{punica,slora}, complementary to adapting draft conditioning. Our request-indexed integration uses vLLM's serving substrate \citep{vllm}; it does not reproduce those systems' full schedulers. Appendix~\ref{app:related} separates conceptual comparisons, our implemented controls and unperformed method reproductions.
+
+The strongest limitations are empirical. The LoRA study uses one target family and a small number of adapters. The 128-prompt cohorts are held out from training but repeatedly inspected; a selected maximum is not independent validation. Fits largely use one seed. Cached fitting costs exclude generation/extraction and do not establish universally cheaper total adaptation. Selected output audits reveal substantial AR and serving differences; native equality holds for the audited standalone LoRA rows. EAGLE and DFlash differ in implementation and proposal budgets. Router accuracy is domain-label accuracy. A100/DGX results are deferred, so hardware generalization is unmeasured. The main loss comparison does not favor AUF everywhere, and body adaptation remains a credible alternative. These bounds are part of the claim rather than omitted counterexamples.
+
+\section{Conclusion}
+A pretrained feature-conditioned draft body can be specialized at its target-feature interface. Full linear maps provide a competitive adaptation location; a separately trained rank-56 interface establishes an  heterogeneous-serving benefit. Architecture, objective and supervision budget interact with the domain: neither more parameters nor AUF guarantees the best cell. Mechanistic tests separate identity preservation, directional conditioning and coordinate-dependent optimization. The evidence supports interface adaptation as a practical deployment option and motivates further independent validation, without claiming universal superiority or a new speculative-decoding objective.
+
+\label{maintextend}
+\clearpage
+\section*{AI use statement}
+Generative AI coding assistants were used to propose and refine experimental designs, implement and debug training and evaluation code, prepare datasets and experiment reports, analyze results, develop mathematical explanations, search related literature, and draft and edit this manuscript and its figures. Target language models generated the cached training continuations described in the methods. Validation included source-code comparisons, bounded implementation checks and saved-output audits; the recorded measurement contracts remain explicit. AI-assisted interpretation is constrained by the recorded measurements, and this disclosure does not imply independent human verification of every artifact.
+
+\paragraph{Nonlinear interface extension.} A matched AUF32 pilot replaces the five linear maps by width-256 residual MLP maps while retaining 4,096 examples and one epoch. Mean TPS changes relative to the saved five-map Transformer evaluations are $-1.05\%$ on GSM8K, $+2.97\%$ on KiCad, and $-1.16\%$ on NanoCoder; pooled acceptance changes by $-0.035$, $+0.154$, and $-0.032$ tokens per verification step. Thus nonlinear capacity gives a modest workload-specific gain rather than a uniform improvement. Appendix~\ref{sec:extensions-new} includes complete cost and latency tables, and a separately labeled three-linear-map EAGLE MSE pilot; all three domain evaluations are complete.
+
+\section*{Reproducibility statement}
+The appendices specify target/draft releases, adapter identities, dataset splits, prompt templates, loss formulas, optimization and measurement boundaries. Tables and figures are generated from retained result records with source hashes. The mathematical identities state their assumptions and do not replace inference validation. No unreported running experiment contributes a result.
+
+\section*{Ethics statement}
+The experiments use existing model adapters and public task datasets; circuit and code generation are evaluated as inference workloads, not validated engineering outputs. Faster generation does not establish safety or correctness of those outputs. The work does not report human-subject experiments.
+
+\bibliography{references}
+\bibliographystyle{style/iclr2027_conference}
+\clearpage\appendix
+\input{sweep_appendix}
+\input{architecture_figure}
+\input{verified_history}
+\input{related_comparison}
+\input{reconstruction}
+\input{agreement_note}
+\input{output_audit}
+\input{history_contracts}
+\input{history_steering}
+\input{generated/history_results}
+\input{extensions_new}
+\end{document}

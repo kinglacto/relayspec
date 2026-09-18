@@ -1,0 +1,7 @@
+# First-failure-relative DFlash decay
+
+New hybrid fusion-r56 objective: full CE weight through first wrong proposal inclusive; subsequent positions receive exp(-(j-f)/7), regardless of correctness. All-correct blocks retain weight1. Clean anchor/padding excluded; invalid positions cannot define first failure. Detached weights. This reuses DFlash gamma7 and exponential form but changes its origin; it is not an official DFlash or original AUF objective.
+
+Same sampled AUF recipe for each domain: 4096 unique cached examples,4096 response cap,8anchors,2000steps/16000presentations,globalbatch8,2L40S,seed42,AdamW1e-4,100-step warmup/cosine;final checkpoint. Only fusion rank56/alpha56 learns; body/norm/embed/head frozen. No new rollouts/features. Fresh native/AUF/hybrid vLLM evaluation on128fixed prompts/domain;2048/8192/2048 output caps,greedy nonthinking,15draft proposals;exact target AR token and finish matching required. Training and evaluation serialized within each two-GPU job. Maximum four concurrent GPUs across this thread's dependency chain. Prior agent jobs untouched.
+
+Pinned SpecForge revision953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef; unchanged masks,anchors,labels,verifier and runtime. New loss undergoes scalar-case,masked-case,gradient/chunk and two-step distributed/export/exact-output gates before full training submissions. Gate artifacts stored in validation, not separate experimental logs.

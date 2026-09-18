@@ -1,0 +1,63 @@
+{
+  "trainable_parameters": 38409,
+  "optimizer_steps": 4608,
+  "training_seconds": 1188.641891144216,
+  "training_gpu_hours": 0.6603566061912312,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "router",
+  "domains": [
+    "math",
+    "kicad",
+    "cs"
+  ],
+  "examples_per_domain": 4096,
+  "epochs": 3,
+  "expert_initialization": "frozen fitted r56 experts",
+  "router_initialization": "zero feature weights, diagonal target-ID bias +2/off-diagonal -2; fresh in both variants",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.4795503616333008,
+      "microbatches": 6144,
+      "seconds": 409.4039471577853
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 1.478545069694519,
+      "microbatches": 6144,
+      "seconds": 400.7666362551972
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 1.4778581857681274,
+      "microbatches": 6144,
+      "seconds": 378.46932511311024
+    }
+  ],
+  "peak_cuda_bytes_rank0": 4533854208,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "full_pipeline.py": "bc3ef325c91ef4aa902f45909f7e1dffdb681ca25988bcd3fb560e4d06e27388",
+    "gate_pipeline.py": "280b0b6162e2cdafc2b1d121dae12dfd8426a676bc453c82181388785336b883",
+    "serve_separate.py": "935bc0645d950feba4b2458629984130c3b86f5b4ac9bbd53ab08594e3fb46e6",
+    "launch.py": "04094316f790385491a71aea76cd055958709682f579d295a21597f1d9c41af1",
+    "router_analysis.py": "1759eed72d6ec4100e63ac6351eac13a6fb2c7074832ca21211bd0f3622d1835",
+    "report.py": "293f72fb5dc42d126e4c98d1dc011f15f493d2956de2f4969eb7ba148bca779a",
+    "common.py": "f5c98a054c970372406b62f34d7853b707d340271d06f0c692ccae89fd3ff6a7",
+    "check.py": "30efb9d993659858845219abf01b3be1331f6010fcd470500d4081636aeb6a71",
+    "prepare_bank.py": "918a10ecb0808e37c6c7ed5220e53ee6ff7a21613b42e61f9ffb232c1e37d9d9",
+    "collect.py": "c1827406f5c31e1c610a4f3f1135f4e55e4d430ce36adf3f81f69260bfb9e957",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "f42da069513ec4cd6a32fdbe444e53d61ec0165dba2840e494ec07d7e1f2f402",
+    "train.py": "f6a14c77fa8ce03548ac507115a3169f52fcd7e137b0da687d3a1a04afb1bde3",
+    "model.py": "eb2c6cd578c9b63fb8c4e71b8fb904fff44f6e6881c5f27621082872861e1bc1",
+    "deployment_runtime.py": "b046a706687ad3f1b4dfbfa2cc4947fa1368eef873bfc3c638cf124329a29af0",
+    "deployment_worker.py": "7bb1e13c36c25b9475b7696df0bd9e81ab3583002346d9796b5c9bf8ac478ed7",
+    "mixture.py": "2a1cac24342b108e78ea1e7a870b64f35c219583ff7655360c0bba7d0c0320a5"
+  }
+}

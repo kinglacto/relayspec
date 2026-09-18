@@ -1,0 +1,776 @@
+{
+  "complete": true,
+  "cell": {
+    "family": "phase2",
+    "pair": "T1",
+    "kind": "fivew",
+    "recipe": {
+      "examples": 4096,
+      "epochs": 1,
+      "global_batch": 8,
+      "batch_per_gpu": 2,
+      "world_size": 2,
+      "accumulation": 2,
+      "lr": 0.0001,
+      "warmup_fraction": 0.05,
+      "weight_decay": 0.0,
+      "clip_norm": 1.0,
+      "seed": 42,
+      "response_cap": 4096,
+      "block_size": 16,
+      "gamma": 7.0,
+      "checkpoint": "final",
+      "anchors": null,
+      "sampling_fraction": 0.5,
+      "segment": "prompt_response"
+    },
+    "comparators": [
+      "T1_fivew_mse_n4096_a32"
+    ],
+    "tasks": [
+      "math",
+      "gsm",
+      "code",
+      "chat"
+    ],
+    "id": "T1_mse50_n4096_e1_lr0.0001",
+    "loss": "mse"
+  },
+  "examples": 4096,
+  "updates": 512,
+  "trainable_parameters": 52428800,
+  "training_seconds": 178.8860468911007,
+  "model_setup_seconds": 7.1724219298921525,
+  "interface_initialization_seconds": 0.021351458970457315,
+  "export_seconds": 1.4466090062633157,
+  "training_gpu_hours": 0.09938113716172262,
+  "peak_gpu_bytes": 4161146880,
+  "contract_sha256": "d24623bd34f9815f5a0d262ffbe8ab02e7f993fdb1899f5f5be173af847b6775",
+  "code_sha256": {
+    "experiments/dflash_auf32_20260912/objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "experiments/dflash_lora_objective_20260907/upstream/SpecForge/specforge/algorithms/common/dflash_family_model.py": "92cee15b55df6a8081558cae1f03f3f98257d85227a76ec8aa52bacd79ad2491",
+    "experiments/dflash_lora_objective_20260907/upstream/SpecForge/specforge/modeling/draft/dflash.py": "97af112a6ecf66d4b397aae77f0f97c08a49759c6305a4c70577a4f78b45ca90",
+    "experiments/dflash_phase2_20260913/adopt_cache.py": "3ec1d8391c11d3ede997c7c0f6648440587a5eda0e258c02e26cef96d1533e97",
+    "experiments/dflash_phase2_20260913/assets.py": "6693d0aaccf826ac1aade1d33aaba469e7f28d41dadcb9b6effcc5d6649f56a5",
+    "experiments/dflash_phase2_20260913/bundle.py": "fd4ccdadf28ecceb5330ac78ae57f2d2491d185b6ee31d4498b9f0f912068c8d",
+    "experiments/dflash_phase2_20260913/capture.py": "e05eee643ff92334ec0a1a00846e5b9117dea0ec396da5cae49b2ed4c016c072",
+    "experiments/dflash_phase2_20260913/collect.py": "0897eb1bfcbf84dde113ef298c7ad9879a65606869ca2cc127c0f212e41b48d1",
+    "experiments/dflash_phase2_20260913/common.py": "1f9e3d858df9aca82e170d87bf0d44b867d6d359d6fb63c8c0cf3dce7b56f719",
+    "experiments/dflash_phase2_20260913/counters.py": "e20ca891b4aff930ba76a19e011643831c6004fc181d29b45421772845ce3413",
+    "experiments/dflash_phase2_20260913/data.py": "c84ebe25771d6b4cb4fde8124a02204fd1d9e7853383e54dfb6a0a1622401123",
+    "experiments/dflash_phase2_20260913/evaluate.py": "43fb2ee88182089d81c5fbdf78995edc017712cc764d5c9803cadefe091532a4",
+    "experiments/dflash_phase2_20260913/interfaces.py": "92a297ad646f2e9ab76d17032229787ae2a6970c66b2a01b67ac841f29d54e4e",
+    "experiments/dflash_phase2_20260913/plan.py": "49cb0b3460f161e4111445ed52303e5032170172d4a9155159a7c8cb65db9f96",
+    "experiments/dflash_phase2_20260913/prepare.py": "f28192892544651ced993f38ee5004301f8bc4dfa4bd9d5f2c81f6a48fee7ff7",
+    "experiments/dflash_phase2_20260913/probes.py": "2d933f4bb5421ef642bbf5f38b1ce54ecf436519c4e51d3ec225edc50df5830b",
+    "experiments/dflash_phase2_20260913/readiness.py": "efa2cedc597d37869c5e3700707198356331bc4a1487911c57bcef8f485e88b1",
+    "experiments/dflash_phase2_20260913/report.py": "a44543f438e7305f949a8fe6dd57d81db1a45912fb4a496a398912ead5c70727",
+    "experiments/dflash_phase2_20260913/run.py": "6168ce617774a3f6f1a8556b9ad585150008f450d6a94d894de5dfa498d2788a",
+    "experiments/dflash_phase2_20260913/runtime.py": "e2b769be77ec424d8ab6fd0302420193c54e91168b7a973247e05aca8acef4f4",
+    "experiments/dflash_phase2_20260913/scheduler.py": "76a6ffb7fda96c82d491a5178d65610635819e5263e768b0fbba8aae13b3b559",
+    "experiments/dflash_phase2_20260913/serve.py": "b2ed0ec69b0c0e6c89d792e907369842cdf993e4fbd9f22a1075bb65508b733c",
+    "experiments/dflash_phase2_20260913/serve_export.py": "71e1669ac9b3879650ec4610a40ffaa05d745ae6cfdc0decdb5439161665e62b",
+    "experiments/dflash_phase2_20260913/serve_server.py": "1ddeb73ffb17afe1d4c7c13f01738c0eb8b54bebd9729931a575e5c8145d11ad",
+    "experiments/dflash_phase2_20260913/train.py": "7f3014f5c76cddac90f25f2d2758913c19b5adb73f7476821955c7acb46f62c2",
+    "experiments/dflash_phase2_20260913/vllm_runtime.py": "dfc6ebda9104128c87987558c68b4c8264e262468ebf90112f4bd4772e8e4553",
+    "experiments/dflash_phase2_20260913/worker.py": "57d57e0c49442b80fcf3e51fe23f94af4060224ff7ab6db2b0a0ef3d2ac06752",
+    "experiments/dflash_phase2_20260913/worker_bootstrap/sitecustomize.py": "36210401f6ae79efb8d3581bc1e51776e10e1ff137763612be3b961fb27f919b",
+    "experiments/dflash_transformers_20260912/upstream/dflash/model.py": "f55b7fe0a4c0b3073e0f9cdce547cce29f4b8e2168c4d2818760007c43b7651e"
+  },
+  "history": [
+    {
+      "step": 1,
+      "total_steps": 512,
+      "loss": 18.51614761352539,
+      "lr": 3.90625e-06,
+      "elapsed_seconds": 0.42301563918590546
+    },
+    {
+      "step": 10,
+      "total_steps": 512,
+      "loss": 9.71512508392334,
+      "lr": 3.90625e-05,
+      "elapsed_seconds": 3.09046662831679
+    },
+    {
+      "step": 20,
+      "total_steps": 512,
+      "loss": 4.8486223220825195,
+      "lr": 7.8125e-05,
+      "elapsed_seconds": 6.635951115284115
+    },
+    {
+      "step": 30,
+      "total_steps": 512,
+      "loss": 10.753728866577148,
+      "lr": 9.997981035211134e-05,
+      "elapsed_seconds": 10.308441658969969
+    },
+    {
+      "step": 40,
+      "total_steps": 512,
+      "loss": 3.816620349884033,
+      "lr": 9.97838951500302e-05,
+      "elapsed_seconds": 13.413445342332125
+    },
+    {
+      "step": 50,
+      "total_steps": 512,
+      "loss": 3.8548450469970703,
+      "lr": 9.938036888011337e-05,
+      "elapsed_seconds": 15.872847327031195
+    },
+    {
+      "step": 60,
+      "total_steps": 512,
+      "loss": 2.9988677501678467,
+      "lr": 9.877091434599734e-05,
+      "elapsed_seconds": 19.126647480297834
+    },
+    {
+      "step": 70,
+      "total_steps": 512,
+      "loss": 2.4433341026306152,
+      "lr": 9.795807312274862e-05,
+      "elapsed_seconds": 22.488482646178454
+    },
+    {
+      "step": 80,
+      "total_steps": 512,
+      "loss": 2.245924234390259,
+      "lr": 9.694523495787149e-05,
+      "elapsed_seconds": 25.89717103820294
+    },
+    {
+      "step": 90,
+      "total_steps": 512,
+      "loss": 1.9766687154769897,
+      "lr": 9.57366236352286e-05,
+      "elapsed_seconds": 29.61837643617764
+    },
+    {
+      "step": 100,
+      "total_steps": 512,
+      "loss": 1.8855005502700806,
+      "lr": 9.433727936082504e-05,
+      "elapsed_seconds": 33.02519017737359
+    },
+    {
+      "step": 110,
+      "total_steps": 512,
+      "loss": 1.6060646772384644,
+      "lr": 9.275303774391165e-05,
+      "elapsed_seconds": 36.709026736207306
+    },
+    {
+      "step": 120,
+      "total_steps": 512,
+      "loss": 1.4464994668960571,
+      "lr": 9.099050546106132e-05,
+      "elapsed_seconds": 39.628009979147464
+    },
+    {
+      "step": 130,
+      "total_steps": 512,
+      "loss": 1.3937703371047974,
+      "lr": 8.905703270470549e-05,
+      "elapsed_seconds": 43.84710475197062
+    },
+    {
+      "step": 140,
+      "total_steps": 512,
+      "loss": 1.3383028507232666,
+      "lr": 8.696068253102665e-05,
+      "elapsed_seconds": 47.093023892026395
+    },
+    {
+      "step": 150,
+      "total_steps": 512,
+      "loss": 1.2131503820419312,
+      "lr": 8.471019723503411e-05,
+      "elapsed_seconds": 50.41675472026691
+    },
+    {
+      "step": 160,
+      "total_steps": 512,
+      "loss": 1.1622567176818848,
+      "lr": 8.231496189304704e-05,
+      "elapsed_seconds": 54.49587172223255
+    },
+    {
+      "step": 170,
+      "total_steps": 512,
+      "loss": 1.2697941064834595,
+      "lr": 7.978496522462167e-05,
+      "elapsed_seconds": 58.32089173421264
+    },
+    {
+      "step": 180,
+      "total_steps": 512,
+      "loss": 1.0991460084915161,
+      "lr": 7.713075793713772e-05,
+      "elapsed_seconds": 62.2907188879326
+    },
+    {
+      "step": 190,
+      "total_steps": 512,
+      "loss": 1.0900524854660034,
+      "lr": 7.436340872675792e-05,
+      "elapsed_seconds": 65.48360045207664
+    },
+    {
+      "step": 200,
+      "total_steps": 512,
+      "loss": 1.0774526596069336,
+      "lr": 7.149445811924683e-05,
+      "elapsed_seconds": 68.678573415149
+    },
+    {
+      "step": 210,
+      "total_steps": 512,
+      "loss": 1.1138949394226074,
+      "lr": 6.853587034314463e-05,
+      "elapsed_seconds": 73.44374139420688
+    },
+    {
+      "step": 220,
+      "total_steps": 512,
+      "loss": 1.065659523010254,
+      "lr": 6.549998343599601e-05,
+      "elapsed_seconds": 76.89665210200474
+    },
+    {
+      "step": 230,
+      "total_steps": 512,
+      "loss": 0.9738909006118774,
+      "lr": 6.239945779170389e-05,
+      "elapsed_seconds": 80.36343817505985
+    },
+    {
+      "step": 240,
+      "total_steps": 512,
+      "loss": 1.0161573886871338,
+      "lr": 5.924722336357792e-05,
+      "elapsed_seconds": 84.27308860700577
+    },
+    {
+      "step": 250,
+      "total_steps": 512,
+      "loss": 0.8910212516784668,
+      "lr": 5.605642574325413e-05,
+      "elapsed_seconds": 87.51915944414213
+    },
+    {
+      "step": 260,
+      "total_steps": 512,
+      "loss": 0.9071512818336487,
+      "lr": 5.2840371340349626e-05,
+      "elapsed_seconds": 92.58504833932966
+    },
+    {
+      "step": 270,
+      "total_steps": 512,
+      "loss": 0.9377584457397461,
+      "lr": 4.961247189146706e-05,
+      "elapsed_seconds": 96.98345433128998
+    },
+    {
+      "step": 280,
+      "total_steps": 512,
+      "loss": 0.9511439800262451,
+      "lr": 4.638618852995947e-05,
+      "elapsed_seconds": 100.55243113497272
+    },
+    {
+      "step": 290,
+      "total_steps": 512,
+      "loss": 0.9042531847953796,
+      "lr": 4.317497564969868e-05,
+      "elapsed_seconds": 104.16014976706356
+    },
+    {
+      "step": 300,
+      "total_steps": 512,
+      "loss": 0.8362553715705872,
+      "lr": 3.9992224796949026e-05,
+      "elapsed_seconds": 107.35277033317834
+    },
+    {
+      "step": 310,
+      "total_steps": 512,
+      "loss": 0.8403054475784302,
+      "lr": 3.6851208824330844e-05,
+      "elapsed_seconds": 110.14591100392863
+    },
+    {
+      "step": 320,
+      "total_steps": 512,
+      "loss": 0.9317634105682373,
+      "lr": 3.3765026539765834e-05,
+      "elapsed_seconds": 113.54828666197136
+    },
+    {
+      "step": 330,
+      "total_steps": 512,
+      "loss": 0.8852450847625732,
+      "lr": 3.074654808123143e-05,
+      "elapsed_seconds": 117.22793830791488
+    },
+    {
+      "step": 340,
+      "total_steps": 512,
+      "loss": 0.9068806171417236,
+      "lr": 2.7808361245124958e-05,
+      "elapsed_seconds": 120.68823448102921
+    },
+    {
+      "step": 350,
+      "total_steps": 512,
+      "loss": 0.8041819334030151,
+      "lr": 2.4962718992061634e-05,
+      "elapsed_seconds": 123.96120616327971
+    },
+    {
+      "step": 360,
+      "total_steps": 512,
+      "loss": 0.8711070418357849,
+      "lr": 2.2221488349019903e-05,
+      "elapsed_seconds": 126.5779463420622
+    },
+    {
+      "step": 370,
+      "total_steps": 512,
+      "loss": 0.7500249147415161,
+      "lr": 1.959610092092479e-05,
+      "elapsed_seconds": 129.70951579837129
+    },
+    {
+      "step": 380,
+      "total_steps": 512,
+      "loss": 0.8506206274032593,
+      "lr": 1.709750521804831e-05,
+      "elapsed_seconds": 132.98118390329182
+    },
+    {
+      "step": 390,
+      "total_steps": 512,
+      "loss": 0.8571328520774841,
+      "lr": 1.4736120998032949e-05,
+      "elapsed_seconds": 137.51980603905395
+    },
+    {
+      "step": 400,
+      "total_steps": 512,
+      "loss": 0.8709214925765991,
+      "lr": 1.2521795812943704e-05,
+      "elapsed_seconds": 140.34464553324506
+    },
+    {
+      "step": 410,
+      "total_steps": 512,
+      "loss": 0.8179246783256531,
+      "lr": 1.046376394255773e-05,
+      "elapsed_seconds": 143.45506229624152
+    },
+    {
+      "step": 420,
+      "total_steps": 512,
+      "loss": 0.9024858474731445,
+      "lr": 8.5706078851501e-06,
+      "elapsed_seconds": 146.8405819539912
+    },
+    {
+      "step": 430,
+      "total_steps": 512,
+      "loss": 0.8178870677947998,
+      "lr": 6.8502225663683975e-06,
+      "elapsed_seconds": 150.3828285941854
+    },
+    {
+      "step": 440,
+      "total_steps": 512,
+      "loss": 0.8489565849304199,
+      "lr": 5.309782415454151e-06,
+      "elapsed_seconds": 153.6438112813048
+    },
+    {
+      "step": 450,
+      "total_steps": 512,
+      "loss": 0.8156092166900635,
+      "lr": 3.955711446111082e-06,
+      "elapsed_seconds": 156.89039258332923
+    },
+    {
+      "step": 460,
+      "total_steps": 512,
+      "loss": 0.85109543800354,
+      "lr": 2.793656466790473e-06,
+      "elapsed_seconds": 160.3962383340113
+    },
+    {
+      "step": 470,
+      "total_steps": 512,
+      "loss": 0.8763502240180969,
+      "lr": 1.828463532113256e-06,
+      "elapsed_seconds": 164.13843812933192
+    },
+    {
+      "step": 480,
+      "total_steps": 512,
+      "loss": 0.8311930894851685,
+      "lr": 1.064157733632276e-06,
+      "elapsed_seconds": 167.17972650798038
+    },
+    {
+      "step": 490,
+      "total_steps": 512,
+      "loss": 0.8953326940536499,
+      "lr": 5.039264142120803e-07,
+      "elapsed_seconds": 170.6793364281766
+    },
+    {
+      "step": 500,
+      "total_steps": 512,
+      "loss": 0.8631551265716553,
+      "lr": 1.5010587602647397e-07,
+      "elapsed_seconds": 173.65962889697403
+    },
+    {
+      "step": 510,
+      "total_steps": 512,
+      "loss": 0.760857880115509,
+      "lr": 4.171637604760692e-09,
+      "elapsed_seconds": 177.1368898479268
+    },
+    {
+      "step": 512,
+      "total_steps": 512,
+      "loss": 0.8661033511161804,
+      "lr": 0.0,
+      "elapsed_seconds": 177.60795872611925
+    }
+  ],
+  "preflight_only": false,
+  "initialized_from": null,
+  "additional_epochs": 1,
+  "optimizer_restarted": false,
+  "rerun_source_sha256": "82b2ad6dacdbf81e7cd564ce06f8fe307e823161af622e3e7ca26b82c42c19ac",
+  "sampling_manifest": {
+    "status": "T1 and three LoRA MSE50 reruns only; other pairs paused",
+    "sampling_fraction": 0.5,
+    "segment": "prompt_response",
+    "new_generation": false,
+    "preserve_original_results": true,
+    "phase2_original_variants": 9,
+    "distinct_fits": 7,
+    "fits": [
+      {
+        "family": "phase2",
+        "pair": "T1",
+        "kind": "fivew",
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "global_batch": 8,
+          "batch_per_gpu": 2,
+          "world_size": 2,
+          "accumulation": 2,
+          "lr": 0.0001,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0.0,
+          "clip_norm": 1.0,
+          "seed": 42,
+          "response_cap": 4096,
+          "block_size": 16,
+          "gamma": 7.0,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "T1_fivew_mse_n4096_a32"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "id": "T1_mse50_n4096_e1_lr0.0001"
+      },
+      {
+        "family": "phase2",
+        "pair": "T1",
+        "kind": "fivew",
+        "recipe": {
+          "examples": 16384,
+          "epochs": 3,
+          "global_batch": 8,
+          "batch_per_gpu": 2,
+          "world_size": 2,
+          "accumulation": 2,
+          "lr": 0.001,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0.0,
+          "clip_norm": 1.0,
+          "seed": 42,
+          "response_cap": 4096,
+          "block_size": 16,
+          "gamma": 7.0,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "T1_priority_mse_n16384_e3_lr1e3"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "id": "T1_mse50_n16384_e3_lr0.001"
+      },
+      {
+        "family": "phase2",
+        "pair": "T1",
+        "kind": "fivew",
+        "recipe": {
+          "examples": 4096,
+          "epochs": 3,
+          "global_batch": 8,
+          "batch_per_gpu": 2,
+          "world_size": 2,
+          "accumulation": 2,
+          "lr": 0.001,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0.0,
+          "clip_norm": 1.0,
+          "seed": 42,
+          "response_cap": 4096,
+          "block_size": 16,
+          "gamma": 7.0,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "T1_priority_mse_n4096_e3_lr1e3",
+          "T1_sweep_mse_n4096_a24_e3",
+          "T1_sweep_mse_n4096_a8_e3"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "id": "T1_mse50_n4096_e3_lr0.001"
+      },
+      {
+        "family": "phase2",
+        "pair": "T1",
+        "kind": "fivew",
+        "recipe": {
+          "examples": 8192,
+          "epochs": 3,
+          "global_batch": 8,
+          "batch_per_gpu": 2,
+          "world_size": 2,
+          "accumulation": 2,
+          "lr": 0.001,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0.0,
+          "clip_norm": 1.0,
+          "seed": 42,
+          "response_cap": 4096,
+          "block_size": 16,
+          "gamma": 7.0,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "T1_sweep_mse_n8192_a32_e3"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "id": "T1_mse50_n8192_e3_lr0.001"
+      },
+      {
+        "id": "lora_math_mse50",
+        "family": "lora",
+        "domain": "math",
+        "comparators": [
+          "experiments/dflash_reconstruction_20260913/modules/math"
+        ],
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "lr": 0.0001,
+          "global_batch": 8,
+          "world_size": 2,
+          "accumulation": 2,
+          "batch_per_gpu": 2,
+          "seed": 42,
+          "response_cap": 4096,
+          "weight_decay": 0,
+          "clip_norm": 1,
+          "warmup_fraction": 0.05,
+          "checkpoint": "final"
+        },
+        "tasks": [
+          "math"
+        ]
+      },
+      {
+        "id": "lora_kicad_mse50",
+        "family": "lora",
+        "domain": "kicad",
+        "comparators": [
+          "experiments/dflash_reconstruction_20260913/modules/kicad"
+        ],
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "lr": 0.0001,
+          "global_batch": 8,
+          "world_size": 2,
+          "accumulation": 2,
+          "batch_per_gpu": 2,
+          "seed": 42,
+          "response_cap": 4096,
+          "weight_decay": 0,
+          "clip_norm": 1,
+          "warmup_fraction": 0.05,
+          "checkpoint": "final"
+        },
+        "tasks": [
+          "kicad"
+        ]
+      },
+      {
+        "id": "lora_nanocoder_mse50",
+        "family": "lora",
+        "domain": "nanocoder",
+        "comparators": [
+          "experiments/dflash_reconstruction_20260913/modules/nanocoder"
+        ],
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "lr": 0.0001,
+          "global_batch": 8,
+          "world_size": 2,
+          "accumulation": 2,
+          "batch_per_gpu": 2,
+          "seed": 42,
+          "response_cap": 4096,
+          "weight_decay": 0,
+          "clip_norm": 1,
+          "warmup_fraction": 0.05,
+          "checkpoint": "final"
+        },
+        "tasks": [
+          "nanocoder"
+        ]
+      }
+    ],
+    "endpoint": "include final response position",
+    "selection": "uniform without replacement, ceil(half) independently per segment, fixed across epochs",
+    "inventory_correction": "T4 separate summary schema was missed in the first inventory; added completed 4096-example MSE fit.",
+    "paused_fits": [
+      {
+        "family": "phase2",
+        "pair": "T2",
+        "kind": "fivew",
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "global_batch": 8,
+          "batch_per_gpu": 2,
+          "world_size": 2,
+          "accumulation": 2,
+          "lr": 0.0001,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0.0,
+          "clip_norm": 1.0,
+          "seed": 42,
+          "response_cap": 4096,
+          "block_size": 16,
+          "gamma": 7.0,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "T2_fivew_mse_n4096_a32"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "id": "T2_mse50_n4096_e1_lr0.0001"
+      },
+      {
+        "family": "phase2",
+        "pair": "T3",
+        "kind": "fivew",
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "global_batch": 8,
+          "batch_per_gpu": 2,
+          "world_size": 2,
+          "accumulation": 2,
+          "lr": 0.0001,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0.0,
+          "clip_norm": 1.0,
+          "seed": 42,
+          "response_cap": 4096,
+          "block_size": 16,
+          "gamma": 7.0,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "T3_fivew_mse_n4096_a32"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "id": "T3_mse50_n4096_e1_lr0.0001"
+      },
+      {
+        "id": "T4_mse50_n4096_e1_lr0.0001",
+        "family": "t4",
+        "pair": "T4",
+        "kind": "five_maps",
+        "recipe": {
+          "examples": 4096,
+          "epochs": 1,
+          "lr": 0.0001,
+          "global_batch": 8,
+          "world_size": 1,
+          "seed": 42,
+          "response_cap": 4096,
+          "warmup_fraction": 0.05,
+          "weight_decay": 0,
+          "clip_norm": 1,
+          "checkpoint": "final"
+        },
+        "comparators": [
+          "experiments/dflash_phase2_20260913/t4/fits/mse"
+        ],
+        "tasks": [
+          "math",
+          "gsm",
+          "code",
+          "chat"
+        ],
+        "sampling_scope": "ceil(half of raw target-token count) per prompt/response segment, sampled from valid shared boundaries; fail if insufficient eligible labels"
+      }
+    ],
+    "priority": "User: T1 sweep and three old LoRA MSE reruns only; T2/T3/T4 stopped and excluded."
+  }
+}

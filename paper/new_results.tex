@@ -1,0 +1,88 @@
+\section{From fusion geometry to useful steering}\label{sec:steering}
+The preceding interventions show that fusion updates often have a large constant component. They do not show whether a constant is an adequate replacement in live decoding, whether it can be learned directly, or whether its input direction is special. We test these questions separately, keeping the adapted target fixed.
+
+\paragraph{A constant helps, but leaves useful adaptation behind.}
+For Math and KiCad, we independently fit a zero-initialized bias $b$, a rank-56 fusion update, and their combination. We also extract $\mu=\E_{\mathrm{train}}[BAh]$ from the new fusion fit. The compared inputs to frozen RMSNorm are $F_0h+b$, $F_0h+BAh$, $F_0h+BAh+b$, and $F_0h+\mu$. Each fit uses 4,096 cached target rollouts and three epochs. Bias coordinates use learning rate $10^{-2}$, versus $10^{-4}$ for fusion factors; this is a practical recipe comparison, not an identical-optimizer capacity test.
+
+\begin{table}[t]
+\centering\small
+\caption{Live steering comparisons on 128 prompts per domain. Each entry shows native-relative speedup / acceptance length $\tau$. The mean inherits its parent fusion fit. Fitting times use two GPUs and exclude data collection and feature capture; $^*$inherited parent fitting, with no new optimization.}
+\begin{tabular}{lrrrr}
+\toprule
+Correction & Params & Math: speed / $\tau$ & KiCad: speed / $\tau$ & Fit s: Math/KiCad\\\midrule
+None & 0 & $1.0000 / 4.4771$ & $1.0000 / 5.9526$ & ---\\
+Training mean & 2,560 stored & $1.1281 / 5.0789$ & $1.1880 / 7.0554$ & 193.0 / 599.8$^*$\\
+Learned bias & 2,560 & $1.0589 / 4.7534$ & $1.0965 / 6.5208$ & 191.8 / 600.5\\
+Fusion-r56 & 860,160 & $1.2069 / 5.4482$ & $1.2661 / 7.5045$ & 193.0 / 599.8\\
+Bias + fusion & 862,720 & $1.2069 / 5.4588$ & $1.2665 / 7.5129$ & 194.7 / 601.4\\\bottomrule
+\end{tabular}\label{tab:steeringlive}
+\end{table}
+
+The mean retains approximately 62\%/71\% of the \emph{incremental speedup}, computed as $(S_{\mu}-1)/(S_{\mathrm{fusion}}-1)$ for Math/KiCad. This is appreciably less than its approximately 90\%/87\% retention of fixed-prefix CE improvement. The directly fitted bias is weaker even though the extracted mean is also a constant vector; weaker optimization results therefore do not prove insufficient constant-vector capacity. Adding a bias to fusion provides no resolved speed advantage: paired-prompt ratios are $1.0000$ [$0.9971,1.0028$] and $1.0004$ [$0.9996,1.0011$]. Fusion fits take 193.0/599.8 seconds on two GPUs; the much smaller bias fits take 191.8/600.5 seconds, because the frozen drafter still participates in forward/backward computation. All 1,280 timed outputs match their selected-target references.
+
+KiCad's gain is not restricted to outputs stopped at the token cap. On 110 naturally stopped requests, fusion gives $1.2618\times$ native speed; on 18 capped requests it gives $1.2824\times$. Natural stopping does not certify valid circuitry, but this split rules out an explanation confined to capped continuations in this sample.
+
+\paragraph{An almost constant reader need not encode a new skill.}
+On 32 fixed held-out prefixes per domain, the new fusion fits reproduce the mean-dominance finding. To test its input side, let $Q\in\R^{12800\times56}$ be an orthonormal basis of the learned $A$ row space, $z=Q^\top h$, $m=\E_{\mathrm{train}}z$, and $C=\operatorname{Cov}_{\mathrm{train}}(z)$. A calibrated minimum-variance reader is
+\begin{equation}
+ q=\frac{(C+\lambda I)^{-1}m}{m^\top(C+\lambda I)^{-1}m},
+ \qquad c_{\mathrm{reader}}(h)=\mu q^\top Q^\top h,
+ \label{eq:reader}
+\end{equation}
+with $\lambda=\max(10^{-8},0.01\operatorname{tr}(C)/56)$. It minimizes $q^TCq+\lambda\norm q^2$ subject to $q^Tm=1$. Calibration uses training features only and no further CE fitting. Orthonormalization makes this test independent of arbitrary scaling between the LoRA factors.
+
+The learned-space reader retains 91.0\%/88.3\% of full fusion's CE reduction. Crucially, the same calibration in a random 56-dimensional input subspace, with the \emph{same learned output direction} $\mu$, retains 89.6\%/85.8\%. Its held-out scalar is less constant (coefficient of variation 0.191/0.204 versus 0.131/0.101), but still useful. This control supports a contribution from generic feature anisotropy; it does not show that a random correction direction works. Full fusion outperforms every tested rank-one reader: learned-reader CE excess is 0.1084 [$0.0656,0.1564$] on Math and 0.0917 [$0.0527,0.1372$] on KiCad. One random seed and these diagnostic prefixes do not establish a universal mechanism.
+
+\paragraph{Direction changes survive normalization.}
+For $N(u)=g\odot u/r$, $r=\sqrt{\norm u^2/d+\epsilon}$, its Jacobian acts as
+\begin{equation}
+ J_N(u)b=\frac{g}{r}\odot\left(b-\frac{u(u^Tb)}{d r^2}\right).
+ \label{eq:rmsjac_uniform}
+\end{equation}
+Thus a constant vector before RMSNorm can induce an input-dependent normalized shift. Median relative linearization errors are 0.0138/0.0173. Radial-only bias barely changes CE, and tangent-only bias tracks full bias; however, only 0.17\%/0.23\% of the fitted bias energy is radial initially. This is consistent with directional steering, not a causal identification of RMSNorm as the source of the gain. No no-normalization counterfactual was run. Reversed and signed-permuted biases lose the benefit; the other domain's norm-matched bias transfers only a small fraction.
+
+In joint bias-plus-fusion fits, the matrix alone retains essentially all CE benefit, while the explicit bias alone retains 3.9\%/5.0\%. These parts can compensate during fitting, so their contributions are not uniquely identifiable or additive. Together with the live results, the evidence supports \emph{a large steering component plus useful context-dependent correction}, rather than equivalence to a bias or discovery of a semantic skill vector. Complete 21-condition-per-domain controls, intervals and geometry appear in Appendix~\ref{study:2026-09-09_dflash_steering_causality}.
+
+\section{What limits the weak coding gains?}\label{sec:nanocoder}
+The initial NanoCoder result is small despite lower prediction loss. We test whether it reflects insufficient examples, rollout length, supervision coverage, or the objective. These are targeted interventions on a fixed fusion architecture, not an upper bound on coding adaptation.
+
+\paragraph{More data helps modestly; a larger cap is not more useful content.}
+Three independent continuations start from the same 4,096-example checkpoint and reset the optimizer: three more epochs on the original data; the same prompts with a 16,384 response cap; or 18,016 nested prompts with that cap. Native-relative speeds are $1.0288\times$, $1.0236\times$, and $1.0431\times$, versus $1.0156\times$ for the initial checkpoint in that matched timing trial. The long-cap condition does not beat the extra-optimization control. Only 21/4,096 original responses change when the cap rises; the others had already stopped. The expanded set contains 5.26 million actual response tokens, median length 195, not 18,016 full 16K responses. Capped outputs contribute 22.42\% of tokens and include repetition. Expanded data also increases optimizer updates, so the gain is not a compute-matched scaling law.
+
+\paragraph{Dense coverage is not the missing ingredient in this recipe.}
+The sampled fit uses at most eight anchors per example. A separate continuation tiles adjacent 15-label blocks, supervising every response token after its first clean anchor exactly once per epoch: 15,727,668 label occurrences over three epochs. It uses the same initialization, data and 6,756 updates as the sampled 18K fit. Dense supervision takes 44.7 rather than 15.6 fitting minutes, yet yields only $1.0011\times$ sampled throughput [$0.9952,1.0074$]. Live $\tau$ changes from 5.2693 to 5.2810. Fixed-prefix CE and agreement improve modestly, but no material live gain is resolved. Tiling changes anchor placement as well as coverage; this does not rule out other anchor distributions.
+
+\paragraph{The objective exposes a loss--acceptance tradeoff.}
+On the same dense data, we compare uniform CE, DFlash's exponential position decay, and the published accept-until-fail (AUF) rule \citep{specauf}. For slot loss $\ell_{bj}$ and eligibility $m_{bj}$,
+\begin{align}
+ L&=\frac{\sum_{b,j}m_{bj}w_{bj}\ell_{bj}}{\sum_{b,j}m_{bj}w_{bj}},\qquad
+ w^{\mathrm{decay}}_{bj}=e^{-(j-1)/7},\\
+ w^{\mathrm{AUF}}_{bj}&=\operatorname{stopgrad}\!\prod_{i<j}\big(1-m_{bi}+m_{bi}\mathbf1[\hat y_{bi}=y_{bi}]\big).
+ \label{eq:auf_dense}
+\end{align}
+AUF includes the first failing prediction and excludes later slots. These are established objectives applied to frozen-interface fitting; AUF is our implementation of the published formula, not author code or a replication of its full training setup.
+
+\begin{table}[t]
+\centering\small
+\caption{Matched NanoCoder objective experiment. Ordinary CE and prefix length use identical offline anchors; live $\tau$ and speed use actual decoding. The reversal between ordinary CE and speed is observed, not inferred from different timing trials.}
+\begin{tabular}{lrrrrr}
+\toprule
+Objective & Ordinary CE & Prefix length & Live $\tau$ & $\times$ native & Fit min\\\midrule
+Native & 2.2607 & 4.7256 & 5.0415 & 1.0000 & ---\\
+Uniform & 1.8514 & 5.5020 & 5.2810 & 1.0464 & 44.7$^*$\\
+Decay & 1.8555 & 5.4893 & 5.2874 & 1.0469 & 45.2\\
+AUF & 2.1542 & 5.7578 & 5.4251 & 1.0718 & 46.5\\\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize $^*$Reused fit, freshly timed inference. All continuation fits also inherit the initial 3.29-minute fit. Prefix length excludes the verifier token; live $\tau$ includes it.
+\label{tab:nanoobjectives}
+\end{table}
+
+AUF improves speed by 2.42\% over uniform [$1.0156,1.0333$], while decay is unresolved at $1.0005\times$ [$0.9958,1.0050$]. AUF's ordinary CE is \emph{worse}, but it extends more accepted prefixes and improves live acceptance (Table~\ref{tab:nanoobjectives}). This directly tests the insufficiency of ordinary CE as a model-selection proxy under this recipe. It is not a new acceptance-aware loss. All 512 timed outputs agree with the same adapted-target references.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/nanocoder_objectives.pdf}
+\caption{NanoCoder's matched objective comparison: lower ordinary fixed-prefix CE does not order live acceptance or speed. Earlier expanded-data and dense-coverage comparisons remain separate experiments in the complete tables; their speed ratios should not be pooled into this timing trial.}
+\label{fig:nanoobjectives}
+\end{figure}
+
+Even the dense AUF fit remains below $1.10\times$ native standalone speed. The final matched-bank deployment deliberately includes the weaker NanoCoder domain to measure a practical shared-serving workload (Section~\ref{sec:serving}); it does not turn that domain into a greater-than-10\% standalone result. The negative result is informative: more examples, longer caps and dense supervision do not by themselves produce Math/KiCad-sized gains at this interface. Scaling also reduces top-two weight-energy concentration from 99.99\% to 94.38\% (90.69\% after dense coverage), so universal rank-two sufficiency is unsupported. None of these findings implies that coding targets are intrinsically unsuitable for draft adaptation.

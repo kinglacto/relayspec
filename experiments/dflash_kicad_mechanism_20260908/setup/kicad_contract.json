@@ -1,0 +1,40 @@
+{
+  "status": "preflight_only",
+  "target": "Qwen/Qwen3-4B",
+  "target_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "adapter_revision": "ba1878e0777bf02c22bcef1c3e9b79095181d455",
+  "dataset_candidate_revision": "52ce8608c3c0fd2f1b6b68e93b8784b88bc92373",
+  "inference": {
+    "backend": "vLLM 0.28.0+cu129",
+    "dtype": "BF16",
+    "temperature": 0,
+    "top_p": 1,
+    "top_k": -1,
+    "thinking": false,
+    "max_new_tokens": 8192,
+    "max_model_len": 16384,
+    "block_size": 16
+  },
+  "deviations": [
+    "BF16 deployment versus author NF4",
+    "greedy versus author temperature .3/top_p .9",
+    "vLLM versus author Transformers",
+    "candidate reconstructed validation is not an independent test set",
+    "upstream ERC score/is_valid are diagnostics, never circuit-function accuracy; author score>.7 admits unknown component references",
+    "Upstream power-name heuristic rejects three of four selected references; diagnostic-only, not correctness labels."
+  ],
+  "scale_gates": [
+    "Confirm data identities and manually audit representative prompts/references",
+    "Token equality AR versus spec for both targets",
+    "Manually inspect every disagreement and truncation",
+    "No large task-accuracy claim without independent functional verifier and held-out provenance"
+  ],
+  "data_audit": {
+    "filtered": 16738,
+    "train": 16403,
+    "validation": 335,
+    "direct_validation": 305,
+    "sources_seen_in_training": 189,
+    "independent_test": false
+  }
+}

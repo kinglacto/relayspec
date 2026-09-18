@@ -1,0 +1,32 @@
+{
+  "family": "dflash_transfer_cost_pilot_20260905",
+  "engine": "vllm==0.28.0+cu129",
+  "runtime": "/home/yashas.kotre/opsd/.venv",
+  "train_problems": 16384,
+  "dev_problems": 256,
+  "evaluation_pool": 4096,
+  "initial_eval_problems": 1024,
+  "max_new_tokens": 512,
+  "thinking": false,
+  "temperature": 0,
+  "block_size": 16,
+  "mapper": "C-only, added five linear 4096->2560 maps, original fusion/norm frozen; export composed projection",
+  "controls": [
+    "ar4",
+    "native4",
+    "ar8",
+    "native8",
+    "naive8via4"
+  ],
+  "larger_sweep": "deferred to separate run",
+  "budget_ceiling_gpu_hours": 80,
+  "eval_timing_passes": [
+    1024,
+    128,
+    128
+  ],
+  "eval_repeated_indices": "first 128 of frozen eval split",
+  "validation_contract": "validation/inference_scale_gate.json",
+  "benchmark_driver": "common/benchmark_final.py",
+  "main_sweep_unchanged": true
+}

@@ -1,0 +1,37 @@
+{
+  "trainable_parameters": 36700160,
+  "optimizer_steps": 512,
+  "training_seconds": 81.90371846873313,
+  "training_gpu_hours": 0.045502065815962854,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "body_r128",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.44780874252319336,
+      "microbatches": 2048,
+      "seconds": 81.9011948578991
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3369758208,
+  "lr": 0.0001,
+  "bias_lr": 0.01,
+  "initialization": "base draft, zero bias, PEFT random A zero B; seed42",
+  "processed_examples": 4096,
+  "total_schedule_steps": 512,
+  "objective": "accept-until-fail, first failure included, detached prefix weights",
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "train.py": "f62db34b542d650cf69fe35b8ce807db736544bc405deca87f66a9ed859fab41",
+    "pack_body.py": "276938c225c9254af91b90e6d12b80f2d21a84821b6516a6aabf24c1c1685660",
+    "stage_assets.py": "d0a67b669e9cef6e2edb54a49c0c1348c42ee6f5a02245d16b4b80da5e67ac38",
+    "model.py": "0afee5e8f338ecbd382159a49476d5e9d900913d51f0d96cae14737dd6d40c12",
+    "sync.py": "2a89f5bfcc5179c139730882bf1ec94a9e30a426403cbcc23a7cb04f00fee13c",
+    "common.py": "7ab8b573c70006aa126e5b4e792fddd529ed1c54527301ce5765d1c8b6c35a09"
+  }
+}

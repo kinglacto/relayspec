@@ -1,0 +1,138 @@
+[
+  {
+    "id": "T1_initial_math_completion_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "math",
+      "--preflight"
+    ]
+  },
+  {
+    "id": "T1_initial_math_completion_full",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_initial_completion_approved.json"
+    ]
+  },
+  {
+    "id": "T1_initial_gsm_completion_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "gsm",
+      "--preflight"
+    ]
+  },
+  {
+    "id": "T1_initial_gsm_completion_full",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_initial_completion_approved.json"
+    ]
+  },
+  {
+    "id": "T1_initial_code_completion_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "code",
+      "--preflight"
+    ]
+  },
+  {
+    "id": "T1_initial_code_completion_full",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_initial_completion_approved.json"
+    ]
+  },
+  {
+    "id": "T1_initial_chat_completion_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "chat",
+      "--preflight"
+    ]
+  },
+  {
+    "id": "T1_initial_chat_completion_full",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "initial",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_initial_completion_approved.json"
+    ]
+  }
+]

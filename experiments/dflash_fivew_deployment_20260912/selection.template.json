@@ -1,0 +1,126 @@
+{
+  "selection_finalized": false,
+  "native_draft_weights": "REQUIRED_ABSOLUTE_PATH_TO_NATIVE_MODEL_SAFETENSORS",
+  "domains": {
+    "math": {
+      "mapped": {
+        "checkpoint": "REQUIRED_ABSOLUTE_PATH",
+        "checkpoint_sha256": "REQUIRED",
+        "summary": "REQUIRED_ABSOLUTE_PATH",
+        "export_weights": "REQUIRED_ABSOLUTE_PATH",
+        "recipe": {
+          "cohort_sha256": "REQUIRED",
+          "unique_examples": 4096,
+          "presentations": 4096,
+          "response_cap": 4096,
+          "anchors": 32,
+          "objective": "AUF",
+          "updates": 512,
+          "fit_seconds": null,
+          "parameter_count": null,
+          "optimizer": "AdamW1e-4, betas .9/.999, eps1e-8, wd0, clip1;5%warmup/cosine;globalbatch8",
+          "loss": "sum(mask * detached first-failure-inclusive support * token CE) / sum(mask * support), normalized per microbatch then averaged across ranks/accumulation"
+        }
+      },
+      "body": {
+        "checkpoint": "REQUIRED_ABSOLUTE_PATH",
+        "checkpoint_sha256": "REQUIRED",
+        "summary": "REQUIRED_ABSOLUTE_PATH",
+        "export_weights": "REQUIRED_ABSOLUTE_PATH",
+        "recipe": {
+          "cohort_sha256": "REQUIRED",
+          "unique_examples": 4096,
+          "presentations": 4096,
+          "response_cap": 4096,
+          "anchors": 32,
+          "objective": "AUF",
+          "updates": 512,
+          "fit_seconds": null,
+          "parameter_count": null,
+          "optimizer": "AdamW1e-4, betas .9/.999, eps1e-8, wd0, clip1;5%warmup/cosine;globalbatch8",
+          "loss": "sum(mask * detached first-failure-inclusive support * token CE) / sum(mask * support), normalized per microbatch then averaged across ranks/accumulation"
+        }
+      }
+    },
+    "kicad": {
+      "mapped": {
+        "checkpoint": "REQUIRED_ABSOLUTE_PATH",
+        "checkpoint_sha256": "REQUIRED",
+        "summary": "REQUIRED_ABSOLUTE_PATH",
+        "export_weights": "REQUIRED_ABSOLUTE_PATH",
+        "recipe": {
+          "cohort_sha256": "REQUIRED",
+          "unique_examples": 4096,
+          "presentations": 4096,
+          "response_cap": 4096,
+          "anchors": 32,
+          "objective": "AUF",
+          "updates": 512,
+          "fit_seconds": null,
+          "parameter_count": null,
+          "optimizer": "AdamW1e-4, betas .9/.999, eps1e-8, wd0, clip1;5%warmup/cosine;globalbatch8",
+          "loss": "sum(mask * detached first-failure-inclusive support * token CE) / sum(mask * support), normalized per microbatch then averaged across ranks/accumulation"
+        }
+      },
+      "body": {
+        "checkpoint": "REQUIRED_ABSOLUTE_PATH",
+        "checkpoint_sha256": "REQUIRED",
+        "summary": "REQUIRED_ABSOLUTE_PATH",
+        "export_weights": "REQUIRED_ABSOLUTE_PATH",
+        "recipe": {
+          "cohort_sha256": "REQUIRED",
+          "unique_examples": 4096,
+          "presentations": 4096,
+          "response_cap": 4096,
+          "anchors": 32,
+          "objective": "AUF",
+          "updates": 512,
+          "fit_seconds": null,
+          "parameter_count": null,
+          "optimizer": "AdamW1e-4, betas .9/.999, eps1e-8, wd0, clip1;5%warmup/cosine;globalbatch8",
+          "loss": "sum(mask * detached first-failure-inclusive support * token CE) / sum(mask * support), normalized per microbatch then averaged across ranks/accumulation"
+        }
+      }
+    },
+    "nanocoder": {
+      "mapped": {
+        "checkpoint": "REQUIRED_ABSOLUTE_PATH",
+        "checkpoint_sha256": "REQUIRED",
+        "summary": "REQUIRED_ABSOLUTE_PATH",
+        "export_weights": "REQUIRED_ABSOLUTE_PATH",
+        "recipe": {
+          "cohort_sha256": "REQUIRED",
+          "unique_examples": 4096,
+          "presentations": 4096,
+          "response_cap": 4096,
+          "anchors": 32,
+          "objective": "AUF",
+          "updates": 512,
+          "fit_seconds": null,
+          "parameter_count": null,
+          "optimizer": "AdamW1e-4, betas .9/.999, eps1e-8, wd0, clip1;5%warmup/cosine;globalbatch8",
+          "loss": "sum(mask * detached first-failure-inclusive support * token CE) / sum(mask * support), normalized per microbatch then averaged across ranks/accumulation"
+        }
+      },
+      "body": {
+        "checkpoint": "REQUIRED_ABSOLUTE_PATH",
+        "checkpoint_sha256": "REQUIRED",
+        "summary": "REQUIRED_ABSOLUTE_PATH",
+        "export_weights": "REQUIRED_ABSOLUTE_PATH",
+        "recipe": {
+          "cohort_sha256": "REQUIRED",
+          "unique_examples": 4096,
+          "presentations": 4096,
+          "response_cap": 4096,
+          "anchors": 32,
+          "objective": "AUF",
+          "updates": 512,
+          "fit_seconds": null,
+          "parameter_count": null,
+          "optimizer": "AdamW1e-4, betas .9/.999, eps1e-8, wd0, clip1;5%warmup/cosine;globalbatch8",
+          "loss": "sum(mask * detached first-failure-inclusive support * token CE) / sum(mask * support), normalized per microbatch then averaged across ranks/accumulation"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "repo": "ertghiu256/qwen3-4b-code-reasoning-v2",
+  "sha": "5169dfb027edbcc7544a86a45f212199823cd363",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "added_tokens.json",
+    "chat_template.jinja",
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model-00001-of-00002.safetensors",
+    "model-00002-of-00002.safetensors",
+    "model.safetensors.index.json",
+    "special_tokens_map.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "vocab.json"
+  ],
+  "card": "---\nbase_model:\n- Qwen/Qwen3-4B\ntags:\n- text-generation-inference\n- transformers\n- unsloth\n- qwen3\n- code\n- cot\n- thinking\n- reasoning\n- small\nlicense: apache-2.0\nlanguage:\n- en\ndatasets:\n- nvidia/OpenCodeReasoning\n- nvidia/OpenCodeInstruct\n- ChavyvAkvar/qwen3-coder-480b-distill-mini-Converted\n---\n\n# Qwen3-4b-code-reasoning-v2\nA small qwen 3 model with 4 billion parameters trained on `nvidia/OpenCodeReasoning` and `nvidia/OpenCodeInstruct`. The data is filtered only up to 32 thousands long.\nAdditionally it is anchored with a small subset of `ChavyvAkvar/qwen3-coder-480b-distill-mini-Converted`.\n\n## Recommended parameters:\n```\ntemp: 0.6-0.7\nrepeat_penalty: 1.2\ntop_p: 0.95\ntop_k: 20\nmin_p: 0.0\nenable_thinking: True\n```\n\n# Uploaded finetuned  model\n\n- **Developed by:** ertghiu256\n- **License:** apache-2.0\n- **Finetuned from model :** unsloth/qwen3-4b-unsloth-bnb-4bit\n\nThis qwen3 model was trained 2x faster with [Unsloth](https://github.com/unslothai/unsloth) and Huggingface's TRL library.\n\n[<img src=\"https://raw.githubusercontent.com/unslothai/unsloth/main/images/unsloth%20made%20with%20love.png\" width=\"200\"/>](https://github.com/unslothai/unsloth)"
+}

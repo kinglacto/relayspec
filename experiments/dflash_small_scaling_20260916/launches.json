@@ -1,0 +1,751 @@
+[
+  {
+    "job_id": "34704",
+    "node": "node07",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "math",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:55:46.129353+00:00"
+  },
+  {
+    "job_id": "34705",
+    "node": "node07",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "nanocoder",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:55:46.948424+00:00"
+  },
+  {
+    "job_id": "34706",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "kicad",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:55:47.775658+00:00"
+  },
+  {
+    "job_id": "34707",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "T1",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:55:48.599346+00:00"
+  },
+  {
+    "job_id": "34708",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "T1",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:56:29.822504+00:00"
+  },
+  {
+    "job_id": "34709",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 5,
+    "args": [
+      "audit",
+      "T1",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:58:34.849371+00:00"
+  },
+  {
+    "job_id": "34710",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "eval",
+      "kicad",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:58:55.505886+00:00"
+  },
+  {
+    "job_id": "34711",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "kicad",
+      "128"
+    ],
+    "dependency": "34710",
+    "preflight": false,
+    "utc": "2026-09-16T15:58:56.336080+00:00"
+  },
+  {
+    "job_id": "34712",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "kicad",
+      "1024"
+    ],
+    "dependency": "34711",
+    "preflight": false,
+    "utc": "2026-09-16T15:58:57.146984+00:00"
+  },
+  {
+    "job_id": "34713",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "kicad",
+      "2048"
+    ],
+    "dependency": "34712",
+    "preflight": false,
+    "utc": "2026-09-16T15:58:57.973541+00:00"
+  },
+  {
+    "job_id": "34714",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "math",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:59:04.134556+00:00"
+  },
+  {
+    "job_id": "34715",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 10,
+    "args": [
+      "gate",
+      "nanocoder",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T15:59:04.958231+00:00"
+  },
+  {
+    "job_id": "34716",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "eval",
+      "T1",
+      "16"
+    ],
+    "dependency": "34715",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:19.321269+00:00"
+  },
+  {
+    "job_id": "34717",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "T1",
+      "128"
+    ],
+    "dependency": "34716",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:25.371807+00:00"
+  },
+  {
+    "job_id": "34718",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "T1",
+      "1024"
+    ],
+    "dependency": "34717",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:26.208262+00:00"
+  },
+  {
+    "job_id": "34719",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "T1",
+      "2048"
+    ],
+    "dependency": "34718",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:27.200631+00:00"
+  },
+  {
+    "job_id": "34720",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "eval",
+      "math",
+      "16"
+    ],
+    "dependency": "34715",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:55.776630+00:00"
+  },
+  {
+    "job_id": "34721",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "math",
+      "128"
+    ],
+    "dependency": "34720",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:56.573630+00:00"
+  },
+  {
+    "job_id": "34722",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "math",
+      "1024"
+    ],
+    "dependency": "34721",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:57.380377+00:00"
+  },
+  {
+    "job_id": "34723",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "math",
+      "2048"
+    ],
+    "dependency": "34722",
+    "preflight": false,
+    "utc": "2026-09-16T16:00:58.172891+00:00"
+  },
+  {
+    "job_id": "34724",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "eval",
+      "nanocoder",
+      "16"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T16:01:52.285336+00:00"
+  },
+  {
+    "job_id": "34725",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "nanocoder",
+      "128"
+    ],
+    "dependency": "34724",
+    "preflight": false,
+    "utc": "2026-09-16T16:01:53.086097+00:00"
+  },
+  {
+    "job_id": "34726",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "nanocoder",
+      "1024"
+    ],
+    "dependency": "34725",
+    "preflight": false,
+    "utc": "2026-09-16T16:01:53.899647+00:00"
+  },
+  {
+    "job_id": "34727",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "nanocoder",
+      "2048"
+    ],
+    "dependency": "34726",
+    "preflight": false,
+    "utc": "2026-09-16T16:01:54.743109+00:00"
+  },
+  {
+    "job_id": "34728",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "16",
+      "math"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T16:14:54.302949+00:00"
+  },
+  {
+    "job_id": "34729",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "16",
+      "gsm"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T16:14:55.117948+00:00"
+  },
+  {
+    "job_id": "34730",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "16",
+      "code"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T16:14:56.005400+00:00"
+  },
+  {
+    "job_id": "34731",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "16",
+      "chat"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T16:15:02.097156+00:00"
+  },
+  {
+    "job_id": "34732",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 20,
+    "args": [
+      "fit",
+      "T1",
+      "128"
+    ],
+    "dependency": "34728:34729:34730:34731",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:02.940242+00:00"
+  },
+  {
+    "job_id": "34733",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "128",
+      "math"
+    ],
+    "dependency": "34732",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:03.796963+00:00"
+  },
+  {
+    "job_id": "34734",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "128",
+      "gsm"
+    ],
+    "dependency": "34732",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:04.565050+00:00"
+  },
+  {
+    "job_id": "34735",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "128",
+      "code"
+    ],
+    "dependency": "34732",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:05.377975+00:00"
+  },
+  {
+    "job_id": "34736",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "128",
+      "chat"
+    ],
+    "dependency": "34732",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:06.216086+00:00"
+  },
+  {
+    "job_id": "34737",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 20,
+    "args": [
+      "fit",
+      "T1",
+      "1024"
+    ],
+    "dependency": "34733:34734:34735:34736",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:07.028931+00:00"
+  },
+  {
+    "job_id": "34738",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "1024",
+      "math"
+    ],
+    "dependency": "34737",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:08.095029+00:00"
+  },
+  {
+    "job_id": "34739",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "1024",
+      "gsm"
+    ],
+    "dependency": "34737",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:15.019329+00:00"
+  },
+  {
+    "job_id": "34740",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "1024",
+      "code"
+    ],
+    "dependency": "34737",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:16.121120+00:00"
+  },
+  {
+    "job_id": "34741",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "1024",
+      "chat"
+    ],
+    "dependency": "34737",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:22.127959+00:00"
+  },
+  {
+    "job_id": "34742",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 20,
+    "args": [
+      "fit",
+      "T1",
+      "2048"
+    ],
+    "dependency": "34738:34739:34740:34741",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:22.957991+00:00"
+  },
+  {
+    "job_id": "34743",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "2048",
+      "math"
+    ],
+    "dependency": "34742",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:33.837870+00:00"
+  },
+  {
+    "job_id": "34744",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "2048",
+      "gsm"
+    ],
+    "dependency": "34742",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:34.867994+00:00"
+  },
+  {
+    "job_id": "34745",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "2048",
+      "code"
+    ],
+    "dependency": "34742",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:35.671932+00:00"
+  },
+  {
+    "job_id": "34746",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "2048",
+      "chat"
+    ],
+    "dependency": "34742",
+    "preflight": false,
+    "utc": "2026-09-16T16:15:36.464732+00:00"
+  },
+  {
+    "job_id": "34858",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 15,
+    "args": [
+      "evaltask",
+      "T1",
+      "16",
+      "chat"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T17:58:29.836972+00:00"
+  },
+  {
+    "job_id": "34859",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "math",
+      "512"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T18:10:19.225167+00:00"
+  },
+  {
+    "job_id": "34860",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 60,
+    "args": [
+      "run",
+      "kicad",
+      "512"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T18:10:23.059820+00:00"
+  },
+  {
+    "job_id": "34861",
+    "node": "node09",
+    "gpus": 2,
+    "minutes": 30,
+    "args": [
+      "run",
+      "nanocoder",
+      "512"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T18:10:26.934781+00:00"
+  },
+  {
+    "job_id": "34862",
+    "node": "node08",
+    "gpus": 2,
+    "minutes": 20,
+    "args": [
+      "fit",
+      "T1",
+      "512"
+    ],
+    "dependency": null,
+    "preflight": false,
+    "utc": "2026-09-16T18:10:35.415847+00:00"
+  },
+  {
+    "job_id": "34863",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "512",
+      "math"
+    ],
+    "dependency": "34862",
+    "preflight": false,
+    "utc": "2026-09-16T18:10:39.966061+00:00"
+  },
+  {
+    "job_id": "34864",
+    "node": "node08",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "512",
+      "gsm"
+    ],
+    "dependency": "34862",
+    "preflight": false,
+    "utc": "2026-09-16T18:10:40.814215+00:00"
+  },
+  {
+    "job_id": "34865",
+    "node": "node09",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "512",
+      "code"
+    ],
+    "dependency": "34862",
+    "preflight": false,
+    "utc": "2026-09-16T18:10:46.671167+00:00"
+  },
+  {
+    "job_id": "34866",
+    "node": "node09",
+    "gpus": 1,
+    "minutes": 50,
+    "args": [
+      "evaltask",
+      "T1",
+      "512",
+      "chat"
+    ],
+    "dependency": "34862",
+    "preflight": false,
+    "utc": "2026-09-16T18:10:47.536812+00:00"
+  }
+]

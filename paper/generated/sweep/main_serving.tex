@@ -1,0 +1,20 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrr}
+\caption{Optimized five-map explicit-ID serving, one L40S. Mean-request gain and aggregate gain differ; outputs are not equal across methods. Same fits at every concurrency (4B:2.66/5.32/2.76min;8B:4.06/4.02min).}\\
+\toprule
+Target & Clients & Mean gain (\%) & Native agg. TPS & W agg. TPS & Agg. gain (\%) \\ \midrule
+\endfirsthead
+\toprule
+Target & Clients & Mean gain (\%) & Native agg. TPS & W agg. TPS & Agg. gain (\%) \\ \midrule
+\endhead
+4B & 1 & 44.60 & 291.61 & 516.24 & 77.03 \\
+4B & 4 & 46.93 & 889.11 & 1572.09 & 76.82 \\
+4B & 8 & 43.75 & 1534.73 & 2689.53 & 75.24 \\
+4B & 16 & 41.12 & 2097.75 & 3693.09 & 76.05 \\
+4B & 32 & 43.77 & 2439.74 & 4323.96 & 77.23 \\
+8B & 1 & 17.02 & 159.17 & 178.59 & 12.20 \\
+8B & 4 & 15.66 & 525.87 & 593.43 & 12.85 \\
+8B & 8 & 15.76 & 931.62 & 1043.65 & 12.03 \\
+8B & 16 & 14.22 & 1482.33 & 1431.21 & -3.45 \\
+8B & 32 & 13.03 & 1569.56 & 1521.07 & -3.09 \\
+\bottomrule\end{longtable}\endgroup

@@ -1,0 +1,4612 @@
+{
+  "dataset": "agentica-org/DeepCoder-Preview-Dataset",
+  "config": "primeintellect",
+  "revision": "177913a7bd43791646ef6a43645caa3c871ab3db",
+  "sources": [
+    {
+      "file": "train-00002-of-00005.parquet",
+      "sha256": "2bd0cc7207fa0aad722cc21a275afd777ab1debb318c4b9a9eccb18f7fee32f0"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "sha256": "4503d28636d63dab88e4a07a54b4a8257c9ad2e1663e8cdcb1216e2306550427"
+    }
+  ],
+  "selection": "two publisher train shards 2 and3; exact prompt deduplication, seed20260909 shuffle, first128 mapper-held-out eval, remaining4096 train with length extremes first",
+  "target_training_overlap": "unknown; not held out from target training and not a target-quality estimate",
+  "train_count": 4096,
+  "eval_count": 128,
+  "train_response_cap": 4096,
+  "eval_response_cap": 2048,
+  "prompt_contract": "verbatim problem as single user message; release chat template, thinking disabled",
+  "verifier": "exact AR token IDs and finish reason; no executable-code labels",
+  "excluded": [
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 11,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 12,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 14,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 15,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 17,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 21,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 33,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 35,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 36,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 44,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 50,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 52,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 59,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 61,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 71,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 73,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 76,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 82,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 96,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 97,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 100,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 101,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 108,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 114,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 117,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 121,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 125,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 126,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 130,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 149,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 150,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 152,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 156,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 162,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 167,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 179,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 182,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 184,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 186,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 187,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 189,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 194,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 206,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 210,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 211,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 219,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 224,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 225,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 231,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 234,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 236,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 237,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 242,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 256,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 259,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 262,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 268,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 276,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 279,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 289,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 290,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 291,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 292,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 296,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 300,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 302,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 303,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 304,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 310,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 344,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 345,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 348,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 350,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 354,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 358,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 359,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 379,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 393,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 394,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 397,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 400,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 405,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 406,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 410,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 411,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 423,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 428,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 430,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 432,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 435,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 445,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 446,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 447,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 457,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 458,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 459,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 470,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 473,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 481,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 484,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 489,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 490,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 491,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 493,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 500,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 504,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 505,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 509,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 526,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 527,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 531,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 533,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 537,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 545,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 549,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 553,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 558,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 561,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 563,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 568,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 570,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 574,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 583,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 585,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 587,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 588,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 589,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 601,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 605,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 608,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 610,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 614,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 616,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 617,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 618,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 622,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 623,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 627,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 640,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 642,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 645,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 652,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 654,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 656,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 658,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 670,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 674,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 678,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 679,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 693,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 695,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 703,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 704,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 706,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 724,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 725,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 729,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 731,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 732,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 744,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 746,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 747,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 749,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 750,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 752,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 756,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 768,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 770,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 774,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 776,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 782,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 783,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 786,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 803,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 807,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 816,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 819,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 828,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 831,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 833,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 837,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 850,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 851,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 853,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 855,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 856,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 858,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 863,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 868,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 869,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 870,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 876,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 877,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 883,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 884,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 887,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 888,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 891,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 905,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 906,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 910,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 916,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 919,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 923,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 927,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 930,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 932,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 936,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 940,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 941,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 943,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 947,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 959,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 960,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 964,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 965,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 967,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 968,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 973,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 976,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 981,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 987,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 990,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 992,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 993,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 996,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 997,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 998,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1006,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1010,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1011,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1014,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1018,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1022,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1026,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1038,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1040,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1042,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1043,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1045,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1051,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1058,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1061,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1062,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1072,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1076,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1078,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1082,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1087,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1092,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1093,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1094,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1096,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1098,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1101,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1114,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1115,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1116,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1121,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1122,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1127,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1128,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1133,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1134,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1135,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1142,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1143,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1145,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1149,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1155,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1160,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1179,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1183,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1206,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1214,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1218,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1220,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1223,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1237,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1241,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1243,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1251,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1263,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1267,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1291,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1294,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1296,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1305,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1306,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1309,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1321,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1325,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1326,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1345,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1352,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1353,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1357,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1363,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1365,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1366,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1370,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1371,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1372,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1374,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1376,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1383,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1384,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1395,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1396,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1398,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1404,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1405,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1409,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1418,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1420,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1424,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1428,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1431,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1432,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1434,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1435,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1438,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1451,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1453,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1454,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1460,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1465,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1466,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1467,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1469,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1472,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1476,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1481,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1487,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1489,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1492,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1493,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1494,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1512,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1513,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1519,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1529,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1534,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1539,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1540,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1541,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1543,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1545,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1561,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1562,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1569,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1574,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1575,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1581,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1591,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1595,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1596,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1614,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1631,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1633,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1634,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1635,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1637,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1644,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1647,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1651,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1653,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1671,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1675,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1689,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1693,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1698,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1704,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1705,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1709,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1712,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1713,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1734,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1742,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1745,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1750,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1751,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1752,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1754,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1755,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1759,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1762,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1764,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1767,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1770,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1780,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1786,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1793,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1800,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1803,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1806,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1807,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1809,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1812,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1815,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1816,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1817,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1819,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1820,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1833,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1835,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1841,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1846,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1851,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1859,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1860,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1862,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1864,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1867,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1888,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1889,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1891,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1895,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1916,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1931,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1933,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1934,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1935,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1956,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1972,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1975,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1978,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1979,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1983,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1984,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1985,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1997,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1998,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 1999,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2001,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2007,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2009,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2015,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2021,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2027,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2029,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2031,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2036,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2037,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2038,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2041,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2059,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2064,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2066,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2070,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2086,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2088,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2089,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2092,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2095,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2111,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2112,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2121,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2129,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2132,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2137,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2142,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2143,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2150,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2154,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2162,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2163,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2165,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2183,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2196,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2198,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2200,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2201,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2217,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2218,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2219,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2221,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2236,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2240,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2247,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2250,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2253,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2263,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2264,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2266,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2273,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2275,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2278,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2289,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2295,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2297,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2312,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2314,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2315,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2327,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2333,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2335,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2342,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2343,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2344,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2345,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2348,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2349,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2351,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2352,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2367,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2376,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2380,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2389,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2390,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2392,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2398,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2407,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2422,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2423,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2426,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2430,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2436,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2438,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2440,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2447,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2450,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2477,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2485,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2489,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2498,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2502,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2520,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2522,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2524,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2526,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2533,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2536,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2538,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2543,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2548,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2549,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2556,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2560,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2576,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2577,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2579,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2580,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2581,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2587,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2588,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2596,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2597,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2604,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2606,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2607,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2610,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2612,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2628,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2634,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2639,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2648,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2651,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2660,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2666,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2667,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2670,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2671,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2684,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2688,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2696,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2705,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2712,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2720,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2736,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2739,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2740,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2745,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2756,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2757,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2763,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2765,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2774,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2776,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2789,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2792,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2793,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2802,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2804,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2809,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2812,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2816,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2818,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2819,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2820,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2826,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2827,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2832,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2833,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2846,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2852,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2857,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2858,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2864,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2872,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2874,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2877,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2878,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2879,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2881,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2882,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2885,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2887,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2889,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2890,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2907,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2913,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2914,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2916,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2917,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2921,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2924,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2931,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2937,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2947,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2949,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2963,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2966,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2970,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2979,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2980,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2989,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2998,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 2999,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3000,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3004,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3005,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3008,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3011,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3013,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3023,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3045,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3051,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3052,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3057,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3059,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3060,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3064,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3065,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3066,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3082,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3086,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3095,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3099,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3106,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3108,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3114,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3124,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3128,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3139,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3142,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3152,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3156,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3160,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3161,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3172,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3176,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3177,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3178,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3182,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3200,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3202,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3204,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00002-of-00005.parquet",
+      "index": 3240,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 0,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 10,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 22,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 27,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 50,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 81,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 89,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 100,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 135,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 153,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 163,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 177,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 184,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 216,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 217,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 238,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 240,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 248,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 255,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 268,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 269,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 271,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 292,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 294,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 304,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 310,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 330,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 352,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 359,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 363,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 406,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 408,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 430,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 431,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 438,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 446,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 509,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 517,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 554,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 556,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 558,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 572,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 614,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 639,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 666,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 671,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 674,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 678,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 682,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 686,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 710,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 719,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 734,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 735,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 747,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 763,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 778,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 791,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 796,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 810,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 812,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 827,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 859,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 876,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 878,
+      "reason": "prompt exceeds3072; no truncation"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 886,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 895,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 911,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 915,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 924,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 942,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 947,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1091,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1105,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1109,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1113,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1125,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1126,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1131,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1143,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1151,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1155,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1157,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1163,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1164,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1175,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1208,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1222,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1225,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1277,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1292,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1299,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1308,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1321,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1325,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1372,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1374,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1393,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1395,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1399,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1414,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1429,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1449,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1455,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1469,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1470,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1479,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1481,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1482,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1503,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1505,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1524,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1548,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1567,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1569,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1580,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1599,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1652,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1678,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1682,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1693,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1702,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1703,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1710,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1717,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1721,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1727,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1732,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1740,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1743,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1764,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1768,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1770,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1777,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1790,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1795,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1801,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1806,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1854,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1859,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1886,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1888,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1910,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1915,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1922,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1931,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1954,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1959,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1968,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 1977,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2023,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2049,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2052,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2083,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2091,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2128,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2139,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2150,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2172,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2206,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2214,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2224,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2226,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2227,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2248,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2315,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2318,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2331,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2336,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2339,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2350,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2352,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2359,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2362,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2363,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2403,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2411,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2413,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2436,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2441,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2444,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2457,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2477,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2491,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2517,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2520,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2536,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2540,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2553,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2562,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2563,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2565,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2570,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2578,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2584,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2585,
+      "reason": "prompt exceeds3072; no truncation"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2588,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2594,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2596,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2608,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2635,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2637,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2656,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2672,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2690,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2700,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2719,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2736,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2761,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2784,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2815,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2825,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2834,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2835,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2885,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2892,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2898,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2905,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2909,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2914,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2933,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2936,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2939,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2956,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2979,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2991,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 2993,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3021,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3022,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3035,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3037,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3047,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3061,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3064,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3069,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3089,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3119,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3130,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3138,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3151,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3164,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3177,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3186,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3190,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3202,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3210,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3237,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    },
+    {
+      "file": "train-00003-of-00005.parquet",
+      "index": 3238,
+      "reason": "manual audit: missing problem specification or image asset; unresolved input excluded, not scored wrong"
+    }
+  ],
+  "manual_data_gate_pending": false,
+  "manual_data_gate": "Representative stdin/stdout and named-function inputs, shortest and longest prompts, supplied solutions, and malformed missing-statement/image cases inspected. Declared structural exclusions applied without assigning wrong-answer labels. Inputs are retained verbatim. No code correctness verifier is used."
+}

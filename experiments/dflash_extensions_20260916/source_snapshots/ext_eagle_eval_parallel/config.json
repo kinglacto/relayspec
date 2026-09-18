@@ -1,0 +1,10 @@
+{
+ "pair":"T1", "examples":16384, "epochs":3, "lr":0.001,
+ "global_batch":8, "world_size":2, "seed":42, "coverage":0.25,
+ "segment":"prompt_response", "training_response_cap":4096,
+ "evaluation_response_cap":2048, "evaluation_examples_per_domain":128,
+ "mlp_bottleneck":256, "mlp_initialization":"Xavier W and A; zero B",
+ "eagle_maps":3, "eagle_hf_hidden_indices":[2,18,33],
+ "eagle_context_norm":"frozen midlayer.hidden_norm",
+ "tasks":["math","gsm","code","chat"]
+}

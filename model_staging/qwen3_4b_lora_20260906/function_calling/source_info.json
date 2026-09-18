@@ -1,0 +1,147 @@
+{
+  "_id": "682b33d401a7ad764a2af036",
+  "id": "minpeter/LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-02",
+  "private": false,
+  "library_name": "peft",
+  "tags": [
+    "peft",
+    "safetensors",
+    "qwen3",
+    "axolotl",
+    "generated_from_trainer",
+    "dataset:minpeter/apigen-mt-5k-friendli",
+    "base_model:Qwen/Qwen3-4B",
+    "base_model:adapter:Qwen/Qwen3-4B",
+    "license:apache-2.0",
+    "4-bit",
+    "bitsandbytes",
+    "region:us"
+  ],
+  "downloads": 1,
+  "likes": 0,
+  "modelId": "minpeter/LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-02",
+  "author": "minpeter",
+  "sha": "425e2952ba33765726850153fd636369b374e046",
+  "lastModified": "2025-05-20T02:22:28.000Z",
+  "gated": false,
+  "disabled": false,
+  "model-index": [
+    {
+      "name": "LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-02",
+      "results": []
+    }
+  ],
+  "config": {
+    "architectures": [
+      "Qwen3ForCausalLM"
+    ],
+    "model_type": "qwen3",
+    "quantization_config": {
+      "load_in_4bit": true,
+      "load_in_8bit": false,
+      "quant_method": "bitsandbytes"
+    },
+    "peft": {
+      "base_model_name_or_path": "Qwen/Qwen3-4B",
+      "task_type": "CAUSAL_LM"
+    }
+  },
+  "cardData": {
+    "library_name": "peft",
+    "license": "apache-2.0",
+    "base_model": "Qwen/Qwen3-4B",
+    "tags": [
+      "axolotl",
+      "generated_from_trainer"
+    ],
+    "datasets": [
+      "minpeter/apigen-mt-5k-friendli"
+    ],
+    "model-index": [
+      {
+        "name": "LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-02",
+        "results": []
+      }
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes",
+      "blobId": "52373fe24473b1aa44333d318f578ae6bf04b49b",
+      "size": 1570
+    },
+    {
+      "rfilename": "README.md",
+      "blobId": "b0c1f57b19b12f1c1b26d6c07474e9e833a1ccd9",
+      "size": 3912
+    },
+    {
+      "rfilename": "adapter_config.json",
+      "blobId": "1e3e330dfe6eb6e5fe2fb245cb87032eca3c2040",
+      "size": 827
+    },
+    {
+      "rfilename": "adapter_model.safetensors",
+      "blobId": "c1219457444e24da84ac838fb818013953958270",
+      "size": 103866632,
+      "lfs": {
+        "sha256": "e9c586d049305526dc843ec085a997c5e83e9db465a294f9d901b7e388dce98c",
+        "size": 103866632,
+        "pointerSize": 134
+      }
+    },
+    {
+      "rfilename": "added_tokens.json",
+      "blobId": "b54f9135e44c1e81047e8d05cb027af8bc039eed",
+      "size": 707
+    },
+    {
+      "rfilename": "config.json",
+      "blobId": "8085ce030c07a02cbb480f5dbe24556d7a369d5c",
+      "size": 1226
+    },
+    {
+      "rfilename": "merges.txt",
+      "blobId": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7",
+      "size": 1671853
+    },
+    {
+      "rfilename": "special_tokens_map.json",
+      "blobId": "ac23c0aaa2434523c494330aeb79c58395378103",
+      "size": 613
+    },
+    {
+      "rfilename": "tokenizer.json",
+      "blobId": "cd71f61a15a522601badb3dc960d800d9cb3766c",
+      "size": 11422654,
+      "lfs": {
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+        "size": 11422654,
+        "pointerSize": 133
+      }
+    },
+    {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "d5e47545df10b8efe0e3533e620b61da6ec049da",
+      "size": 11149
+    },
+    {
+      "rfilename": "training_args.bin",
+      "blobId": "f78b7c955d1effd71057cc35131273dcdfd4ba44",
+      "size": 7096,
+      "lfs": {
+        "sha256": "83a566eff7030947c41f0f6f48cf7e5b7aa9e31e2d8e9e5d6bd6de168e3d31dc",
+        "size": 7096,
+        "pointerSize": 129
+      }
+    },
+    {
+      "rfilename": "vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    }
+  ],
+  "spaces": [],
+  "createdAt": "2025-05-19T13:36:20.000Z",
+  "usedStorage": 115296382
+}

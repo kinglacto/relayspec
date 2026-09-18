@@ -1,0 +1,53 @@
+{
+  "status": "authorized: vLLM greedy protocol match; not exact paper reproduction",
+  "paper_table": "Table1 temperature0, non-thinking Qwen",
+  "paper_revision": "b0375dfb6c9a8820088ade033861d649ce70c8a7",
+  "max_new_tokens": 2048,
+  "temperature": 0.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "top_k_note": "vLLM disabled sentinel; paper greedy argmax has no filtering",
+  "min_p": 0.0,
+  "seed": 0,
+  "repetition_penalty": 1.0,
+  "presence_penalty": 0.0,
+  "frequency_penalty": 0.0,
+  "dtype": "bfloat16",
+  "block_size": 16,
+  "thinking": false,
+  "stop_token_ids": [
+    151645
+  ],
+  "ignore_eos": false,
+  "concurrency_per_gpu": 1,
+  "prompts": 128,
+  "dataset": "same first128 NuminaMath eval problem IDs, retokenized with the paper math prompt",
+  "modes": [
+    "ar4",
+    "native4",
+    "ar8",
+    "native8",
+    "mapped512",
+    "mapped4096"
+  ],
+  "context_limit": 4096,
+  "paper_metric": "ratio of mean per-example decode_seconds/output_tokens, excluding initial draft prefill",
+  "reported_metrics": [
+    "paired end-to-end request wall ratio",
+    "token-normalized throughput ratio",
+    "vLLM timestamp-based mean decode-TPOT ratio (proxy, not identical paper timer)",
+    "per-request acceptance proxy from vLLM counters"
+  ],
+  "differences": [
+    "NuminaMath and128 examples instead of paper datasets",
+    "L40S instead of H200",
+    "vLLM0.28.0+cu129 instead of paper Transformers/FlashAttention2",
+    "vLLM scheduling, CUDA graphs, KV and timing boundaries",
+    "Custom mapper pipeline; native checkpoints retained",
+    "Existing problem IDs retained instead of re-shuffling the dataset with seed0"
+  ],
+  "training_rollout_cap": 4096,
+  "supersedes": "unlaunched16384-token evaluation",
+  "user_backend_confirmation": true,
+  "prompt_suffix": "\nPlease reason step by step, and put your final answer within \\boxed{}."
+}

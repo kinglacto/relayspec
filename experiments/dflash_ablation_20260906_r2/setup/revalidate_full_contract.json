@@ -1,0 +1,46 @@
+{
+  "scope": [
+    "C_l4096_n4096_added_linear",
+    "C_l4096_n4096_added_linear__E_l4096_n4096_added_linear__H_l4096_n4096_added_linear",
+    "C_l4096_n4096_added_pre",
+    "C_l4096_n4096_added_pre__E_l4096_n4096_added_linear__H_l4096_n4096_added_linear",
+    "C_l4096_n4096_added_post",
+    "C_l4096_n4096_added_post__E_l4096_n4096_added_linear__H_l4096_n4096_added_linear",
+    "C_l4096_n4096_replacement_linear",
+    "C_l4096_n4096_replacement_linear__E_l4096_n4096_added_linear__H_l4096_n4096_added_linear",
+    "C_l4096_n4096_replacement_pre",
+    "C_l4096_n4096_replacement_pre__E_l4096_n4096_added_linear__H_l4096_n4096_added_linear",
+    "C_l4096_n4096_replacement_post",
+    "C_l4096_n4096_replacement_post__E_l4096_n4096_added_linear__H_l4096_n4096_added_linear",
+    "C_l4096_n1024_added_linear",
+    "C_l4096_n8192_added_linear",
+    "C_l4096_n16384_added_linear",
+    "C_l4096_n1024_added_linear__E_l4096_n1024_added_linear__H_l4096_n1024_added_linear",
+    "C_l4096_n8192_added_linear__E_l4096_n8192_added_linear__H_l4096_n8192_added_linear",
+    "C_l4096_n16384_added_linear__E_l4096_n16384_added_linear__H_l4096_n16384_added_linear",
+    "mapped512",
+    "mapped4096"
+  ],
+  "count": 128,
+  "cap": 2048,
+  "training": false,
+  "lora": false,
+  "controls": "reuse equivalence_ar128 AR8 and equivalence_full native8",
+  "checkpoint": "unchanged exported artifacts",
+  "backend": "vLLM; batch-invariant native verifier; FULL CUDA graphs; compilation mode 0",
+  "deviations": [
+    "L40S/vLLM instead of upstream H200/Transformers",
+    "128 NuminaMath prompts",
+    "Custom frozen cross-size draft wrappers; RMS operators captured in CUDA graphs without torch.compile"
+  ],
+  "source_sha256": {
+    "runtime_revalidate_r1.py": "05a6352fb0f03bcbd4821a4f53e9926649b6b674a8498bcca964a449879e4b2c",
+    "benchmark_revalidate_r1.py": "7f534f931e7f16bfe43a8b28f9620dda645776790e9437f524d0fa618156ca9f",
+    "worker_revalidate_r1.py": "408898455d3b53f283cad9e210c4df2ee36b35faa46db134b2258899f2f62537",
+    "revalidate_r1.py": "9e85fb96b3765c27694f65790aa0c9643fdddfbeb0373f4065ee5db23d1d0480",
+    "modules.py": "9bab536628ea69d02c1e6c559d1f42d45acd56db8ddb3e4c193424c00d8bee40",
+    "transfer_runtime.py": "613cfc8ea5beeb086b8e43f59706dae48255482f74a4c0ec64dd06641619f23b",
+    "specs.py": "bfd1f5db026f3fa75dd64c49cf3e43b3f18f5cbab18bee45136644c151f4baef",
+    "data.py": "21a6b9f1739306613a64455ef39917c6d0f51e5278d8d0be351e8214512ef824"
+  }
+}

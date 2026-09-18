@@ -1,0 +1,5 @@
+from model import *
+from truncate import factors
+p=argparse.ArgumentParser();p.add_argument('--tag',required=True);a=p.parse_args();torch.backends.cuda.matmul.allow_tf32=False
+s=torch.load(R/'modules'/a.tag/'fusion_r56/final.pt',weights_only=True,map_location='cuda');delta=s['fc.lora_B.default.weight']@s['fc.lora_A.default.weight'];b,aa=factors(delta,2)
+w=load_file(PAIR/'draft/model.safetensors');w['fc.weight']=(w['fc.weight'].float().cuda()+b@aa).cpu().bfloat16().contiguous();dst=R/'exports'/a.tag/'fusion_svd2';dst.mkdir(parents=True,exist_ok=True);save_file(w,str(dst/'model.safetensors'));(dst/'config.json').write_text((PAIR/'draft/config.json').read_text());m=R/'modules'/a.tag/'fusion_svd2';m.mkdir(parents=True,exist_ok=True);save_file({'B':b.cpu(),'A':aa.cpu()},str(m/'factors.safetensors'));put(m/'summary.json',{'source':'fusion_r56','factor_parameters':30720,'retained_energy':float((b@aa).square().sum()/delta.square().sum()),'method':'raw residual-update SVD; base preserved; inherits source training cost'})

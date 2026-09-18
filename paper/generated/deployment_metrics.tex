@@ -1,0 +1,86 @@
+\section{Detailed final serving metrics}\label{app:deploymentmetrics}
+All entries below use the matched sampled-AUF bank and twelve clients. Inherited mapper fitting: GSM8K 3.83, KiCad 10.51, NanoCoder 4.54 minutes on two GPUs; no additional mapper fitting occurs here. Learned target-router fitting adds 0.944 CPU seconds. Allocator observations include runtime caches/workspaces and are not a weights-only memory comparison. Latency starts after admission. Policy abbreviations E/L denote explicit/learned target selection; N/M denote native/mapped draft.
+\begin{table}[H]\centering\scriptsize
+\caption{Exact-output counts and pooled acceptance. Fitting costs are stated above; these are inference measurements.}
+\begin{tabular}{lrrrrrr}\toprule
+Policy & Output tokens & Accepted & Proposed & Verify steps & $\tau$ & A/P\\\midrule
+E0/N & 687,949 & 570,691 & 1,763,085 & 117,539 & 5.8553 & 0.3237\\
+E0/M & 687,949 & 598,607 & 1,344,540 & 89,636 & 7.6782 & 0.4452\\
+E1/N & 687,949 & 570,691 & 1,763,085 & 117,539 & 5.8553 & 0.3237\\
+E1/M & 687,949 & 598,607 & 1,344,540 & 89,636 & 7.6782 & 0.4452\\
+L0/N & 687,891 & 570,658 & 1,762,740 & 117,516 & 5.8560 & 0.3237\\
+L0/M & 687,891 & 598,575 & 1,344,150 & 89,610 & 7.6798 & 0.4453\\
+L1/N & 687,891 & 570,658 & 1,762,740 & 117,516 & 5.8560 & 0.3237\\
+L1/M & 687,891 & 598,575 & 1,344,150 & 89,610 & 7.6798 & 0.4453\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\scriptsize
+\caption{Streaming latency percentiles. TTFT/TPOT and routing are milliseconds; request latency is seconds. All three mapper fit times are inherited.}
+\begin{tabular}{lrrrr}\toprule
+Policy & Latency p50/p95 & TTFT p50/p95 & TPOT p50/p95 & Route p50/p95\\\midrule
+E0/N & 2.410 / 63.981 & 119.454 / 134.882 & 9.891 / 15.975 & 0.005 / 0.006\\
+E0/M & 2.204 / 46.266 & 119.331 / 133.243 & 8.002 / 13.225 & 0.005 / 0.006\\
+E1/N & 2.439 / 64.937 & 120.101 / 134.083 & 10.032 / 15.509 & 0.005 / 0.006\\
+E1/M & 2.248 / 46.690 & 118.018 / 132.051 & 7.968 / 13.132 & 0.005 / 0.006\\
+L0/N & 2.387 / 63.829 & 118.664 / 133.494 & 9.839 / 15.865 & 0.397 / 0.578\\
+L0/M & 2.166 / 45.913 & 117.067 / 130.725 & 7.927 / 13.101 & 0.375 / 0.571\\
+L1/N & 2.404 / 64.426 & 118.155 / 131.959 & 9.933 / 15.417 & 0.381 / 0.595\\
+L1/M & 2.211 / 46.387 & 116.931 / 130.842 & 7.935 / 13.062 & 0.384 / 0.578\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\scriptsize
+\caption{Workload makespan and allocator snapshot; native/mapped have the same selected-target output count within each pair.}
+\begin{tabular}{lrrr}\toprule
+Policy & Makespan s & Output tok/s & Allocator GiB\\\midrule
+E0/N & 540.000 & 1273.98 & 34.459\\
+E0/M & 409.832 & 1678.61 & 34.414\\
+E1/N & 540.279 & 1273.32 & 34.459\\
+E1/M & 406.598 & 1691.96 & 34.414\\
+L0/N & 537.198 & 1280.52 & 34.459\\
+L0/M & 406.587 & 1691.87 & 34.414\\
+L1/N & 535.068 & 1285.61 & 34.459\\
+L1/M & 404.026 & 1702.59 & 34.414\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\scriptsize
+\caption{All fifteen proposal-position survival probabilities. Repetitions have identical counters; one column per policy/mode is shown. Sum of the fifteen probabilities equals draft-only acceptance length.}
+\begin{tabular}{lrrrr}\toprule
+Position & E0/N & E0/M & L0/N & L0/M\\\midrule
+1 & 0.73324 & 0.69909 & 0.73324 & 0.69912\\
+2 & 0.64731 & 0.61963 & 0.64737 & 0.61967\\
+3 & 0.57918 & 0.57196 & 0.57926 & 0.57208\\
+4 & 0.49134 & 0.54419 & 0.49141 & 0.54433\\
+5 & 0.42133 & 0.51456 & 0.42140 & 0.51470\\
+6 & 0.37152 & 0.48020 & 0.37159 & 0.48034\\
+7 & 0.32974 & 0.44319 & 0.32980 & 0.44332\\
+8 & 0.27382 & 0.41414 & 0.27387 & 0.41426\\
+9 & 0.24115 & 0.39380 & 0.24119 & 0.39393\\
+10 & 0.20450 & 0.37677 & 0.20454 & 0.37689\\
+11 & 0.17435 & 0.36372 & 0.17438 & 0.36383\\
+12 & 0.13485 & 0.34722 & 0.13488 & 0.34732\\
+13 & 0.10908 & 0.32826 & 0.10910 & 0.32836\\
+14 & 0.08287 & 0.30518 & 0.08289 & 0.30527\\
+15 & 0.06106 & 0.27630 & 0.06107 & 0.27638\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\scriptsize
+\caption{Per-source-domain sum-latency ratios under contention. Each domain has 128 requests; this is not per-domain aggregate throughput. Mapper fit costs: Math 3.83, KiCad 10.51, NanoCoder 4.54 two-GPU minutes.}
+\begin{tabular}{lrrr}\toprule
+Policy/repeat & Source & Requests & Native/mapped latency\\\midrule
+Explicit/0 & math & 128 & 1.2519\\
+Explicit/0 & kicad & 128 & 1.3369\\
+Explicit/0 & nanocoder & 128 & 1.0632\\
+Explicit/1 & math & 128 & 1.2625\\
+Explicit/1 & kicad & 128 & 1.3422\\
+Explicit/1 & nanocoder & 128 & 1.0713\\
+Learned/0 & math & 128 & 1.2556\\
+Learned/0 & kicad & 128 & 1.3402\\
+Learned/0 & nanocoder & 128 & 1.0680\\
+Learned/1 & math & 128 & 1.2579\\
+Learned/1 & kicad & 128 & 1.3376\\
+Learned/1 & nanocoder & 128 & 1.0690\\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\scriptsize
+\caption{Held-out source-domain confusion counts: columns are selected target. Router fit: 0.944 CPU seconds. Source labels are not expert-quality ground truth.}
+\begin{tabular}{lrrr}\toprule
+Source & Math & KiCad & NanoCoder\\\midrule
+Math & 128 & 0 & 0\\
+KiCad & 0 & 128 & 0\\
+NanoCoder & 1 & 0 & 127\\
+\bottomrule\end{tabular}\end{table}

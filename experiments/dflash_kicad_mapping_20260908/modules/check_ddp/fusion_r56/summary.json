@@ -1,0 +1,44 @@
+{
+  "trainable_parameters": 860160,
+  "optimizer_steps": 4,
+  "training_seconds": 1.9617937211878598,
+  "training_gpu_hours": 0.0010898854006599222,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "fusion_r56",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.9811878204345703,
+      "microbatches": 16,
+      "seconds": 1.9590323637239635
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3685335040,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "evaluate_r2.py": "f4da36c4ec54c9174c310d77a1d1aa690a32a7e87ae223ab315e43cc93aadc81",
+    "pipeline.py": "acfda406797dc2fe7db7d1adcc0b55203c31233e566c750b049eac47bbc8780f",
+    "launch.py": "9a285be5be817f4dc334cd82266a3e42863b81b8bab91888d6d5b8cacb73c8c4",
+    "generate.py": "a8ba94324464d308c4816631eaf8669cbe46f095a1019d332985b1f708ce5309",
+    "runtime_r2.py": "c6e16697e5480286ccfbadf26d958c4528a84509096eca96adb5df83fc3b27fd",
+    "capture.py": "806b1cf90b430b7191d0a3e8494ca164f7b9cbfda2417a2845592a3a4e3ebae2",
+    "common.py": "44273142e47ed7df79ae5f2a1fa29ddfe58655464e411e20bb2bce92bb3ba507",
+    "check.py": "dac119756c3e95dc60f4fbbbb50ddcee9e5c05d43f6910516292fa9484c0318a",
+    "runtime.py": "a90b74f8fb1a88cba153977d5b9541363db183d2763b3d63ba3e45ed460a76c0",
+    "boundary.py": "3488cb037b03d3b08311304379fa03fa4a6f4fbae6b2fde3fc1be96d4362d062",
+    "generate_spec.py": "d67590e03de6e4e351950a6f3f4950854a32e80de4c794679204fa67717ddaa2",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "d7752e812414b5faac6f3175de543f6a17cd4178539e844f6c46a2443d74e46e",
+    "evaluate.py": "a53bb2c57aadee0a60d199b09d7365803f72554a47e5167266d9de4f67c075c9",
+    "validate_collection.py": "e9b282f4a6592085b10318951e2a618ab78c95e1efd599fa035a73503147df2a",
+    "model.py": "eb2c6cd578c9b63fb8c4e71b8fb904fff44f6e6881c5f27621082872861e1bc1",
+    "prepare_data.py": "176cdfd8fd632d3aadf4b7209fe08786e5cd694a134c1a786ec947c8a3ed803b",
+    "compress.py": "6d212cc9100f8d6d5a961c5446ef3aa2b89565053c6e7a28806de7558fdf840a"
+  }
+}

@@ -1,0 +1,11 @@
+\section{Metric contract}\label{app:jointaudit}
+The LoRA audit retains source hashes and selected raw request comparisons. The auditable quantity is the recorded result under its actual contract, not an assumption of universal implementation equivalence.
+
+Define pooled standalone throughput as $Q=\sum_i n_i/\sum_i t_i$, with returned target-token count$n_i$ and end-to-end request time$t_i$, excluding model loading and warmup. Mean-request throughput$N^{-1}\sum_i n_i/t_i$ gives equal weight to each request and remains the historical ablation statistic. Serving throughput$\sum_i n_i/T_{\rm workload}$ includes concurrent workload drain and must not be substituted for either standalone definition. Summed latency ratios equal pooled TPS ratios only when output-token counts agree. Committed progress excludes the initial prefill token in our recorded step lists; vLLM's$1+A/V$ is a separately labeled accepted-plus-bonus proxy.
+
+The original LoRA five-W AUF rows reproduce pooled native/mapped TPS of125.8430/164.3052 on GSM8K,164.3630/308.1137 on KiCad and145.5864/153.2697 on NanoCoder. These correspond to30.56\%,87.46\%,5.28\%, rather than the historical mean-request gains37.58\%,89.52\%,8.07\%. Those matched-native comparisons are stronger than the AR comparisons.
+
+Every audited multi-LoRA serving request obeys its domain cap and matched methods use identical selected adapter assignments. The8B aggregate mapper gain varies from positive at low concurrency to negative at16/32 clients even though its historical mean-request statistic improves. This distinction prevents a universal serving-scaling claim.
+
+Final-block cap overshoots occur for21 KiCad, one NanoCoder and one8B CodeAlpaca request. We retain actual token counts and measured times; post-hoc token clipping cannot create a correctly timed strict-cap result.
+

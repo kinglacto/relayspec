@@ -1,0 +1,77 @@
+[
+  {
+    "job": "34142",
+    "status": "CANCELLED_USER_CORRECTION",
+    "elapsed_seconds": 8,
+    "gpus": 2
+  },
+  {
+    "loss": "mse",
+    "job": "34143",
+    "node": "node08",
+    "gpus": 2,
+    "stage": "check"
+  },
+  {
+    "loss": "auf",
+    "job": "34144",
+    "node": "node08",
+    "gpus": 2,
+    "stage": "check"
+  },
+  {
+    "loss": "decay7",
+    "job": "34145",
+    "node": "node09",
+    "gpus": 2,
+    "stage": "check"
+  },
+  {
+    "reservation_id": "identity-mse-fit",
+    "job": "34146",
+    "gpus": 2,
+    "node": "node08"
+  },
+  {
+    "reservation_id": "identity-auf-fit",
+    "job": "34147",
+    "gpus": 2,
+    "node": "node08"
+  },
+  {
+    "reservation_id": "identity-decay7-fit",
+    "job": "34148",
+    "gpus": 2,
+    "node": "node09"
+  },
+  {
+    "reservation_id": "identity-mse-eval",
+    "job": "34149",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "reservation_id": "identity-auf-eval",
+    "job": "34150",
+    "gpus": 1,
+    "node": "node08"
+  },
+  {
+    "reservation_id": "identity-decay7-eval",
+    "job": "34151",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "reservation_id": "identity-native-a",
+    "job": "34152",
+    "gpus": 1,
+    "node": "node09"
+  },
+  {
+    "reservation_id": "identity-native-b",
+    "job": "34153",
+    "gpus": 1,
+    "node": "node09"
+  }
+]

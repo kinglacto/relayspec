@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "worker": 0,
+  "workers": 1,
+  "examples": 4096,
+  "sampling_fraction": 1.0,
+  "segment": "prompt_response",
+  "generated_tokens": 0,
+  "prefill_seconds_this_attempt": 2746.665254251566,
+  "wall_seconds_this_attempt": 3472.9621558156796,
+  "base_model": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target",
+  "adapter": "experiments/dflash_kicad_mechanism_20260908/adapter",
+  "hidden_tuple_indices": [
+    2,
+    18,
+    33
+  ],
+  "selection": "Every prompt and response token, including final response position",
+  "audit": [],
+  "unit_checks": {
+    "status": "requires numeric preflight before release"
+  },
+  "source_code": {}
+}

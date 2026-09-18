@@ -1,0 +1,54 @@
+\section{Pooled mapper and fresh AR controls}\label{app:pooled}
+The exact request manifests, target adapters, prompt templates, caps and frozen prompt router are inherited from the three-separate deployment. Each policy has 128 requests per source domain, 384 total, at concurrency 12. Repeat zero executes AR then pooled; repeat one reverses order. The router is reused (383/384 source-domain accuracy, 0.944 CPU seconds original fitting); no router retraining is charged.
+
+One fusion-r56 update ($\alpha=56$, 860,160 parameters) starts from native draft weights with random $A$/zero $B$. The union contains 12,288 unique cached examples, 4,096/domain, with a 4,096 response cap. Each example samples eight clean-anchor plus fifteen-label blocks and uses detached first-failure-inclusive AUF. Round-robin domain-homogeneous global batches of eight preserve each domain's shuffle, anchor schedule and 16,000 presentations: 48,000 total and 6,000 optimizer steps. Two GPUs use microbatch two and accumulation two. Each triplet of domain updates uses the corresponding step of the original 2,000-step schedule: 100 warmup steps, cosine decay, peak learning rate $10^{-4}$. AdamW uses $(0.9,0.999)$, epsilon $10^{-8}$, zero weight decay and clipping at one. Shared optimizer moments are an intentional difference from independent fitting. Only the final checkpoint is evaluated; export folds the correction into BF16 fusion. Targets and draft body remain frozen.
+
+Timing uses the complete closed-loop streaming HTTP makespan, including routing, rendering and workload drain; model startup and warmup are outside it. Compiling passes are preserved separately and excluded wholesale, not adjusted by subtracting an estimated compilation cost. The retained four AR passes record unchanged JIT counters (13 to 13), one target and zero drafters on L40S. AR token totals are 687,949 for explicit selection and 687,891 for learned selection; all 1,536 AR responses match token IDs and finish reasons exactly. The four pooled passes likewise match 1,536 references. This is an audit of the configured benchmark, not proof of optimal AR scheduling or kernels.
+
+\begin{table}[ht]
+\centering\small
+\caption{Explicit ID: complete throughput results. Native and separate controls are inherited; pooled and AR are fresh. Fit times are two-GPU minutes: separate bank 3.83/10.51/4.54, pooled 27.12 once. Loading, data preparation and evaluation are excluded from fitting.}
+\begin{tabular}{llrrrr}
+\toprule
+Repeat & Mode & tok/s & $\tau$ & $\times$ AR & Fit min\\\midrule
+0 & native (old) & 1273.98 & 5.8553 & 6.5200 & ---\\
+0 & separate (old) & 1678.61 & 7.6782 & 8.5909 & 18.88\\
+0 & pooled & 1671.89 & 7.6170 & 8.5565 & 27.12\\
+0 & ar & 195.39 & --- & 1.0000 & ---\\
+1 & native (old) & 1273.32 & 5.8553 & 6.5500 & ---\\
+1 & separate (old) & 1691.96 & 7.6782 & 8.7036 & 18.88\\
+1 & pooled & 1673.98 & 7.6170 & 8.6111 & 27.12\\
+1 & ar & 194.40 & --- & 1.0000 & ---\\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Learned router: complete throughput results. Native and separate controls are inherited; pooled and AR are fresh. Fit times are two-GPU minutes: separate bank 3.83/10.51/4.54, pooled 27.12 once. Loading, data preparation and evaluation are excluded from fitting.}
+\begin{tabular}{llrrrr}
+\toprule
+Repeat & Mode & tok/s & $\tau$ & $\times$ AR & Fit min\\\midrule
+0 & native (old) & 1280.52 & 5.8560 & 6.5518 & ---\\
+0 & separate (old) & 1691.87 & 7.6798 & 8.6565 & 18.88\\
+0 & pooled & 1682.03 & 7.6188 & 8.6061 & 27.12\\
+0 & ar & 195.45 & --- & 1.0000 & ---\\
+1 & native (old) & 1285.61 & 5.8560 & 6.5729 & ---\\
+1 & separate (old) & 1702.59 & 7.6798 & 8.7048 & 18.88\\
+1 & pooled & 1695.52 & 7.6188 & 8.6687 & 27.12\\
+1 & ar & 195.59 & --- & 1.0000 & ---\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph{Additional streaming metrics.}
+The following measurements retain latency tails and acceptance fractions for the new conditions. Times are seconds except TPOT (milliseconds); memory is allocated GPU GiB, including caches and workspaces, not isolated model storage. All rows use the same 27.12-minute pooled fit where applicable; AR requires no fit.
+\begin{table}[ht]\centering\scriptsize
+\caption{New pooled/AR streaming measurements; E: explicit ID, L: learned target router.}
+\begin{tabular}{lllrrrrr}\toprule
+Policy & Rep & Mode & p95 latency & p95 TTFT & p95 TPOT & Accept/propose & GiB\\\midrule
+E & 0 & pooled & 46.55 & 0.134 & 13.13 & 44.11\% & 34.46\\
+E & 0 & ar & 485.53 & 0.122 & 60.70 & --- & 34.76\\
+E & 1 & pooled & 47.03 & 0.133 & 13.11 & 44.11\% & 34.46\\
+E & 1 & ar & 482.80 & 0.123 & 60.38 & --- & 34.76\\
+L & 0 & pooled & 46.40 & 0.133 & 13.06 & 44.13\% & 34.46\\
+L & 0 & ar & 484.74 & 0.122 & 60.47 & --- & 34.76\\
+L & 1 & pooled & 46.37 & 0.130 & 12.95 & 44.13\% & 34.46\\
+L & 1 & ar & 477.25 & 0.121 & 59.82 & --- & 34.76\\
+\bottomrule\end{tabular}\end{table}

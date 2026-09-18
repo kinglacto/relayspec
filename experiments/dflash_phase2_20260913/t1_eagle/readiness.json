@@ -1,0 +1,33 @@
+{
+  "standalone_passed": true,
+  "serving_passed": true,
+  "serving_checks": [
+    {
+      "clients": 1,
+      "requests": 4,
+      "jit": 0
+    },
+    {
+      "clients": 4,
+      "requests": 4,
+      "jit": 0
+    },
+    {
+      "clients": 8,
+      "requests": 8,
+      "jit": 0
+    },
+    {
+      "clients": 16,
+      "requests": 16,
+      "jit": 0
+    },
+    {
+      "clients": 32,
+      "requests": 32,
+      "jit": 0
+    }
+  ],
+  "review": "Reviewed five native vLLM EAGLE3 base-target functional serving cases with positive timings, streaming outputs and scheduler acceptance counters; zero JIT after warmup. Existing HTTP malformed-input contract unchanged. Standalone trace diagnosis still pending; no shared release.",
+  "standalone_evidence": "validation/audit.json"
+}

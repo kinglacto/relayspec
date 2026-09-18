@@ -1,0 +1,64 @@
+\section{Additional architecture and uniform-CE mechanism evidence}\label{app:historical}
+The following completed studies motivate the final mapper recipe and retain the earlier architecture comparisons. Unless specified otherwise, their fusion fits use uniform block CE; the final AUF intervention results are reported separately in Section~\ref{sec:mechanism}.
+
+\paragraph{Objective and adaptation location.} On the second heldout cohort, fusion-r56 gives $1.2019\times$ and body-r3 $1.2032\times$; their difference is small. KiCad differs: fusion-r56 gives $1.2660\times$, while the matched-budget body-r3 control gives $1.4136\times$. Fusion is a useful adaptation location, not universally the strongest one.
+
+Five low-rank replacement maps perform poorly despite retaining the original fusion. At the matched 768,000-parameter budget, math replacement-r30 gives $0.6112\times$ native speed, versus $1.2116\times$ for residual fusion-r50. Full square maps reach $1.2679\times$. An additive low-rank change preserves the pretrained path; a low-rank replacement can discard useful directions.
+
+\paragraph{Compression is real, but not sufficient.} The top two singular components of the raw math rank-56 update retain 99.926\% of its squared weight energy and 99.43\% of its heldout latency reduction. Removing those two components returns speed to $0.9980\times$ native (Figure~\ref{fig:rank}). Across seeds 42/43/44, fusion-r56 gives $1.196$--$1.202\times$, and compressed rank two gives $1.195$--$1.200\times$. Direct rank-two training is weaker under the tested recipe: approximately $1.136\times$. Compression inherits source fitting cost and does not establish equally easy rank-two optimization. Likewise, truncating a folded full-map update to rank 56 retains 88.706\% of its weight energy but only $1.0653\times$ screening speed, versus $1.2534\times$ for rank-56 compression of directly trained full fusion, despite the latter retaining only 63.234\% of its weight energy.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/rank.pdf}
+\caption{Same-checkpoint interventions on the same heldout adapted-target GSM8K cohort. The two leading update components retain the rank-56 benefit; the remainder alone does not. Full maps and body LoRA are independently fitted comparators.}
+\label{fig:rank}
+\end{figure}
+
+\paragraph{Reuse beyond a target LoRA.} Math fusion learned from adapted-target data also improves the base target by $1.1926\times$. Base-generated/base-feature training performs similarly to adapted-target training on the adapted target: fusion-r56 speed ratio $1.00094$, paired-prompt interval $[0.9951,1.0072]$. These controls favor workload adaptation over necessary repair of the target LoRA. They do not separate changes in labels from changes in features.
+
+In a separate cross-size study, five $4096\!\to\!2560$ maps connect Qwen3-8B to a frozen Qwen3-4B drafter. The 16,384-example context-only fit gives $6.389\times$ AR8 speed and $1.027\times$ the native 8B drafter; 4,096 examples give $6.380\times$ and $1.025\times$. All 20 mapped pipelines match AR8 on 128 questions and 124,899 output tokens each. The source/native draft checkpoints contain 537M/1,049M parameters, excluding attached embedding/head weights, so this result does not isolate interface benefit from draft-size and pretraining differences. Additional embedding/head mappings generally hurt. Full sizes, architectures and rollout comparisons appear in Appendix~\ref{app:tables}.
+
+\subsection{Geometry of the earlier uniform-CE updates}\label{app:uniformmechanism}
+For an identical prefix, let $h^L,h^0$ denote adapted and base features, $u=F_0h^L$, $u_0=F_0h^0$, $t=u-u_0$, and $c=BAh^L$. Feature restoration would suggest $c\approx-t$. We decompose each correction by position:
+\begin{equation}
+ c_\parallel=\frac{c^\top t}{\max(\norm{t}^2,\epsilon)}t,
+ \qquad c_\perp=c-c_\parallel.
+\end{equation}
+We analyze native, full, reversed, parallel, perpendicular, undo-shift, training-mean, centered, the other domain's expert and three signed-coordinate permutations on Math and KiCad. Interventions occur before frozen RMSNorm. BF16 hook arithmetic differs slightly from merged exports (maximum audited per-prompt CE difference 0.0142); these are offline probes, not timing implementations.
+
+\begin{table}[t]
+\centering\small
+\caption{Response geometry and fixed-prefix loss interventions. Mean energy is descriptive on heldout features; the tested constant $\mu$ is independently estimated from training features. CE retention is not speed retention.}
+\begin{tabular}{lrr}
+\toprule
+& Math & KiCad\\\midrule
+Mean-component energy (\%)&92.60&90.34\\
+Energy parallel to $t$ (\%)&0.23&0.49\\
+Native CE&3.0737&2.1279\\
+Full CE&1.8724&1.3407\\
+Constant CE&1.9914&1.4449\\
+Undo-shift CE&3.0829&1.7293\\
+Perpendicular CE&1.8692&1.3717\\
+Inherited fusion fit (two-GPU seconds)&179.8&636.9\\\bottomrule
+\end{tabular}\label{tab:mechanism}
+\end{table}
+
+\paragraph{Steering rather than feature restoration.} Mean cosine between $c$ and $t$ is $-0.0294/-0.0513$ on Math/KiCad; only 0.23\%/0.49\% of correction energy is parallel to $t$. Removing that component preserves 100.3\%/96.1\% of CE reduction. Exactly undoing the target shift helps KiCad less than the fitted correction and slightly harms Math (Table~\ref{tab:mechanism}). This argues against simple feature restoration for these checkpoints, not against all representation-matching objectives.
+
+\paragraph{A large mean component.} Estimate $\mu=\E_{\mathrm{train}}[BAh]$ from fixed training-shard subsets. Compare $u+c$, $u+\mu$ and $u+c-\mu$. The independently training-derived constant retains 90.1\%/86.8\% of CE reduction on Math/KiCad (Figure~\ref{fig:mechanism}). Separately, held-out response mean-energy fractions $N\norm{\bar c}^2/\sum_n\norm{c_n}^2$ are 92.60\%/90.34\%. Low-rank weights alone do not imply near-constant outputs, and an evaluation-derived mean is not used to construct these interventions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{figures/mechanism.pdf}
+\caption{Fixed-prefix interventions on 32 prompts per domain. Left: training means and perpendicular corrections preserve much of the full CE reduction. Right: the mean preserves less all-15 agreement than full fusion. CE retention is not a live speed measurement.}
+\label{fig:mechanism}
+\end{figure}
+
+\paragraph{Direction and specificity matter.} Reversing $c$ raises CE to 5.964/6.428. Signed-coordinate permutations preserve norm and singular values but lose the benefit: CE ranges 3.117--3.223 on Math and 2.804--3.076 on KiCad. Using the other domain's expert gives CE 2.9346/2.0168, weaker than the corresponding own expert. Sensitivity enrichment in matching target-LoRA residual-output subspaces is $1.05$--$1.73\times$ on Math and $1.88$--$2.77\times$ on KiCad, but absolute energy is only 2.62--4.33\% and 9.38--13.84\%. These are descriptive projections, not a semantic interpretation or a calibrated causal null. Native-loss gradients are descending along the correction on all 32 prefixes in each domain. No meaning is assigned to individual singular vectors.
+
+\paragraph{Loss is not accepted length.} With $K=15$, let $L$ count consecutive accepted draft proposals and $C_k$ count verification events accepting at least $k$ proposals. Then
+\begin{equation}
+ \E[L]=\sum_{k=1}^{K}\Pr(L\ge k),\quad
+ \widehat\tau=1+\frac{\sum_k C_k}{V},
+ \label{eq:survival_uniform}
+\end{equation}
+where $V$ counts verification events and the one denotes the verifier token convention. This identity requires no independence assumption. CE can improve without changing argmax, and later corrected positions cannot extend a prefix terminated by an earlier mismatch. NanoCoder illustrates this: fixed-prefix CE improves 2.2607 to 1.9465, but live speed improves only $1.0194\times$. Of 13,370 probe slots, 916 change wrong-to-correct and 554 regress; 99.0\% of net summed CE reduction is attributed to positions wrong in both conditions. These are boundaries of the current recipe, not universal coding limitations.
+

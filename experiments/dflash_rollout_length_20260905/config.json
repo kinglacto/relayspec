@@ -1,0 +1,38 @@
+{
+  "study": "rollout_length_increase",
+  "parent": "/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_cost_pilot_20260905",
+  "train_problems": 16384,
+  "dev_problems": 256,
+  "train_max_new_tokens": 4096,
+  "previous_train_max_new_tokens": 512,
+  "feature_positions": 32,
+  "training_context": 5120,
+  "eval_context": 17408,
+  "eval_prompts": 128,
+  "eval_max_new_tokens": 16384,
+  "eval_modes": [
+    "native8",
+    "mapped512",
+    "mapped4096"
+  ],
+  "thinking": false,
+  "temperature": 0,
+  "ordinary_eos": true,
+  "max_assistant_gpus": 2,
+  "seed": 42,
+  "epochs": 3,
+  "unchanged": [
+    "problem IDs",
+    "prompt contract",
+    "C-only architecture",
+    "optimizer",
+    "source embeddings/head",
+    "32 positions uniformly spaced over full sequence"
+  ],
+  "deviations": [
+    "Longer rollout context and cap",
+    "Uniform 32 samples cover longer sequences; supervision count held fixed"
+  ],
+  "feature_retention": "Persist all new shards/full token IDs; no cleanup; node-local storage is not a durable backup",
+  "status": "validation pending"
+}

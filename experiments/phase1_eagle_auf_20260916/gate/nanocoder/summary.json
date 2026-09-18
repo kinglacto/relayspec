@@ -1,0 +1,38 @@
+{
+  "domain": "nanocoder",
+  "gate": true,
+  "examples": 16,
+  "epochs": 1,
+  "lr": 0.0001,
+  "trainable_parameters": 19660800,
+  "training_seconds": 3.1626260331831872,
+  "world_size": 1,
+  "history": [
+    {
+      "mean_example_loss": 1.208398126065731,
+      "peak_gpu_bytes": 20074548736,
+      "step": 1,
+      "total": 2,
+      "seconds": 1.922892787028104,
+      "gradient_norm": 0.9999999403953552,
+      "supervised": 615,
+      "oov": 19,
+      "lr": 3.90625e-06
+    },
+    {
+      "mean_example_loss": 1.3524291962385178,
+      "peak_gpu_bytes": 20074548736,
+      "step": 2,
+      "total": 2,
+      "seconds": 2.5246912972070277,
+      "gradient_norm": 0.9999998211860657,
+      "supervised": 1253,
+      "oov": 38,
+      "lr": 7.8125e-06
+    }
+  ],
+  "loss": "custom EAGLE autoregressive AUF, first error inclusive, eight-step path, 32 anchors; OOV first-error terminates path with no trainable CE term",
+  "reduction": "equal-example mean; global batch8",
+  "seed": 42,
+  "initializer": "identity"
+}

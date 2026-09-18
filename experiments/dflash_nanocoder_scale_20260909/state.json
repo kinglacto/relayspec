@@ -1,0 +1,20 @@
+{
+  "phase": "complete",
+  "controller_log": "setup/full_controller.log",
+  "original_diagnostic_complete": true,
+  "continuations": [
+    "control",
+    "long",
+    "scale"
+  ],
+  "deployment_launched": false,
+  "resume_controller": "pipeline.py is idempotent over recorded stage jobs; inspect terminal failures before resuming",
+  "gpu_cap": 4,
+  "collection_complete": true,
+  "training_complete": true,
+  "exact_requests": 640,
+  "best_speedup_vs_native": 1.0431384405063762,
+  "best_checkpoint": "modules/scale/fusion_r56/final.pt",
+  "all_jobs_terminal": true,
+  "active_gpu_reservations": 0
+}

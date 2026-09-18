@@ -1,0 +1,457 @@
+{
+  "status": "complete",
+  "eval_examples": 128,
+  "repetitions": 1,
+  "training_examples": 16384,
+  "metrics": {
+    "ar4": {
+      "examples": 128,
+      "total_request_seconds": 689.5878031239845,
+      "output_tokens": 56916,
+      "tokens_per_second": 82.53626259362187,
+      "p50_seconds": 6.195235423510894,
+      "p95_seconds": 6.211566664115526,
+      "mean_ttft_seconds": 0.049701353535056114,
+      "truncation_fraction": 0.640625,
+      "cold_requests_retried": 0,
+      "setup_seconds": null,
+      "warmup_seconds": null,
+      "gpu_stats": null,
+      "provenance": {
+        "source": "evaluation/final/ar4-r0.jsonl",
+        "selection": "first128 complete request records",
+        "original_job": "27562",
+        "setup_and_aggregate_metrics_unavailable_due_to_cancellation": true
+      }
+    },
+    "native4": {
+      "examples": 128,
+      "total_request_seconds": 133.16476498777047,
+      "output_tokens": 56952,
+      "tokens_per_second": 427.6807007111103,
+      "p50_seconds": 1.0174985639750957,
+      "p95_seconds": 1.6617744010640305,
+      "mean_ttft_seconds": 0.02270631119608879,
+      "truncation_fraction": 0.6328125,
+      "cold_requests_retried": 4,
+      "setup_seconds": 18.890481420326978,
+      "warmup_seconds": 4.64083454804495,
+      "gpu_stats": [
+        {
+          "jit_events": 10,
+          "device_name": "NVIDIA L40S",
+          "device_uuid": "bbf14fcf-0ffb-3769-b230-583373cf05bd",
+          "allocated": 37848734208,
+          "reserved": 37956354048,
+          "teacher_graph_captures": 0,
+          "teacher_eager_prefills": 0
+        }
+      ],
+      "acceptance": 0.39174825174825173,
+      "accepted_plus_bonus_per_iteration": 6.876223776223776,
+      "acceptance_includes_cold_retries": true
+    },
+    "ar8": {
+      "examples": 128,
+      "total_request_seconds": 1233.2251371219754,
+      "output_tokens": 57203,
+      "tokens_per_second": 46.38488000130846,
+      "p50_seconds": 11.030918854055926,
+      "p95_seconds": 11.048762611160054,
+      "mean_ttft_seconds": 0.05243799835443497,
+      "truncation_fraction": 0.625,
+      "cold_requests_retried": 0,
+      "setup_seconds": null,
+      "warmup_seconds": null,
+      "gpu_stats": null,
+      "provenance": {
+        "source": "evaluation/final/ar8-r0.jsonl",
+        "selection": "first128 complete request records",
+        "original_job": "27561",
+        "setup_and_aggregate_metrics_unavailable_due_to_cancellation": true
+      }
+    },
+    "native8": {
+      "examples": 128,
+      "total_request_seconds": 237.30263606784865,
+      "output_tokens": 57314,
+      "tokens_per_second": 241.5228121764859,
+      "p50_seconds": 1.8110782473813742,
+      "p95_seconds": 2.837936095288023,
+      "mean_ttft_seconds": 0.03719335421919823,
+      "truncation_fraction": 0.6328125,
+      "cold_requests_retried": 4,
+      "setup_seconds": 18.289781684055924,
+      "warmup_seconds": 8.271442908793688,
+      "gpu_stats": [
+        {
+          "jit_events": 10,
+          "device_name": "NVIDIA L40S",
+          "device_uuid": "bbf14fcf-0ffb-3769-b230-583373cf05bd",
+          "allocated": 37797767680,
+          "reserved": 37956354048,
+          "teacher_graph_captures": 0,
+          "teacher_eager_prefills": 0
+        }
+      ],
+      "acceptance": 0.403067678684377,
+      "accepted_plus_bonus_per_iteration": 7.0460151802656545,
+      "acceptance_includes_cold_retries": true
+    },
+    "naive": {
+      "examples": 128,
+      "total_request_seconds": 325.1760638891719,
+      "output_tokens": 57192,
+      "tokens_per_second": 175.8801041994667,
+      "p50_seconds": 2.4520924403332174,
+      "p95_seconds": 4.120555952028371,
+      "mean_ttft_seconds": 0.05282491073012352,
+      "truncation_fraction": 0.6328125,
+      "cold_requests_retried": 4,
+      "setup_seconds": 21.185351765714586,
+      "warmup_seconds": 10.853534385096282,
+      "gpu_stats": [
+        {
+          "jit_events": 10,
+          "device_name": "NVIDIA L40S",
+          "device_uuid": "bbf14fcf-0ffb-3769-b230-583373cf05bd",
+          "allocated": 37843853312,
+          "reserved": 38111543296,
+          "teacher_graph_captures": 1,
+          "teacher_eager_prefills": 136
+        }
+      ],
+      "acceptance": 0.38645713848742064,
+      "accepted_plus_bonus_per_iteration": 6.7968570773113095,
+      "acceptance_includes_cold_retries": true
+    },
+    "mapped": {
+      "examples": 128,
+      "total_request_seconds": 231.0087453746237,
+      "output_tokens": 57225,
+      "tokens_per_second": 247.717894433819,
+      "p50_seconds": 1.7559736219700426,
+      "p95_seconds": 3.0390031835064275,
+      "mean_ttft_seconds": 0.03451620414853096,
+      "truncation_fraction": 0.609375,
+      "cold_requests_retried": 4,
+      "setup_seconds": 19.330295271705836,
+      "warmup_seconds": 7.61923792399466,
+      "gpu_stats": [
+        {
+          "jit_events": 10,
+          "device_name": "NVIDIA L40S",
+          "device_uuid": "e8fdf16c-1a83-51cd-0410-6200e54e815e",
+          "allocated": 37795534336,
+          "reserved": 37973131264,
+          "teacher_graph_captures": 0,
+          "teacher_eager_prefills": 0
+        }
+      ],
+      "acceptance": 0.37722334607027797,
+      "accepted_plus_bonus_per_iteration": 6.658350191054169,
+      "acceptance_includes_cold_retries": true
+    }
+  },
+  "comparisons": {
+    "native4": {
+      "wall_speedup": 5.178455450939403,
+      "wall_ci95": [
+        4.959053310907467,
+        5.404311591785759
+      ],
+      "token_normalized_speedup": 5.181730881332154,
+      "token_normalized_ci95": [
+        4.962066180905589,
+        5.407979990574317
+      ],
+      "exact_output_agreement": 38,
+      "examples": 128,
+      "relative_ci_halfwidth": 0.04299141752754864
+    },
+    "native8": {
+      "wall_speedup": 5.196845503095787,
+      "wall_ci95": [
+        4.960315320241914,
+        5.432761587818355
+      ],
+      "token_normalized_speedup": 5.206929761803261,
+      "token_normalized_ci95": [
+        4.974592131089617,
+        5.43976828468623
+      ],
+      "exact_output_agreement": 34,
+      "examples": 128,
+      "relative_ci_halfwidth": 0.04545510033875378
+    },
+    "naive": {
+      "wall_speedup": 3.792484361771133,
+      "wall_ci95": [
+        3.62775564996092,
+        3.964666704670934
+      ],
+      "token_normalized_speedup": 3.791755076104656,
+      "token_normalized_ci95": [
+        3.6270870348394375,
+        3.962327120182996
+      ],
+      "exact_output_agreement": 38,
+      "examples": 128,
+      "relative_ci_halfwidth": 0.04441825233429213
+    },
+    "mapped": {
+      "wall_speedup": 5.338434850689619,
+      "wall_ci95": [
+        5.1044707575349575,
+        5.581754064003071
+      ],
+      "token_normalized_speedup": 5.340487987180977,
+      "token_normalized_ci95": [
+        5.103990696896376,
+        5.582226826631778
+      ],
+      "exact_output_agreement": 36,
+      "examples": 128,
+      "relative_ci_halfwidth": 0.04470255044945041
+    },
+    "mapped_vs_naive": {
+      "wall_speedup": 1.4076352969314578,
+      "wall_ci95": [
+        1.3876884515037764,
+        1.4285670685570255
+      ],
+      "token_normalized_speedup": 1.4084475078140768,
+      "token_normalized_ci95": [
+        1.3888424085621511,
+        1.428833238246112
+      ],
+      "exact_output_agreement": 30,
+      "examples": 128,
+      "relative_ci_halfwidth": 0.014520315433394408
+    }
+  },
+  "stages": {
+    "rollout_seconds": 4041.387533610221,
+    "capture_seconds": 1225.8602984854952,
+    "feature_write_seconds": 40.515532116405666,
+    "feature_bytes": 35466442700,
+    "fit": {
+      "measure_only": false,
+      "initial_loss": 13.158949851989746,
+      "final_loss": 0.3037780523300171,
+      "best_dev_loss": 0.30642394721508026,
+      "optimizer_steps": 768,
+      "mean_step_seconds": 0.016922191019151725,
+      "wall_seconds": 131.490642152261,
+      "trainable_parameters": 52428800,
+      "max_gpu_allocated": 1879374336,
+      "slurm_job_id": "27575"
+    },
+    "export": {
+      "dev_loss": 0.30642394721508026,
+      "best_epoch": 2,
+      "folding_relative_mse": 2.8859616577392444e-05,
+      "wall_seconds": 2.839009800925851,
+      "bytes": 1892094656,
+      "sha256": "ea4a4b46a1da8ed04defcadef1d9eb221804a460664f383e26c6501b1c27d1fd",
+      "slurm_job_id": "27575"
+    },
+    "note": "These stage timers exclude some setup; Slurm accounting includes setup, cancellations, diagnostics and idle barriers."
+  },
+  "forecast": {
+    "training_kernel_seconds": {
+      "C": 66.40163950994611,
+      "E": 6.599220336880535,
+      "H": 635.6260632444173
+    },
+    "dev_28_variants_seconds_range": [
+      12936.489740978926,
+      27314.789366690442
+    ],
+    "original_plan_final_1024x3_seconds": 54185.31186787784,
+    "small_final128_seconds": 2257.7213278282434,
+    "original_plan_measured_component_gpu_hours_range": [
+      20.31616441560004,
+      24.310136533853235
+    ],
+    "exclusions": [
+      "H-state capture unmeasured",
+      "unimplemented serving variants",
+      "extra setup/recovery"
+    ],
+    "assumptions": [
+      "E uses32 sampled positions/problem",
+      "shared C/E/H modules reused",
+      "one seed, max3epochs",
+      "two mapped finalists approximated with measured C-only speed; not a confidence bound"
+    ]
+  },
+  "accounting": {
+    "records": [
+      {
+        "job_id": "27527",
+        "state": "FAILED",
+        "elapsed_seconds": 38,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 1
+      },
+      {
+        "job_id": "27528",
+        "state": "COMPLETED",
+        "elapsed_seconds": 297,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 5
+      },
+      {
+        "job_id": "27531",
+        "state": "FAILED",
+        "elapsed_seconds": 38,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 1
+      },
+      {
+        "job_id": "27532",
+        "state": "FAILED",
+        "elapsed_seconds": 150,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 3
+      },
+      {
+        "job_id": "27538",
+        "state": "FAILED",
+        "elapsed_seconds": 138,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 3
+      },
+      {
+        "job_id": "27542",
+        "state": "FAILED",
+        "elapsed_seconds": 127,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 3
+      },
+      {
+        "job_id": "27548",
+        "state": "COMPLETED",
+        "elapsed_seconds": 237,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 4
+      },
+      {
+        "job_id": "27554",
+        "state": "FAILED",
+        "elapsed_seconds": 52,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 1
+      },
+      {
+        "job_id": "27544",
+        "state": "COMPLETED",
+        "elapsed_seconds": 869,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 15
+      },
+      {
+        "job_id": "27555",
+        "state": "COMPLETED",
+        "elapsed_seconds": 91,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 2
+      },
+      {
+        "job_id": "27556",
+        "state": "FAILED",
+        "elapsed_seconds": 35,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 1
+      },
+      {
+        "job_id": "27557",
+        "state": "COMPLETED",
+        "elapsed_seconds": 310,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 6
+      },
+      {
+        "job_id": "27559",
+        "state": "COMPLETED",
+        "elapsed_seconds": 11,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 1
+      },
+      {
+        "job_id": "27561",
+        "state": "CANCELLED by 2024101028",
+        "elapsed_seconds": 1650,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 28
+      },
+      {
+        "job_id": "27562",
+        "state": "CANCELLED by 2024101028",
+        "elapsed_seconds": 1650,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 28
+      },
+      {
+        "job_id": "27563",
+        "state": "CANCELLED by 2024101028",
+        "elapsed_seconds": 0,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 0
+      },
+      {
+        "job_id": "27565",
+        "state": "CANCELLED by 2024101028",
+        "elapsed_seconds": 0,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 0
+      },
+      {
+        "job_id": "27568",
+        "state": "COMPLETED",
+        "elapsed_seconds": 79,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 2
+      },
+      {
+        "job_id": "27558",
+        "state": "CANCELLED by 2024101028",
+        "elapsed_seconds": 2472,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 42
+      },
+      {
+        "job_id": "27571",
+        "state": "COMPLETED",
+        "elapsed_seconds": 1434,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 24
+      },
+      {
+        "job_id": "27572",
+        "state": "COMPLETED",
+        "elapsed_seconds": 1767,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 30
+      },
+      {
+        "job_id": "27573",
+        "state": "COMPLETED",
+        "elapsed_seconds": 866,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 15
+      },
+      {
+        "job_id": "27575",
+        "state": "COMPLETED",
+        "elapsed_seconds": 639,
+        "gpu_count": 1,
+        "charged_gpu_minutes": 11
+      }
+    ],
+    "total_charged_gpu_hours": 3.7666666666666666
+  },
+  "correctness": "Actual-logit greedy verification checked; BF16 execution differences retained. No unchanged task-accuracy claim.",
+  "timestamp_utc": "2026-09-05T11:33:19.795214+00:00"
+}

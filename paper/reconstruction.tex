@@ -1,0 +1,22 @@
+\section{Paired feature reconstruction control}\label{app:reconstruction}
+The target remains Qwen3-4B with the active domain LoRA. On its saved token sequences, let $h_i$ be adapted-target features and $y_i$ base-target features from layers 1/9/17/25/33. The base model provides offline labels only. With frozen fusion blocks $F_i$ and the original RMSNorm $N$ (including its frozen learned gain), optimize five identity-initialized full maps using
+\begin{align}
+D(u,v)&=\frac{\|u-v\|_2^2}{\|v\|_2^2+10^{-6}},\\
+\ell_t&=\frac15\sum_{i=1}^5D(W_i h_{i,t},y_{i,t})+
+D\!\left(N\!\left(\sum_iF_iW_i h_{i,t}\right),N\!\left(\sum_iF_i y_{i,t}\right)\right).
+\end{align}
+Average positions within each example, then examples equally. Each domain uses 4,096 saved trajectories capped at 4,096 response tokens. We compare 50\% of prompt and response positions sampled separately, and 100\% of both segments including the final token. Padding is excluded. Sampling is fixed across epochs. Both feature sides use the same token IDs and Transformers BF16 SDPA. All fits use one epoch, global batch eight, 512 updates, two GPUs, AdamW learning rate $10^{-4}$, zero weight decay, 5\% warmup/cosine, clipping one and the final checkpoint. Maps and reconstruction arithmetic use FP32. There is no token loss or draft-body backpropagation. Export folds $F_iW_i$ into the BF16 fusion projection. Every row has 32,768,000 trainable parameters.
+
+\begin{table}[h]\centering\scriptsize
+\begin{tabular}{llrrrrrr}\toprule
+Domain & Coverage & Mean TPS & Gain/native & $\tau$ & Fit s & GPU h & AR ratio\\\midrule
+GSM8K & 50\% & 128.54 & $+1.11$\% & 4.4665 & 24.00 & 0.0133 & 3.312\\
+GSM8K & 100\% & 124.80 & $-1.83$\% & 4.4696 & 34.12 & 0.0190 & 3.215\\
+KiCad & 50\% & 194.45 & $+19.05$\% & 7.2083 & 181.75 & 0.1010 & 5.061\\
+KiCad & 100\% & 196.83 & $+20.50$\% & 7.2064 & 381.61 & 0.2120 & 5.123\\
+NanoCoder & 50\% & 146.78 & $-2.28$\% & 4.9573 & 29.13 & 0.0162 & 3.763\\
+NanoCoder & 100\% & 148.15 & $-1.37$\% & 4.9742 & 37.45 & 0.0208 & 3.798\\
+\bottomrule\end{tabular}
+\caption{LoRA-target five-W reconstruction with half and complete token coverage. Each row evaluates the same 128 prompts/domain. TPS is the mean of request rates; $\tau$ includes the correction/bonus token. Fit costs exclude paired prefill, setup, export and evaluation.}
+\end{table}
+The evaluation caps are 2,048/8,192/2,048 for GSM8K/KiCad/NanoCoder. Complete versus half coverage gives essentially unchanged acceptance. Separate timing passes do not establish the significance of small throughput changes. At complete coverage the throughput changes relative to the existing AUF checkpoints are $-28.65$\%, $-36.42$\%, $-8.73$\%, respectively. AUF used vLLM features and block-token supervision, whereas reconstruction uses Transformers paired features. Therefore the comparison remains a practical recipe comparison rather than an isolated loss-only experiment.

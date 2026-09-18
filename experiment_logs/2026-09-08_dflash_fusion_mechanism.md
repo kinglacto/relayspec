@@ -1,0 +1,73 @@
+# Constant and context-dependent components of math fusion adaptation
+
+All four conditions match the fixed math-target AR reference on **128/128 prompts**, token IDs and finish reasons (512 comparisons). This is a post-training intervention on one learned fusion adapter, not a new adapter-training comparison.
+
+## Method and provenance
+
+Reuse Qwen/Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, target LoRA `witcheer/qwen3-4b-gsm8k-grpo` revision `f52e1ed1b3accd404d37a9621db0536dd99bdfc5`, DFlash revision `b74e3a329c4d963783143b1e970d95b002be72bd`, and the seed-42 fusion-r56 adapter from the rank study. The same math target LoRA is used in every condition.
+
+Concatenate target layers [1,9,17,25,33] into $h\in\mathbb R^{12800}$. Original fusion $F_0\in\mathbb R^{2560\times12800}$ precedes frozen RMSNorm. The learned raw update is $\Delta F=BA$, with $B\in\mathbb R^{2560\times56}$, $A\in\mathbb R^{56\times12800}$, and 860,160 trainable parameters. Let $F_*$ denote its deployed BF16 merged fusion weight. Compute a training-only mean correction:
+
+$$
+\mu=\frac1N\sum_{t\in\text{training cache}}BAh_t.
+$$
+
+Use all 930,941 prompt-plus-response positions in the existing 4,096-example dense training cache; no evaluation features enter $\mu$. Accumulate z=Ah first/second moments in FP64, with FP32 A,h products. No dense input covariance is materialized. Response-only moments are descriptive and do not choose the primary intervention. Runtime adds the FP32-derived $\mu$ cast to the fusion dtype, BF16.
+
+Before the same frozen RMSNorm, the four inputs are
+
+$$
+F_0h+0,\quad F_0h+\mu,\quad F_*h-\mu,\quad F_*h+0.
+$$
+
+These are original, constant, centered and full respectively. Every condition executes the same added-vector operation, including zero controls, so the new runtime overhead is shared. The learned matrices are already merged for centered/full. The constant stores 2,560 values (10,240 raw FP32 bytes), but **inherits the source fusion training cost**; it was not trained directly as a bias-only model. Removing the mean is an intervention, not a separately optimized model. RMSNorm and subsequent draft computation are nonlinear, so speed gains need not add.
+
+The raw-update energy identity is
+
+$$
+\mathbb E\|BAh\|^2=\|\mu\|^2+\mathbb E\|BAh-\mu\|^2.
+$$
+
+It describes the pre-export FP32 update. BF16 merging/forward rounding means it is not an exact energy decomposition of the deployed matrix difference $F_*-F_0$.
+
+## Inherited training recipe
+
+The source fit uses 4,096 seed-42 GSM8K training questions, adapted-target greedy rollouts capped at4,096 tokens, and dense persistence of the five target layers. Training labels are target-generated tokens, not ground-truth answers. At each forward, sample eight response anchors per example without replacement. Input each anchor block as $[x_a,\mathrm{MASK}\times15]$, with strictly preceding target context and upstream DFlash block attention. For valid response positions:
+
+$$
+\mathcal L=-\frac1{|\mathcal V|}\sum_{(a,k)\in\mathcal V}\log p_\theta(x_{a+k}\mid h_{<a},[x_a,\mathrm{MASK}^{15}]),\qquad k=1,\ldots,15.
+$$
+
+Use pinned SpecForge `953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef`, no loss decay, MSE or KL. Train only fusion LoRA A/B (alpha=rank, zero B/random A, no dropout/bias); freeze the body, norm, embedding and head. Two GPUs, microbatch2/GPU, accumulation2 give effective batch8; average four locally token-normalized microbatch losses. Three epochs give1,536 updates; final checkpoint, no dev selection. Fused AdamW LR1e−4, betas(.9,.999), eps1e−8, weight decay0, clip1,5% warmup/cosine decay, FP32 trainables/BF16 forward, seed42. Source training-loop time179.799 seconds on two GPUs. The [rank report](2026-09-07_dflash_lora_rank.md) supplies the full inherited data/cost record.
+
+## Evaluation
+
+Use the rank study's fixed128 fresh held-out GSM8K test questions (seed20260907), identical brief-reasoning/####-answer prompts and model inputs to the workload study. vLLM0.28.0+cu129 on node06 NVIDIA L40S; one condition per GPU, four GPUs maximum. Temperature0, top-p1, top-k−1, seed0, thinking disabled, cap2,048, context5,120,15 proposals. FLASH_ATTN, compilation0, FULL_DECODE_ONLY graphs, batch-invariant execution, synchronous scheduler, max sequences16, batched-token budget8,192, memory fraction.8, prefix cache off. Target LoRA wrapper objects remain isolated from frozen draft embedding/head weights.
+
+Time single requests including prefill/decode; exclude startup, warmup, cold JIT and counter queries. Speedup is the ratio of summed fresh original/full-condition request times. Existing AR outputs establish correctness; no new AR timings are claimed. Tau=1+accepted proposals/verification iterations; draft-only length=tau−1. Per-position survival counts sum to accepted proposals and are monotone. Paired prompt bootstrap uses10,000 resamples, seed20260908; intervals describe prompt variation conditional on this trial, not independent hardware repetitions.
+
+## Results
+
+| Correction | Seconds | Tok/s | Tau | Accepted/proposed | vs original (95% CI) |
+|---|---:|---:|---:|---:|---:|
+| original | 155.899 | 122.32 | 4.4771 | 14854/64080 | 1.0000× [1.0000, 1.0000] |
+| constant | 138.189 | 138.00 | 5.0816 | 15355/56430 | 1.1282× [1.1054, 1.1516] |
+| centered | 139.164 | 137.03 | 5.0438 | 15326/56850 | 1.1203× [1.1031, 1.1387] |
+| full | 128.352 | 148.58 | 5.4650 | 15583/52350 | 1.2146× [1.1880, 1.2428] |
+
+The average correction accounts for **44.56%** of raw update energy over all cached positions and **92.51%** over response positions. Moment extraction took 17.379 CPU seconds; no new gradient training was performed.
+
+The acceptance and timing results test whether this fitted update needs context dependence. They do not establish that every low-rank adapter is a constant offset, that a directly trained bias would match this result, or that the same mechanism holds outside math. Full per-position survival, counters and confidence intervals are in `experiments/dflash_kicad_mechanism_20260908/results/math.json`. Raw outputs remain under `measurements/math_full_*`; source factors, means and hashes under `mechanism/`. Scripts `math_moments.py`, `mechanism_runtime_r2.py`, `math_eval.py`, `collect_math.py` and `report_math.py` reproduce the intervention and analysis. Remote family: `/tmp/yashas.kotre/spec_decode/experiments/dflash_kicad_mechanism_20260908`. Slurm GPU jobs29374–29377; CPU moment job29355. Allocation costs are reconciled separately in the root ledger and family GPU-usage JSON.
+
+Total allocated math-mechanism GPU time, including validation/setup, was 0.2783 GPU-hours; conservative ledger charge 0.3667 GPU-hours. Final four-way evaluation completed in a maximum of198 job seconds (four GPUs in parallel).
+
+Acceptance survival (L counts draft proposals, excluding the verifier bonus):
+
+| Correction | P(L≥1) | P(L≥2) | P(L≥4) | P(L≥8) | P(L≥15) |
+|---|---:|---:|---:|---:|---:|
+| original | 0.7633 | 0.5934 | 0.3418 | 0.1533 | 0.0363 |
+| constant | 0.8328 | 0.6776 | 0.4208 | 0.1823 | 0.0385 |
+| centered | 0.8211 | 0.6612 | 0.4124 | 0.1855 | 0.0430 |
+| full | 0.8309 | 0.6788 | 0.4619 | 0.2246 | 0.0461 |
+
+The constant correction retains 64.3% of the full mapper’s measured latency reduction. Its first-proposal acceptance is very close to the full mapper (0.8328 versus0.8309), whereas accepting at least eight proposals is less frequent (0.1823 versus0.2246). This is consistent with a common shift helping early agreement while context dependence helps sustain longer accepted blocks. It is a mechanistic interpretation of one fitted math adapter, not a general causal law about token positions.

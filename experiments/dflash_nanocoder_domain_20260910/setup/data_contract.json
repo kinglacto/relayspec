@@ -1,0 +1,34 @@
+{
+  "source": "TokenBender/code_instructions_122k_alpaca_style",
+  "revision": "19b59da67914b5fb2e0a5dff937e9917c0cfb7e4",
+  "source_sha256": "e5aceeafbeb2e4f9c7b378048c919d931dba4f7fee311d80be501f4367a068c6",
+  "quotas": {
+    "agent": 1600,
+    "frontend": 1400,
+    "backend": 600,
+    "bug": 400
+  },
+  "evaluation_per_domain": 32,
+  "control_examples": 4000,
+  "mixture_examples": 4000,
+  "approximation": "User-approved synthetic self-contained code-review/refactoring/test-writing task variants as proxy for agent specialization; not an interactive tool environment or exact publisher mixture. Regex domain selection, not publisher labels. Ambiguous frontend/backend matches excluded.",
+  "source_preprocessing": "instruction.strip + newline + input.strip when nonempty; source answer withheld from model inputs. Deviates from source optional Alpaca text wrapper to preserve NanoCoder chat contract.",
+  "target_prompt_contract": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent.; pinned adapter template enable_thinking=False",
+  "train_cap": 16384,
+  "eval_cap": 2048,
+  "seed": 42,
+  "heldout": "32 prompts per proxy domain reserved before training; exact prompt hashes disjoint from all18016 historical NanoCoder mapper-training prompts and original evaluation",
+  "quality": "No source-answer verifier or coding-accuracy claim; exact active-target token references only",
+  "manual_review_required": true,
+  "agent_proxy_authorized": true,
+  "bug_bucket": "code repair/editing; includes enhancement tasks, not exclusively known bugs",
+  "historical_prompt_exclusion_count": 18016,
+  "architecture_comparison": [
+    "fusion_r56_alpha56",
+    "draft_r32_alpha64_attention_mlp"
+  ],
+  "initialization": "fresh native plus randomA/zeroB for all4 fits",
+  "epochs": 3,
+  "optimizer_steps": 1500,
+  "chunk_blocks": 16
+}

@@ -1,0 +1,67 @@
+{
+  "trainable_parameters": 38409,
+  "optimizer_steps": 4608,
+  "training_seconds": 1031.9901198842563,
+  "training_gpu_hours": 0.5733278443801424,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "router",
+  "domains": [
+    "math",
+    "kicad",
+    "rust"
+  ],
+  "examples_per_domain": 4096,
+  "epochs": 3,
+  "expert_initialization": "frozen fitted r56 experts",
+  "router_initialization": "zero feature weights, diagonal target-ID bias +2/off-diagonal -2; fresh in both variants",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 2.353367567062378,
+      "microbatches": 6144,
+      "seconds": 350.6570937009528
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 2.345424175262451,
+      "microbatches": 6144,
+      "seconds": 346.5166516182944
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 2.3515584468841553,
+      "microbatches": 6144,
+      "seconds": 334.81440798798576
+    }
+  ],
+  "peak_cuda_bytes_rank0": 4209968128,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "watch.py": "0ae0596ac9520d6d99bd42e60099d76331d392fdbc8cbb478a5e57041f061089",
+    "backup.py": "027c75643ad5690ba25cef0d5962495078fd38a12e86f5fd6b84eb0c0d782576",
+    "resource_audit.py": "36f3ae606a3cb30c063e7e5f11708df3edaadabf466193dc31b2ed6d659a8d8f",
+    "launch.py": "9a285be5be817f4dc334cd82266a3e42863b81b8bab91888d6d5b8cacb73c8c4",
+    "router_analysis.py": "1759eed72d6ec4100e63ac6351eac13a6fb2c7074832ca21211bd0f3622d1835",
+    "report.py": "8760fe8882223229622f00ae11088ddf9abedae5f69522686ed72487b1861a09",
+    "common.py": "3f36500b75ffbaa9a01b12e8542055bffbc49a798776f1c3e2185ab32748ab3a",
+    "check.py": "30efb9d993659858845219abf01b3be1331f6010fcd470500d4081636aeb6a71",
+    "prepare_bank.py": "2998a8cf3b9c0ee2fd866eed44e7f08325ea275156e502f5ead1e48753a1aed7",
+    "schedule.py": "801a4834e2f1bd3b5354cf2544c081442027ec70e8ccbe906044fb5a9898ffa5",
+    "build_graph.py": "3ba9b308e8f170579fc43bc60c2b5f75017562e59d927da44d52c0baefffb643",
+    "collect.py": "551f64d37cd39c7d9df0ef634a90ba6468e58b382bbf83e3d22e0a4a4c26a3dc",
+    "serve.py": "7cd144eb8341298394f1e9e99851758d9b15ba80b856915815258af841d7cb63",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "f6a14c77fa8ce03548ac507115a3169f52fcd7e137b0da687d3a1a04afb1bde3",
+    "finish_when_ready.py": "b0e434901b62d88f2b07abb22820b9907033e9c895345cbce57340550679c8b6",
+    "model.py": "eb2c6cd578c9b63fb8c4e71b8fb904fff44f6e6881c5f27621082872861e1bc1",
+    "deployment_runtime.py": "b046a706687ad3f1b4dfbfa2cc4947fa1368eef873bfc3c638cf124329a29af0",
+    "deployment_worker.py": "826ffcef85d395be62e7831c00c96bf545639a1001336a1ea0ce8236a59c7a34",
+    "mixture.py": "2a1cac24342b108e78ea1e7a870b64f35c219583ff7655360c0bba7d0c0320a5"
+  }
+}

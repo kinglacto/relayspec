@@ -1,0 +1,11 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.272cm}>{\raggedright\arraybackslash}p{2.636cm}>{\raggedright\arraybackslash}p{2.636cm}>{\raggedright\arraybackslash}p{2.636cm}@{}}
+\caption{What is being mapped, and what the losses ask for}\\
+\toprule Checkpoint & Map initialization & Training & Direct supervision \\\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{Continued}}\\\toprule Checkpoint & Map initialization & Training & Direct supervision \\\midrule\endhead
+\bottomrule\endfoot
+MSE & Same random Xavier maps & 8,192 examples, 3 epochs, LR 0.001 & Layer + context reconstruction on 50\% of prompt and response positions \\
+Cold AUF & Same random Xavier maps & 8,192 examples, 3 epochs, LR 0.0001 & Target-token CE on the accepted prefix plus first wrong position; 32 response anchors/example \\
+Cold decay CE & Same random Xavier maps & 8,192 examples, 3 epochs, LR 0.0001 & Position-decayed target-token CE; 32 response anchors/example \\
+Warm AUF & MSE checkpoint above & 3 additional epochs on 4,096 or 8,192 overlapping/unseen examples & AUF refinement \\
+\end{longtable}\endgroup

@@ -1,0 +1,17 @@
+{
+  "dataset": "HuggingFaceH4/CodeAlpaca_20K",
+  "revision": "798c567f69c8f4b12fc191015e59ee34e9afe00d",
+  "upstream_preprocessing": "Published prompt=instruction.strip()+newline+input.strip(); publisher 90/10 split seed42. Use released parquet prompt verbatim.",
+  "selection": "Within-split shuffle seed20260909; prompt dedup; exclude eval prompts present anywhere in source train;4096 train,128 test; shortest/longest train prompts first",
+  "target_training_overlap": "Unknown; publisher lists this source. Mapper-held-out only, not independently held-out target accuracy. Exact private mixture unavailable.",
+  "prompt_contract": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent. + verbatim publisher prompt; released adapter template, enable_thinking=False",
+  "train_response_cap": 4096,
+  "eval_response_cap": 2048,
+  "train_count": 4096,
+  "eval_count": 128,
+  "excluded": [],
+  "manual_data_gate_pending": false,
+  "verifier": "Exact same adapted-target AR token IDs and finish reason; source answers are not correctness labels",
+  "conditional_deployment": "Only when exact-correct standalone summed native time / summed mapped time >1.10; three-domain12-client benchmark, no MoE training",
+  "manual_audit": "Reviewed shortest/longest prompts and mixed code generation, correction, SQL/XML, frontend and explanation examples; preserve source ambiguity, do not grade source completion correctness. Exact token/finish verifier only."
+}

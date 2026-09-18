@@ -1,0 +1,7 @@
+{
+  "primary": "384 newly evaluated prompts; native8 wall time divided by mapped wall time",
+  "ci": "5000 paired bootstrap resamples, stratified by worker GPU",
+  "secondary": "combined512 includes128 previously inspected observations",
+  "consistency_rule": "primary wall and token-normalized lower95% bounds >1; repeat128 point ratios >1; each GPU wall point ratio >1",
+  "no_accuracy_or_broad_superiority_claim": true
+}

@@ -1,0 +1,66 @@
+{
+  "objective": "decay7",
+  "normalization": "weighted mean within each microbatch, equal microbatch and rank average",
+  "trainable_parameters": 860160,
+  "optimizer_steps": 6756,
+  "training_seconds": 2713.9959265850484,
+  "training_gpu_hours": 1.5077755147694714,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "fusion_r56",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.4300711154937744,
+      "microbatches": 9008,
+      "seconds": 905.9245586371981
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 1.3991591930389404,
+      "microbatches": 9008,
+      "seconds": 903.4481460731477
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 1.3882321119308472,
+      "microbatches": 9008,
+      "seconds": 904.621803834103
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3707910144,
+  "lr": 0.0001,
+  "anchors_per_example": "dense tiling stride15",
+  "supervised_tokens_rank0": 5522661,
+  "supervised_tokens_global": 15727668,
+  "coverage": "Every response token after the initial clean anchor exactly once per epoch",
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "initial_checkpoint_sha256": "796caf147d18fe6478c84db04ab60252692120be3cac46ceba699878aff3526b",
+  "count": 18016,
+  "continued_training": true,
+  "optimizer_reset": true,
+  "source_sha256": {
+    "dense.py": "e4120d615398ac3d8094d138924b1f20ae393b3b2425bae027616531c5d3e8ba",
+    "launch.py": "4ff2a88d243542ca8fff10c747ae91a091d23583eab6c825c301807e43e7c100",
+    "probe_model.py": "db883575842b9069d74ac5c082ee2fcc4547012b3d73cee3515ed2fac839b42d",
+    "evaluate_variants.py": "0132c3cd30539d45184f435a21c255e101c7dc25b0aab5810873d1472f0e5bdd",
+    "common.py": "44273142e47ed7df79ae5f2a1fa29ddfe58655464e411e20bb2bce92bb3ba507",
+    "queue_training.py": "bdbf81ddc922b6bcaee3dcbc9bce1b0350961601e17cbb3332d4f92ca85b95a2",
+    "agreement.py": "d922fefc7a75d4869df4672a15061ef148009ccaeb021a8e35f0d6113837bcf3",
+    "runtime.py": "86c034ae313c0507c5c3d222ef4cba94499d096df178d7832d07c572af7e09b0",
+    "collect.py": "d0551fbf82d5d6f1fb6a72589479179acefb191d6706033801f22dd07930a04a",
+    "analyze_probe.py": "1eb769190af0e8818f657ecbbc3df68d3283643a982dceed539f8c82fb39c215",
+    "fetch.py": "84e9fdec80e9af7b9bfbc9de8c6e8e4f438a6a558717edcccba0afc9b54e04cc",
+    "gate.py": "158ed772ee549fc468f0f67b006bc154f0d9f1aa48ac299b8984cdf09d309ae5",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "stages.py": "3d9cac16f84d213cb4dc611a1710e0c7cbe873e6368446aa6632591f9d69bd27",
+    "merge_parts.py": "19f52fab4e517fa47a7147cb3e2b26f3268c88f9678b7bcf41bb0c760a364f17",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "f65a340dac7bce852be8a8a110e7b3f7b8bd2884f2dce56a17b3d50226213efb",
+    "objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "model.py": "8d2a28db6c85a6102c0c40e1a3be094d815955a86926fcbf8c48146492f94e7c",
+    "probe.py": "917cbe4b1eca87edfe3973074a14b7de1be5076140fa9affe10c6fb4596eecb0"
+  }
+}

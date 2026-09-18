@@ -1,0 +1,35 @@
+{
+  "gate_job": "34042",
+  "node": "node09",
+  "max_gpus": 4,
+  "full_jobs": [
+    {
+      "job": "34045",
+      "stage": "diagnostic",
+      "status": "COMPLETED"
+    },
+    {
+      "job": "34046",
+      "stage": "intervention",
+      "status": "RUNNING"
+    },
+    {
+      "job": "34048",
+      "stage": "serving_ar",
+      "status": "SUBMITTED"
+    },
+    {
+      "job": "34049",
+      "stage": "serving_native",
+      "status": "SUBMITTED"
+    },
+    {
+      "job": "34050",
+      "stage": "serving_mapped",
+      "status": "CANCELLED_USER_CHECKPOINT_CHANGE"
+    }
+  ],
+  "status": "Our mapped job cancelled; replacement held pending recipe audit",
+  "staging_failure_job": "34041",
+  "graph_gate_job": "34047"
+}

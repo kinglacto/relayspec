@@ -1,0 +1,37 @@
+{
+  "upstream": "sgl-project/SpecForge",
+  "revision": "953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef",
+  "data_source": "/home/yashas/spec_decode/experiments/dflash_lora_pilot_20260906",
+  "train_count": 4096,
+  "epochs": 3,
+  "final_checkpoint": true,
+  "train_response_cap": 4096,
+  "eval_count": 128,
+  "eval_cap": 2048,
+  "thinking": false,
+  "anchors": 8,
+  "block_size": 16,
+  "loss": "unchanged upstream DFlash hard-token CE; no position decay",
+  "variants": [
+    "original (reuse)",
+    "MSE mapper (reuse)",
+    "token mapper from identity",
+    "drafter LoRA rank112 from zero update"
+  ],
+  "deviations": [
+    "8 anchors instead of upstream default512",
+    "Existing GSM8K LoRA rollouts, original4B frozen head/embedding (adapter does not modify them)",
+    "Project-specific trainable parameter selection and export; not an official DFlash paper replication",
+    "Dense feature capture uses vLLM pooling; training uses unmodified SpecForge model/mask/CE with SDPA",
+    "Only import concrete upstream draft modules; bypass unrelated strategy registration imports"
+  ],
+  "source_sha256": {
+    "common.py": "c4bd821e9b4409d954ec66ad024e58ed3584711ae375ea8541da82cf46484e24",
+    "launch.py": "5d07c1c14e5a0ba06e9e48ea1aaa9feae7558227f89064a187f6a80a660e9d27",
+    "capture.py": "757a0126f4f3223a77712781b30df5a1dbbb08437a7dcb47c6c3b149199ac024",
+    "training.py": "8876083f2904fe1cd9a9b00b93dc3890e2b13beb15a44a51b14b3f6388f92206",
+    "control.py": "3bba0aaaa5d354bde2d3cb77138d682c8f974aa48393e8d0f774cb53a3de3611",
+    "controller_r1.py": "5f157c573ad01dadf3885c571dec5abec6a782be8c8813fa173338e6e7929140",
+    "check.py": "26f351324c0f23749da1058ef9126c8a447e39e99758c45d3f1af66165d40604"
+  }
+}

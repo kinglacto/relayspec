@@ -1,0 +1,5554 @@
+[
+  {
+    "id": "T1_selected8k_geometry_full",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/probes_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--mode",
+      "geometry"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_probes_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_export_full",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/export_selected_all.py"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected8k_geometry_full.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_auf_n8192_e3_node09_diagnosis",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/diagnose_architecture.py",
+      "--cell",
+      "T1_selected_ba28_auf_n8192_e3",
+      "--tasks",
+      "math",
+      "code"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_selected_fusion_auf_n8192_e3_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/diagnose_architecture.py",
+      "--cell",
+      "T1_selected_fusion_auf_n8192_e3",
+      "--tasks",
+      "math",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_auf_n8192_e3_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_auf_n8192_e3_code_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_selected8k_probe_numerics",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/validate_selected_probes.py"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected8k_geometry_preflight.done"
+    ]
+  },
+  {
+    "id": "T1_selected8k_geometry_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/probes_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--mode",
+      "geometry",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e1_lr0.0001_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e1_lr0.0001_gsm_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e1_lr0.0001_code_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e1_lr0.0001_chat_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n16384_e3_lr0.001_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n16384_e3_lr0.001_gsm_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n16384_e3_lr0.001_code_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n16384_e3_lr0.001_chat_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n8192_e3_lr0.001_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n8192_e3_lr0.001_gsm_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n8192_e3_lr0.001_code_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n8192_e3_lr0.001_chat_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_diagnosis_v2",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e3_lr0.001_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e3_lr0.001_gsm_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e3_lr0.001_code_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse50_n4096_e3_lr0.001_chat_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_cache_16k_audit",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/audit_t1_prefix.py",
+      "--examples",
+      "16384"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/cache/prompt_response/T1/worker_0.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_training_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_cache_n4096_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_training_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_cache_n8192_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_training_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_cache_n16384_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse50_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_lora.py",
+      "--domain",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/math_training_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/paired/math/summary.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse50_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_lora.py",
+      "--domain",
+      "kicad"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/kicad_training_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/paired/kicad/summary.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse50_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_lora.py",
+      "--domain",
+      "nanocoder"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/nanocoder_training_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/paired/nanocoder/summary.json"
+    ]
+  },
+  {
+    "id": "T1_highlr_train_gate",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/prompt_response/T1/training_check.json"
+    ]
+  },
+  {
+    "id": "T1_train_gate",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/prompt_response/T1/training_check.json"
+    ]
+  },
+  {
+    "id": "math_train_gate",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_lora.py",
+      "--domain",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/math/fit_gate.json"
+    ]
+  },
+  {
+    "id": "nanocoder_train_gate",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_lora.py",
+      "--domain",
+      "nanocoder",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/nanocoder/fit_gate.json"
+    ]
+  },
+  {
+    "id": "kicad_train_gate",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_lora.py",
+      "--domain",
+      "kicad",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/kicad/fit_gate.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse50_20260914/train_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_training_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_cache_n4096_approved.json"
+    ]
+  },
+  {
+    "id": "math_capture50",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/capture_lora.py",
+      "--domain",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/math_approved.json"
+    ]
+  },
+  {
+    "id": "nanocoder_capture50",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/capture_lora.py",
+      "--domain",
+      "nanocoder"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/nanocoder_approved.json"
+    ]
+  },
+  {
+    "id": "kicad_capture50",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/capture_lora.py",
+      "--domain",
+      "kicad"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/kicad_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_math",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e1_lr0.0001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_gsm",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e1_lr0.0001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_code",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e1_lr0.0001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_chat",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e1_lr0.0001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_math",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n16384_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_gsm",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n16384_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_code",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n16384_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_chat",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n16384_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_math",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_gsm",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_code",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_chat",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n4096_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_math",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n8192_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_gsm",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n8192_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_code",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n8192_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_chat",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/T1_mse50_n8192_e3_lr0.001_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse50_eval0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/math",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_math_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/math/summary.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse50_eval1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/math",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_math_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/math/summary.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse50_eval2",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/math",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_math_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/math/summary.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse50_eval3",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/math",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_math_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/math/summary.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse50_eval0",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/kicad",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_kicad_mse50_eval_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/kicad/summary.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse50_eval1",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/kicad",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_kicad_mse50_eval_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/kicad/summary.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse50_eval2",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/kicad",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_kicad_mse50_eval_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/kicad/summary.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse50_eval3",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/kicad",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_kicad_mse50_eval_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/kicad/summary.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse50_eval0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/nanocoder",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_nanocoder_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/nanocoder/summary.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse50_eval1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/nanocoder",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_nanocoder_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/nanocoder/summary.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse50_eval2",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/nanocoder",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_nanocoder_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/nanocoder/summary.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/nanocoder_node09_assets.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse50_eval3",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/nanocoder",
+      "--suite",
+      "mse50",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/lora_nanocoder_mse50_eval_approved.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/nanocoder/summary.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/validation/nanocoder_node09_assets.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e1_lr0.0001_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e1_lr0.0001",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e1_lr0.0001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n16384_e3_lr0.001_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n16384_e3_lr0.001",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n16384_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n4096_e3_lr0.001_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n4096_e3_lr0.001",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n4096_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "T1_mse50_n8192_e3_lr0.001_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse50_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse50_n8192_e3_lr0.001",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_phase2_20260913/runs/T1_mse50_n8192_e3_lr0.001/summary.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse50_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/math",
+      "--suite",
+      "mse50",
+      "--methods",
+      "ar",
+      "probe",
+      "--phase",
+      "gate",
+      "--max-tokens",
+      "64"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/math/summary.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse50_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/kicad",
+      "--suite",
+      "mse50",
+      "--methods",
+      "ar",
+      "probe",
+      "--phase",
+      "gate",
+      "--max-tokens",
+      "64"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/kicad/summary.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse50_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse50_20260914/exports/nanocoder",
+      "--suite",
+      "mse50",
+      "--methods",
+      "ar",
+      "probe",
+      "--phase",
+      "gate",
+      "--max-tokens",
+      "64"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/modules/nanocoder/summary.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_capture_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "math",
+      "--gate"
+    ],
+    "requires": []
+  },
+  {
+    "id": "lora_nanocoder_mse100_capture_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "nanocoder",
+      "--gate"
+    ],
+    "requires": []
+  },
+  {
+    "id": "lora_kicad_mse100_capture_gate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "kicad",
+      "--gate"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_mse100_capture_0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture.py",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_prompt_response_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_capture_1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture.py",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_prompt_response_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_train_gate",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_lora.py",
+      "--domain",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_math_mse100_capture_gate.done"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_capture_0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "math",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_capture_1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "math",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_lora.py",
+      "--domain",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_math_mse100_capture_0.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_math_mse100_capture_1.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/math",
+      "--suite",
+      "mse100",
+      "--methods",
+      "ar",
+      "probe",
+      "--phase",
+      "gate",
+      "--max-tokens",
+      "64"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_math_mse100_fit.done"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_eval_0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/math",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_eval_1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/math",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_eval_2",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/math",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_math_mse100_eval_3",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "math",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/math",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/math_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_train_gate",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_lora.py",
+      "--domain",
+      "nanocoder",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_nanocoder_mse100_capture_gate.done"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_capture_0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "nanocoder",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_capture_1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "nanocoder",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_lora.py",
+      "--domain",
+      "nanocoder"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_nanocoder_mse100_capture_0.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_nanocoder_mse100_capture_1.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/nanocoder",
+      "--suite",
+      "mse100",
+      "--methods",
+      "ar",
+      "probe",
+      "--phase",
+      "gate",
+      "--max-tokens",
+      "64"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_nanocoder_mse100_fit.done"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_eval_0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/nanocoder",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_eval_1",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/nanocoder",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_eval_2",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/nanocoder",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_nanocoder_mse100_eval_3",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "nanocoder",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/nanocoder",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/nanocoder_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_train_gate",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_lora.py",
+      "--domain",
+      "kicad",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_kicad_mse100_capture_gate.done"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_capture_0",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "kicad",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_capture_1",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "kicad",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_capture_2",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "kicad",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_capture_3",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/capture_lora.py",
+      "--domain",
+      "kicad",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_lora.py",
+      "--domain",
+      "kicad"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_kicad_mse100_capture_0.done",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_kicad_mse100_capture_1.done",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_kicad_mse100_capture_2.done",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_kicad_mse100_capture_3.done",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/kicad",
+      "--suite",
+      "mse100",
+      "--methods",
+      "ar",
+      "probe",
+      "--phase",
+      "gate",
+      "--max-tokens",
+      "64"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_kicad_mse100_fit.done"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_eval_0",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/kicad",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "0",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_eval_1",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/kicad",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "1",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_eval_2",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/kicad",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "2",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_eval_approved.json"
+    ]
+  },
+  {
+    "id": "lora_kicad_mse100_eval_3",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_ready_20260913/dflash_benchmark.py",
+      "--config",
+      "experiments/dflash_ready_20260913/setup/qwen4b.json",
+      "--domain",
+      "kicad",
+      "--probe-export",
+      "experiments/dflash_mse100_20260914/exports/kicad",
+      "--suite",
+      "mse100",
+      "--methods",
+      "probe",
+      "--phase",
+      "full",
+      "--worker",
+      "3",
+      "--workers",
+      "4"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/kicad_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_capture_0.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_capture_1.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n4096_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_gsm_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n4096_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n4096_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_chat_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n4096_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n4096_e3_lr0.001_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_mse100_n4096_e3_lr0.001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_gsm_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_code_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_chat_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--loss",
+      "mse",
+      "--segment",
+      "prompt_response"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_capture_0.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_capture_1.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_math_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n8192_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_gsm_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n8192_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_code_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n8192_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.done"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_math_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_gsm_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_code_evalgate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_chat_evalgate.done"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_resume_after_mse100",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_phase2_20260913/t1_sweep/train.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--loss",
+      "decay7",
+      "--anchors",
+      "32",
+      "--epochs",
+      "3",
+      "--examples",
+      "8192",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n4096_e3_lr0.001_fit.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_math_mse100_fit.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/lora_nanocoder_mse100_fit.done"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_math_resumed_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_resume_after_mse100.done"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_math_resumed_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_sweep_decay7_n8192_a32_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_gsm_resumed_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_resume_after_mse100.done"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_gsm_resumed_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_sweep_decay7_n8192_a32_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_code_resumed_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_resume_after_mse100.done"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_code_resumed_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_sweep_decay7_n8192_a32_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_chat_resumed_gate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_resume_after_mse100.done"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_chat_resumed_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_sweep_decay7_n8192_a32_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_sweep_decay7_n8192_a32_e3_resumed_diagnosis",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/diagnose_eval.py",
+      "--cell",
+      "T1_sweep_decay7_n8192_a32_e3"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_math_resumed_gate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_gsm_resumed_gate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_code_resumed_gate.done",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_sweep_decay7_n8192_a32_e3_chat_resumed_gate.done"
+    ]
+  },
+  {
+    "id": "T1_archcheck_fusion_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_fusion_auf_n8192_e3",
+      "--kind",
+      "fusion",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_fusion_decay7_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_fusion_decay7_n8192_e3",
+      "--kind",
+      "fusion",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_ba28_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_ba28_auf_n8192_e3",
+      "--kind",
+      "ba28",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_ba28_decay7_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_ba28_decay7_n8192_e3",
+      "--kind",
+      "ba28",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_ba56_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_ba56_auf_n8192_e3",
+      "--kind",
+      "ba56",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_ba56_decay7_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_ba56_decay7_n8192_e3",
+      "--kind",
+      "ba56",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_ba128_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_ba128_auf_n8192_e3",
+      "--kind",
+      "ba128",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_ba128_decay7_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_ba128_decay7_n8192_e3",
+      "--kind",
+      "ba128",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_joint_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_joint_auf_n8192_e3",
+      "--kind",
+      "joint",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_joint_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_joint_decay7_n8192_e3",
+      "--kind",
+      "joint",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_body128_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_body128_auf_n8192_e3",
+      "--kind",
+      "body128",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_archcheck_body128_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archcheck_body128_decay7_n8192_e3",
+      "--kind",
+      "body128",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_mse100_n8192_e3_lr0.001_fit.claim"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_chat_eval_part0",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "chat",
+      "--worker",
+      "0",
+      "--workers",
+      "3"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n8192_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_chat_eval_part1",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "chat",
+      "--worker",
+      "1",
+      "--workers",
+      "3"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n8192_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_mse100_n8192_e3_lr0.001_chat_eval_part2",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_mse100_n8192_e3_lr0.001",
+      "--task",
+      "chat",
+      "--worker",
+      "2",
+      "--workers",
+      "3"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_mse100_n8192_e3_lr0.001_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_archboundary_fusion_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_fusion_auf_n8192_e3",
+      "--kind",
+      "fusion",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_fusion_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_fusion_decay7_n8192_e3",
+      "--kind",
+      "fusion",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_ba28_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_ba28_auf_n8192_e3",
+      "--kind",
+      "ba28",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_ba28_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_ba28_decay7_n8192_e3",
+      "--kind",
+      "ba28",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_ba56_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_ba56_auf_n8192_e3",
+      "--kind",
+      "ba56",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_ba56_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_ba56_decay7_n8192_e3",
+      "--kind",
+      "ba56",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_ba128_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_ba128_auf_n8192_e3",
+      "--kind",
+      "ba128",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_ba128_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_ba128_decay7_n8192_e3",
+      "--kind",
+      "ba128",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_joint_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_joint_auf_n8192_e3",
+      "--kind",
+      "joint",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_joint_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_joint_decay7_n8192_e3",
+      "--kind",
+      "joint",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_body128_auf_n8192_e3_preflight",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_body128_auf_n8192_e3",
+      "--kind",
+      "body128",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_archboundary_body128_decay7_n8192_e3_preflight",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_archboundary_body128_decay7_n8192_e3",
+      "--kind",
+      "body128",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--anchors",
+      "32",
+      "--lr",
+      "0.0001",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_selected_fusion_auf_n8192_e3_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_auf_n8192_e3",
+      "--kind",
+      "fusion",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_fusion_auf_n8192_e3_architecture_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_auf_n8192_e3_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_auf_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_auf_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_auf_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_fusion_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_auf_n8192_e3_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_auf_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_auf_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_auf_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_fusion_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_auf_n8192_e3_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_auf_n8192_e3",
+      "--kind",
+      "ba28",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba28_auf_n8192_e3_architecture_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_auf_n8192_e3_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_auf_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba28_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_auf_n8192_e3_math_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_auf_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba28_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_auf_n8192_e3_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_auf_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba28_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_auf_n8192_e3_code_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_auf_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba28_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_auf_n8192_e3_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_auf_n8192_e3",
+      "--kind",
+      "ba56",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba56_auf_n8192_e3_architecture_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_auf_n8192_e3_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_auf_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba56_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_auf_n8192_e3_math_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_auf_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba56_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_auf_n8192_e3_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_auf_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba56_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_auf_n8192_e3_code_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_auf_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba56_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_auf_n8192_e3_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_auf_n8192_e3",
+      "--kind",
+      "ba128",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba128_auf_n8192_e3_architecture_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_auf_n8192_e3_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_auf_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba128_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_auf_n8192_e3_math_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_auf_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba128_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_auf_n8192_e3_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_auf_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba128_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_auf_n8192_e3_code_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_auf_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba128_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_auf_n8192_e3_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_auf_n8192_e3",
+      "--kind",
+      "joint",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_joint_auf_n8192_e3_architecture_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_auf_n8192_e3_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_auf_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_joint_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_auf_n8192_e3_math_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_auf_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_joint_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_auf_n8192_e3_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_auf_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_joint_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_auf_n8192_e3_code_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_auf_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_joint_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_fit",
+    "node": "node08",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--kind",
+      "body128",
+      "--loss",
+      "auf",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_auf_n8192_e3_architecture_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_math_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_math_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_gsm_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_gsm_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_code_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_code_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_chat_evalgate",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_auf_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_auf_n8192_e3_chat_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_auf_n8192_e3",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_auf_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_decay7_n8192_e3_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_decay7_n8192_e3",
+      "--kind",
+      "fusion",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_fusion_decay7_n8192_e3_architecture_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_full8k_cache_copy.json"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_decay7_n8192_e3_math_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_decay7_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_decay7_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_decay7_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_fusion_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_decay7_n8192_e3_code_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_decay7_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_fusion_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_fusion_decay7_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_fusion_decay7_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_fusion_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_decay7_n8192_e3_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_decay7_n8192_e3",
+      "--kind",
+      "ba28",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba28_decay7_n8192_e3_architecture_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_full8k_cache_copy.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_decay7_n8192_e3_math_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_decay7_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba28_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_decay7_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_decay7_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba28_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_decay7_n8192_e3_code_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_decay7_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba28_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba28_decay7_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba28_decay7_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba28_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_decay7_n8192_e3_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_decay7_n8192_e3",
+      "--kind",
+      "ba56",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba56_decay7_n8192_e3_architecture_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_full8k_cache_copy.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_decay7_n8192_e3_math_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_decay7_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba56_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_decay7_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_decay7_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba56_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_decay7_n8192_e3_code_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_decay7_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba56_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba56_decay7_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba56_decay7_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba56_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_decay7_n8192_e3_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_decay7_n8192_e3",
+      "--kind",
+      "ba128",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba128_decay7_n8192_e3_architecture_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_full8k_cache_copy.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_decay7_n8192_e3_math_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_decay7_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba128_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_decay7_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_decay7_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba128_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_decay7_n8192_e3_code_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_decay7_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_ba128_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_ba128_decay7_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_ba128_decay7_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_ba128_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_decay7_n8192_e3_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_decay7_n8192_e3",
+      "--kind",
+      "joint",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_joint_decay7_n8192_e3_architecture_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_full8k_cache_copy.json"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_decay7_n8192_e3_math_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_decay7_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_joint_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_decay7_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_decay7_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_joint_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_decay7_n8192_e3_code_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_decay7_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_joint_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_joint_decay7_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_joint_decay7_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_joint_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_fit",
+    "node": "node09",
+    "gpus": 2,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/torchrun",
+      "--standalone",
+      "--nproc_per_node=2",
+      "experiments/dflash_mse100_20260914/train_architecture.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--kind",
+      "body128",
+      "--loss",
+      "decay7",
+      "--examples",
+      "8192",
+      "--epochs",
+      "3",
+      "--lr",
+      "0.0001"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/selected_recipe.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_decay7_n8192_e3_architecture_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_full8k_cache_copy.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_math_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_math_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_gsm_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_gsm_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_code_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_code_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_chat_evalgate",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/eval_gate_phase2.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_selected_body128_decay7_n8192_e3_fit.done"
+    ]
+  },
+  {
+    "id": "T1_selected_body128_decay7_n8192_e3_chat_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_selected_body128_decay7_n8192_e3",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_selected_body128_decay7_n8192_e3_eval_approved.json"
+    ]
+  },
+  {
+    "id": "T1_eagle3_node09_math_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_gsm_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_code_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_chat_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_math_pinnedenv_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "math",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_gsm_pinnedenv_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "gsm",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_code_pinnedenv_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "code",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_chat_pinnedenv_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "chat",
+      "--preflight"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_eagle3_node09_math_full",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_eagle_node09_standalone_approved.json"
+    ]
+  },
+  {
+    "id": "T1_eagle3_node09_gsm_full",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "gsm"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_eagle_node09_standalone_approved.json"
+    ]
+  },
+  {
+    "id": "T1_eagle3_node09_code_full",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "code"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_eagle_node09_standalone_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_eagle3_node09_math_full.done"
+    ]
+  },
+  {
+    "id": "T1_eagle3_node09_chat_full",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+      "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+      "--task",
+      "chat"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/T1_eagle_node09_standalone_approved.json",
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse50_20260914/queue/T1_eagle3_node09_gsm_full.done"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c1_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c4_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c8_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c16_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c32_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c1_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c4_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c8_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c16_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c32_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c1_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c4_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c8_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c16_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c32_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c1_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c4_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c8_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c16_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c32_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_contract",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_contract.py",
+      "--method",
+      "ar"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_selected_serving_native_contract",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_contract.py",
+      "--method",
+      "native"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_selected_serving_mapped_contract",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_contract.py",
+      "--method",
+      "mapped"
+    ],
+    "requires": []
+  },
+  {
+    "id": "T1_selected_serving_eagle3_contract",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_contract.py",
+      "--method",
+      "eagle3"
+    ],
+    "requires": []
+  }
+]

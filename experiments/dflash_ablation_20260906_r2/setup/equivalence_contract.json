@@ -1,0 +1,53 @@
+{
+  "task": "Repair historical best-mapper/native8 token equivalence",
+  "variant": "C_l4096_n16384_added_linear",
+  "checkpoint": "Existing export; no retraining, no re-export",
+  "target": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_8b/target",
+  "eval": "Original NuminaMath128 saved prompt IDs",
+  "cap": 2048,
+  "temperature": 0,
+  "top_p": 1,
+  "top_k": -1,
+  "dtype": "bfloat16",
+  "backend": "vllm",
+  "batch_invariant": true,
+  "async_scheduling": false,
+  "compilation_mode": 0,
+  "requested_cudagraph_mode": "FULL",
+  "attention_backend": "FLASH_ATTN",
+  "changes": [
+    "Common target execution using native operators, torch.compile disabled, batch invariance enabled, synchronous scheduling; CUDA decode graph acceleration retained.",
+    "No mapper weight changes or output rewriting.",
+    "Fresh native8 timing on same configuration; old control timings not reused."
+  ],
+  "jobs": [
+    "28349",
+    "28350",
+    "28351",
+    "28352"
+  ],
+  "source_sha256": {
+    "benchmark_equivalence_r1.py": "669ec88bb3221800a36fa57b9d6f081016a1f13e8f0ed9015be164ede46c5e5d",
+    "run_equivalence.py": "36e8b61fe6024eb4d24938235142ca057449f3ded0da77473fcc5b776df571aa",
+    "audit_equivalence.py": "3e2d4a2850e39f4649689e71836b0cc5bc174b60f029a562149b73f24dda8002",
+    "runtime.py": "c786c1614036629fe8b16f11a00f74321cd72f592ea31ff6fcae013474c00cb5",
+    "transfer_runtime.py": "613cfc8ea5beeb086b8e43f59706dae48255482f74a4c0ec64dd06641619f23b"
+  },
+  "probe_gate": "validation/equivalence_gate.json",
+  "status": "complete_128_of_128_exact",
+  "ar128_extension": {
+    "jobs": [
+      "28360",
+      "28361",
+      "28362",
+      "28363"
+    ],
+    "workers": 4,
+    "prompts_per_worker": 32,
+    "status": "complete_all_three_128_exact",
+    "cap": 2048,
+    "same_target_runtime": true,
+    "benchmark_sha256": "ba6e0abf360afa2ee2658414865da1787f96e7165d423903e6e01e615e1c9eaf",
+    "report": "results/equivalence_three_way.json"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "rollout_lengths": [
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "sizes": [
+    1024,
+    4096,
+    8192,
+    16384
+  ],
+  "seed": 42,
+  "initial_variants": 72,
+  "staged_adapted_variants": 112,
+  "selection": "128 dev prompts, summed request latency; retain C-only and CEH winners independently for each length",
+  "eval": "128 fixed NuminaMath prompts; max2048 output tokens; greedy non-thinking vLLM L40S",
+  "cache": "25% segment-stratified fixed positions; shorter caps slice shared4096 cache",
+  "head": "two recorded response anchors/example; native vLLM D4 blocks; all15 proposed states per block",
+  "standalone_naive_control": false,
+  "single_interface_context": "live T4 execution with independent KV",
+  "max_assistant_gpus": 2,
+  "gate": "small runtime/teacher/head-capture validation, then audited gate.json required for launch",
+  "source_sha256": {
+    "data.py": "21a6b9f1739306613a64455ef39917c6d0f51e5278d8d0be351e8214512ef824",
+    "validate.py": "c2e98f89c8e4b730ec8c6da8f0ba7ec33018d8095140a8e1adf2de457fc9cbec",
+    "specs.py": "04061167048850892b65599c62eb739c1bf1b6c4d93bef14b2ce34a467e2d9bc",
+    "sampling.py": "2b8935ff68bbcf1dc14e90d99d1237e3f42e5e96963d67f14d7dfb8888b7ab4a",
+    "controller.py": "c52a283787d7ec0df5ceb13c42fca3fb11c25c7965f62428fda4a948b8ea980b",
+    "runtime.py": "c786c1614036629fe8b16f11a00f74321cd72f592ea31ff6fcae013474c00cb5",
+    "estimate.py": "3f46872e51636f58573095fde106ef0023688b01491431a74183924edf387e66",
+    "export.py": "8f68996dad570f9123db9fab5a59b6ea131871089797300f5154880f249c357e",
+    "capture_head.py": "4ff5bcc29f6a58b9f568f4e8eb20dc98eee02917b9bbada1bd20325f0940f44b",
+    "report.py": "5adc6eb0a08868df6520b6e72b6e4748c085378a23144deec010c1dc3618e14d",
+    "modules.py": "9bab536628ea69d02c1e6c559d1f42d45acd56db8ddb3e4c193424c00d8bee40",
+    "transfer_runtime.py": "613cfc8ea5beeb086b8e43f59706dae48255482f74a4c0ec64dd06641619f23b",
+    "sitecustomize.py": "9d12e06ce88907b4182c59b7e33ca08f9cbdc246df150140ab1d501d2d895413",
+    "sweep.py": "154e9b61cd9d9e3b5dbb2a2f8fd42870fe0efc8c60fffe6b985c8da8c3ae5dab",
+    "verifier_audit.py": "73a4b238438e5c6ec46a87e14c5b40649f944b1292bfd8deb18a2f3389c68b18",
+    "benchmark.py": "08a956106699f2a498279720e50b462bb682980a58e1f87af61b09b221bb2155",
+    "worker_metrics_r2.py": "b4aa1cced0348d79148966c9e9d4c4ff162a008d4a6e6036b55c0e8d84e6e332",
+    "train.py": "271601857d372586b026d8c111f72473fe9444327bc1f7a6f5431520f70122a0"
+  }
+}

@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+cd /tmp/yashas.kotre/spec_decode/experiments/dflash_ablation_20260906_r1
+export PATH=/home/yashas.kotre/opsd/.venv/bin:$PATH
+export PYTHONPATH=/tmp/yashas.kotre/spec_decode/experiments/dflash_ablation_20260906_r1
+export PYTHONDONTWRITEBYTECODE=1
+export HF_HOME=/tmp/yashas.kotre/spec_decode/datasets/hf_cache
+export XDG_CACHE_HOME=/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_cost_pilot_20260905/setup/cache
+export VLLM_CACHE_ROOT=$XDG_CACHE_HOME/vllm
+export TORCHINDUCTOR_CACHE_DIR=$XDG_CACHE_HOME/inductor
+export TRITON_CACHE_DIR=$XDG_CACHE_HOME/triton
+export TMPDIR=/tmp/yashas.kotre/spec_decode/ipc
+export OMP_NUM_THREADS=8
+export VLLM_USE_V2_MODEL_RUNNER=0
+export SD_SWEEP_OUTPUT=/tmp/yashas.kotre/spec_decode/experiments/dflash_ablation_20260906_r1/validation/probe
+SD_HEAD_CAPTURE=1 python capture_head.py 2048 train --count 8
+SD_HEAD_CAPTURE=1 python capture_head.py 2048 dev --count 8

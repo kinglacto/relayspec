@@ -1,0 +1,24 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrrrrrr}
+\caption{NanoCoder: all matched architecture/loss cells. Gain is percent over native DFlash; parameters are millions of fitted parameters; fitting excludes cache construction.}\\
+\toprule
+Loss & Architecture & TPS & Gain (\%) & $\times$ AR & $\tau$ & M params & Fit min & GPU h \\ \midrule
+\endfirsthead
+\toprule
+Loss & Architecture & TPS & Gain (\%) & $\times$ AR & $\tau$ & M params & Fit min & GPU h \\ \midrule
+\endhead
+AUF & Body r128 & 164.96 & 9.82 & 4.229 & 5.593 & 36.700 & 2.81 & 0.0938 \\
+AUF & Fusion $\Delta F$ & 162.45 & 8.15 & 4.165 & 5.542 & 32.768 & 2.76 & 0.0918 \\
+AUF & Five W & 162.32 & 8.07 & 4.161 & 5.549 & 32.768 & 2.76 & 0.0919 \\
+AUF & Joint W & 139.62 & -7.05 & 3.579 & 4.486 & 163.840 & 3.46 & 0.1153 \\
+AUF & Five BA-128 & 106.96 & -28.79 & 2.742 & 3.387 & 3.277 & 2.59 & 0.0862 \\
+AUF & Five BA-56 & 76.12 & -49.32 & 1.951 & 2.400 & 1.434 & 2.54 & 0.0848 \\
+AUF & Five BA-28 & 56.40 & -62.45 & 1.446 & 1.833 & 0.717 & 2.61 & 0.0871 \\
+Decay & Body r128 & 163.20 & 8.65 & 4.184 & 5.457 & 36.700 & 2.79 & 0.0930 \\
+Decay & Fusion $\Delta F$ & 159.43 & 6.14 & 4.087 & 5.384 & 32.768 & 2.70 & 0.0900 \\
+Decay & Five W & 154.88 & 3.11 & 3.971 & 5.362 & 32.768 & 2.79 & 0.0929 \\
+Decay & Joint W & 137.17 & -8.68 & 3.516 & 4.465 & 163.840 & 3.47 & 0.1156 \\
+Decay & Five BA-128 & 108.00 & -28.10 & 2.769 & 3.302 & 3.277 & 2.53 & 0.0842 \\
+Decay & Five BA-56 & 73.03 & -51.38 & 1.872 & 2.346 & 1.434 & 2.52 & 0.0840 \\
+Decay & Five BA-28 & 56.77 & -62.20 & 1.455 & 1.818 & 0.717 & 2.52 & 0.0839 \\
+\bottomrule\end{longtable}\endgroup

@@ -1,0 +1,33 @@
+\section{LoRA evidence and complementary controls}\label{app:verifiedhistory}
+This section prevents the newest optimized runs from replacing stronger  evidence. It distinguishes five full maps from rank-56 fusion residuals; their results must not be combined as one checkpoint family. The five-map mechanistic interpretation is the one developed in the mechanism section and Appendix~\ref{app:probes}; earlier rank-56 observations do not establish the rank or geometry of five-map updates.
+
+\subsection{Five-map vLLM size and anchor study}
+The same five-map AUF training family also has a 24-cell vLLM standalone study. Each uses one epoch, seed 42, global batch eight and the cached target-generated 4,096-response-cap corpus, with other settings as in the main methods. The inherited native summed-request timings provide speed ratios. These are one-request-per-worker measurements on L40S, with domain caps 2,048/8,192/2,048. They are distinct from the later 96-cell Transformers comparison. Training presentations are not necessarily unique prompts; both counts are shown. No confidence interval for training-seed or independent timing variability is claimed.
+\input{generated/sweep/verified_vllm_scaling}
+
+\subsection{Rank-56 AUF bank and a pooled alternative}
+The bank in Table~\ref{tab:verifiedserving} trains only $\Delta F_e=B_eA_e$, rank 56 and scale one, with random $A_e$/zero $B_e$ initialization. The native fusion, target, embeddings, output head, normalization and draft body stay frozen. Each domain uses 4,096 unique cached examples, a 4,096 response cap, eight sampled blocks per example, 16,000 presentations and 2,000 updates. Two GPUs, microbatch two and accumulation two give batch eight; AdamW uses $10^{-4}$, zero weight decay, clipping one, 100-update warmup/cosine and seed 42. Frozen-body backpropagation is still required.
+\begin{center}\small
+\begin{tabular}{lrrrrr}\toprule
+Domain & Native tok/s & Bank tok/s & Ratio & $\tau$: native/bank & Fit min\\\midrule
+GSM8K &121.85&153.44&1.2593&4.477/5.691&3.83\\
+KiCad &159.37&213.37&1.3389&5.953/7.912&10.51\\
+NanoCoder &139.34&147.55&1.0590&5.042/5.356&4.54\\\bottomrule
+\end{tabular}
+\end{center}
+These standalone rates pool tokens over summed request seconds. Fit time excludes rollout generation, feature extraction and evaluation. The serving engine reuses these exact fits through request-indexed low-rank residual computation, padded from rank 56 to 64. This differs from a standalone folded export and from the newer five-full-map bank.
+
+The pooled control trains one rank-56 update over 12,288 unique examples (4,096/domain), retaining 16,000 presentations/domain, 48,000 total and 6,000 updates. Domain-homogeneous round-robin batches use the corresponding target features, with shared optimizer moments; the schedule advances once per triplet of domain updates. Only its final checkpoint is evaluated. Fitting takes 27.12 minutes on two GPUs. One pooled correction removes draft-bank selection, but target LoRA selection remains.
+\begin{center}\small
+\begin{tabular}{llrrrr}\toprule
+Selection & Repeat & Native tok/s & Separate tok/s & Pooled tok/s & Pooled/native\\\midrule
+Learned &0&1280.52&1691.87&1682.03&1.3136\\
+Learned &1&1285.61&1702.59&1695.52&1.3188\\\bottomrule
+\end{tabular}
+\end{center}
+For explicit ID, the two pooled/native ratios are 1.3123 and 1.3147. Across the two repeats, pooled/separate aggregate throughput is 98.94--99.60\% with explicit selection and 99.42--99.58\% with learned selection. The pooled learned acceptance is 7.6188 versus 7.6798 for separate experts and 5.8560 native, using $1+A/V$. Fresh learned-policy AR rates are 195.45/195.59 tok/s; inherited native and bank timings remain cross-trial comparisons, not new paired hardware repeats. These data do not establish a substantial benefit from separate draft experts on this three-domain mixture.
+
+\subsection{Training-contract and objective controls}
+In the earlier matched rank-56, three-epoch comparison (4,096 examples, eight anchors), uniform CE versus AUF gives Math speed/native 1.2074 versus 1.2490 and acceptance 5.4482 versus 5.6604; KiCad gives 1.2665 versus 1.3227 and 7.5045 versus 7.8209. AUF fits take 3.41/8.93 minutes versus 3.22/10.00 for uniform CE, excluding data preparation. This evidence is specific to rank-56 fusion; the later five-map comparison against positional decay does not preserve a universal AUF ordering.
+
+The custom AUF-plus-post-failure-decay family has only partial saved output at the evidence cutoff and is not a completed comparative result. No number is inferred for missing domains. Hardware extensions and cancelled experiments likewise do not count as zero effects.

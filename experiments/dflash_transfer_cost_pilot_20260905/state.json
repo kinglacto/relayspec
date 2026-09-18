@@ -1,0 +1,34 @@
+{
+  "phase": "complete",
+  "bootstrap_job": "27526",
+  "native_check_job": "27527",
+  "cost_job": "27544",
+  "feature_cost_job": "27548",
+  "naive_runtime": "common/runtime_v3",
+  "dataset_selection": "common/dataset/selection.json",
+  "inference_scale_gate": "validation/inference_scale_gate.json",
+  "verifier_jobs": [
+    "27557",
+    "27559"
+  ],
+  "training_scale_gate": "validation/training_scale_gate.json",
+  "superseded_jobs": [
+    "27558",
+    "27561",
+    "27562",
+    "27563",
+    "27565",
+    "27567"
+  ],
+  "active_jobs": {
+    "data4": "27571",
+    "data8": "27572",
+    "controls": "27573",
+    "fit_eval": "27575"
+  },
+  "resolved_config": "fast128/config.json",
+  "eval_count": 128,
+  "report_job": "27576",
+  "summary": "evaluation/pilot_summary.json",
+  "report": "evaluation/pilot_report.md"
+}

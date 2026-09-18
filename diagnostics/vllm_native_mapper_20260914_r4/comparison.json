@@ -1,0 +1,102 @@
+[
+  {
+    "domain": "math",
+    "profile": "optimized",
+    "complete": true,
+    "prompts": 6,
+    "exact": 2,
+    "differences": [
+      {
+        "group_id": "1dd8f2b1009069f3f3a4fc04f91742a3fd89aa1cad6fb5a6625dbc4ece1b41a5",
+        "first_difference_zero_based": 118,
+        "native_tokens": 511,
+        "mapped_tokens": 451,
+        "native_token": 3460,
+        "mapped_token": 3070
+      },
+      {
+        "group_id": "1e36f7e8724ffc3da1a9999e1e0a7684c22bda3496acb0193ef2df6df8f983d7",
+        "first_difference_zero_based": 42,
+        "native_tokens": 93,
+        "mapped_tokens": 92,
+        "native_token": 1817,
+        "mapped_token": 279
+      },
+      {
+        "group_id": "4b4052802bfb783f728a7869d6847d31b3a0e5faa7daf496781ffc87e424083b",
+        "first_difference_zero_based": 27,
+        "native_tokens": 248,
+        "mapped_tokens": 222,
+        "native_token": 320,
+        "mapped_token": 624
+      },
+      {
+        "group_id": "a3be434bda93c9fca99f515753f37256b85677d569c0039ff3ac76996d687c5f",
+        "first_difference_zero_based": 15,
+        "native_tokens": 155,
+        "mapped_tokens": 231,
+        "native_token": 1260,
+        "mapped_token": 6771
+      }
+    ],
+    "native_mean_tps": 252.12391098363574,
+    "native_seconds": 4.458341778255999,
+    "mapped_mean_tps": 327.6336864167052,
+    "mapped_seconds": 3.5736495908349752,
+    "native_throughput_retention": 1.0,
+    "mapped_throughput_retention": 1.0
+  },
+  {
+    "domain": "math",
+    "profile": "fixed_graph",
+    "complete": true,
+    "prompts": 6,
+    "exact": 3,
+    "differences": [
+      {
+        "group_id": "1dd8f2b1009069f3f3a4fc04f91742a3fd89aa1cad6fb5a6625dbc4ece1b41a5",
+        "first_difference_zero_based": 118,
+        "native_tokens": 502,
+        "mapped_tokens": 451,
+        "native_token": 3460,
+        "mapped_token": 3070
+      },
+      {
+        "group_id": "1e36f7e8724ffc3da1a9999e1e0a7684c22bda3496acb0193ef2df6df8f983d7",
+        "first_difference_zero_based": 0,
+        "native_tokens": 92,
+        "mapped_tokens": 96,
+        "native_token": 6091,
+        "mapped_token": 10061
+      },
+      {
+        "group_id": "a3be434bda93c9fca99f515753f37256b85677d569c0039ff3ac76996d687c5f",
+        "first_difference_zero_based": 15,
+        "native_tokens": 231,
+        "mapped_tokens": 155,
+        "native_token": 6771,
+        "mapped_token": 1260
+      }
+    ],
+    "native_mean_tps": 233.5855875916404,
+    "native_seconds": 4.971879352815449,
+    "mapped_mean_tps": 274.08658873234896,
+    "mapped_seconds": 3.8816574532538652,
+    "native_throughput_retention": 0.9264713794115363,
+    "mapped_throughput_retention": 0.8365641266318029
+  },
+  {
+    "domain": "math",
+    "profile": "invariant_compiled",
+    "complete": true,
+    "prompts": 6,
+    "exact": 6,
+    "differences": [],
+    "native_mean_tps": 122.68439363780753,
+    "native_seconds": 8.485178037546575,
+    "mapped_mean_tps": 146.20902670371683,
+    "mapped_seconds": 7.348134361207485,
+    "native_throughput_retention": 0.4866035639347608,
+    "mapped_throughput_retention": 0.4462576125879772
+  }
+]

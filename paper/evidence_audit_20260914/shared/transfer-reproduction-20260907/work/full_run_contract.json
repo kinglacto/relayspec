@@ -1,0 +1,10 @@
+{
+  "training_examples": 16384,
+  "epochs": 3,
+  "fresh_training_realization": true,
+  "historical_rollout_hash_match": false,
+  "capture": "eager and batch invariant, strict1e-6 sampled/dense check unchanged",
+  "loss_train_export_identical_to_archive": true,
+  "reused_feature_shards_per_model": 4,
+  "reason": "All pinned models/software/dataset/prompts and two-worker queue match; current driver differs. Preserve original data and explicitly reproduce recipe on fresh rollouts; do not claim bitwise historical reproduction."
+}

@@ -1,0 +1,354 @@
+{
+  "model_staging/dflash_qwen3_4b/draft": {
+    "download_metadata": {
+      "modeling_dflash.py": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "ec9f19ffd11e242b0dd9e9469817f21ef31c2b04"
+      },
+      "dflash.py": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "f3cd5d26057e92f4721977cf53195c2d738a6b76"
+      },
+      ".gitattributes": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "aad9294c74eb1ef1fbb18fe10fca9bf37788be74"
+      },
+      "model.safetensors": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4"
+      },
+      "utils.py": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "a05eee433eac10792f8ab6bb75b7d3cf7027ed56"
+      },
+      "config.json": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "89073407b95c2f29693c309b6f00189c99b32b61"
+      },
+      "README.md": {
+        "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+        "upstream_etag": "1101e687394a679450183a1eb851e6fd26ded201"
+      }
+    },
+    "config": {
+      "architectures": [
+        "DFlashDraftModel"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "auto_map": {
+        "AutoModel": "dflash.DFlashDraftModel"
+      },
+      "block_size": 16,
+      "bos_token_id": 151643,
+      "dflash_config": {
+        "mask_token_id": 151669,
+        "target_layer_ids": [
+          1,
+          9,
+          17,
+          25,
+          33
+        ]
+      },
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 2560,
+      "initializer_range": 0.02,
+      "intermediate_size": 9728,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 5,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 5,
+      "num_key_value_heads": 8,
+      "num_target_layers": 36,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": true,
+      "transformers_version": "4.57.3",
+      "use_cache": true,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "config_sha256": "2de97cdf48f429628074d229d024753f1ea02b575732983d6ed2bc882bbd63c8"
+  },
+  "model_staging/dflash_qwen3_4b/target": {
+    "download_metadata": {
+      "LICENSE": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+      },
+      "merges.txt": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "generation_config.json": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+      },
+      "tokenizer.json": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "model-00003-of-00003.safetensors": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1"
+      },
+      ".gitattributes": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      },
+      "tokenizer_config.json": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "417d038a63fa3de29cfde265caedae14d1a58d92"
+      },
+      "config.json": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "e49eccdc32f36da9c09cfa0e737084f9e0105e5e"
+      },
+      "README.md": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "2de5ee7eee214bb55ea33ec7505c5838a7adf7f6"
+      },
+      "model-00001-of-00003.safetensors": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223"
+      },
+      "model.safetensors.index.json": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "95c0a0059df040d75dc6c396b174382cf61d2f91"
+      },
+      "model-00002-of-00003.safetensors": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5"
+      },
+      "vocab.json": {
+        "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+        "upstream_etag": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    },
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 2560,
+      "initializer_range": 0.02,
+      "intermediate_size": 9728,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": true,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.0",
+      "use_cache": true,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "config_sha256": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a"
+  },
+  "model_staging/dflash_qwen3_8b/draft": {
+    "download_metadata": {
+      "modeling_dflash.py": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "ec9f19ffd11e242b0dd9e9469817f21ef31c2b04"
+      },
+      "dflash.py": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "f3cd5d26057e92f4721977cf53195c2d738a6b76"
+      },
+      ".gitattributes": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "aad9294c74eb1ef1fbb18fe10fca9bf37788be74"
+      },
+      "model.safetensors": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080"
+      },
+      "utils.py": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "a05eee433eac10792f8ab6bb75b7d3cf7027ed56"
+      },
+      "config.json": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "15e54c3c5f3f81c90c2a6954cb0858400bb11e61"
+      },
+      "README.md": {
+        "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+        "upstream_etag": "fe6e9a0f5e6fb85e66f75d01183f7de81a0f70c2"
+      }
+    },
+    "config": {
+      "architectures": [
+        "DFlashDraftModel"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "auto_map": {
+        "AutoModel": "dflash.DFlashDraftModel"
+      },
+      "block_size": 16,
+      "bos_token_id": 151643,
+      "dflash_config": {
+        "mask_token_id": 151669,
+        "target_layer_ids": [
+          1,
+          9,
+          17,
+          25,
+          33
+        ]
+      },
+      "dtype": "bfloat16",
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "layer_types": [
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention",
+        "full_attention"
+      ],
+      "max_position_embeddings": 40960,
+      "max_window_layers": 5,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 5,
+      "num_key_value_heads": 8,
+      "num_target_layers": 36,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "transformers_version": "4.57.3",
+      "use_cache": true,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "config_sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+  },
+  "model_staging/dflash_qwen3_8b/target": {
+    "download_metadata": {
+      "LICENSE": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "6634c8cc3133b3848ec74b9f275acaaa1ea618ab"
+      },
+      "merges.txt": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "generation_config.json": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "20a8a9156fc8c3f25295ca067f61fdf120d517c5"
+      },
+      "tokenizer.json": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      "model-00005-of-00005.safetensors": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+      },
+      ".gitattributes": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "52373fe24473b1aa44333d318f578ae6bf04b49b"
+      },
+      "model-00003-of-00005.safetensors": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836"
+      },
+      "tokenizer_config.json": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "417d038a63fa3de29cfde265caedae14d1a58d92"
+      },
+      "config.json": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "d46195ac87f837ad233d02b2f80f148bf7c005e0"
+      },
+      "README.md": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "ecc3ebd0849aa08d9484bd911dddfd5261b10d30"
+      },
+      "model-00004-of-00005.safetensors": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a"
+      },
+      "model.safetensors.index.json": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "2b85c00f1b118961cd7a477e2bba0fe197a4ce1a"
+      },
+      "model-00001-of-00005.safetensors": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f"
+      },
+      "model-00002-of-00005.safetensors": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282"
+      },
+      "vocab.json": {
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "upstream_etag": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    },
+    "config": {
+      "architectures": [
+        "Qwen3ForCausalLM"
+      ],
+      "attention_bias": false,
+      "attention_dropout": 0.0,
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "head_dim": 128,
+      "hidden_act": "silu",
+      "hidden_size": 4096,
+      "initializer_range": 0.02,
+      "intermediate_size": 12288,
+      "max_position_embeddings": 40960,
+      "max_window_layers": 36,
+      "model_type": "qwen3",
+      "num_attention_heads": 32,
+      "num_hidden_layers": 36,
+      "num_key_value_heads": 8,
+      "rms_norm_eps": 1e-06,
+      "rope_scaling": null,
+      "rope_theta": 1000000,
+      "sliding_window": null,
+      "tie_word_embeddings": false,
+      "torch_dtype": "bfloat16",
+      "transformers_version": "4.51.0",
+      "use_cache": true,
+      "use_sliding_window": false,
+      "vocab_size": 151936
+    },
+    "config_sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30"
+  }
+}

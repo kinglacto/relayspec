@@ -1,0 +1,63 @@
+{
+  "repo": "Kodep/qwen3-4b-effect-codegen-v2",
+  "sha": "2478278b779665148c3830a26c15472ada16f47d",
+  "files": [
+    ".gitattributes",
+    "README.md",
+    "adapter_config.json",
+    "adapter_model.safetensors"
+  ],
+  "adapter_config.json": {
+    "alora_invocation_tokens": null,
+    "alpha_pattern": {},
+    "arrow_config": null,
+    "auto_mapping": {
+      "base_model_class": "Qwen3ForCausalLM",
+      "parent_library": "transformers.models.qwen3.modeling_qwen3",
+      "unsloth_fixed": true
+    },
+    "base_model_name_or_path": "unsloth/Qwen3-4B",
+    "bias": "none",
+    "corda_config": null,
+    "ensure_weight_tying": false,
+    "eva_config": null,
+    "exclude_modules": null,
+    "fan_in_fan_out": false,
+    "inference_mode": true,
+    "init_lora_weights": true,
+    "layer_replication": null,
+    "layers_pattern": null,
+    "layers_to_transform": null,
+    "loftq_config": {},
+    "lora_alpha": 64,
+    "lora_bias": false,
+    "lora_dropout": 0,
+    "lora_ga_config": null,
+    "megatron_config": null,
+    "megatron_core": "megatron.core",
+    "modules_to_save": null,
+    "peft_type": "LORA",
+    "peft_version": "0.19.1",
+    "qalora_group_size": 16,
+    "r": 64,
+    "rank_pattern": {},
+    "revision": null,
+    "target_modules": [
+      "v_proj",
+      "gate_proj",
+      "o_proj",
+      "up_proj",
+      "k_proj",
+      "down_proj",
+      "q_proj"
+    ],
+    "target_parameters": null,
+    "task_type": "CAUSAL_LM",
+    "trainable_token_indices": null,
+    "use_bdlora": null,
+    "use_dora": false,
+    "use_qalora": false,
+    "use_rslora": false
+  },
+  "README.md": "---\nbase_model: unsloth/Qwen3-4B\ntags:\n- effect\n- typescript\n- reinforcement-learning\n- grpo\n- fine-tuning\n- qwen\n- unsloth\n- lora\n- text-generation-inference\n- transformers\n- trl\nlicense: apache-2.0\nlanguage:\n- en\npipeline_tag: text-generation\n---\n\n# Qwen3-4B Effect TypeScript Code Generation (v2)\n\nFine-tuned Qwen3-4B model specialized in generating high-quality **Effect-style TypeScript code** using a two-stage training pipeline: Supervised Fine-Tuning (SFT) + Group Relative Policy Optimization (GRPO).\n\n## Model Overview\n\n**Qwen3-4B Effect Codegen v2** has the following features:\n\n- **Base Model**: Qwen3-4B (Qwen3ForCausalLM)\n- **Number of Layers**: 36\n- **Hidden Size**: 2560\n- **Number of Attention Heads**: 32 (Q), 8 (KV)\n- **Vocabulary Size**: 151936\n- **Max Position Embeddings**: 40960\n- **LoRA Rank**: 64\n- **Trainable Parameters**: 132M (3.18% of base model)\n- **Precision**: float16\n- **License**: Apache 2.0\n\n## Training Details\n\n### Training Data\n- **428** TypeScript code samples extracted from:\n  - `effect-smol` \u2014 185 samples\n  - `effect` \u2014 208 samples\n  - `opencode` \u2014 28 samples\n  - `effect-examples` \u2014 7 samples\n- Sources: Real Effect.js library code, OpenCode LLM integrations, and Effect examples\n\n### Training Pipeline (Two-Stage)\n\n**Stage 1: Supervised Fine-Tuning (SFT)**\n- Duration: ~7.5 minutes on RTX 4090\n- Learning rate: 2e-5\n- Epochs: 2\n- Final loss: 0.834\n- Teaches code format and structure\n\n**Stage 2: Group Relative Policy Optimization (GRPO)**\n- Duration: ~63 minutes on RTX 4090\n- Learning rate: 2e-6\n- Batch size: 4\n- Final reward: 0.9775 \u00b1 0.2134\n- Reward improvement: +0.2012 (+26% relative increase)\n- KL divergence: 0.19 (healthy - policy learning without catastrophic forgetting)\n\n### Reward Function (GRPO)\n| Component | Reward |\n|-----------|--------|\n| `<CODE>` tags | +1.0 |\n| Effect imports | +0.5 |\n| Schema usage | +0.3 |\n| Exports | +0.2 |\n| Length 200-1000 chars | +0.5 |\n| Length <100 chars | -0.5 |\n\n### Hyperparameters\n| Parameter | Value |\n|-----------|-------|\n| Base model | Qwen3-4B |\n| LoRA rank | 64 |\n| Max sequence | 4096 |\n| SFT learning rate | 2e-5 |\n| GRPO learning rate | 2e-6 |\n| SFT epochs | 2 |\n| GRPO epochs | 1 |\n| Optimizer | adamw_8bit |\n| Gradient accumulation | 4x |\n\n### Hardware\n- **GPU**: NVIDIA GeForce RTX 4090 (24GB VRAM)\n- **CUDA**: 13.0\n- **PyTorch**: 2.10.0+cu130\n- **Unsloth**: 2026.5.8\n\n## How to Use\n\n### With Unsloth (recommended for faster inference)\n\n```python\nfrom unsloth import FastLanguageModel\n\nmodel, tokenizer = FastLanguageModel.from_pretrained(\n    model_name=\"Kodep/qwen3-4b-effect-codegen-v2\",\n    max_seq_length=4096,\n    load_in_4bit=True,\n)\n\nmessages = [\n    {\"role\": \"system\", \"content\": \"You are an expert TypeScript developer specializing in the Effect framework.\"},\n    {\"role\": \"user\", \"content\": \"Generate an Effect service pattern for a user repository\"},\n]\n\ntext = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)\ninputs = tokenizer(text, return_tensors=\"pt\").to(model.device)\noutput = model.generate(**inputs, max_new_tokens=512, temperature=0.7)\nprint(tokenizer.decode(output[0], skip_special_tokens=True))\n```\n\n### With Transformers\n\n```python\nfrom transformers import AutoTokenizer, AutoModelForCausalLM\nimport torch\n\ntokenizer = AutoTokenizer.from_pretrained(\"Kodep/qwen3-4b-effect-codegen-v2\")\nmodel = AutoModelForCausalLM.from_pretrained(\n    \"Kodep/qwen3-4b-effect-codegen-v2\",\n    torch_dtype=torch.float16,\n    device_map=\"auto\",\n)\n\nmessages = [\n    {\"role\": \"system\", \"content\": \"You are an expert TypeScript developer specializing in the Effect framework.\"},\n    {\"role\": \"user\", \"content\": \"Generate an Effect service pattern for a user repository\"},\n]\n\ntext = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)\ninputs = tokenizer(text, return_tensors=\"pt\").to(model.device)\n\noutput = model.generate(**inputs, max_new_tokens=1024, temperature=0.7)\nprint(tokenizer.decode(output[0], skip_special_tokens=True))\n```\n\n## What Makes This Model Unique\n\nThis is the first model fine-tuned specifically for **Effect TypeScript code generation**. Unlike general-purpose code models, it learns:\n\n- Effect imports and core patterns (`Effect.succeed`, `Effect.flatMap`, `Effect.gen`, etc.)\n- Effect Schema definitions (`Schema`, `decodeSync`, `make`, etc.)\n- Effect service patterns (`Layer`, `Context`, `provide`, etc.)\n- Proper TypeScript exports and types\n- Functional programming patterns in TypeScript\n\n## Evaluation\n\n### Training Metrics\n| Metric | Value |\n|--------|-------|\n| SFT Final Loss | 0.834 |\n| GRPO Final Reward | 0.9775 \u00b1 0.2134 |\n| GRPO Reward Improvement | +0.2012 (+26%) |\n| KL Divergence | 0.19 |\n| Gradient Norm | 0.282 |\n\n### Limitations\n- Fine-tuned on a small dataset (428 samples) \u2014 may not cover all Effect patterns\n- May generate syntactically valid but logically incorrect code\n- Not suitable for production use without evaluation\n- Training focused on code format and Effect patterns, not correctness verification\n- Does not aim to compete with general-purpose models on math, reasoning, or multi-modal tasks\n\n## Related Resources\n\n- [Effect TypeScript Library](https://effect.website/)\n- [GRPO Paper](https://arxiv.org/abs/2402.03300)\n- [Unsloth](https://github.com/unslothai/unsloth)\n- [Training Repository](https://github.com/belarusian/training)\n- [Model Card v1](https://huggingface.co/Kodep/qwen3-4b-effect-codegen)\n\n## Citation\n\n```bibtex\n@misc{qwen3-4b-effect-codegen-v2,\n  author = {Kodep},\n  title = {Qwen3-4B Effect TypeScript Code Generation (v2)},\n  year = {2026},\n  url = {https://huggingface.co/Kodep/qwen3-4b-effect-codegen-v2}\n}\n```\n\n## License\n\nReleased under the Apache 2.0 license.\n"
+}

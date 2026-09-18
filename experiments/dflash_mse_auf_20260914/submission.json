@@ -1,0 +1,43 @@
+{
+  "job_id": "34021",
+  "node": "node08",
+  "gpus": 2,
+  "maximum_hours": 7,
+  "fits": 14,
+  "additional_fits_waiting_seen_definition": 0,
+  "evaluation": {
+    "job": "34024",
+    "node": "node09",
+    "gpus": 4,
+    "maximum_hours": 10,
+    "controller_pid": 2516952,
+    "control_root": "/home/yashas.kotre/spec_decode/mse_auf_control"
+  },
+  "parent_checkpoint": "MSE epoch 3",
+  "AUF_evaluated_epochs": [
+    1,
+    2,
+    3
+  ],
+  "prefix_overlap_job": {
+    "job": "34026",
+    "node": "node08",
+    "gpus": 2,
+    "maximum_hours": 2,
+    "dependency": "afterok:34021",
+    "fits": 2,
+    "definition": "first8192 unique rows;4096 overlap with MSE parent and4096new"
+  },
+  "extra_evaluation": {
+    "job": "34029",
+    "node": "node08",
+    "gpus": 1,
+    "maximum_hours": 7,
+    "controller_pid": 2551557,
+    "control_root": "/home/yashas.kotre/spec_decode/mse_auf_control_node08",
+    "fits": [
+      "T1_mse100_n4096_e3_lr0.001_auf_unseen_n4096",
+      "T1_mse100_n8192_e3_lr0.001_auf_unseen_n4096"
+    ]
+  }
+}

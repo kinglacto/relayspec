@@ -1,0 +1,4 @@
+#!/bin/bash
+set -euo pipefail
+cd "${SPEC_DECODE_ROOT:?set project root}"
+python3 experiments/dflash_phase2_20260913/run.py --job T3_fivew_mse_n4096_a32_gsm

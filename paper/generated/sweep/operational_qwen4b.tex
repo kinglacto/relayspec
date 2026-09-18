@@ -1,0 +1,38 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrlrrrrrr}
+\caption{Serving operational metrics. TTFT/TPOT in milliseconds; memory is allocator reserved GiB, not peak model size. Fitting costs are in the preceding table.}\\
+\toprule
+Routing & Clients & Method & Aggregate TPS & Latency s & TTFT ms & TPOT ms & GiB & Eval min \\ \midrule
+\endfirsthead
+\toprule
+Routing & Clients & Method & Aggregate TPS & Latency s & TTFT ms & TPOT ms & GiB & Eval min \\ \midrule
+\endhead
+learned & 12 & AR & 503.17 & 40.891 & 105.59 & 22.60 & 34.82 & 22.73 \\
+learned & 12 & EAGLE-3 & 960.25 & 21.283 & 106.04 & 12.47 & 34.67 & 12.02 \\
+learned & 12 & Five W & 3195.90 & 6.304 & 113.98 & 5.22 & 34.56 & 3.52 \\
+learned & 12 & DFlash & 1824.21 & 11.035 & 113.70 & 7.18 & 34.90 & 6.22 \\
+oracle & 1 & AR & 63.93 & 28.182 & 86.01 & 15.20 & 34.75 & 180.36 \\
+oracle & 1 & EAGLE-3 & 136.27 & 13.087 & 43.37 & 7.26 & 34.57 & 83.76 \\
+oracle & 1 & Five W & 516.24 & 3.444 & 43.11 & 2.69 & 33.62 & 22.04 \\
+oracle & 1 & DFlash & 291.61 & 6.033 & 45.64 & 3.69 & 33.63 & 38.61 \\
+oracle & 4 & AR & 226.28 & 30.938 & 91.67 & 17.73 & 34.75 & 50.12 \\
+oracle & 4 & EAGLE-3 & 484.34 & 14.628 & 70.35 & 8.81 & 34.57 & 23.53 \\
+oracle & 4 & Five W & 1572.09 & 4.485 & 79.12 & 3.75 & 33.68 & 7.25 \\
+oracle & 4 & DFlash & 889.11 & 7.993 & 81.14 & 5.17 & 33.75 & 12.83 \\
+oracle & 8 & AR & 390.70 & 35.621 & 99.12 & 19.94 & 34.78 & 29.24 \\
+oracle & 8 & EAGLE-3 & 775.09 & 17.985 & 82.96 & 10.61 & 34.60 & 14.80 \\
+oracle & 8 & Five W & 2689.53 & 5.207 & 92.57 & 4.29 & 33.82 & 4.26 \\
+oracle & 8 & DFlash & 1534.73 & 9.169 & 93.94 & 5.83 & 33.91 & 7.56 \\
+oracle & 12 & AR & 491.38 & 40.834 & 106.94 & 22.58 & 34.82 & 23.28 \\
+oracle & 12 & EAGLE-3 & 967.81 & 21.240 & 105.65 & 12.52 & 34.67 & 11.87 \\
+oracle & 12 & Five W & 3227.26 & 6.352 & 112.39 & 5.27 & 34.56 & 3.54 \\
+oracle & 12 & DFlash & 1842.77 & 11.472 & 115.31 & 7.26 & 34.82 & 6.37 \\
+oracle & 16 & AR & 595.46 & 44.556 & 112.48 & 24.30 & 34.82 & 19.12 \\
+oracle & 16 & EAGLE-3 & 1150.17 & 22.824 & 103.53 & 13.41 & 34.72 & 9.79 \\
+oracle & 16 & Five W & 3693.09 & 7.430 & 129.22 & 6.03 & 34.26 & 3.11 \\
+oracle & 16 & DFlash & 2097.75 & 12.880 & 128.68 & 8.05 & 34.10 & 5.54 \\
+oracle & 32 & AR & 827.73 & 60.910 & 140.80 & 32.77 & 34.90 & 13.74 \\
+oracle & 32 & EAGLE-3 & 1639.70 & 30.780 & 151.20 & 17.38 & 34.89 & 7.00 \\
+oracle & 32 & Five W & 4323.96 & 12.221 & 212.98 & 9.94 & 34.76 & 2.69 \\
+oracle & 32 & DFlash & 2439.74 & 20.736 & 210.31 & 13.47 & 34.58 & 4.67 \\
+\bottomrule\end{longtable}\endgroup

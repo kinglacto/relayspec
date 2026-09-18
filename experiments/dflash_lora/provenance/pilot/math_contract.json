@@ -1,0 +1,66 @@
+{
+  "dataset": "openai/gsm8k",
+  "revision": "740312add88f781978c0658806c59bc2815b9866",
+  "author_code_revision": "816390766c9251cb0e8a1699b145ec56dd83bf67",
+  "prompt": "Solve the math problem. Show brief reasoning, then end with '#### <answer>'.\n\nProblem: {q}\nSolution:",
+  "train_count": 4096,
+  "eval_count": 128,
+  "train_split": "train",
+  "eval_split": "test",
+  "selection": "Python Random(42), unique stripped-question SHA256, disjoint train/test",
+  "train_response_cap": 4096,
+  "eval_response_cap": 2048,
+  "thinking": false,
+  "epochs": 3,
+  "checkpoint": "final",
+  "feature_sampling": 0.25,
+  "mapper": "five added linear 2560-to-2560 context maps; frozen drafter embeddings/head; identity initialization",
+  "deviations": [
+    "BF16 vLLM deployment instead of author Unsloth 4-bit",
+    "thinking explicitly disabled",
+    "response caps 4096 train /2048 eval instead of author512",
+    "128 evaluation examples; deterministic Python shuffle instead of datasets shuffle"
+  ],
+  "files": [
+    {
+      "url": "https://raw.githubusercontent.com/notwitcheer/llm-bench-rig/816390766c9251cb0e8a1699b145ec56dd83bf67/scripts/train/gsm8k_grpo.py",
+      "file": "setup/math_upstream/gsm8k_grpo.py",
+      "sha256": "d440e00546678bc6533d071be5647670643f6c54ade35293dd678b33f15ade88"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notwitcheer/llm-bench-rig/816390766c9251cb0e8a1699b145ec56dd83bf67/scripts/train/eval_gsm8k.py",
+      "file": "setup/math_upstream/eval_gsm8k.py",
+      "sha256": "9e6b3fae46b9af4c6ab2a97bf04eae09db585c2f0aa3adaabebc756ec90b72da"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notwitcheer/llm-bench-rig/816390766c9251cb0e8a1699b145ec56dd83bf67/scripts/train/gsm8k_extract.py",
+      "file": "setup/math_upstream/gsm8k_extract.py",
+      "sha256": "c623d2a6d9def1fc03c8fe931934fe9aada63c0ccc04fac5c882e5ca29f62886"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notwitcheer/llm-bench-rig/816390766c9251cb0e8a1699b145ec56dd83bf67/scripts/train/grpo_rewards.py",
+      "file": "setup/math_upstream/grpo_rewards.py",
+      "sha256": "7db2b9c06ea26e3e823fc8ad39c9bf73d69013631c908968d6fb6f5b1b212106"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notwitcheer/llm-bench-rig/816390766c9251cb0e8a1699b145ec56dd83bf67/tests/test_gsm8k_extract.py",
+      "file": "setup/math_upstream/test_gsm8k_extract.py",
+      "sha256": "99e0a125ece6e44bbc409111f1363905a9ef2810b0e605ca1922dbd47866b7d1"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/notwitcheer/llm-bench-rig/816390766c9251cb0e8a1699b145ec56dd83bf67/tests/test_grpo_rewards.py",
+      "file": "setup/math_upstream/test_grpo_rewards.py",
+      "sha256": "709ce9a3bca0a6a6fcb541077c8d3e87e04dcf5fa79e4ffd63a4b1096649eadb"
+    },
+    {
+      "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/train-00000-of-00001.parquet",
+      "file": "setup/gsm8k/train.parquet",
+      "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+    },
+    {
+      "url": "https://huggingface.co/datasets/openai/gsm8k/resolve/740312add88f781978c0658806c59bc2815b9866/main/test-00000-of-00001.parquet",
+      "file": "setup/gsm8k/test.parquet",
+      "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+    }
+  ]
+}

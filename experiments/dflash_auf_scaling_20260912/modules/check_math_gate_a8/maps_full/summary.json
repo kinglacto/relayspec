@@ -1,0 +1,46 @@
+{
+  "trainable_parameters": 32768000,
+  "optimizer_steps": 2,
+  "training_seconds": 1.2010365249589086,
+  "training_gpu_hours": 0.0006672425138660603,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "maps_full",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.6810358166694641,
+      "microbatches": 8,
+      "seconds": 1.1983634778298438
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3178736640,
+  "lr": 0.0001,
+  "bias_lr": 0.01,
+  "initialization": "base draft, zero bias, PEFT random A zero B; seed42",
+  "processed_examples": 16,
+  "total_schedule_steps": 2,
+  "objective": "accept-until-fail, first failure included, detached prefix weights",
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "launch.py": "57e516f0e49c816f0452823560de2d6dcab420d01e1afdb74ff28733033ef0fa",
+    "queue_remaining.py": "59385cadc8b383aa9935c4268f12149c2fc8d87d093ea8c18a4850a559d03767",
+    "common.py": "7ab8b573c70006aa126e5b4e792fddd529ed1c54527301ce5765d1c8b6c35a09",
+    "runtime.py": "a920d9aaea3eed4ea9dfc53b2a5421b9be3026781cbd487f12311fd7d7b34e5b",
+    "collect.py": "97090c22855cd1b338dd5e143769caea9e31e80b729025b0bb655143aea96aa7",
+    "audit_manifests.py": "6514687c933164cfd8665845cc92ac55df37493efd18616ce8de8bff5c1b8918",
+    "eval_pair.py": "f77b9e2b66ad7276fb10c7479ebbf350652e9795caa308f38962cd7174c9d077",
+    "controller.py": "e06172329d556d1a4610ce2e6270d4b14611d432781b9be716a4e26ae8b34214",
+    "control.py": "be240378f9c3127578e72c80a7096887e646c9c5fecc92b1ab3ea7a3c31b5269",
+    "train.py": "f62db34b542d650cf69fe35b8ce807db736544bc405deca87f66a9ed859fab41",
+    "objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "evaluate.py": "694501c8b7ffbd440936d68685ec3cfdaf4a0d47e5a396f1417dbad97b508570",
+    "prepare.py": "97dfaf12912789c3aaf7958c9c90af186e468f791d0f5fe2d9d1ebfc406f834c",
+    "model.py": "bed43ccf570804b5643eb1b9ace69a9368b638d93a3e541aa8099e221e8f0111",
+    "queue_grid.py": "3f98a3c473b1a4a4ff96b71c68434e1b55c2c0ec35d1e69b309b7d372532945a",
+    "validate.py": "be50e698cb11c0bf78e324e4a5105b8fc1adc3c6b0089a832c9e008d4e120532"
+  }
+}

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "T1_selected_serving_ar_c1_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c4_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c8_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c16_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_ar_c32_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "ar",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c1_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c4_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c8_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c16_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_native_c32_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "native",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c1_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c4_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c8_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c16_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_mapped_c32_preflight",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "mapped",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node08/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c1_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "1",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c4_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "4",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c8_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "8",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c16_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "16",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  },
+  {
+    "id": "T1_selected_serving_eagle3_c32_preflight",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_mse100_20260914/serve_selected.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--method",
+      "eagle3",
+      "--clients",
+      "32",
+      "--preflight"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected_serving_export.json"
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "domains": [
+    "math",
+    "kicad",
+    "rust",
+    "cs"
+  ],
+  "heldout_examples_per_domain": 32,
+  "selection": "32 uniformly spaced ranks in response-length-sorted existing128 evaluation outputs; ties by group_id",
+  "response_token_cap_for_features": 4096,
+  "no_new_decode": true,
+  "factor_sources": [
+    {
+      "path": "/home/yashas/spec_decode/experiments/dflash_moe_deployment_20260909/setup/math_r56.pt",
+      "sha256": "f35cc0be33af1618fedcce0d8b05ae2d8c635d377157c6911a7b035a37ba9233"
+    },
+    {
+      "path": "/home/yashas/spec_decode/experiments/dflash_kicad_mapping_20260908/modules/full/fusion_r56/final.pt",
+      "sha256": "ecd95d6dfd861467bf14947581fb5e02d87626650a399ac04505a1eec20b2ef5"
+    },
+    {
+      "path": "/home/yashas/spec_decode/experiments/dflash_coding_lora_20260908/modules/full/fusion_r56/final.pt",
+      "sha256": "523da7037bbc861083f99507149f9909fd38e265ebbdd93db2231cabe3543f7a"
+    },
+    {
+      "path": "/home/yashas/spec_decode/experiments/dflash_cs_awq_20260909/modules/full/fusion_r56/final.pt",
+      "sha256": "2762049b1591f49080c8a6435244b15584dd6e9ffdfe1bcb209b7821d584bf54"
+    }
+  ],
+  "upstream_specforge_revision": "953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef"
+}

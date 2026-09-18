@@ -1,0 +1,9 @@
+# One joint full-W mapper: AUF and decaying CE
+
+User-confirmed architecture: concatenate five2560-dimensional target context vectors into h∈R^12800. Learn one full W∈R^(12800×12800), initialized to identity, before the frozen native fusion F∈R^(2560×12800). Output FWh. All off-diagonal blocks may mix the five context sources. 163,840,000 trainable parameters. This is neither a shared2560×2560 map nor a residual added directly to fusion.
+
+For efficient training, compute the effective matrix FW and apply it to h, retaining autograd through W. This avoids an additional12800-dimensional per-token activation. During export fold FW into the normal BF16 fc.weight; no additional inference layer. W itself is stored in FP32 trainable checkpoints. This reparameterizes the fusion map but has a different optimizer geometry and parameter count from direct fusion training.
+
+Six fits: three active target LoRA domains × AUF / upstream DFlash positional decaying CE gamma7. Same existing4096 examples,4096 response-token cap,32 sampled anchors,one epoch,512 updates,two GPUs,batch2/GPU,accumulation2,AdamW1e-4,warmup5%/cosine,seed42 as the original18. Reuse staged features via symlinks; no duplication/generation/extraction. Loss implementations and upstream pin follow ../dflash_decay32_20260912/README.md. AUF uses the unchanged existing detached strict-prefix CE implementation from ../dflash_auf32_20260912/objectives.py. Known anchor/padding are masked; first greedy failure remains supervised.
+
+Two-update checks are separate from full fits. Reuse native/AR Transformers baselines. Same128 held-out prompts,greedy/nonthinking,BF16/defaultSDPA,domain caps2048/8192/2048. Each fit gets four single-GPU evaluation shards. Mean per-rollout TPS is the primary metric; report speedup percentages,acceptance,parameter count and training time. No output-agreement or output-length validity checks.

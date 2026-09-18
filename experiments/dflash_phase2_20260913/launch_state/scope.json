@@ -1,0 +1,4455 @@
+{
+  "jobs": [
+    {
+      "id": "T1_capture",
+      "stage": "capture",
+      "pair": "T1",
+      "examples": 4096,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "capture"
+    },
+    {
+      "id": "T2_capture",
+      "stage": "capture",
+      "pair": "T2",
+      "examples": 4096,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "capture"
+    },
+    {
+      "id": "T3_capture",
+      "stage": "capture",
+      "pair": "T3",
+      "examples": 4096,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "capture"
+    },
+    {
+      "id": "T1_capture_scaling",
+      "stage": "capture",
+      "pair": "T1",
+      "examples": 16384,
+      "gpus": 1,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "capture",
+      "section": "P3"
+    },
+    {
+      "id": "T1_fivew_mse_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_mse_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_mse_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_mse_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_mse_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_mse_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_mse_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_mse_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_mse_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_decay7_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_decay7_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_decay7_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_decay7_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_body128_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_auf_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_auf_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_auf_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_auf_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_body128_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_decay7_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_decay7_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_body128_decay7_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_body128_decay7_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T1_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_mse_n4096_a32",
+      "stage": "train",
+      "pair": "T2",
+      "gpus": 2,
+      "dependencies": [
+        "T2_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T2_fivew_mse_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_mse_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_mse_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_mse_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_mse_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_mse_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_mse_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_mse_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T2",
+      "gpus": 2,
+      "dependencies": [
+        "T2_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T2_fivew_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_auf_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_auf_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_auf_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_auf_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T2",
+      "gpus": 2,
+      "dependencies": [
+        "T2_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T2_fivew_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_decay7_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_decay7_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_fivew_decay7_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_fivew_decay7_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T2_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T2",
+      "gpus": 2,
+      "dependencies": [
+        "T2_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T2_body128_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_auf_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_auf_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_auf_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_auf_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T2",
+      "gpus": 2,
+      "dependencies": [
+        "T2_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T2_body128_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_decay7_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_decay7_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T2_body128_decay7_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "cell": "T2_body128_decay7_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T2_body128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_mse_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_fivew_mse_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_mse_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_mse_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_mse_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_mse_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_mse_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_mse_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_mse_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_mse_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_fivew_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_auf_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_auf_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_fivew_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_decay7_n4096_a32_gsm",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_decay7_n4096_a32",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fivew_decay7_n4096_a32_chat",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_decay7_n4096_a32",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fusion_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fusion_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fusion_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fusion_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fusion_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fusion_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fusion_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fusion_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fusion_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fusion_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fusion_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fusion_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fusion_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fusion_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba28_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_ba28_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba28_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba28_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba28_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba28_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba28_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba28_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_ba28_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba28_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba28_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba28_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba28_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba28_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba56_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_ba56_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba56_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba56_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba56_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba56_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba56_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba56_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_ba56_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba56_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba56_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba56_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba56_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba56_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba128_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_ba128_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba128_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba128_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba128_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba128_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_ba128_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba128_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ba128_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_ba128_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_ba128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_joint_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_joint_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_joint_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_joint_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_joint_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_joint_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_joint_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_joint_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_joint_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_joint_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_joint_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_joint_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_joint_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_joint_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fusion_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_fusion_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fusion_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fusion_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fusion_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fusion_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fusion_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fusion_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_fusion_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fusion_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fusion_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_fusion_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fusion_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fusion_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba28_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_ba28_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba28_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba28_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba28_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba28_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba28_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba28_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_ba28_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba28_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba28_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba28_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba28_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba28_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba56_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_ba56_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba56_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba56_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba56_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba56_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba56_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba56_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_ba56_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba56_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba56_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba56_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba56_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba56_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba128_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_ba128_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba128_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba128_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba128_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba128_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba128_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_ba128_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba128_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ba128_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_ba128_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_ba128_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_joint_auf_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_joint_auf_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_joint_auf_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_joint_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_joint_auf_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_joint_auf_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_joint_auf_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_joint_decay7_n4096_a32",
+      "stage": "train",
+      "pair": "T3",
+      "gpus": 2,
+      "dependencies": [
+        "T3_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T3_joint_decay7_n4096_a32_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_joint_decay7_n4096_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_joint_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T3_joint_decay7_n4096_a32_code",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_joint_decay7_n4096_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T3_joint_decay7_n4096_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a8",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a8_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a8",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a8"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a8_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a8",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a8"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a24",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a24_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a24",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a24"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a24_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a24",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a24"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a64",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a64_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a64",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a64"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a64_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a64",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a64"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a128",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a128_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a128",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a128"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a128_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a128",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a128"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n8192_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture_scaling"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n8192_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n8192_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n8192_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n8192_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n8192_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n8192_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n12288_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture_scaling"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n12288_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n12288_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n12288_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n12288_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n12288_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n12288_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n16384_a32",
+      "stage": "train",
+      "pair": "T1",
+      "gpus": 2,
+      "dependencies": [
+        "T1_capture_scaling"
+      ],
+      "release": "train"
+    },
+    {
+      "id": "T1_fivew_auf_n16384_a32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n16384_a32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n16384_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_fivew_auf_n16384_a32_code",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n16384_a32",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n16384_a32"
+      ],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ar_math",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "ar",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ar_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "ar",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ar_code",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "ar",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_ar_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "ar",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_native_math",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "native",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_native_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "native",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_native_code",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "native",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_native_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "native",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_initial_math",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "initial",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_initial_gsm",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "initial",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_initial_code",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "initial",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_initial_chat",
+      "stage": "eval",
+      "pair": "T1",
+      "method": "initial",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_ar_math",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "ar",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_ar_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "ar",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_ar_code",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "ar",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_ar_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "ar",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_native_math",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "native",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_native_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "native",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_native_code",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "native",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_native_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "native",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_initial_math",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "initial",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_initial_gsm",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "initial",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_initial_code",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "initial",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T2_initial_chat",
+      "stage": "eval",
+      "pair": "T2",
+      "method": "initial",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ar_math",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "ar",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ar_gsm",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "ar",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ar_code",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "ar",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_ar_chat",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "ar",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_initial_math",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "initial",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_initial_gsm",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "initial",
+      "task": "gsm",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_initial_code",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "initial",
+      "task": "code",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T3_initial_chat",
+      "stage": "eval",
+      "pair": "T3",
+      "method": "initial",
+      "task": "chat",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eval"
+    },
+    {
+      "id": "T1_geometry",
+      "stage": "geometry",
+      "pair": "T1",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_mse_n4096_a32",
+        "T1_fivew_auf_n4096_a32",
+        "T1_fivew_decay7_n4096_a32"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_hook_control",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "hook_control",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_hook_control_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "hook_control",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_hook_control"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta1",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta1",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta1_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta1",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_delta1"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta2",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta2",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta2_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta2",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_delta2"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta32",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta32",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta32_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta32",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_delta32"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta128",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta128",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_delta128_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "delta128",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_delta128"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_radial",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "radial",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_radial_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "radial",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_radial"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_perpendicular",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "perpendicular",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_perpendicular_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "perpendicular",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_perpendicular"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_fusion_remove",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "fusion_remove",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_fusion_remove_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "fusion_remove",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_fusion_remove"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_random_remove",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "random_remove",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_random_remove_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "random_remove",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_random_remove"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore0",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore0",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore0_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore0",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_restore0"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore1",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore1",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore1_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore1",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_restore1"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore2",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore2",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore2_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore2",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_restore2"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore3",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore3",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore3_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore3",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_restore3"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore4",
+      "stage": "probe",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore4",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32",
+        "T1_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_probe_restore4_math",
+      "stage": "eval",
+      "pair": "T1",
+      "cell": "T1_fivew_auf_n4096_a32",
+      "probe": "restore4",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T1_probe_restore4"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_geometry",
+      "stage": "geometry",
+      "pair": "T3",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_mse_n4096_a32",
+        "T3_fivew_auf_n4096_a32",
+        "T3_fivew_decay7_n4096_a32"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_hook_control",
+      "stage": "probe",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "hook_control",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32",
+        "T3_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_hook_control_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "hook_control",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_probe_hook_control"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_delta128",
+      "stage": "probe",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "delta128",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32",
+        "T3_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_delta128_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "delta128",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_probe_delta128"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_radial",
+      "stage": "probe",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "radial",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32",
+        "T3_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_radial_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "radial",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_probe_radial"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_perpendicular",
+      "stage": "probe",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "perpendicular",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_auf_n4096_a32",
+        "T3_geometry"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T3_probe_perpendicular_math",
+      "stage": "eval",
+      "pair": "T3",
+      "cell": "T3_fivew_auf_n4096_a32",
+      "probe": "perpendicular",
+      "task": "math",
+      "gpus": 1,
+      "dependencies": [
+        "T3_probe_perpendicular"
+      ],
+      "release": "probe"
+    },
+    {
+      "id": "T1_serve_export",
+      "stage": "serve_export",
+      "pair": "T1",
+      "gpus": 0,
+      "dependencies": [
+        "T1_fivew_auf_n4096_a32"
+      ],
+      "release": "serve",
+      "scope_authorization_required": true
+    },
+    {
+      "id": "T1_serve_ar_c1",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "ar",
+      "clients": 1,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "1"
+      ]
+    },
+    {
+      "id": "T1_serve_native_c1",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "native",
+      "clients": 1,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "1"
+      ]
+    },
+    {
+      "id": "T1_serve_mapped_c1",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "mapped",
+      "clients": 1,
+      "gpus": 1,
+      "dependencies": [
+        "T1_serve_export"
+      ],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "1"
+      ]
+    },
+    {
+      "id": "T1_serve_ar_c4",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "ar",
+      "clients": 4,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "4"
+      ]
+    },
+    {
+      "id": "T1_serve_native_c4",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "native",
+      "clients": 4,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "4"
+      ]
+    },
+    {
+      "id": "T1_serve_mapped_c4",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "mapped",
+      "clients": 4,
+      "gpus": 1,
+      "dependencies": [
+        "T1_serve_export"
+      ],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "4"
+      ]
+    },
+    {
+      "id": "T1_serve_ar_c8",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "ar",
+      "clients": 8,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "8"
+      ]
+    },
+    {
+      "id": "T1_serve_native_c8",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "native",
+      "clients": 8,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "8"
+      ]
+    },
+    {
+      "id": "T1_serve_mapped_c8",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "mapped",
+      "clients": 8,
+      "gpus": 1,
+      "dependencies": [
+        "T1_serve_export"
+      ],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "8"
+      ]
+    },
+    {
+      "id": "T1_serve_ar_c16",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "ar",
+      "clients": 16,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "16"
+      ]
+    },
+    {
+      "id": "T1_serve_native_c16",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "native",
+      "clients": 16,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "16"
+      ]
+    },
+    {
+      "id": "T1_serve_mapped_c16",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "mapped",
+      "clients": 16,
+      "gpus": 1,
+      "dependencies": [
+        "T1_serve_export"
+      ],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "16"
+      ]
+    },
+    {
+      "id": "T1_serve_ar_c32",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "ar",
+      "clients": 32,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "ar",
+        "--clients",
+        "32"
+      ]
+    },
+    {
+      "id": "T1_serve_native_c32",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "native",
+      "clients": 32,
+      "gpus": 1,
+      "dependencies": [],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "native",
+        "--clients",
+        "32"
+      ]
+    },
+    {
+      "id": "T1_serve_mapped_c32",
+      "stage": "serve",
+      "pair": "T1",
+      "method": "mapped",
+      "clients": 32,
+      "gpus": 1,
+      "dependencies": [
+        "T1_serve_export"
+      ],
+      "release": "serve",
+      "scope_authorization_required": true,
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/launch_state/serve_authorized.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "mapped",
+        "--clients",
+        "32"
+      ]
+    },
+    {
+      "id": "T4_capture",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "capture"
+      ]
+    },
+    {
+      "id": "T4_ar_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "ar_eval"
+      ]
+    },
+    {
+      "id": "T4_native_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "native_eval"
+      ]
+    },
+    {
+      "id": "T4_mse",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_capture"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "mse"
+      ]
+    },
+    {
+      "id": "T4_unfitted_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_mse",
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "unfitted_eval"
+      ]
+    },
+    {
+      "id": "T4_mse_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_mse",
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "mse_eval"
+      ]
+    },
+    {
+      "id": "T4_auf",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_capture"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "auf"
+      ]
+    },
+    {
+      "id": "T4_decay",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_capture"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "decay"
+      ]
+    },
+    {
+      "id": "T4_body_auf",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_capture"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "body_auf"
+      ]
+    },
+    {
+      "id": "T4_body_decay",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_capture"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "body_decay"
+      ]
+    },
+    {
+      "id": "T4_auf_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_auf",
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "auf_eval"
+      ]
+    },
+    {
+      "id": "T4_decay_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_decay",
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "decay_eval"
+      ]
+    },
+    {
+      "id": "T4_body_auf_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_body_auf",
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "body_auf_eval"
+      ]
+    },
+    {
+      "id": "T4_body_decay_eval",
+      "pair": "T4",
+      "stage": "t4",
+      "gpus": 1,
+      "dependencies": [
+        "T4_body_decay",
+        "T4_ar_eval"
+      ],
+      "release": "t4",
+      "custom_command": [
+        "bash",
+        "experiments/dflash_phase2_20260913/t4/full_pipeline.sh",
+        "body_decay_eval"
+      ]
+    },
+    {
+      "id": "T1_eagle3_math",
+      "pair": "T1",
+      "stage": "eagle",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle",
+      "custom_command": [
+        "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+        "--task",
+        "math"
+      ]
+    },
+    {
+      "id": "T1_eagle3_gsm",
+      "pair": "T1",
+      "stage": "eagle",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle",
+      "custom_command": [
+        "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+        "--task",
+        "gsm"
+      ]
+    },
+    {
+      "id": "T1_eagle3_code",
+      "pair": "T1",
+      "stage": "eagle",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle",
+      "custom_command": [
+        "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+        "--task",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_eagle3_chat",
+      "pair": "T1",
+      "stage": "eagle",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle",
+      "custom_command": [
+        "/tmp/yashas.kotre/spec_decode/experiments/dflash_ready_20260913/.venv-eagle/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/evaluate.py",
+        "--task",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_serve_eagle3_c1",
+      "pair": "T1",
+      "stage": "eagle_serve",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle_serve",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/serve.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "1"
+      ]
+    },
+    {
+      "id": "T1_serve_eagle3_c4",
+      "pair": "T1",
+      "stage": "eagle_serve",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle_serve",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/serve.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "4"
+      ]
+    },
+    {
+      "id": "T1_serve_eagle3_c8",
+      "pair": "T1",
+      "stage": "eagle_serve",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle_serve",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/serve.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "8"
+      ]
+    },
+    {
+      "id": "T1_serve_eagle3_c16",
+      "pair": "T1",
+      "stage": "eagle_serve",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle_serve",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/serve.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "16"
+      ]
+    },
+    {
+      "id": "T1_serve_eagle3_c32",
+      "pair": "T1",
+      "stage": "eagle_serve",
+      "gpus": 1,
+      "dependencies": [],
+      "release": "eagle_serve",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/t1_eagle/serve.py",
+        "--config",
+        "experiments/dflash_phase2_20260913/configs/T1.json",
+        "--method",
+        "eagle3",
+        "--clients",
+        "32"
+      ]
+    },
+    {
+      "id": "T1_residual_preflight",
+      "pair": "T1",
+      "stage": "residual_preflight",
+      "gpus": 1,
+      "dependencies": [
+        "T1_fivew_mse_n4096_a32",
+        "T1_fivew_auf_n4096_a32",
+        "T1_fivew_decay7_n4096_a32",
+        "T1_ar_math"
+      ],
+      "release": "probe",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/mechanism_extra/residuals.py",
+        "--pair",
+        "T1",
+        "--preflight"
+      ]
+    },
+    {
+      "id": "T3_residual_preflight",
+      "pair": "T3",
+      "stage": "residual_preflight",
+      "gpus": 1,
+      "dependencies": [
+        "T3_fivew_mse_n4096_a32",
+        "T3_fivew_auf_n4096_a32",
+        "T3_fivew_decay7_n4096_a32",
+        "T3_ar_math"
+      ],
+      "release": "probe",
+      "custom_command": [
+        "/home/yashas.kotre/opsd/.venv/bin/python",
+        "experiments/dflash_phase2_20260913/mechanism_extra/residuals.py",
+        "--pair",
+        "T3",
+        "--preflight"
+      ]
+    }
+  ],
+  "fits": [
+    {
+      "id": "T1_fivew_mse_n4096_a32",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "mse",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_fivew_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "decay7",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_body128_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "body128",
+      "loss": "auf",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_body128_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "body128",
+      "loss": "decay7",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T2_fivew_mse_n4096_a32",
+      "pair": "T2",
+      "kind": "fivew",
+      "loss": "mse",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T2_fivew_auf_n4096_a32",
+      "pair": "T2",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T2_fivew_decay7_n4096_a32",
+      "pair": "T2",
+      "kind": "fivew",
+      "loss": "decay7",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T2_body128_auf_n4096_a32",
+      "pair": "T2",
+      "kind": "body128",
+      "loss": "auf",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T2_body128_decay7_n4096_a32",
+      "pair": "T2",
+      "kind": "body128",
+      "loss": "decay7",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T3_fivew_mse_n4096_a32",
+      "pair": "T3",
+      "kind": "fivew",
+      "loss": "mse",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T3_fivew_auf_n4096_a32",
+      "pair": "T3",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T3_fivew_decay7_n4096_a32",
+      "pair": "T3",
+      "kind": "fivew",
+      "loss": "decay7",
+      "section": "P1",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_fusion_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "fusion",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fusion_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "fusion",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_ba28_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "ba28",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_ba28_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "ba28",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_ba56_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "ba56",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_ba56_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "ba56",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_ba128_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "ba128",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_ba128_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "ba128",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_joint_auf_n4096_a32",
+      "pair": "T1",
+      "kind": "joint",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_joint_decay7_n4096_a32",
+      "pair": "T1",
+      "kind": "joint",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_fusion_auf_n4096_a32",
+      "pair": "T3",
+      "kind": "fusion",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_fusion_decay7_n4096_a32",
+      "pair": "T3",
+      "kind": "fusion",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_ba28_auf_n4096_a32",
+      "pair": "T3",
+      "kind": "ba28",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_ba28_decay7_n4096_a32",
+      "pair": "T3",
+      "kind": "ba28",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_ba56_auf_n4096_a32",
+      "pair": "T3",
+      "kind": "ba56",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_ba56_decay7_n4096_a32",
+      "pair": "T3",
+      "kind": "ba56",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_ba128_auf_n4096_a32",
+      "pair": "T3",
+      "kind": "ba128",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_ba128_decay7_n4096_a32",
+      "pair": "T3",
+      "kind": "ba128",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_joint_auf_n4096_a32",
+      "pair": "T3",
+      "kind": "joint",
+      "loss": "auf",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T3_joint_decay7_n4096_a32",
+      "pair": "T3",
+      "kind": "joint",
+      "loss": "decay7",
+      "section": "P2",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a8",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 8,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a24",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 24,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a64",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 64,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n4096_a128",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 4096,
+        "anchors": 128,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n8192_a32",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 8192,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n12288_a32",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 12288,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    },
+    {
+      "id": "T1_fivew_auf_n16384_a32",
+      "pair": "T1",
+      "kind": "fivew",
+      "loss": "auf",
+      "section": "P3",
+      "recipe": {
+        "examples": 16384,
+        "anchors": 32,
+        "epochs": 1,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.0001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "eval_tasks": [
+        "math",
+        "code"
+      ]
+    }
+  ],
+  "unavailable": [
+    "T3_body128_auf_n4096_a32",
+    "T3_body128_decay7_n4096_a32"
+  ],
+  "launch_authorized": true,
+  "max_gpus": 8
+}

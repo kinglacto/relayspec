@@ -1,0 +1,17 @@
+{
+  "job_id": "34104",
+  "node": "node09",
+  "domain": "math",
+  "prompts": 2,
+  "cap": 256,
+  "comparison": "upstream dflash_generate block_size=1 versus block_size=16; same merged GSM8K LoRA target object",
+  "upstream": {
+    "url": "https://files.pythonhosted.org/packages/01/d6/7d9ccb78d957097e58f0a45181bca89771c4230b3adc904d2f3409dc71d1/dflash-0.1.0-py3-none-any.whl",
+    "sha256": "b3fe38d9413efc30a952c8b38b34f1dcc696ba6d7b865acbf540a34cc53afaa2",
+    "version": "0.1.0"
+  },
+  "status": "COMPLETED",
+  "elapsed_seconds": 41,
+  "remote_benchmark_sha256": "83e409262f853c1e73ab8692592de9fd3206fd067fbe89f96e942f0ca4ba6c46",
+  "interpretation": "One of two fixed diagnostic prompts disagrees at response token 193 (one-based). No mapper used. This bounded diagnostic is not a population disagreement-rate estimate; cause not established by this run."
+}

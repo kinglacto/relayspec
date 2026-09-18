@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "checked_tokens": 8021,
+  "live_teacher": [
+    {
+      "jit_events": 9,
+      "device_name": "NVIDIA L40S",
+      "device_uuid": "e8fdf16c-1a83-51cd-0410-6200e54e815e",
+      "allocated": 36320000512,
+      "reserved": 36450598912,
+      "teacher_graph_captures": 1,
+      "teacher_eager_prefills": 8
+    }
+  ],
+  "references": [
+    {
+      "prompt": "What is 2 + 2? Answer with only the number.",
+      "expected": "4",
+      "text": "4",
+      "output_ids": [
+        19,
+        151645
+      ],
+      "passed": true
+    },
+    {
+      "prompt": "Repeat exactly: hello",
+      "expected": "hello",
+      "text": "hello",
+      "output_ids": [
+        14990,
+        151645
+      ],
+      "passed": true
+    }
+  ]
+}

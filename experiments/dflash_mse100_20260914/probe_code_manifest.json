@@ -1,0 +1,23 @@
+{
+  "parent": "T1_sweep_auf_n8192_a32_e3",
+  "task": "code",
+  "prompts": 128,
+  "output_cap": 2048,
+  "evaluations": [
+    {
+      "mode": "unmodified",
+      "node": "node09"
+    },
+    {
+      "mode": "fusion_remove",
+      "node": "node09"
+    },
+    {
+      "mode": "random_remove",
+      "node": "node09"
+    }
+  ],
+  "selection": "Select completed Math fusion_remove versus random_remove contrast for cross-workload confirmation. Delta2 and restore3 Math cohorts were still running at selection; no claim of selection from a finished total ranking. All Code outputs remain unseen at full-cohort selection.",
+  "hypothesis": "Removing the32 leading right-singular directions of each F_i(W_i-W0_i) damages acceptance much more than removing32 seed42 random input directions.",
+  "qualification": "Rank-matched removal is not removed-energy-matched; a large contrast alone does not isolate orientation from removed correction magnitude. AUF parent underperforms native; report relative to parent and matched controls, not native-gain retention."
+}

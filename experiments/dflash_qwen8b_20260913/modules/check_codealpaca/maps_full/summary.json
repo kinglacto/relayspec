@@ -1,0 +1,39 @@
+{
+  "trainable_parameters": 83886080,
+  "optimizer_steps": 2,
+  "training_seconds": 2.1169525417499244,
+  "training_gpu_hours": 0.0011760847454166247,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "maps_full",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.39843621850013733,
+      "microbatches": 8,
+      "seconds": 2.1136326021514833
+    }
+  ],
+  "peak_cuda_bytes_rank0": 7389796352,
+  "lr": 0.0001,
+  "bias_lr": 0.01,
+  "initialization": "five full identity matrices; frozen native draft; seed42",
+  "processed_examples": 16,
+  "total_schedule_steps": 2,
+  "objective": "accept-until-fail, first failure included, detached prefix weights",
+  "anchors_per_example": 32,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "generate_features.py": "42cf9ac1b089a5959d70f4d2b06af7a1369f879fc8305f4fad422d6a4b3c9135",
+    "objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "train.py": "e36dca13638d7f9f000418158ba3618654ef0073ccc7b78113c53d2777c7b865",
+    "prepare_training.py": "5dc58b68c3cb0d529f77e664fc0c8573deb5c17613a6e8161f2e4c76fbaae0fe",
+    "model.py": "ef9ffcd35718d44c03060eb4bf35648b188a5fa8756aa39543725d7ae42f26f6",
+    "release_code_generation.py": "c6ba609e75215c6c6c42c8f6a9f60b9a1470ac6f356c94f444189891f65a2647",
+    "audit_gate.py": "b9057739f97222e7068ce4f11034e5d446410a74d42866877e1c53c9e6ada2be",
+    "diagnose_math.py": "4183d9a0e313e0d2adfa1bcb2a8f7948c6c4333832c689d511a882b747722bba",
+    "common.py": "5311cb8b9bf72d52eb1aef9ee780589a46f743127980524cf0479b9ffaecb383"
+  }
+}

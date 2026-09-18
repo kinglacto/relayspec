@@ -1,0 +1,41 @@
+{
+  "format": "dflash_fusion_delta_v1",
+  "base_draft": {
+    "repository": "z-lab/Qwen3-4B-DFlash-b16",
+    "revision": "b74e3a329c4d963783143b1e970d95b002be72bd"
+  },
+  "tensor_file": "factors.safetensors",
+  "sha256": "88895734d28fb2ad64c0cba213e6f68b060d5c9555475b45ebb29d0cfc610f7b",
+  "tensors": {
+    "A": {
+      "shape": [
+        2,
+        12800
+      ],
+      "dtype": "float32"
+    },
+    "B": {
+      "shape": [
+        2560,
+        2
+      ],
+      "dtype": "float32"
+    }
+  },
+  "destination": "fc.weight",
+  "merge": "(original_fc.weight.float() + B @ A).to(torch.bfloat16)",
+  "allow_tf32": false,
+  "scale": 1.0,
+  "source_training": {
+    "variant": "fusion_r56",
+    "seed": 42,
+    "trainable_parameters": 860160,
+    "dataset": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "examples": 4096,
+    "epochs": 3,
+    "checkpoint": "final"
+  },
+  "compression": "Rank2 SVD of trained FP32 update; 30720 stored factor parameters",
+  "evaluation": "See results/confirmation_compression.json; static merged vLLM inference on the fixed target configurations."
+}

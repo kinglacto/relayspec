@@ -1,0 +1,1568 @@
+\clearpage\section{Complete historical LoRA results}\label{app:historytables}
+These tables preserve earlier completed studies, including negative results. They are not additional cells of the main matched architecture sweep. Each native denominator belongs to its own target, cohort and timing trial. Repeated controls are not independent runs. Screening and heldout denote different test cohorts; neither is training data. Historical standalone vLLM throughput is total output tokens divided by summed warm request time, whereas the main Transformers tables use mean per-request throughput unless explicitly marked pooled. Concurrent throughput divides total output tokens by workload makespan. Fixed-prefix draft length excludes the verifier token; live acceptance includes it where indicated. Matrix energy, CE retention and latency retention are distinct quantities. A missing metric is not inferred from another metric. Parent fitting costs remain inherited for interventions without retraining.
+\clearpage\subsection{GSM8K LoRA: token-trained interface versus drafter LoRA}\label{study:2026-09-07_dflash_lora_objective}
+\noindent\textit{Historical study date:} 2026-09-07.
+The token-trained mapper improves mean acceptance length from \textbf{4.3605 to 5.6448} and gives \textbf{1.2733\(\times\) speedup over the unchanged drafter}. Direct drafter LoRA reaches 5.6808 and 1.2847\(\times\). All four speculative pipelines match the saved adapted-target autoregressive token IDs and finish reasons on \textbf{128/\allowbreak{}128 prompts},\allowbreak{} with \textbf{17,\allowbreak{}128 tokens each}.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.578in}>{\raggedright\arraybackslash}p{0.631in}>{\raggedright\arraybackslash}p{1.578in}>{\raggedright\arraybackslash}p{1.578in}@{}}
+\caption{GSM8K LoRA: token-trained interface versus drafter LoRA: Data and training.}\\
+\toprule
+Variant & Trainable parameters & Initialization & Export \\
+\midrule\endfirsthead
+\toprule
+Variant & Trainable parameters & Initialization & Export \\
+\midrule\endhead
+\bottomrule\endfoot
+Five context maps,\allowbreak{} each 2,\allowbreak{}560 \(\to\) 2,\allowbreak{}560 & 32,\allowbreak{}768,\allowbreak{}000 & Identity; original fusion and backbone frozen & Fold each map into its original fusion weight block \\
+Drafter LoRA on q/\allowbreak{}k/\allowbreak{}v/\allowbreak{}o/\allowbreak{}gate/\allowbreak{}up/\allowbreak{}down in all five layers & 32,\allowbreak{}112,\allowbreak{}640 & Rank 112,\allowbreak{} alpha 112,\allowbreak{} zero initial update & Merge into the original BF16 draft checkpoint schema \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.053in}>{\raggedright\arraybackslash}p{0.729in}>{\raggedright\arraybackslash}p{0.567in}>{\raggedright\arraybackslash}p{0.567in}>{\raggedright\arraybackslash}p{0.567in}>{\raggedright\arraybackslash}p{0.567in}>{\raggedright\arraybackslash}p{0.567in}>{\raggedright\arraybackslash}p{0.567in}@{}}
+\caption{GSM8K LoRA: token-trained interface versus drafter LoRA: Complete results and fitting records.}\\
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endfirsthead
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endhead
+\bottomrule\endfoot
+GSM8K/\allowbreak{}test128 & AR & 17,\allowbreak{}128 & 543.265 & 31.53 & --- & 0.2658\(\times\) & 1.0000\(\times\) \\
+GSM8K/\allowbreak{}test128 & Original & 17,\allowbreak{}128 & 144.389 & 118.62 & 4.3605 & 1.0000\(\times\) & 3.7625\(\times\) \\
+GSM8K/\allowbreak{}test128 & MSE mapper & 17,\allowbreak{}128 & 144.949 & 118.17 & 4.3442 & 0.9961\(\times\) & 3.7480\(\times\) \\
+GSM8K/\allowbreak{}test128 & CE mapper & 17,\allowbreak{}128 & 113.401 & 151.04 & 5.6448 & 1.2733\(\times\) & 4.7907\(\times\) \\
+GSM8K/\allowbreak{}test128 & Body LoRA r112 & 17,\allowbreak{}128 & 112.395 & 152.39 & 5.6808 & 1.2847\(\times\) & 4.8335\(\times\) \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.716in}>{\raggedright\arraybackslash}p{0.716in}>{\raggedright\arraybackslash}p{0.502in}>{\raggedright\arraybackslash}p{0.502in}>{\raggedright\arraybackslash}p{0.502in}>{\raggedright\arraybackslash}p{0.502in}>{\raggedright\arraybackslash}p{1.791in}@{}}
+\caption{GSM8K LoRA: token-trained interface versus drafter LoRA: Complete results and fitting records.}\\
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endfirsthead
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endhead
+\bottomrule\endfoot
+full/\allowbreak{}lora & 32,\allowbreak{}112,\allowbreak{}640 & 1536 & 2 & 224.801 & 0.1249 & 1.857326 \(\to\) 1.617403 \(\to\) 1.554068 \\
+full/\allowbreak{}mapper & 32,\allowbreak{}768,\allowbreak{}000 & 1536 & 2 & 200.402 & 0.1113 & 1.894004 \(\to\) 1.641520 \(\to\) 1.455785 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{GSM8K LoRA: feature-reconstruction mapper}\label{study:2026-09-07_dflash_lora_pilot}
+\noindent\textit{Historical study date:} 2026-09-07.
+A feature-MSE context mapper gives \textbf{0.9961\(\times\) native-drafter speed},\allowbreak{} with acceptance length \textbf{4.3442 versus 4.3605}. It provides no measured benefit for this target adapter. Equality is an inference-equivalence result,\allowbreak{} not a math-accuracy score.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.070in}>{\raggedright\arraybackslash}p{0.658in}>{\raggedright\arraybackslash}p{0.576in}>{\raggedright\arraybackslash}p{0.576in}>{\raggedright\arraybackslash}p{0.576in}>{\raggedright\arraybackslash}p{0.576in}>{\raggedright\arraybackslash}p{0.576in}>{\raggedright\arraybackslash}p{0.576in}@{}}
+\caption{GSM8K LoRA: feature-reconstruction mapper: Evaluation and final results.}\\
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endfirsthead
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endhead
+\bottomrule\endfoot
+GSM8K/\allowbreak{}test128 & AR & 17,\allowbreak{}128 & 543.265 & 31.53 & --- & 0.2658\(\times\) & 1.0000\(\times\) \\
+GSM8K/\allowbreak{}test128 & Original & 17,\allowbreak{}128 & 144.389 & 118.62 & 4.3605 & 1.0000\(\times\) & 3.7625\(\times\) \\
+GSM8K/\allowbreak{}test128 & MSE mapper & 17,\allowbreak{}128 & 144.949 & 118.17 & 4.3442 & 0.9961\(\times\) & 3.7480\(\times\) \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.523in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.523in}>{\raggedright\arraybackslash}p{0.523in}>{\raggedright\arraybackslash}p{0.523in}>{\raggedright\arraybackslash}p{0.523in}>{\raggedright\arraybackslash}p{1.868in}@{}}
+\caption{GSM8K LoRA: feature-reconstruction mapper: Evaluation and final results.}\\
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endfirsthead
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endhead
+\bottomrule\endfoot
+full & 32,\allowbreak{}768,\allowbreak{}000 & 348 & 1 & 32.775 & 0.0091 & 0.008805 \(\to\) 0.003463 \(\to\) 0.000735 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{LoRA drafter rank and compression study --- 2026-09-07}\label{study:2026-09-07_dflash_lora_rank}
+\noindent\textit{Historical study date:} 2026-09-07.
+A two-direction fusion update preserves essentially all of the trained rank 56 fusion update's latency reduction on a fresh 128-prompt GSM8K set. Removing those directions removes the measured gain. The same trained fusion also improves the base target without LoRA,\allowbreak{} so these results support workload adaptation and do not isolate a LoRA-specific repair mechanism.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.167in}>{\raggedright\arraybackslash}p{1.591in}>{\raggedright\arraybackslash}p{2.652in}@{}}
+\caption{LoRA drafter rank and compression study --- 2026-09-07: Models and data provenance.}\\
+\toprule
+Component & Repository & Pinned revision \\
+\midrule\endfirsthead
+\toprule
+Component & Repository & Pinned revision \\
+\midrule\endhead
+\bottomrule\endfoot
+Base target & \texttt{Qwen/\allowbreak{}Qwen3-4B} & \nolinkurl{1cfa9a7208912126459214e8b04321603b3df60c} \\
+Target LoRA & \texttt{witcheer/\allowbreak{}qwen3-4b-gsm8k-grpo} & \nolinkurl{f52e1ed1b3accd404d37a9621db0536dd99bdfc5} \\
+Initial draft & \texttt{z-lab/\allowbreak{}Qwen3-4B-DFlash-b16} & \nolinkurl{b74e3a329c4d963783143b1e970d95b002be72bd} \\
+Training implementation & SpecForge & \nolinkurl{953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef} \\
+Dataset & \texttt{openai/\allowbreak{}gsm8k} & \nolinkurl{740312add88f781978c0658806c59bc2815b9866} \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.312in}>{\raggedright\arraybackslash}p{2.143in}@{}}
+\caption{LoRA drafter rank and compression study --- 2026-09-07: Optimization,\allowbreak{} precision and checkpoint selection.}\\
+\toprule
+Setting & Actual value \\
+\midrule\endfirsthead
+\toprule
+Setting & Actual value \\
+\midrule\endhead
+\bottomrule\endfoot
+Examples /\allowbreak{} epochs & 4,\allowbreak{}096 /\allowbreak{} 3 \\
+GPUs per fit & 2,\allowbreak{} DDP; at most 4 assistant GPUs in concurrent jobs \\
+Per-GPU microbatch /\allowbreak{} accumulation & 2 examples /\allowbreak{} 2 microbatches \\
+Effective batch & 8 examples \\
+Updates per epoch /\allowbreak{} total & 512 /\allowbreak{} 1,\allowbreak{}536 \\
+Optimizer & Fused AdamW; betas (0.9,\allowbreak{}0.999),\allowbreak{} epsilon 1e-8 \\
+Weight decay /\allowbreak{} gradient norm cap & 0 /\allowbreak{} 1 \\
+Peak learning rate & 1e-4 \\
+Frozen /\allowbreak{} trainable parameters & BF16 /\allowbreak{} FP32 \\
+Forward & BF16 CUDA autocast,\allowbreak{} upstream PyTorch SDPA \\
+Checkpoint & Final after three epochs,\allowbreak{} no dev selection \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.277in}>{\raggedright\arraybackslash}p{0.751in}>{\raggedright\arraybackslash}p{0.526in}>{\raggedright\arraybackslash}p{0.526in}>{\raggedright\arraybackslash}p{0.526in}>{\raggedright\arraybackslash}p{0.526in}>{\raggedright\arraybackslash}p{0.526in}>{\raggedright\arraybackslash}p{0.526in}@{}}
+\caption{LoRA drafter rank and compression study --- 2026-09-07: Complete rank,\allowbreak{} compression and seed results.}\\
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endfirsthead
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endhead
+\bottomrule\endfoot
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}full & 17,\allowbreak{}128 & 114.254 & 149.91 & 5.6094 & 1.2638\(\times\) & 4.7549\(\times\) \\
+screening/\allowbreak{}adapted & draft\_\allowbreak{}r12 & 17,\allowbreak{}128 & 114.539 & 149.54 & 5.5788 & 1.2606\(\times\) & 4.7430\(\times\) \\
+heldout/\allowbreak{}adapted & full\_\allowbreak{}mapper & 19,\allowbreak{}070 & 123.430 & 154.50 & 5.7172 & 1.2599\(\times\) & 4.9045\(\times\) \\
+screening/\allowbreak{}adapted & draft\_\allowbreak{}r6 & 17,\allowbreak{}128 & 114.919 & 149.04 & 5.5421 & 1.2564\(\times\) & 4.7274\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}svd56 & 17,\allowbreak{}128 & 115.198 & 148.68 & 5.5653 & 1.2534\(\times\) & 4.7159\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}r224 & 17,\allowbreak{}128 & 116.965 & 146.44 & 5.4553 & 1.2345\(\times\) & 4.6447\(\times\) \\
+screening/\allowbreak{}adapted & draft\_\allowbreak{}r3 & 17,\allowbreak{}128 & 117.230 & 146.11 & 5.4622 & 1.2317\(\times\) & 4.6342\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}r112 & 17,\allowbreak{}128 & 118.052 & 145.09 & 5.4143 & 1.2231\(\times\) & 4.6019\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}r56 & 17,\allowbreak{}128 & 118.511 & 144.53 & 5.3909 & 1.2184\(\times\) & 4.5841\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}svd2\_\allowbreak{}from\_\allowbreak{}r56 & 17,\allowbreak{}128 & 119.034 & 143.89 & 5.3760 & 1.2130\(\times\) & 4.5640\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}svd4\_\allowbreak{}from\_\allowbreak{}r56 & 17,\allowbreak{}128 & 119.099 & 143.81 & 5.3751 & 1.2123\(\times\) & 4.5615\(\times\) \\
+heldout/\allowbreak{}adapted /\allowbreak{} seed 43 & draft\_\allowbreak{}r3 & 19,\allowbreak{}070 & 128.402 & 148.52 & 5.4954 & 1.2111\(\times\) & 4.7146\(\times\) \\
+heldout/\allowbreak{}adapted & draft\_\allowbreak{}svd1\_\allowbreak{}from\_\allowbreak{}r3 & 19,\allowbreak{}070 & 128.861 & 147.99 & 5.4561 & 1.2068\(\times\) & 4.6978\(\times\) \\
+heldout/\allowbreak{}adapted /\allowbreak{} seed 44 & draft\_\allowbreak{}r3 & 19,\allowbreak{}070 & 129.191 & 147.61 & 5.4730 & 1.2037\(\times\) & 4.6858\(\times\) \\
+heldout/\allowbreak{}adapted & draft\_\allowbreak{}r3 & 19,\allowbreak{}070 & 129.247 & 147.55 & 5.4827 & 1.2032\(\times\) & 4.6838\(\times\) \\
+heldout/\allowbreak{}adapted /\allowbreak{} seed 44 & fusion\_\allowbreak{}r56 & 19,\allowbreak{}070 & 129.372 & 147.40 & 5.4455 & 1.2020\(\times\) & 4.6792\(\times\) \\
+heldout/\allowbreak{}adapted & fusion\_\allowbreak{}r56 & 19,\allowbreak{}070 & 129.393 & 147.38 & 5.4650 & 1.2019\(\times\) & 4.6785\(\times\) \\
+heldout/\allowbreak{}adapted & fusion\_\allowbreak{}svd2\_\allowbreak{}from\_\allowbreak{}r56 & 19,\allowbreak{}070 & 129.542 & 147.21 & 5.4601 & 1.2005\(\times\) & 4.6731\(\times\) \\
+heldout/\allowbreak{}adapted /\allowbreak{} seed 44 & fusion\_\allowbreak{}svd2\_\allowbreak{}from\_\allowbreak{}r56 & 19,\allowbreak{}070 & 129.870 & 146.84 & 5.4551 & 1.1974\(\times\) & 4.6613\(\times\) \\
+heldout/\allowbreak{}adapted /\allowbreak{} seed 43 & fusion\_\allowbreak{}r56 & 19,\allowbreak{}070 & 130.045 & 146.64 & 5.4384 & 1.1958\(\times\) & 4.6550\(\times\) \\
+heldout/\allowbreak{}adapted /\allowbreak{} seed 43 & fusion\_\allowbreak{}svd2\_\allowbreak{}from\_\allowbreak{}r56 & 19,\allowbreak{}070 & 130.097 & 146.58 & 5.4317 & 1.1953\(\times\) & 4.6532\(\times\) \\
+heldout/\allowbreak{}adapted & fusion\_\allowbreak{}svd1\_\allowbreak{}from\_\allowbreak{}r56 & 19,\allowbreak{}070 & 133.520 & 142.83 & 5.2813 & 1.1647\(\times\) & 4.5339\(\times\) \\
+screening/\allowbreak{}adapted & fusion\_\allowbreak{}svd56\_\allowbreak{}from\_\allowbreak{}mapper & 17,\allowbreak{}128 & 135.541 & 126.37 & 4.6253 & 1.0653\(\times\) & 4.0081\(\times\) \\
+screening/\allowbreak{}adapted & Original & 17,\allowbreak{}128 & 144.389 & 118.62 & 4.3605 & 1.0000\(\times\) & 3.7625\(\times\) \\
+heldout/\allowbreak{}adapted & original & 19,\allowbreak{}070 & 155.512 & 122.63 & 4.4771 & 1.0000\(\times\) & 3.8927\(\times\) \\
+heldout/\allowbreak{}adapted & fusion\_\allowbreak{}tail\_\allowbreak{}after2 & 19,\allowbreak{}070 & 155.828 & 122.38 & 4.4918 & 0.9980\(\times\) & 3.8848\(\times\) \\
+screening/\allowbreak{}adapted & AR & 17,\allowbreak{}128 & 543.265 & 31.53 & --- & 0.2658\(\times\) & 1.0000\(\times\) \\
+heldout/\allowbreak{}adapted & AR & 19,\allowbreak{}070 & 605.364 & 31.50 & --- & 0.2569\(\times\) & 1.0000\(\times\) \\
+heldout/\allowbreak{}base & draft\_\allowbreak{}r3 & 19,\allowbreak{}918 & 117.218 & 169.92 & 5.5985 & 1.2024\(\times\) & 4.5747\(\times\) \\
+heldout/\allowbreak{}base & fusion\_\allowbreak{}r56 & 19,\allowbreak{}918 & 118.176 & 168.55 & 5.5537 & 1.1926\(\times\) & 4.5376\(\times\) \\
+heldout/\allowbreak{}base & original & 19,\allowbreak{}918 & 140.938 & 141.32 & 4.6225 & 1.0000\(\times\) & 3.8048\(\times\) \\
+heldout/\allowbreak{}base & AR & 19,\allowbreak{}918 & 536.241 & 37.14 & --- & 0.2628\(\times\) & 1.0000\(\times\) \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.101in}>{\raggedright\arraybackslash}p{0.482in}>{\raggedright\arraybackslash}p{0.482in}>{\raggedright\arraybackslash}p{0.482in}>{\raggedright\arraybackslash}p{0.482in}>{\raggedright\arraybackslash}p{0.482in}>{\raggedright\arraybackslash}p{1.720in}@{}}
+\caption{LoRA drafter rank and compression study --- 2026-09-07: Complete rank,\allowbreak{} compression and seed results.}\\
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endfirsthead
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endhead
+\bottomrule\endfoot
+full/\allowbreak{}draft\_\allowbreak{}r12 & 3,\allowbreak{}440,\allowbreak{}640 & 1536 & 2 & 218.514 & 0.1214 & 2.000676 \(\to\) 1.689013 \(\to\) 1.646198 \\
+full/\allowbreak{}draft\_\allowbreak{}r3 & 860,\allowbreak{}160 & 1536 & 2 & 223.984 & 0.1244 & 2.139692 \(\to\) 1.758259 \(\to\) 1.718130 \\
+full/\allowbreak{}draft\_\allowbreak{}r6 & 1,\allowbreak{}720,\allowbreak{}320 & 1536 & 2 & 219.958 & 0.1222 & 2.062833 \(\to\) 1.719659 \(\to\) 1.680087 \\
+full/\allowbreak{}fusion\_\allowbreak{}full & 32,\allowbreak{}768,\allowbreak{}000 & 1536 & 2 & 188.124 & 0.1045 & 1.868230 \(\to\) 1.647486 \(\to\) 1.594870 \\
+full/\allowbreak{}fusion\_\allowbreak{}r112 & 1,\allowbreak{}720,\allowbreak{}320 & 1536 & 2 & 175.121 & 0.0973 & 2.000636 \(\to\) 1.767849 \(\to\) 1.742048 \\
+full/\allowbreak{}fusion\_\allowbreak{}r224 & 3,\allowbreak{}440,\allowbreak{}640 & 1536 & 2 & 172.974 & 0.0961 & 1.959222 \(\to\) 1.754421 \(\to\) 1.725869 \\
+full/\allowbreak{}fusion\_\allowbreak{}r56 & 860,\allowbreak{}160 & 1536 & 2 & 179.799 & 0.0999 & 2.049910 \(\to\) 1.785690 \(\to\) 1.757877 \\
+seed 43/\allowbreak{}draft\_\allowbreak{}r3 & 860,\allowbreak{}160 & 1536 & 2 & 225.234 & 0.1251 & 2.149043 \(\to\) 1.751851 \(\to\) 1.730815 \\
+seed 43/\allowbreak{}fusion\_\allowbreak{}r56 & 860,\allowbreak{}160 & 1536 & 2 & 181.822 & 0.1010 & 2.062332 \(\to\) 1.776181 \(\to\) 1.767528 \\
+seed 44/\allowbreak{}draft\_\allowbreak{}r3 & 860,\allowbreak{}160 & 1536 & 2 & 222.955 & 0.1239 & 2.138006 \(\to\) 1.744472 \(\to\) 1.722201 \\
+seed 44/\allowbreak{}fusion\_\allowbreak{}r56 & 860,\allowbreak{}160 & 1536 & 2 & 180.033 & 0.1000 & 2.064461 \(\to\) 1.777524 \(\to\) 1.765326 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.348in}>{\raggedright\arraybackslash}p{0.937in}>{\raggedright\arraybackslash}p{1.125in}@{}}
+\caption{LoRA drafter rank and compression study --- 2026-09-07: Compression and functional interpretation.}\\
+\toprule
+Compression source & Retained rank & Squared update energy \\
+\midrule\endfirsthead
+\toprule
+Compression source & Retained rank & Squared update energy \\
+\midrule\endhead
+\bottomrule\endfoot
+Direct full fusion,\allowbreak{} BF16 weight difference & 56 & 63.234\% \\
+Fusion-r56,\allowbreak{} raw FP32 factors & 2 & 99.926\% \\
+Fusion-r56,\allowbreak{} raw FP32 factors & 4 & 99.995\% \\
+Five full maps,\allowbreak{} folded BF16 weight difference & 56 & 88.706\% \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Constant and context-dependent components of math fusion adaptation}\label{study:2026-09-08_dflash_fusion_mechanism}
+\noindent\textit{Historical study date:} 2026-09-08.
+All four conditions match the fixed math-target AR reference on \textbf{128/\allowbreak{}128 prompts},\allowbreak{} token IDs and finish reasons (512 comparisons). This is a post-training intervention on one learned fusion adapter,\allowbreak{} not a new adapter-training comparison.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.659in}>{\raggedright\arraybackslash}p{0.577in}>{\raggedright\arraybackslash}p{0.577in}>{\raggedright\arraybackslash}p{0.577in}>{\raggedright\arraybackslash}p{0.907in}>{\raggedright\arraybackslash}p{1.978in}@{}}
+\caption{Constant and context-dependent components of math fusion adaptation: Results.}\\
+\toprule
+Correction & Seconds & Tok/\allowbreak{}s & Tau & Ac\-cepted/\allowbreak{}proposed & vs original (95\% CI) \\
+\midrule\endfirsthead
+\toprule
+Correction & Seconds & Tok/\allowbreak{}s & Tau & Ac\-cepted/\allowbreak{}proposed & vs original (95\% CI) \\
+\midrule\endhead
+\bottomrule\endfoot
+original & 155.899 & 122.32 & 4.4771 & 14854/\allowbreak{}64080 & 1.0000\(\times\) [1.0000,\allowbreak{} 1.0000] \\
+constant & 138.189 & 138.00 & 5.0816 & 15355/\allowbreak{}56430 & 1.1282\(\times\) [1.1054,\allowbreak{} 1.1516] \\
+centered & 139.164 & 137.03 & 5.0438 & 15326/\allowbreak{}56850 & 1.1203\(\times\) [1.1031,\allowbreak{} 1.1387] \\
+full & 128.352 & 148.58 & 5.4650 & 15583/\allowbreak{}52350 & 1.2146\(\times\) [1.1880,\allowbreak{} 1.2428] \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.981in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}@{}}
+\caption{Constant and context-dependent components of math fusion adaptation: Results.}\\
+\toprule
+Correction & P(L\(\ge\)1) & P(L\(\ge\)2) & P(L\(\ge\)4) & P(L\(\ge\)8) & P(L\(\ge\)15) \\
+\midrule\endfirsthead
+\toprule
+Correction & P(L\(\ge\)1) & P(L\(\ge\)2) & P(L\(\ge\)4) & P(L\(\ge\)8) & P(L\(\ge\)15) \\
+\midrule\endhead
+\bottomrule\endfoot
+original & 0.7633 & 0.5934 & 0.3418 & 0.1533 & 0.0363 \\
+constant & 0.8328 & 0.6776 & 0.4208 & 0.1823 & 0.0385 \\
+centered & 0.8211 & 0.6612 & 0.4124 & 0.1855 & 0.0430 \\
+full & 0.8309 & 0.6788 & 0.4619 & 0.2246 & 0.0461 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Fusion updates versus five factorized replacement maps}\label{study:2026-09-08_dflash_interface_architecture}
+\noindent\textit{Historical study date:} 2026-09-08.
+Every target call uses the selected math or KiCad LoRA on the same pinned Qwen3-4B. The drafter alone changes.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.741in}>{\raggedright\arraybackslash}p{0.546in}>{\raggedright\arraybackslash}p{0.546in}>{\raggedright\arraybackslash}p{0.546in}>{\raggedright\arraybackslash}p{0.546in}>{\raggedright\arraybackslash}p{1.170in}>{\raggedright\arraybackslash}p{0.546in}>{\raggedright\arraybackslash}p{0.546in}@{}}
+\caption{Fusion updates versus five factorized replacement maps: math.}\\
+\toprule
+Configuration & Tok/\allowbreak{}s & Tau & Ac\-ceptance rate & vs original & 95\% CI & vs AR & Fit seconds \\
+\midrule\endfirsthead
+\toprule
+Configuration & Tok/\allowbreak{}s & Tau & Ac\-ceptance rate & vs original & 95\% CI & vs AR & Fit seconds \\
+\midrule\endhead
+\bottomrule\endfoot
+native (shared) & 122.07 & 4.4771 & 0.2318 & 1.0000\(\times\) & [1.0000,\allowbreak{}1.0000] & 3.9111\(\times\) & inherited \\
+fusion\_\allowbreak{}r56 (shared) & 147.42 & 5.4650 & 0.2977 & 1.2077\(\times\) & [1.1814,\allowbreak{}1.2355] & 4.7233\(\times\) & inherited \\
+fusion\_\allowbreak{}svd2 (shared) & 147.52 & 5.4601 & 0.2973 & 1.2085\(\times\) & [1.1826,\allowbreak{}1.2359] & 4.7266\(\times\) & inherited \\
+draft\_\allowbreak{}r3 (shared) & 148.99 & 5.4827 & 0.2988 & 1.2206\(\times\) & [1.1949,\allowbreak{}1.2490] & 4.7737\(\times\) & inherited \\
+maps\_\allowbreak{}r2 & 39.18 & 1.3793 & 0.0253 & 0.3210\(\times\) & [0.3088,\allowbreak{}0.3343] & 1.2553\(\times\) & 184.3 \\
+maps\_\allowbreak{}r30 & 74.61 & 2.6765 & 0.1118 & 0.6112\(\times\) & [0.5801,\allowbreak{}0.6446] & 2.3905\(\times\) & 176.2 \\
+fusion\_\allowbreak{}r50 & 147.90 & 5.4603 & 0.2974 & 1.2116\(\times\) & [1.1850,\allowbreak{}1.2401] & 4.7386\(\times\) & 172.9 \\
+maps\_\allowbreak{}r56 & 93.90 & 3.3791 & 0.1586 & 0.7692\(\times\) & [0.7316,\allowbreak{}0.8099] & 3.0084\(\times\) & 172.8 \\
+maps\_\allowbreak{}r112 & 116.30 & 4.2294 & 0.2153 & 0.9527\(\times\) & [0.9105,\allowbreak{}0.9980] & 3.7262\(\times\) & 174.1 \\
+maps\_\allowbreak{}full & 154.77 & 5.7281 & 0.3152 & 1.2679\(\times\) & [1.2317,\allowbreak{}1.3072] & 4.9588\(\times\) & 190.0 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.160in}>{\raggedright\arraybackslash}p{0.478in}>{\raggedright\arraybackslash}p{0.478in}>{\raggedright\arraybackslash}p{0.478in}>{\raggedright\arraybackslash}p{0.478in}>{\raggedright\arraybackslash}p{1.023in}>{\raggedright\arraybackslash}p{0.478in}>{\raggedright\arraybackslash}p{0.614in}@{}}
+\caption{Fusion updates versus five factorized replacement maps: kicad.}\\
+\toprule
+Configuration & Tok/\allowbreak{}s & Tau & Ac\-ceptance rate & vs original & 95\% CI & vs AR & Fit seconds \\
+\midrule\endfirsthead
+\toprule
+Configuration & Tok/\allowbreak{}s & Tau & Ac\-ceptance rate & vs original & 95\% CI & vs AR & Fit seconds \\
+\midrule\endhead
+\bottomrule\endfoot
+native (shared) & 159.57 & 5.9526 & 0.3302 & 1.0000\(\times\) & [1.0000,\allowbreak{}1.0000] & 5.5663\(\times\) & inherited \\
+fusion\_\allowbreak{}r56 (shared) & 202.01 & 7.5048 & 0.4337 & 1.2660\(\times\) & [1.2545,\allowbreak{}1.2769] & 7.0470\(\times\) & inherited \\
+fusion\_\allowbreak{}svd2 (shared) & 197.00 & 7.3211 & 0.4214 & 1.2346\(\times\) & [1.2251,\allowbreak{}1.2436] & 6.8720\(\times\) & inherited \\
+draft\_\allowbreak{}r3 & 225.57 & 8.4115 & 0.4941 & 1.4136\(\times\) & [1.4003,\allowbreak{}1.4265] & 7.8687\(\times\) & 612.8 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.496in}>{\raggedright\arraybackslash}p{0.582in}>{\raggedright\arraybackslash}p{0.582in}>{\raggedright\arraybackslash}p{0.582in}>{\raggedright\arraybackslash}p{2.078in}@{}}
+\caption{Fusion updates versus five factorized replacement maps: Training trajectories.}\\
+\toprule
+Fit & Parameters & Updates & Seconds & Epoch mean CE \\
+\midrule\endfirsthead
+\toprule
+Fit & Parameters & Updates & Seconds & Epoch mean CE \\
+\midrule\endhead
+\bottomrule\endfoot
+kicad\_\allowbreak{}s42/\allowbreak{}draft\_\allowbreak{}r3 & 860,\allowbreak{}160 & 1536 & 612.8 & 1.095217 \(\to\) 0.706113 \(\to\) 0.650230 \\
+math\_\allowbreak{}s42/\allowbreak{}fusion\_\allowbreak{}r50 & 768,\allowbreak{}000 & 1536 & 172.9 & 2.054942 \(\to\) 1.785131 \(\to\) 1.758492 \\
+math\_\allowbreak{}s42/\allowbreak{}maps\_\allowbreak{}full & 32,\allowbreak{}768,\allowbreak{}000 & 1536 & 190.0 & 1.893610 \(\to\) 1.641244 \(\to\) 1.455419 \\
+math\_\allowbreak{}s42/\allowbreak{}maps\_\allowbreak{}r112 & 2,\allowbreak{}867,\allowbreak{}200 & 1536 & 174.1 & 2.600475 \(\to\) 2.131617 \(\to\) 1.987675 \\
+math\_\allowbreak{}s42/\allowbreak{}maps\_\allowbreak{}r2 & 51,\allowbreak{}200 & 1536 & 184.3 & 5.098604 \(\to\) 4.701770 \(\to\) 4.631856 \\
+math\_\allowbreak{}s42/\allowbreak{}maps\_\allowbreak{}r30 & 768,\allowbreak{}000 & 1536 & 176.2 & 3.757738 \(\to\) 3.026264 \(\to\) 2.845455 \\
+math\_\allowbreak{}s42/\allowbreak{}maps\_\allowbreak{}r56 & 1,\allowbreak{}433,\allowbreak{}600 & 1536 & 172.8 & 3.174238 \(\to\) 2.525214 \(\to\) 2.365354 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{KiCad-LoRA target: original versus adapted DFlash drafter}\label{study:2026-09-08_dflash_kicad_mapping}
+\noindent\textit{Historical study date:} 2026-09-08.
+The deployment target is \textbf{Qwen3-4B with the KiCad LoRA active in every pipeline}. Only the drafter changes. No unadapted-target comparison is part of this experiment. All three speculative pipelines match the same LoRA-target AR reference on 128/\allowbreak{}128 prompts,\allowbreak{} token IDs and finish reason (384 speculative comparisons).
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.820in}>{\raggedright\arraybackslash}p{0.820in}>{\raggedright\arraybackslash}p{0.718in}>{\raggedright\arraybackslash}p{0.718in}>{\raggedright\arraybackslash}p{0.718in}>{\raggedright\arraybackslash}p{0.718in}>{\raggedright\arraybackslash}p{0.718in}@{}}
+\caption{KiCad-LoRA target: original versus adapted DFlash drafter: Results.}\\
+\toprule
+Drafter & Seconds & Tok/\allowbreak{}s & Ac\-ceptance length & vs original & vs AR & Training loop \\
+\midrule\endfirsthead
+\toprule
+Drafter & Seconds & Tok/\allowbreak{}s & Ac\-ceptance length & vs original & vs AR & Training loop \\
+\midrule\endhead
+\bottomrule\endfoot
+ar & 22344.800 & 28.67 & --- & 0.1797\(\times\) & 1.0000\(\times\) & --- \\
+native & 4014.312 & 159.57 & 5.9526 & 1.0000\(\times\) & 5.5663\(\times\) & --- \\
+fusion\_\allowbreak{}r56 & 3170.844 & 202.01 & 7.5048 & 1.2660\(\times\) & 7.0470\(\times\) & 636.9s,\allowbreak{}2 GPUs \\
+fusion\_\allowbreak{}svd2 & 3251.552 & 197.00 & 7.3211 & 1.2346\(\times\) & 6.8720\(\times\) & inherits rank56 fit \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.687in}>{\raggedright\arraybackslash}p{1.289in}>{\raggedright\arraybackslash}p{1.203in}>{\raggedright\arraybackslash}p{0.601in}>{\raggedright\arraybackslash}p{0.601in}>{\raggedright\arraybackslash}p{0.893in}@{}}
+\caption{KiCad-LoRA target: original versus adapted DFlash drafter: Results.}\\
+\toprule
+Drafter & 95\% CI vs original & Ac\-cepted /\allowbreak{} proposed & Iterations & Cap terminations & Max observed allocated GiB \\
+\midrule\endfirsthead
+\toprule
+Drafter & 95\% CI vs original & Ac\-cepted /\allowbreak{} proposed & Iterations & Cap terminations & Max observed allocated GiB \\
+\midrule\endhead
+\bottomrule\endfoot
+ar & [0.1747,\allowbreak{}0.1846] & ---/\allowbreak{}--- & --- & 18 & 34.80 \\
+native & [1.0000,\allowbreak{}1.0000] & 533063/\allowbreak{}1614480 & 107632 & 18 & 34.57 \\
+fusion\_\allowbreak{}r56 & [1.2545,\allowbreak{}1.2769] & 555343/\allowbreak{}1280610 & 85374 & 18 & 34.57 \\
+fusion\_\allowbreak{}svd2 & [1.2251,\allowbreak{}1.2436] & 553227/\allowbreak{}1312800 & 87520 & 18 & 34.57 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.172in}>{\raggedright\arraybackslash}p{0.821in}>{\raggedright\arraybackslash}p{0.821in}>{\raggedright\arraybackslash}p{0.821in}>{\raggedright\arraybackslash}p{0.821in}>{\raggedright\arraybackslash}p{0.821in}@{}}
+\caption{KiCad-LoRA target: original versus adapted DFlash drafter: Results.}\\
+\toprule
+Drafter & $P(L\ge 1)$ & $P(L\ge 2)$ & $P(L\ge 4)$ & $P(L\ge 8)$ & $P(L\ge 15)$ \\
+\midrule\endfirsthead
+\toprule
+Drafter & $P(L\ge 1)$ & $P(L\ge 2)$ & $P(L\ge 4)$ & $P(L\ge 8)$ & $P(L\ge 15)$ \\
+\midrule\endhead
+\bottomrule\endfoot
+native & 0.7277 & 0.6490 & 0.5017 & 0.2834 & 0.0626 \\
+fusion\_\allowbreak{}r56 & 0.6919 & 0.6167 & 0.5468 & 0.4078 & 0.2363 \\
+fusion\_\allowbreak{}svd2 & 0.6976 & 0.6223 & 0.5481 & 0.3957 & 0.2051 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.982in}>{\raggedright\arraybackslash}p{0.678in}>{\raggedright\arraybackslash}p{0.750in}>{\raggedright\arraybackslash}p{0.678in}>{\raggedright\arraybackslash}p{2.232in}@{}}
+\caption{KiCad-LoRA target: original versus adapted DFlash drafter: Results.}\\
+\toprule
+Phase & Allocated GPU-hours & Phase wall span (min) & Longest job seconds & Slurm jobs \\
+\midrule\endfirsthead
+\toprule
+Phase & Allocated GPU-hours & Phase wall span (min) & Longest job seconds & Slurm jobs \\
+\midrule\endhead
+\bottomrule\endfoot
+validation & 0.4108 & 174.95 & 319 & 29426,\allowbreak{} 29427,\allowbreak{} 29424,\allowbreak{} 29434,\allowbreak{} 29436,\allowbreak{} 29439,\allowbreak{} 29440,\allowbreak{} 29504,\allowbreak{} 29505,\allowbreak{} 29506 \\
+generation & 1.9925 & 30.37 & 1822 & 29443,\allowbreak{} 29444,\allowbreak{} 29445,\allowbreak{} 29446 \\
+feature capture & 0.6333 & 9.73 & 584 & 29468,\allowbreak{} 29469,\allowbreak{} 29470,\allowbreak{} 29471 \\
+fit and cache validation & 0.5017 & 15.05 & 903 & 29473 \\
+compression & 0.0064 & 0.38 & 23 & 29477 \\
+eval ar & 6.4336 & 102.70 & 6156 & 29479,\allowbreak{} 29482,\allowbreak{} 29480,\allowbreak{} 29481 \\
+eval native & 1.2044 & 19.35 & 1161 & 29509,\allowbreak{} 29510,\allowbreak{} 29511,\allowbreak{} 29512 \\
+eval fusion\_\allowbreak{}r56 & 0.9517 & 18.30 & 904 & 29514,\allowbreak{} 29515,\allowbreak{} 29516,\allowbreak{} 29517 \\
+eval fusion\_\allowbreak{}svd2 & 0.9800 & 21.45 & 940 & 29521,\allowbreak{} 29522,\allowbreak{} 29523,\allowbreak{} 29524 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Matched training-target and direct-rank controls}\label{study:2026-09-08_dflash_lora_decisive_controls}
+\noindent\textit{Historical study date:} 2026-09-08.
+Training the math drafter update from the base target works about as well as training from its LoRA target. Direct rank 2 improves acceptance,\allowbreak{} but falls short of training rank 56 and compressing to rank 2 under this recipe. Eight fitted-model/\allowbreak{}target combinations match their target-specific AR token IDs and finish reasons on 128/\allowbreak{}128 prompts each (1,\allowbreak{}024 comparisons).
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.000in}>{\raggedright\arraybackslash}p{1.074in}>{\raggedright\arraybackslash}p{0.518in}>{\raggedright\arraybackslash}p{0.518in}>{\raggedright\arraybackslash}p{0.518in}>{\raggedright\arraybackslash}p{0.518in}>{\raggedright\arraybackslash}p{0.518in}>{\raggedright\arraybackslash}p{0.518in}@{}}
+\caption{Matched training-target and direct-rank controls: Evaluation and complete results.}\\
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endfirsthead
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endhead
+\bottomrule\endfoot
+heldout/\allowbreak{}base & AR & 19,\allowbreak{}918 & 536.241 & 37.14 & --- & 0.2628\(\times\) & 1.0000\(\times\) \\
+heldout/\allowbreak{}base & Original & 19,\allowbreak{}918 & 140.938 & 141.32 & 4.6225 & 1.0000\(\times\) & 3.8048\(\times\) \\
+heldout/\allowbreak{}base & adapted\_\allowbreak{}fusion\_\allowbreak{}r56 & 19,\allowbreak{}918 & 118.176 & 168.55 & 5.5537 & 1.1926\(\times\) & 4.5376\(\times\) \\
+heldout/\allowbreak{}base & adapted\_\allowbreak{}body\_\allowbreak{}r3 & 19,\allowbreak{}918 & 117.218 & 169.92 & 5.5985 & 1.2024\(\times\) & 4.5747\(\times\) \\
+heldout/\allowbreak{}base & base\_\allowbreak{}fusion\_\allowbreak{}r56 & 19,\allowbreak{}918 & 117.771 & 169.13 & 5.5715 & 1.1967\(\times\) & 4.5533\(\times\) \\
+heldout/\allowbreak{}base & base\_\allowbreak{}draft\_\allowbreak{}r3 & 19,\allowbreak{}918 & 116.891 & 170.40 & 5.5854 & 1.2057\(\times\) & 4.5875\(\times\) \\
+heldout/\allowbreak{}base & base\_\allowbreak{}fusion\_\allowbreak{}r2 & 19,\allowbreak{}918 & 125.142 & 159.16 & 5.2421 & 1.1262\(\times\) & 4.2851\(\times\) \\
+heldout/\allowbreak{}base & adapted\_\allowbreak{}fusion\_\allowbreak{}r2 & 19,\allowbreak{}918 & 124.693 & 159.74 & 5.2421 & 1.1303\(\times\) & 4.3005\(\times\) \\
+heldout/\allowbreak{}adapted & AR & 19,\allowbreak{}070 & 605.364 & 31.50 & --- & 0.2569\(\times\) & 1.0000\(\times\) \\
+heldout/\allowbreak{}adapted & Original & 19,\allowbreak{}070 & 155.512 & 122.63 & 4.4771 & 1.0000\(\times\) & 3.8927\(\times\) \\
+heldout/\allowbreak{}adapted & adapted\_\allowbreak{}fusion\_\allowbreak{}r56 & 19,\allowbreak{}070 & 129.393 & 147.38 & 5.4650 & 1.2019\(\times\) & 4.6785\(\times\) \\
+heldout/\allowbreak{}adapted & adapted\_\allowbreak{}body\_\allowbreak{}r3 & 19,\allowbreak{}070 & 129.247 & 147.55 & 5.4827 & 1.2032\(\times\) & 4.6838\(\times\) \\
+heldout/\allowbreak{}adapted & base\_\allowbreak{}fusion\_\allowbreak{}r56 & 19,\allowbreak{}070 & 129.271 & 147.52 & 5.4569 & 1.2030\(\times\) & 4.6829\(\times\) \\
+heldout/\allowbreak{}adapted & base\_\allowbreak{}draft\_\allowbreak{}r3 & 19,\allowbreak{}070 & 128.400 & 148.52 & 5.4724 & 1.2112\(\times\) & 4.7147\(\times\) \\
+heldout/\allowbreak{}adapted & base\_\allowbreak{}fusion\_\allowbreak{}r2 & 19,\allowbreak{}070 & 136.833 & 139.37 & 5.1567 & 1.1365\(\times\) & 4.4241\(\times\) \\
+heldout/\allowbreak{}adapted & adapted\_\allowbreak{}fusion\_\allowbreak{}r2 & 19,\allowbreak{}070 & 136.842 & 139.36 & 5.1453 & 1.1364\(\times\) & 4.4238\(\times\) \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.018in}>{\raggedright\arraybackslash}p{0.491in}>{\raggedright\arraybackslash}p{0.491in}>{\raggedright\arraybackslash}p{0.491in}>{\raggedright\arraybackslash}p{0.491in}>{\raggedright\arraybackslash}p{0.491in}>{\raggedright\arraybackslash}p{1.755in}@{}}
+\caption{Matched training-target and direct-rank controls: Evaluation and complete results.}\\
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endfirsthead
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endhead
+\bottomrule\endfoot
+adapted/\allowbreak{}fusion\_\allowbreak{}r2 & 30,\allowbreak{}720 & 1536 & 2 & 173.820 & 0.0966 & 2.454466 \(\to\) 1.948402 \(\to\) 1.916502 \\
+base/\allowbreak{}draft\_\allowbreak{}r3 & 860,\allowbreak{}160 & 1536 & 2 & 225.810 & 0.1254 & 2.117895 \(\to\) 1.755461 \(\to\) 1.725585 \\
+base/\allowbreak{}fusion\_\allowbreak{}r2 & 30,\allowbreak{}720 & 1536 & 2 & 177.681 & 0.0987 & 2.425743 \(\to\) 1.943397 \(\to\) 1.922145 \\
+base/\allowbreak{}fusion\_\allowbreak{}r56 & 860,\allowbreak{}160 & 1536 & 2 & 178.787 & 0.0993 & 2.033630 \(\to\) 1.781838 \(\to\) 1.764915 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{DFlash interface adaptation across math and subtitle workloads}\label{study:2026-09-08_dflash_workload_transfer}
+\noindent\textit{Historical study date:} 2026-09-08.
+All 20 speculative configurations match AR on 128/\allowbreak{}128 prompts (2,\allowbreak{}560 exact token-ID and finish-reason comparisons). Math adaptation improves decoding; subtitle adaptation yields no practically substantial gain under this recipe.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.242in}>{\raggedright\arraybackslash}p{1.951in}>{\raggedright\arraybackslash}p{2.217in}@{}}
+\caption{DFlash interface adaptation across math and subtitle workloads: Experimental design.}\\
+\toprule
+Evaluation workload & Target & Draft variants \\
+\midrule\endfirsthead
+\toprule
+Evaluation workload & Target & Draft variants \\
+\midrule\endhead
+\bottomrule\endfoot
+GSM8K & Math target LoRA & Original; math/\allowbreak{}subtitle fusion-r56,\allowbreak{} drafter-wide-r3,\allowbreak{} compressed fusion-r2 \\
+English--Spanish batches & Subtitle target LoRA & Same seven variants \\
+GSM8K & Base target without LoRA & Original; math fusion-r56; subtitle fusion-r56 \\
+English--Spanish batches & Base target without LoRA & Same three variants \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.898in}>{\raggedright\arraybackslash}p{0.857in}>{\raggedright\arraybackslash}p{0.572in}>{\raggedright\arraybackslash}p{0.572in}>{\raggedright\arraybackslash}p{0.572in}>{\raggedright\arraybackslash}p{0.572in}>{\raggedright\arraybackslash}p{0.572in}>{\raggedright\arraybackslash}p{0.572in}@{}}
+\caption{DFlash interface adaptation across math and subtitle workloads: Complete results and training records.}\\
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endfirsthead
+\toprule
+Cohort /\allowbreak{} target & Draft & Tokens & Seconds & Tok/\allowbreak{}s & Tau & vs native & vs AR \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}math & AR & 19,\allowbreak{}070 & 610.995 & 31.21 & --- & 0.2557\(\times\) & 1.0000\(\times\) \\
+math/\allowbreak{}math & original & 19,\allowbreak{}070 & 156.222 & 122.07 & 4.4771 & 1.0000\(\times\) & 3.9111\(\times\) \\
+math/\allowbreak{}math & math\_\allowbreak{}fusion & 19,\allowbreak{}070 & 129.357 & 147.42 & 5.4650 & 1.2077\(\times\) & 4.7233\(\times\) \\
+math/\allowbreak{}math & math\_\allowbreak{}body & 19,\allowbreak{}070 & 127.991 & 148.99 & 5.4827 & 1.2206\(\times\) & 4.7737\(\times\) \\
+math/\allowbreak{}math & math\_\allowbreak{}rank2 & 19,\allowbreak{}070 & 129.267 & 147.52 & 5.4601 & 1.2085\(\times\) & 4.7266\(\times\) \\
+math/\allowbreak{}math & subtitle\_\allowbreak{}fusion & 19,\allowbreak{}070 & 151.635 & 125.76 & 4.6076 & 1.0302\(\times\) & 4.0294\(\times\) \\
+math/\allowbreak{}math & subtitle\_\allowbreak{}body & 19,\allowbreak{}070 & 154.769 & 123.22 & 4.5002 & 1.0094\(\times\) & 3.9478\(\times\) \\
+math/\allowbreak{}math & subtitle\_\allowbreak{}rank2 & 19,\allowbreak{}070 & 151.074 & 126.23 & 4.6043 & 1.0341\(\times\) & 4.0443\(\times\) \\
+subtitle/\allowbreak{}subtitle & AR & 12,\allowbreak{}310 & 397.316 & 30.98 & --- & 0.5443\(\times\) & 1.0000\(\times\) \\
+subtitle/\allowbreak{}subtitle & original & 12,\allowbreak{}310 & 216.273 & 56.92 & 2.0573 & 1.0000\(\times\) & 1.8371\(\times\) \\
+subtitle/\allowbreak{}subtitle & math\_\allowbreak{}fusion & 12,\allowbreak{}310 & 218.622 & 56.31 & 2.0281 & 0.9893\(\times\) & 1.8174\(\times\) \\
+subtitle/\allowbreak{}subtitle & math\_\allowbreak{}body & 12,\allowbreak{}310 & 216.268 & 56.92 & 2.0541 & 1.0000\(\times\) & 1.8371\(\times\) \\
+subtitle/\allowbreak{}subtitle & math\_\allowbreak{}rank2 & 12,\allowbreak{}310 & 217.931 & 56.49 & 2.0291 & 0.9924\(\times\) & 1.8231\(\times\) \\
+subtitle/\allowbreak{}subtitle & subtitle\_\allowbreak{}fusion & 12,\allowbreak{}310 & 214.472 & 57.40 & 2.0652 & 1.0084\(\times\) & 1.8525\(\times\) \\
+subtitle/\allowbreak{}subtitle & subtitle\_\allowbreak{}body & 12,\allowbreak{}310 & 215.045 & 57.24 & 2.0511 & 1.0057\(\times\) & 1.8476\(\times\) \\
+subtitle/\allowbreak{}subtitle & subtitle\_\allowbreak{}rank2 & 12,\allowbreak{}310 & 214.892 & 57.28 & 2.0616 & 1.0064\(\times\) & 1.8489\(\times\) \\
+math/\allowbreak{}base & AR & 19,\allowbreak{}918 & 542.645 & 36.71 & --- & 0.2593\(\times\) & 1.0000\(\times\) \\
+math/\allowbreak{}base & original & 19,\allowbreak{}918 & 140.708 & 141.56 & 4.6225 & 1.0000\(\times\) & 3.8565\(\times\) \\
+math/\allowbreak{}base & math\_\allowbreak{}fusion & 19,\allowbreak{}918 & 118.148 & 168.59 & 5.5537 & 1.1909\(\times\) & 4.5929\(\times\) \\
+math/\allowbreak{}base & subtitle\_\allowbreak{}fusion & 19,\allowbreak{}918 & 137.255 & 145.12 & 4.7367 & 1.0252\(\times\) & 3.9536\(\times\) \\
+subtitle/\allowbreak{}base & AR & 11,\allowbreak{}517 & 314.039 & 36.67 & --- & 0.6237\(\times\) & 1.0000\(\times\) \\
+subtitle/\allowbreak{}base & original & 11,\allowbreak{}517 & 195.870 & 58.80 & 1.9063 & 1.0000\(\times\) & 1.6033\(\times\) \\
+subtitle/\allowbreak{}base & math\_\allowbreak{}fusion & 11,\allowbreak{}517 & 194.613 & 59.18 & 1.9199 & 1.0065\(\times\) & 1.6137\(\times\) \\
+subtitle/\allowbreak{}base & subtitle\_\allowbreak{}fusion & 11,\allowbreak{}517 & 195.991 & 58.76 & 1.9123 & 0.9994\(\times\) & 1.6023\(\times\) \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.989in}>{\raggedright\arraybackslash}p{0.495in}>{\raggedright\arraybackslash}p{0.495in}>{\raggedright\arraybackslash}p{0.495in}>{\raggedright\arraybackslash}p{0.495in}>{\raggedright\arraybackslash}p{0.495in}>{\raggedright\arraybackslash}p{1.767in}@{}}
+\caption{DFlash interface adaptation across math and subtitle workloads: Complete results and training records.}\\
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endfirsthead
+\toprule
+Fit & Parameters & Steps & GPUs & Fit s & Fit GPU-h & Epoch-average loss \\
+\midrule\endhead
+\bottomrule\endfoot
+full/\allowbreak{}draft\_\allowbreak{}r3 & 860,\allowbreak{}160 & 576 & 2 & 85.266 & 0.0474 & 5.188511 \(\to\) 4.920046 \(\to\) 4.854699 \\
+full/\allowbreak{}fusion\_\allowbreak{}r56 & 860,\allowbreak{}160 & 576 & 2 & 69.681 & 0.0387 & 5.097506 \(\to\) 4.939624 \(\to\) 4.899751 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.712in}>{\raggedright\arraybackslash}p{0.972in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}@{}}
+\caption{DFlash interface adaptation across math and subtitle workloads: Ac\-ceptance positions and task diagnostic.}\\
+\toprule
+Workload/\allowbreak{}target & Draft & P(L\(\ge\)1) & P(L\(\ge\)2) & P(L\(\ge\)4) & P(L\(\ge\)8) \\
+\midrule\endfirsthead
+\toprule
+Workload/\allowbreak{}target & Draft & P(L\(\ge\)1) & P(L\(\ge\)2) & P(L\(\ge\)4) & P(L\(\ge\)8) \\
+\midrule\endhead
+\bottomrule\endfoot
+Math/\allowbreak{}math LoRA & Original & 0.7633 & 0.5934 & 0.3418 & 0.1533 \\
+Math/\allowbreak{}math LoRA & Math fusion & 0.8309 & 0.6788 & 0.4619 & 0.2246 \\
+Math/\allowbreak{}math LoRA & Math rank2 & 0.8302 & 0.6779 & 0.4632 & 0.2247 \\
+Subtitles/\allowbreak{}subtitle LoRA & Original & 0.4614 & 0.2108 & 0.0492 & 0.0249 \\
+Subtitles/\allowbreak{}subtitle LoRA & Subtitle fusion & 0.4667 & 0.2100 & 0.0503 & 0.0246 \\
+Subtitles/\allowbreak{}subtitle LoRA & Subtitle rank2 & 0.4659 & 0.2088 & 0.0504 & 0.0247 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Fusion steering on Math and KiCad}\label{study:2026-09-09_dflash_fusion_interpretability}
+\noindent\textit{Historical study date:} 2026-09-09.
+Paired fixed-prefix interventions use independently fitted Math/\allowbreak{}KiCad fusion-r56 experts. Reused uniform-CE training takes 179.8/\allowbreak{}636.9 seconds on two GPUs,\allowbreak{} respectively. These are offline prediction and geometry results on 32 prompts per domain,\allowbreak{} not live speed measurements. Methods define training-only mean calibration,\allowbreak{} target-shift projection and the two-domain cross-expert control.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.531in}>{\raggedright\arraybackslash}p{1.061in}>{\raggedright\arraybackslash}p{1.334in}>{\raggedright\arraybackslash}p{0.531in}>{\raggedright\arraybackslash}p{0.940in}>{\raggedright\arraybackslash}p{0.879in}@{}}
+\caption{Fusion steering on Math and KiCad: Direction and low-rank geometry.}\\
+\toprule
+Domain & Top1 /\allowbreak{} top2 weight energy & Response correction energy in mean component & Mean $\cos(c,t)$ & Correction energy parallel to t & CE gain retained by $c_\perp$ \\
+\midrule\endfirsthead
+\toprule
+Domain & Top1 /\allowbreak{} top2 weight energy & Response correction energy in mean component & Mean $\cos(c,t)$ & Correction energy parallel to t & CE gain retained by $c_\perp$ \\
+\midrule\endhead
+\bottomrule\endfoot
+Math & 83.28\% /\allowbreak{}99.93\% & 92.60\% & -0.0294 & 0.23\% & 100.3\% \\
+KiCad & 95.56\% /\allowbreak{}98.46\% & 90.34\% & -0.0513 & 0.49\% & 96.1\% \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.559in}>{\raggedright\arraybackslash}p{0.559in}>{\raggedright\arraybackslash}p{0.559in}>{\raggedright\arraybackslash}p{0.607in}>{\raggedright\arraybackslash}p{0.559in}>{\raggedright\arraybackslash}p{0.559in}>{\raggedright\arraybackslash}p{0.575in}>{\raggedright\arraybackslash}p{0.559in}>{\raggedright\arraybackslash}p{0.607in}@{}}
+\caption{Fusion steering on Math and KiCad: Causal fixed-prefix results.}\\
+\toprule
+Domain & Native & Own correction & Training mean $\mu$ & Centered $c-\mu$ & Parallel only & Perpendicular only & Undo target shift & Reversed correction \\
+\midrule\endfirsthead
+\toprule
+Domain & Native & Own correction & Training mean $\mu$ & Centered $c-\mu$ & Parallel only & Perpendicular only & Undo target shift & Reversed correction \\
+\midrule\endhead
+\bottomrule\endfoot
+Math & 3.0737 & 1.8724 & 1.9914 & 2.7516 & 3.0712 & 1.8692 & 3.0829 & 5.9635 \\
+KiCad & 2.1279 & 1.3407 & 1.4449 & 1.6503 & 1.9945 & 1.3717 & 1.7293 & 6.4284 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.765in}>{\raggedright\arraybackslash}p{2.404in}>{\raggedright\arraybackslash}p{2.241in}@{}}
+\caption{Fusion steering on Math and KiCad: Causal fixed-prefix results.}\\
+\toprule
+Domain & Top1 native /\allowbreak{} own /\allowbreak{} mean & All15 fixed-prefix agreement native /\allowbreak{} own /\allowbreak{} mean \\
+\midrule\endfirsthead
+\toprule
+Domain & Top1 native /\allowbreak{} own /\allowbreak{} mean & All15 fixed-prefix agreement native /\allowbreak{} own /\allowbreak{} mean \\
+\midrule\endhead
+\bottomrule\endfoot
+Math & 47.16\% /\allowbreak{}53.85\% /\allowbreak{}51.89\% & 6.98\% /\allowbreak{}9.77\% /\allowbreak{}7.91\% \\
+KiCad & 61.47\% /\allowbreak{}71.76\% /\allowbreak{}69.31\% & 13.39\% /\allowbreak{}43.75\% /\allowbreak{}32.14\% \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.803in}>{\raggedright\arraybackslash}p{1.803in}>{\raggedright\arraybackslash}p{1.803in}@{}}
+\caption{Fusion steering on Math and KiCad: Causal fixed-prefix results.}\\
+\toprule
+Target & Math expert & KiCad expert \\
+\midrule\endfirsthead
+\toprule
+Target & Math expert & KiCad expert \\
+\midrule\endhead
+\bottomrule\endfoot
+Math & 1.8724 & 2.9346 \\
+KiCad & 2.0168 & 1.3407 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Two-target fusion-expert routing}\label{study:2026-09-09_dflash_moe_deployment}
+\noindent\textit{Historical study date:} 2026-09-09.
+The independently trained Math/\allowbreak{}KiCad pair compares direct target-ID selection,\allowbreak{} a frozen-expert router,\allowbreak{} and jointly fitted experts plus router. It uses uniform block CE,\allowbreak{} 4,\allowbreak{}096 examples per domain,\allowbreak{} three epochs and 3,\allowbreak{}072 updates. This is serial alternating-target evaluation,\allowbreak{} not concurrent serving. Router-only fitting takes 801.6 seconds and inherits 816.7 seconds of two-GPU expert fitting; scratch takes 802.0 seconds without those expert fits.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.542in}>{\raggedright\arraybackslash}p{0.542in}>{\raggedright\arraybackslash}p{0.581in}>{\raggedright\arraybackslash}p{0.542in}>{\raggedright\arraybackslash}p{0.542in}>{\raggedright\arraybackslash}p{0.542in}>{\raggedright\arraybackslash}p{1.937in}@{}}
+\caption{Two-target fusion-expert routing: Exact loss and fitting recipe.}\\
+\toprule
+Set & Fit & Trainable params & Steps & Fit seconds & Fit GPU-h & Epoch mean CE \\
+\midrule\endfirsthead
+\toprule
+Set & Fit & Trainable params & Steps & Fit seconds & Fit GPU-h & Epoch mean CE \\
+\midrule\endhead
+\bottomrule\endfoot
+pair & router & 25,\allowbreak{}604 & 3072 & 801.6 & 0.4453 & 1.32490 \(\to\) 1.33357 \(\to\) 1.32453 \\
+pair & scratch & 1,\allowbreak{}745,\allowbreak{}924 & 3072 & 802.0 & 0.4455 & 1.53988 \(\to\) 1.33379 \(\to\) 1.29622 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}>{\raggedright\arraybackslash}p{0.571in}@{}}
+\caption{Two-target fusion-expert routing: Measurement contract and results.}\\
+\toprule
+Set & Policy & Domain/\allowbreak{}traffic & Tok/\allowbreak{}s & Tau & vs Native & vs Select & vs inherited AR\\
+\midrule\endfirsthead
+\toprule
+Set & Policy & Domain/\allowbreak{}traffic & Tok/\allowbreak{}s & Tau & vs Native & vs Select & vs inherited AR\\
+\midrule\endhead
+\bottomrule\endfoot
+pair & native & traffic & 157.14 & 5.8963 & 1.0000\(\times\) & 0.7919\(\times\) & 5.4687\(\times\)\\
+pair & native & math & 119.85 & 4.4771 & 1.0000\(\times\) & 0.8310\(\times\) & 3.8400\(\times\)\\
+pair & native & kicad & 158.61 & 5.9526 & 1.0000\(\times\) & 0.7904\(\times\) & 5.5328\(\times\)\\
+pair & select & traffic & 198.42 & 7.4247 & 1.2627\(\times\) & 1.0000\(\times\) & 6.9053\(\times\)\\
+pair & select & math & 144.23 & 5.4650 & 1.2034\(\times\) & 1.0000\(\times\) & 4.6211\(\times\)\\
+pair & select & kicad & 200.66 & 7.5048 & 1.2652\(\times\) & 1.0000\(\times\) & 7.0000\(\times\)\\
+pair & router & traffic & 194.56 & 7.4190 & 1.2382\(\times\) & 0.9806\(\times\) & 6.7712\(\times\)\\
+pair & router & math & 141.55 & 5.4517 & 1.1811\(\times\) & 0.9814\(\times\) & 4.5353\(\times\)\\
+pair & router & kicad & 196.76 & 7.4996 & 1.2405\(\times\) & 0.9805\(\times\) & 6.8637\(\times\)\\
+pair & scratch & traffic & 200.16 & 7.6272 & 1.2738\(\times\) & 1.0088\(\times\) & 6.9660\(\times\)\\
+pair & scratch & math & 142.35 & 5.4849 & 1.1878\(\times\) & 0.9870\(\times\) & 4.5610\(\times\)\\
+pair & scratch & kicad & 202.61 & 7.7170 & 1.2774\(\times\) & 1.0097\(\times\) & 7.0679\(\times\)\\\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.938in}>{\raggedright\arraybackslash}p{1.364in}>{\raggedright\arraybackslash}p{1.364in}>{\raggedright\arraybackslash}p{0.938in}>{\raggedright\arraybackslash}p{0.716in}@{}}
+\caption{Two-target fusion-expert routing: Measurement contract and results.}\\
+\toprule
+Set/\allowbreak{}policy & Traffic95\% CI vs Native & vs Select & Routing mean/\allowbreak{}p95 ms & Routing time fraction \\
+\midrule\endfirsthead
+\toprule
+Set/\allowbreak{}policy & Traffic95\% CI vs Native & vs Select & Routing mean/\allowbreak{}p95 ms & Routing time fraction \\
+\midrule\endhead
+\bottomrule\endfoot
+pair/\allowbreak{}native & [1.0000,\allowbreak{} 1.0000] & [0.7854,\allowbreak{} 0.7989] & 0.750/\allowbreak{}1.372 & 0.0046\% \\
+pair/\allowbreak{}select & [1.2518,\allowbreak{} 1.2733] & [1.0000,\allowbreak{} 1.0000] & 2.090/\allowbreak{}2.662 & 0.0161\% \\
+pair/\allowbreak{}router & [1.2275,\allowbreak{} 1.2485] & [0.9796,\allowbreak{} 0.9815] & 1.023/\allowbreak{}1.615 & 0.0077\% \\
+pair/\allowbreak{}scratch & [1.2622,\allowbreak{} 1.2849] & [1.0068,\allowbreak{} 1.0108] & 1.004/\allowbreak{}1.625 & 0.0078\% \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.501in}>{\raggedright\arraybackslash}p{0.914in}>{\raggedright\arraybackslash}p{2.036in}>{\raggedright\arraybackslash}p{0.914in}@{}}
+\caption{Two-target fusion-expert routing: Routing and execution cost.}\\
+\toprule
+Set/\allowbreak{}fit & Context domain & Mean expert probabilities (math,\allowbreak{} KiCad) & Mean entropy \\
+\midrule\endfirsthead
+\toprule
+Set/\allowbreak{}fit & Context domain & Mean expert probabilities (math,\allowbreak{} KiCad) & Mean entropy \\
+\midrule\endhead
+\bottomrule\endfoot
+pair/\allowbreak{}router & math & 0.9978,\allowbreak{} 0.0022 & 0.0139 \\
+pair/\allowbreak{}router & kicad & 0.0300,\allowbreak{} 0.9700 & 0.0654 \\
+pair/\allowbreak{}scratch & math & 0.9990,\allowbreak{} 0.0010 & 0.0064 \\
+pair/\allowbreak{}scratch & kicad & 0.0569,\allowbreak{} 0.9431 & 0.0415 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder: fusion-only adaptation}\label{study:2026-09-09_dflash_nanocoder}
+\noindent\textit{Historical study date:} 2026-09-09.
+The deployed target in every condition is \textbf{Qwen3-4B + usernamebetter/\allowbreak{}nanocoder-v1}. This study fits one fusion-LoRA checkpoint and compares it with the unchanged native DFlash under identical target,\allowbreak{} prompts and decoding. No drafter-body update,\allowbreak{} architecture search,\allowbreak{} learned router or MoE fit is included.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.912in}>{\raggedright\arraybackslash}p{0.581in}>{\raggedright\arraybackslash}p{0.535in}>{\raggedright\arraybackslash}p{0.535in}>{\raggedright\arraybackslash}p{0.535in}>{\raggedright\arraybackslash}p{0.551in}>{\raggedright\arraybackslash}p{0.581in}@{}}
+\caption{NanoCoder: fusion-only adaptation: Benchmark and results.}\\
+\toprule
+Pipeline & Sum request seconds & Tokens/\allowbreak{}s & vs AR & vs native & Mean length $\tau$ & Proposal acceptance \\
+\midrule\endfirsthead
+\toprule
+Pipeline & Sum request seconds & Tokens/\allowbreak{}s & vs AR & vs native & Mean length $\tau$ & Proposal acceptance \\
+\midrule\endhead
+\bottomrule\endfoot
+Adapted target AR & 909.63 & 31.15 & 1.0000\(\times\) & --- & --- & --- \\
+Adapted target + native DFlash & 203.05 & 139.53 & 4.4798\(\times\) & 1.0000\(\times\) & 5.0415 & 26.94\% \\
+Adapted target + fusion-r56 DFlash & 199.18 & 142.25 & 4.5669\(\times\) & 1.0194\(\times\) & 5.1320 & 27.55\% \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder: dense token supervision for fusion LoRA}\label{study:2026-09-09_dflash_nanocoder_dense}
+\noindent\textit{Historical study date:} 2026-09-09.
+Dense coverage gives \textbf{1.0011\(\times\) the sampled fit} (paired-prompt 95\% interval \textbf{0.9952--1.0074\(\times\)}): no convincing live speed improvement in this trial,\allowbreak{} despite modestly better fixed-prefix predictions.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.796in}>{\raggedright\arraybackslash}p{0.619in}>{\raggedright\arraybackslash}p{0.619in}>{\raggedright\arraybackslash}p{0.619in}>{\raggedright\arraybackslash}p{0.619in}>{\raggedright\arraybackslash}p{0.619in}>{\raggedright\arraybackslash}p{0.672in}>{\raggedright\arraybackslash}p{0.619in}@{}}
+\caption{NanoCoder: dense token supervision for fusion LoRA: Matched vLLM benchmark.}\\
+\toprule
+Condition & Tok/\allowbreak{}s & vs native & vs sampled & vs AR (inherited) & Mean \(\tau\) & Ac\-ceptance fraction & Fit minutes \\
+\midrule\endfirsthead
+\toprule
+Condition & Tok/\allowbreak{}s & vs native & vs sampled & vs AR (inherited) & Mean \(\tau\) & Ac\-ceptance fraction & Fit minutes \\
+\midrule\endhead
+\bottomrule\endfoot
+Native & 139.90 & 1.0000\(\times\) & 0.9604\(\times\) & 4.4917\(\times\) & 5.0415 & 26.94\% & --- \\
+Sampled 18K & 145.67 & 1.0413\(\times\) & 1.0000\(\times\) & 4.6770\(\times\) & 5.2693 & 28.46\% & 15.6 \\
+Dense 18K & 145.84 & 1.0424\(\times\) & 1.0011\(\times\) & 4.6822\(\times\) & 5.2810 & 28.54\% & 44.7 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.767in}>{\raggedright\arraybackslash}p{0.671in}>{\raggedright\arraybackslash}p{0.671in}>{\raggedright\arraybackslash}p{0.671in}>{\raggedright\arraybackslash}p{1.304in}>{\raggedright\arraybackslash}p{1.189in}@{}}
+\caption{NanoCoder: dense token supervision for fusion LoRA: Fixed-prefix diagnostic.}\\
+\toprule
+Model & CE & Top1 & All15 agreement & Fixed-prefix accepted draft tokens & Mean correction energy fraction \\
+\midrule\endfirsthead
+\toprule
+Model & CE & Top1 & All15 agreement & Fixed-prefix accepted draft tokens & Mean correction energy fraction \\
+\midrule\endhead
+\bottomrule\endfoot
+Native & 2.2607 & 50.39\% & 8.89\% & 4.7256 & --- \\
+Sampled18K & 1.8739 & 55.30\% & 11.93\% & 5.3965 & 74.40\% \\
+Dense18K & 1.8514 & 55.75\% & 12.51\% & 5.5020 & 73.58\% \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder: where fusion adaptation helps and fails}\label{study:2026-09-09_dflash_nanocoder_diagnosis}
+\noindent\textit{Historical study date:} 2026-09-09.
+The completed fusion-r56 model improves prediction probabilities more than uninterrupted exact drafting. On all128 held-out prompts,\allowbreak{} fixed-prefix CE falls2.2607\(\to\)1.9465,\allowbreak{} while top1 agreement rises50.39\%\(\to\)53.10\%. Approximately99.0\% of the \textbf{net summed CE reduction} occurs on positions wrong in both conditions. This is an accounting decomposition,\allowbreak{} not a claim that99\% of predictions are wrong.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.468in}>{\raggedright\arraybackslash}p{0.971in}>{\raggedright\arraybackslash}p{0.971in}@{}}
+\caption{NanoCoder: where fusion adaptation helps and fails: Results.}\\
+\toprule
+Metric & Native & Fusion-r56 \\
+\midrule\endfirsthead
+\toprule
+Metric & Native & Fusion-r56 \\
+\midrule\endhead
+\bottomrule\endfoot
+Valid-token-weighted CE & 2.2607 & 1.9465 \\
+Top1 agreement & 50.39\% & 53.10\% \\
+All15 exact agreement & 8.89\% & 10.29\% \\
+Mean fixed-prefix accepted draft tokens & 4.7256 & 4.9844 \\
+Live acceptance length including verifier token (inherited) & 5.0415 & 5.1320 \\
+Live speedup vs native (inherited) & 1.0000\(\times\) & 1.0194\(\times\) \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.091in}>{\raggedright\arraybackslash}p{0.976in}>{\raggedright\arraybackslash}p{2.342in}@{}}
+\caption{NanoCoder: where fusion adaptation helps and fails: Results.}\\
+\toprule
+Prediction transition & Token positions & Summed CE reduction (native minus adapted) \\
+\midrule\endfirsthead
+\toprule
+Prediction transition & Token positions & Summed CE reduction (native minus adapted) \\
+\midrule\endhead
+\bottomrule\endfoot
+Wrong \(\to\) wrong & 5,\allowbreak{}717 & +4,\allowbreak{}159.66 \\
+Wrong \(\to\) correct & 916 & +1,\allowbreak{}062.35 \\
+Correct \(\to\) wrong & 554 & -586.39 \\
+Correct \(\to\) correct & 6,\allowbreak{}183 & -435.63 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.082in}>{\raggedright\arraybackslash}p{2.164in}>{\raggedright\arraybackslash}p{2.164in}@{}}
+\caption{NanoCoder: where fusion adaptation helps and fails: Results.}\\
+\toprule
+Proposal position & Native \(\to\) adapted top1 & Native \(\to\) adapted prefix survival \\
+\midrule\endfirsthead
+\toprule
+Proposal position & Native \(\to\) adapted top1 & Native \(\to\) adapted prefix survival \\
+\midrule\endhead
+\bottomrule\endfoot
+1 & 82.91\% \(\to\)85.94\% & 82.91\% \(\to\)85.94\% \\
+5 & 59.53\% \(\to\)61.88\% & 43.83\% \(\to\)46.75\% \\
+10 & 40.27\% \(\to\)42.76\% & 22.85\% \(\to\)23.64\% \\
+15 & 23.98\% \(\to\)27.60\% & 8.89\% \(\to\)10.29\% \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder acceptance-aware objective comparison}\label{study:2026-09-09_dflash_nanocoder_objectives}
+\noindent\textit{Historical study date:} 2026-09-09.
+The target is the actual BF16 Qwen3-4B with NanoCoder active in every evaluation. This study changes the fusion-adaptation objective while retaining the completed dense experiment's data,\allowbreak{} initialization,\allowbreak{} supervision positions and optimizer budget.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.707in}>{\raggedright\arraybackslash}p{0.707in}>{\raggedright\arraybackslash}p{0.707in}>{\raggedright\arraybackslash}p{0.707in}>{\raggedright\arraybackslash}p{0.888in}>{\raggedright\arraybackslash}p{0.707in}>{\raggedright\arraybackslash}p{0.808in}@{}}
+\caption{NanoCoder acceptance-aware objective comparison: Results.}\\
+\toprule
+Objective & tok/\allowbreak{}s & \(\times\) native & \(\times\) uniform & Mean accepted length \(\tau\) & Ac\-cepted/\allowbreak{}proposed & Fit seconds (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Objective & tok/\allowbreak{}s & \(\times\) native & \(\times\) uniform & Mean accepted length \(\tau\) & Ac\-cepted/\allowbreak{}proposed & Fit seconds (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+native & 139.64 & 1.0000 & 0.9557 & 5.0415 & 26.94\% & --- \\
+uniform & 146.12 & 1.0464 & 1.0000 & 5.2810 & 28.54\% & 2683.4 (reused) \\
+decay7 & 146.19 & 1.0469 & 1.0005 & 5.2874 & 28.58\% & 2714.0 \\
+auf & 149.66 & 1.0718 & 1.0242 & 5.4251 & 29.50\% & 2792.1 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.694in}>{\raggedright\arraybackslash}p{0.694in}>{\raggedright\arraybackslash}p{0.912in}>{\raggedright\arraybackslash}p{1.586in}>{\raggedright\arraybackslash}p{0.694in}>{\raggedright\arraybackslash}p{0.694in}@{}}
+\caption{NanoCoder acceptance-aware objective comparison: Results.}\\
+\toprule
+Objective & Timed seconds & \(\times\) AR (inherited timing) & Native ratio 95\% interval & Capped /\allowbreak{} 128 & Fit GPU-hours \\
+\midrule\endfirsthead
+\toprule
+Objective & Timed seconds & \(\times\) AR (inherited timing) & Native ratio 95\% interval & Capped /\allowbreak{} 128 & Fit GPU-hours \\
+\midrule\endhead
+\bottomrule\endfoot
+native & 202.9 & 4.483 & [1.0000,\allowbreak{} 1.0000] & 0 & --- \\
+uniform & 193.9 & 4.691 & [1.0345,\allowbreak{} 1.0601] & 0 & 1.491 (reused) \\
+decay7 & 193.8 & 4.694 & [1.0357,\allowbreak{} 1.0594] & 0 & 1.508 \\
+auf & 189.3 & 4.805 & [1.0586,\allowbreak{} 1.0868] & 0 & 1.551 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.858in}>{\raggedright\arraybackslash}p{0.858in}>{\raggedright\arraybackslash}p{0.858in}>{\raggedright\arraybackslash}p{1.226in}>{\raggedright\arraybackslash}p{1.520in}@{}}
+\caption{NanoCoder acceptance-aware objective comparison: Results.}\\
+\toprule
+Fit & CE & Top1 \% & Fixed-prefix draft length & Extended /\allowbreak{} shortened vs uniform \\
+\midrule\endfirsthead
+\toprule
+Fit & CE & Top1 \% & Fixed-prefix draft length & Extended /\allowbreak{} shortened vs uniform \\
+\midrule\endhead
+\bottomrule\endfoot
+native & 2.2607 & 50.39 & 4.7256 & --- \\
+uniform & 1.8514 & 55.75 & 5.5020 & --- \\
+decay7 & 1.8555 & 55.50 & 5.4893 & 34 /\allowbreak{} 50 \\
+auf & 2.1542 & 56.16 & 5.7578 & 130 /\allowbreak{} 81 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder: continued fusion training with more examples and longer rollouts}\label{study:2026-09-09_dflash_nanocoder_scaling}
+\noindent\textit{Historical study date:} 2026-09-09.
+Test whether NanoCoder's modest initial gain improves through additional fusion-only training. Every target call uses the same BF16 Qwen3-4B plus NanoCoder LoRA. Preserve the original completed experiment and its checkpoint; run three predeclared continuations with identical final-checkpoint selection. No target fine-tuning,\allowbreak{} draft-body adaptation,\allowbreak{} MoE training or mixture deployment is included.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.435in}>{\raggedright\arraybackslash}p{1.545in}>{\raggedright\arraybackslash}p{0.773in}>{\raggedright\arraybackslash}p{0.773in}>{\raggedright\arraybackslash}p{0.795in}@{}}
+\caption{NanoCoder: continued fusion training with more examples and longer rollouts: Three continued fits.}\\
+\toprule
+Fit & Training prompts & Response cap & Additional epochs & Additional updates \\
+\midrule\endfirsthead
+\toprule
+Fit & Training prompts & Response cap & Additional epochs & Additional updates \\
+\midrule\endhead
+\bottomrule\endfoot
+Control & 4,\allowbreak{}096 original & 4,\allowbreak{}096 & 3 & 1,\allowbreak{}536 \\
+Longer rollouts & 4,\allowbreak{}096 original & 16,\allowbreak{}384 & 3 & 1,\allowbreak{}536 \\
+Expanded data & 18,\allowbreak{}016 nested & 16,\allowbreak{}384 & 3 & 6,\allowbreak{}756 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.000in}>{\raggedright\arraybackslash}p{0.539in}>{\raggedright\arraybackslash}p{0.539in}>{\raggedright\arraybackslash}p{0.539in}>{\raggedright\arraybackslash}p{0.739in}>{\raggedright\arraybackslash}p{0.539in}>{\raggedright\arraybackslash}p{0.585in}>{\raggedright\arraybackslash}p{0.708in}@{}}
+\caption{NanoCoder: continued fusion training with more examples and longer rollouts: Evaluation.}\\
+\toprule
+Condition & Tok/\allowbreak{}s & vs native & vs initial fit & vs AR (inherited timing) & Mean \(\tau\) & Ac\-ceptance fraction & Incremental fit seconds \\
+\midrule\endfirsthead
+\toprule
+Condition & Tok/\allowbreak{}s & vs native & vs initial fit & vs AR (inherited timing) & Mean \(\tau\) & Ac\-ceptance fraction & Incremental fit seconds \\
+\midrule\endhead
+\bottomrule\endfoot
+Native & 139.59 & 1.0000\(\times\) & 0.9847\(\times\) & 4.4815\(\times\) & 5.0415 & 26.94\% & --- \\
+Initial fit & 141.76 & 1.0156\(\times\) & 1.0000\(\times\) & 4.5514\(\times\) & 5.1320 & 27.55\% & --- \\
+More optimization & 143.60 & 1.0288\(\times\) & 1.0130\(\times\) & 4.6106\(\times\) & 5.1863 & 27.91\% & 199.8 \\
+Longer rollouts & 142.88 & 1.0236\(\times\) & 1.0079\(\times\) & 4.5872\(\times\) & 5.1684 & 27.79\% & 220.8 \\
+Expanded data & 145.61 & 1.0431\(\times\) & 1.0271\(\times\) & 4.6749\(\times\) & 5.2693 & 28.46\% & 935.6 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.789in}>{\raggedright\arraybackslash}p{0.789in}>{\raggedright\arraybackslash}p{0.789in}>{\raggedright\arraybackslash}p{0.789in}>{\raggedright\arraybackslash}p{1.127in}>{\raggedright\arraybackslash}p{0.992in}@{}}
+\caption{NanoCoder: continued fusion training with more examples and longer rollouts: Fixed-prefix comparison.}\\
+\toprule
+Checkpoint & CE & Top1 & All15 agreement & Fixed-prefix draft length & Correction mean energy \\
+\midrule\endfirsthead
+\toprule
+Checkpoint & CE & Top1 & All15 agreement & Fixed-prefix draft length & Correction mean energy \\
+\midrule\endhead
+\bottomrule\endfoot
+original & 1.9465 & 53.10\% & 10.29\% & 4.9844 & 90.97\% \\
+control & 1.9252 & 53.74\% & 10.41\% & 5.0811 & 87.71\% \\
+long & 1.9242 & 53.77\% & 10.53\% & 5.0723 & 87.35\% \\
+scale & 1.8739 & 55.30\% & 11.93\% & 5.3965 & 74.40\% \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Learned context steering versus fusion adaptation}\label{study:2026-09-09_dflash_steering}
+\noindent\textit{Historical study date:} 2026-09-09.
+This study tests whether the benefit of fusion adaptation can be obtained with a single learned context vector,\allowbreak{} and whether adding that vector to fusion LoRA helps further. Math and KiCad always use their own active target LoRAs.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.410in}>{\raggedright\arraybackslash}p{0.637in}>{\raggedright\arraybackslash}p{0.637in}>{\raggedright\arraybackslash}p{0.637in}>{\raggedright\arraybackslash}p{0.637in}>{\raggedright\arraybackslash}p{0.637in}>{\raggedright\arraybackslash}p{0.637in}@{}}
+\caption{Learned context steering versus fusion adaptation: Results.}\\
+\toprule
+Domain /\allowbreak{} variant & tok/\allowbreak{}s & \(\times\) native & \(\tau\) & Ac\-ceptance \% & Fit seconds & Train GPU-hours \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} variant & tok/\allowbreak{}s & \(\times\) native & \(\tau\) & Ac\-ceptance \% & Fit seconds & Train GPU-hours \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}native & 122.49 & 1.0000 & 4.4771 & 23.18 & --- & --- \\
+math/\allowbreak{}training\_\allowbreak{}mean & 138.17 & 1.1281 & 5.0789 & 27.19 & 193.0 (parent fit) & 0.107 (reused) \\
+math/\allowbreak{}bias & 129.70 & 1.0589 & 4.7534 & 25.02 & 191.8 & 0.107 \\
+math/\allowbreak{}fusion\_\allowbreak{}r56 & 147.84 & 1.2069 & 5.4482 & 29.65 & 193.0 & 0.107 \\
+math/\allowbreak{}bias\_\allowbreak{}fusion & 147.83 & 1.2069 & 5.4588 & 29.73 & 194.7 & 0.108 \\
+kicad/\allowbreak{}native & 159.61 & 1.0000 & 5.9526 & 33.02 & --- & --- \\
+kicad/\allowbreak{}training\_\allowbreak{}mean & 189.62 & 1.1880 & 7.0554 & 40.37 & 599.8 (parent fit) & 0.333 (reused) \\
+kicad/\allowbreak{}bias & 175.01 & 1.0965 & 6.5208 & 36.81 & 600.5 & 0.334 \\
+kicad/\allowbreak{}fusion\_\allowbreak{}r56 & 202.08 & 1.2661 & 7.5045 & 43.36 & 599.8 & 0.333 \\
+kicad/\allowbreak{}bias\_\allowbreak{}fusion & 202.15 & 1.2665 & 7.5129 & 43.42 & 601.4 & 0.334 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.507in}>{\raggedright\arraybackslash}p{0.681in}>{\raggedright\arraybackslash}p{0.895in}>{\raggedright\arraybackslash}p{1.556in}>{\raggedright\arraybackslash}p{0.681in}@{}}
+\caption{Learned context steering versus fusion adaptation: Results.}\\
+\toprule
+Domain /\allowbreak{} variant & Timed seconds & \(\times\) AR (inherited timing) & Native ratio 95\% interval & Capped /\allowbreak{}128 \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} variant & Timed seconds & \(\times\) AR (inherited timing) & Native ratio 95\% interval & Capped /\allowbreak{}128 \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}native & 155.7 & 3.924 & [1.0000,\allowbreak{} 1.0000] & 0 \\
+math/\allowbreak{}training\_\allowbreak{}mean & 138.0 & 4.427 & [1.1050,\allowbreak{} 1.1516] & 0 \\
+math/\allowbreak{}bias & 147.0 & 4.155 & [1.0482,\allowbreak{} 1.0703] & 0 \\
+math/\allowbreak{}fusion\_\allowbreak{}r56 & 129.0 & 4.737 & [1.1802,\allowbreak{} 1.2361] & 0 \\
+math/\allowbreak{}bias\_\allowbreak{}fusion & 129.0 & 4.736 & [1.1811,\allowbreak{} 1.2351] & 0 \\
+kicad/\allowbreak{}native & 4013.2 & 5.568 & [1.0000,\allowbreak{} 1.0000] & 18 \\
+kicad/\allowbreak{}training\_\allowbreak{}mean & 3378.0 & 6.615 & [1.1800,\allowbreak{} 1.1960] & 18 \\
+kicad/\allowbreak{}bias & 3660.2 & 6.105 & [1.0911,\allowbreak{} 1.1015] & 18 \\
+kicad/\allowbreak{}fusion\_\allowbreak{}r56 & 3169.8 & 7.049 & [1.2548,\allowbreak{} 1.2772] & 18 \\
+kicad/\allowbreak{}bias\_\allowbreak{}fusion & 3168.7 & 7.052 & [1.2554,\allowbreak{} 1.2777] & 18 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.260in}>{\raggedright\arraybackslash}p{0.959in}>{\raggedright\arraybackslash}p{2.191in}@{}}
+\caption{Learned context steering versus fusion adaptation: Results.}\\
+\toprule
+Domain /\allowbreak{} alternative & \(\times\) fusion & Paired 95\% interval \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} alternative & \(\times\) fusion & Paired 95\% interval \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}training\_\allowbreak{}mean & 0.9346 & [0.9261,\allowbreak{} 0.9426] \\
+math/\allowbreak{}bias & 0.8773 & [0.8612,\allowbreak{} 0.8926] \\
+math/\allowbreak{}bias\_\allowbreak{}fusion & 1.0000 & [0.9971,\allowbreak{} 1.0028] \\
+kicad/\allowbreak{}training\_\allowbreak{}mean & 0.9384 & [0.9349,\allowbreak{} 0.9419] \\
+kicad/\allowbreak{}bias & 0.8660 & [0.8611,\allowbreak{} 0.8711] \\
+kicad/\allowbreak{}bias\_\allowbreak{}fusion & 1.0004 & [0.9996,\allowbreak{} 1.0011] \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.803in}>{\raggedright\arraybackslash}p{0.902in}>{\raggedright\arraybackslash}p{1.037in}>{\raggedright\arraybackslash}p{0.789in}>{\raggedright\arraybackslash}p{0.789in}@{}}
+\caption{Learned context steering versus fusion adaptation: Results.}\\
+\toprule
+Domain /\allowbreak{} variant & Natural-stop prompts & \(\times\) native,\allowbreak{} natural stops & Capped prompts & \(\times\) native,\allowbreak{} capped \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} variant & Natural-stop prompts & \(\times\) native,\allowbreak{} natural stops & Capped prompts & \(\times\) native,\allowbreak{} capped \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}training\_\allowbreak{}mean & 128 & 1.1281 & 0 & --- \\
+math/\allowbreak{}bias & 128 & 1.0589 & 0 & --- \\
+math/\allowbreak{}fusion\_\allowbreak{}r56 & 128 & 1.2069 & 0 & --- \\
+math/\allowbreak{}bias\_\allowbreak{}fusion & 128 & 1.2069 & 0 & --- \\
+kicad/\allowbreak{}training\_\allowbreak{}mean & 110 & 1.1885 & 18 & 1.1862 \\
+kicad/\allowbreak{}bias & 110 & 1.0978 & 18 & 1.0914 \\
+kicad/\allowbreak{}fusion\_\allowbreak{}r56 & 110 & 1.2618 & 18 & 1.2824 \\
+kicad/\allowbreak{}bias\_\allowbreak{}fusion & 110 & 1.2618 & 18 & 1.2848 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Causal analysis of learned context steering}\label{study:2026-09-09_dflash_steering_causality}
+\noindent\textit{Historical study date:} 2026-09-09.
+This separate analysis uses the completed Math/\allowbreak{}KiCad steering checkpoints. It introduces no further gradient training or target generation; two rank-one reader controls are calibrated analytically on cached training features. All labels and cached hidden states come from the actual adapted targets.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.988in}>{\raggedright\arraybackslash}p{0.752in}>{\raggedright\arraybackslash}p{0.752in}>{\raggedright\arraybackslash}p{1.075in}>{\raggedright\arraybackslash}p{0.752in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain /\allowbreak{} intervention & CE & Top1 \% & Fixed-prefix draft length & All15 \% \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} intervention & CE & Top1 \% & Fixed-prefix draft length & All15 \% \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}random\_\allowbreak{}rowspace\_\allowbreak{}reader & 1.9975 & 51.77 & 5.1484 & 7.91 \\
+math/\allowbreak{}constant\_\allowbreak{}reader & 1.9814 & 51.65 & 5.1719 & 7.91 \\
+math/\allowbreak{}reader\_\allowbreak{}residual & 2.7740 & 49.24 & 4.7930 & 7.44 \\
+math/\allowbreak{}svd1 & 1.9860 & 52.15 & 5.1445 & 8.37 \\
+math/\allowbreak{}native & 3.0737 & 47.16 & 4.6875 & 6.98 \\
+math/\allowbreak{}fusion & 1.8730 & 53.79 & 5.3125 & 9.77 \\
+math/\allowbreak{}fusion\_\allowbreak{}mean & 1.9904 & 51.89 & 5.1641 & 7.91 \\
+math/\allowbreak{}fusion\_\allowbreak{}centered & 2.7506 & 49.42 & 4.8359 & 7.44 \\
+math/\allowbreak{}bias & 2.4139 & 50.04 & 4.8711 & 7.91 \\
+math/\allowbreak{}bias\_\allowbreak{}half & 2.6951 & 48.92 & 4.7500 & 7.91 \\
+math/\allowbreak{}bias\_\allowbreak{}double & 2.1260 & 50.70 & 4.9062 & 6.98 \\
+math/\allowbreak{}negative\_\allowbreak{}bias & 4.0568 & 44.40 & 4.4375 & 6.51 \\
+math/\allowbreak{}cross\_\allowbreak{}bias\_\allowbreak{}norm\_\allowbreak{}matched & 2.8256 & 48.14 & 4.7188 & 8.37 \\
+math/\allowbreak{}combo & 1.8720 & 53.79 & 5.3398 & 10.23 \\
+math/\allowbreak{}combo\_\allowbreak{}bias\_\allowbreak{}only & 3.0268 & 47.37 & 4.6875 & 6.98 \\
+math/\allowbreak{}combo\_\allowbreak{}residual\_\allowbreak{}only & 1.8728 & 53.70 & 5.2773 & 8.84 \\
+math/\allowbreak{}radial\_\allowbreak{}bias & 3.0736 & 47.22 & 4.6953 & 6.98 \\
+math/\allowbreak{}tangent\_\allowbreak{}bias & 2.4137 & 49.99 & 4.8750 & 7.91 \\
+math/\allowbreak{}permuted\_\allowbreak{}bias\_\allowbreak{}10 & 3.1098 & 47.16 & 4.7266 & 7.91 \\
+math/\allowbreak{}permuted\_\allowbreak{}bias\_\allowbreak{}11 & 3.0548 & 47.61 & 4.7344 & 6.98 \\
+math/\allowbreak{}permuted\_\allowbreak{}bias\_\allowbreak{}12 & 3.0768 & 47.13 & 4.7070 & 8.37 \\
+kicad/\allowbreak{}random\_\allowbreak{}rowspace\_\allowbreak{}reader & 1.4527 & 68.87 & 7.8438 & 29.46 \\
+kicad/\allowbreak{}constant\_\allowbreak{}reader & 1.4326 & 69.49 & 7.8398 & 31.25 \\
+kicad/\allowbreak{}reader\_\allowbreak{}residual & 1.6665 & 67.75 & 7.4336 & 26.79 \\
+kicad/\allowbreak{}svd1 & 1.4409 & 69.10 & 7.8867 & 33.93 \\
+kicad/\allowbreak{}native & 2.1279 & 61.47 & 6.3633 & 13.39 \\
+kicad/\allowbreak{}fusion & 1.3409 & 71.85 & 8.3359 & 43.75 \\
+kicad/\allowbreak{}fusion\_\allowbreak{}mean & 1.4441 & 69.28 & 7.8906 & 31.70 \\
+kicad/\allowbreak{}fusion\_\allowbreak{}centered & 1.6509 & 67.87 & 7.4805 & 27.23 \\
+kicad/\allowbreak{}bias & 1.6889 & 67.28 & 7.3477 & 23.66 \\
+kicad/\allowbreak{}bias\_\allowbreak{}half & 1.8324 & 64.98 & 6.9688 & 18.75 \\
+kicad/\allowbreak{}bias\_\allowbreak{}double & 1.6219 & 66.51 & 7.3203 & 21.43 \\
+kicad/\allowbreak{}negative\_\allowbreak{}bias & 3.1794 & 51.59 & 5.1094 & 4.91 \\
+kicad/\allowbreak{}cross\_\allowbreak{}bias\_\allowbreak{}norm\_\allowbreak{}matched & 1.9988 & 62.21 & 6.5156 & 15.62 \\
+kicad/\allowbreak{}combo & 1.3399 & 71.79 & 8.3320 & 43.75 \\
+kicad/\allowbreak{}combo\_\allowbreak{}bias\_\allowbreak{}only & 2.0882 & 62.18 & 6.5195 & 14.29 \\
+kicad/\allowbreak{}combo\_\allowbreak{}residual\_\allowbreak{}only & 1.3421 & 71.88 & 8.3594 & 44.20 \\
+kicad/\allowbreak{}radial\_\allowbreak{}bias & 2.1272 & 61.65 & 6.4375 & 13.84 \\
+kicad/\allowbreak{}tangent\_\allowbreak{}bias & 1.6883 & 67.07 & 7.3047 & 23.21 \\
+kicad/\allowbreak{}permuted\_\allowbreak{}bias\_\allowbreak{}10 & 2.1647 & 61.26 & 6.4336 & 12.50 \\
+kicad/\allowbreak{}permuted\_\allowbreak{}bias\_\allowbreak{}11 & 2.1686 & 61.11 & 6.4414 & 13.39 \\
+kicad/\allowbreak{}permuted\_\allowbreak{}bias\_\allowbreak{}12 & 2.1339 & 61.32 & 6.3242 & 12.50 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.674in}>{\raggedright\arraybackslash}p{0.674in}>{\raggedright\arraybackslash}p{0.770in}>{\raggedright\arraybackslash}p{0.847in}>{\raggedright\arraybackslash}p{0.770in}>{\raggedright\arraybackslash}p{1.540in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain & Cos(b,\allowbreak{} \(\mu\)) & Fusion mean energy \% & Combined mean energy \% & Radial bias energy \% & RMS linearization relative error,\allowbreak{} median \\
+\midrule\endfirsthead
+\toprule
+Domain & Cos(b,\allowbreak{} \(\mu\)) & Fusion mean energy \% & Combined mean energy \% & Radial bias energy \% & RMS linearization relative error,\allowbreak{} median \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 0.5781 & 92.61 & 92.60 & 0.17 & 0.0138 \\
+kicad & 0.4271 & 90.33 & 90.13 & 0.23 & 0.0173 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.945in}>{\raggedright\arraybackslash}p{1.080in}>{\raggedright\arraybackslash}p{0.972in}>{\raggedright\arraybackslash}p{1.080in}>{\raggedright\arraybackslash}p{1.242in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain & Reader held-out mean & Reader held-out CV & SVD1 input scalar CV & CPU calibration seconds \\
+\midrule\endfirsthead
+\toprule
+Domain & Reader held-out mean & Reader held-out CV & SVD1 input scalar CV & CPU calibration seconds \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 0.9730 & 0.1313 & 0.2637 & 0.65 \\
+kicad & 1.0142 & 0.1008 & 0.3157 & 9.34 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.382in}>{\raggedright\arraybackslash}p{2.053in}>{\raggedright\arraybackslash}p{1.974in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain & Learned-rowspace reader CV & Random-rowspace reader CV \\
+\midrule\endfirsthead
+\toprule
+Domain & Learned-rowspace reader CV & Random-rowspace reader CV \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 0.1313 & 0.1912 \\
+kicad & 0.1008 & 0.2042 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.875in}>{\raggedright\arraybackslash}p{1.071in}>{\raggedright\arraybackslash}p{2.464in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain /\allowbreak{} intervention & Retained fusion CE gain \% & CE reduction vs native,\allowbreak{} paired 95\% interval \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} intervention & Retained fusion CE gain \% & CE reduction vs native,\allowbreak{} paired 95\% interval \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}constant\_\allowbreak{}reader & 91.0 & 1.0923 [0.8995,\allowbreak{} 1.2978] \\
+math/\allowbreak{}random\_\allowbreak{}rowspace\_\allowbreak{}reader & 89.6 & 1.0762 [0.8829,\allowbreak{} 1.2794] \\
+math/\allowbreak{}reader\_\allowbreak{}residual & 25.0 & 0.2997 [0.1913,\allowbreak{} 0.4216] \\
+math/\allowbreak{}svd1 & 90.6 & 1.0877 [0.8960,\allowbreak{} 1.2909] \\
+math/\allowbreak{}fusion\_\allowbreak{}mean & 90.2 & 1.0833 [0.8896,\allowbreak{} 1.2877] \\
+math/\allowbreak{}fusion\_\allowbreak{}centered & 26.9 & 0.3231 [0.1855,\allowbreak{} 0.4717] \\
+math/\allowbreak{}bias & 55.0 & 0.6598 [0.5514,\allowbreak{} 0.7756] \\
+math/\allowbreak{}combo & 100.1 & 1.2017 [0.9807,\allowbreak{} 1.4335] \\
+math/\allowbreak{}radial\_\allowbreak{}bias & 0.0 & 0.0001 [-0.0024,\allowbreak{} 0.0027] \\
+math/\allowbreak{}tangent\_\allowbreak{}bias & 55.0 & 0.6600 [0.5514,\allowbreak{} 0.7755] \\
+math/\allowbreak{}cross\_\allowbreak{}bias\_\allowbreak{}norm\_\allowbreak{}matched & 20.7 & 0.2481 [0.1777,\allowbreak{} 0.3280] \\
+kicad/\allowbreak{}constant\_\allowbreak{}reader & 88.3 & 0.6952 [0.5834,\allowbreak{} 0.8130] \\
+kicad/\allowbreak{}random\_\allowbreak{}rowspace\_\allowbreak{}reader & 85.8 & 0.6752 [0.5638,\allowbreak{} 0.7919] \\
+kicad/\allowbreak{}reader\_\allowbreak{}residual & 58.6 & 0.4614 [0.3672,\allowbreak{} 0.5639] \\
+kicad/\allowbreak{}svd1 & 87.3 & 0.6869 [0.5675,\allowbreak{} 0.8135] \\
+kicad/\allowbreak{}fusion\_\allowbreak{}mean & 86.9 & 0.6838 [0.5736,\allowbreak{} 0.7999] \\
+kicad/\allowbreak{}fusion\_\allowbreak{}centered & 60.6 & 0.4770 [0.3819,\allowbreak{} 0.5806] \\
+kicad/\allowbreak{}bias & 55.8 & 0.4390 [0.3523,\allowbreak{} 0.5315] \\
+kicad/\allowbreak{}combo & 100.1 & 0.7880 [0.6523,\allowbreak{} 0.9311] \\
+kicad/\allowbreak{}radial\_\allowbreak{}bias & 0.1 & 0.0007 [-0.0012,\allowbreak{} 0.0028] \\
+kicad/\allowbreak{}tangent\_\allowbreak{}bias & 55.9 & 0.4395 [0.3530,\allowbreak{} 0.5322] \\
+kicad/\allowbreak{}cross\_\allowbreak{}bias\_\allowbreak{}norm\_\allowbreak{}matched & 16.4 & 0.1291 [0.0971,\allowbreak{} 0.1644] \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.365in}>{\raggedright\arraybackslash}p{1.200in}>{\raggedright\arraybackslash}p{1.846in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain /\allowbreak{} rank-one control & CE excess over full fusion & Paired 95\% interval \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} rank-one control & CE excess over full fusion & Paired 95\% interval \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}constant\_\allowbreak{}reader & 0.1084 & [0.0656,\allowbreak{} 0.1564] \\
+math/\allowbreak{}random\_\allowbreak{}rowspace\_\allowbreak{}reader & 0.1245 & [0.0807,\allowbreak{} 0.1727] \\
+math/\allowbreak{}svd1 & 0.1131 & [0.0721,\allowbreak{} 0.1530] \\
+kicad/\allowbreak{}constant\_\allowbreak{}reader & 0.0917 & [0.0527,\allowbreak{} 0.1372] \\
+kicad/\allowbreak{}random\_\allowbreak{}rowspace\_\allowbreak{}reader & 0.1118 & [0.0705,\allowbreak{} 0.1587] \\
+kicad/\allowbreak{}svd1 & 0.1000 & [0.0615,\allowbreak{} 0.1517] \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.403in}>{\raggedright\arraybackslash}p{2.164in}>{\raggedright\arraybackslash}p{1.843in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain & Minimum finite radial scale & Radial sign crossings \% \\
+\midrule\endfirsthead
+\toprule
+Domain & Minimum finite radial scale & Radial sign crossings \% \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 0.99871 & 0.00000 \\
+kicad & 0.99769 & 0.00000 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.107in}>{\raggedright\arraybackslash}p{3.164in}>{\raggedright\arraybackslash}p{1.139in}@{}}
+\caption{Causal analysis of learned context steering: Results.}\\
+\toprule
+Domain & Top-two singular-direction weight energy,\allowbreak{} fusion \% & Joint-fit matrix \% \\
+\midrule\endfirsthead
+\toprule
+Domain & Top-two singular-direction weight energy,\allowbreak{} fusion \% & Joint-fit matrix \% \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 99.924 & 99.926 \\
+kicad & 98.460 & 98.399 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{GSM8K and KiCad: accept-until-fail fusion adaptation}\label{study:2026-09-10_dflash_auf_domains}
+\noindent\textit{Historical study date:} 2026-09-10.
+Standalone inference always uses Qwen3-4B with the corresponding target LoRA active.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.703in}>{\raggedright\arraybackslash}p{0.428in}>{\raggedright\arraybackslash}p{1.407in}>{\raggedright\arraybackslash}p{1.407in}>{\raggedright\arraybackslash}p{0.428in}>{\raggedright\arraybackslash}p{0.428in}>{\raggedright\arraybackslash}p{0.428in}@{}}
+\caption{GSM8K and KiCad: accept-until-fail fusion adaptation: Results.}\\
+\toprule
+Domain /\allowbreak{} variant & tokens/\allowbreak{}s & \(\times\) native [paired 95\% CI] & \(\times\) uniform [paired 95\% CI] & \(\tau\) & draft-only & accepted/\allowbreak{}proposed \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} variant & tokens/\allowbreak{}s & \(\times\) native [paired 95\% CI] & \(\times\) uniform [paired 95\% CI] & \(\tau\) & draft-only & accepted/\allowbreak{}proposed \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}native & 121.85 & 1.0000 [1.0000,\allowbreak{} 1.0000] & 0.8282 [0.8085,\allowbreak{} 0.8468] & 4.4771 & 3.4771 & 23.18\% \\
+math/\allowbreak{}uniform & 147.12 & 1.2074 [1.1809,\allowbreak{} 1.2368] & 1.0000 [1.0000,\allowbreak{} 1.0000] & 5.4482 & 4.4482 & 29.65\% \\
+math/\allowbreak{}auf & 152.18 & 1.2490 [1.2216,\allowbreak{} 1.2795] & 1.0344 [1.0229,\allowbreak{} 1.0460] & 5.6604 & 4.6604 & 31.07\% \\
+kicad/\allowbreak{}native & 159.37 & 1.0000 [1.0000,\allowbreak{} 1.0000] & 0.7896 [0.7826,\allowbreak{} 0.7970] & 5.9526 & 4.9526 & 33.02\% \\
+kicad/\allowbreak{}uniform & 201.83 & 1.2665 [1.2547,\allowbreak{} 1.2778] & 1.0000 [1.0000,\allowbreak{} 1.0000] & 7.5045 & 6.5045 & 43.36\% \\
+kicad/\allowbreak{}auf & 210.80 & 1.3227 [1.3067,\allowbreak{} 1.3382] & 1.0444 [1.0400,\allowbreak{} 1.0488] & 7.8209 & 6.8209 & 45.47\% \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{GSM8K /\allowbreak{} KiCad AUF: training-duration checkpoints on 4,\allowbreak{}096 unique examples}\label{study:2026-09-10_dflash_auf_scale}
+\noindent\textit{Historical study date:} 2026-09-10.
+
+Reuse the same4,\allowbreak{}096 cached active-target examples/\allowbreak{}domain and4096 response cap. Counts denote cumulative example presentations,\allowbreak{} not unique prompts. No new decoding/\allowbreak{}capture. Initialize fusion-r56 afresh from native DFlash,\allowbreak{} PEFT random A/\allowbreak{}zero B,\allowbreak{} seed42. AUF training keeps8 sampled masked-block anchors/\allowbreak{}example,\allowbreak{}block16 with clean anchor excluded,\allowbreak{}alpha/\allowbreak{}r=1 and860,\allowbreak{}160 trainables; drafter body,\allowbreak{} norms,\allowbreak{} embedding/\allowbreak{}head and target frozen.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.962in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.499in}>{\raggedright\arraybackslash}p{0.684in}@{}}
+\caption{GSM8K /\allowbreak{} KiCad AUF: training-duration checkpoints on 4,\allowbreak{}096 unique examples: Results.}\\
+\toprule
+Domain /\allowbreak{} checkpoint & tokens/\allowbreak{}s & \(\times\) native & \(\times\) uniform & \(\times\) prior AUF & \(\tau\) & draft-only & accepted/\allowbreak{}proposed & Training min /\allowbreak{} GPU-hours \\
+\midrule\endfirsthead
+\toprule
+Domain /\allowbreak{} checkpoint & tokens/\allowbreak{}s & \(\times\) native & \(\times\) uniform & \(\times\) prior AUF & \(\tau\) & draft-only & accepted/\allowbreak{}proposed & Training min /\allowbreak{} GPU-hours \\
+\midrule\endhead
+\bottomrule\endfoot
+math/\allowbreak{}native & 121.85 & 1.0000 & 0.8282 & 0.8007 & 4.4771 & 3.4771 & 23.18\% & reused \\
+math/\allowbreak{}uniform & 147.12 & 1.2074 & 1.0000 & 0.9667 & 5.4482 & 4.4482 & 29.65\% & reused \\
+math/\allowbreak{}auf\_\allowbreak{}12288 & 152.18 & 1.2490 & 1.0344 & 1.0000 & 5.6604 & 4.6604 & 31.07\% & reused \\
+math/\allowbreak{}auf\_\allowbreak{}8000 & 152.77 & 1.2538 & 1.0384 & 1.0038 & 5.6587 & 4.6587 & 31.06\% & 1.94 /\allowbreak{} 0.065 \\
+math/\allowbreak{}auf\_\allowbreak{}16000 & 153.44 & 1.2593 & 1.0430 & 1.0083 & 5.6914 & 4.6914 & 31.28\% & 3.83 /\allowbreak{} 0.128 \\
+kicad/\allowbreak{}native & 159.37 & 1.0000 & 0.7896 & 0.7560 & 5.9526 & 4.9526 & 33.02\% & reused \\
+kicad/\allowbreak{}uniform & 201.83 & 1.2665 & 1.0000 & 0.9575 & 7.5045 & 6.5045 & 43.36\% & reused \\
+kicad/\allowbreak{}auf\_\allowbreak{}12288 & 210.80 & 1.3227 & 1.0444 & 1.0000 & 7.8209 & 6.8209 & 45.47\% & reused \\
+kicad/\allowbreak{}auf\_\allowbreak{}8000 & 210.11 & 1.3184 & 1.0410 & 0.9967 & 7.7954 & 6.7954 & 45.30\% & 5.37 /\allowbreak{} 0.179 \\
+kicad/\allowbreak{}auf\_\allowbreak{}16000 & 213.37 & 1.3389 & 1.0572 & 1.0122 & 7.9123 & 6.9123 & 46.08\% & 10.51 /\allowbreak{} 0.350 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{KiCad AUF: expanded unique training data}\label{study:2026-09-10_dflash_kicad_auf_data_scale}
+\noindent\textit{Historical study date:} 2026-09-10.
+Target: Qwen3-4B with the pinned KiCad LoRA active. Reuse the canonical KiCad prompt/\allowbreak{}split contract and 4096-response-token cap. The eligible deduplicated training pool contains 15,\allowbreak{}366 prompts: 4,\allowbreak{}096 cached plus 11,\allowbreak{}270 newly generated. Evaluation uses the same 128 held-out prompts and 8192 response-token cap as the preceding study. Thinking disabled; greedy vLLM on L40S.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.843in}>{\raggedright\arraybackslash}p{0.843in}>{\raggedright\arraybackslash}p{0.843in}>{\raggedright\arraybackslash}p{0.843in}>{\raggedright\arraybackslash}p{1.060in}>{\raggedright\arraybackslash}p{0.843in}@{}}
+\caption{KiCad AUF: expanded unique training data: Results.}\\
+\toprule
+Checkpoint & Tokens/\allowbreak{}s & x native & x uniform & Mean acceptance length & Fit seconds \\
+\midrule\endfirsthead
+\toprule
+Checkpoint & Tokens/\allowbreak{}s & x native & x uniform & Mean acceptance length & Fit seconds \\
+\midrule\endhead
+\bottomrule\endfoot
+8000 & 210.31 & 1.3196 & 1.0420 & 7.7954 & 469.2 \\
+15366 & 212.88 & 1.3358 & 1.0547 & 7.8950 & 944.9 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder: dense causal next-token and hidden-state objectives}\label{study:2026-09-10_dflash_nanocoder_direct}
+\noindent\textit{Historical study date:} 2026-09-10.
+\textbf{Result.} The best new variant is \textbf{full\_\allowbreak{}ce},\allowbreak{} at \textbf{0.6690\(\times\) native DFlash} (paired-prompt 95\% interval 0.6536--0.6845). None of the new variants exceeds the requested 10\% threshold. This is exploratory selection among nine variants on one fixed evaluation set,\allowbreak{} not independent confirmation of the winning configuration.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.524in}>{\raggedright\arraybackslash}p{0.408in}>{\raggedright\arraybackslash}p{1.398in}>{\raggedright\arraybackslash}p{0.408in}>{\raggedright\arraybackslash}p{0.443in}>{\raggedright\arraybackslash}p{0.606in}>{\raggedright\arraybackslash}p{0.408in}>{\raggedright\arraybackslash}p{0.990in}@{}}
+\caption{NanoCoder: dense causal next-token and hidden-state objectives: Results.}\\
+\toprule
+Variant & Output tokens/\allowbreak{}s & Speedup vs native [95\% CI] & Vs prior AUF & Ac\-ceptance length \(\tau\) & Ac\-cepted draft-only length & Ac\-cepted/\allowbreak{}proposed & Training wall /\allowbreak{} GPU-hours \\
+\midrule\endfirsthead
+\toprule
+Variant & Output tokens/\allowbreak{}s & Speedup vs native [95\% CI] & Vs prior AUF & Ac\-ceptance length \(\tau\) & Ac\-cepted draft-only length & Ac\-cepted/\allowbreak{}proposed & Training wall /\allowbreak{} GPU-hours \\
+\midrule\endhead
+\bottomrule\endfoot
+native & 139.72 & 1.0000\(\times\) [1.0000,\allowbreak{} 1.0000] & 0.9340\(\times\) & 5.0415 & 4.0415 & 26.94\% & reused checkpoint \\
+auf & 149.60 & 1.0707\(\times\) [1.0570,\allowbreak{} 1.0860] & 1.0000\(\times\) & 5.4251 & 4.4251 & 29.50\% & reused checkpoint \\
+linear56\_\allowbreak{}ce & 82.65 & 0.5915\(\times\) [0.5763,\allowbreak{} 0.6070] & 0.5525\(\times\) & 2.9287 & 1.9287 & 12.86\% & 41.64 min /\allowbreak{} 1.388 \\
+linear56\_\allowbreak{}mse & 37.15 & 0.2659\(\times\) [0.2513,\allowbreak{} 0.2812] & 0.2483\(\times\) & 1.2900 & 0.2900 & 1.93\% & 37.40 min /\allowbreak{} 1.247 \\
+linear56\_\allowbreak{}ce\_\allowbreak{}mse & 69.09 & 0.4945\(\times\) [0.4772,\allowbreak{} 0.5126] & 0.4619\(\times\) & 2.4348 & 1.4348 & 9.57\% & 41.06 min /\allowbreak{} 1.369 \\
+full\_\allowbreak{}ce & 93.47 & 0.6690\(\times\) [0.6536,\allowbreak{} 0.6845] & 0.6248\(\times\) & 3.3212 & 2.3212 & 15.47\% & 41.87 min /\allowbreak{} 1.396 \\
+full\_\allowbreak{}mse & 41.61 & 0.2978\(\times\) [0.2823,\allowbreak{} 0.3145] & 0.2781\(\times\) & 1.4532 & 0.4532 & 3.02\% & 37.28 min /\allowbreak{} 1.243 \\
+full\_\allowbreak{}ce\_\allowbreak{}mse & 64.45 & 0.4613\(\times\) [0.4429,\allowbreak{} 0.4809] & 0.4308\(\times\) & 2.2712 & 1.2712 & 8.47\% & 41.63 min /\allowbreak{} 1.388 \\
+mlp56\_\allowbreak{}ce & 84.74 & 0.6065\(\times\) [0.5919,\allowbreak{} 0.6215] & 0.5664\(\times\) & 3.0192 & 2.0192 & 13.46\% & 40.91 min /\allowbreak{} 1.364 \\
+mlp56\_\allowbreak{}mse & 37.33 & 0.2672\(\times\) [0.2531,\allowbreak{} 0.2821] & 0.2495\(\times\) & 1.3034 & 0.3034 & 2.02\% & 36.81 min /\allowbreak{} 1.227 \\
+mlp56\_\allowbreak{}ce\_\allowbreak{}mse & 69.10 & 0.4946\(\times\) [0.4777,\allowbreak{} 0.5122] & 0.4619\(\times\) & 2.4474 & 1.4474 & 9.65\% & 41.07 min /\allowbreak{} 1.369 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Final AUF fusion mapper mechanism probes}\label{study:2026-09-11_dflash_auf_mapper_probes}
+\noindent\textit{Historical study date:} 2026-09-11.
+This separate study investigates the final individual fusion-r56 AUF mappers and the one pooled fusion-r56 AUF mapper. It does not train new mappers or measure live throughput. The body-LoRA comparison is a separate experiment.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.534in}>{\raggedright\arraybackslash}p{0.534in}>{\raggedright\arraybackslash}p{0.610in}>{\raggedright\arraybackslash}p{0.534in}>{\raggedright\arraybackslash}p{0.762in}>{\raggedright\arraybackslash}p{0.885in}>{\raggedright\arraybackslash}p{0.793in}>{\raggedright\arraybackslash}p{0.534in}@{}}
+\caption{Final AUF fusion mapper mechanism probes: Results.}\\
+\toprule
+Domain & Checkpoint & Intervention & Mean CE & Fixed-prefix draft length & First-failure repair fraction & Prefix regression fraction & New training min \\
+\midrule\endfirsthead
+\toprule
+Domain & Checkpoint & Intervention & Mean CE & Fixed-prefix draft length & First-failure repair fraction & Prefix regression fraction & New training min \\
+\midrule\endhead
+\bottomrule\endfoot
+math & native & none & 3.0737 & 4.6875 & 0.0000 & 0.0000 & 0 \\
+math & individual & full & 2.1050 & 5.4297 & 0.3206 & 0.0938 & 0 \\
+math & individual & mean & 2.2545 & 5.3203 & 0.3254 & 0.0781 & 0 \\
+math & individual & centered & 2.8278 & 4.9219 & 0.1005 & 0.0469 & 0 \\
+math & individual & svd2 & 2.1086 & 5.4648 & 0.3301 & 0.0898 & 0 \\
+math & individual & without\_\allowbreak{}svd2 & 3.0611 & 4.6836 & 0.0096 & 0.0078 & 0 \\
+math & individual & negative & 4.9029 & 2.5117 & 0.0766 & 0.5469 & 0 \\
+math & individual & random\_\allowbreak{}10 & 3.1415 & 4.5820 & 0.1531 & 0.1445 & 0 \\
+math & individual & random\_\allowbreak{}11 & 3.1729 & 4.3789 & 0.1340 & 0.1719 & 0 \\
+math & individual & random\_\allowbreak{}12 & 3.3019 & 4.4922 & 0.1100 & 0.1445 & 0 \\
+math & pooled & full & 2.1220 & 5.5156 & 0.3206 & 0.0898 & 0 \\
+math & pooled & mean & 2.2907 & 5.2500 & 0.3014 & 0.0898 & 0 \\
+math & pooled & centered & 2.8257 & 5.0352 & 0.1340 & 0.0664 & 0 \\
+math & pooled & svd2 & 2.4344 & 5.2383 & 0.2727 & 0.0508 & 0 \\
+math & pooled & without\_\allowbreak{}svd2 & 2.5335 & 5.1172 & 0.2632 & 0.0820 & 0 \\
+math & pooled & negative & 4.8673 & 2.5625 & 0.0526 & 0.5312 & 0 \\
+math & pooled & random\_\allowbreak{}10 & 3.1609 & 4.5391 & 0.1675 & 0.1875 & 0 \\
+math & pooled & random\_\allowbreak{}11 & 3.1680 & 4.2891 & 0.1388 & 0.1797 & 0 \\
+math & pooled & random\_\allowbreak{}12 & 3.3186 & 4.4648 & 0.1292 & 0.1641 & 0 \\
+kicad & native & none & 2.1279 & 6.3633 & 0.0000 & 0.0000 & 0 \\
+kicad & individual & full & 1.6347 & 8.4688 & 0.5306 & 0.0195 & 0 \\
+kicad & individual & mean & 1.7552 & 8.0156 & 0.4745 & 0.0430 & 0 \\
+kicad & individual & centered & 1.6873 & 7.7422 & 0.3980 & 0.0234 & 0 \\
+kicad & individual & svd2 & 1.7035 & 8.1875 & 0.5102 & 0.0312 & 0 \\
+kicad & individual & without\_\allowbreak{}svd2 & 1.8947 & 7.0430 & 0.2449 & 0.0352 & 0 \\
+kicad & individual & negative & 6.1063 & 1.0664 & 0.0051 & 0.8203 & 0 \\
+kicad & individual & random\_\allowbreak{}10 & 2.9539 & 4.6328 & 0.0765 & 0.4180 & 0 \\
+kicad & individual & random\_\allowbreak{}11 & 2.7715 & 4.5117 & 0.0459 & 0.4023 & 0 \\
+kicad & individual & random\_\allowbreak{}12 & 2.7874 & 4.7930 & 0.1020 & 0.4258 & 0 \\
+kicad & pooled & full & 1.6746 & 8.4141 & 0.5306 & 0.0195 & 0 \\
+kicad & pooled & mean & 1.7743 & 7.9727 & 0.4745 & 0.0430 & 0 \\
+kicad & pooled & centered & 1.7543 & 7.6797 & 0.3673 & 0.0234 & 0 \\
+kicad & pooled & svd2 & 1.7457 & 8.0508 & 0.4694 & 0.0312 & 0 \\
+kicad & pooled & without\_\allowbreak{}svd2 & 1.8533 & 7.2344 & 0.2602 & 0.0273 & 0 \\
+kicad & pooled & negative & 5.7360 & 1.2969 & 0.0000 & 0.7930 & 0 \\
+kicad & pooled & random\_\allowbreak{}10 & 2.7080 & 5.1680 & 0.0918 & 0.3320 & 0 \\
+kicad & pooled & random\_\allowbreak{}11 & 2.6625 & 4.6836 & 0.0561 & 0.4102 & 0 \\
+kicad & pooled & random\_\allowbreak{}12 & 2.6760 & 4.9336 & 0.1224 & 0.3984 & 0 \\
+nanocoder & native & none & 2.3808 & 4.4297 & 0.0000 & 0.0000 & 0 \\
+nanocoder & individual & full & 2.2544 & 5.1836 & 0.3119 & 0.0742 & 0 \\
+nanocoder & individual & mean & 2.3029 & 4.8711 & 0.2294 & 0.0703 & 0 \\
+nanocoder & individual & centered & 2.3054 & 4.9453 & 0.2064 & 0.0391 & 0 \\
+nanocoder & individual & svd2 & 2.2595 & 5.1992 & 0.3073 & 0.0664 & 0 \\
+nanocoder & individual & without\_\allowbreak{}svd2 & 2.3725 & 4.5000 & 0.0367 & 0.0039 & 0 \\
+nanocoder & individual & negative & 2.8634 & 3.7344 & 0.0642 & 0.3086 & 0 \\
+nanocoder & individual & random\_\allowbreak{}10 & 2.4292 & 4.4023 & 0.1284 & 0.1133 & 0 \\
+nanocoder & individual & random\_\allowbreak{}11 & 2.4378 & 4.4219 & 0.0917 & 0.1172 & 0 \\
+nanocoder & individual & random\_\allowbreak{}12 & 2.4002 & 4.3906 & 0.0872 & 0.1250 & 0 \\
+nanocoder & pooled & full & 2.2846 & 5.2383 & 0.2936 & 0.0625 & 0 \\
+nanocoder & pooled & mean & 2.3235 & 4.8320 & 0.1972 & 0.0703 & 0 \\
+nanocoder & pooled & centered & 2.3102 & 4.7227 & 0.1651 & 0.0469 & 0 \\
+nanocoder & pooled & svd2 & 2.2915 & 4.7109 & 0.1606 & 0.0352 & 0 \\
+nanocoder & pooled & without\_\allowbreak{}svd2 & 2.3806 & 4.9336 & 0.2248 & 0.0742 & 0 \\
+nanocoder & pooled & negative & 2.7937 & 3.7344 & 0.0550 & 0.2969 & 0 \\
+nanocoder & pooled & random\_\allowbreak{}10 & 2.4250 & 4.2812 & 0.0963 & 0.1250 & 0 \\
+nanocoder & pooled & random\_\allowbreak{}11 & 2.4666 & 4.4375 & 0.1193 & 0.1055 & 0 \\
+nanocoder & pooled & random\_\allowbreak{}12 & 2.3977 & 4.3789 & 0.0872 & 0.1250 & 0 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Multi-LoRA mixture with matched sampled-AUF fusion mappers}\label{study:2026-09-11_dflash_auf_mixture}
+\noindent\textit{Historical study date:} 2026-09-11.
+One BF16 Qwen3-4B target and one frozen DFlash drafter; active GSM8K,\allowbreak{}KiCad,\allowbreak{}NanoCoder LoRAs. All mapper checkpoints are reused: fusion-r56,\allowbreak{}alpha56,\allowbreak{}4096 unique examples/\allowbreak{}domain,\allowbreak{}4096 response-token cap,\allowbreak{}8 sampled clean-anchor+15-mask blocks,\allowbreak{}2000 optimizer updates/\allowbreak{}16000 presentations. AUF loss L=sum(m*w*CE)/\allowbreak{}sum(m*w),\allowbreak{}detached strict-prefix correctness weights,\allowbreak{}first failure included. Native random-A/\allowbreak{}zero-B initialization,\allowbreak{}AdamW1e-4,\allowbreak{}betas(.9,\allowbreak{}.999),\allowbreak{}eps1e-8,\allowbreak{}wd0,\allowbreak{}clip1,\allowbreak{}100-step warmup/\allowbreak{}cosine to2000,\allowbreak{}seed42,\allowbreak{}globalbatch8 across2GPUs. Frozen draft body/\allowbreak{}norms/\allowbreak{}embed/\allowbreak{}head. Target feature layers[1,\allowbreak{}9,\allowbreak{}17,\allowbreak{}25,\allowbreak{}33],\allowbreak{}dense cache; sampled loss. Checkpoint paths/\allowbreak{}hashes and measured fitting costs in setup/\allowbreak{}selection.json. No mapper retraining in this deployment study.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.890in}>{\raggedright\arraybackslash}p{3.565in}@{}}
+\caption{Multi-LoRA mixture with matched sampled-AUF fusion mappers: Results.}\\
+\toprule
+Domain & Mapper training wall min (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Domain & Mapper training wall min (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 3.83 \\
+kicad & 10.51 \\
+nanocoder & 4.54 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.341in}>{\raggedright\arraybackslash}p{1.341in}>{\raggedright\arraybackslash}p{1.341in}>{\raggedright\arraybackslash}p{1.341in}@{}}
+\caption{Multi-LoRA mixture with matched sampled-AUF fusion mappers: Results.}\\
+\toprule
+Repeat & Speedup vs native & Native \(\tau\) & Mapped \(\tau\) \\
+\midrule\endfirsthead
+\toprule
+Repeat & Speedup vs native & Native \(\tau\) & Mapped \(\tau\) \\
+\midrule\endhead
+\bottomrule\endfoot
+0 & 1.3176x & 5.855 & 7.678 \\
+1 & 1.3288x & 5.855 & 7.678 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Learned target-LoRA router with matched sampled-AUF fusion mappers}\label{study:2026-09-11_dflash_auf_target_router}
+\noindent\textit{Historical study date:} 2026-09-11.
+One BF16 Qwen3-4B target and one frozen DFlash drafter; active GSM8K,\allowbreak{}KiCad,\allowbreak{}NanoCoder LoRAs. All mapper checkpoints are reused: fusion-r56,\allowbreak{}alpha56,\allowbreak{}4096 unique examples/\allowbreak{}domain,\allowbreak{}4096 response-token cap,\allowbreak{}8 sampled clean-anchor+15-mask blocks,\allowbreak{}2000 optimizer updates/\allowbreak{}16000 presentations. AUF loss L=sum(m*w*CE)/\allowbreak{}sum(m*w),\allowbreak{}detached strict-prefix correctness weights,\allowbreak{}first failure included. Native random-A/\allowbreak{}zero-B initialization,\allowbreak{}AdamW1e-4,\allowbreak{}betas(.9,\allowbreak{}.999),\allowbreak{}eps1e-8,\allowbreak{}wd0,\allowbreak{}clip1,\allowbreak{}100-step warmup/\allowbreak{}cosine to2000,\allowbreak{}seed42,\allowbreak{}globalbatch8 across2GPUs. Frozen draft body/\allowbreak{}norms/\allowbreak{}embed/\allowbreak{}head. Target feature layers[1,\allowbreak{}9,\allowbreak{}17,\allowbreak{}25,\allowbreak{}33],\allowbreak{}dense cache; sampled loss. Checkpoint paths/\allowbreak{}hashes and measured fitting costs in setup/\allowbreak{}selection.json. No mapper retraining in this deployment study.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.890in}>{\raggedright\arraybackslash}p{3.565in}@{}}
+\caption{Learned target-LoRA router with matched sampled-AUF fusion mappers: Results.}\\
+\toprule
+Domain & Mapper training wall min (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Domain & Mapper training wall min (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 3.83 \\
+kicad & 10.51 \\
+nanocoder & 4.54 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.341in}>{\raggedright\arraybackslash}p{1.341in}>{\raggedright\arraybackslash}p{1.341in}>{\raggedright\arraybackslash}p{1.341in}@{}}
+\caption{Learned target-LoRA router with matched sampled-AUF fusion mappers: Results.}\\
+\toprule
+Repeat & Speedup vs native & Native \(\tau\) & Mapped \(\tau\) \\
+\midrule\endfirsthead
+\toprule
+Repeat & Speedup vs native & Native \(\tau\) & Mapped \(\tau\) \\
+\midrule\endhead
+\bottomrule\endfoot
+0 & 1.3212x & 5.856 & 7.680 \\
+1 & 1.3243x & 5.856 & 7.680 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Body LoRA: DFlash decay CE versus AUF}\label{study:2026-09-11_dflash_body_decay}
+\noindent\textit{Historical study date:} 2026-09-11.
+Body rank16/\allowbreak{}alpha32 on all attention and MLP projections,\allowbreak{} frozen fusion and norms; 4,\allowbreak{}587,\allowbreak{}520 parameters. 4,\allowbreak{}096 cached trajectories per domain,\allowbreak{} 4,\allowbreak{}096 response cap,\allowbreak{} eight anchors,\allowbreak{} 2,\allowbreak{}000 updates (16,\allowbreak{}000 presentations),\allowbreak{} global batch eight on two L40S GPUs,\allowbreak{} seed42,\allowbreak{} AdamW LR1e-4,\allowbreak{} 100-step warmup/\allowbreak{}cosine. Decay is exp(-(j-1)/\allowbreak{}7) over all valid proposal labels,\allowbreak{} normalized by weight sum. Final checkpoint; 128 heldout prompts,\allowbreak{} vLLM,\allowbreak{} caps2,\allowbreak{}048/\allowbreak{}8,\allowbreak{}192/\allowbreak{}2,\allowbreak{}048.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.981in}@{}}
+\caption{Body LoRA: DFlash decay CE versus AUF: Results.}\\
+\toprule
+Target & Decay/\allowbreak{}native & Decay/\allowbreak{}AUF body & Decay/\allowbreak{}AUF mapper & Ac\-ceptance length & Fit minutes (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Target & Decay/\allowbreak{}native & Decay/\allowbreak{}AUF body & Decay/\allowbreak{}AUF mapper & Ac\-ceptance length & Fit minutes (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 1.2628x & 0.9623x & 1.0103x & 5.7161 & 5.18 \\
+kicad & 1.7973x & 1.0341x & 1.3447x & 10.7627 & 13.47 \\
+nanocoder & 1.0583x & 0.9759x & 1.0048x & 5.3200 & 5.49 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Joint fusion mapper and drafter-body AUF}\label{study:2026-09-11_dflash_joint_auf}
+\noindent\textit{Historical study date:} 2026-09-11.
+Joint fusion-r56/\allowbreak{}alpha56 and body-r16/\allowbreak{}alpha32,\allowbreak{} 5,\allowbreak{}447,\allowbreak{}680 parameters; 4,\allowbreak{}096 unique trajectories per domain,\allowbreak{} 4,\allowbreak{}096 response cap,\allowbreak{} eight anchors,\allowbreak{} AUF,\allowbreak{} 2,\allowbreak{}000 updates (16,\allowbreak{}000 presentations),\allowbreak{} seed42,\allowbreak{} AdamW LR1e-4,\allowbreak{} batch eight on two L40S GPUs. Final checkpoint,\allowbreak{} frozen target,\allowbreak{} embedding/\allowbreak{}head and norms. Same128 heldout vLLM prompts per domain; caps2,\allowbreak{}048/\allowbreak{}8,\allowbreak{}192/\allowbreak{}2,\allowbreak{}048. Joint initialization has an extra adapter,\allowbreak{} so this is not a loss-only comparison.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.859in}>{\raggedright\arraybackslash}p{0.981in}@{}}
+\caption{Joint fusion mapper and drafter-body AUF: Results.}\\
+\toprule
+Target & Joint/\allowbreak{}native & Joint/\allowbreak{}body & Joint/\allowbreak{}mapper & Ac\-ceptance length & Fit minutes (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Target & Joint/\allowbreak{}native & Joint/\allowbreak{}body & Joint/\allowbreak{}mapper & Ac\-ceptance length & Fit minutes (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+math & 1.3081x & 0.9968x & 1.0466x & 5.9439 & 5.37 \\
+kicad & 1.7661x & 1.0162x & 1.3213x & 10.5273 & 16.67 \\
+nanocoder & 1.0919x & 1.0069x & 1.0368x & 5.5085 & 5.53 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{NanoCoder sampled-anchor AUF matched to GSM8K/\allowbreak{}KiCad}\label{study:2026-09-11_dflash_nanocoder_sampled_auf}
+\noindent\textit{Historical study date:} 2026-09-11.
+Fusion mapper only: r56,\allowbreak{}alpha56,\allowbreak{}860160 trainable parameters. Native DFlash body,\allowbreak{}norms,\allowbreak{}embedding/\allowbreak{}head frozen. Reuse4096 unique CodeAlpaca trajectories generated by Qwen3-4B with NanoCoder adapter active,\allowbreak{}greedy nonthinking,\allowbreak{}4096 response cap,\allowbreak{}EOS enabled. Exact prompts,\allowbreak{}IDs,\allowbreak{}token references and source locations/\allowbreak{}hashes are retained in setup and validation/\allowbreak{}cache.json. Target adapter revision f078bfc2722bdb7bf644906cc7d81662ab3de9d2; source contract inherits dflash\_\allowbreak{}nanocoder\_\allowbreak{}20260909. No new generation or feature extraction.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.715in}>{\raggedright\arraybackslash}p{0.760in}>{\raggedright\arraybackslash}p{0.760in}>{\raggedright\arraybackslash}p{1.129in}@{}}
+\caption{NanoCoder sampled-anchor AUF matched to GSM8K/\allowbreak{}KiCad: Results.}\\
+\toprule
+Target /\allowbreak{} checkpoint & Speedup vs native & Ac\-ceptance length & Training wall min (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Target /\allowbreak{} checkpoint & Speedup vs native & Ac\-ceptance length & Training wall min (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+GSM8K sampled AUF seen16000 (existing) & 1.2593x & 5.691 & 3.83 \\
+KiCad sampled AUF seen16000 (existing) & 1.3389x & 7.912 & 10.51 \\
+NanoCoder sampled AUF seen16000 & 1.0590x & 5.356 & 4.54 \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Pooled AUF mapper: Explicit-ID mixture}\label{study:2026-09-11_dflash_pooled_mixture}
+\noindent\textit{Historical study date:} 2026-09-11.
+One fusion-r56 alpha56 shared across GSM8K,\allowbreak{}KiCad,\allowbreak{}NanoCoder; target LoRAs active. Native and three-separate controls inherited from dflash\_\allowbreak{}auf\_\allowbreak{}serving\_\allowbreak{}20260911,\allowbreak{} unchanged exact request manifests. New pooled and AR measurements:12clients,\allowbreak{}128requests/\allowbreak{}domain,\allowbreak{}2repeats,\allowbreak{}greedy/\allowbreak{}nonthinking,\allowbreak{}caps2048/\allowbreak{}8192/\allowbreak{}2048. Router reused without training.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{1.465in}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{0.879in}@{}}
+\caption{Pooled AUF mapper: Explicit-ID mixture: Results.}\\
+\toprule
+Repeat & Mode & Tokens/\allowbreak{}s & Ac\-ceptance length & Speed vs fresh AR & Fit wall min (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Repeat & Mode & Tokens/\allowbreak{}s & Ac\-ceptance length & Speed vs fresh AR & Fit wall min (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+0 & native (inherited) & 1273.98 & 5.8553 & 6.5200 & --- \\
+0 & three separate (inherited) & 1678.61 & 7.6782 & 8.5909 & 3.83 /\allowbreak{}10.51 /\allowbreak{}4.54 \\
+0 & one pooled & 1671.89 & 7.6170 & 8.5565 & 27.12 \\
+0 & AR & 195.39 & --- & 1.0000 & --- \\
+1 & native (inherited) & 1273.32 & 5.8553 & 6.5500 & --- \\
+1 & three separate (inherited) & 1691.96 & 7.6782 & 8.7036 & 3.83 /\allowbreak{}10.51 /\allowbreak{}4.54 \\
+1 & one pooled & 1673.98 & 7.6170 & 8.6111 & 27.12 \\
+1 & AR & 194.40 & --- & 1.0000 & --- \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{Pooled AUF mapper: Learned target router}\label{study:2026-09-11_dflash_pooled_target_router}
+\noindent\textit{Historical study date:} 2026-09-11.
+One fusion-r56 alpha56 shared across GSM8K,\allowbreak{}KiCad,\allowbreak{}NanoCoder; target LoRAs active. Native and three-separate controls inherited from dflash\_\allowbreak{}auf\_\allowbreak{}serving\_\allowbreak{}20260911,\allowbreak{} unchanged exact request manifests. New pooled and AR measurements:12clients,\allowbreak{}128requests/\allowbreak{}domain,\allowbreak{}2repeats,\allowbreak{}greedy/\allowbreak{}nonthinking,\allowbreak{}caps2048/\allowbreak{}8192/\allowbreak{}2048. Router reused without training.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}\renewcommand{\arraystretch}{1.18}\setlength{\emergencystretch}{1em}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{1.465in}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{0.733in}>{\raggedright\arraybackslash}p{0.879in}@{}}
+\caption{Pooled AUF mapper: Learned target router: Results.}\\
+\toprule
+Repeat & Mode & Tokens/\allowbreak{}s & Ac\-ceptance length & Speed vs fresh AR & Fit wall min (2 GPUs) \\
+\midrule\endfirsthead
+\toprule
+Repeat & Mode & Tokens/\allowbreak{}s & Ac\-ceptance length & Speed vs fresh AR & Fit wall min (2 GPUs) \\
+\midrule\endhead
+\bottomrule\endfoot
+0 & native (inherited) & 1280.52 & 5.8560 & 6.5518 & --- \\
+0 & three separate (inherited) & 1691.87 & 7.6798 & 8.6565 & 3.83 /\allowbreak{}10.51 /\allowbreak{}4.54 \\
+0 & one pooled & 1682.03 & 7.6188 & 8.6061 & 27.12 \\
+0 & AR & 195.45 & --- & 1.0000 & --- \\
+1 & native (inherited) & 1285.61 & 5.8560 & 6.5729 & --- \\
+1 & three separate (inherited) & 1702.59 & 7.6798 & 8.7048 & 3.83 /\allowbreak{}10.51 /\allowbreak{}4.54 \\
+1 & one pooled & 1695.52 & 7.6188 & 8.6687 & 27.12 \\
+1 & AR & 195.59 & --- & 1.0000 & --- \\
+\end{longtable}
+\endgroup
+\clearpage\subsection{AUF geometry, margins and prefix survival}
+The following are fixed-prefix diagnostics, not live timings. Mean-energy fractions measure the squared constant component of corrections, separately on training and heldout response positions. Top-two weight energy concerns the matrix, not its feature outputs. Mean length-gain retention is $(L_{\rm mean}-L_0)/(L_{\rm full}-L_0)$. Confidence intervals resample whole heldout prefixes. Fixed-competitor correlations hold the native competing token fixed; maximum-competitor correlations allow the competitor to change. A positive predicted margin change does not guarantee correction of the first failure or preservation of earlier slots.
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}@{}}
+\caption{AUF response geometry (percentages) and full-minus-native draft-length intervals.}\\
+\toprule
+Domain & Source & Train mean \% & Heldout mean \% & Top-two weight \% & Mean length gain \% & Full length gain 95\% CI \\
+\midrule\endfirsthead
+\toprule
+Domain & Source & Train mean \% & Heldout mean \% & Top-two weight \% & Mean length gain \% & Full length gain 95\% CI \\
+\midrule\endhead
+\bottomrule\endfoot
+math & individual & 86.775 & 86.987 & 99.954 & 85.263 & 0.4258 /\allowbreak{} 1.0664 \\
+math & pooled & 80.776 & 80.621 & 83.031 & 67.925 & 0.5352 /\allowbreak{} 1.1289 \\
+kicad & individual & 91.058 & 91.290 & 96.266 & 78.479 & 1.7188 /\allowbreak{} 2.5117 \\
+kicad & pooled & 85.868 & 86.326 & 83.031 & 78.476 & 1.6719 /\allowbreak{} 2.4414 \\
+nanocoder & individual & 84.689 & 86.260 & 99.823 & 58.549 & 0.4883 /\allowbreak{} 1.0234 \\
+nanocoder & pooled & 77.525 & 80.328 & 83.031 & 49.758 & 0.5273 /\allowbreak{} 1.0898 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}>{\raggedright\arraybackslash}p{0.747in}@{}}
+\caption{Quantized finite differences at correction scales plus/\allowbreak{}minus 0.01.}\\
+\toprule
+Domain & Source & Native failures & Fixed rival corr. & Max rival corr. & Sign accuracy & Positive but unrepaired \\
+\midrule\endfirsthead
+\toprule
+Domain & Source & Native failures & Fixed rival corr. & Max rival corr. & Sign accuracy & Positive but unrepaired \\
+\midrule\endhead
+\bottomrule\endfoot
+math & individual & 209 & 0.6714 & 0.5746 & 0.6699 & 39 \\
+math & pooled & 209 & 0.6418 & 0.5013 & 0.6364 & 45 \\
+kicad & individual & 196 & 0.7325 & 0.6876 & 0.7959 & 19 \\
+kicad & pooled & 196 & 0.7579 & 0.6742 & 0.7755 & 16 \\
+nanocoder & individual & 218 & 0.5158 & 0.4847 & 0.6697 & 30 \\
+nanocoder & pooled & 218 & 0.4899 & 0.4758 & 0.6743 & 29 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.728in}>{\raggedright\arraybackslash}p{2.728in}@{}}
+\caption{Pooled correction-mean cosine across domains.}\\
+\toprule
+Domain pair & Cosine \\
+\midrule\endfirsthead
+\toprule
+Domain pair & Cosine \\
+\midrule\endhead
+\bottomrule\endfoot
+math\_\allowbreak{}kicad & 0.4516 \\
+math\_\allowbreak{}nanocoder & 0.6834 \\
+kicad\_\allowbreak{}nanocoder & 0.3809 \\
+\end{longtable}
+\endgroup
+\begingroup\scriptsize\setlength{\tabcolsep}{1.6pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}>{\raggedright\arraybackslash}p{0.648in}@{}}
+\caption{Fixed-prefix agreement,\allowbreak{} target margin and survival probabilities; no verifier bonus.}\\
+\toprule
+Domain & Condition & Top1 & Margin & P(L>=1) & P(L>=4) & P(L>=8) & P(L>=15) \\
+\midrule\endfirsthead
+\toprule
+Domain & Condition & Top1 & Margin & P(L>=1) & P(L>=4) & P(L>=8) & P(L>=15) \\
+\midrule\endhead
+\bottomrule\endfoot
+math & native & 0.4716 & 0.6482 & 0.8828 & 0.4648 & 0.2422 & 0.0586 \\
+math & individual\_\allowbreak{}full & 0.5441 & 1.5156 & 0.8945 & 0.5117 & 0.3203 & 0.0898 \\
+math & individual\_\allowbreak{}mean & 0.5168 & 1.1833 & 0.9062 & 0.5117 & 0.2969 & 0.0781 \\
+math & individual\_\allowbreak{}centered & 0.4969 & 1.0142 & 0.8828 & 0.4844 & 0.2695 & 0.0703 \\
+math & individual\_\allowbreak{}svd2 & 0.5426 & 1.5075 & 0.8945 & 0.5117 & 0.3203 & 0.0898 \\
+math & individual\_\allowbreak{}without\_\allowbreak{}svd2 & 0.4734 & 0.6643 & 0.8828 & 0.4648 & 0.2383 & 0.0586 \\
+math & individual\_\allowbreak{}negative & 0.2963 & -2.6891 & 0.7500 & 0.2578 & 0.0664 & 0.0117 \\
+math & individual\_\allowbreak{}epsilon\_\allowbreak{}plus & 0.4725 & 0.6656 & 0.8789 & 0.4609 & 0.2422 & 0.0586 \\
+math & individual\_\allowbreak{}epsilon\_\allowbreak{}minus & 0.4710 & 0.6240 & 0.8828 & 0.4648 & 0.2422 & 0.0586 \\
+math & individual\_\allowbreak{}random\_\allowbreak{}10 & 0.4633 & 0.3073 & 0.8594 & 0.4609 & 0.2305 & 0.0625 \\
+math & individual\_\allowbreak{}random\_\allowbreak{}11 & 0.4490 & 0.3033 & 0.8672 & 0.4258 & 0.2148 & 0.0547 \\
+math & individual\_\allowbreak{}random\_\allowbreak{}12 & 0.4520 & 0.1976 & 0.8750 & 0.4570 & 0.2227 & 0.0625 \\
+math & pooled\_\allowbreak{}full & 0.5382 & 1.4983 & 0.8984 & 0.5195 & 0.3203 & 0.0938 \\
+math & pooled\_\allowbreak{}mean & 0.5162 & 1.1259 & 0.8984 & 0.5117 & 0.2852 & 0.0742 \\
+math & pooled\_\allowbreak{}centered & 0.5031 & 1.0616 & 0.8789 & 0.4766 & 0.2852 & 0.0781 \\
+math & pooled\_\allowbreak{}svd2 & 0.5215 & 1.4150 & 0.8945 & 0.5117 & 0.2812 & 0.0938 \\
+math & pooled\_\allowbreak{}without\_\allowbreak{}svd2 & 0.5025 & 1.0233 & 0.8945 & 0.4922 & 0.2734 & 0.0820 \\
+math & pooled\_\allowbreak{}negative & 0.2957 & -2.6611 & 0.7422 & 0.2617 & 0.0742 & 0.0117 \\
+math & pooled\_\allowbreak{}epsilon\_\allowbreak{}plus & 0.4725 & 0.6653 & 0.8828 & 0.4688 & 0.2461 & 0.0586 \\
+math & pooled\_\allowbreak{}epsilon\_\allowbreak{}minus & 0.4704 & 0.6282 & 0.8828 & 0.4648 & 0.2383 & 0.0586 \\
+math & pooled\_\allowbreak{}random\_\allowbreak{}10 & 0.4600 & 0.2263 & 0.8711 & 0.4609 & 0.2188 & 0.0586 \\
+math & pooled\_\allowbreak{}random\_\allowbreak{}11 & 0.4490 & 0.2950 & 0.8633 & 0.4219 & 0.1914 & 0.0586 \\
+math & pooled\_\allowbreak{}random\_\allowbreak{}12 & 0.4526 & 0.1525 & 0.8711 & 0.4492 & 0.2148 & 0.0703 \\
+kicad & native & 0.6147 & 2.1665 & 0.9492 & 0.5781 & 0.4102 & 0.1172 \\
+kicad & individual\_\allowbreak{}full & 0.7208 & 4.3323 & 0.9453 & 0.6172 & 0.5430 & 0.4180 \\
+kicad & individual\_\allowbreak{}mean & 0.6937 & 3.5820 & 0.9453 & 0.6055 & 0.5312 & 0.3164 \\
+kicad & individual\_\allowbreak{}centered & 0.6854 & 3.5241 & 0.9492 & 0.6055 & 0.5078 & 0.2656 \\
+kicad & individual\_\allowbreak{}svd2 & 0.7070 & 3.9424 & 0.9453 & 0.6094 & 0.5273 & 0.3672 \\
+kicad & individual\_\allowbreak{}without\_\allowbreak{}svd2 & 0.6530 & 2.6867 & 0.9492 & 0.5938 & 0.4688 & 0.1758 \\
+kicad & individual\_\allowbreak{}negative & 0.1751 & -4.2051 & 0.4961 & 0.0781 & 0.0234 & 0.0000 \\
+kicad & individual\_\allowbreak{}epsilon\_\allowbreak{}plus & 0.6197 & 2.2197 & 0.9531 & 0.5859 & 0.4297 & 0.1250 \\
+kicad & individual\_\allowbreak{}epsilon\_\allowbreak{}minus & 0.6111 & 2.1124 & 0.9453 & 0.5781 & 0.4102 & 0.1172 \\
+kicad & individual\_\allowbreak{}random\_\allowbreak{}10 & 0.5139 & -0.0155 & 0.9141 & 0.4805 & 0.2461 & 0.0391 \\
+kicad & individual\_\allowbreak{}random\_\allowbreak{}11 & 0.5032 & 0.3192 & 0.9141 & 0.4648 & 0.2461 & 0.0312 \\
+kicad & individual\_\allowbreak{}random\_\allowbreak{}12 & 0.5133 & 0.3615 & 0.8672 & 0.4883 & 0.2812 & 0.0469 \\
+kicad & pooled\_\allowbreak{}full & 0.7193 & 4.2551 & 0.9453 & 0.6133 & 0.5352 & 0.4219 \\
+kicad & pooled\_\allowbreak{}mean & 0.6940 & 3.5689 & 0.9453 & 0.6055 & 0.5234 & 0.3203 \\
+kicad & pooled\_\allowbreak{}centered & 0.6807 & 3.4700 & 0.9492 & 0.5977 & 0.5039 & 0.2734 \\
+kicad & pooled\_\allowbreak{}svd2 & 0.6952 & 3.7068 & 0.9453 & 0.6055 & 0.5312 & 0.3320 \\
+kicad & pooled\_\allowbreak{}without\_\allowbreak{}svd2 & 0.6548 & 2.9266 & 0.9492 & 0.6055 & 0.4727 & 0.2031 \\
+kicad & pooled\_\allowbreak{}negative & 0.2011 & -3.8661 & 0.5586 & 0.0898 & 0.0312 & 0.0000 \\
+kicad & pooled\_\allowbreak{}epsilon\_\allowbreak{}plus & 0.6203 & 2.2189 & 0.9492 & 0.5859 & 0.4297 & 0.1250 \\
+kicad & pooled\_\allowbreak{}epsilon\_\allowbreak{}minus & 0.6111 & 2.1139 & 0.9453 & 0.5742 & 0.4102 & 0.1172 \\
+kicad & pooled\_\allowbreak{}random\_\allowbreak{}10 & 0.5433 & 0.4680 & 0.9336 & 0.5195 & 0.3164 & 0.0625 \\
+kicad & pooled\_\allowbreak{}random\_\allowbreak{}11 & 0.5215 & 0.4983 & 0.8945 & 0.4922 & 0.2695 & 0.0352 \\
+kicad & pooled\_\allowbreak{}random\_\allowbreak{}12 & 0.5203 & 0.6065 & 0.8906 & 0.5000 & 0.2969 & 0.0391 \\
+nanocoder & native & 0.4845 & 0.8752 & 0.8125 & 0.4102 & 0.2344 & 0.0391 \\
+nanocoder & individual\_\allowbreak{}full & 0.5218 & 1.2656 & 0.8945 & 0.4883 & 0.2812 & 0.0703 \\
+nanocoder & individual\_\allowbreak{}mean & 0.5113 & 1.1396 & 0.8438 & 0.4414 & 0.2773 & 0.0703 \\
+nanocoder & individual\_\allowbreak{}centered & 0.5056 & 1.0563 & 0.8555 & 0.4570 & 0.2656 & 0.0664 \\
+nanocoder & individual\_\allowbreak{}svd2 & 0.5236 & 1.2560 & 0.8984 & 0.4961 & 0.2773 & 0.0703 \\
+nanocoder & individual\_\allowbreak{}without\_\allowbreak{}svd2 & 0.4866 & 0.8921 & 0.8125 & 0.4219 & 0.2344 & 0.0430 \\
+nanocoder & individual\_\allowbreak{}negative & 0.4043 & -0.0755 & 0.7422 & 0.3633 & 0.2109 & 0.0234 \\
+nanocoder & individual\_\allowbreak{}epsilon\_\allowbreak{}plus & 0.4830 & 0.8826 & 0.8086 & 0.4102 & 0.2344 & 0.0430 \\
+nanocoder & individual\_\allowbreak{}epsilon\_\allowbreak{}minus & 0.4827 & 0.8704 & 0.8086 & 0.4062 & 0.2344 & 0.0391 \\
+nanocoder & individual\_\allowbreak{}random\_\allowbreak{}10 & 0.4710 & 0.7014 & 0.8086 & 0.4141 & 0.2383 & 0.0469 \\
+nanocoder & individual\_\allowbreak{}random\_\allowbreak{}11 & 0.4770 & 0.7593 & 0.7812 & 0.4102 & 0.2461 & 0.0547 \\
+nanocoder & individual\_\allowbreak{}random\_\allowbreak{}12 & 0.4695 & 0.7314 & 0.7930 & 0.4062 & 0.2188 & 0.0586 \\
+nanocoder & pooled\_\allowbreak{}full & 0.5218 & 1.1930 & 0.8867 & 0.4805 & 0.2891 & 0.0742 \\
+nanocoder & pooled\_\allowbreak{}mean & 0.5056 & 1.1213 & 0.8359 & 0.4453 & 0.2617 & 0.0664 \\
+nanocoder & pooled\_\allowbreak{}centered & 0.5011 & 1.0183 & 0.8438 & 0.4375 & 0.2578 & 0.0469 \\
+nanocoder & pooled\_\allowbreak{}svd2 & 0.5008 & 0.9771 & 0.8359 & 0.4297 & 0.2617 & 0.0586 \\
+nanocoder & pooled\_\allowbreak{}without\_\allowbreak{}svd2 & 0.5092 & 1.1101 & 0.8516 & 0.4570 & 0.2656 & 0.0664 \\
+nanocoder & pooled\_\allowbreak{}negative & 0.4139 & 0.0423 & 0.7422 & 0.3711 & 0.2031 & 0.0273 \\
+nanocoder & pooled\_\allowbreak{}epsilon\_\allowbreak{}plus & 0.4839 & 0.8812 & 0.8086 & 0.4102 & 0.2383 & 0.0391 \\
+nanocoder & pooled\_\allowbreak{}epsilon\_\allowbreak{}minus & 0.4827 & 0.8701 & 0.8086 & 0.4102 & 0.2344 & 0.0391 \\
+nanocoder & pooled\_\allowbreak{}random\_\allowbreak{}10 & 0.4746 & 0.7036 & 0.8086 & 0.4102 & 0.2227 & 0.0430 \\
+nanocoder & pooled\_\allowbreak{}random\_\allowbreak{}11 & 0.4803 & 0.7112 & 0.7930 & 0.4258 & 0.2422 & 0.0469 \\
+nanocoder & pooled\_\allowbreak{}random\_\allowbreak{}12 & 0.4713 & 0.7394 & 0.7891 & 0.4062 & 0.2305 & 0.0508 \\
+\end{longtable}
+\endgroup

@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "manual_audit": true,
+  "script_sha256": "99c70f128d8a53b5ec2c6e096aef29157b62745718aa95b2a52c0770a9b0b4b5",
+  "backend": "vllm",
+  "target_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "cases": [
+    {
+      "id": "ea756a15c8cbe61d494af6a41ddbfca57b8328612e92ec398e28a5b5c0a94841",
+      "finish_reason": "stop",
+      "prompt_tokens": 34,
+      "output_tokens": 719
+    },
+    {
+      "id": "aa366f19bf6c22f956fbf940a381fbd3ec6b9c1712f6472e5804e7f01873be3f",
+      "finish_reason": "stop",
+      "prompt_tokens": 99,
+      "output_tokens": 429
+    },
+    {
+      "id": "410bedd2b1d77383ae5b8c33b010f5ce9cb0030eb4e18dcc10ecb582acf3ebf0",
+      "finish_reason": "stop",
+      "prompt_tokens": 855,
+      "output_tokens": 3507
+    },
+    {
+      "id": "4cd5b2ac394dfe9404c162394b60e7940ee60376196496bdb983e312e30d7bfc",
+      "finish_reason": "stop",
+      "prompt_tokens": 964,
+      "output_tokens": 695
+    }
+  ],
+  "audit": "Preserved saved nonthinking prompts, short/median/long input cases, raw target continuation and EOS persistence. No answer grader or reward labels: target mistakes and underspecified questions retained unchanged. Outputs range429-3507 tokens, max_tokens4096. CPU vocabulary-size loop optimized to equivalent cached integer; no generation change. Merge readiness separately checks4096 unique IDs and original order.",
+  "generation_policy": "One-time vLLM exception; no target adapters; compilation mode3, CUDA graphs, default supported scheduling, continuous batching, greedy temperature0/top_p1/top_k-1.",
+  "shutdown_fix": "Explicit EngineCore shutdown added after all outputs/progress/merge persistence; generation unchanged."
+}

@@ -1,0 +1,15 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lrrrrrrrr}
+\caption{nanocoder: actual AUF-gradient coordinate diagnostic. Energy columns show W/direct update fractions in fusion output singular subspaces. One zero-moment step, not optimizer continuation.}\\
+\toprule
+Stream & SGD error & Adam cos. & Norm ratio & W descent & Direct descent & E16 & E64 & E256 \\ \midrule
+\endfirsthead
+\toprule
+Stream & SGD error & Adam cos. & Norm ratio & W descent & Direct descent & E16 & E64 & E256 \\ \midrule
+\endhead
+0 & 2.3e-07 & 0.269 & 93.55 & 0.190 & 0.480 & 0.965/0.059 & 0.986/0.117 & 0.997/0.266 \\
+1 & 2.9e-07 & 0.473 & 22.75 & 0.250 & 0.350 & 0.680/0.071 & 0.844/0.144 & 0.948/0.292 \\
+2 & 2.9e-07 & 0.455 & 30.30 & 0.251 & 0.358 & 0.519/0.032 & 0.781/0.095 & 0.967/0.291 \\
+3 & 2.8e-07 & 0.480 & 21.43 & 0.376 & 0.496 & 0.515/0.035 & 0.755/0.100 & 0.944/0.289 \\
+4 & 5.3e-07 & 0.495 & 5.72 & 0.326 & 0.419 & 0.145/0.014 & 0.286/0.043 & 0.568/0.130 \\
+\bottomrule\end{longtable}\endgroup

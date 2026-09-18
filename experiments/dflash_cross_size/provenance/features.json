@@ -1,0 +1,32 @@
+{
+  "source": "/tmp/yashas.kotre/spec_decode/experiments/dflash_rollout_length_20260905/common/rollouts",
+  "fraction": 0.25,
+  "sampling": "seed42 one random position per four, separately prompt/response; fixed across epochs/models; final partial stratum included",
+  "totals": {
+    "train": {
+      "examples": 16384,
+      "full_tokens": 21618399,
+      "sampled_positions": 5416257,
+      "bf16_pair_bytes": 360506065920
+    },
+    "dev": {
+      "examples": 256,
+      "full_tokens": 360449,
+      "sampled_positions": 90290,
+      "bf16_pair_bytes": 6009702400
+    }
+  },
+  "cpu_validation": {
+    "passed": true,
+    "cases": "all boundaries at lengths 0..69; partial strata; invalid boundaries; determinism"
+  },
+  "dense_cache": false,
+  "reuse": "crop selected positions for shorter response caps; no additional generation",
+  "layers": [
+    1,
+    9,
+    17,
+    25,
+    33
+  ]
+}

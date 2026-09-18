@@ -1,0 +1,500 @@
+{
+  "recipe": {
+    "examples": 16384,
+    "coverage": 0.25,
+    "epochs": 3,
+    "lr": 0.001,
+    "seed": 42,
+    "global_batch": 8,
+    "world_size": 2,
+    "accumulation": 2,
+    "warmup": 0.05,
+    "clip": 1.0,
+    "weight_decay": 0.0,
+    "response_cap": 4096
+  },
+  "serving": [
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "ar",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "ar",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "ar",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "native",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "native",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "native",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "mapped",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "mapped",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "math",
+      "method": "mapped",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "native",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "native",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "native",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "ar",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "ar",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "ar",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "native",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "native",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "native",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "mapped",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "mapped",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "code",
+      "method": "mapped",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "ar",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "ar",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "ar",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "native",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "native",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "native",
+      "clients": 32
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 1
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 8
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T1",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 32
+    },
+    {
+      "pair": "T2",
+      "task": "math",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "math",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "math",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "gsm",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "code",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "code",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "code",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "chat",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "chat",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T2",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "math",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "math",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "code",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "code",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "chat",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T3",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "math",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "math",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "math",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "gsm",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "gsm",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "gsm",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "code",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "code",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "code",
+      "method": "mapped",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "chat",
+      "method": "ar",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "chat",
+      "method": "native",
+      "clients": 16
+    },
+    {
+      "pair": "T4",
+      "task": "chat",
+      "method": "mapped",
+      "clients": 16
+    }
+  ],
+  "requests": 10240,
+  "status": "prepared_not_launched"
+}

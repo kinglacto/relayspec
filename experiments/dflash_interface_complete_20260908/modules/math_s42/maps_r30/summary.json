@@ -1,0 +1,52 @@
+{
+  "trainable_parameters": 768000,
+  "optimizer_steps": 1536,
+  "training_seconds": 176.18326525902376,
+  "training_gpu_hours": 0.09787959181056875,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "maps_r30",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 3.7577381134033203,
+      "microbatches": 2048,
+      "seconds": 59.74492322606966
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 3.026264190673828,
+      "microbatches": 2048,
+      "seconds": 58.34933141293004
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 2.8454551696777344,
+      "microbatches": 2048,
+      "seconds": 58.086946515366435
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3045493760,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "truncate.py": "72d955fda322bf4caff182954c3926a5bae9c4156f0efecd802735ece7555c27",
+    "work.py": "daf0c779e62efc991b26ac7bbedc38e25cedb691295b4c471da091de54ab5aa9",
+    "launch.py": "9a285be5be817f4dc334cd82266a3e42863b81b8bab91888d6d5b8cacb73c8c4",
+    "common.py": "0f9c2f98d17c021be7a7b86c25bdd4676bfb52c4e6438c3a8f6312c4f8a532aa",
+    "check.py": "8d722d1c109553861d36d600fb1d13e64129478c683dd097fd2f3f07a141041c",
+    "runtime.py": "43208e656f964b1907da42f8f28c54e9f16a16c45c695b9e3b39c6a0b98bdf0c",
+    "prepare_basis.py": "03fd1f58f09fbfa13753a48d62ad91867db6e61f070c049e686dd0cc260731a3",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "train.py": "d7752e812414b5faac6f3175de543f6a17cd4178539e844f6c46a2443d74e46e",
+    "evaluate.py": "4a9c161cf952206495294e479a14ed3266f0223f6caa3ef5827c123eb4b66104",
+    "tail.py": "f422b3e6161d937fbbf3d84254f1732901402134a521f2c29d34367faa97b4ac",
+    "model.py": "622dcba089ff01403057812cc746ef4aa1381c86355dadcc198b897f6e831e5e",
+    "interface_runtime.py": "320b32d05d89b3ea1c0d7623eba6411dab177f708a118c6a579cfd395ad974af",
+    "compress.py": "22ff8c4ba7be252efdab7b609e76a65efb98a892995edf8842585f1168ebafe0"
+  }
+}

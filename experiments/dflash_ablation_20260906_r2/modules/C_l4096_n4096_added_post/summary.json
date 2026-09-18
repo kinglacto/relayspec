@@ -1,0 +1,38 @@
+{
+  "spec": {
+    "interface": "C",
+    "length": 4096,
+    "size": 4096,
+    "order": "post",
+    "fusion": "added"
+  },
+  "actual_train_examples": 4096,
+  "actual_dev_examples": 0,
+  "selected_epoch": 2,
+  "selection": "final_fixed_epoch",
+  "positions_per_epoch": 1351040,
+  "parameters": 52428800,
+  "history": [
+    {
+      "epoch": 0,
+      "train_loss": 4.895840126555413,
+      "wall_seconds": 60.43260711291805,
+      "step": 660
+    },
+    {
+      "epoch": 1,
+      "train_loss": 4.377990963635966,
+      "wall_seconds": 53.344622175209224,
+      "step": 1320
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.333742792252451,
+      "wall_seconds": 55.36902254493907,
+      "step": 1980
+    }
+  ],
+  "wall_seconds_this_invocation": 171.86184247815982,
+  "job_id": "28081",
+  "weighting": "equal example; special E tokens appended once/example"
+}

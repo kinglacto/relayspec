@@ -1,0 +1,1 @@
+Cancelled and discarded at user request. No inference or training jobs launched. Downloaded target/data directories and range-completion markers removed. Implementation/provenance notes retained; do not resume without new instruction.

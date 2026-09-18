@@ -1,0 +1,115 @@
+{
+  "updated_utc": "2026-09-16T08:20:22.398344+00:00",
+  "budget_cap_gpu_hours": 620,
+  "jobs": [
+    {
+      "job_id": "34580",
+      "name": "ext_mlp_full",
+      "gpus": 2,
+      "minutes": 65,
+      "args": [
+        "train",
+        "mlp"
+      ],
+      "submitted_utc": "2026-09-16T08:05:27.354606+00:00"
+    },
+    {
+      "job_id": "34583",
+      "name": "ext_mlp_eval_all",
+      "gpus": 1,
+      "minutes": 100,
+      "args": [
+        "evalall",
+        "mlp"
+      ],
+      "dependency": "34580",
+      "submitted_utc": "2026-09-16T08:09:07.356985+00:00"
+    },
+    {
+      "job_id": "34595",
+      "name": "ext_eagle_full_parallel",
+      "gpus": 2,
+      "minutes": 60,
+      "args": [
+        "trainmerged"
+      ],
+      "dependency": "34588:34589:34590:34591:34592:34593",
+      "submitted_utc": "2026-09-16T08:19:47.541326+00:00"
+    },
+    {
+      "job_id": "34596",
+      "name": "ext_eagle_eval_parallel",
+      "gpus": 1,
+      "minutes": 180,
+      "args": [
+        "evalall",
+        "eagle"
+      ],
+      "dependency": "34595",
+      "submitted_utc": "2026-09-16T08:19:51.433960+00:00"
+    }
+  ],
+  "preflight": {
+    "mlp": {
+      "numeric_passed": true,
+      "small_fit_passed": true,
+      "decoding_cases": 12,
+      "saved_reference_matches": 12
+    },
+    "eagle": {
+      "numeric_passed": true,
+      "small_capture_and_fit_passed": true,
+      "decoding_cases": 12,
+      "saved_reference_matches": 9,
+      "explained_differences": 3,
+      "evidence": "validation/eagle_disagreements.json"
+    }
+  },
+  "results_status": "full experiments in progress; no completed new benchmark results yet",
+  "superseded_jobs": [
+    "34584",
+    "34585",
+    "34586",
+    "34587"
+  ],
+  "preserved_feature_records": 1283,
+  "parallel_capture": [
+    {
+      "job_id": "34588",
+      "worker": 0,
+      "node": "node08",
+      "gpus": 1
+    },
+    {
+      "job_id": "34589",
+      "worker": 1,
+      "node": "node09",
+      "gpus": 1
+    },
+    {
+      "job_id": "34590",
+      "worker": 2,
+      "node": "node09",
+      "gpus": 1
+    },
+    {
+      "job_id": "34591",
+      "worker": 3,
+      "node": "node09",
+      "gpus": 1
+    },
+    {
+      "job_id": "34592",
+      "worker": 4,
+      "node": "node09",
+      "gpus": 1
+    },
+    {
+      "job_id": "34593",
+      "worker": 5,
+      "node": "node07",
+      "gpus": 1
+    }
+  ],
+  "active_gpu_count_verified": 8
+}

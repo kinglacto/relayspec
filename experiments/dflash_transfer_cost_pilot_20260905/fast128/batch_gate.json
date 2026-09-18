@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "examples": 128,
+  "batch_limit": 128,
+  "generation_seconds": 19.13092677714303,
+  "output_tokens": 58612,
+  "audited_indices": [
+    0,
+    1,
+    2,
+    3,
+    31,
+    63,
+    95,
+    127
+  ],
+  "checks": [
+    "token alignment",
+    "output cap",
+    "context cap",
+    "thinking disabled",
+    "ordinary EOS and cap stopping"
+  ],
+  "source": "probe_rollouts/dev/00000.jsonl"
+}

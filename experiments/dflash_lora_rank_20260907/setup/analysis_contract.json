@@ -1,0 +1,21 @@
+{
+  "primary_outcomes": [
+    "Pooled average accepted length, bonus token included",
+    "Summed warm request time for identical token sequences",
+    "Trainable parameter count and measured GPU time"
+  ],
+  "comparisons": [
+    "Exactly parameter-matched fusion-only vs drafter LoRA at 860160,1720320,3440640 parameters",
+    "Direct full fusion vs previously trained full mapper under fixed optimizer recipe",
+    "Predeclared smallest pair on 128 unused prompts with adapted and base targets",
+    "Post-training rank-56 SVD of the direct full-fusion update"
+  ],
+  "checkpoint_selection": "Final checkpoint for every fit; no evaluation-driven choice",
+  "interpretation_limits": [
+    "Fixed recipe is not a hyperparameter-optimized comparison for every parameterization",
+    "One target LoRA and one task; not general evidence about all LoRAs",
+    "Base-target transfer test does not replace a matched base-target training control",
+    "Static merged deployment; no measured multi-tenant memory-sharing benefit",
+    "Paper novelty and acceptance are not established by a positive rank curve"
+  ]
+}

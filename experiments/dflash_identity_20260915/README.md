@@ -1,0 +1,3 @@
+# T1 rectangular-identity retry
+
+Five frozen-source-interface maps initialized as `[I 0]`. All objectives use LR1e-3, 8,192 examples, three epochs, final checkpoint, and the old 4,096-cap training rollout cohort. Evaluation uses Transformers, 128 prompts per task, cap2,048, Math then GSM then Code then Chat. MSE retains 25% prompt+response sampling; AUF/decay retain 32 response anchors and the original token losses. Original optimization and export loops are delegated unchanged apart from equal LR and identity initialization. New cold checkpoints, no parent checkpoint. Old paused deployment campaign is not resumed.

@@ -1,0 +1,42 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrlrlr}
+\caption{nanocoder: paired-prompt 95\% bootstrap intervals; evaluation GPU-hours. These quantify prompt variability, not training-seed or hardware-repeat variability.}\\
+\toprule
+Loss & Arch. & N & A & TPS gain CI & Latency reduction & Latency CI & Eval GPU h \\ \midrule
+\endfirsthead
+\toprule
+Loss & Arch. & N & A & TPS gain CI & Latency reduction & Latency CI & Eval GPU h \\ \midrule
+\endhead
+AUF & Five W & 4096 & 32 & 5.68 / 10.44 & 5.01 & 3.33 / 6.81 & 0.0505 \\
+AUF & Body r128 & 4096 & 32 & 7.74 / 11.87 & 6.62 & 5.11 / 8.17 & 0.0496 \\
+AUF & Body r128 & 4096 & 8 & 7.12 / 11.12 & 5.94 & 4.55 / 7.43 & 0.0500 \\
+AUF & Body r128 & 4096 & 24 & 9.15 / 13.59 & 7.86 & 6.38 / 9.45 & 0.0490 \\
+AUF & Body r128 & 4096 & 64 & 10.17 / 14.44 & 8.61 & 7.21 / 10.08 & 0.0486 \\
+AUF & Body r128 & 4096 & 128 & 8.17 / 12.68 & 7.10 & 5.58 / 8.77 & 0.0494 \\
+AUF & Body r128 & 8192 & 32 & 12.56 / 16.98 & 10.63 & 9.14 / 12.21 & 0.0475 \\
+AUF & Body r128 & 12288 & 32 & 13.06 / 18.17 & 10.32 & 8.62 / 12.14 & 0.0477 \\
+AUF & Body r128 & 16384 & 32 & 9.16 / 14.19 & 7.61 & 5.76 / 9.55 & 0.0491 \\
+AUF & Five W & 4096 & 8 & 2.51 / 6.98 & 1.91 & 0.07 / 3.73 & 0.0521 \\
+AUF & Five W & 4096 & 24 & 8.17 / 12.59 & 7.07 & 5.32 / 8.88 & 0.0494 \\
+AUF & Five W & 4096 & 64 & 10.34 / 15.03 & 8.44 & 6.95 / 10.18 & 0.0487 \\
+AUF & Five W & 4096 & 128 & 10.25 / 15.30 & 8.42 & 6.55 / 10.36 & 0.0487 \\
+AUF & Five W & 8192 & 32 & 12.19 / 17.24 & 9.71 & 7.88 / 11.56 & 0.0480 \\
+AUF & Five W & 12288 & 32 & 8.76 / 14.23 & 7.60 & 5.90 / 9.52 & 0.0491 \\
+AUF & Five W & 16384 & 32 & 10.21 / 15.97 & 8.50 & 6.71 / 10.42 & 0.0486 \\
+Decaying CE & Body r128 & 4096 & 32 & 6.46 / 11.05 & 5.01 & 3.48 / 6.73 & 0.0505 \\
+Decaying CE & Five W & 4096 & 32 & 0.83 / 5.53 & 0.31 & -1.66 / 2.39 & 0.0530 \\
+Decaying CE & Body r128 & 4096 & 8 & 6.82 / 10.82 & 5.66 & 4.24 / 7.18 & 0.0502 \\
+Decaying CE & Body r128 & 4096 & 24 & 6.99 / 11.51 & 5.71 & 4.32 / 7.23 & 0.0501 \\
+Decaying CE & Body r128 & 4096 & 64 & 8.08 / 12.51 & 6.60 & 5.15 / 8.15 & 0.0497 \\
+Decaying CE & Body r128 & 4096 & 128 & 7.09 / 11.53 & 5.69 & 4.09 / 7.42 & 0.0501 \\
+Decaying CE & Body r128 & 8192 & 32 & 8.64 / 13.00 & 7.26 & 5.72 / 8.90 & 0.0493 \\
+Decaying CE & Body r128 & 12288 & 32 & 10.28 / 15.56 & 8.19 & 6.52 / 9.96 & 0.0488 \\
+Decaying CE & Body r128 & 16384 & 32 & 11.99 / 17.02 & 9.69 & 8.14 / 11.34 & 0.0480 \\
+Decaying CE & Five W & 4096 & 8 & 2.93 / 7.47 & 2.59 & 0.92 / 4.46 & 0.0518 \\
+Decaying CE & Five W & 4096 & 24 & 6.56 / 10.83 & 5.78 & 4.21 / 7.43 & 0.0501 \\
+Decaying CE & Five W & 4096 & 64 & 8.84 / 13.94 & 7.58 & 6.07 / 9.23 & 0.0491 \\
+Decaying CE & Five W & 4096 & 128 & 6.65 / 11.39 & 5.81 & 4.12 / 7.56 & 0.0501 \\
+Decaying CE & Five W & 8192 & 32 & 8.15 / 12.97 & 7.03 & 5.28 / 8.81 & 0.0494 \\
+Decaying CE & Five W & 12288 & 32 & 8.30 / 13.73 & 6.67 & 4.83 / 8.65 & 0.0496 \\
+Decaying CE & Five W & 16384 & 32 & 8.01 / 13.14 & 6.62 & 4.82 / 8.56 & 0.0496 \\
+\bottomrule\end{longtable}\endgroup

@@ -1,0 +1,27 @@
+{
+  "node": "node08",
+  "fits": [
+    {
+      "examples": 4096,
+      "train_job": "34098",
+      "evaluation_job": "34099"
+    },
+    {
+      "examples": 8192,
+      "train_job": "34100",
+      "evaluation_job": "34101"
+    },
+    {
+      "examples": 16384,
+      "train_job": "34102",
+      "evaluation_job": "34103"
+    }
+  ],
+  "evaluation_engine": "Transformers",
+  "tasks": [
+    "math",
+    "gsm",
+    "code",
+    "chat"
+  ]
+}

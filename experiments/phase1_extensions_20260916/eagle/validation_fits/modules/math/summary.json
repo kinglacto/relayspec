@@ -1,0 +1,35 @@
+{
+  "domain": "math",
+  "objective": "normalized per-layer feature reconstruction + normalized post-RMSNorm context reconstruction",
+  "examples": 8,
+  "preflight": true,
+  "epochs": 1,
+  "sampling_fraction": 1.0,
+  "segment": "prompt_response",
+  "updates": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "world_size": 2,
+  "seed": 42,
+  "lr": 0.0001,
+  "weight_decay": 0,
+  "warmup_fraction": 0.05,
+  "schedule": "cosine",
+  "clip_norm": 1,
+  "trainable_parameters": 19660800,
+  "training_seconds": 0.3356418455950916,
+  "training_gpu_hours": 0.0001864676919972731,
+  "history": [
+    {
+      "step": 1,
+      "total_steps": 512,
+      "loss": 0.0034457361325621605,
+      "elapsed_seconds": 0.3344835499301553
+    }
+  ],
+  "checkpoint": "final",
+  "precision": "FP32 trainable maps and reconstruction operations; BF16 cached features and export",
+  "reduction": "mean positions within each example, then equal example mean",
+  "code_sha256": {},
+  "export_sha256": "713a883317478f517d1d66eb87c1cf228f53e5ed0c49d9cf6b9d0746d2d6bddf"
+}

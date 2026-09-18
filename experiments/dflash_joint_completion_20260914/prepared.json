@@ -1,0 +1,44 @@
+{
+  "complete": true,
+  "variants": [
+    "mse",
+    "auf",
+    "decay",
+    "warm_seen_4096",
+    "warm_seen_8192",
+    "warm_unseen_4096",
+    "warm_unseen_8192",
+    "initial",
+    "auf_half_mse",
+    "decay_half_mse"
+  ],
+  "checkpoints": {
+    "mse": "97d048803e3945706ac18adf7d122ede1aa4d4a7f2eb7aa5f2fac19de9a5fd94",
+    "auf": "e7b9052ed72bc7bc77a6006f86f75844d2ad8078585329ddb22d755d1b15c837",
+    "decay": "3e7a25c5c4cf9a08d0c4144027a69347558394784bd7ebc53b1c6ee70108227e",
+    "warm_seen_4096": "4de593975d1d81e993eb390553dcd72e5542d1444bf02ffe1f8a6f5f8f3eca8d",
+    "warm_seen_8192": "e6e9a24c41c6a78022771069594c86d8323a73115bb52d7b33a76353aa9486d2",
+    "warm_unseen_4096": "70f760fb8265090268fd9c92c763e395976f9027de8233a3ba86596698994ef9",
+    "warm_unseen_8192": "6b77d1c1d5c533989ade7775c50b5c1e7f14bb3dd7a31c923846693b3d4259ca"
+  },
+  "serving_fc_sha": "24c3c2b44d663f38d2b1286623061d56c654478e7d546d60598bf1e0eaf56410",
+  "source_hashes": {
+    "experiments/dflash_joint_completion_20260914/serving.py": "0f5cae6db1d1eff7fa2f843f74887c2a218a6cfcec07ba0af6abe3e07d736896",
+    "experiments/dflash_joint_completion_20260914/report.py": "e970e072ad408574445f0bfd15af3b1b16a8c1a48c55eb60cd410640f39a035e",
+    "experiments/dflash_joint_completion_20260914/diagnose.py": "7af5970bce6b62720f7a028bfa3cab36a222de2fdd33e8b05a04038b51455c59",
+    "experiments/dflash_joint_completion_20260914/intervention_eval.py": "16d6dbf155e1e0498859f63a7d8219c35c5711e01b494bfa1859b6c5a6ba240e",
+    "experiments/dflash_joint_completion_20260914/validate.py": "58bc7be4a5db6cc00aea2f761f35a00e4dbb2b18521c875f8e6dc751195e8120",
+    "experiments/dflash_joint_completion_20260914/client.py": "1b62862bac55a942909707896d9aa00b0d7b53dcecac367e3c730c3ba36ef315",
+    "experiments/dflash_joint_completion_20260914/server.py": "aecaa0807f6c917380a33cd4dd95086512381a6a5ada876fe8c9ac3dde422006",
+    "experiments/dflash_joint_completion_20260914/prepare.py": "0de2d5a072adae31945de62f3c9b426c9a3559dacad7a1e95d7daa8da215fb82",
+    "experiments/dflash_joint_completion_20260914/shared.py": "359f6f17766450799f47ad92d137164fc5a651e96268ef5b18bbed745c9e0ced",
+    "experiments/dflash_joint_completion_20260914/capture.py": "ad3b265f9ec71cb6c3c443bd40b52be44a9af0bf36aaf6fcf24b6983b36ccedf",
+    "experiments/dflash_phase2_20260913/runtime.py": "e2b769be77ec424d8ab6fd0302420193c54e91168b7a973247e05aca8acef4f4",
+    "experiments/dflash_phase2_20260913/assets.py": "6693d0aaccf826ac1aade1d33aaba469e7f28d41dadcb9b6effcc5d6649f56a5",
+    "experiments/dflash_phase2_20260913/interfaces.py": "92a297ad646f2e9ab76d17032229787ae2a6970c66b2a01b67ac841f29d54e4e",
+    "experiments/dflash_phase2_20260913/serve_server.py": "1ddeb73ffb17afe1d4c7c13f01738c0eb8b54bebd9729931a575e5c8145d11ad",
+    "experiments/dflash_phase2_20260913/vllm_runtime.py": "dfc6ebda9104128c87987558c68b4c8264e262468ebf90112f4bd4772e8e4553",
+    "experiments/dflash_lora_objective_20260907/upstream/SpecForge/specforge/algorithms/common/dflash_family_model.py": "92cee15b55df6a8081558cae1f03f3f98257d85227a76ec8aa52bacd79ad2491",
+    "experiments/dflash_transformers_20260912/upstream/dflash/model.py": "f55b7fe0a4c0b3073e0f9cdce547cce29f4b8e2168c4d2818760007c43b7651e"
+  }
+}

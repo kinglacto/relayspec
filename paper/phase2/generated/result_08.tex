@@ -1,0 +1,58 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.085cm}>{\raggedright\arraybackslash}p{1.028cm}>{\raggedright\arraybackslash}p{1.028cm}>{\raggedright\arraybackslash}p{1.028cm}>{\raggedright\arraybackslash}p{1.028cm}>{\raggedright\arraybackslash}p{1.028cm}>{\raggedright\arraybackslash}p{1.028cm}>{\raggedright\arraybackslash}p{1.028cm}@{}}
+\caption{Selected T1 architecture results}\\
+\toprule Cell & Task & TPS & \ensuremath{\times} native & AR TPS ratio & Latency speedup \ensuremath{\times} native & Emitted / verification & Fit min\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Cell & Task & TPS & \ensuremath{\times} native & AR TPS ratio & Latency speedup \ensuremath{\times} native & Emitted / verification & Fit min\\\midrule\endhead
+\bottomrule\endfoot
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 230.8243 & 1.0502 & 6.1004 & 1.0504 & 8.6097 & 31.79\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 226.1528 & 1.0290 & 5.9770 & 1.0273 & 8.4241 & 31.78\\
+Native DFlash (reference) & math & 219.7874 & 1.0000 & 5.8087 & 1.0000 & 8.2108 & no fit\\
+Five-W --- MSE50 & math & 219.4753 & 0.9986 & 5.8005 & 1.0032 & 7.9776 & 17.79\\
+Five-W --- MSE100 & math & 219.3158 & 0.9979 & 5.7963 & 1.0039 & 7.9994 & 53.90\\
+T1\_\allowbreak{}selected\_\allowbreak{}joint\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 195.2239 & 0.8882 & 5.1596 & 0.8746 & 6.9644 & 33.29\\
+Five-W --- decay CE & math & 194.6915 & 0.8858 & 5.1455 & 0.8689 & 6.9474 & 28.24\\
+Five-W --- AUF & math & 194.2206 & 0.8837 & 5.1330 & 0.8645 & 6.8923 & 31.64\\
+T1\_\allowbreak{}selected\_\allowbreak{}joint\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 193.3218 & 0.8796 & 5.1093 & 0.8673 & 6.9562 & 36.40\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba128\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 149.9202 & 0.6821 & 3.9622 & 0.6564 & 5.2374 & 24.06\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba128\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 143.0149 & 0.6507 & 3.7797 & 0.6274 & 4.9728 & 29.49\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba56\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 119.0842 & 0.5418 & 3.1473 & 0.5211 & 4.2197 & 24.61\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba56\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 109.9603 & 0.5003 & 2.9061 & 0.4765 & 3.7969 & 25.22\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba28\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 93.2439 & 0.4242 & 2.4643 & 0.4070 & 3.2391 & 28.12\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba28\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 82.5736 & 0.3757 & 2.1823 & 0.3621 & 2.8760 & 29.76\\
+T1\_\allowbreak{}selected\_\allowbreak{}fusion\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 80.2527 & 0.3651 & 2.1210 & 0.3530 & 2.8394 & 27.68\\
+T1\_\allowbreak{}selected\_\allowbreak{}fusion\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & math & 80.1810 & 0.3648 & 2.1191 & 0.3537 & 2.8402 & 26.90\\
+T1\_\allowbreak{}native\_\allowbreak{}EAGLE3 & math & 72.1780 & 0.3284 & 1.9076 & 0.3421 & 3.6199 & external checkpoint\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & gsm & 194.8627 & 1.0951 & 5.1603 & 1.0958 & 7.0986 & 31.79\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & gsm & 187.6579 & 1.0546 & 4.9695 & 1.0519 & 6.8111 & 31.78\\
+Native DFlash (reference) & gsm & 177.9411 & 1.0000 & 4.7121 & 1.0000 & 6.4788 & no fit\\
+Five-W --- MSE100 & gsm & 176.1834 & 0.9901 & 4.6656 & 0.9961 & 6.2244 & 53.90\\
+Five-W --- MSE50 & gsm & 173.5459 & 0.9753 & 4.5958 & 0.9823 & 6.2568 & 17.79\\
+Five-W --- decay CE & gsm & 163.4700 & 0.9187 & 4.3289 & 0.9116 & 5.6926 & 28.24\\
+Five-W --- AUF & gsm & 162.0495 & 0.9107 & 4.2913 & 0.9053 & 5.6773 & 31.64\\
+T1\_\allowbreak{}native\_\allowbreak{}EAGLE3 & gsm & 75.5792 & 0.4247 & 2.0014 & 0.4492 & 3.6926 & external checkpoint\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 155.3287 & 1.0244 & 4.1424 & 1.0369 & 5.8636 & 31.79\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 153.8642 & 1.0148 & 4.1034 & 1.0164 & 5.7508 & 31.78\\
+Native DFlash (reference) & code & 151.6250 & 1.0000 & 4.0437 & 1.0000 & 5.6441 & no fit\\
+Five-W --- MSE50 & code & 126.1823 & 0.8322 & 3.3651 & 0.8581 & 4.6912 & 17.79\\
+Five-W --- MSE100 & code & 125.5835 & 0.8283 & 3.3492 & 0.8562 & 4.6968 & 53.90\\
+T1\_\allowbreak{}selected\_\allowbreak{}joint\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 70.9838 & 0.4682 & 1.8931 & 0.5178 & 2.8271 & 33.29\\
+T1\_\allowbreak{}selected\_\allowbreak{}joint\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 68.2183 & 0.4499 & 1.8193 & 0.5004 & 2.7418 & 36.40\\
+T1\_\allowbreak{}native\_\allowbreak{}EAGLE3 & code & 63.8810 & 0.4213 & 1.7036 & 0.4656 & 3.3384 & external checkpoint\\
+Five-W --- decay CE & code & 61.5596 & 0.4060 & 1.6417 & 0.4484 & 2.4489 & 28.24\\
+Five-W --- AUF & code & 58.3696 & 0.3850 & 1.5566 & 0.4283 & 2.3456 & 31.64\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba128\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 43.8303 & 0.2891 & 1.1689 & 0.3157 & 1.7185 & 24.06\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba128\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 41.5391 & 0.2740 & 1.1078 & 0.2974 & 1.6302 & 29.49\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba56\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 38.7609 & 0.2556 & 1.0337 & 0.2747 & 1.4981 & 24.61\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba56\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 37.3163 & 0.2461 & 0.9952 & 0.2623 & 1.4330 & 25.22\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba28\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 35.8736 & 0.2366 & 0.9567 & 0.2503 & 1.3653 & 28.12\\
+T1\_\allowbreak{}selected\_\allowbreak{}ba28\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 34.7612 & 0.2293 & 0.9270 & 0.2431 & 1.3335 & 29.76\\
+T1\_\allowbreak{}selected\_\allowbreak{}fusion\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 33.8244 & 0.2231 & 0.9021 & 0.2360 & 1.2953 & 26.90\\
+T1\_\allowbreak{}selected\_\allowbreak{}fusion\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & code & 33.6595 & 0.2220 & 0.8977 & 0.2353 & 1.2921 & 27.68\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}auf\_\allowbreak{}n8192\_\allowbreak{}e3 & chat & 91.9628 & 1.0275 & 2.6209 & 1.0202 & 3.4139 & 31.79\\
+T1\_\allowbreak{}selected\_\allowbreak{}body128\_\allowbreak{}decay7\_\allowbreak{}n8192\_\allowbreak{}e3 & chat & 90.2557 & 1.0084 & 2.5723 & 1.0076 & 3.3477 & 31.78\\
+Native DFlash (reference) & chat & 89.5033 & 1.0000 & 2.5508 & 1.0000 & 3.3236 & no fit\\
+Five-W --- MSE100 & chat & 79.7790 & 0.8914 & 2.2737 & 0.8749 & 2.8186 & 53.90\\
+Five-W --- MSE50 & chat & 79.4945 & 0.8882 & 2.2656 & 0.8733 & 2.8125 & 17.79\\
+T1\_\allowbreak{}native\_\allowbreak{}EAGLE3 & chat & 61.8191 & 0.6907 & 1.7618 & 0.7173 & 3.1783 & external checkpoint\\
+Five-W --- decay CE & chat & 51.3131 & 0.5733 & 1.4624 & 0.5603 & 1.8115 & 28.24\\
+Five-W --- AUF & chat & 49.9253 & 0.5578 & 1.4229 & 0.5459 & 1.7667 & 31.64\\\end{longtable}\endgroup

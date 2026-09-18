@@ -1,0 +1,39 @@
+{
+  "parent_run": "/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_cost_pilot_20260905",
+  "run": "/tmp/yashas.kotre/spec_decode/experiments/dflash_transfer_confirm512_20260905",
+  "pipelines": [
+    "native4",
+    "native8",
+    "naive",
+    "mapped"
+  ],
+  "new_eval_indices": [
+    128,
+    512
+  ],
+  "new_prompts": 384,
+  "total_with_parent": 512,
+  "workers": 2,
+  "gpus_per_worker": 1,
+  "max_concurrent_gpus": 2,
+  "repeated_new_subset_indices": [
+    128,
+    256
+  ],
+  "repeat_modes": [
+    "native8",
+    "mapped"
+  ],
+  "primary_comparison": "native8 request wall divided by mapped request wall on 384 new prompts; same GPU per prompt",
+  "secondary": "token-normalized speed; reverse-order repeat on128 new prompts; combined512 with original128 labelled historical",
+  "model_and_dataset_frozen": true,
+  "thinking": false,
+  "temperature": 0,
+  "max_new_tokens": 512,
+  "concurrency_per_gpu": 1,
+  "estimated_wall_minutes": [
+    28,
+    35
+  ],
+  "timeout_minutes_per_worker": 45
+}

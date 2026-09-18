@@ -1,0 +1,467 @@
+[
+  {
+    "run": "bench-dflash-14b-pairedAR-27325",
+    "method": "native_ar",
+    "requests": 500,
+    "output_tokens": 388828,
+    "request_seconds": 16993.452364433557,
+    "pooled_request_tps": 22.881048044939796,
+    "mean_request_tps": 22.93026524526525,
+    "pooled_decode_tps": 22.919013995976215,
+    "ar_exact_hashes": 500,
+    "over_2048": 0,
+    "mean_recorded_progress": 1,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank0.jsonl",
+        "sha256": "407a2f39faf586cd4996f7ce5e30c95899ff50c39e108b1a42c778d008615732"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank1.jsonl",
+        "sha256": "c86de579a018c3e1767a91cb4f596f01d0472ee955427b18e676f05ef364ee37"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank2.jsonl",
+        "sha256": "be02b14e9a2d7a3ffe8bbff5cbacc5320dae2dfe5d5aa9bc10894164815d506a"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank3.jsonl",
+        "sha256": "2053deeabb0b6beede01b132bbaf687d96ba3cdd2a70a883e1527fb552e1ea9f"
+      }
+    ]
+  },
+  {
+    "run": "bench-dflash-14b-pairedAR-27325",
+    "method": "optimized_source_reuse",
+    "requests": 500,
+    "output_tokens": 386163,
+    "request_seconds": 4190.385794856586,
+    "pooled_request_tps": 92.15452201894844,
+    "mean_request_tps": 95.25092145724719,
+    "pooled_decode_tps": 93.09676279096037,
+    "ar_exact_hashes": 113,
+    "over_2048": 0,
+    "mean_recorded_progress": 7.438659922687847,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank0.jsonl",
+        "sha256": "407a2f39faf586cd4996f7ce5e30c95899ff50c39e108b1a42c778d008615732"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank1.jsonl",
+        "sha256": "c86de579a018c3e1767a91cb4f596f01d0472ee955427b18e676f05ef364ee37"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank2.jsonl",
+        "sha256": "be02b14e9a2d7a3ffe8bbff5cbacc5320dae2dfe5d5aa9bc10894164815d506a"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank3.jsonl",
+        "sha256": "2053deeabb0b6beede01b132bbaf687d96ba3cdd2a70a883e1527fb552e1ea9f"
+      }
+    ]
+  },
+  {
+    "run": "bench-dflash-14b-pairedAR-27325",
+    "method": "relay_p",
+    "requests": 500,
+    "output_tokens": 386163,
+    "request_seconds": 3304.0584671390243,
+    "pooled_request_tps": 116.87535309699817,
+    "mean_request_tps": 120.0986142440568,
+    "pooled_decode_tps": 117.88810315676264,
+    "ar_exact_hashes": 113,
+    "over_2048": 0,
+    "mean_recorded_progress": 6.492705692749341,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank0.jsonl",
+        "sha256": "407a2f39faf586cd4996f7ce5e30c95899ff50c39e108b1a42c778d008615732"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank1.jsonl",
+        "sha256": "c86de579a018c3e1767a91cb4f596f01d0472ee955427b18e676f05ef364ee37"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank2.jsonl",
+        "sha256": "be02b14e9a2d7a3ffe8bbff5cbacc5320dae2dfe5d5aa9bc10894164815d506a"
+      },
+      {
+        "file": "primary/bench-dflash-14b-pairedAR-27325/benchmark-rank3.jsonl",
+        "sha256": "2053deeabb0b6beede01b132bbaf687d96ba3cdd2a70a883e1527fb552e1ea9f"
+      }
+    ]
+  },
+  {
+    "run": "bench-dflash-8b-pairedAR-v2-27357",
+    "method": "native_ar",
+    "requests": 500,
+    "output_tokens": 391609,
+    "request_seconds": 10478.64510834124,
+    "pooled_request_tps": 37.37210259065557,
+    "mean_request_tps": 37.43029591841668,
+    "pooled_decode_tps": 37.43349054950946,
+    "ar_exact_hashes": 500,
+    "over_2048": 0,
+    "mean_recorded_progress": 1,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank0.jsonl",
+        "sha256": "e5a76d3bb31035bf1d703b729d26e68ee483a02c96c33598473e64029c02389b"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank1.jsonl",
+        "sha256": "3897b28a90700f2fc013f44ff121938b724bb55f78e7442ff8dad5a3bebe4470"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank2.jsonl",
+        "sha256": "a0494c0e52560592686080b1588a5f4bda6cad46055340c9c05233c13e7d7f0f"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank3.jsonl",
+        "sha256": "aa0c1f01d3198c7e3139ad63d9cb40a07dd6dda65ce4f04a817e0c939ff1644c"
+      }
+    ]
+  },
+  {
+    "run": "bench-dflash-8b-pairedAR-v2-27357",
+    "method": "native_target_dflash",
+    "requests": 500,
+    "output_tokens": 389404,
+    "request_seconds": 1884.9706424023025,
+    "pooled_request_tps": 206.58358875219602,
+    "mean_request_tps": 212.79597037927422,
+    "pooled_decode_tps": 208.78756830336138,
+    "ar_exact_hashes": 117,
+    "over_2048": 0,
+    "mean_recorded_progress": 7.888196873799365,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank0.jsonl",
+        "sha256": "e5a76d3bb31035bf1d703b729d26e68ee483a02c96c33598473e64029c02389b"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank1.jsonl",
+        "sha256": "3897b28a90700f2fc013f44ff121938b724bb55f78e7442ff8dad5a3bebe4470"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank2.jsonl",
+        "sha256": "a0494c0e52560592686080b1588a5f4bda6cad46055340c9c05233c13e7d7f0f"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank3.jsonl",
+        "sha256": "aa0c1f01d3198c7e3139ad63d9cb40a07dd6dda65ce4f04a817e0c939ff1644c"
+      }
+    ]
+  },
+  {
+    "run": "bench-dflash-8b-pairedAR-v2-27357",
+    "method": "optimized_source_reuse",
+    "requests": 500,
+    "output_tokens": 389404,
+    "request_seconds": 3196.8233819380403,
+    "pooled_request_tps": 121.80966962395274,
+    "mean_request_tps": 124.48066000528186,
+    "pooled_decode_tps": 123.02584388627301,
+    "ar_exact_hashes": 117,
+    "over_2048": 0,
+    "mean_recorded_progress": 7.663532651455546,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank0.jsonl",
+        "sha256": "e5a76d3bb31035bf1d703b729d26e68ee483a02c96c33598473e64029c02389b"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank1.jsonl",
+        "sha256": "3897b28a90700f2fc013f44ff121938b724bb55f78e7442ff8dad5a3bebe4470"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank2.jsonl",
+        "sha256": "a0494c0e52560592686080b1588a5f4bda6cad46055340c9c05233c13e7d7f0f"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank3.jsonl",
+        "sha256": "aa0c1f01d3198c7e3139ad63d9cb40a07dd6dda65ce4f04a817e0c939ff1644c"
+      }
+    ]
+  },
+  {
+    "run": "bench-dflash-8b-pairedAR-v2-27357",
+    "method": "relay_p",
+    "requests": 500,
+    "output_tokens": 389404,
+    "request_seconds": 2088.086759808939,
+    "pooled_request_tps": 186.48841968407035,
+    "mean_request_tps": 191.11271227645494,
+    "pooled_decode_tps": 188.05582985014763,
+    "ar_exact_hashes": 117,
+    "over_2048": 0,
+    "mean_recorded_progress": 6.983833097341961,
+    "source_files": [
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank0.jsonl",
+        "sha256": "e5a76d3bb31035bf1d703b729d26e68ee483a02c96c33598473e64029c02389b"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank1.jsonl",
+        "sha256": "3897b28a90700f2fc013f44ff121938b724bb55f78e7442ff8dad5a3bebe4470"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank2.jsonl",
+        "sha256": "a0494c0e52560592686080b1588a5f4bda6cad46055340c9c05233c13e7d7f0f"
+      },
+      {
+        "file": "primary/bench-dflash-8b-pairedAR-v2-27357/benchmark-rank3.jsonl",
+        "sha256": "aa0c1f01d3198c7e3139ad63d9cb40a07dd6dda65ce4f04a817e0c939ff1644c"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-14b-pairedAR-v3-27397",
+    "method": "native_ar",
+    "requests": 500,
+    "output_tokens": 388828,
+    "request_seconds": 16993.99142292794,
+    "pooled_request_tps": 22.880322245861638,
+    "mean_request_tps": 22.92733910505459,
+    "pooled_decode_tps": 22.918500292405653,
+    "ar_exact_hashes": 500,
+    "over_2048": 0,
+    "mean_recorded_progress": 1,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank0.jsonl",
+        "sha256": "2e8a417749fe7e79888797a2cf23b4aab4542189bbcbc7c435d0b46816d59f69"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank1.jsonl",
+        "sha256": "ff036db9d46c8907826bdb9b18ba5e2740d93dfe7a5bb3c3e6f12dca98a41c46"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank2.jsonl",
+        "sha256": "fb91c749df1eb3ccbf0ad8a5678cd8527613e8bb41c3835ca78640561fb332f9"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank3.jsonl",
+        "sha256": "1085063d864477888c96094328218e26487aa1cbcc5e65dc84d5e77c4a206c9d"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-14b-pairedAR-v3-27397",
+    "method": "native_target_eagle3",
+    "requests": 500,
+    "output_tokens": 383101,
+    "request_seconds": 5770.065964320209,
+    "pooled_request_tps": 66.39456158195489,
+    "mean_request_tps": 69.63742502499755,
+    "pooled_decode_tps": 66.39456158195489,
+    "ar_exact_hashes": 106,
+    "over_2048": 0,
+    "mean_recorded_progress": 5.28461772095977,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank0.jsonl",
+        "sha256": "2e8a417749fe7e79888797a2cf23b4aab4542189bbcbc7c435d0b46816d59f69"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank1.jsonl",
+        "sha256": "ff036db9d46c8907826bdb9b18ba5e2740d93dfe7a5bb3c3e6f12dca98a41c46"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank2.jsonl",
+        "sha256": "fb91c749df1eb3ccbf0ad8a5678cd8527613e8bb41c3835ca78640561fb332f9"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank3.jsonl",
+        "sha256": "1085063d864477888c96094328218e26487aa1cbcc5e65dc84d5e77c4a206c9d"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-14b-pairedAR-v3-27397",
+    "method": "source_reuse_eagle3",
+    "requests": 500,
+    "output_tokens": 383077,
+    "request_seconds": 7099.523493383545,
+    "pooled_request_tps": 53.95812836692653,
+    "mean_request_tps": 56.185158465406985,
+    "pooled_decode_tps": 53.95812836692653,
+    "ar_exact_hashes": 106,
+    "over_2048": 0,
+    "mean_recorded_progress": 5.068616676156301,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank0.jsonl",
+        "sha256": "2e8a417749fe7e79888797a2cf23b4aab4542189bbcbc7c435d0b46816d59f69"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank1.jsonl",
+        "sha256": "ff036db9d46c8907826bdb9b18ba5e2740d93dfe7a5bb3c3e6f12dca98a41c46"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank2.jsonl",
+        "sha256": "fb91c749df1eb3ccbf0ad8a5678cd8527613e8bb41c3835ca78640561fb332f9"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank3.jsonl",
+        "sha256": "1085063d864477888c96094328218e26487aa1cbcc5e65dc84d5e77c4a206c9d"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-14b-pairedAR-v3-27397",
+    "method": "relay_eagle3",
+    "requests": 500,
+    "output_tokens": 383101,
+    "request_seconds": 6473.844245544169,
+    "pooled_request_tps": 59.17674035233108,
+    "mean_request_tps": 61.29653431218265,
+    "pooled_decode_tps": 59.17674035233108,
+    "ar_exact_hashes": 106,
+    "over_2048": 0,
+    "mean_recorded_progress": 4.012852230795035,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank0.jsonl",
+        "sha256": "2e8a417749fe7e79888797a2cf23b4aab4542189bbcbc7c435d0b46816d59f69"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank1.jsonl",
+        "sha256": "ff036db9d46c8907826bdb9b18ba5e2740d93dfe7a5bb3c3e6f12dca98a41c46"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank2.jsonl",
+        "sha256": "fb91c749df1eb3ccbf0ad8a5678cd8527613e8bb41c3835ca78640561fb332f9"
+      },
+      {
+        "file": "primary/bench-eagle3-14b-pairedAR-v3-27397/benchmark-rank3.jsonl",
+        "sha256": "1085063d864477888c96094328218e26487aa1cbcc5e65dc84d5e77c4a206c9d"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-8b-pairedAR-v3-27396",
+    "method": "native_ar",
+    "requests": 500,
+    "output_tokens": 391609,
+    "request_seconds": 10833.974480525125,
+    "pooled_request_tps": 36.146383832078094,
+    "mean_request_tps": 36.15309560793541,
+    "pooled_decode_tps": 36.20441644385693,
+    "ar_exact_hashes": 500,
+    "over_2048": 0,
+    "mean_recorded_progress": 1,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank0.jsonl",
+        "sha256": "1b008ea07e0534315d2ea0aca6953ed42bcfc171bf3d24f3fce88858d2d1edae"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank1.jsonl",
+        "sha256": "88b385dbb9fd43b4ad108a5fbee6e4c086dafe93aa8e9b5a489d497758eeb337"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank2.jsonl",
+        "sha256": "131363da532c91c4b243d2ae2c40e7fc81ae4cdb4eef761e19c4c2062bd3e458"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank3.jsonl",
+        "sha256": "aa5971fad31458df017861bca8657df50812550dd08230397f73be5e5be76275"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-8b-pairedAR-v3-27396",
+    "method": "native_target_eagle3",
+    "requests": 500,
+    "output_tokens": 383901,
+    "request_seconds": 4078.7592827901244,
+    "pooled_request_tps": 94.12200460562309,
+    "mean_request_tps": 97.78029714827963,
+    "pooled_decode_tps": 94.12200460562309,
+    "ar_exact_hashes": 135,
+    "over_2048": 0,
+    "mean_recorded_progress": 5.396505641054497,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank0.jsonl",
+        "sha256": "1b008ea07e0534315d2ea0aca6953ed42bcfc171bf3d24f3fce88858d2d1edae"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank1.jsonl",
+        "sha256": "88b385dbb9fd43b4ad108a5fbee6e4c086dafe93aa8e9b5a489d497758eeb337"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank2.jsonl",
+        "sha256": "131363da532c91c4b243d2ae2c40e7fc81ae4cdb4eef761e19c4c2062bd3e458"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank3.jsonl",
+        "sha256": "aa5971fad31458df017861bca8657df50812550dd08230397f73be5e5be76275"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-8b-pairedAR-v3-27396",
+    "method": "source_reuse_eagle3",
+    "requests": 500,
+    "output_tokens": 383868,
+    "request_seconds": 5777.765799671877,
+    "pooled_request_tps": 66.43883004427076,
+    "mean_request_tps": 68.7982779222782,
+    "pooled_decode_tps": 66.43883004427076,
+    "ar_exact_hashes": 134,
+    "over_2048": 0,
+    "mean_recorded_progress": 5.148584620753526,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank0.jsonl",
+        "sha256": "1b008ea07e0534315d2ea0aca6953ed42bcfc171bf3d24f3fce88858d2d1edae"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank1.jsonl",
+        "sha256": "88b385dbb9fd43b4ad108a5fbee6e4c086dafe93aa8e9b5a489d497758eeb337"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank2.jsonl",
+        "sha256": "131363da532c91c4b243d2ae2c40e7fc81ae4cdb4eef761e19c4c2062bd3e458"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank3.jsonl",
+        "sha256": "aa5971fad31458df017861bca8657df50812550dd08230397f73be5e5be76275"
+      }
+    ]
+  },
+  {
+    "run": "bench-eagle3-8b-pairedAR-v3-27396",
+    "method": "relay_eagle3",
+    "requests": 500,
+    "output_tokens": 383894,
+    "request_seconds": 4520.410299697891,
+    "pooled_request_tps": 84.92459191716657,
+    "mean_request_tps": 87.97543362598024,
+    "pooled_decode_tps": 84.92459191716657,
+    "ar_exact_hashes": 135,
+    "over_2048": 0,
+    "mean_recorded_progress": 4.334956942341162,
+    "source_files": [
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank0.jsonl",
+        "sha256": "1b008ea07e0534315d2ea0aca6953ed42bcfc171bf3d24f3fce88858d2d1edae"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank1.jsonl",
+        "sha256": "88b385dbb9fd43b4ad108a5fbee6e4c086dafe93aa8e9b5a489d497758eeb337"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank2.jsonl",
+        "sha256": "131363da532c91c4b243d2ae2c40e7fc81ae4cdb4eef761e19c4c2062bd3e458"
+      },
+      {
+        "file": "primary/bench-eagle3-8b-pairedAR-v3-27396/benchmark-rank3.jsonl",
+        "sha256": "aa5971fad31458df017861bca8657df50812550dd08230397f73be5e5be76275"
+      }
+    ]
+  }
+]

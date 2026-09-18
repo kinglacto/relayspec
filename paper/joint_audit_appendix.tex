@@ -1,0 +1,27 @@
+\section{Output audit and metric contract}\label{app:jointaudit}
+The LoRA audit retains source hashes and selected raw request comparisons. The auditable quantity is the recorded result under its actual contract, not an assumption of universal implementation equivalence. RelaySpec is a separate submission and contributes no imported result table to this paper.
+
+Define pooled standalone throughput as $Q=\sum_i n_i/\sum_i t_i$, with returned target-token count$n_i$ and end-to-end request time$t_i$, excluding model loading and warmup. Mean-request throughput$N^{-1}\sum_i n_i/t_i$ gives equal weight to each request and remains the historical ablation statistic. Serving throughput$\sum_i n_i/T_{\rm workload}$ includes concurrent workload drain and must not be substituted for either standalone definition. Summed latency ratios equal pooled TPS ratios only when output-token counts agree. Committed progress excludes the initial prefill token in our recorded step lists; vLLM's$1+A/V$ is a separately labeled accepted-plus-bonus proxy.
+
+The original LoRA five-W AUF rows reproduce pooled native/mapped TPS of125.8430/164.3052 on GSM8K,164.3630/308.1137 on KiCad and145.5864/153.2697 on NanoCoder. These correspond to30.56\%,87.46\%,5.28\%, rather than the historical mean-request gains37.58\%,89.52\%,8.07\%. All128 outputs match native in each domain; AR agreement is98/10/51 of128. Those matched-native comparisons are stronger than the AR comparisons.
+
+Every audited multi-LoRA serving request obeys its domain cap and matched methods use identical selected adapter assignments. Exact-native matches for the4B mapper are178/185/177/166/170 of384 at clients1/4/8/16/32. These curves measure observed generation and do not certify unchanged answer accuracy or equal-output work. The8B aggregate mapper gain varies from positive at low concurrency to negative at16/32 clients even though its historical mean-request statistic improves. This distinction prevents a universal serving-scaling claim.
+
+Standalone EAGLE output/AR matches are67/0/6 of128 for4B GSM/KiCad/Nano and0/4 of128 for8B GSM/CodeAlpaca. Final-block cap overshoots occur for21 KiCad, one NanoCoder and one8B CodeAlpaca request. Those released-configuration results are contextual, not strict-cap or identical-output comparisons. We retain actual token counts and measured times; post-hoc token clipping cannot create a correctly timed strict-cap result.
+
+\section{Complete common-input T1 diagnostic}\label{app:t1diagnostic}
+Each row aggregates eight held-out sequences and64 sampled response blocks. Context error averages separately sampled response-position relative squared errors per sequence. CE pools valid predicted-token negative log probabilities. AUF support is the fraction of valid positions through and including the first failure. Prefix is the mean number of consecutive correct proposals, excluding any verifier bonus. The teacher token sequence is held fixed; there is no generated-throughput measurement in this table. All ten variants use identical anchors for each sequence. Warm-seen/unseen denotes overlap/nonoverlap with the8k MSE training records, followed by4k/8k AUF records.
+\begingroup\small\input{generated/joint_diagnostics}\endgroup
+The new live interpolation cohorts and compilation-off T1 serving curve remain pending and do not contribute numerical claims to this draft. Their absence is explicit rather than filled with offline proxies.
+
+RelaySpec K logged epoch-fit time is154.81s through the selected T3 epoch6 versus292.09s for its full12 epochs; T4 is36.38s through epoch3 versus263.57s for24 epochs. These exclude feature preparation, loading and selection evaluations and are not total campaign cost.
+
+\paragraph{Cross-target reconstruction and optimization boundaries.}
+For paired source/target states$s_j,h_j$, frozen source fusion blocks$F_j$ and source RMSNorm$N$, our T1 objective is
+\begin{equation}
+ L=\frac1B\sum_b\frac1{|S_b|}\sum_{p\in S_b}\left[\frac15\sum_{j=1}^5
+ \frac{\|W_jh_{bpj}-s_{bpj}\|^2}{\|s_{bpj}\|^2+10^{-6}}
+ +\frac{\|N(\sum_jF_jW_jh_{bpj})-N(\sum_jF_js_{bpj})\|^2}{\|N(\sum_jF_js_{bpj})\|^2+10^{-6}}\right].
+\end{equation}
+The50\% sampler selects half of prompt and response positions separately, rounding up, and fixes positions across epochs; padding is excluded. Teacher models process the identical saved sequence causally. Five2560-by4096 matrices start with Xavier initialization, with frozen embeddings/head/body/fusion/norm. Three epochs use global batch8, AdamW learning rate$10^{-3}$, zero decay, clip1,5\% warmup/cosine, seed42, final checkpoint. The8k fit is17.79min, excluding cached extraction. Cold AUF and gamma7 decay instead use32 response anchors, learning rate$10^{-4}$ and the same three-epoch/global8 schedule, costing31.64 and28.24min. The four warm fits continue the MSE endpoint for three AUF epochs using4k/8k overlapping or previously unseen records, with parent cost charged once per standalone recipe comparison.
+

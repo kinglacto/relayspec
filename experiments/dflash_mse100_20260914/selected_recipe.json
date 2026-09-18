@@ -1,0 +1,19 @@
+{
+  "selected_at_utc": "2026-09-14T01:21:06.489616+00:00",
+  "examples": 8192,
+  "epochs": 3,
+  "anchors": 32,
+  "learning_rates": {
+    "mse": 0.001,
+    "auf": 0.0001,
+    "decay7": 0.0001
+  },
+  "preferred_fivew_loss": "mse",
+  "mse_token_fraction": 0.5,
+  "mse_token_scope": "prompt_response",
+  "checkpoint": "final",
+  "rationale": "MSE50 8k reaches 0.9211 geometric-mean native TPS versus 0.9241 for MSE100 with 17.79 versus 53.90 fit minutes; acceptance differences are small. AUF/decay8k reach 0.6447/0.6597. Comparisons use loss-specific learning rates; timing differences are not repeated-measurement significance claims.",
+  "sixteen_k_decision": "Reuse completed matching MSE50 16384-example three-epoch LR1e-3 result. No new 16k training scheduled.",
+  "architecture_scope": "T1 P2 ten AUF/decay fits plus two native-body P1 controls at the common 8k, three-epoch schedule. These remain architecture/objective controls, not presumed improvements over MSE.",
+  "selection_results_sha256": "b13f6b2e8f8253a2992aa1b36cab6b402365a18e636b3a849e647db9472147e5"
+}

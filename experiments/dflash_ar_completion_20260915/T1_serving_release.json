@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "manual_audit": true,
+  "fingerprint": "edde9e2149297fe9686ab86286f9e6b609e40859ff39602c4d614769c3a460c8",
+  "audit": {
+    "pair": "T1",
+    "fingerprint": "edde9e2149297fe9686ab86286f9e6b609e40859ff39602c4d614769c3a460c8",
+    "cells": [
+      {
+        "task": "chat",
+        "clients": 16
+      },
+      {
+        "task": "chat",
+        "clients": 8
+      },
+      {
+        "task": "math",
+        "clients": 8
+      },
+      {
+        "task": "chat",
+        "clients": 32
+      },
+      {
+        "task": "math",
+        "clients": 1
+      },
+      {
+        "task": "gsm",
+        "clients": 1
+      },
+      {
+        "task": "gsm",
+        "clients": 8
+      },
+      {
+        "task": "math",
+        "clients": 32
+      },
+      {
+        "task": "code",
+        "clients": 32
+      },
+      {
+        "task": "code",
+        "clients": 8
+      },
+      {
+        "task": "code",
+        "clients": 1
+      },
+      {
+        "task": "math",
+        "clients": 16
+      },
+      {
+        "task": "code",
+        "clients": 16
+      },
+      {
+        "task": "gsm",
+        "clients": 32
+      },
+      {
+        "task": "chat",
+        "clients": 1
+      },
+      {
+        "task": "gsm",
+        "clients": 16
+      }
+    ],
+    "samples": [
+      {
+        "task": "math",
+        "output": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the ratio $ \\frac{a}{b} $ in lowest terms.\n\n---\n\n### Step 1: Understand the Shape\n\nLet\u2019s first plot the hexagon to understand its structure.\n\nThe vertices are:\n\n- $ A = (0,0) $\n- $ B = (1,0) $\n- $ C = (2,1) $\n- $ D = (2,2) $\n- $ E = (1,2) $\n- $ F = (0,1) $\n\nThis is a *"
+      },
+      {
+        "task": "gsm",
+        "output": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunning boards are **\\$500 less than the leather seats**:\n$$\n2,500 - 500 = \\$2,000\n$$\n\n---\n\n### **4. Upgraded Exterior Light Package:**\n$$\n\\$1,500\n$$\n\n---\n\n### **Total Cost:**\nNow, add all the costs together:\n\n$$\n\\text{Base Price} + \\text{King Cab} + \\text"
+      },
+      {
+        "task": "code",
+        "output": "To solve this problem, we need to find the **minimum time** required to print all given line segments using a laser that can move freely (at speed `S`) and emit a laser (at speed `T`) along a line segment.\n\n### Key Observations:\n- Each line segment must be printed **in full**, and the order of printing can be chosen.\n- For each line segment, we can choose which endpoint to start from.\n- The time to move between points is based on the Euclidean distance and the speed `S`.\n- The time to print a line segment is based on its length and the speed `T`.\n\n### Strategy:\n- Since the number of line segments `N` is small (\u2264 6), we can use **permutation a"
+      },
+      {
+        "task": "chat",
+        "output": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n  (413)247-9738\n\n- **Lenox Community Center**  \n  65 Walker St. Lenox  \n  2nd Wednesday  \n  11:30 a.m. \u2013 12:30 p.m.  \n  (413)637-5535\n\n- **Mary Spitzer Center**  \n  116 Ashland St. North Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)662-3125\n\n- "
+      }
+    ]
+  },
+  "note": "Reviewed decoded task samples, cap-one/stop/cap endings, positive timings, complete cells, zero measured compilation, matching saved profile. No answer-scoring or identical-output speedup claim."
+}

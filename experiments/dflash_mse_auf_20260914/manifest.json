@@ -1,0 +1,316 @@
+{
+  "fits": [
+    {
+      "id": "T1_mse50_n4096_e3_lr0.001_auf_seen_n4096",
+      "parent": "T1_mse50_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 50,
+      "auf_examples": 4096,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined",
+      "overlap_unique": 4096,
+      "unique_auf_examples": 4096
+    },
+    {
+      "id": "T1_mse50_n4096_e3_lr0.001_auf_seen_n8192",
+      "parent": "T1_mse50_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 50,
+      "auf_examples": 8192,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": "mixed",
+      "selection_status": "defined",
+      "overlap_unique": 4096,
+      "unique_auf_examples": 8192
+    },
+    {
+      "id": "T1_mse50_n4096_e3_lr0.001_auf_unseen_n4096",
+      "parent": "T1_mse50_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 50,
+      "auf_examples": 4096,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse50_n4096_e3_lr0.001_auf_unseen_n8192",
+      "parent": "T1_mse50_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 50,
+      "auf_examples": 8192,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse50_n8192_e3_lr0.001_auf_seen_n4096",
+      "parent": "T1_mse50_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 50,
+      "auf_examples": 4096,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined",
+      "overlap_unique": 4096,
+      "unique_auf_examples": 4096
+    },
+    {
+      "id": "T1_mse50_n8192_e3_lr0.001_auf_seen_n8192",
+      "parent": "T1_mse50_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 50,
+      "auf_examples": 8192,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined",
+      "overlap_unique": 8192,
+      "unique_auf_examples": 8192
+    },
+    {
+      "id": "T1_mse50_n8192_e3_lr0.001_auf_unseen_n4096",
+      "parent": "T1_mse50_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 50,
+      "auf_examples": 4096,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse50_n8192_e3_lr0.001_auf_unseen_n8192",
+      "parent": "T1_mse50_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 50,
+      "auf_examples": 8192,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse100_n4096_e3_lr0.001_auf_seen_n4096",
+      "parent": "T1_mse100_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 100,
+      "auf_examples": 4096,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined",
+      "overlap_unique": 4096,
+      "unique_auf_examples": 4096
+    },
+    {
+      "id": "T1_mse100_n4096_e3_lr0.001_auf_seen_n8192",
+      "parent": "T1_mse100_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 100,
+      "auf_examples": 8192,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": "mixed",
+      "selection_status": "defined",
+      "overlap_unique": 4096,
+      "unique_auf_examples": 8192
+    },
+    {
+      "id": "T1_mse100_n4096_e3_lr0.001_auf_unseen_n4096",
+      "parent": "T1_mse100_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 100,
+      "auf_examples": 4096,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse100_n4096_e3_lr0.001_auf_unseen_n8192",
+      "parent": "T1_mse100_n4096_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 4096,
+      "mse_coverage": 100,
+      "auf_examples": 8192,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse100_n8192_e3_lr0.001_auf_seen_n4096",
+      "parent": "T1_mse100_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 100,
+      "auf_examples": 4096,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined",
+      "overlap_unique": 4096,
+      "unique_auf_examples": 4096
+    },
+    {
+      "id": "T1_mse100_n8192_e3_lr0.001_auf_seen_n8192",
+      "parent": "T1_mse100_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 100,
+      "auf_examples": 8192,
+      "scope": "seen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined",
+      "overlap_unique": 8192,
+      "unique_auf_examples": 8192
+    },
+    {
+      "id": "T1_mse100_n8192_e3_lr0.001_auf_unseen_n4096",
+      "parent": "T1_mse100_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 100,
+      "auf_examples": 4096,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    },
+    {
+      "id": "T1_mse100_n8192_e3_lr0.001_auf_unseen_n8192",
+      "parent": "T1_mse100_n8192_e3_lr0.001",
+      "parent_epoch": 3,
+      "mse_examples": 8192,
+      "mse_coverage": 100,
+      "auf_examples": 8192,
+      "scope": "unseen",
+      "auf_epochs": 3,
+      "evaluate_epochs": [
+        1,
+        2,
+        3
+      ],
+      "seen_policy": null,
+      "selection_status": "defined"
+    }
+  ],
+  "eval_tasks": [
+    "math",
+    "gsm",
+    "code",
+    "chat"
+  ],
+  "eval_prompts_per_task": 128,
+  "eval_cap": 2048,
+  "recipe": {
+    "loss": "auf",
+    "lr": 0.0001,
+    "anchors": 32,
+    "epochs": 3,
+    "batch": 8,
+    "gpus_per_fit": 2,
+    "seed": 42
+  },
+  "checkpoint_selection": "evaluate_all_three_no_dev_selection",
+  "fitting_status": "running",
+  "training_job": "34021",
+  "evaluation_job": "34024",
+  "evaluation_status": "checkpoint_validation_and_full_evaluation_running",
+  "seen_definition": "The original offered option: first 4k/8k unique cohort records, overlapping MSE training. A 4k parent with 8k AUF has 4k overlap and 4k new records; no repetition.",
+  "prefix_overlap_job": "34026"
+}

@@ -1,0 +1,117 @@
+{
+  "fits": [
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 4096,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_mse25_n4096_e3_lr0.001",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n8192_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_mse25_n8192_e3_lr0.001",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 16384,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n16384_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_mse25_n16384_e3_lr0.001",
+      "eval_node": "node09"
+    }
+  ],
+  "evaluation_engine": "Transformers",
+  "new_generation": false,
+  "source_cache": "dflash_mse50_20260914/cache/prompt_response/T1",
+  "coverage": 0.25,
+  "segment": "prompt_response",
+  "tasks": [
+    "math",
+    "gsm",
+    "code",
+    "chat"
+  ]
+}

@@ -1,0 +1,122 @@
+\begin{thebibliography}{14}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2023{\natexlab{a}})Chen, Borgeaud, Irving, Lespiau, Sifre,
+  and Jumper]{chen}
+Charlie Chen, Sebastian Borgeaud, Geoffrey Irving, Jean-Baptiste Lespiau,
+  Laurent Sifre, and John Jumper.
+\newblock {Accelerating Large Language Model Decoding with Speculative
+  Sampling}.
+\newblock \emph{arXiv preprint arXiv:2302.01318}, 2023{\natexlab{a}}.
+\newblock URL \url{https://arxiv.org/abs/2302.01318}.
+
+\bibitem[Chen et~al.(2026)Chen, Liang, and Liu]{dflash}
+Jian Chen, Yesheng Liang, and Zhijian Liu.
+\newblock {DFlash: Block Diffusion for Flash Speculative Decoding}.
+\newblock \emph{arXiv preprint arXiv:2602.06036}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.06036}.
+
+\bibitem[Chen et~al.(2023{\natexlab{b}})Chen, Ye, Wu, Zhuo, Ceze, and
+  Krishnamurthy]{punica}
+Lequn Chen, Zihao Ye, Yongji Wu, Danyang Zhuo, Luis Ceze, and Arvind
+  Krishnamurthy.
+\newblock {Punica: Multi-Tenant LoRA Serving}.
+\newblock \emph{arXiv preprint arXiv:2310.18547}, 2023{\natexlab{b}}.
+\newblock URL \url{https://arxiv.org/abs/2310.18547}.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA: Low-Rank Adaptation of Large Language Models}.
+\newblock \emph{arXiv preprint arXiv:2106.09685}, 2021.
+\newblock URL \url{https://arxiv.org/abs/2106.09685}.
+
+\bibitem[Huo et~al.(2026)Huo, Tan, Liu, Jiang, Li, Wang, Cai, and Sun]{repspec}
+Feiye Huo, Jianchao Tan, Jiahao Liu, Zixu Jiang, Jiacheng Li, Jingang Wang,
+  Xunliang Cai, and Shengli Sun.
+\newblock Repspec: Structural re-parameterized draft model training for
+  speculative decoding.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2026/hash/d70ea003729b440b89a2f958a5554c1f-Abstract-Conference.html}.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph~E. Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock {Efficient Memory Management for Large Language Model Serving with
+  PagedAttention}.
+\newblock \emph{arXiv preprint arXiv:2309.06180}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2309.06180}.
+
+\bibitem[Leviathan et~al.(2022)Leviathan, Kalman, and Matias]{leviathan}
+Yaniv Leviathan, Matan Kalman, and Yossi Matias.
+\newblock {Fast Inference from Transformers via Speculative Decoding}.
+\newblock \emph{arXiv preprint arXiv:2211.17192}, 2022.
+\newblock URL \url{https://arxiv.org/abs/2211.17192}.
+
+\bibitem[Li et~al.(2025)Li, Wei, Zhang, and Zhang]{eagle3}
+Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang.
+\newblock {EAGLE-3: Scaling up Inference Acceleration of Large Language Models
+  via Training-Time Test}.
+\newblock \emph{arXiv preprint arXiv:2503.01840}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.01840}.
+
+\bibitem[Lin et~al.(2026)Lin, Lin, Zeng, Chen, Zhang, Luo, Li, and Ji]{eda}
+Luxi Lin, Zhihang Lin, Zhanpeng Zeng, Yuhao Chen, Qingyu Zhang, Jixiang Luo,
+  Xuelong Li, and Rongrong Ji.
+\newblock {Efficiently Aligning Draft Models via Parameter- and Data-Efficient
+  Adaptation}.
+\newblock \emph{arXiv preprint arXiv:2603.09527}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.09527}.
+
+\bibitem[Ramakrishnan et~al.(2025)Ramakrishnan, Yuan, Zhuo, Feng, Lin, Su, and
+  Zhang]{omnidraft}
+Ramchalam~Kinattinkara Ramakrishnan, Zhaocong Yuan, Shaojie Zhuo, Chen Feng,
+  Yicheng Lin, Chenzheng Su, and Xiaopeng Zhang.
+\newblock Omnidraft: A cross-vocabulary, online adaptive drafter for on-device
+  speculative decoding.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025.
+\newblock URL
+  \url{https://papers.nips.cc/paper_files/paper/2025/file/3c2fe1417eed1c6ff9acf169617981ea-Paper-Conference.pdf}.
+
+\bibitem[Sheng et~al.(2023)Sheng, Cao, Li, Hooper, Lee, Yang, Chou, Zhu, Zheng,
+  Keutzer, Gonzalez, and Stoica]{slora}
+Ying Sheng, Shiyi Cao, Dacheng Li, Coleman Hooper, Nicholas Lee, Shuo Yang,
+  Christopher Chou, Banghua Zhu, Lianmin Zheng, Kurt Keutzer, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock {S-LoRA: Serving Thousands of Concurrent LoRA Adapters}.
+\newblock \emph{arXiv preprint arXiv:2311.03285}, 2023.
+\newblock URL \url{https://arxiv.org/abs/2311.03285}.
+
+\bibitem[Wu et~al.(2024)Wu, Arora, Wang, Geiger, Jurafsky, Manning, and
+  Potts]{reft}
+Zhengxuan Wu, Aryaman Arora, Zheng Wang, Atticus Geiger, Dan Jurafsky,
+  Christopher~D. Manning, and Christopher Potts.
+\newblock {ReFT: Representation Finetuning for Language Models}.
+\newblock \emph{arXiv preprint arXiv:2404.03592}, 2024.
+\newblock URL \url{https://arxiv.org/abs/2404.03592v3}.
+
+\bibitem[Yang \& Li(2026)Yang and Li]{specauf}
+Tianjian Yang and Meng Li.
+\newblock {Spec-AUF: Accept-Until-Fail Training under Train-Inference
+  Misalignment for Masked Block Drafters}.
+\newblock \emph{arXiv preprint arXiv:2607.01893}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2607.01893v1}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Yu, Liu, Yu, Li, Zhu, Duo, Xiong, Song, Yu,
+  Zhu, and Li]{dflare}
+Jiebin Zhang, Zhenghan Yu, Song Liu, Eugene~J. Yu, Zheng Li, Dawei Zhu,
+  Jiangshan Duo, Weimin Xiong, Yifan Song, Guanghua Yu, Jianchen Zhu, and
+  Sujian Li.
+\newblock {DFlare: Scaling Up Draft Capacity for Block Diffusion Speculative
+  Decoding}.
+\newblock \emph{arXiv preprint arXiv:2606.02091}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2606.02091}.
+
+\end{thebibliography}

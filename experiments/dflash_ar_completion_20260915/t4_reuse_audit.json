@@ -1,0 +1,41 @@
+{
+  "source": "node09:spec_decode/experiments/dflash_phase2_20260913/t4/measurements/ar.json",
+  "sha256": "1c14b305065cf5ffe046ac91b1a30f3c3eafd1850e8aa992051f479e170c66aa",
+  "exact_prompt_ids": true,
+  "positive_timings": true,
+  "cap": 2048,
+  "rows": [
+    {
+      "pair": "T4",
+      "task": "math",
+      "prompts": 128,
+      "mean_tps": 41.00480761916091,
+      "pooled_tps": 40.83115288885784,
+      "action": "reuse_existing"
+    },
+    {
+      "pair": "T4",
+      "task": "gsm",
+      "prompts": 128,
+      "mean_tps": 41.10940956699755,
+      "pooled_tps": 41.0486323476846,
+      "action": "reuse_existing"
+    },
+    {
+      "pair": "T4",
+      "task": "code",
+      "prompts": 128,
+      "mean_tps": 40.78800917920845,
+      "pooled_tps": 40.72964742858333,
+      "action": "reuse_existing"
+    },
+    {
+      "pair": "T4",
+      "task": "chat",
+      "prompts": 128,
+      "mean_tps": 40.95927420127886,
+      "pooled_tps": 40.91688006382177,
+      "action": "reuse_existing"
+    }
+  ]
+}

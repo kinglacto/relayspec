@@ -1,0 +1,63 @@
+{
+  "pair": "T4",
+  "source_model_id": "Qwen/Qwen3-4B",
+  "target_model_id": "unsloth/Llama-3.1-8B-Instruct",
+  "source_width_expected": 2560,
+  "target_width_expected": 4096,
+  "dimensions_status": "GPU verified",
+  "source_model": "model_staging/dflash_qwen3_4b/target",
+  "target_model": "model_staging/phase2_llama/llama8-source",
+  "source_draft": "model_staging/dflash_qwen3_4b/draft",
+  "native_draft": "model_staging/phase2_llama/llama8-draft",
+  "source_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "target_revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "source_draft_revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+  "native_draft_revision": "content_sha256:738b12235328a8f3323b69e7d56bb7847c70908481fb86a209d12ca9d6cc1f3c",
+  "source_layers": [
+    1,
+    9,
+    17,
+    25,
+    33
+  ],
+  "target_layers": [
+    1,
+    8,
+    15,
+    22,
+    29
+  ],
+  "native_layers": [
+    1,
+    8,
+    15,
+    22,
+    29
+  ],
+  "tokenizer_contract": "sequence_bridge_source_labels",
+  "rollouts": "experiments/dflash_phase2_20260913/t4/data/rollouts.json",
+  "cohort_manifest": "experiments/dflash_phase2_20260913/t4/data/original_index.json",
+  "eval": {
+    "math": "experiments/dflash_phase2_20260913/data/workloads/llama/math_confirmation.json",
+    "gsm": "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "code": "experiments/dflash_phase2_20260913/data/workloads/llama/code_confirmation.json",
+    "chat": "experiments/dflash_phase2_20260913/data/workloads/llama/chat_confirmation.json"
+  },
+  "warmup": "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+  "max_context": 8192,
+  "response_cap": 4096,
+  "eval_cap": 2048,
+  "mask_token_id": 151669,
+  "max_examples": 4096,
+  "allow_new_generation": false,
+  "generation_provenance": null,
+  "cache_root": "experiments/dflash_phase2_20260913/t4/cache",
+  "scope_serve_authorized": false,
+  "serve_export": null,
+  "serve_native_export": null,
+  "capture_batch_size": 1,
+  "required_pin_files": {},
+  "execution_node": "node09",
+  "dedicated_launcher": "experiments/dflash_phase2_20260913/t4/launch.py",
+  "initialization": "fresh Xavier seed42; shared MSE checkpoint is diagnostic only"
+}

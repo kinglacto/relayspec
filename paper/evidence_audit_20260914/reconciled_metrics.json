@@ -1,0 +1,936 @@
+{
+  "metrics": [
+    {
+      "study": "Ours-LoRA",
+      "domain": "kicad",
+      "method": "ar",
+      "requests": 128,
+      "tokens": 635506,
+      "request_seconds": 16584.860369263683,
+      "pooled_request_tps": 38.31844138873595,
+      "mean_request_tps": 38.42120671398647,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 10,
+      "native_compared": 128,
+      "recorded_step_mean": 1,
+      "recorded_step_count": 635378,
+      "sum_recorded_steps": 635378,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "kicad",
+      "method": "body_r128",
+      "requests": 128,
+      "tokens": 645138,
+      "request_seconds": 2245.5018435711972,
+      "pooled_request_tps": 287.30236933316723,
+      "mean_request_tps": 286.591266412188,
+      "AR_exact": 10,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 10.49496412242308,
+      "recorded_step_count": 61459,
+      "sum_recorded_steps": 645010,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "kicad",
+      "method": "fusion_delta",
+      "requests": 128,
+      "tokens": 645138,
+      "request_seconds": 2680.4487555320375,
+      "pooled_request_tps": 240.68283292808098,
+      "mean_request_tps": 235.96400680566168,
+      "AR_exact": 10,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 8.777437572293666,
+      "recorded_step_count": 73485,
+      "sum_recorded_steps": 645010,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "kicad",
+      "method": "maps_full",
+      "requests": 128,
+      "tokens": 645138,
+      "request_seconds": 2093.8311791196465,
+      "pooled_request_tps": 308.1136657212493,
+      "mean_request_tps": 309.56172196053893,
+      "AR_exact": 10,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 11.258683888985862,
+      "recorded_step_count": 57290,
+      "sum_recorded_steps": 645010,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "kicad",
+      "method": "native",
+      "requests": 128,
+      "tokens": 645138,
+      "request_seconds": 3925.0812541632913,
+      "pooled_request_tps": 164.3629668343067,
+      "mean_request_tps": 163.34016342068432,
+      "AR_exact": 10,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.991175924205833,
+      "recorded_step_count": 107660,
+      "sum_recorded_steps": 645010,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "math",
+      "method": "ar",
+      "requests": 128,
+      "tokens": 19157,
+      "request_seconds": 493.8955182498321,
+      "pooled_request_tps": 38.78755585368488,
+      "mean_request_tps": 38.81195305569996,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 98,
+      "native_compared": 128,
+      "recorded_step_mean": 1,
+      "recorded_step_count": 19029,
+      "sum_recorded_steps": 19029,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "math",
+      "method": "body_r128",
+      "requests": 128,
+      "tokens": 19553,
+      "request_seconds": 119.62014964548871,
+      "pooled_request_tps": 163.4590832560241,
+      "mean_request_tps": 173.42273767170272,
+      "AR_exact": 98,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.936735941320293,
+      "recorded_step_count": 3272,
+      "sum_recorded_steps": 19425,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "math",
+      "method": "fusion_delta",
+      "requests": 128,
+      "tokens": 19553,
+      "request_seconds": 121.96700334595516,
+      "pooled_request_tps": 160.31385098917775,
+      "mean_request_tps": 168.2661343322731,
+      "AR_exact": 98,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.808911483253588,
+      "recorded_step_count": 3344,
+      "sum_recorded_steps": 19425,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "math",
+      "method": "maps_full",
+      "requests": 128,
+      "tokens": 19553,
+      "request_seconds": 119.00416081771255,
+      "pooled_request_tps": 164.30517946301703,
+      "mean_request_tps": 174.90208393444811,
+      "AR_exact": 98,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.9916718075262185,
+      "recorded_step_count": 3242,
+      "sum_recorded_steps": 19425,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "math",
+      "method": "native",
+      "requests": 128,
+      "tokens": 19553,
+      "request_seconds": 155.3761312928982,
+      "pooled_request_tps": 125.84300971647188,
+      "mean_request_tps": 127.12986131341557,
+      "AR_exact": 98,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 4.471685082872928,
+      "recorded_step_count": 4344,
+      "sum_recorded_steps": 19425,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "nanocoder",
+      "method": "ar",
+      "requests": 128,
+      "tokens": 28829,
+      "request_seconds": 739.6909129354171,
+      "pooled_request_tps": 38.9743871336663,
+      "mean_request_tps": 39.00745703982982,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 51,
+      "native_compared": 128,
+      "recorded_step_mean": 1,
+      "recorded_step_count": 28701,
+      "sum_recorded_steps": 28701,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "nanocoder",
+      "method": "body_r128",
+      "requests": 128,
+      "tokens": 27864,
+      "request_seconds": 178.71933539723977,
+      "pooled_request_tps": 155.90926375182988,
+      "mean_request_tps": 164.9561820112114,
+      "AR_exact": 51,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.593063117564025,
+      "recorded_step_count": 4959,
+      "sum_recorded_steps": 27736,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "nanocoder",
+      "method": "fusion_delta",
+      "requests": 128,
+      "tokens": 27864,
+      "request_seconds": 180.8515161946416,
+      "pooled_request_tps": 154.07114403183297,
+      "mean_request_tps": 162.4504664116144,
+      "AR_exact": 51,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.541658341658342,
+      "recorded_step_count": 5005,
+      "sum_recorded_steps": 27736,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "nanocoder",
+      "method": "maps_full",
+      "requests": 128,
+      "tokens": 27864,
+      "request_seconds": 181.79720189748332,
+      "pooled_request_tps": 153.26968572218564,
+      "mean_request_tps": 162.3202694529799,
+      "AR_exact": 51,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.549419767907163,
+      "recorded_step_count": 4998,
+      "sum_recorded_steps": 27736,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Ours-LoRA",
+      "domain": "nanocoder",
+      "method": "native",
+      "requests": 128,
+      "tokens": 27864,
+      "request_seconds": 191.39152599312365,
+      "pooled_request_tps": 145.58638296766128,
+      "mean_request_tps": 150.20516163260913,
+      "AR_exact": 51,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "recorded_step_mean": 5.110742583379399,
+      "recorded_step_count": 5427,
+      "sum_recorded_steps": 27736,
+      "output_minus_steps": 128
+    },
+    {
+      "study": "Relay-J",
+      "domain": "Numina128",
+      "method": "ar8",
+      "requests": 128,
+      "tokens": 124899,
+      "request_seconds": 4794.533454258926,
+      "pooled_request_tps": 26.05029273266489,
+      "mean_request_tps": 26.184155944833073,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128
+    },
+    {
+      "study": "Relay-J",
+      "domain": "Numina128",
+      "method": "mapped",
+      "requests": 128,
+      "tokens": 124899,
+      "request_seconds": 744.200683766976,
+      "pooled_request_tps": 167.82973023860907,
+      "mean_request_tps": 171.90660314114345,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "vllm_accepted_plus_bonus": 7.0784957807102,
+      "accepted_draft_tokens": 107328,
+      "verification_steps": 17657
+    },
+    {
+      "study": "Relay-J",
+      "domain": "Numina128",
+      "method": "native8",
+      "requests": 128,
+      "tokens": 124899,
+      "request_seconds": 763.5822925916873,
+      "pooled_request_tps": 163.5697962246849,
+      "mean_request_tps": 167.63174131160082,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 128,
+      "native_compared": 128,
+      "vllm_accepted_plus_bonus": 7.27410724671397,
+      "accepted_draft_tokens": 107877,
+      "verification_steps": 17194
+    },
+    {
+      "study": "Relay-K",
+      "domain": "T3",
+      "method": "native_ar",
+      "requests": 128,
+      "tokens": 62608,
+      "request_seconds": 1369.0502292159945,
+      "pooled_request_tps": 45.730973680822025,
+      "mean_request_tps": 46.4636748296452,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 0,
+      "native_compared": 0,
+      "recorded_step_mean": 1,
+      "recorded_step_count": 62608,
+      "sum_recorded_steps": 62608,
+      "output_minus_steps": 0
+    },
+    {
+      "study": "Relay-K",
+      "domain": "T3",
+      "method": "relay_candidate_1",
+      "requests": 128,
+      "tokens": 62608,
+      "request_seconds": 542.3195151076652,
+      "pooled_request_tps": 115.44485908380156,
+      "mean_request_tps": 109.92919034192428,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 0,
+      "native_compared": 0,
+      "recorded_step_mean": 3.8841804399154967,
+      "recorded_step_count": 16094,
+      "sum_recorded_steps": 62512,
+      "output_minus_steps": 96
+    },
+    {
+      "study": "Relay-K",
+      "domain": "T3",
+      "method": "relay_p",
+      "requests": 128,
+      "tokens": 62608,
+      "request_seconds": 544.7363647329621,
+      "pooled_request_tps": 114.93266110605884,
+      "mean_request_tps": 109.62137941340157,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 0,
+      "native_compared": 0,
+      "recorded_step_mean": 3.8909498319432343,
+      "recorded_step_count": 16066,
+      "sum_recorded_steps": 62512,
+      "output_minus_steps": 96
+    },
+    {
+      "study": "Relay-K",
+      "domain": "T4",
+      "method": "native_ar",
+      "requests": 128,
+      "tokens": 92610,
+      "request_seconds": 4285.614962542895,
+      "pooled_request_tps": 21.60950080896892,
+      "mean_request_tps": 21.981961045001512,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 0,
+      "native_compared": 0,
+      "recorded_step_mean": 1,
+      "recorded_step_count": 92610,
+      "sum_recorded_steps": 92610,
+      "output_minus_steps": 0
+    },
+    {
+      "study": "Relay-K",
+      "domain": "T4",
+      "method": "relay_candidate_1",
+      "requests": 128,
+      "tokens": 92610,
+      "request_seconds": 1558.7579656336457,
+      "pooled_request_tps": 59.41268756394352,
+      "mean_request_tps": 58.68800433525807,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 0,
+      "native_compared": 0,
+      "recorded_step_mean": 3.7808224772328174,
+      "recorded_step_count": 24487,
+      "sum_recorded_steps": 92581,
+      "output_minus_steps": 29
+    },
+    {
+      "study": "Relay-K",
+      "domain": "T4",
+      "method": "relay_p_cross_family",
+      "requests": 128,
+      "tokens": 92610,
+      "request_seconds": 1781.8983264365233,
+      "pooled_request_tps": 51.97266231525307,
+      "mean_request_tps": 50.782873023997986,
+      "AR_exact": 128,
+      "AR_compared": 128,
+      "over_cap": 0,
+      "native_exact": 0,
+      "native_compared": 0,
+      "recorded_step_mean": 3.3054285714285716,
+      "recorded_step_count": 28000,
+      "sum_recorded_steps": 92552,
+      "output_minus_steps": 58
+    }
+  ],
+  "sources": [
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave13/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "4223d44f6a8f009aa04989415e630be0c93f23cf10a352d84528467fe647d72f"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave13/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "f09be21d1caefe8cb54e6baacdb47360be82cf592b37d447547ba4be42eaa56c"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave13/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "4635646fd21c8ce7cdc1e42cb8f4dd2a9af659d0eab39673b38f612da06a6c68"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave13/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "3f29e249b67150c9a05c02eab3914a7185d80eaafe115d1866135a366e171c3d"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave11/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "e07126ab4d240abf2e6679e6627fdf1188918407fd17ce8d8e31167a43bcc144"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave11/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "a142627d311015dddd484badb7b6c4e00df92d4765814a9f65ced0962a753058"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave11/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "b361c59a5aabc77d892b013ceef3079f813dfc32e1b85cf31eba013f53d40c40"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave11/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "777b5b198688d6cc93f081882dba031273a72b1fa2ec868affc86533aff214ed"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave12/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "745605702f1215c6c00914fe23fb2a520ce1e149f83778ff35ba81df9f32b668"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave12/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "523eca749a1881d0df578ec4ce5aaf481927267a45a5ffdc3f71147bc885b16a"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave12/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "a42c38ae1f4088ed38531eeee79921e1020470e1877ca14fb822f27694db17ca"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave12/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "5d0554bd294c16bc9bcb27fefcb55687d19501f3e28350f7260d55b3a3e73a10"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave7/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "e1662e1ccb278813e1f479736d74d138af3d6997cd8a21a11d4ee6b419fd0561"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave7/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "21bca2178d9574cdf591cb0d13b6ae36552c1eda93f9f084e836eddaffbc595c"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave7/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "b2af85640ba31b9492246876109bfc9f3c1a3d6b790f36fb3e34deaf0f9c1002"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave7/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "ab1e2b2ea50e5eda87e8ce92fb44b764ffc8f34ead9cffa83f2da79475476f5a"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave6/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "7a13254211c7fb2384cf2e72a9567cea1b4989fca28bf8a49d448217c3c8cf70"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave6/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "53be8234c308815e95b5c1c063a0a94f17081539409eb9b056457cac0971f6c6"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave6/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "0b93db6f2076e79f6875232c9c9b0358e78e81f347b4038a6308b6a9ae1abd12"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave6/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "a50bb636eca86693cacfeeb41d12f443a9785ae12f0afb72e3648a0a8af6c9b3"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave9/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "0f2c90ef4a0f06ebd9106a3276f94946ac27b51a5674429b6b1f388216548004"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave9/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "6df8706cecfa6182fa86f652aebe6a3da089f340a913de56636c77e7467a4a9f"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave9/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "85febd61a8342768dd2dcb9d27278ed2476856a82f3c555e6d467d604db6d962"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave9/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "f377fbc8610e93cdd9e1b805a4001d9ffd0f754841f48567e3a3f22cd939a9c1"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave15/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "b47dc187c437d2cd07a1370ffdfba53c0e95b37243e75923a9515c978af2998d"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave15/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "aa2e95f3205aa36627878dca46f324a84c3ef89c214b80e99dad15f012b2dc52"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave15/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "24c92f441eaf1ed36a35fead9d2d1804298bd782151fcfd739d10181de1ae9c6"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave15/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "59585769372c889f128a0a7bdcce786c54cc53a76cf8fc753afdd4e8680a033c"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave14/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "723ed447559df22e8fe1f085157015249cf9bd747f3ff9de55cf40db839b27c9"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave14/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "f18247a2942620671d138a1943ff341524ebd8698198edfac5653a89004a7d3c"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave14/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "0113c1c85506b4b5af10a03d05c4ec4165c2d875dd55bef4088abaca6960eec0"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave14/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "bf91889d58ef7cecff5a0344a05748c2b02b9fda94e181260b5f4a48aee495a1"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave3/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "5b3f670fb07ed87e790c69c648aa615a4ac06ed51010ac5085a3caa4fd85b620"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave3/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "48cbe1237aaa0fb0c519dfa6ff9b267cfea2df72d6f459eb2b2723a626b87c5c"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave3/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "7d3119fe57e05f2db359ed1469f421277e3b480b21fcdfc83f09bdcc0ee5e624"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave3/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "dc56f173188dcade6aa8c2b5ee2cc7eb6ca670e2b5cc0ab5ab7c965307c13679"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave2/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "f4c50b10d661fc23fd464dfc0b03065af2f6a451dd24dacd8fa8ce4ec4eeb77b"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave2/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "33afc0fce9cd97a18d4d2049763d81f9dbc33f82c2033609d811487c3f8b95f8"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave2/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "a979fd47456271c5d21ee6dfd6f5ba8f82cdaccebd5ee7ed69b789cb4f1a9899"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave2/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "702906f9c5a2ec37899b4a9409a1fe3aed212efa68ab35d1947133854d686cc2"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave0/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "671e996b091594be05e887659729da8a178d85948b11f0b1d6b936f5bdb37fb0"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave0/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "5be1ee5e713cf77bea6443cfcb7ffb237fca27497a2d5cd522ac056eee352bfc"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave0/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "5480a90a70efc04027cb4fcf1bbcc82f605fd327e3294f204e212fd9eb4862ef"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave0/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "134c9ed36297146a021007e61ff993dcb02d072112c8cec7da96e21bb5e1c65f"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave5/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "b4e3b4ce192f4a6181ccd805037d799fa5bab347421c9f583a193f1dc1c999d8"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave5/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "bf82164585803e88f837a2f25faa65acc9d801c3ecd8df8b53561f8be81fcd82"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave5/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "ee69c9f0276540dd8fe8c67c6d169d6b55ce38659da596fdc2529ab8b0d41dab"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave5/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "662ad42a4edeec2dbf6f18a06757217c086c1398f1217a79d96e9fb20a53b383"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave1/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "1d257a4b0593889c6675ccae3853d5204c81d011772a89d25da4e90b5372ead4"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave1/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "2c87a37d3cb428af164b4baf998a0b8a2940a467513c924b065ec3cedb913b67"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave1/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "2b2ce6cd4d9ca328e8be30787355674d8bdc63780bce8afe940ccee0488b5f0b"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave1/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "19e1aceff7764ae3bf9d60cce4c459c97755ae8dfefc883f994ccb7cdf4d4969"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave8/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "1f8949ad3652ba32b50e5141155501c9dd8cd9af91203239344f131aecfd6e8e"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave8/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "466db5caf9aee84b76771e3c45dccfedcc0eddab644a024964bb5be8723129f8"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave8/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "015183603abc5ba62855d9ff7208555bd31b09ddfa1bc3f3c573d6dac081ffb3"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave8/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "90bd6d62b4eb65eeb4c80e6854150d5c5460ab1c916d4880b3c934ecaa7c779a"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave10/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "4685c8e933c0e08fdd7ca48f54b99ae5979b064907734324a51c308c2bec1ab8"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave10/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "aca2a80a924210b7d5d784d12180ffeedbf4e53dea523ad4009004ddb7b40522"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave10/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "06fdac94ded1774219862ddf8b7c25141e63f0b6059dc153c61b0daf41084a09"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave10/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "c56cf0358569386dc71e5fe8f34f806f6e00e7e2c005da905e0fc29577aeced3"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave4/lane1/shared/benchmark-rank0.jsonl",
+      "sha256": "d40a3c4d935036bcf712676ec2ad5ee397194eba346b82cc0771ac98e9d5829b"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave4/lane2/shared/benchmark-rank0.jsonl",
+      "sha256": "d6793a36953d6502d1b539caf54da658abad518bdb354872066bfcdb2370cd27"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave4/lane3/shared/benchmark-rank0.jsonl",
+      "sha256": "eac10a611a0b1378642e280baf3b13fd772ff6825995082aa686ac34dc951097"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/family-eval128-20260908/wave4/lane0/shared/benchmark-rank0.jsonl",
+      "sha256": "e1dfc37403099ef5f31371c6831f20bfb7c8d2da7e7eec2c39eb038efcb663e4"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_2/ar8-r0.jsonl",
+      "sha256": "d07220793613bf4909c1416e678bff331cc8080e2797f58e936c8a8b872f3058"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_0/native8-r0.jsonl",
+      "sha256": "990613fd98a6d9a7509ef8b605076d1d57766d106249fdcd77f4ceadc23d44b7"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_0/mapped-r0.jsonl",
+      "sha256": "3e9238f22c2343da5906ff122c545e5e2f0f9919c545b0f71529789f17fcf5a4"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_0/ar8-r0.jsonl",
+      "sha256": "a82076320ac2c407d4c1bd475c54a8ecab3ffda19b24e5775f50cfde4f337ac7"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_3/ar8-r0.jsonl",
+      "sha256": "70515f88a753e9b4bada3d30a0df952ca82ed3fce1153e8ab373dd0aa59f4740"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_1/native8-r0.jsonl",
+      "sha256": "59cdda483b6ba78f87fe62587aacc592b8fae2020ea77303e2c4d0704e63d380"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_1/mapped-r0.jsonl",
+      "sha256": "dc4f653688cf12a367e3b01d34fe0bcb67179dc8d790c3978be70fc7551743a6"
+    },
+    {
+      "path": "paper/evidence_audit_20260914/shared/transfer-reproduction-20260907/work/measurements/full16384-final/worker_1/ar8-r0.jsonl",
+      "sha256": "3fedeae65c83aeb110f9ad8460e1bafae5d2d7ccf1ac166d7d0a09d261b9c183"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part0.json",
+      "sha256": "423c8c43e89a1cb156e2542dbfde637b944389018caa53034134853f070ada57"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part4.json",
+      "sha256": "40f4e080070bb238d153ee03969105e214fc58c6a92335843f51dde820fc65c9"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part4.json",
+      "sha256": "f69fc02c8ae6e78b9756602d1282f8ceec6e809377ebbec59a4b999937d3130d"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part3.json",
+      "sha256": "139559ded6318db265fbe49f6b77c14c833fc57a4f9f79799d5a151666bc66bb"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part4.json",
+      "sha256": "46fd32cce8ba502cd7d2fdfc1a004cedfd5739f4fe04f6675b8a8f71b15d0344"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part1.json",
+      "sha256": "036f54ad1719a1e6baf74b0ca192193bf7a13138afea3099c2117a7e790f0dc2"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part5.json",
+      "sha256": "3d79ad0a6ad73cb727baa7ea0256f2a95a9256c81748349a2dc2200729c8d358"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part3.json",
+      "sha256": "02379d879975e0bb98d1245b9506e1a7c238496bc93325ccc4052974f7a1362b"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part2.json",
+      "sha256": "6dd6d9e6f6195d184e7ee0338b23c82f6d17d601f4396cc14768586eea724339"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part3.json",
+      "sha256": "c7150d8da3045febdfa916a43e2ef265379cde51650750e77ac8cb94b4c08e19"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part2.json",
+      "sha256": "30022b93f1327f6ab9e1d7ea6d741d1ae38e460535419fbb3817c04273352bd9"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part6.json",
+      "sha256": "b18d8a13b9e607970a42bd3e1fc10a1e37bd95a25b86ac816741dd6cca1aeb7d"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part2.json",
+      "sha256": "4a3883641d118dcd7861589550254fda6dd254be7b016886078cf95f23d1bf07"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part0.json",
+      "sha256": "65f86a217abc370c2f3253391d02c67ed299d4827de5cc0276b946d8e5751fdd"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part7.json",
+      "sha256": "f4e5296cd107eac62ded679e48dbaec5f0a7924fa1830bf41a9a32e657b009d1"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part7.json",
+      "sha256": "5f4263cc6b1f970a759b27f7e9defc5738ca90ea5e635e1b7b473926876544b4"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part3.json",
+      "sha256": "c2d44390c70e01fd07f2fa90f1fbd46c195e3b5a2e9c72fac7c270e0c50cb8fa"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part0.json",
+      "sha256": "68f4e68b59d03f4cec381ff0740f6b8fae3a104f80b2539a4accf82fa4b5d277"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part1.json",
+      "sha256": "c935a51bce98fb058740996744a04c7550ed18c8e1c89e105f867022301a0c7a"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part2.json",
+      "sha256": "d3b7fd575bd14b7f8e463dcc371244ca8637549321fe4ec132ef6da3b16edf0f"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part1.json",
+      "sha256": "190f1beb616ea7932bfd9ead2c40c04c9f1c5c39b7fe05518642eab58cccf889"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part6.json",
+      "sha256": "edbd400ea31c55a431bb67df8c6f54d6e5f97a6e7180fdea35431126d9dffd77"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part1.json",
+      "sha256": "f65fbdf45e579f7610448d21860aee2980a8542e1fbff70dd1eb93982cc0ac35"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part5.json",
+      "sha256": "56d8c40ce52eb4d4f9c9ebfaa78a618a9a3de2e4c2bb807f63c5656f9a24221d"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part7.json",
+      "sha256": "620df6bc44018d18dbbf0991b99269be2305e173f1b48e81ec8834a7a30b3442"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part3.json",
+      "sha256": "bf6737a54b2fce58b9cb6d3f8125980038c104cec944efb0facb8ec071ebd6d6"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part5.json",
+      "sha256": "bf87734c0afe8050ec848f3a9be9be25a13941e0f269229c3b529edb078e8d6a"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part0.json",
+      "sha256": "4108fa99d9f54cc105451b533a33e83df9877458302b77d30309a76aa623dff6"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part0.json",
+      "sha256": "91dc31efd55e3f7e2da2cd0be057be3cee4ad9987746a1c94da06eebff3b15e7"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part1.json",
+      "sha256": "380b0f7492c6620c48aa6a502cc51d184b620d5b0910b6d445e402d647091a5b"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part5.json",
+      "sha256": "f74e75300275ae8be94663e89c980373f1bab4eeb9ed1dcab4385cf1e695affa"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part1.json",
+      "sha256": "a3e6d98495985170e4e1fd98136d102237031b23a5b5c9abf87d56934408cd4a"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part6.json",
+      "sha256": "63ae0b5c0e9c9d0263c87b39cff1eee7137fc48141e4ce1ac40c31f34845ce76"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_architectures_part6.json",
+      "sha256": "d288d39726a8f2ef4200619cf5859a86841ac197d872f4ad1f85b3a8e2616bcc"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part6.json",
+      "sha256": "e862181b13dc242e5ca135de7597a9d9ebacbab4b839fb5cc4b254c7f79e879b"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part7.json",
+      "sha256": "d6b0b12669dbf0a48ea99e67a8953dbbd77d2badf49b4e7dce790ecaca944355"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part7.json",
+      "sha256": "62cdd5c8ccaacc48b066bf93730d0bb4cc77b6adf298923a8b33446be0c3a9a1"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part5.json",
+      "sha256": "ff7aee604a5fdb5899541c3525dd929da7971b573164bc06457bbe6b579d2720"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part2.json",
+      "sha256": "4310ba7636fe0a7acc51d2174883e9d45bde5b2e441a8d3def6f0f803814aae4"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part7.json",
+      "sha256": "a95c403af8c4e93f434e52ca3c2a4aadad4a5fb722f47612d57587165331ee36"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/math_bfloat16_full_rerun_baselines_part6.json",
+      "sha256": "f4fcac87ca037b124eb13d6be0fa09855e842f594fff662a85baf320ebf5380e"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part4.json",
+      "sha256": "3595b26eed30290c2298ac29542458a4daec22f6e1c44c58f16eb147d85df0ec"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part3.json",
+      "sha256": "fd9362603cc6e14581b70616f7032086e9832b168c9525467c974a0682f210b9"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part2.json",
+      "sha256": "6758c5072537f3564e35850974d463c914118ea28518db9c5e3e9848ef2e2b5d"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_baselines_part4.json",
+      "sha256": "ee9dcacaf1ef1b78768579ed5462c55c2131b71b34a7074cc6d8792c42e2f8b9"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/kicad_bfloat16_full_rerun_architectures_part5.json",
+      "sha256": "81af2cc1a525069fc944bd6d09f0051d00ce3acd67bcfc89f714be16b89d7fe0"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_architectures_part0.json",
+      "sha256": "23832961ab0f470aa11f0ba34ec3d0dacc5be46d0bdd3c33a03b715ab3db8ff3"
+    },
+    {
+      "path": "experiments/dflash_transformers_20260912/measurements/nanocoder_bfloat16_full_rerun_baselines_part4.json",
+      "sha256": "cf25b67801ac046f851eb34b23f5ebc1fe2f7906a7bd484128f9109d61cc6d88"
+    }
+  ]
+}

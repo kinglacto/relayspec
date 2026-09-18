@@ -1,0 +1,77 @@
+{
+  "upstream_revision": "953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef",
+  "parent": "/home/yashas/spec_decode/experiments/dflash_lora_objective_20260907",
+  "variants": [
+    "fusion_r56",
+    "draft_r3",
+    "fusion_r112",
+    "draft_r6",
+    "fusion_r224",
+    "draft_r12",
+    "fusion_full"
+  ],
+  "matched_pairs": [
+    [
+      "fusion_r56",
+      "draft_r3",
+      860160
+    ],
+    [
+      "fusion_r112",
+      "draft_r6",
+      1720320
+    ],
+    [
+      "fusion_r224",
+      "draft_r12",
+      3440640
+    ]
+  ],
+  "training": {
+    "examples": 4096,
+    "response_cap": 4096,
+    "epochs": 3,
+    "anchors": 8,
+    "block": 16,
+    "loss": "unchanged upstream hard-token CE",
+    "seed": 42,
+    "lr": 0.0001,
+    "alpha_over_rank": 1,
+    "dropout": 0,
+    "effective_batch": 8,
+    "optimizer": "AdamW",
+    "checkpoint": "final"
+  },
+  "eval": {
+    "count": 128,
+    "cap": 2048,
+    "temperature": 0,
+    "thinking": false,
+    "runtime": "same validated native vLLM as parent"
+  },
+  "deviations": [
+    "Existing parent task/data/runtime deviations apply",
+    "PEFT at fusion only versus all seven projections of each draft layer",
+    "Direct full-fusion control initialized from original fusion; all other parameters frozen"
+  ],
+  "data_reuse": "Parent dense context and saved adapted-target tokens; no new decode or capture",
+  "source_sha256": {
+    "boundary.py": "25b403746cd2386d3dc4209c077494c6dacc85cf44668092f2e25712c41699cd",
+    "common.py": "9c49f5abef1cb7e17ff38dbd5dd4c5a0393f1f63fe926bea25429773985d9689",
+    "check_r3.py": "dac119756c3e95dc60f4fbbbb50ddcee9e5c05d43f6910516292fa9484c0318a",
+    "launch.py": "a828d5d5673d5632da170aed2c09f0bf4937abd236136116dc9b5208b2658d68",
+    "launch_r3.py": "4652466a74435106e3e3f52b89e99d50bdafeb8edcf4bd86d11cc9b69b794d6f",
+    "launch_r2.py": "53e13195a317b9916bd70ce901fd601732b1b978ca3358e81bad31aecd5e7ed7",
+    "evaluate.py": "76962b8dee3e25d011f4a50c933c07af49d82a98ec6f7d967c93dc5855e55cbc",
+    "controller.py": "3e8be5af4efd27b2a8c1e1b789e22073678e03d73de4183b628bd8490407870d",
+    "model.py": "b89999c454f5625d6e2ff588f8bef1ae7b25e2428253f32936516d3c7466ad2a",
+    "report.py": "e35a8cfff1f547ee2f4e4a32a687875973b084be4273afcdf55cde1a048cba69",
+    "evaluate_r2.py": "6e63a92bbbb03ca182c600eaecd47e477fdbbc5707a2868bc6ae9c867dbb1386",
+    "check_r2.py": "bb5d6d33f76cb7e8ea63a90ddacfb79c9a20f0b0ea93863c192c90d13c1e7772",
+    "launch_r4.py": "ba1b0e7394562b12f77dbd4184c365001b4a4fef80bc52234bb99454c791b2de",
+    "control.py": "afb6637b64e26030f87d2c1087eab94eece5e9b46d4c18c5f1e78f13eafc5ed2",
+    "spectrum.py": "d80672aaa56cda4989171e4db6a26445b1f03a5c16f7a62fd6784b1f7a71fcb4",
+    "check.py": "48d4a992d195b5ba763e572258605e8385528014f451ef751790ee98e994efe9",
+    "train.py": "3559687d55e464bf75b929202a06048a108c390971df5b3216810e64d7f88167"
+  }
+}

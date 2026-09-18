@@ -1,0 +1,17 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.686cm}>{\raggedright\arraybackslash}p{1.843cm}>{\raggedright\arraybackslash}p{1.843cm}>{\raggedright\arraybackslash}p{1.843cm}>{\raggedright\arraybackslash}p{1.843cm}>{\raggedright\arraybackslash}p{1.843cm}@{}}
+\caption{CODE}\\
+\toprule Variant & Full CE \ensuremath{\downarrow} & AUF support & Correct prefix \ensuremath{\uparrow} & Prompt error \ensuremath{\downarrow} & Response error \ensuremath{\downarrow} \\\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Continued}}\\\toprule Variant & Full CE \ensuremath{\downarrow} & AUF support & Correct prefix \ensuremath{\uparrow} & Prompt error \ensuremath{\downarrow} & Response error \ensuremath{\downarrow} \\\midrule\endhead
+\bottomrule\endfoot
+MSE & 2.6039 & 40.46\% & 4.8750 & 0.3942 & 0.2864 \\
+Warm unseen 4k & 3.4776 & 32.24\% & 3.6719 & 0.5446 & 0.4510 \\
+Warm unseen 8k & 3.5000 & 32.79\% & 3.7344 & 0.5785 & 0.4877 \\
+Warm seen 8k & 3.5864 & 32.02\% & 3.6250 & 0.5754 & 0.4818 \\
+Warm seen 4k & 3.6100 & 33.77\% & 3.8906 & 0.5456 & 0.4543 \\
+Decay halfway to MSE & 3.7045 & 25.33\% & 2.6406 & 0.9133 & 0.6970 \\
+AUF halfway to MSE & 4.1200 & 28.62\% & 3.1250 & 0.9301 & 0.7159 \\
+Decay CE & 4.6468 & 17.98\% & 1.5625 & 1.5436 & 1.2464 \\
+AUF & 5.5081 & 17.00\% & 1.4219 & 1.5820 & 1.2868 \\
+Random initial & 9.8854 & 7.24\% & 0.0312 & 3.7889 & 4.6308 \\
+\end{longtable}\endgroup

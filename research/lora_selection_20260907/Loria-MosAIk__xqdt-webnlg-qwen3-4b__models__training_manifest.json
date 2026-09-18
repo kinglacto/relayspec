@@ -1,0 +1,45 @@
+{
+  "adapter_model_sha256": "fa582addfbd0b48899a8c4412c2addacb8fa6e3c8bdd165bb4b630be51746cd1",
+  "base_model": "Qwen/Qwen3-4B",
+  "dataset_release_label": "webnlg",
+  "hyperparameters": {
+    "bf16": true,
+    "dataset": [
+      "triple_error_train"
+    ],
+    "dataset_num_proc": 1,
+    "eval_steps": 277,
+    "fp16": false,
+    "gradient_accumulation_steps": 4,
+    "gradient_checkpointing": true,
+    "learning_rate": 5e-05,
+    "logging_steps": 100,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "lora_rank": 16,
+    "max_length": 1024,
+    "max_new_tokens": 64,
+    "model": "Qwen/Qwen3-4B",
+    "model_type": "qwen3",
+    "num_train_epochs": 16,
+    "per_device_eval_batch_size": 4,
+    "per_device_train_batch_size": 4,
+    "save_steps": 277,
+    "save_total_limit": 3,
+    "seed": 2023,
+    "system": "Identify extra, missing and incorrect triples precisely.",
+    "target_modules": [
+      "all-linear"
+    ],
+    "template": "qwen3",
+    "torch_dtype": "bfloat16",
+    "train_type": "lora",
+    "warmup_ratio": 0.0625,
+    "weight_decay": 0.01
+  },
+  "repository": "xqdt-webnlg-qwen3-4b",
+  "schema_version": 1,
+  "source_checkpoint_relative_path": "checkpoints/checkpoints_webnlg/output_qwen3_4b_correct/v3-20251213-032130/checkpoint-4432",
+  "source_commit": "739c84d868f9d32bcf5c150bdf05c56260cfcaf4",
+  "training_scope": "WebNLG synthetic data"
+}

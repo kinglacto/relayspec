@@ -1,0 +1,1 @@
+T1 job34119 uses its already-staged immutable Python snapshot. Local data.py/reuse.py now explicitly request return_dict=False for Transformers 5 token-list return. This fixes T2+ CPU template checking; do not bulk-sync Python into the running T1 campaign. Finish/release T1 against its remote snapshot, then stage the updated T2+ package and revalidate its own stages.

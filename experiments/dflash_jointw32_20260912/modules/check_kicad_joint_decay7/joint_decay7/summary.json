@@ -1,0 +1,36 @@
+{
+  "trainable_parameters": 163840000,
+  "optimizer_steps": 2,
+  "training_seconds": 2.193742631934583,
+  "training_gpu_hours": 0.001218745906630324,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "joint_decay7",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 3.9208312034606934,
+      "microbatches": 8,
+      "seconds": 2.1901914961636066
+    }
+  ],
+  "peak_cuda_bytes_rank0": 7579943936,
+  "lr": 0.0001,
+  "bias_lr": 0.01,
+  "initialization": "base draft, zero bias, PEFT random A zero B; seed42",
+  "processed_examples": 16,
+  "total_schedule_steps": 2,
+  "objective": "DFlash positional decaying CE gamma=7",
+  "anchors_per_example": 32,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "train.py": "cc7f8182825f033d0c507274fd196c776efece54cf7245021d22ef29e5a435cb",
+    "pack_checkpoint.py": "ba87a969f1177bb433026e7cd3a7b92695cd03ec4fafe2d80a8c7a5642e9fd2d",
+    "model.py": "27879a0dbb174dd0d0415be7ee8cd818bf121ce5c3ce7d00cab33d5940a0046a",
+    "common.py": "6938ce050b248d68761a39462b433bc1456c12fca44c712854e06f9eec072559",
+    "objectives.py": "0e148eebd4b71a0c09aa0d5d9684027c1a5fc41a5fa6e5cc3a4986021d6acde6",
+    "sync.py": "aaad9cc9429bab226291697cf0b958db819135f787e4b8df3ee20ae088d580f8"
+  }
+}

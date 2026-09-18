@@ -1,0 +1,78 @@
+[
+  {
+    "pair": "T1",
+    "stage": "check",
+    "job": "34287"
+  },
+  {
+    "pair": "T1",
+    "stage": "native",
+    "job": "34307",
+    "replaces_job": "34288"
+  },
+  {
+    "pair": "T1",
+    "stage": "mapped",
+    "job": "34308",
+    "replaces_job": "34289"
+  },
+  {
+    "pair": "T2",
+    "stage": "check",
+    "job": "34290"
+  },
+  {
+    "pair": "T2",
+    "stage": "native",
+    "job": "34299",
+    "replaces_job": "34291"
+  },
+  {
+    "pair": "T2",
+    "stage": "mapped",
+    "job": "34300",
+    "replaces_job": "34292"
+  },
+  {
+    "pair": "T3",
+    "stage": "check",
+    "job": "34293"
+  },
+  {
+    "pair": "T3",
+    "stage": "mapped",
+    "job": "34301",
+    "replaces_job": "34294"
+  },
+  {
+    "pair": "T4",
+    "stage": "check",
+    "job": "34295"
+  },
+  {
+    "pair": "T4",
+    "stage": "native",
+    "job": "34302",
+    "replaces_job": "34296"
+  },
+  {
+    "pair": "T4",
+    "stage": "mapped",
+    "job": "34303",
+    "replaces_job": "34297"
+  },
+  {
+    "pair": "T1",
+    "stage": "native-remaining-chat",
+    "job": "34323",
+    "resumes_job": "34307",
+    "reuse_complete_cells": true
+  },
+  {
+    "pair": "T1",
+    "stage": "mapped-remaining-chat",
+    "job": "34324",
+    "resumes_job": "34308",
+    "reuse_complete_cells": true
+  }
+]

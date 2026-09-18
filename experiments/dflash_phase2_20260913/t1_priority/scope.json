@@ -1,0 +1,37 @@
+{
+  "priority": "T1 five-W only; more optimization/data until positive native comparison or evidence requires user decision",
+  "paused_steps": [
+    "33942.45",
+    "33942.46",
+    "33942.48",
+    "33943.48",
+    "33943.49",
+    "33943.50"
+  ],
+  "broader_driver_paused": true,
+  "preserve_partial_results": true,
+  "initial_trials": [
+    {
+      "loss": "mse",
+      "unique_examples": 4096,
+      "epochs": 3,
+      "anchors": 32,
+      "lr": 0.001
+    },
+    {
+      "loss": "auf",
+      "unique_examples": 4096,
+      "epochs": 3,
+      "anchors": 32,
+      "lr": 0.0001
+    },
+    {
+      "loss": "decay7",
+      "unique_examples": 4096,
+      "epochs": 3,
+      "anchors": 32,
+      "lr": 0.0001
+    }
+  ],
+  "followup": "Use16384 cached examples and/or continue more epochs; do not silently alter earlier table."
+}

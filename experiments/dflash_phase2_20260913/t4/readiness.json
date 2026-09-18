@@ -1,0 +1,70 @@
+{
+  "ready": true,
+  "scope": "T4 P1 only, not full phase2 or T4 P2",
+  "full_jobs_launched": false,
+  "updated_utc": "2026-09-13T14:46:18.077374+00:00",
+  "node": "node09",
+  "checks": {
+    "bridge_alignment_tests_passed": 18,
+    "rollouts": 4096,
+    "metadata_chunks_verified": 64,
+    "transformers_capture_examples": 8,
+    "fresh_fivew_loss_checks": [
+      "mse",
+      "auf",
+      "decay",
+      "ce"
+    ],
+    "body_rank128_checks": [
+      "auf",
+      "decay"
+    ],
+    "transformers_requests_per_export": 8,
+    "vllm_original_bridge_exact_requests": 4,
+    "numerical_disagreements": "Every first difference audited: tied maximum target logits; native has the same behavior"
+  },
+  "full_recipe": {
+    "initialization": "fresh Xavier seed42 for all five-W losses; no trained MSE warm start",
+    "examples": 4096,
+    "anchors": 32,
+    "epochs": 1,
+    "updates": 512,
+    "labels": "source Qwen tokens on shared-prefix boundaries",
+    "eval_backend": "Transformers",
+    "eval_requests_per_workload": 128,
+    "workloads": [
+      "math",
+      "gsm",
+      "code",
+      "chat"
+    ],
+    "eval_max_new_tokens": 2048,
+    "fit_jobs": 5,
+    "stages": 14
+  },
+  "pending_full_work": [
+    "one shared Transformers target feature capture and sampled source MSE reference capture",
+    "five fits and eight evaluations"
+  ],
+  "limitations": [
+    "Cross-tokenizer AUF is source-token surrogate, not direct target-token accepted length",
+    "BF16 greedy AR/spec execution is not universally bitwise identical",
+    "Native Llama draft was pretrained at block10; comparison uses16",
+    "No deployment performance conclusion follows from these small checks"
+  ],
+  "code_sha256": {
+    "audit_data.py": "a0bb035bf7db4ae07c4a25d59635afbad1bd832253655ccd1b2bab6a6309f637",
+    "body_control.py": "fa634f5fc9d3d8cd3ca75d2a5cc917cf67c3102eb256706a97f8af77ae471c17",
+    "capture.py": "c0d4d2e64b6ce11cab71976979731b37c729c0ccd95acf1e3f7c7c72a8f07838",
+    "check_evidence.py": "0561c3d3bccacb52c22720b484228f1000af1e56e54220cffe46d294e7f54b4f",
+    "collect.py": "70a6ba97cbcad9f7e1be45f9fc3e393b9712ed5c6753b962665a0308bc73baf7",
+    "evaluate.py": "71e4fbcc09c16cabca46883770b14806a81b1dce52670430a7e15dc22e16a4ae",
+    "generation.py": "1d636fa9b0d992c3c10e57e56d2c683cb4266e439263b9c311d47653e911b366",
+    "launch.py": "5e465f7f7c79ec6b979818bbffa5aa6b68c22acc9d8039d6abeb9ea4b4454b28",
+    "paths.py": "02e2adebf3ea2bbf00e586e294a08084263cb136fa73a2c81967f5c31746803e",
+    "stage.py": "9633742d0d7d2d4a269dcdf7858be6b0fad698fb13f65bacc22ee6902531014e",
+    "summarize.py": "0ed6f8e5544493d3b4119928871a81801b9b9f2156a82fc9a81bfe378af95144",
+    "train.py": "5d87f2103d2ef9e32cfcb4214065d05e23d3d140f18b5f43da7d1c429f8fd0cd"
+  },
+  "evidence": "results/validation/numerical_audit.json"
+}

@@ -1,0 +1,196 @@
+{
+  "pair": "T1",
+  "architecture": "fivew",
+  "fits": [
+    {
+      "id": "T1_sweep_auf_n8192_a32_e3",
+      "loss": "auf",
+      "examples": 8192,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_auf_n12288_a32_e3",
+      "loss": "auf",
+      "examples": 12288,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_priority_auf_n16384_e3_lr1e4",
+      "loss": "auf",
+      "examples": 16384,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": true,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_auf_n4096_a32_e3",
+      "loss": "auf",
+      "examples": 4096,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_mse_n8192_a32_e3",
+      "loss": "mse",
+      "examples": 8192,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_mse_n12288_a32_e3",
+      "loss": "mse",
+      "examples": 12288,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_priority_mse_n16384_e3_lr1e3",
+      "loss": "mse",
+      "examples": 16384,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": true,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_priority_mse_n4096_e3_lr1e3",
+      "loss": "mse",
+      "examples": 4096,
+      "anchors": 32,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": true,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_auf_n4096_a64_e3",
+      "loss": "auf",
+      "examples": 4096,
+      "anchors": 64,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_mse_n4096_a64_e3",
+      "loss": "mse",
+      "examples": 4096,
+      "anchors": 64,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_auf_n4096_a128_e3",
+      "loss": "auf",
+      "examples": 4096,
+      "anchors": 128,
+      "epochs": 3,
+      "lr": 0.0001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    },
+    {
+      "id": "T1_sweep_mse_n4096_a128_e3",
+      "loss": "mse",
+      "examples": 4096,
+      "anchors": 128,
+      "epochs": 3,
+      "lr": 0.001,
+      "reuse": false,
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ]
+    }
+  ],
+  "total_cells": 12,
+  "new_fits": 9,
+  "note": "AUF32 continuation checkpoint used a restarted1+2 epoch schedule; not substituted for a fresh3-epoch cell. Existing fresh MSE endpoints and current fresh AUF16k are reused.",
+  "removed_below32": [
+    "T1_sweep_auf_n4096_a8_e3",
+    "T1_sweep_auf_n4096_a24_e3",
+    "T1_sweep_mse_n4096_a8_e3",
+    "T1_sweep_mse_n4096_a24_e3"
+  ],
+  "priority": "AUF32 size sweep first, all four workloads; higher anchors afterward"
+}

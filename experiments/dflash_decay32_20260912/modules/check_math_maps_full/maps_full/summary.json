@@ -1,0 +1,37 @@
+{
+  "trainable_parameters": 32768000,
+  "optimizer_steps": 2,
+  "training_seconds": 1.7317506652325392,
+  "training_gpu_hours": 0.0009620837029069662,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "maps_full",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 1.9269967079162598,
+      "microbatches": 8,
+      "seconds": 1.7281317431479692
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3416785408,
+  "lr": 0.0001,
+  "bias_lr": 0.01,
+  "initialization": "base draft, zero bias, PEFT random A zero B; seed42",
+  "processed_examples": 16,
+  "total_schedule_steps": 2,
+  "objective": "DFlash positional decaying CE gamma=7",
+  "anchors_per_example": 32,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "pack_checkpoint.py": "804dbe7760ab38a64ab7a530a3cc54dc3dcb1a66ff1f5061209a4d1a464e1d2d",
+    "train.py": "5023c6bae14edf85170bc12a20fa67a9947ccb237dc74231d6645f929b693078",
+    "stage_assets.py": "3fa1b1c13aad8226582f9b385d6d2f250142c5c2b00c30418084e23a289cff6d",
+    "model.py": "d081aaa054928aa45773ea3b62ede599ae13de7a775931cb357a8ffca0099d48",
+    "sync.py": "831ddcda204da64fcbe7ee6c59f6dcbb0e06a6966bdbe5602938a4470c0015ff",
+    "check_loss.py": "a83fcedb76f9f598b1029845a9bad64408354910504a8d6aed7ed0280c377ce1",
+    "common.py": "6938ce050b248d68761a39462b433bc1456c12fca44c712854e06f9eec072559"
+  }
+}

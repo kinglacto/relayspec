@@ -1,0 +1,62 @@
+{
+  "trainable_parameters": 3440640,
+  "optimizer_steps": 1536,
+  "training_seconds": 278.29447594378144,
+  "training_gpu_hours": 0.1546080421909897,
+  "world_size": 2,
+  "seed": 42,
+  "variant": "draft_r12",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 4.441617488861084,
+      "microbatches": 2048,
+      "seconds": 93.61017903778702
+    },
+    {
+      "epoch": 2,
+      "mean_batch_loss": 4.27220344543457,
+      "microbatches": 2048,
+      "seconds": 92.31260156771168
+    },
+    {
+      "epoch": 3,
+      "mean_batch_loss": 4.243627071380615,
+      "microbatches": 2048,
+      "seconds": 92.36973436316475
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3164632064,
+  "lr": 0.0001,
+  "anchors_per_example": 8,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "checkpoint": "final",
+  "source_sha256": {
+    "truncate.py": "72d955fda322bf4caff182954c3926a5bae9c4156f0efecd802735ece7555c27",
+    "pipeline.py": "09fcdaf87ea0efeca8169a074b52616fe6652df5969175e7e84e9652618178be",
+    "launch.py": "9a285be5be817f4dc334cd82266a3e42863b81b8bab91888d6d5b8cacb73c8c4",
+    "generate.py": "a8ba94324464d308c4816631eaf8669cbe46f095a1019d332985b1f708ce5309",
+    "capture.py": "655ddeb714a0c2774e3e223e664203b3b9ac6dea3c9dfeeaa3f7f6b1cb411175",
+    "report.py": "dbe760c33907374545eb10a210ea236be2e5e11c997c7a1117b93170b449a852",
+    "evaluate_variants.py": "eedd09128548c4e046c75b3b4d0ff25d19be51c6d0d8bdf3119cd95842675334",
+    "common.py": "44273142e47ed7df79ae5f2a1fa29ddfe58655464e411e20bb2bce92bb3ba507",
+    "check.py": "dac119756c3e95dc60f4fbbbb50ddcee9e5c05d43f6910516292fa9484c0318a",
+    "report_architectures.py": "ca34d94f79354af9c31862c2de2e5b8e83b3fb3e359d7c2ba63dee7c89023244",
+    "runtime.py": "7e4d3c96120db00cfae39896fc5b9bc6a5708dd0d4003137010aa4aa80fff125",
+    "plot.py": "25a4d4c4bd79756aae06c3c3f60d5a774793247164f96b402f6fa4dcd58b950e",
+    "build_graph.py": "eb85af471f3656bfde3dd8c61d0eea9979dbd8b2af522a105801981e74233452",
+    "boundary.py": "3488cb037b03d3b08311304379fa03fa4a6f4fbae6b2fde3fc1be96d4362d062",
+    "controller.py": "a767da8acb5d57e6cff6f028e2cd65a55d79038f0779864c76f17919d0aa6ba7",
+    "architecture_pipeline.py": "e0d2ac5a34aec9693354f286226f1bd4808eb5c83407bc664b0bd94fa3a9a9e2",
+    "control.py": "a55ef20ae969ec0321ddc948f5036137e004740a4e59501642f3d8235d5fcd33",
+    "finish.py": "d36e4b3d27e33cf620874460a8af6ebfb84a056f77e2d665baa670b47ec62738",
+    "train.py": "d7752e812414b5faac6f3175de543f6a17cd4178539e844f6c46a2443d74e46e",
+    "evaluate.py": "799ebd22fde73e19ebeb52cba02bfc892dd5d31be24f75faff8a24840d24e5b6",
+    "bootstrap.py": "e06f97295b3af8625aa4f832e3a79f4e4c27fd23743b4a0547f9051620a25967",
+    "validate_collection.py": "b2d14b4566d3533ea79996cb6a2006124a37bf92f00776b78f7e5bb857845a31",
+    "model.py": "eb2c6cd578c9b63fb8c4e71b8fb904fff44f6e6881c5f27621082872861e1bc1",
+    "prepare_data.py": "473504aa32a2736878b1e7c9ee875e1d7ad55975ed464e496ff96e1d07832442",
+    "compress.py": "6d212cc9100f8d6d5a961c5446ef3aa2b89565053c6e7a28806de7558fdf840a"
+  }
+}

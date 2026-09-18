@@ -1,0 +1,18 @@
+\begin{table}[t]\centering\footnotesize
+\caption{Optimized vLLM, 128 prompts per workload. Panel A reports mapped throughput divided by native or AR throughput, as labelled. All AR cells are complete. Panel B preserves T3 absolute throughput because it has no native drafter.}\label{tab:serving}
+\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrrrr@{}}\toprule
+\multicolumn{10}{@{}l}{\textbf{A. Mapped throughput ratios}}\\\midrule
+Pair & Clients & \multicolumn{2}{c}{Math} & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{Code} & \multicolumn{2}{c}{Chat}\\
+ & & / native & / AR & / native & / AR & / native & / AR & / native & / AR\\\midrule
+T1 & 1 & 1.058 & 6.346 & 1.053 & 4.959 & 0.917 & 3.853 & 0.929 & 2.320\\
+T1 & 8 & 1.051 & 5.703 & 1.113 & 4.371 & 0.944 & 3.705 & 0.967 & 2.149\\
+T1 & 16 & 1.076 & 4.771 & 1.025 & 3.742 & 0.886 & 3.065 & 0.977 & 1.919\\
+T1 & 32 & 1.157 & 3.909 & 1.160 & 2.661 & 0.941 & 2.336 & 0.944 & 1.563\\
+T2 & 16 & 0.828 & 3.868 & 0.974 & 3.014 & 0.705 & 2.427 & 0.758 & 1.519\\
+T3 & 16 & --- & 2.534 & --- & 3.082 & --- & 1.712 & --- & 1.771\\
+T4 & 16 & 0.552 & 1.876 & 0.630 & 2.163 & 0.491 & 1.088 & 0.364 & 1.008\\
+\midrule
+\multicolumn{10}{@{}l}{\textbf{B. T3 mapped throughput} (tokens/s)}\\\midrule
+T3 & 16 & \multicolumn{2}{r}{2856.085} & \multicolumn{2}{r}{2241.589} & \multicolumn{2}{r}{2077.617} & \multicolumn{2}{r}{1899.952}\\
+\bottomrule\end{tabular*}\end{table}

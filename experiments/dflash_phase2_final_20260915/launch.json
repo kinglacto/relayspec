@@ -1,0 +1,40 @@
+{
+  "owned_jobs": [
+    {
+      "job": "34118",
+      "pair": "T1",
+      "stage": "serving_gate",
+      "gpus": 3,
+      "node": "node08"
+    },
+    {
+      "job": "34119",
+      "pair": "T1",
+      "stage": "serving_gate_retry",
+      "gpus": 3,
+      "node": "node08"
+    },
+    {
+      "job": "34122",
+      "pair": "T1",
+      "stage": "full_native",
+      "gpus": 1,
+      "node": "node08"
+    },
+    {
+      "job": "34123",
+      "pair": "T1",
+      "stage": "full_mapped",
+      "gpus": 1,
+      "node": "node08"
+    },
+    {
+      "job": "34124",
+      "pair": "T1",
+      "stage": "full_ar_cancelled_user",
+      "gpus": 1,
+      "node": "node08"
+    }
+  ],
+  "priority": "All full AR baselines last, including T1; native/mapped first; full validation deferred by explicit user instruction"
+}

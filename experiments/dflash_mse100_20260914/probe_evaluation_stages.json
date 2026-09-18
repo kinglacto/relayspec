@@ -1,0 +1,342 @@
+[
+  {
+    "id": "T1_selected8k_delta1_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_delta1",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_delta1_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_delta2_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_delta2",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_delta2_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_delta32_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_delta32",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_delta32_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_delta128_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_delta128",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_delta128_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_radial_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_radial",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_radial_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_perpendicular_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_perpendicular",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_perpendicular_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_fusion_remove_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_fusion_remove",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_fusion_remove_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_random_remove_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_random_remove",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_random_remove_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_restore0_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_restore0",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_restore0_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_restore1_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_restore1",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_restore1_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_restore2_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_restore2",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_restore2_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_restore3_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_restore3",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_restore3_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_restore4_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_restore4",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_restore4_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_unmodified_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_unmodified",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_unmodified_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_hook_control_node08_eval",
+    "node": "node08",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_hook_control",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_hook_control_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_unmodified_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_unmodified",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_unmodified_inference_approved.json"
+    ]
+  },
+  {
+    "id": "T1_selected8k_hook_control_node09_eval",
+    "node": "node09",
+    "gpus": 1,
+    "command": [
+      "/home/yashas.kotre/opsd/.venv/bin/python",
+      "experiments/dflash_phase2_20260913/evaluate.py",
+      "--config",
+      "experiments/dflash_phase2_20260913/configs/T1.json",
+      "--cell",
+      "T1_sweep_auf_n8192_a32_e3",
+      "--probe",
+      "selected8k_hook_control",
+      "--task",
+      "math"
+    ],
+    "requires": [
+      "/scratch/node09/yashas.kotre/spec_decode/experiments/dflash_mse100_20260914/validation/selected8k_hook_control_inference_approved.json"
+    ]
+  }
+]

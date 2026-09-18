@@ -1,0 +1,47 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{p{0.31\linewidth}rrrrlr}
+\caption{GSM8K: every completed live intervention. Hook rows use dynamic native/full references for gain and retention; static rows use static references, and repeat rows their own round. Retention is a fraction (1 means 100\%). Intervals resample prompts, not timing runs. Static variants use dense fusion; fitted interventions inherit32.768M parameters.}\\
+\toprule
+Intervention & TPS & Gain (\%) & $\tau$ & Retention & 95\% CI & Fit min \\ \midrule
+\endfirsthead
+\toprule
+Intervention & TPS & Gain (\%) & $\tau$ & Retention & 95\% CI & Fit min \\ \midrule
+\endhead
+full  & 179.83 & 39.51 & 5.988 & 1.000 & 1.000--1.000 & 2.66 \\
+leave\_out layer=3 & 176.18 & 36.68 & 5.908 & 0.949 & 0.914--0.984 & 2.66 \\
+leave\_out layer=4 & 171.68 & 33.18 & 5.833 & 0.864 & 0.829--0.898 & 2.66 \\
+full hook=native & 131.47 & 0.00 & 4.472 & 0.000 & 0.000--0.000 & 2.66 \\
+full hook=full & 180.17 & 37.05 & 5.988 & 1.000 & 1.000--1.000 & 2.66 \\
+full hook=radial & 124.61 & -5.21 & 4.466 & -0.236 & -0.273---0.203 & 2.66 \\
+full hook=perpendicular & 177.64 & 35.12 & 5.924 & 0.938 & 0.910--0.967 & 2.66 \\
+strength alpha=0.5 & 177.02 & 37.33 & 5.757 & 0.989 & 0.954--1.027 & 2.66 \\
+strength alpha=1.5 & 175.61 & 36.24 & 5.802 & 0.898 & 0.862--0.935 & 2.66 \\
+strength alpha=2.0 & 165.93 & 28.72 & 5.400 & 0.728 & 0.672--0.781 & 2.66 \\
+full source\_bank=kicad & 127.63 & -0.99 & 4.430 & -0.025 & -0.072--0.020 & 5.32 \\
+native  & 128.90 & 0.00 & 4.472 & 0.000 & 0.000--0.000 & 0.00 \\
+full source\_bank=nanocoder & 129.72 & 0.63 & 4.565 & 0.042 & -0.003--0.086 & 2.76 \\
+reparameterized  & 181.94 & 41.14 & 5.995 & 1.032 & 1.018--1.047 & 2.66 \\
+whole\_rank rank=1 & 34.16 & -73.50 & 1.145 & -11.425 & -12.692---10.181 & 2.66 \\
+whole\_rank rank=2 & 34.50 & -73.24 & 1.165 & -11.250 & -12.511---10.029 & 2.66 \\
+delta\_rank rank=1 & 143.26 & 11.14 & 4.913 & 0.369 & 0.328--0.410 & 2.66 \\
+delta\_rank rank=2 & 148.99 & 15.58 & 5.072 & 0.496 & 0.457--0.535 & 2.66 \\
+leave\_out layer=0 & 174.69 & 35.52 & 5.982 & 0.886 & 0.856--0.917 & 2.66 \\
+leave\_out layer=1 & 178.72 & 38.65 & 5.979 & 0.979 & 0.949--1.009 & 2.66 \\
+leave\_out layer=2 & 184.68 & 43.27 & 6.006 & 1.096 & 1.067--1.124 & 2.66 \\
+delta\_rank rank=128 & 179.10 & 38.94 & 5.928 & 0.992 & 0.971--1.012 & 2.66 \\
+delta\_rank rank=256 & 172.59 & 33.89 & 5.964 & 0.870 & 0.847--0.891 & 2.66 \\
+delta\_rank rank=64 & 172.81 & 34.06 & 5.931 & 0.876 & 0.847--0.904 & 2.66 \\
+fusion\_complement rank=404 & 148.42 & 15.14 & 5.273 & 0.461 & 0.422--0.499 & 2.66 \\
+fusion\_top rank=404 & 174.08 & 35.05 & 5.846 & 0.905 & 0.877--0.934 & 2.66 \\
+output\_scale alpha=2 & 181.07 & 40.47 & 5.988 & 1.021 & 1.014--1.028 & 2.66 \\
+shift\_complement rank=413 & 163.41 & 26.77 & 5.713 & 0.736 & 0.699--0.772 & 2.66 \\
+shift\_top rank=413 & 156.94 & 21.75 & 5.417 & 0.622 & 0.577--0.664 & 2.66 \\
+full  (repeat 0) & 176.03 & 40.92 & 5.988 & 1.000 & 1.000--1.000 & 2.66 \\
+native  (repeat 0) & 124.91 & 0.00 & 4.472 & 0.000 & 0.000--0.000 & 0.00 \\
+delta\_rank rank=128 (repeat 0) & 172.81 & 38.35 & 5.928 & 0.951 & 0.932--0.968 & 2.66 \\
+delta\_rank rank=256 (repeat 0) & 180.10 & 44.18 & 5.964 & 1.067 & 1.043--1.090 & 2.66 \\
+full  (repeat 1) & 184.00 & 44.50 & 5.988 & 1.000 & 1.000--1.000 & 2.66 \\
+native  (repeat 1) & 127.34 & 0.00 & 4.472 & 0.000 & 0.000--0.000 & 0.00 \\
+delta\_rank rank=128 (repeat 1) & 183.07 & 43.76 & 5.928 & 0.996 & 0.975--1.016 & 2.66 \\
+delta\_rank rank=256 (repeat 1) & 176.10 & 38.29 & 5.964 & 0.886 & 0.867--0.903 & 2.66 \\
+\bottomrule\end{longtable}\endgroup

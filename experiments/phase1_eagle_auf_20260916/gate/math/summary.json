@@ -1,0 +1,38 @@
+{
+  "domain": "math",
+  "gate": true,
+  "examples": 16,
+  "epochs": 1,
+  "lr": 0.0001,
+  "trainable_parameters": 19660800,
+  "training_seconds": 2.87582703307271,
+  "world_size": 1,
+  "history": [
+    {
+      "mean_example_loss": 1.5879258066415787,
+      "peak_gpu_bytes": 22339540480,
+      "step": 1,
+      "total": 2,
+      "seconds": 1.7419800581410527,
+      "gradient_norm": 0.9999998807907104,
+      "supervised": 691,
+      "oov": 8,
+      "lr": 3.90625e-06
+    },
+    {
+      "mean_example_loss": 1.6477482616901398,
+      "peak_gpu_bytes": 22339540480,
+      "step": 2,
+      "total": 2,
+      "seconds": 2.253424043767154,
+      "gradient_norm": 0.9999999403953552,
+      "supervised": 1322,
+      "oov": 12,
+      "lr": 7.8125e-06
+    }
+  ],
+  "loss": "custom EAGLE autoregressive AUF, first error inclusive, eight-step path, 32 anchors; OOV first-error terminates path with no trainable CE term",
+  "reduction": "equal-example mean; global batch8",
+  "seed": 42,
+  "initializer": "identity"
+}

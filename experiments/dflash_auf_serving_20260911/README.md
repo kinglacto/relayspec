@@ -1,0 +1,1 @@
+Matched sampled-AUF fusion serving: GSM8K/KiCad/NanoCoder. Reuse all three fixed mappers. Fit prompt-only request router; compare explicit and learned routing at12clients against native DFlash. Two repetitions/policy. See plan.md and setup/selection.json; queue_run.py submits finite validated dependencies. Results and separate reports produced by collect.py.

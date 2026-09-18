@@ -1,0 +1,35 @@
+{
+  "scope": "T1 P5",
+  "mapped_cell": "T1_mse50_n8192_e3_lr0.001",
+  "selection": "Use the practical MSE50 recipe selected from the completed 4k/8k comparison, replacing the historical default 4k AUF deployment checkpoint.",
+  "methods": [
+    "ar",
+    "native",
+    "mapped",
+    "eagle3"
+  ],
+  "clients": [
+    1,
+    4,
+    8,
+    16,
+    32
+  ],
+  "configurations": 20,
+  "prompts_per_configuration": 512,
+  "workload": "Same fixed four-task cohort,seed42 ordering,closed-loop replenished requests",
+  "output_cap": 2048,
+  "runtime": "Existing pinned vLLM HTTP service and verifier; selected mapper folded into source-drafter fusion, source E/H retained; EAGLE uses its native integration",
+  "status": "Selected export packaged; full serving not released. Functional checks for every concurrency/method and any disagreements must be reviewed before full runs.",
+  "metrics": [
+    "aggregate tokens/sec",
+    "mean request tokens/sec",
+    "speedup versus same-concurrency AR/native",
+    "TTFT",
+    "latency quantiles",
+    "memory",
+    "pooled acceptance counters",
+    "timed JIT events"
+  ],
+  "headline_gate": "No timed JIT; complete512-request cohort; preserve raw failures and cold measurements"
+}

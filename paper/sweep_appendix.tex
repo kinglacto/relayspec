@@ -1,0 +1,135 @@
+\section{Reproduction contract and evidence inventory}\label{app:recipe}
+This appendix is an expanded evidence record, not a proposed submission page allocation. All tables are generated from machine-readable measurements rather than transcribed from rounded prose. The accompanying \texttt{data/sweep/evidence.json} retains the underlying fields and \texttt{source\_hashes.json} pins the input files. The full-precision input result tables are also retained in \texttt{data/sweep/source\_results/}, with stopped-study records excluded. It contains 42 architecture/loss cells, 96 scaling cells, 52 completed serving measurements, ten 8B standalone measurements and 76 math/NanoCoder live mechanism measurements. The six original 4B AR/native controls and five EAGLE/companion-AR pairs are also printed. Shared baseline cells are reused, not additional fits. Individual raw outputs remain in the repository at the source paths in that inventory. No stopped scaling repeat or KiCad mechanism result enters these tables.
+
+\subsection{Targets, adapters and data}
+The 4B base is \texttt{Qwen/Qwen3-4B}, revision \nolinkurl{1cfa9a7208912126459214e8b04321603b3df60c}. The three deployed specializations are \texttt{witcheer/qwen3-4b-gsm8k-grpo}, \texttt{AbijahKaj/qwen3-4b-kicad-netlist}, and \texttt{usernamebetter/nanocoder-v1}. The math adapter is pinned at \nolinkurl{f52e1ed1b3accd404d37a9621db0536dd99bdfc5}; NanoCoder at \nolinkurl{f078bfc2722bdb7bf644906cc7d81662ab3de9d2}. Exact exported checkpoint and tokenizer file hashes are in \texttt{experiments/dflash\_transformers\_20260912/assets/manifest.json} and the acquisition manifests. These are published target adaptations, not newly trained targets. An adapter's declared base repository does not certify its author's unpublished base commit.
+
+GSM8K uses \texttt{openai/gsm8k}, revision \nolinkurl{740312add88f781978c0658806c59bc2815b9866}. Seed 42 selects 4,096 unique training questions and 128 test questions, deduplicated by stripped-question hash. The stored user message is:
+\begin{quote}\small\ttfamily
+Solve the math problem. Show brief reasoning, then end with '\#\#\#\# <answer>'.\\[2pt]
+Problem: \{q\}\\
+Solution:
+\end{quote}
+It is rendered through the pinned base chat template with thinking disabled. Author-code prompt provenance is revision \nolinkurl{816390766c9251cb0e8a1699b145ec56dd83bf67}. Generation uses the declared BF16 target and benchmark settings; this is not a replication of the author's quantized target-quality score.
+
+KiCad uses historical \texttt{AbijahKaj/kicad-netlist-sft-dataset} revision \nolinkurl{52ce8608c3c0fd2f1b6b68e93b8784b88bc92373}. The publisher's tool-then-direct ordering, chat rendering, full-text encoding and 8,192-token filter retain 16,738 rows. A 2\% split with seed 42 gives 16,403 training and 335 validation rows. Direct non-tool training prompts are deduplicated and shuffled with seed 42; 4,096 enter the default fit. Direct validation prompts with no exact training-prompt overlap are shuffled with seed 20260908 to select 128. This reconstructs a publisher-style validation cohort, not an independently certified target-quality benchmark; repository-level source overlap is possible.
+
+NanoCoder uses \texttt{HuggingFaceH4/CodeAlpaca\_20K}, revision \nolinkurl{798c567f69c8f4b12fc191015e59ee34e9afe00d}, with released prompt strings and train/test splits. Within-split shuffle seed 20260909, stripped-prompt deduplication, exclusion of test prompts present anywhere in source training, and a 3,072-token prompt limit define the cohort. The default training selection includes the shortest and longest eligible prompts first, followed by the shuffled pool. The system message is ``You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent.'' The user message is the released prompt verbatim, rendered with the adapter-specific nonthinking template. Mapper continuations come from the active NanoCoder target, not dataset reference solutions used as if they were target outputs. The larger cache has 18,016 unique training examples; the fixed ablation uses its selected 4,096-example cohort. Train/evaluation prompt identities and exact messages are fixed across architecture/loss variants. These experiments test draft adaptation on this coding workload, not replication of NanoCoder's original multi-source target training distribution.
+
+At 8B the target revision is \nolinkurl{b968826d9c46dd6066d109eabc6255188de91218} and \texttt{z-lab/Qwen3-8B-DFlash-b16} is pinned at \nolinkurl{9b41424b7109f9c5413454f481b09a82b85333f4}. Math uses \texttt{sumitdotml/lora-and-friends}, revision \nolinkurl{6c91e19043bb9c784b7f982f488a134f043dd944}, subfolder \nolinkurl{checkpoints/best-checkpoints/attention_only/seed-0/step-3169}: saved q/k/v/o rank-8, alpha-32 weights. The target was published as OpenMathSFT-adapted; ``GSM8K'' denotes our workload, not its original training dataset. Coding uses \texttt{lovepon/Qwen3-8B-code\_alpaca-lora}, revision \nolinkurl{c0b5f6ed334666be14a09faf1d1363029ae13a76}, rank 8, alpha 16, q/v. Each 8B mapper has 4,096 unique cached training prompts and 128 held-out prompts. The coding system message is ``You are a helpful coding assistant.'' No 8B target adapter is trained in this study.
+
+\subsection{Cache, block sampling and optimization}
+Teacher-forced prefill on the persisted target-generated token IDs supplies the selected hidden states. Persisted features and tokens are reused across fits; dense feature storage does not imply dense supervision. The 4B context streams use layer indices 1, 9, 17, 25 and 33 in the pinned feature-extraction convention. Each requested anchor starts a length-16 block; the known first token is not a label. Sample at most $\min(A,L-1)$ anchors from valid response positions, where $L$ is the response length; near the end, padding is masked. Distinct anchor blocks may overlap. Thus neither $A\times16$ nor the generation cap is the number of distinct supervised response tokens. AUF further changes effective label support with current predictions.
+
+The default fit has $N=4096$, $A=32$, one epoch, two GPUs, two examples per GPU and two gradient-accumulation steps: global batch 8 and 512 optimizer updates. AdamW uses learning rate $10^{-4}$, zero weight decay, norm clipping 1, 5\% linear warmup and cosine decay, seed 42. The final checkpoint is evaluated. The target and frozen drafter parameters do not receive updates; gradients still propagate through draft computation. Each objective uses its own valid-weight denominator inside the implemented microbatch/chunk reduction, followed by accumulation and distributed averaging. It is not a single ratio accumulated over the entire dataset.
+
+Decaying CE follows SpecForge revision \nolinkurl{953d43a0c1c0f5e32989dc43f91ce5fc2d9ddfef}, with $\gamma=7$ and Eq.~\ref{eq:decay}. Our AUF implementation changes the loss support as Eq.~\ref{eq:auf}; the surrounding DFlash masked-block contract is retained. It is not ordinary next-token training or an upstream release of our modified code. The known anchor and padding cannot terminate AUF support. The first incorrect supervised prediction contributes CE, and all later slots in that block contribute zero. The support mask is detached.
+
+In the scaling study, $N$ is an example-presentation budget and one epoch means one pass over that constructed list. The grid uses $A\in\{8,24,32,64,128\}$ at $N=4096$, and $N\in\{4096,8192,12288,16384\}$ at $A=32$. Their shared cell is counted once. Fits at distinct cells are independent, not optimizer continuations with an altered learning-rate schedule. Compatible unique cached examples are consumed before repetition; the GSM8K scaling cache supplies 4,096 such examples, KiCad 15,366, and NanoCoder 18,016. A presentation count exceeding available unique rows is not claimed as new data. Updates are $N/8$, respectively 512, 1,024, 1,536 and 2,048. Fitting time is measured separately for each domain and architecture. Reported GPU-hours multiply fit wall time by two and exclude historical rollout/cache construction.
+
+\subsection{Standalone timing}
+DFlash evaluation uses its upstream \texttt{dflash\_generate} (package 0.1.0), Torch 2.13.0+cu129, Transformers 5.16.1 and PEFT 0.20.0. Active target LoRAs are merged for these standalone evaluations. BF16, default SDPA, greedy decoding, temperature zero, top-p one, top-k zero, and thinking disabled are fixed. AR uses the upstream block-size-1 path; DFlash uses block size 16. A single L40S handles one request at a time; GPU parallelism is across jobs, not tensor parallelism. There are 128 prompts per domain. Response caps are 2,048 for GSM8K/NanoCoder/8B coding and 8,192 for KiCad. Upstream stopping-token rules apply.
+
+Each method receives two 64-token warmup requests from training prompts. CUDA synchronization brackets generation. Tokenization, model loading, warmup and result serialization are excluded; target prefill and decoding are included. The drafter resets to native weights before each exported architecture is overlaid. Primary TPS gives each rollout equal weight. Summed latency and aggregate TPS are separate metrics and need not rank methods identically. Acceptance counts produced tokens per verification step, including bonus tokens and excluding the initial prefill token.
+
+\section{Complete architecture and objective ablation}\label{app:ablation}
+\input{generated/sweep/controls}
+\input{generated/sweep/ablation_math}
+\input{generated/sweep/ablation_kicad}
+\input{generated/sweep/ablation_nanocoder}
+
+\section{Complete scaling measurements}\label{app:scaling}
+The tables include every original completed cell, including unfavorable results. A mean-TPS gain of $g$ percent corresponds to multiplier $1+g/100$, not to a $g$ percent reduction in elapsed time. Paired bootstrap intervals resample prompt identities 2,000 times with seed 42, computing the stated statistic on each draw. They do not quantify training-seed uncertainty or future deployment variability. Evaluation GPU-hours sum timed request seconds and exclude setup. Marginal generation/extraction cost for reused caches is zero; their historical creation cost is excluded and must not be described as zero.
+\input{generated/sweep/scaling_math}
+\input{generated/sweep/scaling_kicad}
+\input{generated/sweep/scaling_nanocoder}
+\input{generated/sweep/uncertainty_math}
+\input{generated/sweep/uncertainty_kicad}
+\input{generated/sweep/uncertainty_nanocoder}
+
+\section{Shared serving and target routing}\label{app:serving}
+The vLLM benchmark is a separate optimized serving profile, not a numerical continuation of the Transformers timing denominator. It uses vLLM 0.28, compilation mode 3, CUDA graphs, supported asynchronous scheduling, BF16, and batch-invariant execution disabled. Warmup covers the evaluated LoRA/prefill cases; prefix caches are cleared before timed requests. Only complete measurements with zero timed JIT events enter the tables. DFlash proposes 15 speculative tokens. EAGLE's vLLM setting uses three; this is not a proposal-budget-matched comparison.
+
+The explicit-ID workload contains 384 requests at 4B (128 per domain) and 256 at 8B (128 per domain), with a fixed order shared by methods. Concurrency is 1, 4, 8, 16 or 32, with engine capacity 32. The additional 4B 12-client reference and both learned-router runs use capacity 12. A request's target identity selects both its LoRA and its folded fusion bank. Selection is propagated per request/token ownership through heterogeneous batches; it is not a process-wide mutable weight swap. The same native draft body is shared. Only the fusion bank differs for mapped drafting. The target identity, workload and requested concurrency are held fixed across AR/native/mapped within each condition.
+
+The router is prompt-only TF--IDF plus logistic regression, not a token-wise mixture of expert weights. At 4B it uses word 1--2 grams, up to 32,768 features, $C=1$, L-BFGS, and 12,288 labeled training prompts. It fits 98,307 parameters in 0.889 CPU seconds, with held-out confusion matrix
+\[
+ \begin{pmatrix}128&0&0\\0&128&0\\1&0&127\end{pmatrix},
+\]
+ordered GSM8K/KiCad/NanoCoder: 383/384 correct. At 8B it fits 27,615 parameters on 8,192 prompts in 3.233 CPU seconds (37 iterations), with confusion matrix $\left(\begin{smallmatrix}128&0\\1&127\end{smallmatrix}\right)$, ordered math/code: 255/256 correct. Exported router parity is checked to floating-point tolerance. These accuracies measure intended domain selection, not task correctness. The frozen router is reused for all methods in its workload, including AR. Mapper fitting is separate; no MoE drafter body is trained here.
+
+One BF16 folded fusion matrix has $5d^2$ entries. Three 4B banks occupy 196,608,000 payload bytes; two 8B banks occupy 335,544,320 bytes, excluding container metadata and runtime allocations. This is a localized bank, not a claim of fewer parameters than every body adapter. The operational memory table reports allocator-reserved memory at the recorded snapshot, not a measured peak or bank-only allocation.
+
+Client timing includes loopback HTTP and routing after acquiring the concurrency semaphore; semaphore wait is excluded from request latency. Aggregate serving throughput includes workload drain. TTFT is first-token latency and TPOT is the recorded inter-token metric. Small-output requests, different completion lengths and drain effects can separate mean request TPS from aggregate throughput. In particular, 8B mapped aggregate throughput at higher concurrency need not improve even when mean request TPS does; both are reported. The final 4B one-client AR run covers all 384 requests with zero timed JIT events; its mean request TPS is 64.394 and workload duration is 10,821.843 seconds.
+\input{generated/sweep/serving_qwen4b}
+\input{generated/sweep/operational_qwen4b}
+\input{generated/sweep/serving_qwen8b}
+\input{generated/sweep/operational_qwen8b}
+
+\section{8B standalone and EAGLE-3}\label{app:eight}
+The 8B five-W fit uses the same 4,096/32/one-epoch recipe, native 8B drafter, and width 4,096. Math takes 243.683 seconds (0.13538 GPU-hours), code 241.380 seconds (0.13410 GPU-hours). Each fits 83,886,080 parameters and 512 updates. The target's untied output head is loaded separately from its input embedding. Tokenizer compatibility and model-width compatibility are distinct; these are same-size target specializations, not heterogeneous-vocabulary transfer.
+\input{generated/sweep/eight_standalone}
+EAGLE-3 uses the pinned upstream implementation, revision prefix \texttt{cb7e084}, Transformers 4.53.3 and PEFT 0.15.2, with the shared Torch installation. Standalone tree size 60, depth 7, top-k 10 and greedy decoding follow the declared EAGLE configuration. Qwen's explicit head dimension is respected (128 for the 4B checkpoint); assuming hidden-size divided by head count would be incorrect for that configuration. Its AR companion uses that same target/environment. We report its own AR multiplier, rather than attribute backend differences solely to drafting algorithms. Published EAGLE weights incur no adaptation fit in this comparison.
+\input{generated/sweep/eagle}
+
+\section{Mechanistic protocols and complete interventions}\label{app:probes}
+Only GSM8K and NanoCoder enter this section. All probes operate on the canonical five-W AUF fit, not the old residual-fusion architecture. Static interventions are exported to the same dense fusion kernel. They do not demonstrate low-rank-kernel acceleration. Evaluation has the same 128-prompt cohorts and domain caps. Mapper-bank swaps retain the destination target LoRA and prompts; source task, adapter and training distribution still covary.
+
+\paragraph{Identity versus correction rank.}
+For $D_i=W_i-I$ and truncated SVD $[M]_r$, whole-map compression uses $[W_i]_r$, whereas correction compression uses $I+[D_i]_r$. SVD is computed in FP32 before BF16 folded export. An algebraic control exports $F_i+F_iD_i$. Its exact-real equivalence to $F_iW_i$ does not imply bitwise equality after reordered computation and rounding. Rank choices use training-feature calibration; every reported live rank evaluation is retained. For summed request times $T_0,T_*,T_r$, retention is $(T_0-T_r)/(T_0-T_*)$. Static rows use static native/full controls; dynamic-hook rows use hook-native/hook-full; repeat rows use their own round. Both gain and retention follow this grouping. Native retention is zero and full retention one by definition. Paired-prompt intervals do not measure between-run timing variability; the explicit rank/control repeats show why one crossing of 0.98 is insufficient for a stable retention claim.
+
+\paragraph{Norm and directional interventions.}
+Let $z_0=Fh$, $\delta=Gh-z_0$, $s=\sqrt{\|z_0\|^2/d+\epsilon}$ and frozen gain $g$. RMSNorm is $N(z)=g\odot z/\sqrt{\|z\|^2/d+\epsilon}$, with $\epsilon=10^{-6}$. Its Jacobian is
+\[
+J_N(z_0)=\operatorname{diag}(g)\left(s^{-1}I-\frac{z_0z_0^T}{d s^3}\right).
+\]
+With denominator floor $\epsilon_p=10^{-20}$, $\delta_\parallel=z_0(z_0^T\delta)/\max(\|z_0\|^2,\epsilon_p)$ and $\delta_\perp=\delta-\delta_\parallel$. Hooks evaluate $N(z_0+\delta_\parallel)$ or $N(z_0+\delta_\perp)$, together with hook-native and hook-full controls. Output rescaling evaluates $N(2Gh)$; correction strength instead evaluates $N(z_0+\alpha\delta)$, $\alpha\in\{0.5,1.5,2\}$. These are different perturbations. Positive scale invariance is exact at zero epsilon in real arithmetic, including with a frozen nonuniform gain; finite epsilon and finite precision make it approximate. Radial sign reversal is not a positive rescaling.
+
+\paragraph{Calibration and subspaces.}
+Paired base/active-LoRA teacher-forced prefill uses identical token IDs from 64 training examples and 16 evenly spaced response positions each: 1,024 positions. No new tokens are generated. Offline preparation takes 29.19 seconds for math and 30.11 for NanoCoder. Radial energy fractions are 0.25223 and 0.34823; first-order Jacobian relative errors are 0.17553 and 0.14875. The actual target shift is $t=Fh_{\rm LoRA}-Fh_{\rm base}$. Mean correction/shift cosine is $-0.04289$ for math and $0.12477$ for NanoCoder; shuffled-position controls are $-0.04129$ and $0.10525$. These do not establish direct cancellation or alignment with the target's parameter-space LoRA factors.
+
+For orthonormal bases $U,V$ of the recorded rank $r$, overlap is $\|U^TV\|_F^2/r$, comparing leading right-singular vectors of $F_i$ with leading left-singular vectors of $D_i$, with principal cosines from singular values of $U^TV$. The fusion intervention uses the leading \emph{right} singular vectors $Q_i$ of each frozen $F_i$, with $P_i=Q_iQ_i^T$. It projects the output of each learned stream correction \emph{before fusion}:
+\[
+\delta_{\rm fusion,top}=\sum_i F_iP_iD_i h_i,\qquad
+\delta_{\rm fusion,comp}=\sum_i F_i(I-P_i)D_i h_i.
+\]
+The common rank 404 covers at least 50\% of every block's squared singular-value energy. This is not a projection of the final fused correction. By contrast, the shift projector $P_t=Q_tQ_t^T$ acts \emph{after fusion}: $\delta_{\rm shift,top}=P_t\delta$, $\delta_{\rm shift,comp}=(I-P_t)\delta$. Ranks 413 for math and 244 for NanoCoder capture 90\% of the sampled uncentered target-shift energy. These fixed training-derived spaces require no second live target and do not project onto each token's instantaneous shift. Top and complement have unequal dimensions; their nonlinear effects are not additive. Leave-one-stream-out sets one $W_i$ to identity; cross-bank interventions use another domain's complete maps.
+
+\paragraph{What the geometry statistics measure.}
+At sampled position $p$, $t_p=z_{0,p}-b_p$ is the target-induced fused shift and $\delta_p=z_p-z_{0,p}$ is the mapper correction. Exact pre-normalization restoration requires $\delta_p=-t_p$, including magnitude. We report $P^{-1}\sum_p\cos(\delta_p,t_p)$, not the cosine of mean vectors; shuffling reassigns $t_p$ among positions. A near-zero mean can hide positive and negative positionwise effects, and the one-shuffle comparison has no significance estimate. The radial axis is $z_{0,p}$, not $t_p$. Define $a_p=N(z_{0,p}+\delta_p)-N(z_{0,p})$ and $\widehat a_p=J_N(z_{0,p})\delta_p$. The reported statistics are
+\[
+E_{\rm rad}=\frac{\sum_p\|\delta_{\parallel,p}\|^2}{\sum_p\|\delta_p\|^2},\qquad
+E_J=\sqrt{\frac{\sum_p\|\widehat a_p-a_p\|^2}{\sum_p\|a_p\|^2}}.
+\]
+The former is an energy ratio; the latter is a relative norm error, not a squared ratio or a per-position median. Neither predicts latency by definition. The data below are offline training-position diagnostics, separate from live inference tables.
+\begin{center}\small
+\begin{tabular}{lrrrr}\toprule
+Domain & Own cosine & Shuffled cosine & $E_{\rm rad}$ & $E_J$\\\midrule
+GSM8K & $-0.0429$ & $-0.0413$ & 25.22\% & 17.55\%\\
+NanoCoder & $0.1248$ & $0.1052$ & 34.82\% & 14.88\%\\\bottomrule
+\end{tabular}
+\end{center}
+Literal cancellation is not supported by these means. This does not rule out useful information recovery, effects hidden by averaging, or equivalence after normalization. Nor does the radial intervention prove that training explicitly learned to avoid radial changes.
+
+\paragraph{Update geometry.}
+At effective $G_i=F_iW_i$, writing $H_i=\partial L/\partial G_i$ gives $\partial L/\partial W_i=F_i^TH_i$. Unclipped SGD therefore induces $\Delta G_i=-\eta F_iF_i^TH_i$, whereas direct fusion SGD gives $-\eta H_i$. The equality is verified numerically on actual AUF gradients. For Adam, a zero-moment first step is computed with learning rate $10^{-4}$, epsilon $10^{-8}$, zero weight decay and norm clipping 1 separately in each coordinate system. We compare effective-update cosine, norm ratio, descent cosine and energy in leading left-singular fusion spaces at ranks 16/64/256. The gradient comes from the first canonical microbatch, seed 42000, 32 anchors, at the fitted checkpoint. No historical Adam moments are restored. It is a local diagnostic, not a causal attribution of the entire learning trajectory.
+\input{generated/sweep/geometry_math}
+\input{generated/sweep/gradient_math}
+\input{generated/sweep/geometry_nanocoder}
+\input{generated/sweep/gradient_nanocoder}
+The following task identifiers are stable source keys: \texttt{0\_full} is unmodified five-W; \texttt{1\_native} is native; \texttt{2\_reparameterized} is algebraic export; \texttt{whole\_rank}/\texttt{delta\_rank} identify the two SVD interventions; \texttt{leave\_out} sets one stream to identity; \texttt{cal} denotes training-calibrated rank/subspace exports; \texttt{repeat} denotes mechanism-specific control repeats. Numerical task suffixes are implementation identifiers, not a ranking of results. Full spectra, principal cosines, gradient diagnostics and calibration provenance accompany the scalar tables in \texttt{data/sweep/*\_geometry.json} and \texttt{*\_gradient.json}.
+\input{generated/sweep/probes_math}
+\input{generated/sweep/probes_nanocoder}
+
+\section{Deferred measurements and reproduction entry points}
+\begin{center}
+\begin{tabular}{ll}\toprule
+Measurement & Status\\\midrule
+
+A100 standalone, baselines and deployment & Deferred\\
+DGX Spark standalone, baselines and deployment & Deferred\\
+KiCad mechanistic study & Stopped; separate \texttt{incomplete.md}\\
+Optional scaling timing repeats & Stopped; separate \texttt{incomplete.md}\\\bottomrule
+\end{tabular}
+\end{center}
+The standalone runner is \nolinkurl{experiments/dflash_transformers_20260912/benchmark.py}. Matched decay and joint-W fits are in \nolinkurl{experiments/dflash_decay32_20260912/} and \nolinkurl{experiments/dflash_jointw32_20260912/}. Scaling aggregation and paired uncertainty are in \nolinkurl{experiments/dflash_scaling_decay_20260913/}. Serving uses \nolinkurl{experiments/dflash_peak_deployment_20260912/} and \nolinkurl{experiments/dflash_portable_deployment_20260913/}; 8B fits use \nolinkurl{experiments/dflash_qwen8b_20260913/}. Mechanism exports/evaluations are in \nolinkurl{experiments/dflash_ready_20260913/}. The paper's \texttt{build.sh} regenerates tables and plots from frozen local measurement files; it launches no GPU work. Exact commands, assets and fitted checkpoint provenance remain in each family's setup manifests and detailed experiment log.

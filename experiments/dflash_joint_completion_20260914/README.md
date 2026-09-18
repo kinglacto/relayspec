@@ -1,0 +1,17 @@
+# Final joint-paper gap experiments
+
+Authorized14 September2026. No new full training sweep. Existing T1 eight-k/three-epoch MSE50, cold AUF/decay and four completed AUF continuations are reused.
+
+- `prepare.py`: pins source weights, exports two 50:50 weight-space interventions, selects eight held-out prompt-length quantiles per domain. Reads our saved native trajectories; does not regenerate targets or reuse training rows. Builds an MSE serving export from the existing source-body/E/H shards.
+- `capture.py`: canonical Transformers causal passes through both target/source on identical saved tokens. Target features remain dense for canonical block attention; source diagnostic features sample32 prompt plus32 response positions, not a training-coverage setting.
+- `diagnose.py`: pinned SpecForge masked-block forward and source vocabulary head, eight reproducible anchors/sequence. Measures common block CE/correctness/AUF support, segment reconstruction/cosine for ten variants. Observational only; no optimizer or generation benchmark substitute.
+- `intervention_eval.py`: canonical existing Transformers verifier, two interpolations × Math/Code ×128 prompts. Reports real progress and times; compares all outputs to the fixed native reference.
+- `server.py`, `client.py`, `serving.py`: reuse pinned vLLM Phase2DFlash source embedding/head ownership and upstream verification. One persistent engine per arm, fixed capacity32,512 requests/four domains, caps2048, clients1/4/8/16/32. BF16 batch invariance explicitly enabled. This numerical contract is not the optimized non-invariant LoRA serving contract. Warming, request times, workload wall times and raw IDs are preserved.
+- Preflight serving uses32 representative requests spanning all domains, varying caps1/16/64/2048 at every planned concurrency; outputs must agree across arms/concurrency. Full jobs require manual, hash-bound release receipts. `validate.py` emits automated evidence only and does not approve itself.
+- `preflight.sh`: four-GPU/one-hour maximum allocation. Three serving gates alongside the one-GPU mechanism gate. `full_worker.sh`: bounded per-stage continuation after release. Source/run/runtime metadata and failures are persisted, not represented as successful measurements.
+
+Costs: reserve4GPU-hours for gates. Full serving ceilings6GPU-hours AR +3GPU-hours native +3GPU-hours mapped; diagnostic≤2GPU-hours; four intervention cohorts≤2GPU-hours. Unused allocation is reconciled. Total ceiling20GPU-hours before any separately priced defect investigation, within the remaining52.834GPU-hours. Up to four useful workers initially; no requirement to occupy all eight GPUs.
+
+Primary citations/implementations are the already vendored pinned DFlash and SpecForge source and the installed pinned vLLM runtime. Custom components are explicitly the cross-size E/H integration, interface interpolation, diagnostic observation and HTTP measurement wrapper. No custom verifier is substituted. Mechanism interpretation remains conditional: learning-rate and supervision differences are not eliminated by this observational/intervention study.
+
+Serving configuration is FLASH_ATTN, BF16, upstream batch invariance, full CUDA graphs, compilation mode0. Mode3 gate outputs are quarantined and are not benchmark results. `graph_gate.sh` repeats all32 cases across15 arm/client cells. `audit_serving.py` checks every full512-request comparison when matching controls become available; missing controls never count as a pass.

@@ -1,0 +1,5 @@
+# Rust/CS diagnosis
+
+Reuses the four fitted fusion-r56 models, final exact target trajectories and live acceptance counters. No new fitting or target decoding. `prepare.py` fixes 32 length-stratified held-out rows/domain; `capture.py` persists all five adapted-target features on up to4096 response tokens. `probe.py` uses pinned SpecForge blocks at eight fixed anchors and fusion scales0,.5,1,2, plus16 training rows at scales0,1. `analyze_saved.py` analyzes all128 saved live requests/domain, with length/repetition strata. `summarize.py` aggregates valid-token CE, top1 and fixed-prefix survival. These offline survival measurements are not live acceptance lengths.
+
+`validation/` contains canonical-loss and causal-prefix checks; CS's full INT4 target has small sequence-shape numerical variation, with exact fixed-shape future-token independence and repeatability. `setup/` pins source identities, tokens, factor hashes and jobs. Dense features persist on node06 under this family. Counterfactual base feature capture is used only by the separate fusion-interpretability study.

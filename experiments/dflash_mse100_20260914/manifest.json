@@ -1,0 +1,162 @@
+{
+  "fits": [
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 4096,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_mse100_n4096_e3_lr0.001",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 8192,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final"
+      },
+      "comparators": [
+        "T1_mse50_n8192_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_mse100_n8192_e3_lr0.001",
+      "eval_workers": {
+        "chat": 3
+      },
+      "eval_worker_nodes": {
+        "chat": {
+          "0": "node08",
+          "1": "node09",
+          "2": "node09"
+        }
+      }
+    },
+    {
+      "id": "lora_math_mse100",
+      "family": "lora",
+      "domain": "math",
+      "comparators": [
+        "lora_math_mse50"
+      ],
+      "recipe": {
+        "examples": 4096,
+        "epochs": 1,
+        "lr": 0.0001,
+        "global_batch": 8,
+        "world_size": 2,
+        "accumulation": 2,
+        "batch_per_gpu": 2,
+        "seed": 42,
+        "response_cap": 4096,
+        "weight_decay": 0,
+        "clip_norm": 1,
+        "warmup_fraction": 0.05,
+        "checkpoint": "final"
+      },
+      "tasks": [
+        "math"
+      ]
+    },
+    {
+      "id": "lora_kicad_mse100",
+      "family": "lora",
+      "domain": "kicad",
+      "comparators": [
+        "lora_kicad_mse50"
+      ],
+      "recipe": {
+        "examples": 4096,
+        "epochs": 1,
+        "lr": 0.0001,
+        "global_batch": 8,
+        "world_size": 2,
+        "accumulation": 2,
+        "batch_per_gpu": 2,
+        "seed": 42,
+        "response_cap": 4096,
+        "weight_decay": 0,
+        "clip_norm": 1,
+        "warmup_fraction": 0.05,
+        "checkpoint": "final"
+      },
+      "tasks": [
+        "kicad"
+      ]
+    },
+    {
+      "id": "lora_nanocoder_mse100",
+      "family": "lora",
+      "domain": "nanocoder",
+      "comparators": [
+        "lora_nanocoder_mse50"
+      ],
+      "recipe": {
+        "examples": 4096,
+        "epochs": 1,
+        "lr": 0.0001,
+        "global_batch": 8,
+        "world_size": 2,
+        "accumulation": 2,
+        "batch_per_gpu": 2,
+        "seed": 42,
+        "response_cap": 4096,
+        "weight_decay": 0,
+        "clip_norm": 1,
+        "warmup_fraction": 0.05,
+        "checkpoint": "final"
+      },
+      "tasks": [
+        "nanocoder"
+      ]
+    }
+  ],
+  "sampling_fraction": 1.0,
+  "segment": "prompt_response",
+  "gpu_cap": 8,
+  "status": "representative validation passed; full extraction released; fit and evaluation stages configured",
+  "new_generation": false
+}

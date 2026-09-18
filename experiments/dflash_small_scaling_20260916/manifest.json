@@ -1,0 +1,174 @@
+{
+  "fits": [
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 16,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_small_mse25_n16_e3",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 128,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_small_mse25_n128_e3",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 512,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_small_mse25_n512_e3",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 1024,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_small_mse25_n1024_e3",
+      "eval_node": "node09"
+    },
+    {
+      "family": "phase2",
+      "pair": "T1",
+      "kind": "fivew",
+      "recipe": {
+        "examples": 2048,
+        "epochs": 3,
+        "global_batch": 8,
+        "batch_per_gpu": 2,
+        "world_size": 2,
+        "accumulation": 2,
+        "lr": 0.001,
+        "warmup_fraction": 0.05,
+        "weight_decay": 0.0,
+        "clip_norm": 1.0,
+        "seed": 42,
+        "response_cap": 4096,
+        "block_size": 16,
+        "gamma": 7.0,
+        "checkpoint": "final",
+        "sampling_fraction": 0.25
+      },
+      "comparators": [
+        "T1_mse50_n4096_e3_lr0.001"
+      ],
+      "tasks": [
+        "math",
+        "gsm",
+        "code",
+        "chat"
+      ],
+      "id": "T1_small_mse25_n2048_e3",
+      "eval_node": "node09"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "question": "Does interface-only adaptation generalize to a second workload and transfer between workloads?",
+  "training": {
+    "target": "fixed subtitle LoRA on originalBF16Qwen3-4B",
+    "questions": 1536,
+    "epochs": 3,
+    "steps": 576,
+    "variants": [
+      "fusion_r56",
+      "draft_r3"
+    ],
+    "loss": "same pinned uniform DFlash CE",
+    "anchors": 8,
+    "block": 16,
+    "lr": 0.0001,
+    "seed": 42,
+    "effective_batch": 8,
+    "checkpoint": "final"
+  },
+  "compression": "raw fusion rank56 update to rank2; no retraining",
+  "eval": {
+    "prompts": 128,
+    "cap": 2048,
+    "temperature": 0,
+    "thinking": false,
+    "workloads": [
+      "GSM8K",
+      "independent OPUS8line EN-ES batches"
+    ],
+    "controls": "own targets plus shared base-target condition to separate target/domain confounding",
+    "quality": "line-count and character-limit diagnostics are not translation fidelity or author score replication"
+  },
+  "limits": [
+    "Different training example counts1536subtitle vs4096math; no equal-data-efficiency claim",
+    "Subtitle eval is independent batch translation rather than coherent training scenes",
+    "One seed first; no universalrank2claim"
+  ],
+  "position_metrics": "inspect pinned runtime counters, validate before using",
+  "max_gpus": 4
+}

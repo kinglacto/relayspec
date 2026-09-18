@@ -1,0 +1,59 @@
+"""Two GPUs per variant; identical global example/anchor budgets and final checkpoints."""
+import os,contextlib
+from training import *
+import torch.distributed as dist
+from torch.nn.parallel import DistributedDataParallel as DDP
+
+def batches(tag,epoch,rank,world):
+ paths=sorted((R/'features'/tag).glob('*.pt'));rng=random.Random(42+epoch);rng.shuffle(paths)
+ for pi,path in enumerate(paths):
+  s=torch.load(path,weights_only=True,mmap=True)
+  indices=list(range(len(s['rows'])));rng.shuffle(indices);indices.sort(key=lambda i:len(s['rows'][i]['full_ids'])//64)
+  for start in range(0,len(indices),2):
+   # Every rank participates even for the one-shard bounded check.
+   if (pi*16+start//2)%world!=rank:continue
+   ii=indices[start:start+2];data=[s['rows'][i] for i in ii];S=max(len(x['full_ids']) for x in data)
+   ids=torch.zeros((len(ii),S),dtype=torch.long);h=torch.zeros((len(ii),S,12800),dtype=torch.bfloat16);mask=torch.zeros((len(ii),S))
+   for j,(i,x) in enumerate(zip(ii,data)):
+    n=len(x['full_ids']);ids[j,:n]=torch.tensor(x['full_ids']);h[j,:n]=s['features'][i];mask[j,len(x['prompt_token_ids']):n]=1
+   yield ids.cuda(),h.cuda(),mask.cuda()
+
+def main(a):
+ rank=int(os.environ['LOCAL_RANK']);world=int(os.environ['WORLD_SIZE']);assert world==2
+ torch.cuda.set_device(rank);dist.init_process_group('nccl');torch.manual_seed(42)
+ raw,cfg=build(a.kind);raw.train();model=DDP(raw,device_ids=[rank],broadcast_buffers=False)
+ parameters=[p for p in raw.parameters() if p.requires_grad]
+ n=sum(p.numel() for p in parameters);opt=torch.optim.AdamW(parameters,lr=1e-4,weight_decay=0,fused=True)
+ count=32 if a.tag.startswith('check') else 4096;total_steps=count//8*a.epochs;step=0;history=[];t0=time.perf_counter();opt.zero_grad(set_to_none=True)
+ for epoch in range(a.epochs):
+  starttime=time.perf_counter();accum=0;loss_sum=0;num=0
+  for ids,h,mask in batches(a.tag,epoch,rank,world):
+   torch.manual_seed(42000+epoch*10000+rank*3000+num)
+   with model.no_sync() if accum==0 else contextlib.nullcontext():
+    with torch.autocast('cuda',dtype=torch.bfloat16):loss,acc,metrics=model(ids,h,mask,collect_detailed_metrics=False)
+    assert torch.isfinite(loss);(loss/2).backward()
+   num+=1;accum+=1;loss_sum+=float(loss.detach())
+   if accum==2:
+    grad=torch.nn.utils.clip_grad_norm_(parameters,1);assert torch.isfinite(grad)
+    step+=1
+    lr=1e-4*min(1,step/max(1,.05*total_steps))*.5*(1+math.cos(math.pi*max(0,(step-.05*total_steps)/(.95*total_steps))))
+    for g in opt.param_groups:g['lr']=lr
+    opt.step();opt.zero_grad(set_to_none=True);accum=0
+    if rank==0 and (step%10==0 or step==1):
+     status={'epoch':epoch+1,'step':step,'total_steps':total_steps,'loss_local':float(loss),'elapsed_seconds':time.perf_counter()-t0}
+     put(R/'modules'/a.tag/a.kind/'progress.json',status);print('TRAIN',a.kind,json.dumps(status),flush=True)
+   if a.max_steps and step>=a.max_steps:break
+  assert accum==0
+  sums=torch.tensor([loss_sum,num],device='cuda');dist.all_reduce(sums)
+  history.append({'epoch':epoch+1,'mean_batch_loss':float(sums[0]/sums[1]),'microbatches':int(sums[1]),'seconds':time.perf_counter()-starttime})
+  if a.max_steps and step>=a.max_steps:break
+ dist.barrier();seconds=time.perf_counter()-t0
+ if rank==0:
+  out=R/'modules'/a.tag/a.kind;out.mkdir(parents=True,exist_ok=True)
+  torch.save({k:p.detach().cpu() for k,p in raw.draft_model.named_parameters() if p.requires_grad},out/'final.pt')
+  export(raw,cfg,a.kind,R/'exports'/a.tag/a.kind)
+  put(out/'summary.json',{'trainable_parameters':n,'optimizer_steps':step,'training_seconds':seconds,'training_gpu_hours':seconds*world/3600,'world_size':world,'history':history,'peak_cuda_bytes_rank0':torch.cuda.max_memory_allocated(),'lr':1e-4,'anchors_per_example':8,'batch_per_gpu':2,'gradient_accumulation':2,'checkpoint':'final','source_sha256':{p.name:sha(p) for p in R.glob('*.py')}})
+  print('TRAIN_DONE',a.kind,seconds,flush=True)
+ dist.barrier();dist.destroy_process_group()
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--kind',required=True,choices=['mapper','lora']);p.add_argument('--tag',default='full');p.add_argument('--epochs',type=int,default=3);p.add_argument('--max-steps',type=int,default=0);main(p.parse_args())

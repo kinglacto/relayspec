@@ -1,0 +1,18 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.803cm}>{\raggedright\arraybackslash}p{0.963cm}>{\raggedright\arraybackslash}p{0.803cm}>{\raggedright\arraybackslash}p{1.284cm}>{\raggedright\arraybackslash}p{1.284cm}>{\raggedright\arraybackslash}p{1.284cm}>{\raggedright\arraybackslash}p{1.124cm}>{\raggedright\arraybackslash}p{0.963cm}>{\raggedright\arraybackslash}p{1.284cm}>{\raggedright\arraybackslash}p{1.284cm}@{}}
+\caption{Optimized vLLM aggregate throughput and acceptance. No native arm exists for T3. All 28 optimized AR measurements are complete.}\\
+\toprule Pair & Task & Clients & AR TPS & Native TPS & Mapped TPS & Map/native & Map/AR & Native tau & Mapped tau\\\midrule\endfirsthead
+\multicolumn{10}{l}{\textit{Continued}}\\\toprule Pair & Task & Clients & AR TPS & Native TPS & Mapped TPS & Map/native & Map/AR & Native tau & Mapped tau\\\midrule\endhead
+\bottomrule\endfoot
+T2 & math & 16 & 959.420 & 4482.419 & 3710.758 & 0.828 & 3.868 & 8.109 & 7.534\\
+T2 & gsm & 16 & 1021.542 & 3160.992 & 3078.871 & 0.974 & 3.014 & 6.366 & 6.012\\
+T2 & code & 16 & 825.292 & 2840.151 & 2002.791 & 0.705 & 2.427 & 6.163 & 4.537\\
+T2 & chat & 16 & 941.994 & 1888.688 & 1431.215 & 0.758 & 1.519 & 3.393 & 2.788\\
+T3 & math & 16 & 1126.927 & --- & 2856.085 & --- & 2.534 & --- & 4.713\\
+T3 & gsm & 16 & 727.302 & --- & 2241.589 & --- & 3.082 & --- & 3.853\\
+T3 & code & 16 & 1213.665 & --- & 2077.617 & --- & 1.712 & --- & 3.529\\
+T3 & chat & 16 & 1072.819 & --- & 1899.952 & --- & 1.771 & --- & 2.989\\
+T4 & math & 16 & 558.218 & 1894.999 & 1046.944 & 0.552 & 1.876 & 5.091 & 4.681\\
+T4 & gsm & 16 & 394.436 & 1354.501 & 853.135 & 0.630 & 2.163 & 4.211 & 3.439\\
+T4 & code & 16 & 585.584 & 1296.828 & 636.973 & 0.491 & 1.088 & 4.387 & 2.987\\
+T4 & chat & 16 & 520.087 & 1440.038 & 524.399 & 0.364 & 1.008 & 3.986 & 2.043\\\end{longtable}\endgroup

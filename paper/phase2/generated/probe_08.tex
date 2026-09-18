@@ -1,0 +1,19 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.244cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}>{\raggedright\arraybackslash}p{1.122cm}@{}}
+\caption{Intervention: move the token-trained maps toward MSE}\\
+\toprule Task & Compared with & Variant & Mean TPS & Pooled TPS & \ensuremath{\times} native & \ensuremath{\times} cold parent & Total seconds & Latency reduction / parent & $\tau$ \\\midrule\endfirsthead
+\multicolumn{10}{l}{\textit{Continued}}\\\toprule Task & Compared with & Variant & Mean TPS & Pooled TPS & \ensuremath{\times} native & \ensuremath{\times} cold parent & Total seconds & Latency reduction / parent & $\tau$ \\\midrule\endhead
+\bottomrule\endfoot
+code & AUF & MSE & 126.18 & 124.01 & 0.8322\ensuremath{\times} & 2.1618\ensuremath{\times} & 569.96 & +50.08\% & 4.6912 \\
+code & AUF & AUF halfway to MSE & 81.64 & 85.41 & 0.5384\ensuremath{\times} & 1.3986\ensuremath{\times} & 827.50 & +27.53\% & 3.2512 \\
+code & AUF & AUF & 58.37 & 61.90 & 0.3850\ensuremath{\times} & 1.0000\ensuremath{\times} & 1141.85 & +0.00\% & 2.3456 \\
+code & Decay CE & MSE & 126.18 & 124.01 & 0.8322\ensuremath{\times} & 2.0498\ensuremath{\times} & 569.96 & +47.75\% & 4.6912 \\
+code & Decay CE & Decay CE halfway to MSE & 84.68 & 88.03 & 0.5585\ensuremath{\times} & 1.3756\ensuremath{\times} & 802.88 & +26.39\% & 3.3368 \\
+code & Decay CE & Decay CE & 61.56 & 64.80 & 0.4060\ensuremath{\times} & 1.0000\ensuremath{\times} & 1090.76 & +0.00\% & 2.4489 \\
+math & AUF & MSE & 219.48 & 216.72 & 0.9986\ensuremath{\times} & 1.1300\ensuremath{\times} & 406.20 & +13.83\% & 7.9776 \\
+math & AUF & AUF halfway to MSE & 206.81 & 201.87 & 0.9410\ensuremath{\times} & 1.0648\ensuremath{\times} & 436.09 & +7.48\% & 7.5624 \\
+math & AUF & AUF & 194.22 & 186.76 & 0.8837\ensuremath{\times} & 1.0000\ensuremath{\times} & 471.37 & +0.00\% & 6.8923 \\
+math & Decay CE & MSE & 219.48 & 216.72 & 0.9986\ensuremath{\times} & 1.1273\ensuremath{\times} & 406.20 & +13.39\% & 7.9776 \\
+math & Decay CE & Decay CE halfway to MSE & 208.80 & 203.73 & 0.9500\ensuremath{\times} & 1.0725\ensuremath{\times} & 432.11 & +7.86\% & 7.5748 \\
+math & Decay CE & Decay CE & 194.69 & 187.71 & 0.8858\ensuremath{\times} & 1.0000\ensuremath{\times} & 468.98 & +0.00\% & 6.9474 \\
+\end{longtable}\endgroup
