@@ -45,3 +45,7 @@ These commands do not launch experiments. Adding `--remote` to the second comman
 refreshes read-only metadata from accessible project roots. Experiment launch
 rules remain in [research_operating_policy.md](research_operating_policy.md) and
 [usage_guide.md](usage_guide.md); these maintenance commands grant no GPU authorization.
+
+## Recreate the software environment
+
+See [ENVIRONMENT.md](ENVIRONMENT.md) for the complete installed package list, separate EAGLE overrides, wheel provenance and installation instructions.
