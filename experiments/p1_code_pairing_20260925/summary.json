@@ -1,0 +1,239 @@
+{
+ "T1": {
+  "lcb_indomain": {
+   "native_tps": 151.38600551883655,
+   "ratio": 0.9635456589977087,
+   "ratio_sd": 0.0029758930361982474,
+   "fits": [
+    {
+     "checkpoint_sha": "9f89d0bd3f507ec79f41ea7ac8b02161d0eadaa16f0793b74fd668085ad3a356",
+     "request_tps": 145.35518551888808,
+     "ratio": 0.9601626320789732,
+     "acceptance": 5.327016007248566,
+     "timing_sd": 0.44470201093165557,
+     "outputs_equal_native": 128
+    },
+    {
+     "checkpoint_sha": "fca1354cb14d58b3b5d2f119b6f965b05d5e70da04a9bccd8d00094aa86d9646",
+     "request_tps": 146.0444051361303,
+     "ratio": 0.9647153621340409,
+     "acceptance": 5.331847037484885,
+     "timing_sd": 0.07295111721146276,
+     "outputs_equal_native": 128
+    },
+    {
+     "checkpoint_sha": "cf92f141c0bde2cb83badaa7e7ee4019cff9bc5c776d8b2aae2b67ce8348e6ce",
+     "request_tps": 146.20239469701602,
+     "ratio": 0.9657589827801121,
+     "acceptance": 5.328625377643505,
+     "timing_sd": 0.3954568713137131,
+     "outputs_equal_native": 128
+    }
+   ],
+   "numina_ratio": 0.8385775834654255,
+   "numina_sd": 0.0037716659220020025
+  },
+  "codealpaca": {
+   "native_tps": 160.90286955437847,
+   "native_pass_tps": [
+    161.2719623997392,
+    160.9796906121445,
+    160.4569556512517
+   ],
+   "native_acceptance": 5.274691750349562,
+   "numina_ratio": 0.7770472652016068,
+   "numina_sd": 0.0024631262358861474,
+   "numina_fits": [
+    {
+     "fit": "original",
+     "request_tps": 125.45377850106755,
+     "ratio": 0.7796863961998477,
+     "acceptance": 3.977760736196319,
+     "timing_sd": 0.22940922481550383,
+     "outputs_equal_native": 128
+    },
+    {
+     "fit": "subset43",
+     "request_tps": 124.6690595682202,
+     "ratio": 0.77480942330918,
+     "acceptance": 3.9754742287794596,
+     "timing_sd": 0.8389532548145506,
+     "outputs_equal_native": 128
+    },
+    {
+     "fit": "subset44",
+     "request_tps": 124.96456618167429,
+     "ratio": 0.7766459760957928,
+     "acceptance": 4.002314814814815,
+     "timing_sd": 0.600158229821764,
+     "outputs_equal_native": 128
+    }
+   ],
+   "indomain_ratio": 0.9362112276242298,
+   "indomain_sd": 0.001207491575318309,
+   "indomain_per_fit": [
+    0.9372219594402005,
+    0.9348740854232407,
+    0.9365376380092484
+   ]
+  }
+ },
+ "T2": {
+  "lcb_indomain": {
+   "native_tps": 179.22460624611298,
+   "ratio": 0.8815614447825512,
+   "ratio_sd": 0.01116043269043243,
+   "fits": [
+    {
+     "checkpoint_sha": "617380f7ee489eb59c2673e2f9dcd28daa41b8e185a32abfdd44565781c41a20",
+     "request_tps": 158.52096764733878,
+     "ratio": 0.8844821644057972,
+     "acceptance": 5.500317965023847,
+     "timing_sd": 2.559167030777083,
+     "outputs_equal_native": 128
+    },
+    {
+     "checkpoint_sha": "8f3fcefc83daad90356e701bec6a5e1c9f785d2d8b63a5a374738eac60665c6b",
+     "request_tps": 159.68394522352222,
+     "ratio": 0.8909711036231412,
+     "acceptance": 5.494639879298023,
+     "timing_sd": 1.8148874236463242,
+     "outputs_equal_native": 128
+    },
+    {
+     "checkpoint_sha": "b315bae2949076871298a25c801b17c9a7c238228b5148f1733aef50945d842b",
+     "request_tps": 155.78759559786062,
+     "ratio": 0.8692310663187149,
+     "acceptance": 5.502504970178927,
+     "timing_sd": 3.6963040136758667,
+     "outputs_equal_native": 128
+    }
+   ],
+   "numina_ratio": 0.7574470674462135,
+   "numina_sd": 0.024831740264028953
+  },
+  "codealpaca": {
+   "native_tps": 171.2622399469223,
+   "native_pass_tps": [
+    172.80762510666813,
+    169.96411323683012,
+    171.01498149726865
+   ],
+   "native_acceptance": 5.410204357829206,
+   "numina_ratio": 0.7257729981408796,
+   "numina_sd": 0.004773041289437875,
+   "numina_fits": [
+    {
+     "fit": "original",
+     "request_tps": 124.25487133149582,
+     "ratio": 0.7255240347785067,
+     "acceptance": 3.8397848429545673,
+     "timing_sd": 1.9046248183543186,
+     "outputs_equal_native": 128
+    },
+    {
+     "fit": "subset43",
+     "request_tps": 125.13543567800174,
+     "ratio": 0.7306656488714838,
+     "acceptance": 3.847545717035611,
+     "timing_sd": 1.589898722687346,
+     "outputs_equal_native": 128
+    },
+    {
+     "fit": "subset44",
+     "request_tps": 123.50222105430399,
+     "ratio": 0.7211293107726482,
+     "acceptance": 3.8586872586872585,
+     "timing_sd": 2.8803084835040296,
+     "outputs_equal_native": 128
+    }
+   ],
+   "indomain_ratio": 0.9054681765987059,
+   "indomain_sd": 0.010759772286335447,
+   "indomain_per_fit": [
+    0.9156178479230328,
+    0.8941876315766147,
+    0.9065990502964703
+   ]
+  }
+ },
+ "T4": {
+  "lcb_indomain": {
+   "native_tps": 122.36750922247012,
+   "ratio": 0.9497199877313792,
+   "ratio_sd": 0.00041450435112824443,
+   "fits": [
+    {
+     "checkpoint_sha": "96f594b2aaad4c28b27944a48c20e08cf9a814dbcb1f9b3f5b08c50852b0bbe3",
+     "request_tps": 116.22822922891135,
+     "ratio": 0.949829165988847,
+     "acceptance": 4.486018290538164,
+     "timing_sd": 0.2872514149329924,
+     "outputs_equal_native": 128
+    },
+    {
+     "checkpoint_sha": "ec6687c2a3c95d4a46ea6e7e9d3a414b5cdd06b1f5fb16b46002f8d51043f6c3",
+     "request_tps": 116.15880477874589,
+     "ratio": 0.949261822168526,
+     "acceptance": 4.483652663033925,
+     "timing_sd": 0.38252725900756873,
+     "outputs_equal_native": 128
+    },
+    {
+     "checkpoint_sha": "0e40f56ce92259be5ef14ecf5fc90f331c7f13894325639715f9d4f1a8108e73",
+     "request_tps": 116.25757406479403,
+     "ratio": 0.9500689750367646,
+     "acceptance": 4.486412804502682,
+     "timing_sd": 0.205360767645413,
+     "outputs_equal_native": 128
+    }
+   ],
+   "numina_ratio": 0.652914275455666,
+   "numina_sd": 0.005231148429499956
+  },
+  "codealpaca": {
+   "native_tps": 149.90941787284783,
+   "native_pass_tps": [
+    149.95908172800557,
+    149.66623474679315,
+    150.10293714374478
+   ],
+   "native_acceptance": 4.993000109373291,
+   "numina_ratio": 0.5117119384918429,
+   "numina_sd": 0.002197965814754129,
+   "numina_fits": [
+    {
+     "fit": "original",
+     "request_tps": 76.32998259204362,
+     "ratio": 0.5091740310591174,
+     "acceptance": 2.3664403089523613,
+     "timing_sd": 0.058950120787282956,
+     "outputs_equal_native": 128
+    },
+    {
+     "fit": "subset43",
+     "request_tps": 76.90336163346772,
+     "ratio": 0.5129988677475664,
+     "acceptance": 2.380383773073313,
+     "timing_sd": 0.16241998696338972,
+     "outputs_equal_native": 128
+    },
+    {
+     "fit": "subset44",
+     "request_tps": 76.89797222818468,
+     "ratio": 0.5129629166688449,
+     "acceptance": 2.3852343382621872,
+     "timing_sd": 0.07813277598457533,
+     "outputs_equal_native": 128
+    }
+   ],
+   "indomain_ratio": 0.7606979882113235,
+   "indomain_sd": 0.0024880279965070907,
+   "indomain_per_fit": [
+    0.7609320945323654,
+    0.763060688866051,
+    0.7581011812355541
+   ]
+  }
+ }
+}

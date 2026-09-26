@@ -1,0 +1,15 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.938cm}>{\raggedright\arraybackslash}p{1.938cm}>{\raggedright\arraybackslash}p{1.723cm}>{\raggedright\arraybackslash}p{2.153cm}>{\raggedright\arraybackslash}p{1.292cm}>{\raggedright\arraybackslash}p{1.292cm}>{\raggedright\arraybackslash}p{1.292cm}>{\raggedright\arraybackslash}p{1.292cm}@{}}
+\caption{Qwen3-4B LoRA results underlying Table 1 and Figure 1; 128 requests per row. Fit time excludes generation and feature capture.}\label{tab:audit-main4b}\\\toprule
+Domain & Method & Mean TPS & Pooled TPS & Length & vs ref & vs AR & Fit s\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Domain & Method & Mean TPS & Pooled TPS & Length & vs ref & vs AR & Fit s\\\midrule\endhead\bottomrule\endfoot
+math & ar & 38.812 & 38.788 & -- & 0.3053 & 1.0000 & 0.00\\
+math & native & 127.130 & 125.843 & 4.472 & 1.0000 & 3.2755 & 0.00\\
+math & maps\_\allowbreak{}full & 174.902 & 164.305 & 5.992 & 1.3758 & 4.5064 & 159.76\\
+kicad & ar & 38.421 & 38.318 & -- & 0.2352 & 1.0000 & 0.00\\
+kicad & native & 163.340 & 164.363 & 5.991 & 1.0000 & 4.2513 & 0.00\\
+kicad & maps\_\allowbreak{}full & 309.562 & 308.114 & 11.259 & 1.8952 & 8.0571 & 319.25\\
+nanocoder & ar & 39.007 & 38.974 & -- & 0.2597 & 1.0000 & 0.00\\
+nanocoder & native & 150.205 & 145.586 & 5.111 & 1.0000 & 3.8507 & 0.00\\
+nanocoder & maps\_\allowbreak{}full & 162.320 & 153.270 & 5.549 & 1.0807 & 4.1613 & 165.37\\
+\end{longtable}\endgroup

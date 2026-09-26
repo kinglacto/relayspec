@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "problems": [],
+  "export": {
+    "export_path_node08": "/scratch/node08/yashas.kotre/spec_decode/experiments/mixed_fit_t1_20260925/fits/T1_subsetmixed_20260925_fivew/export/overrides.safetensors",
+    "export_path_repo_relative": "experiments/mixed_fit_t1_20260925/fits/T1_subsetmixed_20260925_fivew/export/overrides.safetensors",
+    "overrides_sha256": "c7978a33f79dc4f59c0a10646a09d8943881ec40c6439b7853aadb20c1c147d8",
+    "contract": "23f654064967fd06076b7c0c1040c8a2855081e765f83ea46e2ed5e36a523599",
+    "final_loss": 0.308405339717865,
+    "training_gpu_hours": 0.3577506027000749
+  },
+  "smoke_comparisons": {
+    "math": {
+      "mapped_part": "/tmp/yashas.kotre/spec_decode/experiments/mixed_fit_t1_20260925/preflight_eval/f77d01d07e1c2800e125f5d5df3624337b742c56805dbdc8b0c8505d3fca8810/part0.json",
+      "rows": [
+        {
+          "id": "e945e7324b1664ecd87a5e0ca3736e70fca620e69b3294b99b4b46fd41498c96",
+          "cap": 1,
+          "mapped_tokens": 1,
+          "identical_to_ar": true,
+          "mean_acceptance": null,
+          "mapped_text": "We",
+          "ar_text": "We"
+        },
+        {
+          "id": "1e3e42bf1a13d53c8bc8422bd69c748e06efa6e4d910b031439040a6a364cccc",
+          "cap": 16,
+          "mapped_tokens": 16,
+          "identical_to_ar": true,
+          "mean_acceptance": 7.5,
+          "mapped_text": "We are given that two sides of an **isosceles triangle** are **",
+          "ar_text": "We are given that two sides of an **isosceles triangle** are **"
+        },
+        {
+          "id": "7f0a764d95a686b38f445eee592af60a0997b772c89f8434898f255b1cb51939",
+          "cap": 32,
+          "mapped_tokens": 32,
+          "identical_to_ar": true,
+          "mean_acceptance": 7.75,
+          "mapped_text": "We are given an **acute triangle** $ ABC $ with:\n\n- $ \\angle BAC = 43^\\circ $\n- $ \\angle ABC =",
+          "ar_text": "We are given an **acute triangle** $ ABC $ with:\n\n- $ \\angle BAC = 43^\\circ $\n- $ \\angle ABC ="
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 64,
+          "mapped_tokens": 64,
+          "identical_to_ar": false,
+          "mean_acceptance": 6.3,
+          "mapped_text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn",
+          "ar_text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. The diagonals are drawn, and the hexagon"
+        }
+      ]
+    },
+    "chat": {
+      "mapped_part": "/tmp/yashas.kotre/spec_decode/experiments/mixed_fit_t1_20260925/preflight_eval/f24f63cb2af4f8184a02d3f331bce9a3f3ffa2681959a487bc68439ba7dfe121/part0.json",
+      "rows": [
+        {
+          "id": "47d72eed5e83de66cd599650c1ccfbdb8999b78271e75d0138b2f7b1f531fb43",
+          "cap": 1,
+          "mapped_tokens": 1,
+          "identical_to_ar": true,
+          "mean_acceptance": null,
+          "mapped_text": "As",
+          "ar_text": "As"
+        },
+        {
+          "id": "dd802319fffa9b0ecdc73308e1bf60113c351538fa0c727908d2204ce598c1a4",
+          "cap": 16,
+          "mapped_tokens": 16,
+          "identical_to_ar": true,
+          "mean_acceptance": 7.5,
+          "mapped_text": "Creating a **heat map** of the number of times a module is imported in",
+          "ar_text": "Creating a **heat map** of the number of times a module is imported in"
+        },
+        {
+          "id": "3f1a59d5b83a41c498276ba132dd6198455a4cfd75dcbb36332cb97a10150e84",
+          "cap": 32,
+          "mapped_tokens": 32,
+          "identical_to_ar": false,
+          "mean_acceptance": 2.8181818181818183,
+          "mapped_text": "Your code is almost correct, but there are a few things to note and improve for better functionality and compatibility with the latest versions of the `transformers` library",
+          "ar_text": "Your code is almost correct, but there are a few things to note and fix to ensure it runs properly. Here's a breakdown and the corrected version:\n\n---\n\n"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 64,
+          "mapped_tokens": 64,
+          "identical_to_ar": true,
+          "mean_acceptance": 4.846153846153846,
+          "mapped_text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 – 1:30 p.m.  \n  (413",
+          "ar_text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 – 1:30 p.m.  \n  (413"
+        }
+      ]
+    }
+  },
+  "mapped_vs_ar_disagreements_for_manual_review": [
+    "math/bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+    "chat/3f1a59d5b83a41c498276ba132dd6198455a4cfd75dcbb36332cb97a10150e84"
+  ],
+  "slurm_job": "37834"
+}

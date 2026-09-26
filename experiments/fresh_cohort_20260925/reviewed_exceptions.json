@@ -1,0 +1,4 @@
+{
+ "math_native": "Native DFlash vs AR diverge on 2/8 bounded prompts (tokens 49 and 239): BF16 near-ties between the 16-token verification forward and the 1-token AR forward; all three mapped fits reproduce native exactly on 8/8. Same effect as in the Table 1 and DGX Spark runs; AR is used only as the xAR denominator.",
+ "chat_native": "Native DFlash vs AR diverge on 6/8 bounded prompts (first differing token 9-128): BF16 near-ties between verification and AR forwards; all three mapped fits reproduce native exactly on 8/8. Prompts identical; AR is used only as the xAR denominator."
+}

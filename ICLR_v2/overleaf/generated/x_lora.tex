@@ -1,0 +1,36 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.617cm}>{\raggedright\arraybackslash}p{1.406cm}>{\raggedright\arraybackslash}p{2.009cm}>{\raggedright\arraybackslash}p{1.406cm}>{\raggedright\arraybackslash}p{1.406cm}>{\raggedright\arraybackslash}p{1.808cm}>{\raggedright\arraybackslash}p{1.406cm}@{}}
+\caption{Every LoRA-target checkpoint behind Table~\ref{tab:main}. Each ratio uses the shared three-pass unadapted reference for its target and temperature. 128 prompts, 2,048-token cap.}\label{tab:x-lora}\\\toprule
+Target & T & Checkpoint & Passes & TPS & $\times$unadapted & $\tau$\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Target & T & Checkpoint & Passes & TPS & $\times$unadapted & $\tau$\\\midrule\endhead\bottomrule\endfoot
+Qwen3-4B + GSM8K & 0 & original & 1 & 174.90 & 1.372 & 5.992\\
+Qwen3-4B + GSM8K & 0 & subset 43 & 3 & 181.65 & 1.425 & 6.006\\
+Qwen3-4B + GSM8K & 0 & subset 44 & 3 & 184.60 & 1.448 & 5.957\\
+Qwen3-4B + GSM8K & 1 & original & 1 & 147.66 & 1.232 & 5.110\\
+Qwen3-4B + GSM8K & 1 & subset 43 & 3 & 160.70 & 1.341 & 5.249\\
+Qwen3-4B + GSM8K & 1 & subset 44 & 3 & 159.36 & 1.330 & 5.207\\
+Qwen3-4B + KiCad & 0 & original & 1 & 306.89 & 2.116 & 10.058\\
+Qwen3-4B + KiCad & 0 & subset 43 & 3 & 299.33 & 2.064 & 10.071\\
+Qwen3-4B + KiCad & 0 & subset 44 & 3 & 302.56 & 2.086 & 10.084\\
+Qwen3-4B + KiCad & 1 & original & 1 & 184.89 & 1.661 & 6.478\\
+Qwen3-4B + KiCad & 1 & subset 43 & 3 & 194.85 & 1.750 & 6.562\\
+Qwen3-4B + KiCad & 1 & subset 44 & 3 & 193.39 & 1.737 & 6.505\\
+Qwen3-4B + NanoCoder & 0 & original & 1 & 162.32 & 1.059 & 5.549\\
+Qwen3-4B + NanoCoder & 0 & subset 43 & 3 & 169.53 & 1.106 & 5.522\\
+Qwen3-4B + NanoCoder & 0 & subset 44 & 3 & 171.87 & 1.121 & 5.505\\
+Qwen3-4B + NanoCoder & 1 & original & 1 & 107.87 & 1.005 & 3.622\\
+Qwen3-4B + NanoCoder & 1 & subset 43 & 3 & 116.13 & 1.082 & 3.574\\
+Qwen3-4B + NanoCoder & 1 & subset 44 & 3 & 117.28 & 1.093 & 3.588\\
+Qwen3-8B + GSM8K & 0 & original & 1 & 173.88 & 1.349 & 6.350\\
+Qwen3-8B + GSM8K & 0 & subset 43 & 3 & 174.97 & 1.358 & 6.297\\
+Qwen3-8B + GSM8K & 0 & subset 44 & 3 & 177.22 & 1.375 & 6.374\\
+Qwen3-8B + GSM8K & 1 & original & 1 & 127.19 & 1.221 & 4.306\\
+Qwen3-8B + GSM8K & 1 & subset 43 & 3 & 134.85 & 1.294 & 4.844\\
+Qwen3-8B + GSM8K & 1 & subset 44 & 3 & 134.78 & 1.294 & 4.710\\
+Qwen3-8B + CodeAlpaca & 0 & original & 1 & 162.13 & 1.050 & 5.631\\
+Qwen3-8B + CodeAlpaca & 0 & subset 43 & 3 & 160.53 & 1.040 & 5.634\\
+Qwen3-8B + CodeAlpaca & 0 & subset 44 & 3 & 162.91 & 1.055 & 5.639\\
+Qwen3-8B + CodeAlpaca & 1 & original & 1 & 125.10 & 1.015 & 4.241\\
+Qwen3-8B + CodeAlpaca & 1 & subset 43 & 3 & 131.46 & 1.067 & 4.566\\
+Qwen3-8B + CodeAlpaca & 1 & subset 44 & 3 & 126.57 & 1.027 & 4.291\\
+\end{longtable}\endgroup

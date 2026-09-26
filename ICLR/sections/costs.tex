@@ -1,0 +1,48 @@
+\section{Cost accounting and output length}\label{app:costs}
+\subsection{What the recorded timers include}
+Training a small number of parameters does not by itself establish cheap adaptation: a cold adaptation also includes response generation, feature extraction, export, and validation. Table~\ref{tab:cost-ledger} separates recorded stages from unmeasured ones rather than treating missing costs as zero.
+
+\begin{table}[ht]\centering\small
+\caption{Adaptation cost ledger.}
+\label{tab:cost-ledger}
+\begin{tabularx}{\linewidth}{@{}p{.23\linewidth}XX@{}}\toprule
+Stage&Available evidence&Boundary\\\midrule
+Response generation&Saved target-generated responses&Full generation GPU time not separately recorded for every fit\\
+Feature extraction&One-GPU paired-cache timers&Cache-path specific, not the minimal preprocessing cost\\
+Map fitting&Two-GPU wall-clock measurements&Excludes feature capture and setup\\
+Selection and validation&Architecture, loss, and probe runs&No complete all-trials accounting\\
+Energy or monetary cost&Not measured&GPU-hours are not energy or price\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The Qwen3-4B-to-8B maps train 52.4M parameters while the inherited 537.4M-parameter draft body stays frozen. Map fitting alone takes 0.09--0.83 GPU-hours across the selected configurations (two L40S GPUs); feature capture adds a further 0.18--1.12 GPU-hours per cohort. An inherited pretrained drafter is a shared existing asset, not free training, and its own training cost is not included here.
+
+\subsection{Break-even in serving GPU time}
+Let $C_{\mathrm{adapt}}$ be total incremental adaptation GPU-seconds, and $\overline{\Delta c}$ the mean per-request serving GPU-seconds saved relative to the unadapted drafter. The number of requests needed to break even is $N_{\mathrm{break\text{-}even}}=\lceil C_{\mathrm{adapt}}/\overline{\Delta c}\rceil$ for $\overline{\Delta c}>0$. Table~\ref{tab:breakeven} gives two floors against the unadapted drafter: fit-only (excluding generation and feature capture) and fit-plus-capture, using the same recorded per-cohort feature-capture times underlying the 0.18--1.12 GPU-hour range above (642.8, 4{,}048.8, and 688.4 seconds on one L40S for GSM8K, KiCad, and NanoCoder); both still exclude response generation.
+\begin{table}[ht]\centering\small
+\caption{Break-even request counts against unadapted DFlash, one GPU per request.}
+\label{tab:breakeven}
+\begin{tabular}{lrrrr}\toprule
+Task&Fit GPU-s&Fit+capture GPU-s&Saved s/request&Requests (fit / fit+capture)\\\midrule
+GSM8K&319.6&962.4&0.29&1{,}102 / 3{,}317\\
+KiCad&638.6&4{,}687.4&13.56&48 / 346\\
+NanoCoder&330.8&1{,}019.2&0.16&2{,}078 / 6{,}403\\\bottomrule
+\end{tabular}
+\end{table}
+Including feature capture pushes break-even from the low thousands to the high thousands for GSM8K and NanoCoder; KiCad's much longer captured responses similarly move it from 48 to 346 requests. Both remain small next to typical serving volumes, but the fit-only floor alone understates the cost by roughly 3--7$\times$ on these workloads. Per output token the savings are 1.90, 2.69, and 0.73 milliseconds, so KiCad's much smaller break-even count mainly reflects its far longer requests rather than a proportionally larger per-token benefit. For many targets, the draft transformer is shared while target-specific interfaces are stored separately: one dense Qwen3-4B five-map bank is 62.5 MiB at two bytes per value.
+
+\subsection{Output length and the KiCad result}\label{app:lengths}
+KiCad responses are much longer than the other LoRA workloads (mean 5,040 vs.\ 153--218 tokens). GSM8K and NanoCoder complete far below their 2,048-token cap, so this difference reflects the workloads themselves rather than the evaluation caps. To test whether the extra length inflates KiCad's gain by amortizing fixed prefill and decoding cost, we evaluated KiCad under the same 2,048-token cap used for the other workloads.
+
+\begin{table}[ht]\centering\small
+\caption{KiCad under matched and extended response caps, same fit and evaluation protocol. Throughput is in tokens/s; $\tau$ is emitted tokens per verification step. GSM8K and NanoCoder finish below either cap; separate timing passes are reported in Appendix~\ref{app:audit-caps}.}
+\label{tab:kicad-cap}
+\begin{tabular}{lrrrrr}\toprule
+Response cap&Unadapted&RelaySpec&$\times$ref&Unadapted $\tau$&RelaySpec $\tau$\\\midrule
+2,048&142.65&306.89&2.151&4.816&10.058\\
+8,192&163.34&309.56&1.895&5.991&11.259\\\bottomrule
+\end{tabular}
+\end{table}
+
+The shorter cap raises the measured gain to 2.151$\times$ rather than lowering it, so this control does not support longer outputs being necessary for KiCad's advantage. Acceptance length rises for both drafters over the longer window, by $+24.4\%$ for the unadapted drafter and $+11.9\%$ for the maps. This is consistent with the lower throughput ratio, but does not independently establish a position-specific predictability mechanism. Throughput ratios also track acceptance-length ratios closely under both caps (2.151 vs.\ 2.088 at 2,048; 1.895 vs.\ 1.879 at 8,192), as expected when the gain comes from accepting more tokens per verification step rather than from amortizing a fixed per-request cost. We report the 8,192-token cap throughout because it allows longer responses and yields the smaller of the two gains; 22 of 128 native/mapped responses still reach this cap. The maps are fit on responses capped at 4,096 tokens (Appendix~\ref{app:training}), so the reported evaluation extends past the fitting window and the gain holds regardless. KiCad's advantage rests on fewer verification steps (46.8\% reduction vs.\ 7.9--25.3\% on GSM8K/NanoCoder) and higher acceptance length.
+

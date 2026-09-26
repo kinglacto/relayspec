@@ -1,0 +1,85 @@
+{
+ "job_id": "37780",
+ "host": "node08",
+ "versions": {
+  "transformers": "5.16.1",
+  "tokenizers": "0.23.1",
+  "torch": "2.13.0+cu129"
+ },
+ "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+ "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+ "files": {
+  "cohort": {
+   "path": "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json",
+   "sha256": "9b030379f666d78dd98b7a02e72bf070a8b85a40d0c8e501fa403683251b21c4",
+   "rows": 480,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "shard0": {
+   "path": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+   "sha256": "b809fee765c70996c1efbed07e6cb3e7519f89d15e6e9466c008f6c3fc15cba7",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "shard1": {
+   "path": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+   "sha256": "4d0420167bc0530cd2db94cdc085abb9632b06a74645253d7bade6b29ce2685f",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "shard2": {
+   "path": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+   "sha256": "da65c8b1ff28aa7c7bb312c3a7f210b883a910df819aed98a81a1d9377582a2b",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "shard3": {
+   "path": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json",
+   "sha256": "4f9b5c1d6485ff78b94d66ddaf63821a5e50414bb4115327c99d24599f66086b",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "historical_chat_confirmation": {
+   "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json",
+   "sha256": "403f21f1c8d811887fd5a86cd3e8e9cf6f8cac7be1e8f7e975fa29569c1672bb",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "historical_math_confirmation": {
+   "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/math_confirmation.json",
+   "sha256": "5200dc46580c75ac1730e25b97c8b27c38507345f33b63b9dbdb04bf1be84c10",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "historical_gsm_confirmation": {
+   "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+   "sha256": "1169e676cade2269cf5b95c5ad691c0fedae86b9727ab6654f10e69d585c6390",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "historical_code_confirmation": {
+   "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json",
+   "sha256": "33c32784926b0dbb9fde8e76970659c286048a5fb2034614a45bccab67353c68",
+   "rows": 128,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  },
+  "historical_warmup": {
+   "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json",
+   "sha256": "0ac2272b43dd89238c02a4fffc2e4837098d3cc60a14b0e517fe7fcfb9327401",
+   "rows": 16,
+   "builder_mismatch": [],
+   "fallback_mismatch": []
+  }
+ },
+ "total_mismatches": 0,
+ "passed": true
+}

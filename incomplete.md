@@ -209,3 +209,39 @@ File completeness is the worker flag, not proof of a full 128-prompt interventio
 - KiCad task/cancellation inventory: `experiments/dflash_ready_20260913/setup/probe_tasks.json` and `cancelled_kicad_probes.json`.
 - Preserve raw prompt IDs and complete records; resume only missing IDs with the same checkpoint, timing contract and method order. Do not overwrite existing results.
 - A100 and DGX Spark are deferred, not partially measured studies; no results are invented for them.
+
+
+---
+
+# Incomplete work (paused 2026-09-25 ~14:00 IST so Spec-Bench could take priority)
+
+## Fresh T1 confirmation cohort — `experiments/fresh_cohort_20260925/`
+
+Two running jobs were allowed to finish; the 11 queued jobs below were cancelled (`scancel`) before starting.
+Nothing was deleted; releases for every pass already exist in the package, so the cancelled jobs can be
+resubmitted unchanged from `/home/yashas.kotre/spec_decode/fresh_cohort_jobs/` (same `.sbatch` files).
+
+**Chat: complete** — AR p0; native p0/p1/p2 (p2 was running at pause time); mapped original/subset43/subset44 × p0/p1/p2.
+
+**Math: incomplete**
+
+| State at pause | Jobs |
+|---|---|
+| done | `fc-math_ar-p0` (37688), `fc-math_mapped_original-p0` (37695) |
+| cancelled, still to run (11) | `fc-math_mapped_original-p1` (37682), `-p2` (37696); `fc-math_mapped_subset43-p0` (37683), `-p1` (37697), `-p2` (37684); `fc-math_mapped_subset44-p0` (37698), `-p1` (37685), `-p2` (37699); `fc-math_native-p0` (37686), `-p1` (37700), `-p2` (37687) |
+
+To resume (≤2 GPUs, node08), on the Turing master:
+```
+cd /home/yashas.kotre/spec_decode/fresh_cohort_jobs
+for t in math_native-p0 math_native-p1 math_native-p2 math_mapped_original-p1 math_mapped_original-p2 \
+         math_mapped_subset43-p0 math_mapped_subset43-p1 math_mapped_subset43-p2 \
+         math_mapped_subset44-p0 math_mapped_subset44-p1 math_mapped_subset44-p2; do ls *${t}*.sbatch; done
+```
+then chain them in two dependency lanes (check exact file names first). Aggregate with
+`experiments/fresh_cohort_20260925/aggregate.py` after fetching `node08 .../fresh_cohort_20260925/evaluations`.
+Chat-only results can be aggregated and reported as soon as `fc-chat_native-p2` finishes.
+
+**Resumed 2026-09-25 ~19:20 IST** (4 dependency lanes on node08, same `.sbatch` files, releases already on node08):
+`math_native_p0` 37923, `math_native_p1` 37926, `math_native_p2` 37929, `math_mapped_original_p1` 37924, `math_mapped_original_p2` 37927,
+`math_mapped_subset43_p0` 37928, `_p1` 37930, `_p2` 37932, `math_mapped_subset44_p0` 37931, `_p1` 37933, `_p2` 37925.
+**Completed 2026-09-25 ~20:20 IST**: all 11 resumed math jobs finished (26/26 fresh-cohort runs). Aggregated in `experiments/fresh_cohort_20260925/summary.json`.

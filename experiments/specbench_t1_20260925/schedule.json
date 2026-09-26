@@ -1,0 +1,150 @@
+{
+ "node": "node08",
+ "default_lanes": 2,
+ "ar_passes": 1,
+ "submit_arms": [
+  "mapped_mixed"
+ ],
+ "tokcheck_cpu_job": false,
+ "preflight_jobs": 1,
+ "full_jobs": 3,
+ "full_evaluator_runs": 12,
+ "shard_tokens_assumed": 41400,
+ "tps_assumed": {
+  "native": 88.0,
+  "chat_fits": 85.0,
+  "math_fits": 72.0,
+  "mixed": 85.0,
+  "ar": 36.0
+ },
+ "est_minutes_per_pass_job": {
+  "native": 39.9,
+  "chat_fits": 41.0,
+  "math_fits": 46.8,
+  "mixed": 41.0,
+  "ar": 85.2
+ },
+ "estimated_gpu_hours_preflight": 0.1,
+ "estimated_gpu_hours_full": 2.05,
+ "estimated_gpu_hours_total": 2.15,
+ "slurm_upper_bound_gpu_hours": 9.0,
+ "by_lanes": {
+  "1": {
+   "preflight_lane_minutes": [
+    6.0
+   ],
+   "full_lane_minutes": [
+    123.0
+   ],
+   "wall_hours_preflight": 0.1,
+   "wall_hours_full": 2.05,
+   "full": [
+    [
+     "mapped_mixed_p0",
+     "mapped_mixed_p1",
+     "mapped_mixed_p2"
+    ]
+   ],
+   "preflight": [
+    [
+     "mapped_mixed_pf"
+    ]
+   ]
+  },
+  "2": {
+   "preflight_lane_minutes": [
+    6.0,
+    0.0
+   ],
+   "full_lane_minutes": [
+    82.0,
+    41.0
+   ],
+   "wall_hours_preflight": 0.1,
+   "wall_hours_full": 1.37,
+   "full": [
+    [
+     "mapped_mixed_p0",
+     "mapped_mixed_p2"
+    ],
+    [
+     "mapped_mixed_p1"
+    ]
+   ],
+   "preflight": [
+    [
+     "mapped_mixed_pf"
+    ],
+    []
+   ]
+  },
+  "3": {
+   "preflight_lane_minutes": [
+    6.0,
+    0.0,
+    0.0
+   ],
+   "full_lane_minutes": [
+    41.0,
+    41.0,
+    41.0
+   ],
+   "wall_hours_preflight": 0.1,
+   "wall_hours_full": 0.68,
+   "full": [
+    [
+     "mapped_mixed_p0"
+    ],
+    [
+     "mapped_mixed_p1"
+    ],
+    [
+     "mapped_mixed_p2"
+    ]
+   ],
+   "preflight": [
+    [
+     "mapped_mixed_pf"
+    ],
+    [],
+    []
+   ]
+  },
+  "4": {
+   "preflight_lane_minutes": [
+    6.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "full_lane_minutes": [
+    41.0,
+    41.0,
+    41.0,
+    0.0
+   ],
+   "wall_hours_preflight": 0.1,
+   "wall_hours_full": 0.68,
+   "full": [
+    [
+     "mapped_mixed_p0"
+    ],
+    [
+     "mapped_mixed_p1"
+    ],
+    [
+     "mapped_mixed_p2"
+    ],
+    []
+   ],
+   "preflight": [
+    [
+     "mapped_mixed_pf"
+    ],
+    [],
+    [],
+    []
+   ]
+  }
+ }
+}

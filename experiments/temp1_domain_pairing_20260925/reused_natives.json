@@ -1,0 +1,386 @@
+{
+ "all_reusable": true,
+ "local_hashes": {
+  "evaluate": "ddc05c57591967afa4ae5e38a8746997a2e0c4305cdf4bf59464b717630c5c0f",
+  "common": "65187d9d9a3777ed43e17f92b115c3e461e0a79e1781f205b3a58ccdf42aca20",
+  "upstream": "f55b7fe0a4c0b3073e0f9cdce547cce29f4b8e2168c4d2818760007c43b7651e",
+  "bridge": "1d636fa9b0d992c3c10e57e56d2c683cb4266e439263b9c311d47653e911b366"
+ },
+ "references": {
+  "T1/lcb": {
+   "pair": "T1",
+   "cohort": "lcb",
+   "eval": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json",
+   "eval_sha256": "33c32784926b0dbb9fde8e76970659c286048a5fb2034614a45bccab67353c68",
+   "passes": {
+    "0": {
+     "key": "f5b41949891c42a9bc27a7a7da2fe6a96a2c22b56388353ea7aea0dd68edf5c9",
+     "file": "experiments/paper_expansion_20260919/evaluations/f5b41949891c42a9bc27a7a7da2fe6a96a2c22b56388353ea7aea0dd68edf5c9/part0.json",
+     "job_id": "36101",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 116.69673660177135,
+     "acceptance": 4.162467029575173,
+     "request_seconds": 718.1208187364973
+    },
+    "1": {
+     "key": "0eaf733fda6b47fe93a976e0fd7dadaa0728000d2575bce84c9067831d6482fa",
+     "file": "experiments/paper_expansion_20260919/evaluations/0eaf733fda6b47fe93a976e0fd7dadaa0728000d2575bce84c9067831d6482fa/part0.json",
+     "job_id": "36105",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 118.81600972191974,
+     "acceptance": 4.162467029575173,
+     "request_seconds": 706.8919611079618
+    },
+    "2": {
+     "key": "b89d641248c6006131e94b3d4f270b9885d717ef44679bdc55c96988cfe83e11",
+     "file": "experiments/paper_expansion_20260919/evaluations/b89d641248c6006131e94b3d4f270b9885d717ef44679bdc55c96988cfe83e11/part0.json",
+     "job_id": "36105",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 118.89954480603733,
+     "acceptance": 4.162467029575173,
+     "request_seconds": 706.2102563134395
+    }
+   },
+   "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0"
+   },
+   "artifact_sha256": {
+    "model_staging/dflash_qwen3_4b/target/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "model_staging/dflash_qwen3_4b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_4b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "model_staging/dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "model_staging/dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+    "model_staging/dflash_qwen3_4b/target/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+    "model_staging/dflash_qwen3_4b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_4b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_4b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model_staging/dflash_qwen3_8b/draft/config.json": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+    "model_staging/dflash_qwen3_8b/draft/download_manifest.json": "3aa8c100936afd264ad3e8d22cb13cc3b6fa4b70bf76aa6a3b2daff4de30fda2",
+    "model_staging/dflash_qwen3_8b/draft/model.safetensors": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080",
+    "model_staging/dflash_qwen3_8b/target/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "model_staging/dflash_qwen3_8b/target/download_manifest.json": "054a901cdc9e14af0690cd1d2a4eb49e547d1bc8968df3c7609872cc54568e0d",
+    "model_staging/dflash_qwen3_8b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_8b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_8b/target/model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+    "model_staging/dflash_qwen3_8b/target/model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+    "model_staging/dflash_qwen3_8b/target/model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+    "model_staging/dflash_qwen3_8b/target/model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+    "model_staging/dflash_qwen3_8b/target/model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+    "model_staging/dflash_qwen3_8b/target/model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "model_staging/dflash_qwen3_8b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_8b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_8b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "code_differences_vs_current_expansion_dir": [
+    "monitor_e2.py",
+    "test_timing.py",
+    "timing_matrix.py"
+   ],
+   "reusable": true,
+   "problems": []
+  },
+  "T1/chat": {
+   "pair": "T1",
+   "cohort": "chat",
+   "eval": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json",
+   "eval_sha256": "403f21f1c8d811887fd5a86cd3e8e9cf6f8cac7be1e8f7e975fa29569c1672bb",
+   "passes": {
+    "0": {
+     "key": "b4bde2f9cd807ec79bf3d7fba1ec47eb58ef23b0fe7af640479d27184027a9c3",
+     "file": "experiments/paper_expansion_20260919/evaluations/b4bde2f9cd807ec79bf3d7fba1ec47eb58ef23b0fe7af640479d27184027a9c3/part0.json",
+     "job_id": "36101",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 70.15519693597977,
+     "acceptance": 2.6451910212576184,
+     "request_seconds": 1315.1599440807477
+    },
+    "1": {
+     "key": "f176ec168411f0368d071d916ab7e8b11d9a29a1d93d03360a93f5d3b17bb417",
+     "file": "experiments/paper_expansion_20260919/evaluations/f176ec168411f0368d071d916ab7e8b11d9a29a1d93d03360a93f5d3b17bb417/part0.json",
+     "job_id": "36105",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 71.8657644432819,
+     "acceptance": 2.6451910212576184,
+     "request_seconds": 1290.5131606860086
+    },
+    "2": {
+     "key": "1aac0e2d1587ec5849e58e3714a1b2bb9ec249dcba14d9b687d1f6cf24ca6d97",
+     "file": "experiments/paper_expansion_20260919/evaluations/1aac0e2d1587ec5849e58e3714a1b2bb9ec249dcba14d9b687d1f6cf24ca6d97/part0.json",
+     "job_id": "36199",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 71.86711317657898,
+     "acceptance": 2.6451910212576184,
+     "request_seconds": 1289.789272387512
+    }
+   },
+   "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0"
+   },
+   "artifact_sha256": {
+    "model_staging/dflash_qwen3_4b/target/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "model_staging/dflash_qwen3_4b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_4b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "model_staging/dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "model_staging/dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+    "model_staging/dflash_qwen3_4b/target/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+    "model_staging/dflash_qwen3_4b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_4b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_4b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model_staging/dflash_qwen3_8b/draft/config.json": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+    "model_staging/dflash_qwen3_8b/draft/download_manifest.json": "3aa8c100936afd264ad3e8d22cb13cc3b6fa4b70bf76aa6a3b2daff4de30fda2",
+    "model_staging/dflash_qwen3_8b/draft/model.safetensors": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080",
+    "model_staging/dflash_qwen3_8b/target/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "model_staging/dflash_qwen3_8b/target/download_manifest.json": "054a901cdc9e14af0690cd1d2a4eb49e547d1bc8968df3c7609872cc54568e0d",
+    "model_staging/dflash_qwen3_8b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_8b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_8b/target/model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+    "model_staging/dflash_qwen3_8b/target/model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+    "model_staging/dflash_qwen3_8b/target/model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+    "model_staging/dflash_qwen3_8b/target/model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+    "model_staging/dflash_qwen3_8b/target/model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+    "model_staging/dflash_qwen3_8b/target/model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "model_staging/dflash_qwen3_8b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_8b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_8b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "code_differences_vs_current_expansion_dir": [
+    "monitor_e2.py",
+    "test_timing.py",
+    "timing_matrix.py"
+   ],
+   "reusable": true,
+   "problems": []
+  },
+  "T2/lcb": {
+   "pair": "T2",
+   "cohort": "lcb",
+   "eval": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json",
+   "eval_sha256": "33c32784926b0dbb9fde8e76970659c286048a5fb2034614a45bccab67353c68",
+   "passes": {
+    "0": {
+     "key": "774af65ff3236c96ad7990517761416759cc78f94f7b85678fab1f648a19d01b",
+     "file": "experiments/paper_expansion_20260919/evaluations/774af65ff3236c96ad7990517761416759cc78f94f7b85678fab1f648a19d01b/part0.json",
+     "job_id": "36127",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 147.37673943959055,
+     "acceptance": 4.410477593099095,
+     "request_seconds": 491.6157737127505
+    },
+    "1": {
+     "key": "96374407dba093c2262f1c9bcfccb2404e460378bff7871cc5dc748e1f85a131",
+     "file": "experiments/paper_expansion_20260919/evaluations/96374407dba093c2262f1c9bcfccb2404e460378bff7871cc5dc748e1f85a131/part0.json",
+     "job_id": "36199",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 149.8168038493012,
+     "acceptance": 4.410477593099095,
+     "request_seconds": 484.99411982065067
+    },
+    "2": {
+     "key": "bef5d8834ffb5a2198ff059f9b22d14b0ce9f863456ad08be15a3e15c64e718f",
+     "file": "experiments/paper_expansion_20260919/evaluations/bef5d8834ffb5a2198ff059f9b22d14b0ce9f863456ad08be15a3e15c64e718f/part0.json",
+     "job_id": "36199",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 141.52058373609398,
+     "acceptance": 4.410477593099095,
+     "request_seconds": 513.0884004263207
+    }
+   },
+   "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0"
+   },
+   "artifact_sha256": {
+    "model_staging/dflash_qwen3_4b/draft/config.json": "2de97cdf48f429628074d229d024753f1ea02b575732983d6ed2bc882bbd63c8",
+    "model_staging/dflash_qwen3_4b/draft/model.safetensors": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4",
+    "model_staging/dflash_qwen3_4b/target/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "model_staging/dflash_qwen3_4b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_4b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "model_staging/dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "model_staging/dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+    "model_staging/dflash_qwen3_4b/target/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+    "model_staging/dflash_qwen3_4b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_4b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_4b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model_staging/dflash_qwen3_8b/target/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "model_staging/dflash_qwen3_8b/target/download_manifest.json": "054a901cdc9e14af0690cd1d2a4eb49e547d1bc8968df3c7609872cc54568e0d",
+    "model_staging/dflash_qwen3_8b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_8b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_8b/target/model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+    "model_staging/dflash_qwen3_8b/target/model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+    "model_staging/dflash_qwen3_8b/target/model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+    "model_staging/dflash_qwen3_8b/target/model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+    "model_staging/dflash_qwen3_8b/target/model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+    "model_staging/dflash_qwen3_8b/target/model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "model_staging/dflash_qwen3_8b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_8b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_8b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "code_differences_vs_current_expansion_dir": [
+    "monitor_e2.py",
+    "test_timing.py",
+    "timing_matrix.py"
+   ],
+   "reusable": true,
+   "problems": []
+  },
+  "T2/chat": {
+   "pair": "T2",
+   "cohort": "chat",
+   "eval": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json",
+   "eval_sha256": "403f21f1c8d811887fd5a86cd3e8e9cf6f8cac7be1e8f7e975fa29569c1672bb",
+   "passes": {
+    "0": {
+     "key": "5d2005dedbbed329e866f2d5384804ba02d9e34cc125630c65bd4ea745eeb5e9",
+     "file": "experiments/paper_expansion_20260919/evaluations/5d2005dedbbed329e866f2d5384804ba02d9e34cc125630c65bd4ea745eeb5e9/part0.json",
+     "job_id": "36127",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 79.26849947755144,
+     "acceptance": 2.77022933794894,
+     "request_seconds": 1160.2674831203185
+    },
+    "1": {
+     "key": "27431e98e531ee576ce9fb56902e056095f85935663ee68e67ab2cf606fc40db",
+     "file": "experiments/paper_expansion_20260919/evaluations/27431e98e531ee576ce9fb56902e056095f85935663ee68e67ab2cf606fc40db/part0.json",
+     "job_id": "36199",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 73.89304503578921,
+     "acceptance": 2.77022933794894,
+     "request_seconds": 1246.181206476409
+    },
+    "2": {
+     "key": "fec9cbce1e5a283173eb294964362b37055f748c7903330485b7e397c6573932",
+     "file": "experiments/paper_expansion_20260919/evaluations/fec9cbce1e5a283173eb294964362b37055f748c7903330485b7e397c6573932/part0.json",
+     "job_id": "36199",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 79.50335845312262,
+     "acceptance": 2.77022933794894,
+     "request_seconds": 1157.9619848737493
+    }
+   },
+   "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0"
+   },
+   "artifact_sha256": {
+    "model_staging/dflash_qwen3_4b/draft/config.json": "2de97cdf48f429628074d229d024753f1ea02b575732983d6ed2bc882bbd63c8",
+    "model_staging/dflash_qwen3_4b/draft/model.safetensors": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4",
+    "model_staging/dflash_qwen3_4b/target/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "model_staging/dflash_qwen3_4b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_4b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "model_staging/dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "model_staging/dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+    "model_staging/dflash_qwen3_4b/target/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+    "model_staging/dflash_qwen3_4b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_4b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_4b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model_staging/dflash_qwen3_8b/target/config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+    "model_staging/dflash_qwen3_8b/target/download_manifest.json": "054a901cdc9e14af0690cd1d2a4eb49e547d1bc8968df3c7609872cc54568e0d",
+    "model_staging/dflash_qwen3_8b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_8b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_8b/target/model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+    "model_staging/dflash_qwen3_8b/target/model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+    "model_staging/dflash_qwen3_8b/target/model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+    "model_staging/dflash_qwen3_8b/target/model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+    "model_staging/dflash_qwen3_8b/target/model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+    "model_staging/dflash_qwen3_8b/target/model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+    "model_staging/dflash_qwen3_8b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_8b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_8b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+   },
+   "code_differences_vs_current_expansion_dir": [
+    "monitor_e2.py",
+    "test_timing.py",
+    "timing_matrix.py"
+   ],
+   "reusable": true,
+   "problems": []
+  },
+  "T4/lcb": {
+   "pair": "T4",
+   "cohort": "lcb",
+   "eval": "experiments/dflash_phase2_20260913/data/workloads/llama/code_confirmation.json",
+   "eval_sha256": "1877f44dafc4f00fd4afd3bc8e509d3496eb4a5b7e18fe002aa9d0c5828af616",
+   "passes": {
+    "0": {
+     "key": "00a2532c4c9d4183adbc39581c89d38af8b2483d1d438e0b9500226d59702101",
+     "file": "experiments/paper_expansion_20260919/evaluations/00a2532c4c9d4183adbc39581c89d38af8b2483d1d438e0b9500226d59702101/part0.json",
+     "job_id": "36102",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 93.49972818579444,
+     "acceptance": 3.0319859735582617,
+     "request_seconds": 754.3851890224032
+    },
+    "1": {
+     "key": "91d5b00fbf80fc73b78033c7f92819231950016f3ebf07b8f37dd4266e97792b",
+     "file": "experiments/paper_expansion_20260919/evaluations/91d5b00fbf80fc73b78033c7f92819231950016f3ebf07b8f37dd4266e97792b/part0.json",
+     "job_id": "36102",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 93.49651640136858,
+     "acceptance": 3.0319859735582617,
+     "request_seconds": 754.281334890984
+    },
+    "2": {
+     "key": "7891a067568f544beb44b93481ed1956aa2f41f2e1cd294d6d6a4921f085c59f",
+     "file": "experiments/paper_expansion_20260919/evaluations/7891a067568f544beb44b93481ed1956aa2f41f2e1cd294d6d6a4921f085c59f/part0.json",
+     "job_id": "36102",
+     "gpu": "NVIDIA L40S",
+     "mean_request_tps": 93.60094502958981,
+     "acceptance": 3.0319859735582617,
+     "request_seconds": 753.4967023632489
+    }
+   },
+   "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0"
+   },
+   "artifact_sha256": {
+    "model_staging/dflash_qwen3_4b/target/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+    "model_staging/dflash_qwen3_4b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+    "model_staging/dflash_qwen3_4b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model_staging/dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+    "model_staging/dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+    "model_staging/dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+    "model_staging/dflash_qwen3_4b/target/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+    "model_staging/dflash_qwen3_4b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "model_staging/dflash_qwen3_4b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "model_staging/dflash_qwen3_4b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "model_staging/phase2_llama/llama8-draft/config.json": "a995f9265c9627628e3205eec41273451c968c18b50af1735a2ec73d3e5b3fa2",
+    "model_staging/phase2_llama/llama8-draft/model.safetensors": "738b12235328a8f3323b69e7d56bb7847c70908481fb86a209d12ca9d6cc1f3c",
+    "model_staging/phase2_llama/llama8-source/chat_template.jinja": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+    "model_staging/phase2_llama/llama8-source/config.json": "ad98082c6bc4ea7078915219241814762be259de16d6ca5f170ba02820b3928b",
+    "model_staging/phase2_llama/llama8-source/generation_config.json": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c",
+    "model_staging/phase2_llama/llama8-source/model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+    "model_staging/phase2_llama/llama8-source/model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+    "model_staging/phase2_llama/llama8-source/model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+    "model_staging/phase2_llama/llama8-source/model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+    "model_staging/phase2_llama/llama8-source/model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+    "model_staging/phase2_llama/llama8-source/special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+    "model_staging/phase2_llama/llama8-source/tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+    "model_staging/phase2_llama/llama8-source/tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465"
+   },
+   "code_differences_vs_current_expansion_dir": [
+    "monitor_e2.py",
+    "test_timing.py",
+    "timing_matrix.py"
+   ],
+   "reusable": true,
+   "problems": []
+  }
+ }
+}

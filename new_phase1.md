@@ -1,6 +1,6 @@
-## EAGLE LoRA AUF rerun — launched 16 September
+## EAGLE LoRA AUF rerun — completed 16 September
 
-The previously completed EAGLE LoRA extension used MSE. It is **not** the requested AUF comparison. A separate AUF rerun is now launched for Math, KiCad and NanoCoder; no new performance results are available yet.
+The previously completed EAGLE LoRA extension used MSE. It is **not** the requested AUF comparison. The separate AUF rerun is complete for all three domains (384 requests). Full metrics and recipe are in [eagle_auf_results.md](eagle_auf_results.md) and [phase1_recent_results.md](phase1_recent_results.md).
 
 Three identity-initialized linear maps, frozen original EAGLE fusion/body/head and active LoRA target; 4,096 saved domain examples, one epoch, LR 1e-4, 32 response anchors, first-error-inclusive recurrent AUF through eight draft predictions. Reduced-vocabulary unsupported labels terminate the path without a CE term. Global batch eight; equal-example loss averaging. Saved dense features are reused. The exact recipe and upstream deviations are in `experiments/phase1_eagle_auf_20260916/README.md`.
 
@@ -10,7 +10,7 @@ Three identity-initialized linear maps, frozen original EAGLE fusion/body/head a
 | KiCad | 34673 | 34679–34682 | 128 / 8,192 |
 | NanoCoder | 34674 | 34677–34678 | 128 / 2,048 |
 
-All evaluations use the matched existing Transformers EAGLE settings and saved native/AR controls. Small training/export/live-verifier checks passed; receipts are saved in the experiment directory. Old MSE measurements remain labeled MSE pending the separate AUF results.
+All evaluations use the matched existing Transformers EAGLE settings and saved native/AR controls. Small training/export/live-verifier checks passed; receipts are saved in the experiment directory. Old MSE measurements remain labeled MSE as a separate comparison.
 
 # Phase 1 — new MLP and EAGLE mapper results
 

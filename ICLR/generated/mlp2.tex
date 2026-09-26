@@ -1,0 +1,22 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.853cm}>{\raggedright\arraybackslash}p{1.585cm}>{\raggedright\arraybackslash}p{0.975cm}>{\raggedright\arraybackslash}p{1.219cm}>{\raggedright\arraybackslash}p{1.950cm}>{\raggedright\arraybackslash}p{2.072cm}>{\raggedright\arraybackslash}p{2.072cm}>{\raggedright\arraybackslash}p{2.194cm}@{}}
+\caption{Phase 2 nonlinear/EAGLE comparison, separate saved timing pass. Same data/loss/schedule for linear and MLP; the old AUF cross-transfer comparator uses 8k rather than 16k.}\label{tab:audit-mlp2}\\\toprule
+Dataset & Method & Mean TPS & Pooled TPS & vs family native & Acceptance length & Total latency (s) & Latency saving vs native\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Dataset & Method & Mean TPS & Pooled TPS & vs family native & Acceptance length & Total latency (s) & Latency saving vs native\\\midrule\endhead\bottomrule\endfoot
+Math & 5W MSE25 & 220.26 & 217.27 & 1.0022$\times$ & 7.984 & 405.17 & 0.57\%\\
+Math & DFlash native & 219.79 & 216.03 & 1.0000$\times$ & 8.211 & 407.50 & 0.00\%\\
+Math & MLP MSE25 & 215.71 & 213.26 & 0.9815$\times$ & 7.980 & 412.80 & -1.30\%\\
+Math & 5W AUF (8k) & 194.22 & 186.76 & 0.8837$\times$ & 6.892 & 471.37 & -15.67\%\\
+GSM8K & DFlash native & 177.94 & 173.86 & 1.0000$\times$ & 6.479 & 207.70 & 0.00\%\\
+GSM8K & 5W MSE25 & 176.87 & 173.75 & 0.9940$\times$ & 6.242 & 207.84 & -0.07\%\\
+GSM8K & MLP MSE25 & 174.56 & 171.57 & 0.9810$\times$ & 6.257 & 210.48 & -1.34\%\\
+GSM8K & 5W AUF (8k) & 162.05 & 157.39 & 0.9107$\times$ & 5.677 & 229.43 & -10.46\%\\
+Code & DFlash native & 151.63 & 144.52 & 1.0000$\times$ & 5.644 & 489.07 & 0.00\%\\
+Code & MLP MSE25 & 128.41 & 125.63 & 0.8469$\times$ & 4.782 & 562.58 & -15.03\%\\
+Code & 5W MSE25 & 127.61 & 125.46 & 0.8416$\times$ & 4.739 & 563.34 & -15.19\%\\
+Code & 5W AUF (8k) & 58.37 & 61.90 & 0.3850$\times$ & 2.346 & 1141.85 & -133.47\%\\
+Chat & DFlash native & 89.50 & 87.64 & 1.0000$\times$ & 3.324 & 1036.24 & 0.00\%\\
+Chat & 5W MSE25 & 80.93 & 78.42 & 0.9043$\times$ & 2.887 & 1158.06 & -11.76\%\\
+Chat & MLP MSE25 & 80.78 & 78.37 & 0.9025$\times$ & 2.902 & 1158.80 & -11.83\%\\
+Chat & 5W AUF (8k) & 49.93 & 47.84 & 0.5578$\times$ & 1.767 & 1898.26 & -83.19\%\\
+\end{longtable}\endgroup

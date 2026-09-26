@@ -1,0 +1,10 @@
+\begin{table}[t]\centering\caption{Placement ablation on LoRA-fine-tuned Qwen3-4B targets: throughput gain over the unadapted drafter, averaged over fits on two fresh training subsets (brackets: both values); HM is the harmonic mean of mean throughput ratios. All objects share data, AUF objective, learning rate and 512 updates. Best is bold, second underlined. Per-subset values: Appendix~\ref{app:expansion-placement}; original single-fit grid: Appendix~\ref{app:audit-ablation}.}
+\label{tab:placement-main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Trained object &Params &GSM8K (\%) &KiCad (\%) &NanoCoder (\%) &HM\\\midrule
+\input{generated/placement_rows}
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,664 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyperFirstAtBeginDocument{\AtBeginDocument}
+\HyperFirstAtBeginDocument{\ifx\hyper@anchor\@undefined
+\global\let\oldcontentsline\contentsline
+\gdef\contentsline#1#2#3#4{\oldcontentsline{#1}{#2}{#3}}
+\global\let\oldnewlabel\newlabel
+\gdef\newlabel#1#2{\newlabelxx{#1}#2}
+\gdef\newlabelxx#1#2#3#4#5#6{\oldnewlabel{#1}{{#2}{#3}}}
+\AtEndDocument{\ifx\hyper@anchor\@undefined
+\let\contentsline\oldcontentsline
+\let\newlabel\oldnewlabel
+\fi}
+\fi}
+\global\let\hyper@last\relax 
+\gdef\HyperFirstAtBeginDocument#1{#1}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{vaswani2017attention}
+\citation{cai2024medusa}
+\citation{leviathan2023speculative,chen2023sampling}
+\citation{xia2024survey}
+\citation{li2024eagle,li2024eagle2}
+\citation{li2025eagle3}
+\citation{chen2026dflash}
+\citation{hu2022lora}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:introduction}{{1}{1}{Introduction}{section.1}{}}
+\citation{chen2026dflash,li2025eagle3}
+\citation{zhou2024distillspec}
+\citation{liu2024online}
+\citation{an2026pard}
+\citation{huo2026repspec}
+\citation{xiao2025tokentiming,hf2024uag}
+\citation{chen2025stitching,huang2025cross}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces RelaySpec overview. (a) A feature-conditioned drafter trained for one target fails when the target is fine-tuned or replaced. (b) RelaySpec trains only the linear maps $W_i$ in front of the frozen fusion blocks $F_i$ and merges them into the fusion projection for inference. For Qwen3-8B with the Qwen3-4B drafter, $d_t=4096$ and $d_r=d_d=2560$. Shapes and training loop: Appendices\nobreakspace  {}\ref  {app:models} and\nobreakspace  {}\ref  {app:audit-recipes}.}}{2}{figure.1}\protected@file@percent }
+\newlabel{fig:relayspec-overview}{{1}{2}{RelaySpec overview. (a) A feature-conditioned drafter trained for one target fails when the target is fine-tuned or replaced. (b) RelaySpec trains only the linear maps $W_i$ in front of the frozen fusion blocks $F_i$ and merges them into the fusion projection for inference. For Qwen3-8B with the Qwen3-4B drafter, $d_t=4096$ and $d_r=d_d=2560$. Shapes and training loop: Appendices~\ref {app:models} and~\ref {app:audit-recipes}}{figure.1}{}}
+\citation{berdoz2026steering}
+\citation{lin2026eda}
+\citation{an2026pard2}
+\citation{bie2026osprey}
+\citation{ramakrishnan2025omnidraft}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Single-request speedups on 128 prompts per workload. Left: Qwen3-4B LoRA targets. Right: fits on 16,384 same-domain trajectories. RelaySpec bars average three fits (error bars: SD). Full values: Table\nobreakspace  {}\ref  {tab:main} and Appendix\nobreakspace  {}\ref  {app:expansion}.}}{3}{figure.2}\protected@file@percent }
+\newlabel{fig:headline}{{2}{3}{Single-request speedups on 128 prompts per workload. Left: Qwen3-4B LoRA targets. Right: fits on 16,384 same-domain trajectories. RelaySpec bars average three fits (error bars: SD). Full values: Table~\ref {tab:main} and Appendix~\ref {app:expansion}}{figure.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Methods that adapt a drafter to a new target; ``Shown to support'' columns report what each paper demonstrates.}}{3}{table.1}\protected@file@percent }
+\newlabel{tab:related}{{1}{3}{Methods that adapt a drafter to a new target; ``Shown to support'' columns report what each paper demonstrates}{table.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{3}{section.2}\protected@file@percent }
+\newlabel{sec:related-work}{{2}{3}{Related work}{section.2}{}}
+\citation{chen2026dflash}
+\citation{chen2026dflash,zhang2019rmsnorm}
+\citation{yang2026specauf}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{4}{section.3}\protected@file@percent }
+\newlabel{sec:method}{{3}{4}{Method}{section.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}DFlash and the feature maps}{4}{subsection.3.1}\protected@file@percent }
+\newlabel{sec:method-inputs}{{3.1}{4}{DFlash and the feature maps}{subsection.3.1}{}}
+\newlabel{eq:context}{{1}{4}{DFlash and the feature maps}{equation.3.1}{}}
+\newlabel{eq:merge}{{2}{4}{DFlash and the feature maps}{equation.3.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Training the maps}{4}{subsection.3.2}\protected@file@percent }
+\newlabel{sec:training}{{3.2}{4}{Training the maps}{subsection.3.2}{}}
+\citation{glorot2010initialization}
+\citation{li2025eagle3}
+\citation{chen2026dflash,yang2025qwen3,grattafiori2024llama3}
+\citation{hu2022lora,chaudhary2023codealpaca}
+\citation{li2024numinamath}
+\newlabel{eq:auf}{{3}{5}{Training the maps}{equation.3.3}{}}
+\newlabel{eq:norm-error}{{4}{5}{Training the maps}{equation.3.4}{}}
+\newlabel{eq:mse}{{5}{5}{Training the maps}{equation.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Extension to EAGLE-3}{5}{subsection.3.3}\protected@file@percent }
+\newlabel{sec:method-eagle}{{3.3}{5}{Extension to EAGLE-3}{subsection.3.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Experiments}{5}{section.4}\protected@file@percent }
+\newlabel{sec:experiments}{{4}{5}{Experiments}{section.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Experimental setup}{5}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:setup}{{4.1}{5}{Experimental setup}{subsection.4.1}{}}
+\citation{wolf2020transformers}
+\citation{hendrycks2021math,cobbe2021gsm8k,jain2024livecodebench,cui2024ultrafeedback}
+\citation{chen2026dflash}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces LoRA-fine-tuned targets, single-request setting. Speedup is relative to the unadapted DFlash drafter; AR is measured at temperature 0 only. Each RelaySpec cell averages three fits (SD at most 0.06). Per-fit values: Appendix\nobreakspace  {}\ref  {app:expansion-repeats}.}}{6}{table.2}\protected@file@percent }
+\newlabel{tab:main}{{2}{6}{LoRA-fine-tuned targets, single-request setting. Speedup is relative to the unadapted DFlash drafter; AR is measured at temperature 0 only. Each RelaySpec cell averages three fits (SD at most 0.06). Per-fit values: Appendix~\ref {app:expansion-repeats}}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Cross-model transfer with same-domain fitting data, single-request setting. Same dataset: fits on training prompts of the evaluated dataset; cross dataset: NuminaMath fits on MATH and GSM8K, CodeAlpaca fits on LiveCodeBench. Each cell averages three fits (SD at most 0.05); --: not yet measured. Per-fit values: Appendix\nobreakspace  {}\ref  {app:expansion-domain}.}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:same-domain}{{3}{6}{Cross-model transfer with same-domain fitting data, single-request setting. Same dataset: fits on training prompts of the evaluated dataset; cross dataset: NuminaMath fits on MATH and GSM8K, CodeAlpaca fits on LiveCodeBench. Each cell averages three fits (SD at most 0.05); --: not yet measured. Per-fit values: Appendix~\ref {app:expansion-domain}}{table.3}{}}
+\citation{xia2024survey}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Cross-model transfer with cross-domain fitting data (NuminaMath fits evaluated on code and chat), single-request setting. Each cell averages three fits (SD at most 0.04); --: not yet measured. Per-fit values: Appendix\nobreakspace  {}\ref  {app:expansion-repeats}.}}{7}{table.4}\protected@file@percent }
+\newlabel{tab:cross-domain}{{4}{7}{Cross-model transfer with cross-domain fitting data (NuminaMath fits evaluated on code and chat), single-request setting. Each cell averages three fits (SD at most 0.04); --: not yet measured. Per-fit values: Appendix~\ref {app:expansion-repeats}}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Main results}{7}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:main-results}{{4.2}{7}{Main results}{subsection.4.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Is the Code/Chat gap a fitting-domain effect?}{7}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:domain}{{4.3}{7}{Is the Code/Chat gap a fitting-domain effect?}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}How much target-specific supervision is needed?}{7}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:scaling}{{4.4}{7}{How much target-specific supervision is needed?}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}What does adaptation cost?}{7}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:cost}{{4.5}{7}{What does adaptation cost?}{subsection.4.5}{}}
+\citation{berdoz2026steering}
+\citation{kwon2023vllm}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Supervision scaling (single fits, single-request setting). Left and middle: LoRA-fine-tuned Qwen3-4B targets, varying training examples and anchors; in the middle, dashed lines train LoRA on the drafter instead of maps. Right: Qwen3-8B $\leftarrow $ Qwen3-4B with NuminaMath fits and 25\% of positions supervised. Values: Appendices\nobreakspace  {}\ref  {app:scaling} and\nobreakspace  {}\ref  {app:audit-scaling}.}}{8}{figure.3}\protected@file@percent }
+\newlabel{fig:scaling-main}{{3}{8}{Supervision scaling (single fits, single-request setting). Left and middle: LoRA-fine-tuned Qwen3-4B targets, varying training examples and anchors; in the middle, dashed lines train LoRA on the drafter instead of maps. Right: Qwen3-8B $\leftarrow $ Qwen3-4B with NuminaMath fits and 25\% of positions supervised. Values: Appendices~\ref {app:scaling} and~\ref {app:audit-scaling}}{figure.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Adaptation cost in L40S GPU-hours. RelaySpec rows are measured end to end; the native row prices DFlash's training recipe at our measured rates and is a lower bound (Appendix\nobreakspace  {}\ref  {app:costs}).}}{8}{table.5}\protected@file@percent }
+\newlabel{tab:cost-main}{{5}{8}{Adaptation cost in L40S GPU-hours. RelaySpec rows are measured end to end; the native row prices DFlash's training recipe at our measured rates and is a lower bound (Appendix~\ref {app:costs})}{table.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Comparison with SD$^2$}{8}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:sd2}{{4.6}{8}{Comparison with SD\texorpdfstring {$^2$}{2}}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Architecture and objective ablations}{8}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:ablations}{{4.7}{8}{Architecture and objective ablations}{subsection.4.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}Generalization to a second drafter family}{8}{subsection.4.8}\protected@file@percent }
+\newlabel{sec:eagle}{{4.8}{8}{Generalization to a second drafter family}{subsection.4.8}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces RelaySpec versus SD$^2$ on LoRA-fine-tuned Qwen3-4B targets (single-request setting, fresh prompts): speedup over the unadapted DFlash drafter, mean $\pm $ SD over three seeds. Protocol and costs: Appendix\nobreakspace  {}\ref  {app:sd2}.}}{9}{table.6}\protected@file@percent }
+\newlabel{tab:sd2-main}{{6}{9}{RelaySpec versus SD$^2$ on LoRA-fine-tuned Qwen3-4B targets (single-request setting, fresh prompts): speedup over the unadapted DFlash drafter, mean $\pm $ SD over three seeds. Protocol and costs: Appendix~\ref {app:sd2}}{table.6}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces vLLM serving of three LoRA-fine-tuned Qwen3-4B targets that share one frozen DFlash drafter (greedy, one L40S, 384 requests per point). Left: aggregate throughput; right: mean per-request throughput. Details: Appendices\nobreakspace  {}\ref  {app:serving} and\nobreakspace  {}\ref  {app:audit-serving}.}}{9}{figure.4}\protected@file@percent }
+\newlabel{fig:serving}{{4}{9}{vLLM serving of three LoRA-fine-tuned Qwen3-4B targets that share one frozen DFlash drafter (greedy, one L40S, 384 requests per point). Left: aggregate throughput; right: mean per-request throughput. Details: Appendices~\ref {app:serving} and~\ref {app:audit-serving}}{figure.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.9}Serving many targets from one drafter}{9}{subsection.4.9}\protected@file@percent }
+\newlabel{sec:serving}{{4.9}{9}{Serving many targets from one drafter}{subsection.4.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}Analysis}{9}{section.5}\protected@file@percent }
+\newlabel{sec:analysis}{{5}{9}{Analysis}{section.5}{}}
+\newlabel{sec:analysis-lora}{{5}{9}{Analysis}{section.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Conclusion}{10}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{10}{Conclusion}{section.6}{}}
+\newlabel{main-text-end}{{6}{10}{Conclusion}{section.6}{}}
+\bibdata{references}
+\bibcite{an2026pard}{{1}{2026{a}}{{An et~al.}}{{An, Bai, Liu, Li, and Barsoum}}}
+\bibcite{an2026pard2}{{2}{2026{b}}{{An et~al.}}{{An, Liu, Liu, Li, Liu, and Barsoum}}}
+\bibcite{berdoz2026steering}{{3}{2026}{{Berdoz et~al.}}{{Berdoz, Rheinboldt, and Wattenhofer}}}
+\bibcite{bie2026osprey}{{4}{2026}{{Bie et~al.}}{{Bie, Jian, Yu, Zhou, Shao, Athiwaratkun, Song, Xu, Wu, and Zhang}}}
+\bibcite{cai2024medusa}{{5}{2024}{{Cai et~al.}}{{Cai, Li, Geng, Peng, Lee, Chen, and Dao}}}
+\bibcite{chaudhary2023codealpaca}{{6}{2023}{{Chaudhary}}{{}}}
+\bibcite{chen2025stitching}{{7}{2025}{{Chen et~al.}}{{Chen, Merullo, Stolfo, and Pavlick}}}
+\bibcite{chen2023sampling}{{8}{2023}{{Chen et~al.}}{{Chen, Borgeaud, Irving, Lespiau, Sifre, and Jumper}}}
+\bibcite{chen2026dflash}{{9}{2026}{{Chen et~al.}}{{Chen, Liang, and Liu}}}
+\bibcite{cobbe2021gsm8k}{{10}{2021}{{Cobbe et~al.}}{{Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser, Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman}}}
+\bibcite{cui2024ultrafeedback}{{11}{2024}{{Cui et~al.}}{{Cui, Yuan, Ding, Yao, He, Zhu, Ni, Xie, Xie, Lin, Liu, and Sun}}}
+\bibcite{dao2023flashattention2}{{12}{2023}{{Dao}}{{}}}
+\bibcite{elfwing2018silu}{{13}{2018}{{Elfwing et~al.}}{{Elfwing, Uchibe, and Doya}}}
+\bibcite{glorot2010initialization}{{14}{2010}{{Glorot \& Bengio}}{{Glorot and Bengio}}}
+\bibcite{grattafiori2024llama3}{{15}{2024}{{Grattafiori et~al.}}{{}}}
+\bibcite{hendrycks2021math}{{16}{2021}{{Hendrycks et~al.}}{{Hendrycks, Burns, Kadavath, Arora, Basart, Tang, Song, and Steinhardt}}}
+\bibcite{hu2022lora}{{17}{2022}{{Hu et~al.}}{{Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and Chen}}}
+\bibcite{huang2025cross}{{18}{2025}{{Huang et~al.}}{{Huang, Huang, Feng, Lei, and Lv}}}
+\bibcite{huo2026repspec}{{19}{2026}{{Huo et~al.}}{{Huo, Tan, Liu, Jiang, Li, Wang, Cai, and Sun}}}
+\bibcite{jain2024livecodebench}{{20}{2024}{{Jain et~al.}}{{Jain, Han, Gu, Li, Yan, Zhang, Wang, Solar-Lezama, Sen, and Stoica}}}
+\bibcite{hf2024uag}{{21}{2024}{{Korat et~al.}}{{Korat, Pereg, Berchansky, Mamou, Gante, Tunstall, Timor, and Wasserblat}}}
+\bibcite{kwon2023vllm}{{22}{2023}{{Kwon et~al.}}{{Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang, and Stoica}}}
+\bibcite{leviathan2023speculative}{{23}{2023}{{Leviathan et~al.}}{{Leviathan, Kalman, and Matias}}}
+\bibcite{li2024numinamath}{{24}{2024{a}}{{Li et~al.}}{{Li, Beeching, Tunstall, Lipkin, Soletskyi, Huang, Rasul, Yu, Jiang, Shen, Qin, Dong, Zhou, Fleureau, Lample, and Polu}}}
+\bibcite{li2024eagle}{{25}{2024{b}}{{Li et~al.}}{{Li, Wei, Zhang, and Zhang}}}
+\bibcite{li2024eagle2}{{26}{2024{c}}{{Li et~al.}}{{Li, Wei, Zhang, and Zhang}}}
+\bibcite{li2025eagle3}{{27}{2025}{{Li et~al.}}{{Li, Wei, Zhang, and Zhang}}}
+\bibcite{lin2026eda}{{28}{2026}{{Lin et~al.}}{{Lin, Lin, Zeng, Chen, Zhang, Luo, Li, and Ji}}}
+\bibcite{liu2024online}{{29}{2024}{{Liu et~al.}}{{Liu, Hu, Bailis, Cheung, Deng, Stoica, and Zhang}}}
+\bibcite{loshchilov2019adamw}{{30}{2019}{{Loshchilov \& Hutter}}{{Loshchilov and Hutter}}}
+\bibcite{ramakrishnan2025omnidraft}{{31}{2025}{{Ramakrishnan et~al.}}{{Ramakrishnan, Yuan, Zhuo, Feng, Lin, Su, and Zhang}}}
+\bibcite{vaswani2017attention}{{32}{2017}{{Vaswani et~al.}}{{Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, and Polosukhin}}}
+\bibcite{wolf2020transformers}{{33}{2020}{{Wolf et~al.}}{{Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac, Rault, Louf, Funtowicz, Davison, Shleifer, von Platen, Ma, Jernite, Plu, Xu, Le~Scao, Gugger, Drame, Lhoest, and Rush}}}
+\bibcite{xia2024survey}{{34}{2024}{{Xia et~al.}}{{Xia, Yang, Dong, Wang, Li, Ge, Liu, Li, and Sui}}}
+\bibcite{xiao2025tokentiming}{{35}{2026}{{Xiao et~al.}}{{Xiao, Fu, Xie, and Shou}}}
+\bibcite{yang2025qwen3}{{36}{2025}{{Yang et~al.}}{{Yang, Li, Yang, Zhang, Hui, Zheng, Yu, et~al.}}}
+\bibcite{yang2026specauf}{{37}{2026}{{Yang \& Li}}{{Yang and Li}}}
+\bibcite{zhang2019rmsnorm}{{38}{2019}{{Zhang \& Sennrich}}{{Zhang and Sennrich}}}
+\bibcite{zhou2024distillspec}{{39}{2024}{{Zhou et~al.}}{{Zhou, Lyu, Rawat, Menon, Rostamizadeh, Kumar, Kagy, and Agarwal}}}
+\bibstyle{iclr2027_conference}
+\citation{berdoz2026steering}
+\gdef \LT@i {\LT@entry 
+    {4}{44.48976pt}\LT@entry 
+    {4}{133.71725pt}\LT@entry 
+    {1}{54.92706pt}\LT@entry 
+    {4}{26.25002pt}\LT@entry 
+    {4}{26.25002pt}\LT@entry 
+    {4}{30.75002pt}\LT@entry 
+    {4}{30.75002pt}\LT@entry 
+    {4}{27.75002pt}}
+\gdef \LT@ii {\LT@entry 
+    {4}{72.38902pt}\LT@entry 
+    {1}{40.6316pt}\LT@entry 
+    {4}{47.48976pt}\LT@entry 
+    {1}{45.85144pt}\LT@entry 
+    {1}{80.24615pt}}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Additional results}{15}{appendix.A}\protected@file@percent }
+\newlabel{app:additional}{{A}{15}{Additional results}{appendix.A}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.1}Comparison with SD$^2$}{15}{subsection.A.1}\protected@file@percent }
+\newlabel{app:sd2}{{A.1}{15}{Comparison with SD$^2$}{subsection.A.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {7}{Per-seed SD$^2$ comparison behind Table\nobreakspace  {}\ref  {tab:sd2-main}. Ratios are to the unadapted drafter on the same 128 fresh prompts.}}{15}{table.7}\protected@file@percent }
+\newlabel{tab:x-sd2seeds}{{7}{15}{Per-seed SD$^2$ comparison behind Table~\ref {tab:sd2-main}. Ratios are to the unadapted drafter on the same 128 fresh prompts}{table.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{Fitting cost in the SD$^2$ comparison: 512 updates at global batch 8 on two GPUs, mean over seeds.}}{15}{table.8}\protected@file@percent }
+\newlabel{tab:x-sd2cost}{{8}{15}{Fitting cost in the SD$^2$ comparison: 512 updates at global batch 8 on two GPUs, mean over seeds}{table.8}{}}
+\citation{xia2024survey}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.2}Held-out prompt cohort}{16}{subsection.A.2}\protected@file@percent }
+\newlabel{app:fresh}{{A.2}{16}{Held-out prompt cohort}{subsection.A.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Qwen3-8B $\leftarrow $ Qwen3-4B on 128 new MATH and 128 new Chat prompts never used during development, with the same three math fits and the Table\nobreakspace  {}\ref  {tab:main} protocol. Throughput is mean per-request tokens/s over timing passes ($\pm $ SD across passes); $\tau $ is pooled acceptance length.}}{16}{table.9}\protected@file@percent }
+\newlabel{tab:x-fresh}{{9}{16}{Qwen3-8B $\leftarrow $ Qwen3-4B on 128 new MATH and 128 new Chat prompts never used during development, with the same three math fits and the Table~\ref {tab:main} protocol. Throughput is mean per-request tokens/s over timing passes ($\pm $ SD across passes); $\tau $ is pooled acceptance length}{table.9}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.3}Spec-Bench}{16}{subsection.A.3}\protected@file@percent }
+\newlabel{app:specbench}{{A.3}{16}{Spec-Bench}{subsection.A.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Spec-Bench, all 480 prompts, for Qwen3-8B $\leftarrow $ Qwen3-4B under the Table\nobreakspace  {}\ref  {tab:main} protocol. Throughput is mean per-request tokens/s over three timing passes (AR: one); $\pm $ is the SD across fits. ``Same outputs counts prompts on which every fit reproduces the native drafter exactly.}}{17}{table.10}\protected@file@percent }
+\newlabel{tab:x-specbench}{{10}{17}{Spec-Bench, all 480 prompts, for Qwen3-8B $\leftarrow $ Qwen3-4B under the Table~\ref {tab:main} protocol. Throughput is mean per-request tokens/s over three timing passes (AR: one); $\pm $ is the SD across fits. ``Same outputs counts prompts on which every fit reproduces the native drafter exactly}{table.10}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.4}Long inputs}{17}{subsection.A.4}\protected@file@percent }
+\newlabel{app:longbench}{{A.4}{17}{Long inputs}{subsection.A.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Native Qwen3-4B DFlash drafter on LongBench inputs of increasing length (no mapping; 8 prompts per dataset and bucket, 512-token cap, greedy). $\tau $ is pooled acceptance length; request throughput includes prefill, decode throughput excludes time to first token. Differing outputs are BF16 near-ties in long GovReport summaries.}}{17}{table.11}\protected@file@percent }
+\newlabel{tab:x-longbench}{{11}{17}{Native Qwen3-4B DFlash drafter on LongBench inputs of increasing length (no mapping; 8 prompts per dataset and bucket, 512-token cap, greedy). $\tau $ is pooled acceptance length; request throughput includes prefill, decode throughput excludes time to first token. Differing outputs are BF16 near-ties in long GovReport summaries}{table.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.5}Other hardware}{17}{subsection.A.5}\protected@file@percent }
+\newlabel{app:spark}{{A.5}{17}{Other hardware}{subsection.A.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {A.6}Tokenizer-bridge cost}{17}{subsection.A.6}\protected@file@percent }
+\newlabel{app:e4}{{A.6}{17}{Tokenizer-bridge cost}{subsection.A.6}{}}
+\gdef \LT@iii {\LT@entry 
+    {1}{38.27083pt}\LT@entry 
+    {4}{39.74966pt}\LT@entry 
+    {1}{51.74661pt}\LT@entry 
+    {1}{52.25955pt}\LT@entry 
+    {1}{62.75359pt}\LT@entry 
+    {1}{76.83832pt}\LT@entry 
+    {1}{51.42271pt}\LT@entry 
+    {1}{70.09647pt}\LT@entry 
+    {1}{51.75246pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Qwen3-4B LoRA targets on a DGX Spark (NVIDIA GB10, Blackwell, 128\,GB unified memory) with the same checkpoints, prompts, 2,048-token cap and evaluator as Table\nobreakspace  {}\ref  {tab:main}. RelaySpec averages the three fits ($\pm $ SD). Passes: timing passes per arm. RelaySpec and the unadapted drafter produce identical outputs on every prompt.}}{18}{table.12}\protected@file@percent }
+\newlabel{tab:spark}{{12}{18}{Qwen3-4B LoRA targets on a DGX Spark (NVIDIA GB10, Blackwell, 128\,GB unified memory) with the same checkpoints, prompts, 2,048-token cap and evaluator as Table~\ref {tab:main}. RelaySpec averages the three fits ($\pm $ SD). Passes: timing passes per arm. RelaySpec and the unadapted drafter produce identical outputs on every prompt}{table.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {13}{Tokenizer-bridge cost for Llama3.1-8B $\leftarrow $ Qwen3-4B, all 128 prompts per workload. Tokenizer time is wall-clock CPU time in the encode and decode calls of the bridge, which follow a device synchronization and therefore lie on the critical path; $f$ is its share of synchronized request time, and $1/(1-f)$ bounds the speedup from removing it. Profiled runs reproduce the unprofiled trajectories and throughput.}}{18}{table.13}\protected@file@percent }
+\newlabel{tab:x-e4bridge}{{13}{18}{Tokenizer-bridge cost for Llama3.1-8B $\leftarrow $ Qwen3-4B, all 128 prompts per workload. Tokenizer time is wall-clock CPU time in the encode and decode calls of the bridge, which follow a device synchronization and therefore lie on the critical path; $f$ is its share of synchronized request time, and $1/(1-f)$ bounds the speedup from removing it. Profiled runs reproduce the unprofiled trajectories and throughput}{table.13}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {B}Training and evaluation protocol}{18}{appendix.B}\protected@file@percent }
+\newlabel{app:protocol}{{B}{18}{Training and evaluation protocol}{appendix.B}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.1}Model pairs, feature layers, and parameter ownership}{18}{subsection.B.1}\protected@file@percent }
+\newlabel{app:models}{{B.1}{18}{Model pairs, feature layers, and parameter ownership}{subsection.B.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces DFlash transfer configurations. Shapes are rows $\times $ columns for each of five maps.}}{18}{table.14}\protected@file@percent }
+\newlabel{tab:pair-contract}{{14}{18}{DFlash transfer configurations. Shapes are rows $\times $ columns for each of five maps}{table.14}{}}
+\citation{loshchilov2019adamw}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Public model revisions.}}{19}{table.15}\protected@file@percent }
+\newlabel{tab:model-revisions}{{15}{19}{Public model revisions}{table.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.2}Saved text, selected positions, and optimization}{19}{subsection.B.2}\protected@file@percent }
+\newlabel{app:training}{{B.2}{19}{Saved text, selected positions, and optimization}{subsection.B.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.3}Single-request timing and numerical scope}{19}{subsection.B.3}\protected@file@percent }
+\newlabel{app:timing}{{B.3}{19}{Single-request timing and numerical scope}{subsection.B.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {B.4}Llama3.2-3B transfer without a native control}{19}{subsection.B.4}\protected@file@percent }
+\newlabel{app:llama-table}{{B.4}{19}{Llama3.2-3B transfer without a native control}{subsection.B.4}{}}
+\gdef \LT@iv {\LT@entry 
+    {1}{104.91374pt}\LT@entry 
+    {1}{44.00473pt}\LT@entry 
+    {1}{61.16165pt}\LT@entry 
+    {1}{44.00473pt}\LT@entry 
+    {1}{44.00473pt}\LT@entry 
+    {1}{55.44254pt}\LT@entry 
+    {1}{42.00473pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces T3: Llama3.2-3B $\leftarrow $ Llama3.1-8B. Each row has 128 prompts. Throughput is in tokens/s and acceptance length in emitted tokens per verification step.}}{20}{table.16}\protected@file@percent }
+\newlabel{tab:llama-transfer}{{16}{20}{T3: Llama3.2-3B $\leftarrow $ Llama3.1-8B. Each row has 128 prompts. Throughput is in tokens/s and acceptance length in emitted tokens per verification step}{table.16}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Repeated fits, sampled decoding, and in-domain fitting}{20}{appendix.C}\protected@file@percent }
+\newlabel{app:expansion}{{C}{20}{Repeated fits, sampled decoding, and in-domain fitting}{appendix.C}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.1}Training-subset repeats}{20}{subsection.C.1}\protected@file@percent }
+\newlabel{app:expansion-repeats}{{C.1}{20}{Training-subset repeats}{subsection.C.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{Every LoRA-target checkpoint behind Table\nobreakspace  {}\ref  {tab:main}. Each ratio uses the shared three-pass unadapted reference for its target and temperature. 128 prompts, 2,048-token cap.}}{20}{table.17}\protected@file@percent }
+\newlabel{tab:x-lora}{{17}{20}{Every LoRA-target checkpoint behind Table~\ref {tab:main}. Each ratio uses the shared three-pass unadapted reference for its target and temperature. 128 prompts, 2,048-token cap}{table.17}{}}
+\gdef \LT@v {\LT@entry 
+    {1}{44.8784pt}\LT@entry 
+    {1}{53.02429pt}\LT@entry 
+    {1}{46.8784pt}\LT@entry 
+    {1}{65.25877pt}\LT@entry 
+    {1}{46.8784pt}\LT@entry 
+    {1}{46.8784pt}\LT@entry 
+    {1}{46.8784pt}\LT@entry 
+    {1}{44.8784pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {18}{Every cross-transfer checkpoint behind Tables\nobreakspace  {}\ref  {tab:same-domain} and\nobreakspace  {}\ref  {tab:cross-domain}. One fit per pair is shared across its four workloads. 128 prompts, 2,048-token cap.}}{21}{table.18}\protected@file@percent }
+\newlabel{tab:x-cross}{{18}{21}{Every cross-transfer checkpoint behind Tables~\ref {tab:same-domain} and~\ref {tab:cross-domain}. One fit per pair is shared across its four workloads. 128 prompts, 2,048-token cap}{table.18}{}}
+\gdef \LT@vi {\LT@entry 
+    {1}{58.5356pt}\LT@entry 
+    {1}{68.61609pt}\LT@entry 
+    {1}{141.28445pt}\LT@entry 
+    {1}{60.5356pt}\LT@entry 
+    {1}{66.61609pt}}
+\gdef \LT@vii {\LT@entry 
+    {1}{39.95596pt}\LT@entry 
+    {1}{89.41513pt}\LT@entry 
+    {1}{89.41513pt}\LT@entry 
+    {1}{89.41513pt}\LT@entry 
+    {1}{87.41513pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{Throughput and acceptance-length ratios to the native drafter (three-fit means, greedy). Their quotient stays within 0.97--1.05 for every pair, including the tokenizer-bridged T4, so throughput differences follow drafting quality.}}{23}{table.19}\protected@file@percent }
+\newlabel{tab:x-tputacc}{{19}{23}{Throughput and acceptance-length ratios to the native drafter (three-fit means, greedy). Their quotient stays within 0.97--1.05 for every pair, including the tokenizer-bridged T4, so throughput differences follow drafting quality}{table.19}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {20}{T2 greedy timing check. The historical T2 pass (original fit and native pass 0) was recorded under an older timer boundary and runs slower than the passes recorded with the current timer. Restricting both numerator and denominator to current-timer passes (two fresh fits, two native passes) changes the ratio by at most 0.006.}}{23}{table.20}\protected@file@percent }
+\newlabel{tab:x-t2timer}{{20}{23}{T2 greedy timing check. The historical T2 pass (original fit and native pass 0) was recorded under an older timer boundary and runs slower than the passes recorded with the current timer. Restricting both numerator and denominator to current-timer passes (two fresh fits, two native passes) changes the ratio by at most 0.006}{table.20}{}}
+\gdef \LT@viii {\LT@entry 
+    {1}{179.03305pt}\LT@entry 
+    {1}{72.8274pt}\LT@entry 
+    {1}{72.8274pt}\LT@entry 
+    {1}{70.8274pt}}
+\gdef \LT@ix {\LT@entry 
+    {1}{87.75682pt}\LT@entry 
+    {1}{46.8784pt}\LT@entry 
+    {1}{70.69308pt}\LT@entry 
+    {1}{70.69308pt}\LT@entry 
+    {1}{37.34654pt}\LT@entry 
+    {1}{37.34654pt}\LT@entry 
+    {1}{44.8784pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{Fitting time of the fresh-subset main-table fits on two L40S GPUs (placement variants: Table\nobreakspace  {}\ref  {tab:x-placement}). Excludes rollout generation, feature capture and evaluation.}}{24}{table.21}\protected@file@percent }
+\newlabel{tab:x-fits}{{21}{24}{Fitting time of the fresh-subset main-table fits on two L40S GPUs (placement variants: Table~\ref {tab:x-placement}). Excludes rollout generation, feature capture and evaluation}{table.21}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.2}Placement repeats}{24}{subsection.C.2}\protected@file@percent }
+\newlabel{app:expansion-placement}{{C.2}{24}{Placement repeats}{subsection.C.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {23}{Per-subset placement results behind Table\nobreakspace  {}\ref  {tab:placement-main}. Same 4,096-example AUF recipe and 512 updates for every object; 2,048-token cap; shared three-pass unadapted reference.}}{24}{table.23}\protected@file@percent }
+\newlabel{tab:x-placement}{{23}{24}{Per-subset placement results behind Table~\ref {tab:placement-main}. Same 4,096-example AUF recipe and 512 updates for every object; 2,048-token cap; shared three-pass unadapted reference}{table.23}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {C.3}In-domain fitting and the closed-form baseline}{25}{subsection.C.3}\protected@file@percent }
+\newlabel{app:expansion-domain}{{C.3}{25}{In-domain fitting and the closed-form baseline}{subsection.C.3}{}}
+\gdef \LT@x {\LT@entry 
+    {1}{23.9656pt}\LT@entry 
+    {1}{35.41194pt}\LT@entry 
+    {1}{25.9656pt}\LT@entry 
+    {1}{35.41194pt}\LT@entry 
+    {1}{44.82962pt}\LT@entry 
+    {1}{25.9656pt}\LT@entry 
+    {1}{25.9656pt}\LT@entry 
+    {1}{25.9656pt}\LT@entry 
+    {1}{51.08926pt}\LT@entry 
+    {1}{25.9656pt}\LT@entry 
+    {1}{51.08926pt}\LT@entry 
+    {1}{23.9656pt}}
+\gdef \LT@xi {\LT@entry 
+    {1}{30.28212pt}\LT@entry 
+    {1}{56.52357pt}\LT@entry 
+    {1}{76.72523pt}\LT@entry 
+    {1}{44.40285pt}\LT@entry 
+    {1}{32.28212pt}\LT@entry 
+    {1}{32.28212pt}\LT@entry 
+    {1}{32.28212pt}\LT@entry 
+    {1}{40.36261pt}\LT@entry 
+    {1}{50.48334pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces Placement ablation on LoRA-fine-tuned Qwen3-4B targets: throughput gain over the unadapted drafter, averaged over fits on two fresh training subsets (brackets: both values); HM is the harmonic mean of mean throughput ratios. All objects share data, AUF objective, learning rate and 512 updates. Best is bold, second underlined. Per-subset values: Appendix\nobreakspace  {}\ref  {app:expansion-placement}; original single-fit grid: Appendix\nobreakspace  {}\ref  {app:audit-ablation}.}}{26}{table.22}\protected@file@percent }
+\newlabel{tab:placement-main}{{22}{26}{Placement ablation on LoRA-fine-tuned Qwen3-4B targets: throughput gain over the unadapted drafter, averaged over fits on two fresh training subsets (brackets: both values); HM is the harmonic mean of mean throughput ratios. All objects share data, AUF objective, learning rate and 512 updates. Best is bold, second underlined. Per-subset values: Appendix~\ref {app:expansion-placement}; original single-fit grid: Appendix~\ref {app:audit-ablation}}{table.22}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {24}{In-domain fitting and the closed-form feature-only baseline (Table\nobreakspace  {}\ref  {tab:same-domain}). Iterative and closed-form maps are fitted on the same 16,384-example cohort. In-domain values average three fitting subsets. 128 held-out prompts, greedy, 2,048-token cap.}}{26}{table.24}\protected@file@percent }
+\newlabel{tab:x-domain}{{24}{26}{In-domain fitting and the closed-form feature-only baseline (Table~\ref {tab:same-domain}). Iterative and closed-form maps are fitted on the same 16,384-example cohort. In-domain values average three fitting subsets. 128 held-out prompts, greedy, 2,048-token cap}{table.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {25}{Code fits on the LiveCodeBench cohort (Table\nobreakspace  {}\ref  {tab:same-domain}) and NuminaMath fits on the CodeAlpaca cohort (Table\nobreakspace  {}\ref  {tab:cross-domain}); three timing passes per fit. LiveCodeBench uses the three-pass native reference of Table\nobreakspace  {}\ref  {tab:cross-domain}; CodeAlpaca a fresh three-pass native reference with the same evaluator. Same outputs: prompts whose greedy output equals the native drafter output.}}{26}{table.25}\protected@file@percent }
+\newlabel{tab:x-p1}{{25}{26}{Code fits on the LiveCodeBench cohort (Table~\ref {tab:same-domain}) and NuminaMath fits on the CodeAlpaca cohort (Table~\ref {tab:cross-domain}); three timing passes per fit. LiveCodeBench uses the three-pass native reference of Table~\ref {tab:cross-domain}; CodeAlpaca a fresh three-pass native reference with the same evaluator. Same outputs: prompts whose greedy output equals the native drafter output}{table.25}{}}
+\gdef \LT@xii {\LT@entry 
+    {1}{27.18053pt}\LT@entry 
+    {1}{39.9645pt}\LT@entry 
+    {1}{36.37924pt}\LT@entry 
+    {1}{32.76578pt}\LT@entry 
+    {1}{47.16278pt}\LT@entry 
+    {1}{47.16278pt}\LT@entry 
+    {1}{29.18053pt}\LT@entry 
+    {1}{47.16278pt}\LT@entry 
+    {1}{47.16278pt}\LT@entry 
+    {1}{41.5493pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {26}{Closed-form solve diagnostics on one L40S (FP64 statistics). Feature and fused-context losses are the two terms of Eq.\nobreakspace  {}\ref  {eq:mse} evaluated at the closed-form maps on the full training cohort; only the first is minimized.}}{27}{table.26}\protected@file@percent }
+\newlabel{tab:x-cfcost}{{26}{27}{Closed-form solve diagnostics on one L40S (FP64 statistics). Feature and fused-context losses are the two terms of Eq.~\ref {eq:mse} evaluated at the closed-form maps on the full training cohort; only the first is minimized}{table.26}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {D}Adaptation controls, objectives, and scaling}{27}{appendix.D}\protected@file@percent }
+\newlabel{app:controls}{{D}{27}{Adaptation controls, objectives, and scaling}{appendix.D}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.1}Matched LoRA-target placement controls}{27}{subsection.D.1}\protected@file@percent }
+\newlabel{app:placement}{{D.1}{27}{Matched LoRA-target placement controls}{subsection.D.1}{}}
+\citation{elfwing2018silu}
+\@writefile{lot}{\contentsline {table}{\numberline {27}{\ignorespaces Objective comparison. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer), single fits. MSE50/MSE100 use half/all eligible positions. Cross-transfer uses 8,192 trajectories; these are complete recipes, not a loss-only intervention. Full results: Appendix\nobreakspace  {}\ref  {app:audit-ablation}. Best is bold and second best underlined.}}{28}{table.27}\protected@file@percent }
+\newlabel{tab:objectives-main}{{27}{28}{Objective comparison. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer), single fits. MSE50/MSE100 use half/all eligible positions. Cross-transfer uses 8,192 trajectories; these are complete recipes, not a loss-only intervention. Full results: Appendix~\ref {app:audit-ablation}. Best is bold and second best underlined}{table.27}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.2}Why parameterization can matter without adding capacity}{28}{subsection.D.2}\protected@file@percent }
+\newlabel{app:parameterization}{{D.2}{28}{Why parameterization can matter without adding capacity}{subsection.D.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.3}Objectives, coverage, and nonlinearity}{28}{subsection.D.3}\protected@file@percent }
+\newlabel{app:objective}{{D.3}{28}{Objectives, coverage, and nonlinearity}{subsection.D.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.4}A native drafter as a deployment alternative}{28}{subsection.D.4}\protected@file@percent }
+\newlabel{app:cross-controls}{{D.4}{28}{A native drafter as a deployment alternative}{subsection.D.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {28}{\ignorespaces Deployment alternatives for Qwen3-8B. Cells are throughput in tokens/s / acceptance length.}}{28}{table.28}\protected@file@percent }
+\newlabel{tab:native-body-control}{{28}{28}{Deployment alternatives for Qwen3-8B. Cells are throughput in tokens/s / acceptance length}{table.28}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.5}Supervision scaling}{29}{subsection.D.5}\protected@file@percent }
+\newlabel{app:scaling}{{D.5}{29}{Supervision scaling}{subsection.D.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {29}{\ignorespaces Cross-size supervision scaling: throughput as a percentage of the native Qwen3-8B drafter.}}{29}{table.29}\protected@file@percent }
+\newlabel{tab:scaling-complete}{{29}{29}{Cross-size supervision scaling: throughput as a percentage of the native Qwen3-8B drafter}{table.29}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {30}{\ignorespaces Position-coverage sweep for Qwen3-8B $\leftarrow $ Qwen3-4B: throughput as a percentage of the native drafter.}}{29}{table.30}\protected@file@percent }
+\newlabel{tab:coverage-sweep}{{30}{29}{Position-coverage sweep for Qwen3-8B $\leftarrow $ Qwen3-4B: throughput as a percentage of the native drafter}{table.30}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {D.6}EAGLE-3 results and protocol}{29}{subsection.D.6}\protected@file@percent }
+\newlabel{app:eagle-results}{{D.6}{29}{EAGLE-3 results and protocol}{subsection.D.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {31}{\ignorespaces EAGLE-3 with three input maps, on 128 prompts per workload. Reference is the unadapted drafter; RelaySpec throughput averages three timing passes, whose outputs are identical. Full LoRA and cross-transfer results/recipes are in Appendices\nobreakspace  {}\ref  {app:eagle-results} and\nobreakspace  {}\ref  {app:audit-eagle}. Throughput is in tokens/s; $\tau $ is emitted tokens per verification step.}}{30}{table.31}\protected@file@percent }
+\newlabel{tab:eagle-main}{{31}{30}{EAGLE-3 with three input maps, on 128 prompts per workload. Reference is the unadapted drafter; RelaySpec throughput averages three timing passes, whose outputs are identical. Full LoRA and cross-transfer results/recipes are in Appendices~\ref {app:eagle-results} and~\ref {app:audit-eagle}. Throughput is in tokens/s; $\tau $ is emitted tokens per verification step}{table.31}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {32}{\ignorespaces Timing passes of the EAGLE-3 input maps behind Table\nobreakspace  {}\ref  {tab:eagle-main}. Pass 0 is the original measurement; passes 1 and 2 rerun the same checkpoint with the unchanged evaluator (for GSM8K and NanoCoder on a different L40S node of the same cluster). Throughput is mean per-request tokens/s.}}{30}{table.32}\protected@file@percent }
+\newlabel{tab:x-eaglepasses}{{32}{30}{Timing passes of the EAGLE-3 input maps behind Table~\ref {tab:eagle-main}. Pass 0 is the original measurement; passes 1 and 2 rerun the same checkpoint with the unchanged evaluator (for GSM8K and NanoCoder on a different L40S node of the same cluster). Throughput is mean per-request tokens/s}{table.32}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {33}{\ignorespaces EAGLE-3 cross-size transfer endpoints. Throughput is in tokens/s; reference is the native drafter.}}{30}{table.33}\protected@file@percent }
+\newlabel{tab:eagle}{{33}{30}{EAGLE-3 cross-size transfer endpoints. Throughput is in tokens/s; reference is the native drafter}{table.33}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {E}Concurrent serving and multiple target LoRAs}{31}{appendix.E}\protected@file@percent }
+\newlabel{app:serving}{{E}{31}{Concurrent serving and multiple target LoRAs}{appendix.E}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.1}Dense-map shared serving}{31}{subsection.E.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {34}{\ignorespaces Complete dense-map shared-serving measurements. AR denotes autoregressive decoding. Both aggregate and mean per-request throughput are in tokens/s.}}{31}{table.34}\protected@file@percent }
+\newlabel{tab:serving-dense}{{34}{31}{Complete dense-map shared-serving measurements. AR denotes autoregressive decoding. Both aggregate and mean per-request throughput are in tokens/s}{table.34}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.2}Separate map banks and a learned request router}{31}{subsection.E.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {35}{\ignorespaces Complete separate-bank and pooled-bank serving results. Aggregate throughput is in tokens/s. The displayed speedup is separate banks / unadapted drafter. Autoregressive and separate-bank controls in the pooled comparison are inherited from the matched runs, not newly rerun controls.}}{31}{table.35}\protected@file@percent }
+\newlabel{tab:multilora-all}{{35}{31}{Complete separate-bank and pooled-bank serving results. Aggregate throughput is in tokens/s. The displayed speedup is separate banks / unadapted drafter. Autoregressive and separate-bank controls in the pooled comparison are inherited from the matched runs, not newly rerun controls}{table.35}{}}
+\citation{kwon2023vllm}
+\citation{dao2023flashattention2}
+\citation{chen2026dflash}
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.3}One pooled interface across the target LoRAs}{32}{subsection.E.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {E.4}Cross-model serving}{32}{subsection.E.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {36}{\ignorespaces Cross-transfer serving at 16 concurrent clients. Aggregate throughput is in tokens/s; the final column is RelaySpec/native. The higher throughput in each pair is bold.}}{32}{table.36}\protected@file@percent }
+\newlabel{tab:cross-serving}{{36}{32}{Cross-transfer serving at 16 concurrent clients. Aggregate throughput is in tokens/s; the final column is RelaySpec/native. The higher throughput in each pair is bold}{table.36}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {F}Cost accounting and output length}{32}{appendix.F}\protected@file@percent }
+\newlabel{app:costs}{{F}{32}{Cost accounting and output length}{appendix.F}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.1}What the recorded timers include}{32}{subsection.F.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {37}{\ignorespaces Adaptation cost ledger.}}{33}{table.37}\protected@file@percent }
+\newlabel{tab:cost-ledger}{{37}{33}{Adaptation cost ledger}{table.37}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.2}Native-drafter cost estimate}{33}{subsection.F.2}\protected@file@percent }
+\newlabel{app:native-cost}{{F.2}{33}{Native-drafter cost estimate}{subsection.F.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.3}Break-even in serving GPU time}{33}{subsection.F.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {38}{\ignorespaces Break-even request counts against unadapted DFlash, one GPU per request.}}{33}{table.38}\protected@file@percent }
+\newlabel{tab:breakeven}{{38}{33}{Break-even request counts against unadapted DFlash, one GPU per request}{table.38}{}}
+\citation{ramakrishnan2025omnidraft}
+\citation{lin2026eda}
+\citation{berdoz2026steering}
+\citation{an2026pard,an2026pard2}
+\citation{huo2026repspec}
+\citation{ramakrishnan2025omnidraft}
+\citation{lin2026eda}
+\citation{berdoz2026steering}
+\citation{an2026pard2}
+\citation{huo2026repspec}
+\citation{chen2026dflash}
+\@writefile{toc}{\contentsline {subsection}{\numberline {F.4}Output length and the KiCad result}{34}{subsection.F.4}\protected@file@percent }
+\newlabel{app:lengths}{{F.4}{34}{Output length and the KiCad result}{subsection.F.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {39}{\ignorespaces KiCad under matched and extended response caps, same fit and evaluation protocol. Throughput is in tokens/s; $\tau $ is emitted tokens per verification step. GSM8K and NanoCoder finish below either cap; separate timing passes are reported in Appendix\nobreakspace  {}\ref  {app:audit-caps}.}}{34}{table.39}\protected@file@percent }
+\newlabel{tab:kicad-cap}{{39}{34}{KiCad under matched and extended response caps, same fit and evaluation protocol. Throughput is in tokens/s; $\tau $ is emitted tokens per verification step. GSM8K and NanoCoder finish below either cap; separate timing passes are reported in Appendix~\ref {app:audit-caps}}{table.39}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {G}Training budgets and the closest reuse alternatives}{34}{appendix.G}\protected@file@percent }
+\newlabel{app:prior-budgets}{{G}{34}{Training budgets and the closest reuse alternatives}{appendix.G}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.1}Where adaptation happens}{34}{subsection.G.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.2}Reported data, exposure, and achieved performance}{34}{subsection.G.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {40}{\ignorespaces Target-specific adaptation data alongside each paper's own reported result. Different papers use different targets, hardware, runtimes, and metrics, so this is literature context, \emph  {not a controlled comparison}; the tables below give the complete, footnoted accounting (Appendix\nobreakspace  {}\ref  {app:prior-budgets}).}}{35}{table.40}\protected@file@percent }
+\newlabel{tab:adaptation-efficiency}{{40}{35}{Target-specific adaptation data alongside each paper's own reported result. Different papers use different targets, hardware, runtimes, and metrics, so this is literature context, \emph {not a controlled comparison}; the tables below give the complete, footnoted accounting (Appendix~\ref {app:prior-budgets})}{table.40}{}}
+\newlabel{tab:budget-recovery}{{40}{35}{Target-specific adaptation data alongside each paper's own reported result. Different papers use different targets, hardware, runtimes, and metrics, so this is literature context, \emph {not a controlled comparison}; the tables below give the complete, footnoted accounting (Appendix~\ref {app:prior-budgets})}{table.40}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {41}{\ignorespaces Closest methods and the location of their adaptation. ``Frozen'' refers to the draft transformer during the new-target stage, not its original training.}}{35}{table.41}\protected@file@percent }
+\newlabel{tab:method-boundaries}{{41}{35}{Closest methods and the location of their adaptation. ``Frozen'' refers to the draft transformer during the new-target stage, not its original training}{table.41}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {G.3}Inherited training}{35}{subsection.G.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Locations in the cited reports.}{35}{section*.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {42}{\ignorespaces Data accounting for the main-paper operating points. ``Not reported'' is not zero.}}{36}{table.42}\protected@file@percent }
+\newlabel{tab:prior-budgets}{{42}{36}{Data accounting for the main-paper operating points. ``Not reported'' is not zero}{table.42}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {H}Additional analysis probes}{37}{appendix.H}\protected@file@percent }
+\newlabel{app:analysis-probes}{{H}{37}{Additional analysis probes}{appendix.H}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {43}{\ignorespaces Context interventions and reconstruction diagnostics. Left: acceptance length on 128 prompts per LoRA task. Right: Qwen3 cross-size normalized context error and feature cosine on 4,096 response positions from 64 training trajectories; cosine spans five streams. Full controls, recipes and timing: Appendix\nobreakspace  {}\ref  {app:audit-probes}. Best is bold and second best underlined.}}{37}{table.43}\protected@file@percent }
+\newlabel{tab:direction-main}{{43}{37}{Context interventions and reconstruction diagnostics. Left: acceptance length on 128 prompts per LoRA task. Right: Qwen3 cross-size normalized context error and feature cosine on 4,096 response positions from 64 training trajectories; cosine spans five streams. Full controls, recipes and timing: Appendix~\ref {app:audit-probes}. Best is bold and second best underlined}{table.43}{}}
+\newlabel{tab:reconstruction-main}{{43}{37}{Context interventions and reconstruction diagnostics. Left: acceptance length on 128 prompts per LoRA task. Right: Qwen3 cross-size normalized context error and feature cosine on 4,096 response positions from 64 training trajectories; cosine spans five streams. Full controls, recipes and timing: Appendix~\ref {app:audit-probes}. Best is bold and second best underlined}{table.43}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.1}Rectangular-identity initialization}{37}{subsection.H.1}\protected@file@percent }
+\newlabel{app:identity-init}{{H.1}{37}{Rectangular-identity initialization}{subsection.H.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {H.2}Additional correction and target-bank probes}{37}{subsection.H.2}\protected@file@percent }
+\newlabel{app:additional-probes}{{H.2}{37}{Additional correction and target-bank probes}{subsection.H.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {44}{\ignorespaces Rank-truncated correction, retained latency reduction relative to the full map correction.}}{37}{table.44}\protected@file@percent }
+\newlabel{tab:app-rank}{{44}{37}{Rank-truncated correction, retained latency reduction relative to the full map correction}{table.44}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Complete values and recipes behind the main paper}{38}{appendix.I}\protected@file@percent }
+\newlabel{app:audit-main}{{I}{38}{Complete values and recipes behind the main paper}{appendix.I}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.1}Exact optimization and sampling contracts}{38}{subsection.I.1}\protected@file@percent }
+\newlabel{app:audit-recipes}{{I.1}{38}{Exact optimization and sampling contracts}{subsection.I.1}{}}
+\@writefile{toc}{\contentsline {paragraph}{Frozen components and exact fits.}{38}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Data and prompts.}{38}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{AUF loop.}{38}{section*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Other objectives and architecture controls.}{38}{section*.10}\protected@file@percent }
+\gdef \LT@xiii {\LT@entry 
+    {1}{59.04791pt}\LT@entry 
+    {1}{35.69632pt}\LT@entry 
+    {1}{80.05432pt}\LT@entry 
+    {1}{42.04149pt}\LT@entry 
+    {1}{42.04149pt}\LT@entry 
+    {1}{42.04149pt}\LT@entry 
+    {1}{54.70274pt}\LT@entry 
+    {1}{40.04149pt}}
+\@writefile{toc}{\contentsline {paragraph}{Cross-transfer loop.}{39}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.2}Placement, objective and nonlinear controls}{39}{subsection.I.2}\protected@file@percent }
+\newlabel{app:audit-ablation}{{I.2}{39}{Placement, objective and nonlinear controls}{subsection.I.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {45}{Complete LoRA placement/objective grid. All rows: 4,096 rollouts, one epoch, 32 anchors, LR 1e-4; MSE coverage controls are separate below.}}{39}{table.45}\protected@file@percent }
+\newlabel{tab:audit-ablation}{{45}{39}{Complete LoRA placement/objective grid. All rows: 4,096 rollouts, one epoch, 32 anchors, LR 1e-4; MSE coverage controls are separate below}{table.45}{}}
+\gdef \LT@xiv {\LT@entry 
+    {1}{51.19492pt}\LT@entry 
+    {1}{47.7033pt}\LT@entry 
+    {1}{58.65788pt}\LT@entry 
+    {1}{64.12085pt}\LT@entry 
+    {1}{58.65788pt}\LT@entry 
+    {1}{64.12085pt}\LT@entry 
+    {1}{51.19492pt}}
+\gdef \LT@xv {\LT@entry 
+    {1}{92.1383pt}\LT@entry 
+    {1}{29.03856pt}\LT@entry 
+    {1}{44.06161pt}\LT@entry 
+    {1}{44.06161pt}\LT@entry 
+    {1}{94.1383pt}\LT@entry 
+    {1}{92.1383pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {46}{LoRA-target MSE fits at full position coverage (Qwen3-4B LoRA targets; ratios against the unadapted drafter).}}{40}{table.46}\protected@file@percent }
+\newlabel{tab:audit-loramse}{{46}{40}{LoRA-target MSE fits at full position coverage (Qwen3-4B LoRA targets; ratios against the unadapted drafter)}{table.46}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {47}{Architecture controls for T1 (Qwen3-8B $\leftarrow $ Qwen3-4B drafter), 8K examples, three epochs. Ratios are against the native Qwen3-8B DFlash drafter; the body-LoRA control adapts the native drafter itself, a different backbone.}}{40}{table.47}\protected@file@percent }
+\newlabel{tab:audit-crossarch}{{47}{40}{Architecture controls for T1 (Qwen3-8B $\leftarrow $ Qwen3-4B drafter), 8K examples, three epochs. Ratios are against the native Qwen3-8B DFlash drafter; the body-LoRA control adapts the native drafter itself, a different backbone}{table.47}{}}
+\gdef \LT@xvi {\LT@entry 
+    {1}{31.27808pt}\LT@entry 
+    {1}{56.03993pt}\LT@entry 
+    {1}{30.03407pt}\LT@entry 
+    {1}{36.52165pt}\LT@entry 
+    {1}{62.55573pt}\LT@entry 
+    {1}{59.31216pt}\LT@entry 
+    {1}{59.31216pt}\LT@entry 
+    {1}{60.55573pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {48}{Nonlinear-branch and EAGLE comparison, first study, separate saved timing pass. Linear and nonlinear fits share data, loss and schedule; the AUF cross-transfer comparator uses 8K rather than 16K examples.}}{42}{table.48}\protected@file@percent }
+\newlabel{tab:audit-mlp1}{{48}{42}{Nonlinear-branch and EAGLE comparison, first study, separate saved timing pass. Linear and nonlinear fits share data, loss and schedule; the AUF cross-transfer comparator uses 8K rather than 16K examples}{table.48}{}}
+\gdef \LT@xvii {\LT@entry 
+    {1}{26.2701pt}\LT@entry 
+    {1}{49.09781pt}\LT@entry 
+    {1}{31.74161pt}\LT@entry 
+    {1}{38.68373pt}\LT@entry 
+    {1}{59.48277pt}\LT@entry 
+    {1}{62.95428pt}\LT@entry 
+    {1}{62.95428pt}\LT@entry 
+    {1}{64.42534pt}}
+\gdef \LT@xviii {\LT@entry 
+    {1}{42.85828pt}\LT@entry 
+    {1}{33.70485pt}\LT@entry 
+    {1}{48.55684pt}\LT@entry 
+    {1}{37.43207pt}\LT@entry 
+    {1}{26.27864pt}\LT@entry 
+    {1}{67.13649pt}\LT@entry 
+    {1}{70.8355pt}\LT@entry 
+    {1}{68.8355pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {49}{Nonlinear-branch and EAGLE comparison, second study, separate saved timing pass. Linear and nonlinear fits share data, loss and schedule; the AUF cross-transfer comparator uses 8K rather than 16K examples.}}{43}{table.49}\protected@file@percent }
+\newlabel{tab:audit-mlp2}{{49}{43}{Nonlinear-branch and EAGLE comparison, second study, separate saved timing pass. Linear and nonlinear fits share data, loss and schedule; the AUF cross-transfer comparator uses 8K rather than 16K examples}{table.49}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.3}All supervision-scaling points}{43}{subsection.I.3}\protected@file@percent }
+\newlabel{app:audit-scaling}{{I.3}{43}{All supervision-scaling points}{subsection.I.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {50}{Small-data LoRA AUF scaling; one epoch, 32 anchors, LR 1e-4, original caps and unadapted-drafter controls.}}{43}{table.50}\protected@file@percent }
+\newlabel{tab:audit-smalllora}{{50}{43}{Small-data LoRA AUF scaling; one epoch, 32 anchors, LR 1e-4, original caps and unadapted-drafter controls}{table.50}{}}
+\gdef \LT@xix {\LT@entry 
+    {1}{62.14908pt}\LT@entry 
+    {1}{44.08983pt}\LT@entry 
+    {1}{57.46266pt}\LT@entry 
+    {1}{50.77625pt}\LT@entry 
+    {1}{44.08983pt}\LT@entry 
+    {1}{44.08983pt}\LT@entry 
+    {1}{44.08983pt}\LT@entry 
+    {1}{48.77625pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {51}{Full AUF training-example and anchor sweeps used by Figure 3. Reused anchor-32/4,096 points are the original fit, not an independent replicate.}}{44}{table.51}\protected@file@percent }
+\newlabel{tab:audit-scalinglora}{{51}{44}{Full AUF training-example and anchor sweeps used by Figure 3. Reused anchor-32/4,096 points are the original fit, not an independent replicate}{table.51}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.4}EAGLE-3 fitting and evaluation details}{45}{subsection.I.4}\protected@file@percent }
+\newlabel{app:audit-eagle}{{I.4}{45}{EAGLE-3 fitting and evaluation details}{subsection.I.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.5}Serving configuration}{45}{subsection.I.5}\protected@file@percent }
+\newlabel{app:audit-serving}{{I.5}{45}{Serving configuration}{subsection.I.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.6}Probe endpoints and measurement definitions}{45}{subsection.I.6}\protected@file@percent }
+\newlabel{app:audit-probes}{{I.6}{45}{Probe endpoints and measurement definitions}{subsection.I.6}{}}
+\gdef \LT@xx {\LT@entry 
+    {1}{44.79288pt}\LT@entry 
+    {1}{61.04791pt}\LT@entry 
+    {1}{42.04149pt}\LT@entry 
+    {1}{84.83437pt}\LT@entry 
+    {1}{75.3025pt}\LT@entry 
+    {1}{87.58575pt}}
+\gdef \LT@xxi {\LT@entry 
+    {1}{42.23222pt}\LT@entry 
+    {1}{79.99745pt}\LT@entry 
+    {1}{39.76521pt}\LT@entry 
+    {1}{79.99745pt}\LT@entry 
+    {1}{71.06299pt}\LT@entry 
+    {1}{82.49269pt}}
+\gdef \LT@xxii {\LT@entry 
+    {1}{41.77681pt}\LT@entry 
+    {1}{83.52539pt}\LT@entry 
+    {1}{39.33844pt}\LT@entry 
+    {1}{79.11525pt}\LT@entry 
+    {1}{70.26631pt}\LT@entry 
+    {1}{81.52539pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {52}{Reference points for the LoRA-target probes: unadapted drafter and full map correction per task (retained latency reduction is 0\% and 100\% by definition).}}{46}{table.52}\protected@file@percent }
+\newlabel{tab:audit-ownbanks}{{52}{46}{Reference points for the LoRA-target probes: unadapted drafter and full map correction per task (retained latency reduction is 0\% and 100\% by definition)}{table.52}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {53}{Low-rank truncation of the whole map rather than of its correction from the identity.}}{46}{table.53}\protected@file@percent }
+\newlabel{tab:audit-ranklow}{{53}{46}{Low-rank truncation of the whole map rather than of its correction from the identity}{table.53}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {54}{Rank-truncated corrections $W\_\allowbreak  {}i-I$ at higher ranks (retained latency reduction relative to the full correction).}}{46}{table.54}\protected@file@percent }
+\newlabel{tab:audit-rankhigh}{{54}{46}{Rank-truncated corrections $W\_\allowbreak {}i-I$ at higher ranks (retained latency reduction relative to the full correction)}{table.54}{}}
+\gdef \LT@xxiii {\LT@entry 
+    {1}{35.11905pt}\LT@entry 
+    {1}{70.2381pt}\LT@entry 
+    {1}{33.42004pt}\LT@entry 
+    {1}{70.2381pt}\LT@entry 
+    {1}{59.19841pt}\LT@entry 
+    {1}{59.19841pt}\LT@entry 
+    {1}{68.2381pt}}
+\gdef \LT@xxiv {\LT@entry 
+    {1}{41.77681pt}\LT@entry 
+    {1}{83.52539pt}\LT@entry 
+    {1}{39.33844pt}\LT@entry 
+    {1}{79.11525pt}\LT@entry 
+    {1}{70.26631pt}\LT@entry 
+    {1}{81.52539pt}}
+\gdef \LT@xxv {\LT@entry 
+    {1}{56.79985pt}\LT@entry 
+    {1}{113.5715pt}\LT@entry 
+    {1}{113.5715pt}\LT@entry 
+    {1}{111.5715pt}}
+\gdef \LT@xxvi {\LT@entry 
+    {1}{49.08926pt}\LT@entry 
+    {1}{66.79524pt}\LT@entry 
+    {1}{35.41194pt}\LT@entry 
+    {1}{66.79524pt}\LT@entry 
+    {1}{61.55977pt}\LT@entry 
+    {1}{35.41194pt}\LT@entry 
+    {1}{80.50122pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {55}{Radial versus directional components of the fused-context change (dynamic controls).}}{47}{table.55}\protected@file@percent }
+\newlabel{tab:audit-direction}{{55}{47}{Radial versus directional components of the fused-context change (dynamic controls)}{table.55}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {56}{Rescaling the fused-context output instead of changing its direction.}}{47}{table.56}\protected@file@percent }
+\newlabel{tab:audit-rescale}{{56}{47}{Rescaling the fused-context output instead of changing its direction}{table.56}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {57}{Cosine between each prompt's learned correction and its own versus shuffled fused-context shifts.}}{47}{table.57}\protected@file@percent }
+\newlabel{tab:audit-shiftcos}{{57}{47}{Cosine between each prompt's learned correction and its own versus shuffled fused-context shifts}{table.57}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {58}{Foreign banks with both denominators exposed. The target LoRA and prompts are held fixed.}}{47}{table.58}\protected@file@percent }
+\newlabel{tab:audit-bank}{{58}{47}{Foreign banks with both denominators exposed. The target LoRA and prompts are held fixed}{table.58}{}}
+\gdef \LT@xxvii {\LT@entry 
+    {1}{79.50526pt}\LT@entry 
+    {1}{159.01054pt}\LT@entry 
+    {1}{157.01054pt}}
+\gdef \LT@xxviii {\LT@entry 
+    {1}{73.16054pt}\LT@entry 
+    {1}{43.5493pt}\LT@entry 
+    {1}{67.25067pt}\LT@entry 
+    {1}{106.79999pt}\LT@entry 
+    {1}{104.79999pt}}
+\gdef \LT@xxix {\LT@entry 
+    {1}{82.49269pt}\LT@entry 
+    {1}{44.23222pt}\LT@entry 
+    {1}{53.19492pt}\LT@entry 
+    {1}{75.53044pt}\LT@entry 
+    {1}{66.59596pt}\LT@entry 
+    {1}{73.53044pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {59}{Normalized fused-context reconstruction error of each cross-transfer objective (T1, 64 training trajectories).}}{48}{table.59}\protected@file@percent }
+\newlabel{tab:audit-crossprobe2}{{59}{48}{Normalized fused-context reconstruction error of each cross-transfer objective (T1, 64 training trajectories)}{table.59}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {60}{Per-stream feature reconstruction error and cosine to the original target for each cross-transfer objective (T1).}}{48}{table.60}\protected@file@percent }
+\newlabel{tab:audit-crossprobe3}{{60}{48}{Per-stream feature reconstruction error and cosine to the original target for each cross-transfer objective (T1)}{table.60}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {61}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on MATH.}}{48}{table.61}\protected@file@percent }
+\newlabel{tab:audit-crossprobe4}{{61}{48}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on MATH}{table.61}{}}
+\gdef \LT@xxx {\LT@entry 
+    {1}{82.49269pt}\LT@entry 
+    {1}{44.23222pt}\LT@entry 
+    {1}{53.19492pt}\LT@entry 
+    {1}{75.53044pt}\LT@entry 
+    {1}{66.59596pt}\LT@entry 
+    {1}{73.53044pt}}
+\gdef \LT@xxxi {\LT@entry 
+    {1}{82.49269pt}\LT@entry 
+    {1}{44.23222pt}\LT@entry 
+    {1}{53.19492pt}\LT@entry 
+    {1}{75.53044pt}\LT@entry 
+    {1}{66.59596pt}\LT@entry 
+    {1}{73.53044pt}}
+\gdef \LT@xxxii {\LT@entry 
+    {1}{82.49269pt}\LT@entry 
+    {1}{44.23222pt}\LT@entry 
+    {1}{53.19492pt}\LT@entry 
+    {1}{75.53044pt}\LT@entry 
+    {1}{66.59596pt}\LT@entry 
+    {1}{73.53044pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {62}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on GSM8K.}}{49}{table.62}\protected@file@percent }
+\newlabel{tab:audit-crossprobe5}{{62}{49}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on GSM8K}{table.62}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {63}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on Code.}}{49}{table.63}\protected@file@percent }
+\newlabel{tab:audit-crossprobe6}{{63}{49}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on Code}{table.63}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {64}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on Chat.}}{49}{table.64}\protected@file@percent }
+\newlabel{tab:audit-crossprobe7}{{64}{49}{Held-out frozen-drafter prediction diagnostics for cross-transfer fits on Chat}{table.64}{}}
+\gdef \LT@xxxiii {\LT@entry 
+    {1}{51.19492pt}\LT@entry 
+    {1}{60.22258pt}\LT@entry 
+    {1}{46.16682pt}\LT@entry 
+    {1}{130.52957pt}\LT@entry 
+    {1}{107.44572pt}}
+\gdef \LT@xxxiv {\LT@entry 
+    {1}{30.59515pt}\LT@entry 
+    {1}{36.66362pt}\LT@entry 
+    {1}{32.59515pt}\LT@entry 
+    {1}{53.02429pt}\LT@entry 
+    {1}{44.85828pt}\LT@entry 
+    {1}{65.25877pt}\LT@entry 
+    {1}{77.5219pt}\LT@entry 
+    {1}{55.09276pt}}
+\@writefile{lot}{\contentsline {table}{\numberline {65}{Cross-transfer with rectangular-identity initialization (T1).}}{50}{table.65}\protected@file@percent }
+\newlabel{tab:audit-crossprobe13}{{65}{50}{Cross-transfer with rectangular-identity initialization (T1)}{table.65}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {66}{Cross-transfer throughput and acceptance: earlier initialization versus rectangular identity (T1).}}{50}{table.66}\protected@file@percent }
+\newlabel{tab:audit-crossprobe14}{{66}{50}{Cross-transfer throughput and acceptance: earlier initialization versus rectangular identity (T1)}{table.66}{}}
+\gdef \LT@xxxv {\LT@entry 
+    {1}{41.86234pt}\LT@entry 
+    {1}{26.13623pt}\LT@entry 
+    {1}{48.30113pt}\LT@entry 
+    {1}{35.0134pt}\LT@entry 
+    {1}{57.14963pt}\LT@entry 
+    {1}{61.58842pt}\LT@entry 
+    {1}{48.30113pt}\LT@entry 
+    {1}{77.28587pt}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {I.7}Response-cap sensitivity}{51}{subsection.I.7}\protected@file@percent }
+\newlabel{app:audit-caps}{{I.7}{51}{Response-cap sensitivity}{subsection.I.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {67}{Response-cap and precision checks}}{51}{table.67}\protected@file@percent }
+\newlabel{tab:audit-caps6}{{67}{51}{Response-cap and precision checks}{table.67}{}}
+\gdef \@abspage@last{51}

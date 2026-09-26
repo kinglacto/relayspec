@@ -1,0 +1,58 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.168cm}>{\raggedright\arraybackslash}p{0.880cm}>{\raggedright\arraybackslash}p{1.408cm}>{\raggedright\arraybackslash}p{1.408cm}>{\raggedright\arraybackslash}p{3.168cm}>{\raggedright\arraybackslash}p{3.168cm}@{}}
+\caption{Architecture controls for T1 (Qwen3-8B $\leftarrow$ Qwen3-4B drafter), 8K examples, three epochs. Ratios are against the native Qwen3-8B DFlash drafter; the body-LoRA control adapts the native drafter itself, a different backbone.}\label{tab:audit-crossarch}\\\toprule
+Cell & Task & TPS & $\times$ native & Emitted / verification & Fit min\\\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Continued}}\\\toprule Cell & Task & TPS & $\times$ native & Emitted / verification & Fit min\\\midrule\endhead\bottomrule\endfoot
+Native-drafter body LoRA (rank 128) -- AUF & math & 230.8243 & 1.0502 & 8.6097 & 31.79\\
+Native-drafter body LoRA (rank 128) -- decay CE & math & 226.1528 & 1.0290 & 8.4241 & 31.78\\
+Native DFlash (reference) & math & 219.7874 & 1.0000 & 8.2108 & no fit\\
+Five maps -- MSE50 & math & 219.4753 & 0.9986 & 7.9776 & 17.79\\
+Five maps -- MSE100 & math & 219.3158 & 0.9979 & 7.9994 & 53.90\\
+Joint map on concatenated streams -- decay CE & math & 195.2239 & 0.8882 & 6.9644 & 33.29\\
+Five maps -- decay CE & math & 194.6915 & 0.8858 & 6.9474 & 28.24\\
+Five maps -- AUF & math & 194.2206 & 0.8837 & 6.8923 & 31.64\\
+Joint map on concatenated streams -- AUF & math & 193.3218 & 0.8796 & 6.9562 & 36.40\\
+Rank-128 factorized maps -- decay CE & math & 149.9202 & 0.6821 & 5.2374 & 24.06\\
+Rank-128 factorized maps -- AUF & math & 143.0149 & 0.6507 & 4.9728 & 29.49\\
+Rank-56 factorized maps -- decay CE & math & 119.0842 & 0.5418 & 4.2197 & 24.61\\
+Rank-56 factorized maps -- AUF & math & 109.9603 & 0.5003 & 3.7969 & 25.22\\
+Rank-28 factorized maps -- decay CE & math & 93.2439 & 0.4242 & 3.2391 & 28.12\\
+Rank-28 factorized maps -- AUF & math & 82.5736 & 0.3757 & 2.8760 & 29.76\\
+Fusion update $\Delta F$ -- decay CE & math & 80.2527 & 0.3651 & 2.8394 & 27.68\\
+Fusion update $\Delta F$ -- AUF & math & 80.1810 & 0.3648 & 2.8402 & 26.90\\
+Native EAGLE-3 drafter & math & 72.1780 & 0.3284 & 3.6199 & external checkpoint\\
+Native-drafter body LoRA (rank 128) -- AUF & gsm & 194.8627 & 1.0951 & 7.0986 & 31.79\\
+Native-drafter body LoRA (rank 128) -- decay CE & gsm & 187.6579 & 1.0546 & 6.8111 & 31.78\\
+Native DFlash (reference) & gsm & 177.9411 & 1.0000 & 6.4788 & no fit\\
+Five maps -- MSE100 & gsm & 176.1834 & 0.9901 & 6.2244 & 53.90\\
+Five maps -- MSE50 & gsm & 173.5459 & 0.9753 & 6.2568 & 17.79\\
+Five maps -- decay CE & gsm & 163.4700 & 0.9187 & 5.6926 & 28.24\\
+Five maps -- AUF & gsm & 162.0495 & 0.9107 & 5.6773 & 31.64\\
+Native EAGLE-3 drafter & gsm & 75.5792 & 0.4247 & 3.6926 & external checkpoint\\
+Native-drafter body LoRA (rank 128) -- AUF & code & 155.3287 & 1.0244 & 5.8636 & 31.79\\
+Native-drafter body LoRA (rank 128) -- decay CE & code & 153.8642 & 1.0148 & 5.7508 & 31.78\\
+Native DFlash (reference) & code & 151.6250 & 1.0000 & 5.6441 & no fit\\
+Five maps -- MSE50 & code & 126.1823 & 0.8322 & 4.6912 & 17.79\\
+Five maps -- MSE100 & code & 125.5835 & 0.8283 & 4.6968 & 53.90\\
+Joint map on concatenated streams -- decay CE & code & 70.9838 & 0.4682 & 2.8271 & 33.29\\
+Joint map on concatenated streams -- AUF & code & 68.2183 & 0.4499 & 2.7418 & 36.40\\
+Native EAGLE-3 drafter & code & 63.8810 & 0.4213 & 3.3384 & external checkpoint\\
+Five maps -- decay CE & code & 61.5596 & 0.4060 & 2.4489 & 28.24\\
+Five maps -- AUF & code & 58.3696 & 0.3850 & 2.3456 & 31.64\\
+Rank-128 factorized maps -- decay CE & code & 43.8303 & 0.2891 & 1.7185 & 24.06\\
+Rank-128 factorized maps -- AUF & code & 41.5391 & 0.2740 & 1.6302 & 29.49\\
+Rank-56 factorized maps -- decay CE & code & 38.7609 & 0.2556 & 1.4981 & 24.61\\
+Rank-56 factorized maps -- AUF & code & 37.3163 & 0.2461 & 1.4330 & 25.22\\
+Rank-28 factorized maps -- decay CE & code & 35.8736 & 0.2366 & 1.3653 & 28.12\\
+Rank-28 factorized maps -- AUF & code & 34.7612 & 0.2293 & 1.3335 & 29.76\\
+Fusion update $\Delta F$ -- AUF & code & 33.8244 & 0.2231 & 1.2953 & 26.90\\
+Fusion update $\Delta F$ -- decay CE & code & 33.6595 & 0.2220 & 1.2921 & 27.68\\
+Native-drafter body LoRA (rank 128) -- AUF & chat & 91.9628 & 1.0275 & 3.4139 & 31.79\\
+Native-drafter body LoRA (rank 128) -- decay CE & chat & 90.2557 & 1.0084 & 3.3477 & 31.78\\
+Native DFlash (reference) & chat & 89.5033 & 1.0000 & 3.3236 & no fit\\
+Five maps -- MSE100 & chat & 79.7790 & 0.8914 & 2.8186 & 53.90\\
+Five maps -- MSE50 & chat & 79.4945 & 0.8882 & 2.8125 & 17.79\\
+Native EAGLE-3 drafter & chat & 61.8191 & 0.6907 & 3.1783 & external checkpoint\\
+Five maps -- decay CE & chat & 51.3131 & 0.5733 & 1.8115 & 28.24\\
+Five maps -- AUF & chat & 49.9253 & 0.5578 & 1.7667 & 31.64\\
+\end{longtable}\endgroup

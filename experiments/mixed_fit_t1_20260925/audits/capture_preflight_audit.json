@@ -1,0 +1,238 @@
+{
+  "scope": "preflight",
+  "passed": true,
+  "contract": "2b44ee15f6967f8c1d1d8ab1ec3bc2b4913c2c50ce10a1df56e38c5a83046371",
+  "folder": "/tmp/yashas.kotre/spec_decode/experiments/mixed_fit_t1_20260925/preflight_collection/math/2b44ee15f6967f8c1d1d8ab1ec3bc2b4913c2c50ce10a1df56e38c5a83046371",
+  "records": 6,
+  "deep_checked_records": 6,
+  "import_summary": {
+    "imported": 6,
+    "already_present": 0,
+    "stop": 4,
+    "length": 2,
+    "anomalous_unterminated_below_cap": [],
+    "records": 6,
+    "contract": "2b44ee15f6967f8c1d1d8ab1ec3bc2b4913c2c50ce10a1df56e38c5a83046371",
+    "preflight": true,
+    "gpu_job_id": "37789"
+  },
+  "reference_matched_format": {
+    "target": {
+      "keys": [
+        "features",
+        "fingerprint",
+        "id",
+        "positions"
+      ],
+      "dtype": "torch.bfloat16",
+      "ndim": 2,
+      "width": 20480
+    },
+    "source": {
+      "keys": [
+        "features",
+        "fingerprint",
+        "id",
+        "positions"
+      ],
+      "dtype": "torch.bfloat16",
+      "ndim": 2,
+      "width": 12800
+    }
+  },
+  "historical_half_cache_crosscheck": [
+    {
+      "id": "b2559ffa3c0089d77801c2970262d23fc47b8e995b6c8fc639390dcdd31093bf",
+      "positions_subset_of_half_cache": true,
+      "target_relative_error": 0.0,
+      "target_shape_match": true,
+      "source_relative_error": 0.0,
+      "source_shape_match": true
+    },
+    {
+      "id": "1f80babf8d644998c4b575cd9c45fad9597387e16953bbf80afa2c25908e4e54",
+      "positions_subset_of_half_cache": true,
+      "target_relative_error": 0.0,
+      "target_shape_match": true,
+      "source_relative_error": 0.0,
+      "source_shape_match": true
+    },
+    {
+      "id": "2975807d687e55e3517e8f38b9c17876d157fe315cd3633ced8004c2b5d95a3c",
+      "positions_subset_of_half_cache": true,
+      "target_relative_error": 0.0,
+      "target_shape_match": true,
+      "source_relative_error": 0.0,
+      "source_shape_match": true
+    },
+    {
+      "id": "b241e0dd4c15e6641cc4c3cf39c05f97dc4c5a5641c711404433f2d5806300b4",
+      "positions_subset_of_half_cache": true,
+      "target_relative_error": 0.0,
+      "target_shape_match": true,
+      "source_relative_error": 0.0,
+      "source_shape_match": true
+    },
+    {
+      "id": "c5ff23566f9c45b85367accb518fb5ea0f0921661d03e8b2cae57f2124b2062b",
+      "positions_subset_of_half_cache": true,
+      "target_relative_error": 0.0,
+      "target_shape_match": true,
+      "source_relative_error": 0.0,
+      "source_shape_match": true
+    },
+    {
+      "id": "9a0895d3e4e194a560fa26e17ef301737d43163390e5cc36119d33663efbf3d7",
+      "positions_subset_of_half_cache": true,
+      "target_relative_error": 0.0,
+      "target_shape_match": true,
+      "source_relative_error": 0.0,
+      "source_shape_match": true
+    }
+  ],
+  "historical_crosscheck_flagged_for_manual_review": [],
+  "total_tokens": 11755,
+  "problems": [],
+  "rows": [
+    {
+      "id": "b2559ffa3c0089d77801c2970262d23fc47b8e995b6c8fc639390dcdd31093bf",
+      "source_row_id": 6403,
+      "tokens": 832,
+      "prompt_tokens": 75,
+      "output_tokens": 757,
+      "finish_reason": "stop",
+      "positions": 209,
+      "feature_shapes": {
+        "target": [
+          209,
+          20480
+        ],
+        "source": [
+          209,
+          12800
+        ]
+      },
+      "problems": [],
+      "prompt": "A point $(x,y)$ is randomly and uniformly chosen inside the square with vertices (0,0), (0,3), (3,3), and (3,0). What is the probability that $x+y < 4$?\nSolve the problem and put your final answer within \\boxed{}.",
+      "decoded_output_head": "We are given a square with vertices at $(0,0)$, $(0,3)$, $(3,3)$, and $(3,0)$. This is a square of side length 3, so its area is:\n\n$$\n\\text{Area of square} = 3 \\times 3 = 9\n$$\n\nWe are to find the **probability** that a randomly chosen point $(x, y)$ inside this square satisfies the inequality:\n\n$$\nx + y < 4\n$$\n\n---\n\n### Step 1: Understand the region defined by $x + y < 4$\n\nThe inequality $x + y < 4$ represents the region **below** the line $x + y = 4$.\n\nWe can sketch this line in the square. The line $x + y = 4$ intersects the square at:\n\n- When $x = 0$, $y = 4$ → but $y = 4$ is **",
+      "decoded_output_tail": "Area of square} - \\text{Area of triangle} = 9 - 2 = 7\n$$\n\n---\n\n### Step 3: Compute the probability\n\nSince the point is chosen **uniformly** at random, the probability is the ratio of the favorable area to the total area:\n\n$$\n\\text{Probability} = \\frac{\\text{Area where } x + y < 4}{\\text{Area of square}} = \\frac{7}{9}\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\frac{7}{9}}\n$$<|im_end|>"
+    },
+    {
+      "id": "1f80babf8d644998c4b575cd9c45fad9597387e16953bbf80afa2c25908e4e54",
+      "source_row_id": 147246,
+      "tokens": 4142,
+      "prompt_tokens": 46,
+      "output_tokens": 4096,
+      "finish_reason": "length",
+      "positions": 1036,
+      "feature_shapes": {
+        "target": [
+          1036,
+          20480
+        ],
+        "source": [
+          1036,
+          12800
+        ]
+      },
+      "problems": [],
+      "prompt": "Find the roots of the equation \\( z^2 - z = 6 - 6i \\).\nSolve the problem and put your final answer within \\boxed{}.",
+      "decoded_output_head": "We are given the equation:\n\n$$\nz^2 - z = 6 - 6i\n$$\n\n### Step 1: Rearrange the equation\nBring all terms to one side:\n\n$$\nz^2 - z - (6 - 6i) = 0\n$$\n\n$$\nz^2 - z - 6 + 6i = 0\n$$\n\nSo the quadratic equation is:\n\n$$\nz^2 - z + (-6 + 6i) = 0\n$$\n\n### Step 2: Use the quadratic formula\nFor a general quadratic equation $ az^2 + bz + c = 0 $, the roots are:\n\n$$\nz = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}\n$$\n\nIn our case:\n- $ a = 1 $\n- $ b = -1 $\n- $ c = -6 + 6i $\n\nSo:\n\n$$\n",
+      "decoded_output_tail": "}{53} $: not integer.\n\nTry $ a = 107 $, $ b = -\\frac{12}{107} $: not integer.\n\nTry $ a = 108 $, $ b = -\\frac{1}{9} $: not integer.\n\nTry $ a = 109 $, $ b = -\\frac{12}{109} $: not integer.\n\nTry $ a = 110 $, $ b = -\\frac{6}{55} $: not integer.\n\n"
+    },
+    {
+      "id": "2975807d687e55e3517e8f38b9c17876d157fe315cd3633ced8004c2b5d95a3c",
+      "source_row_id": 98337,
+      "tokens": 70,
+      "prompt_tokens": 36,
+      "output_tokens": 34,
+      "finish_reason": "stop",
+      "positions": 18,
+      "feature_shapes": {
+        "target": [
+          18,
+          20480
+        ],
+        "source": [
+          18,
+          12800
+        ]
+      },
+      "problems": [],
+      "prompt": "The square root of $64$ is ______.\nSolve the problem and put your final answer within \\boxed{}.",
+      "decoded_output_head": "The square root of $ 64 $ is:\n\n$$\n\\sqrt{64} = 8\n$$\n\n**Answer:** $\\boxed{8}$<|im_end|>",
+      "decoded_output_tail": "The square root of $ 64 $ is:\n\n$$\n\\sqrt{64} = 8\n$$\n\n**Answer:** $\\boxed{8}$<|im_end|>"
+    },
+    {
+      "id": "b241e0dd4c15e6641cc4c3cf39c05f97dc4c5a5641c711404433f2d5806300b4",
+      "source_row_id": 83271,
+      "tokens": 486,
+      "prompt_tokens": 111,
+      "output_tokens": 375,
+      "finish_reason": "stop",
+      "positions": 122,
+      "feature_shapes": {
+        "target": [
+          122,
+          20480
+        ],
+        "source": [
+          122,
+          12800
+        ]
+      },
+      "problems": [],
+      "prompt": "Hazel put up a lemonade stand. She sold half her lemonade to a construction crew. She sold 18 cups to kids on bikes. She gave away some portion of that amount to her friends. Then she drank the last cup of lemonade herself. Hazel made 56 cups of lemonade. What is the ratio of the lemonade given to her friends to the lemonade sold to kids on bikes?\nSolve the problem and put your final answer within \\boxed{}.",
+      "decoded_output_head": "We are given the following information:\n\n- Hazel made **56 cups** of lemonade.\n- She sold **half** of her lemonade to a construction crew.\n- She sold **18 cups** to kids on bikes.\n- She gave away **some portion** of that amount (18 cups) to her friends.\n- She drank **1 cup** herself.\n- We are to find the **ratio** of the lemonade given to her friends to the lemonade sold to kids on bikes.\n\n---\n\n### Step 1: Determine how much lemonade was sold to the construction crew\n\nShe sold **half** of her lemonade to the construction crew:\n\n$$\n\\frac{1}{2} \\times 56 = 28 \\text{ cups}\n$$\n\n---\n\n### Step 2: Total lemonade sold or given away\n\nSo far, we have:\n\n- Sold to construction crew: **28 cups**\n- Sold to kids on bikes: **1",
+      "decoded_output_tail": " - 47 = 9 \\text{ cups}\n$$\n\n---\n\n### Step 3: Find the ratio\n\nWe are asked for the **ratio of the lemonade given to her friends to the lemonade sold to kids on bikes**.\n\n- Lemonade given to friends: **9 cups**\n- Lemonade sold to kids on bikes: **18 cups**\n\nSo the ratio is:\n\n$$\n\\frac{9}{18} = \\frac{1}{2}\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\frac{1}{2}}\n$$<|im_end|>"
+    },
+    {
+      "id": "c5ff23566f9c45b85367accb518fb5ea0f0921661d03e8b2cae57f2124b2062b",
+      "source_row_id": 122663,
+      "tokens": 1665,
+      "prompt_tokens": 154,
+      "output_tokens": 1511,
+      "finish_reason": "stop",
+      "positions": 417,
+      "feature_shapes": {
+        "target": [
+          417,
+          20480
+        ],
+        "source": [
+          417,
+          12800
+        ]
+      },
+      "problems": [],
+      "prompt": "The triangle \\(A_{1} B_{1} C_{1}\\) is obtained from triangle \\(A B C\\) by a rotation through an angle \\(\\alpha\\left(\\alpha<180^{\\circ}\\right)\\) around the center of its circumcircle. Prove that the points of intersection of the sides \\(AB\\) and \\(A_{1} B_{1}\\), \\(BC\\) and \\(B_{1} C_{1}\\), \\(CA\\) and \\(C_{1} A_{1}\\) (or their extensions) are the vertices of a triangle similar to triangle \\(A B C\\).\nSolve the problem and put your final answer within \\boxed{}.",
+      "decoded_output_head": "We are given a triangle $ \\triangle ABC $, and a triangle $ \\triangle A_1B_1C_1 $, which is obtained by **rotating** triangle $ ABC $ about the **circumcenter** of $ \\triangle ABC $ by an angle $ \\alpha $, where $ \\alpha < 180^\\circ $. We are to prove that the **points of intersection** of the sides $ AB $ and $ A_1B_1 $, $ BC $ and $ B_1C_1 $, and $ CA $ and $ C_1A_1 $ (or their extensions) form a triangle that is **similar** to triangle $ ABC $.\n\n---\n\n### Step 1: Understand the Setup\n\nLet $ O $ be the **circumcenter** of triangle $ ABC $. Then, triangle $ A_1B_1C_1 $ is obtained by **rotating** triangle $ ABC $ about point $ O",
+      "decoded_output_tail": "** to triangle $ ABC $, because the angles between the sides of $ PQR $ are the same as those of $ ABC $, and the sides are scaled by a factor (due to the rotation).\n\nThus, triangle $ PQR $ is **similar** to triangle $ ABC $.\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{The triangle formed by the intersections of the sides of } \\triangle ABC \\text{ and its rotated image } \\triangle A_1B_1C_1 \\text{ is similar to } \\triangle ABC.}\n$$<|im_end|>"
+    },
+    {
+      "id": "9a0895d3e4e194a560fa26e17ef301737d43163390e5cc36119d33663efbf3d7",
+      "source_row_id": 27439,
+      "tokens": 4560,
+      "prompt_tokens": 464,
+      "output_tokens": 4096,
+      "finish_reason": "length",
+      "positions": 1140,
+      "feature_shapes": {
+        "target": [
+          1140,
+          20480
+        ],
+        "source": [
+          1140,
+          12800
+        ]
+      },
+      "problems": [],
+      "prompt": "Reading comprehension:<br/>Definition: The values of unknowns that satisfy both equations and inequalities are called \"ideal solutions\" of these equations and inequalities. For example, given the equation $2x-1=1$ and the inequality $x+1 \\gt 0$, when $x=1$, $2x-1=2\\times 1-1=1$ and $1+1=2 \\gt 0$ both hold true. In this case, \"$x=1$\" is considered an \"ideal solution\" of the equation $2x-1=1$ and the inequality $x+1 \\gt 0\".<br/>Problem solving:<br/>$(1)$ Please determine which of the following inequalities (or sets of inequalities) the solution of the equation $4x-3=1$ is an \"ideal solution\" to ______ (write the corresponding numbers directly);<br/>①$x-3 \\gt 3x-1$<br/>②$4\\left(x-1\\right)\\leqslant 2$<br/>③$\\left\\{\\begin{array}{c}x+2＞0\\\\ 3x-3≤1\\end{array}\\right.$<br/>$(2)$ If $\\left\\{\\begin{ar",
+      "decoded_output_head": "We are given a definition of **\"ideal solutions\"** as values of unknowns that satisfy **both** equations and inequalities. Let's solve each part step by step.\n\n---\n\n### **(1) Determine which inequalities the solution of the equation $4x - 3 = 1$ is an \"ideal solution\" to.**\n\n#### Step 1: Solve the equation\n$$\n4x - 3 = 1 \\Rightarrow 4x = 4 \\Rightarrow x = 1\n$$\n\nSo, the solution to the equation is $x = 1$.\n\nNow, we check which of the given inequalities are satisfied by $x = 1$.\n\n---\n\n#### ① $x - 3 > 3x - 1$\n\nSubstitute $x = 1$:\n$$\n1 - 3 = -2,\\quad 3(1) - 1 = 2 \\Rightarrow -2 > 2 \\quad \\text{False",
+      "decoded_output_tail": ".5 \\geq 0$ ✅\n- For $n = 2$: $m \\geq 4$, $m + n = 5.5 + 2 = 7.5 \\geq 0$ ✅\n- For $n = 3$: $m \\geq 4.5$, $m + n = 5.5 + 3 = 8.5 \\geq 0$ ✅\n- For $n = -2$: $m \\geq 2$, $m + n = 5"
+    }
+  ],
+  "manual_review_required": "Inspect decoded rows (preflight) and every flagged cross-check before writing a release.",
+  "slurm_job": "37790"
+}

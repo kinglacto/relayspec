@@ -1,0 +1,16 @@
+\begin{table}[htbp]\centering
+\caption{Qwen3-8B $\leftarrow$ Qwen3-4B on 128 new MATH and 128 new Chat prompts never used during development, with the same three math fits and the Table~\ref{tab:main} protocol. Throughput is mean per-request tokens/s over timing passes ($\pm$ SD across passes); $\tau$ is pooled acceptance length.}\label{tab:x-fresh}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Workload&Method&Passes&Throughput&$\tau$&$\times$native&$\times$AR\\\midrule
+MATH&Native Qwen3-8B drafter&3&223.80{\scriptsize$\pm$0.19}&8.001&1.000&5.88\\
+&RelaySpec, original fit&3&224.50{\scriptsize$\pm$0.73}&7.841&1.003&5.89\\
+&RelaySpec, subset 43&3&225.21{\scriptsize$\pm$1.79}&7.866&1.006&5.91\\
+&RelaySpec, subset 44&3&225.33{\scriptsize$\pm$0.56}&7.856&1.007&5.92\\
+&Autoregressive&1&38.09{\scriptsize$\pm$0.00}&1.000&0.170&1.00\\\midrule
+Chat&Native Qwen3-8B drafter&3&72.08{\scriptsize$\pm$0.06}&2.591&1.000&1.91\\
+&RelaySpec, original fit&3&66.32{\scriptsize$\pm$0.25}&2.309&0.920&1.76\\
+&RelaySpec, subset 43&3&66.05{\scriptsize$\pm$0.21}&2.311&0.916&1.75\\
+&RelaySpec, subset 44&3&66.51{\scriptsize$\pm$0.04}&2.319&0.923&1.76\\
+&Autoregressive&1&37.77{\scriptsize$\pm$0.00}&1.000&0.524&1.00\\
+\bottomrule\end{tabular}\end{table}

@@ -1,0 +1,38 @@
+[
+ {
+  "tag": "native",
+  "method": "native",
+  "node": "node09",
+  "preflight": [
+   "experiments/longbench_check_20260925/longbench_eval.py",
+   "--method",
+   "native",
+   "--preflight"
+  ],
+  "full": [
+   "experiments/longbench_check_20260925/longbench_eval.py",
+   "--method",
+   "native"
+  ],
+  "est_minutes": 12,
+  "limit_minutes": 60
+ },
+ {
+  "tag": "ar",
+  "method": "ar",
+  "node": "node09",
+  "preflight": [
+   "experiments/longbench_check_20260925/longbench_eval.py",
+   "--method",
+   "ar",
+   "--preflight"
+  ],
+  "full": [
+   "experiments/longbench_check_20260925/longbench_eval.py",
+   "--method",
+   "ar"
+  ],
+  "est_minutes": 22,
+  "limit_minutes": 90
+ }
+]

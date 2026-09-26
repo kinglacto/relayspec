@@ -1,0 +1,5 @@
+{
+  "evaluation_preflight_authorized": true,
+  "evaluation_authorized": true,
+  "note": "Prepared 2026-09-25, NOT launched. Set evaluation_preflight_authorized=true (then rebuild/copy the archive) only after the user authorizes the Spec-Bench preflights (this also gates the CPU-only node tokenization check); set evaluation_authorized=true only after audit_preflights.py passes and the user authorizes the full runs. Full runs additionally require per-contract releases in validation/. | 2026-09-25: preflights authorized by the user (\"proceed with specbench plan and launch, go\"). | 2026-09-25: full runs authorized after audit_preflights ALL PASSED (88 releases; 4 reviewed BF16 near-tie exceptions)."
+}

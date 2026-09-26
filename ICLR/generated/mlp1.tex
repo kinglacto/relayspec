@@ -1,0 +1,15 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.077cm}>{\raggedright\arraybackslash}p{1.555cm}>{\raggedright\arraybackslash}p{0.957cm}>{\raggedright\arraybackslash}p{1.196cm}>{\raggedright\arraybackslash}p{1.914cm}>{\raggedright\arraybackslash}p{2.034cm}>{\raggedright\arraybackslash}p{2.034cm}>{\raggedright\arraybackslash}p{2.153cm}@{}}
+\caption{Phase 1 nonlinear/EAGLE comparison, separate saved timing pass. Same data/loss/schedule for linear and MLP; the old AUF cross-transfer comparator uses 8k rather than 16k.}\label{tab:audit-mlp1}\\\toprule
+Dataset & Method & Mean TPS & Pooled TPS & vs family native & Acceptance length & Total latency (s) & Latency saving vs native\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Dataset & Method & Mean TPS & Pooled TPS & vs family native & Acceptance length & Total latency (s) & Latency saving vs native\\\midrule\endhead\bottomrule\endfoot
+GSM8K & 5W AUF & 179.83 & 169.22 & 1.3951$\times$ & 5.988 & 115.55 & 24.32\%\\
+GSM8K & MLP AUF & 177.94 & 166.56 & 1.3805$\times$ & 5.953 & 117.39 & 23.12\%\\
+GSM8K & DFlash native & 128.90 & 128.06 & 1.0000$\times$ & 4.472 & 152.69 & 0.00\%\\
+KiCad & MLP AUF & 321.76 & 320.43 & 1.9098$\times$ & 11.411 & 2013.36 & 47.16\%\\
+KiCad & 5W AUF & 312.47 & 310.91 & 1.8547$\times$ & 11.256 & 2074.97 & 45.54\%\\
+KiCad & DFlash native & 168.48 & 169.33 & 1.0000$\times$ & 5.991 & 3810.01 & 0.00\%\\
+Nano\-Coder & 5W AUF & 171.73 & 162.25 & 1.1389$\times$ & 5.552 & 171.73 & 10.61\%\\
+Nano\-Coder & MLP AUF & 169.74 & 159.78 & 1.1257$\times$ & 5.520 & 174.39 & 9.22\%\\
+Nano\-Coder & DFlash native & 150.79 & 145.04 & 1.0000$\times$ & 5.111 & 192.11 & 0.00\%\\
+\end{longtable}\endgroup

@@ -1,0 +1,366 @@
+[
+ {
+  "tag": "math_mapped_original",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 224.4975633762748,
+  "mean_tps_sd": 0.7322463209761603,
+  "acceptance": 7.841373671300082,
+  "acceptance_sd": 0.0,
+  "x_native": 1.0031145831896173,
+  "x_ar": 5.89440817776206,
+  "per_pass": {
+   "1": {
+    "mean_tps": 223.6654114791919,
+    "pooled_tps": 212.41715982923054,
+    "acceptance": 7.841373671300082,
+    "output_tokens": 86438,
+    "seconds": 406.92569314781576,
+    "job_id": "37924",
+    "gpu": "NVIDIA L40S"
+   },
+   "2": {
+    "mean_tps": 224.78392005208036,
+    "pooled_tps": 213.32805472769692,
+    "acceptance": 7.841373671300082,
+    "output_tokens": 86438,
+    "seconds": 405.1881507583894,
+    "job_id": "37927",
+    "gpu": "NVIDIA L40S"
+   },
+   "0": {
+    "mean_tps": 225.04335859755213,
+    "pooled_tps": 213.47353571942034,
+    "acceptance": 7.841373671300082,
+    "output_tokens": 86438,
+    "seconds": 404.9120173547417,
+    "job_id": "37695",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "math_mapped_subset43",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 225.21310238200616,
+  "mean_tps_sd": 1.7913350047366552,
+  "acceptance": 7.865670281600291,
+  "acceptance_sd": 0.0,
+  "x_native": 1.0063118010154835,
+  "x_ar": 5.913195370386603,
+  "per_pass": {
+   "2": {
+    "mean_tps": 223.1446530715228,
+    "pooled_tps": 211.77540172704383,
+    "acceptance": 7.865670281600291,
+    "output_tokens": 86438,
+    "seconds": 408.1588290948421,
+    "job_id": "37932",
+    "gpu": "NVIDIA L40S"
+   },
+   "1": {
+    "mean_tps": 226.25170729587404,
+    "pooled_tps": 213.6437941097509,
+    "acceptance": 7.865670281600291,
+    "output_tokens": 86438,
+    "seconds": 404.5893322583288,
+    "job_id": "37930",
+    "gpu": "NVIDIA L40S"
+   },
+   "0": {
+    "mean_tps": 226.2429467786216,
+    "pooled_tps": 213.81327606917026,
+    "acceptance": 7.865670281600291,
+    "output_tokens": 86438,
+    "seconds": 404.2686291006394,
+    "job_id": "37928",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "math_mapped_subset44",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 225.33342016650815,
+  "mean_tps_sd": 0.5577202015271042,
+  "acceptance": 7.856362643364282,
+  "acceptance_sd": 0.0,
+  "x_native": 1.0068494127491516,
+  "x_ar": 5.916354434218891,
+  "per_pass": {
+   "0": {
+    "mean_tps": 225.9588594562036,
+    "pooled_tps": 213.94192009201745,
+    "acceptance": 7.856362643364282,
+    "output_tokens": 86438,
+    "seconds": 404.0255409637466,
+    "job_id": "37931",
+    "gpu": "NVIDIA L40S"
+   },
+   "2": {
+    "mean_tps": 224.88776785310088,
+    "pooled_tps": 212.93107867686973,
+    "acceptance": 7.856362643364282,
+    "output_tokens": 86438,
+    "seconds": 405.9435594705865,
+    "job_id": "37925",
+    "gpu": "NVIDIA L40S"
+   },
+   "1": {
+    "mean_tps": 225.15363319021995,
+    "pooled_tps": 213.28781683368908,
+    "acceptance": 7.856362643364282,
+    "output_tokens": 86438,
+    "seconds": 405.2645916827023,
+    "job_id": "37933",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "math_native",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 223.80051804494437,
+  "mean_tps_sd": 0.19271213375362678,
+  "acceptance": 8.00129785853342,
+  "acceptance_sd": 0.0,
+  "x_native": 1.0,
+  "x_ar": 5.876106555065253,
+  "per_pass": {
+   "2": {
+    "mean_tps": 223.62301219600124,
+    "pooled_tps": 210.8787599698174,
+    "acceptance": 8.00129785853342,
+    "output_tokens": 86438,
+    "seconds": 409.8942919257097,
+    "job_id": "37929",
+    "gpu": "NVIDIA L40S"
+   },
+   "0": {
+    "mean_tps": 223.77305254708492,
+    "pooled_tps": 210.94330141363028,
+    "acceptance": 8.00129785853342,
+    "output_tokens": 86438,
+    "seconds": 409.76887827552855,
+    "job_id": "37923",
+    "gpu": "NVIDIA L40S"
+   },
+   "1": {
+    "mean_tps": 224.00548939174695,
+    "pooled_tps": 211.16010619175677,
+    "acceptance": 8.00129785853342,
+    "output_tokens": 86438,
+    "seconds": 409.3481555720791,
+    "job_id": "37926",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "math_ar",
+  "passes": 1,
+  "expected_passes": 1,
+  "mean_tps": 38.08653160859148,
+  "mean_tps_sd": 0.0,
+  "acceptance": 1.0,
+  "acceptance_sd": 0.0,
+  "x_native": 0.17018071245457445,
+  "x_ar": 1.0,
+  "per_pass": {
+   "0": {
+    "mean_tps": 38.08653160859148,
+    "pooled_tps": 37.989107670654334,
+    "acceptance": 1.0,
+    "output_tokens": 83558,
+    "seconds": 2199.525209289044,
+    "job_id": "37688",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "chat_mapped_original",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 66.32204210845583,
+  "mean_tps_sd": 0.25087739628619854,
+  "acceptance": 2.3085683409879674,
+  "acceptance_sd": 0.0,
+  "x_native": 0.9201627320603137,
+  "x_ar": 1.7561450317887868,
+  "per_pass": {
+   "0": {
+    "mean_tps": 66.47758407406744,
+    "pooled_tps": 62.81681748242918,
+    "acceptance": 2.3085683409879674,
+    "output_tokens": 111214,
+    "seconds": 1770.4494505967014,
+    "job_id": "37689",
+    "gpu": "NVIDIA L40S"
+   },
+   "1": {
+    "mean_tps": 66.03262403573949,
+    "pooled_tps": 62.45685736351467,
+    "acceptance": 2.3085683409879674,
+    "output_tokens": 111214,
+    "seconds": 1780.6531531470828,
+    "job_id": "37676",
+    "gpu": "NVIDIA L40S"
+   },
+   "2": {
+    "mean_tps": 66.45591821556057,
+    "pooled_tps": 62.79813509559835,
+    "acceptance": 2.3085683409879674,
+    "output_tokens": 111214,
+    "seconds": 1770.9761576629244,
+    "job_id": "37690",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "chat_mapped_subset43",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 66.05116682795808,
+  "mean_tps_sd": 0.20688756343767645,
+  "acceptance": 2.3114024136496045,
+  "acceptance_sd": 0.0,
+  "x_native": 0.9164045646362345,
+  "x_ar": 1.748972510211381,
+  "per_pass": {
+   "0": {
+    "mean_tps": 66.28546897540362,
+    "pooled_tps": 62.68269171522759,
+    "acceptance": 2.3114024136496045,
+    "output_tokens": 111214,
+    "seconds": 1774.237783298362,
+    "job_id": "37677",
+    "gpu": "NVIDIA L40S"
+   },
+   "2": {
+    "mean_tps": 65.97438085899165,
+    "pooled_tps": 62.46031268974302,
+    "acceptance": 2.3114024136496045,
+    "output_tokens": 111214,
+    "seconds": 1780.55464679515,
+    "job_id": "37678",
+    "gpu": "NVIDIA L40S"
+   },
+   "1": {
+    "mean_tps": 65.893650649479,
+    "pooled_tps": 62.375723241530906,
+    "acceptance": 2.3114024136496045,
+    "output_tokens": 111214,
+    "seconds": 1782.9693063334562,
+    "job_id": "37691",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "chat_mapped_subset44",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 66.51350603898575,
+  "mean_tps_sd": 0.03561360327745567,
+  "acceptance": 2.318929525718103,
+  "acceptance_sd": 0.0,
+  "x_native": 0.9228191335794244,
+  "x_ar": 1.7612148158255483,
+  "per_pass": {
+   "2": {
+    "mean_tps": 66.49292325054441,
+    "pooled_tps": 62.92206224824948,
+    "acceptance": 2.318929525718103,
+    "output_tokens": 111214,
+    "seconds": 1767.488159577828,
+    "job_id": "37693",
+    "gpu": "NVIDIA L40S"
+   },
+   "0": {
+    "mean_tps": 66.49296578788238,
+    "pooled_tps": 62.92260561105301,
+    "acceptance": 2.318929525718103,
+    "output_tokens": 111214,
+    "seconds": 1767.4728965843096,
+    "job_id": "37692",
+    "gpu": "NVIDIA L40S"
+   },
+   "1": {
+    "mean_tps": 66.55462907853048,
+    "pooled_tps": 62.97907270614276,
+    "acceptance": 2.318929525718103,
+    "output_tokens": 111214,
+    "seconds": 1765.888178743422,
+    "job_id": "37679",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "chat_native",
+  "passes": 3,
+  "expected_passes": 3,
+  "mean_tps": 72.07642713366121,
+  "mean_tps_sd": 0.058100713055373475,
+  "acceptance": 2.5911688554034193,
+  "acceptance_sd": 0.0,
+  "x_native": 1.0,
+  "x_ar": 1.9085157120595893,
+  "per_pass": {
+   "1": {
+    "mean_tps": 72.02489927803566,
+    "pooled_tps": 68.16054941082847,
+    "acceptance": 2.5911688554034193,
+    "output_tokens": 111214,
+    "seconds": 1631.6476460550912,
+    "job_id": "37694",
+    "gpu": "NVIDIA L40S"
+   },
+   "2": {
+    "mean_tps": 72.06498416791221,
+    "pooled_tps": 68.22785614358658,
+    "acceptance": 2.5911688554034193,
+    "output_tokens": 111214,
+    "seconds": 1630.038026784081,
+    "job_id": "37681",
+    "gpu": "NVIDIA L40S"
+   },
+   "0": {
+    "mean_tps": 72.13939795503576,
+    "pooled_tps": 68.28371245967713,
+    "acceptance": 2.5911688554034193,
+    "output_tokens": 111214,
+    "seconds": 1628.7046499657445,
+    "job_id": "37680",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ },
+ {
+  "tag": "chat_ar",
+  "passes": 1,
+  "expected_passes": 1,
+  "mean_tps": 37.76569754088081,
+  "mean_tps_sd": 0.0,
+  "acceptance": 1.0,
+  "acceptance_sd": 0.0,
+  "x_native": 0.5239673918748315,
+  "x_ar": 1.0,
+  "per_pass": {
+   "0": {
+    "mean_tps": 37.76569754088081,
+    "pooled_tps": 37.736244353753364,
+    "acceptance": 1.0,
+    "output_tokens": 111857,
+    "seconds": 2964.179449110292,
+    "job_id": "37675",
+    "gpu": "NVIDIA L40S"
+   }
+  }
+ }
+]

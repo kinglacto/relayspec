@@ -1,0 +1,258 @@
+{
+  "status": "complete",
+  "scope": "Post-E2 same-domain CodeAlpaca and Chat fitting controls for T2 and T4",
+  "training": {
+    "architecture": "five independent bias-free rectangular maps before the frozen DFlash fusion blocks",
+    "objective": "equal-weight normalized per-stream reconstruction MSE plus normalized fused-context reconstruction MSE",
+    "examples_per_fit": 16384,
+    "token_coverage": "deterministic 25% of eligible prompt and response positions, selected separately and fixed across epochs",
+    "epochs": 3,
+    "optimizer_updates": 6144,
+    "global_batch": 8,
+    "training_gpus": 2,
+    "optimizer": "AdamW",
+    "peak_learning_rate": 0.001,
+    "weight_decay": 0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "gradient_clip": 1,
+    "schedule": "5% linear warmup followed by cosine decay",
+    "initialization": "independent Xavier-uniform, seed 42",
+    "checkpoint_selection": "final checkpoint without evaluation-based selection"
+  },
+  "training_rollouts": {
+    "engine": "vLLM",
+    "precision": "BF16",
+    "decoding": "greedy",
+    "seed": 42,
+    "maximum_response_tokens": 4096,
+    "maximum_context_tokens": 8192,
+    "prefix_cache": false,
+    "maximum_active_sequences": 128,
+    "batch_token_budget": 8192,
+    "feature_capture": "Transformers BF16 SDPA teacher forcing over each target's saved token sequence"
+  },
+  "evaluation": {
+    "engine": "Transformers",
+    "precision": "BF16",
+    "attention": "SDPA",
+    "decoding": "greedy",
+    "seed": 42,
+    "maximum_response_tokens": 2048,
+    "prompts_per_domain": 128,
+    "mapped_timing_passes": 3,
+    "timer": "CUDA-synchronized generation including prefill, drafting, verification and the live bridge; excludes load, prompt construction, warmup and final CPU conversion"
+  },
+  "fits": [
+    {
+      "pair": "T2",
+      "domain": "codealpaca",
+      "map_shape_output_by_input": "4096x2560",
+      "training_seconds": 405.372829888016,
+      "training_gpu_hours": 0.22520712771556445,
+      "initial_logged_minibatch_loss": 5.288227558135986,
+      "final_logged_minibatch_loss": 0.2700084149837494
+    },
+    {
+      "pair": "T2",
+      "domain": "chat",
+      "map_shape_output_by_input": "4096x2560",
+      "training_seconds": 688.0776243093424,
+      "training_gpu_hours": 0.38226534683852353,
+      "initial_logged_minibatch_loss": 5.551519393920898,
+      "final_logged_minibatch_loss": 0.3986879587173462
+    },
+    {
+      "pair": "T4",
+      "domain": "codealpaca",
+      "map_shape_output_by_input": "2560x4096",
+      "training_seconds": 387.66547261411324,
+      "training_gpu_hours": 0.2153697070078407,
+      "initial_logged_minibatch_loss": 4.929676055908203,
+      "final_logged_minibatch_loss": 0.36831533908843994
+    },
+    {
+      "pair": "T4",
+      "domain": "chat",
+      "map_shape_output_by_input": "2560x4096",
+      "training_seconds": 495.5726350932382,
+      "training_gpu_hours": 0.27531813060735455,
+      "initial_logged_minibatch_loss": 4.612052917480469,
+      "final_logged_minibatch_loss": 0.5491495132446289
+    }
+  ],
+  "results": [
+    {
+      "pair": "T2",
+      "domain": "codealpaca",
+      "mapped_request_tps_passes": [
+        155.13320520786155,
+        155.72730256103557,
+        159.57178294314008
+      ],
+      "mapped_request_tps_mean": 156.81076357067906,
+      "mapped_request_tps_sample_sd": 2.4094934939922217,
+      "mapped_pooled_tps_passes": [
+        142.23307896983627,
+        142.75210256371585,
+        146.33197792398818
+      ],
+      "mapped_pooled_tps_mean": 143.77238648584677,
+      "mapped_pooled_tps_sample_sd": 2.23181039078279,
+      "mapped_average_acceptance": 4.91709717097171,
+      "mapped_mean_request_latency_seconds": 2.179573063354231,
+      "mapped_total_generation_seconds_mean": 278.9853521093416,
+      "native_request_tps": 173.43175004366367,
+      "native_pooled_tps": 159.86108548785265,
+      "native_average_acceptance": 5.410204357829206,
+      "native_total_generation_seconds": 250.86780736921355,
+      "ar_request_tps": 39.80607322111131,
+      "ar_pooled_tps": 39.76829083319019,
+      "ar_total_generation_seconds": 1040.5274939667434,
+      "mapped_over_native_request_tps": 0.9041641079629303,
+      "mapped_over_native_pooled_tps": 0.8993582524921088,
+      "mapped_over_ar_request_tps": 3.9393678120331104,
+      "mapped_over_ar_pooled_tps": 3.6152518369196764,
+      "output_tokens_mapped_and_native": 40104,
+      "cap_hits_mapped_and_native": 1,
+      "mapped_native_exact_output_agreement": "128/128"
+    },
+    {
+      "pair": "T2",
+      "domain": "chat",
+      "mapped_request_tps_passes": [
+        94.50259046464596,
+        94.76795125180702,
+        94.49956439082003
+      ],
+      "mapped_request_tps_mean": 94.590035369091,
+      "mapped_request_tps_sample_sd": 0.15408710287582353,
+      "mapped_pooled_tps_passes": [
+        93.2644512870275,
+        93.5269212082399,
+        93.24928228282552
+      ],
+      "mapped_pooled_tps_mean": 93.34688492603097,
+      "mapped_pooled_tps_sample_sd": 0.15610035828219318,
+      "mapped_average_acceptance": 3.1904594755870685,
+      "mapped_mean_request_latency_seconds": 7.617853424089661,
+      "mapped_total_generation_seconds_mean": 975.0852382634766,
+      "native_request_tps": 104.03376594701336,
+      "native_pooled_tps": 102.15744277915698,
+      "native_average_acceptance": 3.3608060639674617,
+      "native_total_generation_seconds": 890.9908813491929,
+      "ar_request_tps": 40.478566242846114,
+      "ar_pooled_tps": 40.541726343708035,
+      "ar_total_generation_seconds": 2255.306032723747,
+      "mapped_over_native_request_tps": 0.909224370645851,
+      "mapped_over_native_pooled_tps": 0.9137551057129278,
+      "mapped_over_ar_request_tps": 2.336793126555172,
+      "mapped_over_ar_pooled_tps": 2.3024891474686338,
+      "output_tokens_mapped_and_native": 91021,
+      "cap_hits_mapped_and_native": 5,
+      "mapped_native_exact_output_agreement": "128/128",
+      "control_reuse": "exact input-compatible historical one-pass AR control; two E2-timer native passes on the identical cohort",
+      "native_request_tps_passes": [
+        104.26837987251875,
+        103.799152021508
+      ],
+      "native_pooled_tps_passes": [
+        102.35776026534299,
+        101.95712529297099
+      ],
+      "native_total_generation_seconds_passes": [
+        889.2437638733536,
+        892.7379988250323
+      ],
+      "historical_native_request_tps": 95.34053707353371,
+      "historical_native_pooled_tps": 93.64283094256857,
+      "mapped_over_historical_native_request_tps": 0.9921281993213037,
+      "mapped_over_historical_native_pooled_tps": 0.9968396297553296
+    },
+    {
+      "pair": "T4",
+      "domain": "codealpaca",
+      "mapped_request_tps_passes": [
+        114.53380871088697,
+        113.89036116941769,
+        113.78849211603645
+      ],
+      "mapped_request_tps_mean": 114.0708873321137,
+      "mapped_request_tps_sample_sd": 0.4041243350792001,
+      "mapped_pooled_tps_passes": [
+        107.19115964880878,
+        106.59651930312342,
+        106.50390457175774
+      ],
+      "mapped_pooled_tps_mean": 106.76386117456332,
+      "mapped_pooled_tps_sample_sd": 0.37293747691249957,
+      "mapped_average_acceptance": 3.6729423123340577,
+      "mapped_mean_request_latency_seconds": 3.349928875167583,
+      "mapped_total_generation_seconds_mean": 428.7908960214506,
+      "native_request_tps": 150.09137303848976,
+      "native_pooled_tps": 149.48622423788063,
+      "native_average_acceptance": 4.993000109373291,
+      "native_total_generation_seconds": 306.2422656896524,
+      "ar_request_tps": 40.977078904455006,
+      "ar_pooled_tps": 40.9718862788289,
+      "ar_total_generation_seconds": 1103.5127768418752,
+      "mapped_over_native_request_tps": 0.7600096196259135,
+      "mapped_over_native_pooled_tps": 0.7142053504854581,
+      "mapped_over_ar_request_tps": 2.783773035605815,
+      "mapped_over_ar_pooled_tps": 2.605783401037375,
+      "output_tokens_mapped_and_native": 45779,
+      "cap_hits_mapped_and_native": 0,
+      "mapped_native_exact_output_agreement": "128/128"
+    },
+    {
+      "pair": "T4",
+      "domain": "chat",
+      "mapped_request_tps_passes": [
+        76.99746972170944,
+        77.29265116097513,
+        76.98669746301798
+      ],
+      "mapped_request_tps_mean": 77.09227278190085,
+      "mapped_request_tps_sample_sd": 0.17361633416719716,
+      "mapped_pooled_tps_passes": [
+        77.19296155500706,
+        77.46447615383167,
+        77.17822395763427
+      ],
+      "mapped_pooled_tps_mean": 77.27855388882433,
+      "mapped_pooled_tps_sample_sd": 0.16118193342671452,
+      "mapped_average_acceptance": 2.722324337872838,
+      "mapped_mean_request_latency_seconds": 6.600574645808012,
+      "mapped_total_generation_seconds_mean": 844.9328546634255,
+      "native_request_tps": 116.19192767477792,
+      "native_pooled_tps": 118.55257415252439,
+      "native_average_acceptance": 4.013734910076374,
+      "native_total_generation_seconds": 550.7683023060672,
+      "ar_request_tps": 40.860939519372955,
+      "ar_pooled_tps": 40.81289339898963,
+      "ar_total_generation_seconds": 1611.476044029463,
+      "mapped_over_native_request_tps": 0.6634907805100084,
+      "mapped_over_native_pooled_tps": 0.6518504928404274,
+      "mapped_over_ar_request_tps": 1.8866984873255281,
+      "mapped_over_ar_pooled_tps": 1.8934838344673073,
+      "output_tokens_mapped_and_native": 65295,
+      "cap_hits_mapped_and_native": 3,
+      "mapped_native_exact_output_agreement": "128/128"
+    }
+  ],
+  "validation": {
+    "all_full_artifacts": "128/128 rows and complete",
+    "mapped_native_output_agreement": "128/128 in every pair/domain",
+    "t4_alignment": "exact shared-text-prefix caches fully audited",
+    "t4_chat_quarantine": {
+      "reason": "one two-token target rollout had no eligible aligned response endpoint",
+      "quarantined_id": "b38f49d865f14c2d6fb0aa2864490b3af12f3da576c1e0e845b3c625116d0477",
+      "replacement_id": "00078cdbd9f0be20169c7335ccc51f40ebe3d2932070f6eabb0bf8266ae9ded3",
+      "final_unique_records": 16384
+    },
+    "replaced_job": "T2 CodeAlpaca mapped pass 1 job 36798 failed before measurement during concurrent archive extraction; clean replacement job 36806 is the reported pass"
+  }
+}

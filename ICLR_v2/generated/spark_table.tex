@@ -1,0 +1,12 @@
+\begin{table}[htbp]\centering
+\caption{Qwen3-4B LoRA targets on a DGX Spark (NVIDIA GB10, Blackwell, 128\,GB unified memory) with the same checkpoints, prompts, 2,048-token cap and evaluator as Table~\ref{tab:main}. RelaySpec averages the three fits ($\pm$ std. dev). RelaySpec and the unadapted drafter produce identical outputs on every prompt.}
+\label{tab:spark}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+&&\multicolumn{4}{c}{Speedup over AR}&\multicolumn{2}{c}{RelaySpec $\times$unadapted}\\\cmidrule(lr){3-6}\cmidrule(lr){7-8}
+Workload&AR tok/s&Unadapted&RelaySpec&L40S RelaySpec&GB10&L40S\\\midrule
+GSM8K & 20.10 & 3.96 & 5.55 & 4.65 & 1.399{\scriptsize$\pm$.008} & 1.41{\scriptsize$\pm$.04} \\
+KiCad & 19.36 & 4.06 & 8.39 & 7.71 & 2.066{\scriptsize$\pm$.004} & 2.09{\scriptsize$\pm$.03} \\
+NanoCoder & 20.13 & 4.68 & 5.21 & 4.30 & 1.113{\scriptsize$\pm$.002} & 1.09{\scriptsize$\pm$.03} \\
+\bottomrule\end{tabular}\end{table}

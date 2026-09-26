@@ -1,0 +1,120 @@
+{
+  "status": "COMPLETE",
+  "pairs": [
+    "T2",
+    "T4"
+  ],
+  "domains": [
+    "codealpaca",
+    "chat"
+  ],
+  "fits": {
+    "count": 4,
+    "architecture": "five independent bias-free rectangular maps before frozen fusion",
+    "objective": "equal-weight normalized per-stream and fused-context reconstruction MSE",
+    "examples_per_fit": 16384,
+    "coverage": "deterministic 25% of prompt and response positions",
+    "epochs": 3,
+    "updates": 6144,
+    "global_batch": 8,
+    "peak_learning_rate": 0.001,
+    "initialization": "independent Xavier-uniform, seed 42",
+    "gpus_per_fit": 2
+  },
+  "evaluations": {
+    "method": "three mapped timing passes; one-pass AR/native only where old controls are prompt-incompatible",
+    "engine": "Transformers",
+    "precision": "BF16",
+    "attention": "SDPA",
+    "decoding": "greedy",
+    "response_cap": 2048,
+    "heldout_prompts": 128,
+    "timing_passes_per_checkpoint": 3,
+    "mapped_full_jobs": 12,
+    "new_control_full_jobs": 6,
+    "gpus_per_job": 1
+  },
+  "release_sequence": [
+    "complete and audit each target-specific feature cache",
+    "enable and run bounded fit preflight",
+    "machine-audit and manually release fit preflight",
+    "run full fit",
+    "enable and run bounded mapped-evaluation preflight",
+    "machine-audit and manually release evaluation preflight",
+    "run three full timing passes"
+  ],
+  "control_reuse": {
+    "T2_chat": "reuse existing AR/native: exact messages and Qwen prompt IDs",
+    "T2_codealpaca": "new AR/native required: different heldout cohort",
+    "T4_chat": "new AR/native required: pinned Llama prompt-token contract differs",
+    "T4_codealpaca": "new AR/native required: different heldout cohort"
+  },
+  "rendered_jobs": 36,
+  "submitted_jobs": 37,
+  "t2_fit_jobs": {
+    "codealpaca_preflight": "36691",
+    "chat_preflight": "36692",
+    "codealpaca_fit": "36696",
+    "chat_fit": "36697",
+    "preflight_machine_audit": "passed",
+    "preflight_manual_release": "passed"
+  },
+  "t4_fit_jobs": {
+    "codealpaca_preflight": "36740",
+    "chat_preflight": "36741",
+    "preflight_machine_audit": "passed",
+    "preflight_manual_release": "passed",
+    "codealpaca_fit": "36747",
+    "chat_fit": "36748",
+    "codealpaca_fit_status": "completed",
+    "chat_fit_status": "completed"
+  },
+  "t2_eval_jobs": {
+    "preflight": {
+      "codealpaca_mapped": "36753",
+      "chat_mapped": "36754",
+      "codealpaca_ar": "36755",
+      "codealpaca_native": "36756",
+      "machine_audit": "passed",
+      "manual_release": "passed"
+    },
+    "full": {
+      "codealpaca_mapped_pass0": "36797",
+      "codealpaca_mapped_pass1": "36806",
+      "codealpaca_mapped_pass2": "36799",
+      "chat_mapped_pass0": "36800",
+      "chat_mapped_pass1": "36801",
+      "chat_mapped_pass2": "36802",
+      "codealpaca_ar_pass0": "36803",
+      "codealpaca_native_pass0": "36804"
+    },
+    "note": "Original CodeAlpaca mapped pass1 submission 36798 failed at zero seconds during concurrent archive extraction; clean resubmission is 36806.",
+    "status": "completed_and_artifact_audited_128_rows_each"
+  },
+  "t4_eval_jobs": {
+    "preflight": {
+      "codealpaca_mapped": "36824",
+      "codealpaca_ar": "36825",
+      "codealpaca_native": "36826",
+      "chat_mapped": "36827",
+      "chat_ar": "36828",
+      "chat_native": "36829",
+      "machine_audit": "passed",
+      "manual_release": "passed"
+    },
+    "full": {
+      "codealpaca_mapped_pass0": "36835",
+      "codealpaca_mapped_pass1": "36836",
+      "codealpaca_mapped_pass2": "36837",
+      "codealpaca_ar_pass0": "36838",
+      "codealpaca_native_pass0": "36839",
+      "chat_mapped_pass0": "36840",
+      "chat_mapped_pass1": "36841",
+      "chat_mapped_pass2": "36842",
+      "chat_ar_pass0": "36843",
+      "chat_native_pass0": "36844"
+    },
+    "status": "completed_and_artifact_audited_128_rows_each"
+  },
+  "pending_jobs": []
+}

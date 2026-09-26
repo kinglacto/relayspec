@@ -1,0 +1,414 @@
+{
+ "math": {
+  "native": {
+   "passes": 3,
+   "request_tps": 79.71078457681953,
+   "sd": 0.10078138666760005,
+   "acceptance": 4.454608136060676,
+   "x_ar": 3.964952628567088
+  },
+  "ar": {
+   "passes": 1,
+   "request_tps": 20.10384285615704
+  },
+  "checkpoints": {
+   "original": {
+    "passes": 3,
+    "request_tps": 111.57650614255088,
+    "timing_sd": 0.07824709055236768,
+    "acceptance": 5.912751677852349,
+    "turing_exact": [
+     null,
+     null,
+     null
+    ]
+   },
+   "subset43": {
+    "passes": 3,
+    "request_tps": 112.1587715730153,
+    "timing_sd": 0.05374693826365076,
+    "acceptance": 5.9326599326599325,
+    "turing_exact": [
+     83,
+     83,
+     83
+    ]
+   },
+   "subset44": {
+    "passes": 3,
+    "request_tps": 110.85722883881932,
+    "timing_sd": 0.027185936004226082,
+    "acceptance": 5.894768856447689,
+    "turing_exact": [
+     83,
+     83,
+     83
+    ]
+   }
+  },
+  "relayspec": {
+   "request_tps": 111.5308355181285,
+   "ratio": 1.3991937993113477,
+   "ratio_sd": 0.008179221744074299,
+   "acceptance": 5.913393488986657,
+   "x_ar": 5.547737132454299
+  },
+  "per_pass": {
+   "ar:None": [
+    {
+     "pass_": 0,
+     "request_tps": 20.10384285615704,
+     "pooled_tps": 20.086841369721142,
+     "acceptance": 1,
+     "tokens": 19544,
+     "cap_hits": 0,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:original": [
+    {
+     "pass_": 0,
+     "request_tps": 111.66411601713075,
+     "pooled_tps": 104.26898048456283,
+     "acceptance": 5.912751677852349,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 1,
+     "request_tps": 111.51357035094168,
+     "pooled_tps": 104.13551871857518,
+     "acceptance": 5.912751677852349,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 2,
+     "request_tps": 111.55183205958022,
+     "pooled_tps": 104.15786178619756,
+     "acceptance": 5.912751677852349,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:subset43": [
+    {
+     "pass_": 0,
+     "request_tps": 112.20528051310312,
+     "pooled_tps": 104.5586921906459,
+     "acceptance": 5.9326599326599325,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 1,
+     "request_tps": 112.17110392977074,
+     "pooled_tps": 104.52759111659937,
+     "acceptance": 5.9326599326599325,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 2,
+     "request_tps": 112.09993027617203,
+     "pooled_tps": 104.4699697099439,
+     "acceptance": 5.9326599326599325,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:subset44": [
+    {
+     "pass_": 0,
+     "request_tps": 110.87781202289824,
+     "pooled_tps": 103.86860605681453,
+     "acceptance": 5.894768856447689,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 1,
+     "request_tps": 110.86746343776372,
+     "pooled_tps": 103.86750289293839,
+     "acceptance": 5.894768856447689,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 2,
+     "request_tps": 110.826411055796,
+     "pooled_tps": 103.82919599548012,
+     "acceptance": 5.894768856447689,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "native:None": [
+    {
+     "pass_": 0,
+     "request_tps": 79.82481896502226,
+     "pooled_tps": 79.29178191302118,
+     "acceptance": 4.454608136060676,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 1,
+     "request_tps": 79.67386729886397,
+     "pooled_tps": 79.13650372037809,
+     "acceptance": 4.454608136060676,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    },
+    {
+     "pass_": 2,
+     "request_tps": 79.63366746657239,
+     "pooled_tps": 79.09905499841781,
+     "acceptance": 4.454608136060676,
+     "tokens": 19510,
+     "cap_hits": 0,
+     "turing_exact": 83,
+     "turing_inputs_equal": 128
+    }
+   ]
+  }
+ },
+ "nanocoder": {
+  "native": {
+   "passes": 1,
+   "request_tps": 94.24327251173291,
+   "sd": null,
+   "acceptance": 5.048534627590069,
+   "x_ar": 4.682777606360655
+  },
+  "ar": {
+   "passes": 1,
+   "request_tps": 20.125506789756898
+  },
+  "checkpoints": {
+   "original": {
+    "passes": 1,
+    "request_tps": 105.05327317718341,
+    "timing_sd": null,
+    "acceptance": 5.500305064063453,
+    "turing_exact": [
+     null
+    ]
+   },
+   "subset43": {
+    "passes": 1,
+    "request_tps": 105.01450300989663,
+    "timing_sd": null,
+    "acceptance": 5.482465031421042,
+    "turing_exact": [
+     54
+    ]
+   },
+   "subset44": {
+    "passes": 1,
+    "request_tps": 104.67196826429586,
+    "timing_sd": null,
+    "acceptance": 5.469160768452983,
+    "turing_exact": [
+     54
+    ]
+   }
+  },
+  "relayspec": {
+   "request_tps": 104.91324815045863,
+   "ratio": 1.1132173719603948,
+   "ratio_sd": 0.002226703012456839,
+   "acceptance": 5.483976954645826,
+   "x_ar": 5.212949380427796
+  },
+  "per_pass": {
+   "ar:None": [
+    {
+     "pass_": 0,
+     "request_tps": 20.125506789756898,
+     "pooled_tps": 20.05936755667125,
+     "acceptance": 1,
+     "tokens": 29698,
+     "cap_hits": 1,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:original": [
+    {
+     "pass_": 0,
+     "request_tps": 105.05327317718341,
+     "pooled_tps": 97.46818344104939,
+     "acceptance": 5.500305064063453,
+     "tokens": 27173,
+     "cap_hits": 0,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:subset43": [
+    {
+     "pass_": 0,
+     "request_tps": 105.01450300989663,
+     "pooled_tps": 97.12315846017997,
+     "acceptance": 5.482465031421042,
+     "tokens": 27173,
+     "cap_hits": 0,
+     "turing_exact": 54,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:subset44": [
+    {
+     "pass_": 0,
+     "request_tps": 104.67196826429586,
+     "pooled_tps": 96.91597672285327,
+     "acceptance": 5.469160768452983,
+     "tokens": 27173,
+     "cap_hits": 0,
+     "turing_exact": 54,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "native:None": [
+    {
+     "pass_": 0,
+     "request_tps": 94.24327251173291,
+     "pooled_tps": 89.63800566475557,
+     "acceptance": 5.048534627590069,
+     "tokens": 27173,
+     "cap_hits": 0,
+     "turing_exact": 54,
+     "turing_inputs_equal": 128
+    }
+   ]
+  }
+ },
+ "kicad": {
+  "native": {
+   "passes": 1,
+   "request_tps": 78.58731214136029,
+   "sd": null,
+   "acceptance": 4.821277658266749,
+   "x_ar": 4.059463215543568
+  },
+  "ar": {
+   "passes": 1,
+   "request_tps": 19.359040338252537
+  },
+  "checkpoints": {
+   "original": {
+    "passes": 1,
+    "request_tps": 162.15682064801186,
+    "timing_sd": null,
+    "acceptance": 10.08294838320948,
+    "turing_exact": [
+     null
+    ]
+   },
+   "subset43": {
+    "passes": 1,
+    "request_tps": 162.1396168776403,
+    "timing_sd": null,
+    "acceptance": 10.085379083129093,
+    "turing_exact": [
+     36
+    ]
+   },
+   "subset44": {
+    "passes": 1,
+    "request_tps": 162.7218003042253,
+    "timing_sd": null,
+    "acceptance": 10.110972367679047,
+    "turing_exact": [
+     36
+    ]
+   }
+  },
+  "relayspec": {
+   "request_tps": 162.33941260995914,
+   "ratio": 2.0657203839463083,
+   "ratio_sd": 0.004215300757343326,
+   "acceptance": 10.09309994467254,
+   "x_ar": 8.385715912228575
+  },
+  "per_pass": {
+   "ar:None": [
+    {
+     "pass_": 0,
+     "request_tps": 19.359040338252537,
+     "pooled_tps": 19.348465565491225,
+     "acceptance": 1,
+     "tokens": 251244,
+     "cap_hits": 112,
+     "turing_exact": 25,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:original": [
+    {
+     "pass_": 0,
+     "request_tps": 162.15682064801186,
+     "pooled_tps": 158.31908747517323,
+     "acceptance": 10.08294838320948,
+     "tokens": 251143,
+     "cap_hits": 112,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:subset43": [
+    {
+     "pass_": 0,
+     "request_tps": 162.1396168776403,
+     "pooled_tps": 158.28855442157246,
+     "acceptance": 10.085379083129093,
+     "tokens": 251143,
+     "cap_hits": 112,
+     "turing_exact": 36,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "mapped:subset44": [
+    {
+     "pass_": 0,
+     "request_tps": 162.7218003042253,
+     "pooled_tps": 158.7698923639892,
+     "acceptance": 10.110972367679047,
+     "tokens": 251143,
+     "cap_hits": 112,
+     "turing_exact": 36,
+     "turing_inputs_equal": 128
+    }
+   ],
+   "native:None": [
+    {
+     "pass_": 0,
+     "request_tps": 78.58731214136029,
+     "pooled_tps": 77.23427857405525,
+     "acceptance": 4.821277658266749,
+     "tokens": 251143,
+     "cap_hits": 112,
+     "turing_exact": 36,
+     "turing_inputs_equal": 128
+    }
+   ]
+  }
+ }
+}

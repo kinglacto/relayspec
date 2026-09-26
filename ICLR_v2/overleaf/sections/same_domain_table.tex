@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Cross-model transfer with same-domain fitting data, single-request setting. Same dataset: fits on training prompts of the evaluated dataset; cross dataset: NuminaMath fits on MATH and GSM8K, CodeAlpaca fits on LiveCodeBench. Each cell averages three fits (SD at most 0.05); --: not yet measured. Per-fit values: Appendix~\ref{app:expansion-domain}.}
+\label{tab:same-domain}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{10}{r}@{}}
+\toprule
+& \multicolumn{4}{c}{Same dataset} & \multicolumn{6}{c}{Cross dataset} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-11}
+Fitting data & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} & \multicolumn{4}{c}{NuminaMath} & \multicolumn{2}{c}{CodeAlpaca} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}
+Evaluation & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} & \multicolumn{2}{c}{MATH} & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{LiveCodeBench} \\
+\midrule
+\rowsinput generated/samedomain_rows.tex 
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

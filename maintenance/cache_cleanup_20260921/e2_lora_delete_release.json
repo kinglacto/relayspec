@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "manual_audit": true,
+  "timestamp": "2026-09-21T06:34:56.276602+00:00",
+  "audit_sha": {
+    "node08": "7f7e0273682f50b3760f8cf0f9f668c731b313995e69f59ed00698b6ebc435a8",
+    "node09": "f1f5d2bbca139aabb53697291fc67d2d87aee5528aae1ae090ef7705e63d172e"
+  },
+  "review": "All 24566 tensor records matched separately preserved exact prompt/response/full token sequences and capture fingerprint; shape and immutable inode/size/mtime recorded. All 34 E2 LoRA fits and export audits completed. Remaining E2 eval plus E4/E5 consume checkpoints, not fitting caches; E3 uses cross-transfer features. Current same-account queued/running scripts have no E2 LoRA fit or collection command. Per-node live descriptors/mappings were checked and are checked again immediately before deletion. Cross-transfer features and all raw rollouts, checkpoints, results and metadata are excluded."
+}

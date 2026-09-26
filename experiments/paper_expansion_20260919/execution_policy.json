@@ -1,0 +1,24 @@
+{
+  "launch_authorized": true,
+  "gpu_execution_authorized": true,
+  "reason": "20 September: full E2 supervision authorized through completion; GPU cap raised to FOUR; audited stage releases and 30-minute polling retained",
+  "max_concurrent_assistant_gpus": 4,
+  "repeat_completed_compatible_results": false,
+  "preflight_authorized": true,
+  "approved_timing_repetitions": {
+    "native_extra_passes": 2,
+    "shared_across_training_subsets": true,
+    "mapped_headline_total_passes": 3,
+    "vllm_long_passes": 1,
+    "scope": "Section 14 of expanion_plan.md; preparation and bounded preflights only",
+    "mapped_headline_scope": "Newly fitted checkpoints only; cached first-seed values in every table remain single-pass",
+    "cached_first_seed_passes": 1,
+    "cached_first_seed_additional_passes": 0
+  },
+  "authorized_full_stages": [
+    "E2_collection",
+    "E2_fit",
+    "E2_evaluation",
+    "NATIVE_PRECURSOR"
+  ]
+}

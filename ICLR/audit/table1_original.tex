@@ -1,0 +1,30 @@
+\begin{tabular}{llrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{RelaySpec} & \multicolumn{2}{c}{Reference drafter} & \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Target $\leftarrow$ drafter & Workload & AR & Speedup & $\tau$ & Speedup & $\tau$ & $\times$ref \\
+\midrule
+\multicolumn{8}{l}{\emph{Fine-tuned target. Reference is the released drafter, used unadapted.}} \\
+Qwen3-4B + GSM8K LoRA & GSM8K & 38.81 & 4.51$\times$ & 5.99 & 3.28$\times$ & 4.47 & 1.38 \\
+Qwen3-4B + KiCad LoRA & KiCad & 38.42 & 8.06$\times$ & 11.26 & 4.25$\times$ & 5.99 & 1.90 \\
+Qwen3-4B + NanoCoder LoRA & NanoCoder & 39.01 & 4.16$\times$ & 5.55 & 3.85$\times$ & 5.11 & 1.08 \\
+Qwen3-8B + GSM8K LoRA & GSM8K & 37.89 & 4.59$\times$ & 6.35 & 3.40$\times$ & 4.76 & 1.35 \\
+Qwen3-8B + CodeAlpaca LoRA & CodeAlpaca & 37.56 & 4.32$\times$ & 5.63 & 4.07$\times$ & 5.62 & 1.06 \\
+\midrule
+\multicolumn{8}{l}{\emph{Replaced target. Reference is a drafter trained for the target being accelerated.}} \\
+Qwen3-8B $\leftarrow$ Qwen3-4B & MATH & 37.84 & 5.82$\times$ & 7.98 & 5.81$\times$ & 8.21 & 1.00 \\
+ & GSM8K & 37.76 & 4.68$\times$ & 6.24 & 4.71$\times$ & 6.48 & 0.99 \\
+ & Code & 37.50 & 3.40$\times$ & 4.74 & 4.04$\times$ & 5.64 & 0.84 \\
+ & Chat & 35.09 & 2.31$\times$ & 2.89 & 2.55$\times$ & 3.32 & 0.90 \\
+\addlinespace[1pt]
+Qwen3-4B $\leftarrow$ Qwen3-8B & MATH & 39.42 & 5.49$\times$ & 7.66 & 5.70$\times$ & 8.09 & 0.96 \\
+ & GSM8K & 39.72 & 4.27$\times$ & 5.99 & 4.46$\times$ & 6.34 & 0.96 \\
+ & Code & 39.60 & 3.30$\times$ & 4.89 & 4.34$\times$ & 6.26 & 0.76 \\
+ & Chat & 40.48 & 2.01$\times$ & 2.83 & 2.36$\times$ & 3.36 & 0.85 \\
+\addlinespace[1pt]
+Llama3.1-8B $\leftarrow$ Qwen3-4B & MATH & 41.00 & 2.97$\times$ & 4.63 & 3.17$\times$ & 5.12 & 0.94 \\
+ & GSM8K & 41.11 & 2.21$\times$ & 3.23 & 3.10$\times$ & 4.42 & 0.71 \\
+ & Code & 40.79 & 1.98$\times$ & 3.05 & 3.00$\times$ & 4.52 & 0.66 \\
+ & Chat & 40.96 & 1.48$\times$ & 2.06 & 2.79$\times$ & 3.95 & 0.53 \\
+\bottomrule
+\end{tabular}

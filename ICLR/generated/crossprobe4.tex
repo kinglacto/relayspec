@@ -1,0 +1,16 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.829cm}>{\raggedright\arraybackslash}p{1.414cm}>{\raggedright\arraybackslash}p{1.729cm}>{\raggedright\arraybackslash}p{2.514cm}>{\raggedright\arraybackslash}p{2.200cm}>{\raggedright\arraybackslash}p{2.514cm}@{}}
+\caption{MATH}\label{tab:audit-crossprobe4}\\\toprule
+Variant & Full CE $\downarrow$ & AUF support & Correct prefix $\uparrow$ & Prompt error $\downarrow$ & Response error $\downarrow$\\\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Continued}}\\\toprule Variant & Full CE $\downarrow$ & AUF support & Correct prefix $\uparrow$ & Prompt error $\downarrow$ & Response error $\downarrow$\\\midrule\endhead\bottomrule\endfoot
+MSE & 1.6939 & 51.81\% & 6.7656 & 0.1821 & 0.1236\\
+Decay halfway to MSE & 1.8043 & 49.79\% & 6.4844 & 0.7590 & 0.4928\\
+Decay CE & 1.9534 & 47.13\% & 6.0625 & 1.3852 & 0.9058\\
+Warm unseen 4k & 2.0634 & 52.45\% & 6.9219 & 0.3910 & 0.3867\\
+Warm seen 4k & 2.0695 & 50.64\% & 6.6094 & 0.3947 & 0.3827\\
+AUF halfway to MSE & 2.1282 & 48.51\% & 6.2812 & 0.7768 & 0.5110\\
+Warm unseen 8k & 2.1507 & 54.47\% & 7.2188 & 0.4347 & 0.4084\\
+Warm seen 8k & 2.1760 & 56.49\% & 7.5625 & 0.4362 & 0.4088\\
+AUF & 2.6028 & 45.74\% & 5.8438 & 1.4131 & 0.9333\\
+Random initial & 8.6261 & 6.81\% & 0.0000 & 4.4041 & 4.9689\\
+\end{longtable}\endgroup

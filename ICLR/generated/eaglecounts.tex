@@ -1,0 +1,14 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.904cm}>{\raggedright\arraybackslash}p{1.550cm}>{\raggedright\arraybackslash}p{1.938cm}>{\raggedright\arraybackslash}p{2.326cm}>{\raggedright\arraybackslash}p{1.938cm}>{\raggedright\arraybackslash}p{2.067cm}>{\raggedright\arraybackslash}p{1.292cm}>{\raggedright\arraybackslash}p{0.904cm}@{}}
+\caption{T1 EAGLE returned counts and full latency statistics.}\label{tab:audit-eaglecounts}\\\toprule
+Dataset & Method & Returned tokens & Verification steps & Emitted counter & Mean latency (s) & Median (s) & P95 (s)\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Dataset & Method & Returned tokens & Verification steps & Emitted counter & Mean latency (s) & Median (s) & P95 (s)\\\midrule\endhead\bottomrule\endfoot
+Math & EAGLE MSE25 & 90816 & 24986 & 90906 & 9.22 & 7.04 & 26.23\\
+Math & EAGLE native & 86454 & 23883 & 86630 & 9.31 & 7.51 & 24.76\\
+GSM8K & EAGLE MSE25 & 35239 & 9185 & 35270 & 3.41 & 3.32 & 5.22\\
+GSM8K & EAGLE native & 35131 & 9514 & 35322 & 3.61 & 3.42 & 5.81\\
+Code & EAGLE MSE25 & 73100 & 22214 & 73160 & 8.38 & 7.26 & 23.94\\
+Code & EAGLE native & 70364 & 21077 & 70633 & 8.21 & 7.50 & 18.28\\
+Chat & EAGLE MSE25 & 93326 & 29798 & 93432 & 11.24 & 10.14 & 26.00\\
+Chat & EAGLE native & 93102 & 29293 & 93337 & 11.29 & 10.14 & 26.15\\
+\end{longtable}\endgroup

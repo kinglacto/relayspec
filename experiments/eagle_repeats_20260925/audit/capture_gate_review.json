@@ -1,0 +1,344 @@
+{
+  "math_subset43": {
+    "stage": {
+      "new": 1882,
+      "reused": 2214,
+      "truncated": 0,
+      "response_tokens": 546285,
+      "check_only": false
+    },
+    "gate": {
+      "examples": 4,
+      "layers": [
+        2,
+        18,
+        33
+      ],
+      "wall": 6.927424275781959,
+      "records": [
+        {
+          "group_id": "0b31852a6d88dde05752bd2ba26a6fa73b010ac2cb094f8e7ed68bb49797e4ba",
+          "prompt_length": 81,
+          "response_length": 123,
+          "base_adapted_relative_difference": 0.00373436720110476,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset43/00000.pt"
+        },
+        {
+          "group_id": "17b24d80cc1f91549819cddaf202a4ca7d699116de6970d18fe11c9bffafebac",
+          "prompt_length": 102,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.18936437368392944,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset43/00028.pt"
+        },
+        {
+          "group_id": "2605a6bda318da86c3798e0f6f6342d8ae16a8e062d66e930a2a5f6aa8fd19c8",
+          "prompt_length": 246,
+          "response_length": 192,
+          "base_adapted_relative_difference": 0.005384783260524273,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset43/00042.pt"
+        },
+        {
+          "group_id": "61370de96a49d32d4fa25e332984a097b1ed90f8ad4088547f04e2ab7dabd79a",
+          "prompt_length": 64,
+          "response_length": 39,
+          "base_adapted_relative_difference": 0.008179453201591969,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset43/00056.pt"
+        }
+      ]
+    },
+    "checks": {
+      "stage_ok": true,
+      "complete": true,
+      "four_records": true,
+      "taps": true,
+      "lora_changes_features": true,
+      "sources_are_subset": true
+    },
+    "passed_automatic": true
+  },
+  "math_subset44": {
+    "stage": {
+      "new": 1853,
+      "reused": 2243,
+      "truncated": 0,
+      "response_tokens": 544739,
+      "check_only": false
+    },
+    "gate": {
+      "examples": 4,
+      "layers": [
+        2,
+        18,
+        33
+      ],
+      "wall": 7.264242017176002,
+      "records": [
+        {
+          "group_id": "72420d41411ac74ebf254c1d734899b239e9bef5f2595275844f639f6c5527a6",
+          "prompt_length": 119,
+          "response_length": 179,
+          "base_adapted_relative_difference": 0.008913292549550533,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset44/00000.pt"
+        },
+        {
+          "group_id": "301805437fedeb5c3e51fbb018534a40cb64cd38d8bcf15fd33488effd9986d8",
+          "prompt_length": 170,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.06825210154056549,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset44/00011.pt"
+        },
+        {
+          "group_id": "d76e5ecade79aacc9462a5a088bb0b8fd977b58792a8a189e365fd527e605933",
+          "prompt_length": 67,
+          "response_length": 38,
+          "base_adapted_relative_difference": 0.008167358115315437,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset44/00106.pt"
+        },
+        {
+          "group_id": "92c03324eb0d1c2fe37f315da29c0cd71aa626c658ced1cf6f7653c5c4913148",
+          "prompt_length": 212,
+          "response_length": 316,
+          "base_adapted_relative_difference": 0.011631893925368786,
+          "source": "experiments/eagle_repeats_20260925/sources/math_subset44/00124.pt"
+        }
+      ]
+    },
+    "checks": {
+      "stage_ok": true,
+      "complete": true,
+      "four_records": true,
+      "taps": true,
+      "lora_changes_features": true,
+      "sources_are_subset": true
+    },
+    "passed_automatic": true
+  },
+  "nanocoder_subset43": {
+    "stage": {
+      "new": 3156,
+      "reused": 940,
+      "truncated": 0,
+      "response_tokens": 973995,
+      "check_only": false
+    },
+    "gate": {
+      "examples": 4,
+      "layers": [
+        2,
+        18,
+        33
+      ],
+      "wall": 7.069951010867953,
+      "records": [
+        {
+          "group_id": "nanocoder/train/6814",
+          "prompt_length": 53,
+          "response_length": 144,
+          "base_adapted_relative_difference": 0.8229873180389404,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset43/00000.pt"
+        },
+        {
+          "group_id": "nanocoder/train/2292",
+          "prompt_length": 57,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.535711407661438,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset43/00011.pt"
+        },
+        {
+          "group_id": "nanocoder/train/104",
+          "prompt_length": 298,
+          "response_length": 650,
+          "base_adapted_relative_difference": 0.9759801030158997,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset43/00018.pt"
+        },
+        {
+          "group_id": "nanocoder/train/8750",
+          "prompt_length": 66,
+          "response_length": 2,
+          "base_adapted_relative_difference": 0.8813537359237671,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset43/00054.pt"
+        }
+      ]
+    },
+    "checks": {
+      "stage_ok": true,
+      "complete": true,
+      "four_records": true,
+      "taps": true,
+      "lora_changes_features": true,
+      "sources_are_subset": true
+    },
+    "passed_automatic": true
+  },
+  "nanocoder_subset44": {
+    "stage": {
+      "new": 3171,
+      "reused": 925,
+      "truncated": 0,
+      "response_tokens": 1015318,
+      "check_only": false
+    },
+    "gate": {
+      "examples": 4,
+      "layers": [
+        2,
+        18,
+        33
+      ],
+      "wall": 7.194751217961311,
+      "records": [
+        {
+          "group_id": "nanocoder/train/6252",
+          "prompt_length": 40,
+          "response_length": 619,
+          "base_adapted_relative_difference": 0.6988142132759094,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset44/00000.pt"
+        },
+        {
+          "group_id": "nanocoder/train/1202",
+          "prompt_length": 55,
+          "response_length": 2,
+          "base_adapted_relative_difference": 0.9008979797363281,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset44/00006.pt"
+        },
+        {
+          "group_id": "nanocoder/train/662",
+          "prompt_length": 237,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.43482065200805664,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset44/00007.pt"
+        },
+        {
+          "group_id": "nanocoder/train/104",
+          "prompt_length": 298,
+          "response_length": 650,
+          "base_adapted_relative_difference": 0.9759801030158997,
+          "source": "experiments/eagle_repeats_20260925/sources/nanocoder_subset44/00126.pt"
+        }
+      ]
+    },
+    "checks": {
+      "stage_ok": true,
+      "complete": true,
+      "four_records": true,
+      "taps": true,
+      "lora_changes_features": true,
+      "sources_are_subset": true
+    },
+    "passed_automatic": true
+  },
+  "kicad_subset43": {
+    "stage": {
+      "new": 3050,
+      "reused": 1046,
+      "truncated": 0,
+      "response_tokens": 13645919,
+      "check_only": false
+    },
+    "gate": {
+      "examples": 4,
+      "layers": [
+        2,
+        18,
+        33
+      ],
+      "wall": 29.843391836620867,
+      "records": [
+        {
+          "group_id": "523851a065ac21041dffc19a91568fbbc82e00567ed5b41a504b28278ef19e44",
+          "prompt_length": 292,
+          "response_length": 2410,
+          "base_adapted_relative_difference": 0.5236330032348633,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset43/00000.pt"
+        },
+        {
+          "group_id": "7dbaafbd3992d6558b03fe33dbdd55048914f73d2fce9a308d5e6d3b90e8401e",
+          "prompt_length": 336,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.540807843208313,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset43/00000.pt"
+        },
+        {
+          "group_id": "e01e378aed4f36941d0621c4b4f07e27b8f85d70e7a1314daccaf0d2a7ea4ff3",
+          "prompt_length": 274,
+          "response_length": 454,
+          "base_adapted_relative_difference": 0.2867969870567322,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset43/00006.pt"
+        },
+        {
+          "group_id": "0aec528d5f13142330377d59aa12cb130f68b91c6b309156bb92780bf2050ce2",
+          "prompt_length": 398,
+          "response_length": 1516,
+          "base_adapted_relative_difference": 0.4652474820613861,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset43/00050.pt"
+        }
+      ]
+    },
+    "checks": {
+      "stage_ok": true,
+      "complete": true,
+      "four_records": true,
+      "taps": true,
+      "lora_changes_features": true,
+      "sources_are_subset": true
+    },
+    "passed_automatic": true
+  },
+  "kicad_subset44": {
+    "stage": {
+      "new": 2999,
+      "reused": 1097,
+      "truncated": 0,
+      "response_tokens": 13687593,
+      "check_only": false
+    },
+    "gate": {
+      "examples": 4,
+      "layers": [
+        2,
+        18,
+        33
+      ],
+      "wall": 29.800152026116848,
+      "records": [
+        {
+          "group_id": "dc45af5fa2b8e8d8f787384a6f3a0a0eed7df6876d9596cd93e432f5052c2e13",
+          "prompt_length": 286,
+          "response_length": 2937,
+          "base_adapted_relative_difference": 0.511384904384613,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset44/00000.pt"
+        },
+        {
+          "group_id": "afcbd3520bd2fa42375754cbf10ba8100ee50ce7b69465b8b367826d575bd60a",
+          "prompt_length": 295,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.5641079545021057,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset44/00000.pt"
+        },
+        {
+          "group_id": "8304ce4913bd8bc582e146bb98f5de984d5a472113bae7ff04179d74fc75e438",
+          "prompt_length": 268,
+          "response_length": 533,
+          "base_adapted_relative_difference": 0.31111106276512146,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset44/00042.pt"
+        },
+        {
+          "group_id": "e4940c1a910d751de55e4a83e8f4282af9acea8d92fc2e4af0813acec74bdcc0",
+          "prompt_length": 401,
+          "response_length": 4096,
+          "base_adapted_relative_difference": 0.494316965341568,
+          "source": "experiments/eagle_repeats_20260925/sources/kicad_subset44/00075.pt"
+        }
+      ]
+    },
+    "checks": {
+      "stage_ok": true,
+      "complete": true,
+      "four_records": true,
+      "taps": true,
+      "lora_changes_features": true,
+      "sources_are_subset": true
+    },
+    "passed_automatic": true
+  }
+}

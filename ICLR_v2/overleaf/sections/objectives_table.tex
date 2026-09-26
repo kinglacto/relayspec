@@ -1,0 +1,21 @@
+\begin{table}[t]\centering
+\caption{Objective comparison. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer), single fits. MSE50/MSE100 use half/all eligible positions. Cross-transfer uses 8,192 trajectories; these are complete recipes, not a loss-only intervention. Full results: Appendix~\ref{app:audit-ablation}. Best is bold and second best underlined.}
+
+\label{tab:objectives-main}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+LoRA-target objective &GSM8K &KiCad &NanoCoder &HM\\\midrule
+Accept-until-fail &\textbf{1.376}&\underline{1.895}&\textbf{1.081}&\textbf{1.376}\\
+Decaying cross-entropy &\underline{1.368}&\textbf{1.935}&\underline{1.031}&\underline{1.353}\\
+Reconstruction, MSE50 &1.011&1.191&0.977&1.052\\\bottomrule
+\end{tabular}\par\vspace{5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Cross-transfer objective &MATH &GSM8K &Code &Chat &HM\\\midrule
+Reconstruction, MSE100 &\underline{0.998}&\textbf{0.990}&\underline{0.828}&\textbf{0.891}&\textbf{0.921}\\
+Reconstruction, MSE50 &\textbf{0.999}&\underline{0.975}&\textbf{0.832}&\underline{0.888}&\underline{0.919}\\
+Decaying cross-entropy &0.886&0.919&0.406&0.573&0.623\\
+Accept-until-fail &0.884&0.911&0.385&0.558&0.604\\\bottomrule
+\end{tabular}
+
+\end{table}

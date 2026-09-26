@@ -1,0 +1,12 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.885cm}>{\raggedright\arraybackslash}p{1.264cm}>{\raggedright\arraybackslash}p{1.138cm}>{\raggedright\arraybackslash}p{1.011cm}>{\raggedright\arraybackslash}p{1.517cm}>{\raggedright\arraybackslash}p{1.517cm}>{\raggedright\arraybackslash}p{0.885cm}>{\raggedright\arraybackslash}p{1.517cm}>{\raggedright\arraybackslash}p{1.517cm}>{\raggedright\arraybackslash}p{1.390cm}@{}}
+\caption{Closed-form solve diagnostics on one L40S (FP64 statistics). Feature and fused-context losses are the two terms of Eq.~\ref{eq:mse} evaluated at the closed-form maps on the full training cohort; only the first is minimized.}\label{tab:x-cfcost}\\\toprule
+Pair & Workload & Positions & Min rank & Feature loss & Context loss & Read s & Statistics s & Eigensolve s & Total GPU-h\\\midrule\endfirsthead
+\multicolumn{10}{l}{\textit{Continued}}\\\toprule Pair & Workload & Positions & Min rank & Feature loss & Context loss & Read s & Statistics s & Eigensolve s & Total GPU-h\\\midrule\endhead\bottomrule\endfoot
+T1 & CodeAlpaca & 1,490,817 & 4096 & 0.099 & 0.167 & 119 & 443 & 4.5 & 0.158\\
+T1 & Chat & 4,038,802 & 4096 & 0.127 & 0.197 & 324 & 1089 & 4.4 & 0.394\\
+T2 & CodeAlpaca & 1,447,062 & 2560 & 0.114 & 0.192 & 113 & 300 & 2.4 & 0.116\\
+T2 & Chat & 3,900,614 & 2560 & 0.147 & 0.231 & 289 & 724 & 2.4 & 0.283\\
+T4 & CodeAlpaca & 1,803,084 & 4096 & 0.153 & 0.257 & 119 & 517 & 4.4 & 0.179\\
+T4 & Chat & 3,009,871 & 4096 & 0.198 & 0.302 & 229 & 830 & 4.4 & 0.296\\
+\end{longtable}\endgroup

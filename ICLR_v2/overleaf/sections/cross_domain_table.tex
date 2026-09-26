@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Cross-model transfer with cross-domain fitting data (NuminaMath fits evaluated on code and chat), single-request setting. Each cell averages three fits (SD at most 0.04); --: not yet measured. Per-fit values: Appendix~\ref{app:expansion-repeats}.}
+\label{tab:cross-domain}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{6}{r}@{}}
+\toprule
+Fitting data & \multicolumn{6}{c}{NuminaMath} \\
+\cmidrule(lr){2-7}
+Evaluation & \multicolumn{2}{c}{LiveCodeBench} & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} \\
+\midrule
+\rowsinput generated/crossdomain_rows.tex 
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

@@ -1,0 +1,9 @@
+{
+  "capture_preflight_authorized": true,
+  "capture_authorized": true,
+  "fit_preflight_authorized": true,
+  "fit_authorized": true,
+  "export_validation_authorized": true,
+  "max_concurrent_gpus": 2,
+  "note": "Prepared 2026-09-25, NOT launched. Flip a flag only on explicit user authorization, then rebuild the archive (build_archive.py) and copy it to /home/yashas.kotre/spec_decode/mixed_fit_t1_20260925.tar. Every full stage additionally requires its per-stage release receipt in validation/ (write_release.py) after the preceding machine audit passed and was manually reviewed. Budget: counts against the ACTIVE turing_budget.json reservation 'Spec-Bench T1 evaluation + mixed-data T1 fit'. | 2026-09-25: capture preflight authorized by the user (Spec-Bench plan \"mixed fit + eval\", \"go\"). | 2026-09-25: full math capture authorized after the preflight audit (user go for the Spec-Bench mixed-fit plan). | 2026-09-25: fit preflight authorized after the full-capture audit passed. | 2026-09-25: full fit authorized after the fit-gate audit passed. | 2026-09-25: export validation authorized after the full-fit audit passed."
+}

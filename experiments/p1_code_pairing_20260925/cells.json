@@ -1,0 +1,23 @@
+{
+ "node": {"T1": "node08", "T2": "node08", "T4": "node09"},
+ "lcb_indomain_checkpoints": {
+  "T1": {"20260922": "experiments/paper_expansion_20260919/fits/T1_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors",
+         "20260923": "experiments/paper_expansion_20260919/fits/T1_subsetmatched_codealpaca_20260923_fivew/export/overrides.safetensors",
+         "20260924": "experiments/paper_expansion_20260919/fits/T1_subsetmatched_codealpaca_20260924_fivew/export/overrides.safetensors"},
+  "T2": {"20260922": "experiments/dflash_matched_domain_t2_t4_20260923/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors",
+         "20260923": "experiments/dflash_matched_domain_seed_extension_t2_t4_20260924/fits/T2_subsetmatched_codealpaca_20260923_fivew/export/overrides.safetensors",
+         "20260924": "experiments/dflash_matched_domain_seed_extension_t2_t4_20260924/fits/T2_subsetmatched_codealpaca_20260924_fivew/export/overrides.safetensors"},
+  "T4": {"20260922": "experiments/dflash_matched_domain_t2_t4_20260923/fits/T4_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors",
+         "20260923": "experiments/dflash_matched_domain_seed_extension_t2_t4_20260924/fits/T4_subsetmatched_codealpaca_20260923_fivew/export/overrides.safetensors",
+         "20260924": "experiments/dflash_matched_domain_seed_extension_t2_t4_20260924/fits/T4_subsetmatched_codealpaca_20260924_fivew/export/overrides.safetensors"}},
+ "codealpaca_numina_checkpoints": {
+  "T1": {"original": "experiments/dflash_phase2_20260913/runs/T1_mse25_n16384_e3_lr0.001/export/overrides.safetensors",
+         "subset43": "experiments/paper_expansion_20260919/fits/T1_subset43_fivew/export/overrides.safetensors",
+         "subset44": "experiments/paper_expansion_20260919/fits/T1_subset44_fivew/export/overrides.safetensors"},
+  "T2": {"original": "experiments/dflash_phase2_remaining_20260915/artifacts/T2/fit/export/overrides.safetensors",
+         "subset43": "experiments/paper_expansion_20260919/fits/T2_subset43_fivew/export/overrides.safetensors",
+         "subset44": "experiments/paper_expansion_20260919/fits/T2_subset44_fivew/export/overrides.safetensors"},
+  "T4": {"original": "experiments/dflash_phase2_remaining_20260915/artifacts/T4/fit/export/overrides.safetensors",
+         "subset43": "experiments/paper_expansion_20260919/fits/T4_subset43_fivew/export/overrides.safetensors",
+         "subset44": "experiments/paper_expansion_20260919/fits/T4_subset44_fivew/export/overrides.safetensors"}}
+}

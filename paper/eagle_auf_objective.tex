@@ -1,0 +1,7 @@
+The detached first-failure mask and equal-example objective are
+\[
+ w_{a,j}=\prod_{k<j}\mathbf{1}[\hat y_{a,k}=y_{a,k}],\qquad
+ L_e=\frac{\sum_{a,j}w_{a,j}v_{a,j}r_{a,j}[-\log q_{a,j}(y_{a,j})]}{\max(1,\sum_{a,j}w_{a,j}v_{a,j}r_{a,j})},\qquad
+ L_{\rm step}=\frac18\sum_{e=1}^{8}L_e.
+\]
+Here $v$ indicates a valid response position and $r$ membership in the reduced vocabulary. The first wrong token is included because only earlier positions enter $w$.

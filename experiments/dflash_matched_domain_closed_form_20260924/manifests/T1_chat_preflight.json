@@ -1,0 +1,42 @@
+{
+  "pair": "T1",
+  "domain": "chat",
+  "cohort": "matched_chat_released_preflight",
+  "fraction": 0.25,
+  "segment": "prompt_response",
+  "items": [
+    {
+      "id": "42f9bb24159e030bd61e5fded8aa55d522568fe3bda6e0a7d9711071f7dc655a",
+      "target_path": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f/features/8c1365dc67ebce729ff6246ba4690f7d074323898662d72e809a708778005455_target.pt",
+      "source_path": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f/features/8c1365dc67ebce729ff6246ba4690f7d074323898662d72e809a708778005455_source.pt",
+      "fraction": 0.25,
+      "segment": "prompt_response",
+      "prompt_length": 1022,
+      "response_length": 9,
+      "preflight_cap": 4096
+    },
+    {
+      "id": "9be6fcca9fdf0a0806feef9565a1b2197660c83ce73cb373d7a734ce7ed29e88",
+      "target_path": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f/features/910d8c8a5421f1fa56ebb5a6a17f87f67a17f5c6b00bc06730806d1ed4d7733a_target.pt",
+      "source_path": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f/features/910d8c8a5421f1fa56ebb5a6a17f87f67a17f5c6b00bc06730806d1ed4d7733a_source.pt",
+      "fraction": 0.25,
+      "segment": "prompt_response",
+      "prompt_length": 30,
+      "response_length": 64,
+      "preflight_cap": 64
+    },
+    {
+      "id": "d76fa95d63b4f8421dde541b4cb398ec798cadf41bcc1b465400c8a359646059",
+      "target_path": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f/features/ecc0fa2200c66c31c5c79c18fed3a5e8adf6a71691956504910966835b5ed5a3_target.pt",
+      "source_path": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f/features/ecc0fa2200c66c31c5c79c18fed3a5e8adf6a71691956504910966835b5ed5a3_source.pt",
+      "fraction": 0.25,
+      "segment": "prompt_response",
+      "prompt_length": 64,
+      "response_length": 256,
+      "preflight_cap": 256
+    }
+  ],
+  "preflight_only": true,
+  "upstream_collection": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/preflight_collection/chat/ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f",
+  "upstream_audit": "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_20260922/validation/preflight_audit.json"
+}

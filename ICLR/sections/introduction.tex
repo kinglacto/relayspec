@@ -1,0 +1,28 @@
+As large language models become more capable and are deployed across more tasks, the latency and cost of generating their outputs become increasingly important. Autoregressive decoding generates one token at a time from a transformer decoder~\citep{vaswani2017attention}. This serial computation creates a performance bottleneck and can leave modern GPUs underutilized~\citep{cai2024medusa}.
+
+Speculative decoding accelerates a language model, called the \emph{target}, using a smaller model or prediction module, called the \emph{drafter}. The drafter proposes several candidate tokens, and the target checks them in parallel, extending earlier blockwise parallel prediction~\citep{stern2018blockwise}. Verification keeps an accepted prefix and replaces the first rejected proposal with a correction. Appropriate acceptance and correction rules preserve the target's output distribution~\citep{leviathan2023speculative,chen2023sampling}. Speedup depends primarily on the length of the accepted prefix in each proposed block, together with the time spent drafting and verifying that block; see~\citet{xia2024survey} for a broader survey.
+
+Some drafters also use the target's hidden-state representations to improve their proposals. Medusa adds parallel prediction heads~\citep{cai2024medusa}, a recurrent drafter predicts multiple tokens per step~\citep{cheng2024redrafter}; the EAGLE family uses target features for autoregressive drafting~\citep{li2024eagle,li2024eagle2,li2025eagle3}. DFlash instead predicts several tokens in one block-diffusion pass, injecting fused target representations into every drafter layer~\citep{chen2026dflash}.
+
+This dependence complicates reuse when a service activates a LoRA adapter or changes model size or family~\citep{hu2022lora}. Hidden states and preferred continuations change, and feature dimensions may become incompatible. Retraining target-specific drafters increases training and maintenance costs. Can we instead reuse an existing drafter by adapting only its target-feature inputs, for cases where no native drafter for the new target exists and training one is undesired?
+
+We introduce RelaySpec, which learns one linear map per target feature stream before the drafter's original fusion projection. Only these maps are trained; the target and drafter remain frozen. Before inference, we multiply each map into its corresponding fusion block, producing one effective projection with no separate mapping operation.
+
+RelaySpec uses training signals that match the change in the feature interface. For a LoRA-fine-tuned target, identity-initialized maps preserve the existing interface and receive token supervision. For cross-model transfer, the maps reconstruct the original target's features and fused context. Figure~\ref{fig:headline} shows the resulting throughput. Our contributions are:
+\begin{itemize}
+\item \textbf{Input-only adaptation.} We adapt an existing feature-conditioned drafter with per-stream linear maps and merge them into its fusion projection, leaving its transformer unchanged.
+\item \textbf{LoRA and cross-model transfer.} Token supervision improves drafting for specialized targets; feature reconstruction recovers near-native speed on related model sizes with as few as 1,024--2,048 trajectories in the strongest workloads.
+\item \textbf{Generalization and serving.} We demonstrate DFlash and EAGLE-3, and serve multiple target LoRAs from one shared frozen drafter.
+\item \textbf{Analysis.} The learned correction acts mainly through direction rather than scale, its useful signal concentrates in a low-rank subspace, and reconstruction remains the strongest objective under an alternative initialization; a bank fit for one LoRA-fine-tuned target does not retain its gain when applied to another, whereas joint pooled-bank training supports shared deployment.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\vspace{-2pt}
+\begin{minipage}{.485\linewidth}\centering\includegraphics[width=\linewidth]{figures/opening_lora.pdf}\end{minipage}\hfill
+\begin{minipage}{.485\linewidth}\centering\includegraphics[width=\linewidth]{figures/opening_cross.pdf}\end{minipage}
+\vspace{-8pt}
+\caption{Single-request speedup over autoregressive decoding (AR), on 128 prompts per workload. Left: LoRA-fine-tuned Qwen3-4B targets. Right: Qwen3-4B drafter transferred to Qwen3-8B using 16,384 training trajectories. References are unadapted (left) and native to the new target (right). Full values and recipes: Appendix~\ref{app:audit-main}.}
+\label{fig:headline}
+\vspace{-4pt}
+\end{figure}

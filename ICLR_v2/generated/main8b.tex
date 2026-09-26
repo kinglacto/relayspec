@@ -1,0 +1,16 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.307cm}>{\raggedright\arraybackslash}p{1.846cm}>{\raggedright\arraybackslash}p{1.846cm}>{\raggedright\arraybackslash}p{1.384cm}>{\raggedright\arraybackslash}p{1.384cm}>{\raggedright\arraybackslash}p{1.384cm}>{\raggedright\arraybackslash}p{1.384cm}>{\raggedright\arraybackslash}p{1.384cm}@{}}
+\caption{Qwen3-8B LoRA controls and fitted interfaces, including the EAGLE controls; 128 requests, cap 2,048.}\label{tab:audit-main8b}\\\toprule
+Domain & Method & Mean TPS & Length & vs ref & vs AR & Fit s & Eval s\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Domain & Method & Mean TPS & Length & vs ref & vs AR & Fit s & Eval s\\\midrule\endhead\bottomrule\endfoot
+math & ar & 37.888 & 1.000 & 0.2944 & 1.0000 & 0.00 & 537.21\\
+math & native & 128.686 & 4.764 & 1.0000 & 3.3965 & 0.00 & 158.79\\
+math & mapped & 173.876 & 6.350 & 1.3512 & 4.5892 & 243.68 & 121.91\\
+math & eagle\_\allowbreak{}ar & 31.185 & -- & 0.2423 & 1.0000 & 0.00 & 663.61\\
+math & eagle3 & 76.252 & 3.728 & 0.5925 & 2.4451 & 0.00 & 269.78\\
+codealpaca & ar & 37.562 & 1.000 & 0.2460 & 1.0000 & 0.00 & 570.23\\
+codealpaca & native & 152.697 & 5.618 & 1.0000 & 4.0652 & 0.00 & 144.72\\
+codealpaca & mapped & 162.129 & 5.631 & 1.0618 & 4.3163 & 241.38 & 142.73\\
+codealpaca & eagle\_\allowbreak{}ar & 30.316 & -- & 0.1985 & 1.0000 & 0.00 & 691.38\\
+codealpaca & eagle3 & 76.208 & 4.051 & 0.4991 & 2.5138 & 0.00 & 254.58\\
+\end{longtable}\endgroup

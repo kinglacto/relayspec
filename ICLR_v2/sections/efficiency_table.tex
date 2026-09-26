@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{Target-specific adaptation data alongside each paper's own reported result. Different papers use different targets, hardware, runtimes, and metrics, so this is literature context, \emph{not a controlled comparison}; the tables below give the complete, footnoted accounting (Appendix~\ref{app:prior-budgets}).}
+\label{tab:adaptation-efficiency}\label{tab:budget-recovery}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}>{\raggedright\arraybackslash}p{.30\linewidth}c>{\raggedright\arraybackslash}X@{}}
+\toprule
+Method & New data / exposure & Frozen? & Reported result\\\midrule
+RelaySpec &1,024--2,048 trajectories; 3 epochs &Yes &\textbf{97.0/95.8\% native} (MATH/GSM8K)\\
+OmniDraft &7,473/910 samples; $\leq$1 online epoch &No &1.61/1.36$\times$ AR (Qwen2-7B)\\
+EDA &34,000 selected; 20 epochs &Shared part &3.27$\times$ AR (math mean)\\
+SD$^2$ &Not reported; 7 epochs total &No &1.195$\times$ pretrained drafting\\
+PARD-2 &0 new; full drafter pretrained once, offline, across targets &Yes &4.82$\times$ AR (Qwen3-8B mean)\\
+RepSpec &Not reported; 10 epochs &No &68 vs 64 tokens/s (chain mean)\\
+\bottomrule
+\end{tabularx}
+\par\vspace{3pt}\footnotesize\raggedright
+A ``0 new'' row still requires its full drafter trained beforehand; it is not obtained without training.
+\end{table}

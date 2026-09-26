@@ -1,0 +1,57 @@
+{
+  "status": "frozen_manifests_released_after_preflight",
+  "datasets": {
+    "chat": {
+      "id": "openbmb/UltraFeedback",
+      "revision": "40b436560ca83a8dba36114c22ab3c66e43f6d5e",
+      "file": "sharegpt.jsonl",
+      "sha256": "f0b7ef2bf54d100acb056646c2993c5f66429ee6d621e2e19105041aa271ef4c",
+      "train": "All eligible instructions excluding the existing warmup, development, and confirmation IDs; deterministic 16,384 selected after shared-tokenizer filtering",
+      "evaluation": "Existing fixed 128-prompt UltraFeedback confirmation cohort"
+    },
+    "codealpaca": {
+      "id": "HuggingFaceH4/CodeAlpaca_20K",
+      "revision": "798c567f69c8f4b12fc191015e59ee34e9afe00d",
+      "train_sha256": "3c272d70281bc2087c90d83daf4c4208c6e66e20becd3e14be4936061e2cb3fc",
+      "test_sha256": "107aa76954fc37887f5a63c54f47f1cab6da57e9b9d3e625492ca55353a6c807",
+      "train": "Publisher train split; deterministic 16,384 selected after shared-tokenizer filtering",
+      "evaluation": "Historical fixed 128 CodeAlpaca publisher-test source indices, rendered as user-only prompts"
+    }
+  },
+  "selection_seed": 20260922,
+  "train_examples_per_domain": 16384,
+  "warmup_examples_per_domain": 4,
+  "development_examples_per_domain": 128,
+  "confirmation_examples_per_domain": 128,
+  "prompt_contract": "Verbatim source prompt as one user message; pinned model-family chat template; thinking disabled",
+  "llama_template_date": "22 Sep 2026",
+  "max_prompt_tokens_under_both_tokenizers": 1024,
+  "max_heldout_prompt_tokens_under_both_tokenizers": 3056,
+  "train_response_cap": 4096,
+  "eval_response_cap": 2048,
+  "source_answers_are_training_labels": false,
+  "required_overlap_checks": [
+    "source row ID",
+    "NFKC whitespace-normalized prompt SHA256",
+    "Qwen rendered prompt-token SHA256",
+    "Llama rendered prompt-token SHA256"
+  ],
+  "release_gate": "zero unresolved automated disagreements plus representative manual audit",
+  "preflight_result": {
+    "codealpaca_source_candidates": 18019,
+    "codealpaca_shared_tokenizer_eligible": 18019,
+    "chat_source_candidates_after_heldout_and_exact_dedup": 19668,
+    "chat_shared_tokenizer_eligible": 19350,
+    "chat_over_1024_training_prompt_tokens_rejected": 318,
+    "selected_train_per_domain": 16384,
+    "heldout_per_domain": {
+      "warmup": 4,
+      "development": 128,
+      "confirmation": 128
+    },
+    "automated_disagreements": 0,
+    "manual_length_stratified_samples_audited": 24,
+    "release_receipt_sha256": "98a04a7d689b1a00861170e10bb855f5988125b7ca96107885f5b07398421f1b"
+  },
+  "gpu_jobs_launched": false
+}

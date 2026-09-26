@@ -1,0 +1,66 @@
+{
+ "node": "node08",
+ "lanes": 2,
+ "ar_passes": 1,
+ "preflight": [
+  [
+   "chat_ar_pf",
+   "chat_mapped_subset43_pf",
+   "chat_native_pf",
+   "math_mapped_original_pf",
+   "math_mapped_subset44_pf"
+  ],
+  [
+   "chat_mapped_original_pf",
+   "chat_mapped_subset44_pf",
+   "math_ar_pf",
+   "math_mapped_subset43_pf",
+   "math_native_pf"
+  ]
+ ],
+ "preflight_lane_minutes": [
+  30,
+  30
+ ],
+ "full": [
+  [
+   "chat_ar_p0",
+   "chat_mapped_original_p1",
+   "chat_mapped_subset43_p0",
+   "chat_mapped_subset43_p2",
+   "chat_mapped_subset44_p1",
+   "chat_native_p0",
+   "chat_native_p2",
+   "math_mapped_original_p1",
+   "math_mapped_subset43_p0",
+   "math_mapped_subset43_p2",
+   "math_mapped_subset44_p1",
+   "math_native_p0",
+   "math_native_p2"
+  ],
+  [
+   "math_ar_p0",
+   "chat_mapped_original_p0",
+   "chat_mapped_original_p2",
+   "chat_mapped_subset43_p1",
+   "chat_mapped_subset44_p0",
+   "chat_mapped_subset44_p2",
+   "chat_native_p1",
+   "math_mapped_original_p0",
+   "math_mapped_original_p2",
+   "math_mapped_subset43_p1",
+   "math_mapped_subset44_p0",
+   "math_mapped_subset44_p2",
+   "math_native_p1"
+  ]
+ ],
+ "full_lane_minutes": [
+  308,
+  305
+ ],
+ "preflight_jobs": 10,
+ "full_jobs": 26,
+ "estimated_gpu_hours": 11.22,
+ "estimated_wall_hours_full": 5.13,
+ "estimated_wall_hours_preflight": 0.5
+}

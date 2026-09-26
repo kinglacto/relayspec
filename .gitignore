@@ -88,6 +88,11 @@ paper/evidence_audit_20260914/RelaySpec_upstream/
 **/*.arrow
 **/*.jsonl
 **/*.npy
+
+# Keep the compact, publication-facing aggregate for the completed T2/T4
+# matched-domain controls; raw per-request result directories remain ignored.
+!/experiments/dflash_matched_domain_t2_t4_20260923/results/
+!/experiments/dflash_matched_domain_t2_t4_20260923/results/summary.json
 **/*.npz
 **/*.tar
 **/*.tar.gz
@@ -107,3 +112,8 @@ paper/evidence_audit_20260914/RelaySpec_upstream/
 /HF_TOKEN
 /account
 /username
+
+# Expansion raw source data and question pools; keep compact provenance reports.
+/experiments/paper_expansion_20260919/prompt_data/
+/experiments/paper_expansion_20260919/sources/*
+!/experiments/paper_expansion_20260919/sources/download_manifest.json

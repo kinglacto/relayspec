@@ -1,0 +1,61 @@
+\subsection{Experimental setup}\label{sec:setup}
+\textbf{Models and targets.}
+DFlash experiments reuse released Qwen3 and Llama drafters~\citep{chen2026dflash,yang2025qwen3,grattafiori2024llama3}. LoRA targets are Qwen3-4B with GSM8K, KiCad, or NanoCoder adapters and Qwen3-8B with GSM8K or CodeAlpaca adapters~\citep{hu2022lora,chaudhary2023codealpaca}. Cross-transfer covers both Qwen3-4B/8B directions, Qwen3-4B to Llama3.1-8B, and Llama3.1-8B to Llama3.2-3B. The arrow in our tables points from the drafter's original target to the new target. Appendix~\ref{app:protocol} specifies model revisions, layer IDs, dimensions, and token interfaces.
+
+\textbf{Fitting and evaluation.}
+Selected LoRA-target fits use 4,096 saved response presentations, up to 32 anchors per response, and one AUF epoch. Selected cross-transfer fits use 16,384 NuminaMath-derived trajectories and three reconstruction epochs~\citep{li2024numinamath}. An example is one saved trajectory; a presentation is one exposure during optimization. Repeating a record does not create a new example. All selected fits use global batch eight. Smaller budgets and ablations use their stated recipes.
+
+Single-request evaluation uses BF16 Transformers inference with greedy decoding and one serial request per L40S GPU~\citep{wolf2020transformers}. Cross-transfer uses MATH, GSM8K, LiveCodeBench (Code), and UltraFeedback (Chat)~\citep{hendrycks2021math,cobbe2021gsm8k,jain2024livecodebench,cui2024ultrafeedback}. LoRA results use held-out prompts from each adapter's domain. Each cell has 128 prompts and a 2,048-token cap, except KiCad at 8,192. Qwen thinking is disabled. GSM8K and NanoCoder complete far below their cap (mean 153 and 218 tokens), so only KiCad is affected by this difference; Appendix~\ref{app:lengths} reports a matched 2,048-token KiCad control.
+
+\textbf{Metrics and scope.}
+Speedup divides mean per-request throughput by the matching autoregressive throughput. Acceptance length $\tau$ is pooled emitted tokens per verification step, including the target correction or bonus contribution. Serving throughput divides returned tokens by workload wall time, including drain. Ablations use the harmonic mean (HM) of workload throughput ratios. Timing scope is in Appendix~\ref{app:timing}.
+
+\subsection{Main results}\label{sec:main-results}
+\input{sections/main_table}
+Table~\ref{tab:main} compares RelaySpec with the relevant reference drafter on each target and workload. It improves throughput on all five LoRA-fine-tuned targets, from 1.06$\times$ the unadapted drafter on CodeAlpaca to 1.90$\times$ on KiCad. Acceptance length increases in every case. For Qwen3-8B $\leftarrow$ Qwen3-4B, the selected maps reach 100.2\% and 99.4\% of native throughput on MATH and GSM8K, but 84.2\% and 90.4\% on Code and Chat. Reverse transfer reaches 96.4\% and 95.6\% on the two math workloads, with weaker Code/Chat recovery. Cross-family transfer is useful but less successful. Llama3.2-3B $\leftarrow$ Llama3.1-8B has no native-drafter control and reaches 1.61--2.35$\times$ descriptive AR throughput (Appendix~\ref{app:llama-table}).
+
+\subsection{How much target-specific supervision is needed?}\label{sec:scaling}
+\begin{figure}[t]
+\centering
+\vspace{-2pt}
+\begin{minipage}{.331\linewidth}\centering\includegraphics[width=\linewidth]{figures/scaling_examples_corrected.pdf}\end{minipage}\hfill
+\begin{minipage}{.331\linewidth}\centering\includegraphics[width=\linewidth]{figures/scaling_anchors_corrected.pdf}\end{minipage}\hfill
+\begin{minipage}{.331\linewidth}\centering\includegraphics[width=\linewidth]{figures/scaling_transfer_continuous.pdf}\end{minipage}
+\caption{Supervision scaling. Left and middle: LoRA-target throughput relative to the unadapted drafter, varying response presentations and sampled anchors. The left panel shows maps; in the middle, solid lines train maps and dashed lines train drafter-transformer LoRA. Right: continuous task curves for Qwen3-8B $\leftarrow$ Qwen3-4B, relative to native throughput. Cross-transfer points up to 2,048 trajectories use quarter-position supervision; the larger sweep uses half-position supervision. Connecting them shows recorded operating points, not a fixed-coverage experiment. Full values and schedules are in Appendices~\ref{app:scaling} and~\ref{app:audit-scaling}.}
+\label{fig:scaling-main}
+\end{figure}
+Figure~\ref{fig:scaling-main} varies saved trajectories, presentations, and anchors. At 16 examples, LoRA-target maps already improve throughput by 0.9--12.3\% over the unadapted drafter. Cross-transfer initially reaches only 15.6--32.5\% of native throughput and is slower than AR. With 1,024 trajectories, MATH reaches 97.0\% of native throughput; with 2,048, GSM8K reaches 95.8\%. At these budgets, the same maps recover 51.5/64.3\% on Code and 64.3/75.5\% on Chat, respectively. More examples also mean more optimizer updates, so this is an empirical data--performance curve rather than an isolated sample-complexity result.
+
+\subsection{Target-specific adaptation efficiency}\label{sec:cost}
+\input{sections/efficiency_table}
+The Qwen3-4B-to-8B maps train 52.4M parameters while the inherited 537.4M-parameter draft body stays unchanged. Reconstruction omits drafter backpropagation; AUF does not. Parameter count and optimizer-loop time are not complete adaptation cost: generation, feature extraction, export, validation, and inherited drafter training remain (Appendix~\ref{app:costs}).
+
+A separate 4,096-example study uses position-batched fitting and pooled throughput on NuminaMath under a different runtime; because that runtime and dataset differ from the rest of this section, we report it only in Appendix~\ref{app:prior-budgets} rather than beside the standardized MATH/GSM8K rows in Table~\ref{tab:adaptation-efficiency}. It is not part of Figure~\ref{fig:scaling-main}'s curve; its outputs were checked against its own AR control (Appendix~\ref{app:historical}).
+
+\subsection{Architecture and objective ablations}\label{sec:ablations}
+\input{sections/ablation_main}
+\textbf{Where the trained parameters sit.}
+We compare five separate maps, a direct fused-projection update, one joint map over all streams, rank-constrained maps, and LoRA inside the drafter transformer. Table~\ref{tab:placement-main} retains HM across all three LoRA workloads. The five-map parameterization reaches the strongest overall HM (1.376 vs.\ 1.355 for draft-transformer LoRA). This margin is small and concentrated on KiCad (Appendix~\ref{app:placement}), so we read this as maps being competitive with drafter-body LoRA rather than a demonstrated placement advantage. Rank-constrained controls train whole maps, not identity-preserving corrections.
+
+\textbf{Which objective trains the maps.}
+AUF has the strongest overall LoRA-target HM, whereas reconstruction MSE has the strongest cross-transfer HM (Table~\ref{tab:objectives-main}). We therefore use AUF for LoRA adaptation and reconstruction for cross-transfer. Decaying cross-entropy edges AUF on KiCad alone (1.935 vs.\ 1.895) but trails it on the other two workloads and on the overall HM. Cross-transfer rows compare complete recipes: their learning rates and supervision coverage differ. A nonlinear branch gives no consistent benefit, trailing linear maps on five of seven workloads (Appendix~\ref{app:objective}).
+
+\subsection{Generalization to a second drafter family}\label{sec:eagle}
+\input{sections/eagle_main}
+We test three input maps on frozen EAGLE-3, using AUF for LoRA targets and reconstruction for cross-transfer. Table~\ref{tab:eagle-main} shows 1.46--2.06$\times$ throughput over the unadapted drafter on LoRA targets. Cross-size transfer reaches 1.03--1.08$\times$ native throughput (Appendix~\ref{app:eagle-results}). The latter uses a different inherited drafter from the native control; it does not isolate map quality from drafter capacity. EAGLE-3 and DFlash also use different tree and acceptance counters (Appendix~\ref{app:eagle-results}).
+
+\subsection{Serving many targets from one drafter}\label{sec:serving}
+\begin{figure}[!htb]
+\centering
+\vspace{-3pt}
+\includegraphics[width=.76\linewidth]{figures/relayspec_serving.pdf}
+\vspace{-6pt}
+\caption{Three LoRA-fine-tuned Qwen3-4B targets sharing one frozen drafter on vLLM. Each concurrency setting uses 384 requests. Left: aggregate server throughput. Right: mean client-side per-request throughput. Both are measured in tokens/s; their time denominators differ. Full results and runtime: Appendices~\ref{app:serving} and~\ref{app:audit-serving}.}
+\label{fig:serving}
+\vspace{-4pt}
+\end{figure}
+One target backbone has several LoRA variants. Each LoRA has its own learned map bank, while all variants share one frozen DFlash drafter. A request specifies the target LoRA and selects its matching bank for the full generation. Thus many specialized targets share a drafter transformer rather than maintaining one per specialization. Our custom vLLM~\citep{kwon2023vllm} integration applies this selection to each request; SGLang~\citep{zheng2024sglang} is a comparable serving framework.
+
+Figure~\ref{fig:serving} shows that the gains persist beyond serial Transformers measurements. At 32 clients, adapted aggregate throughput is 4,324 tokens/s, versus 2,440 unadapted and 828 autoregressive. At 16 clients, mean per-request throughput is 175.93 versus 124.67 tokens/s for unadapted drafting. Cross-size serving likewise favors RelaySpec on MATH/GSM8K but is weaker on Code/Chat.
+
+\textbf{One map bank need not mean one target.} We also fit a single rank-56 bank jointly on the pooled training data of all three LoRA targets, rather than one bank per target. This pooled bank reaches 98.9--99.6\% of separate-bank aggregate throughput across explicit-ID and learned-router selection, so a compact shared interface can serve a mixture of specialized targets with no separate-bank fit for each one (Appendix~\ref{app:serving}). Applying a separately trained foreign bank instead gives $-2\%$ to $+1\%$ throughput relative to the \emph{unadapted drafter}, losing most of the own-bank gain (Appendix~\ref{app:additional-probes}). Joint pooled training and zero-shot bank swapping are therefore distinct results. Appendix~\ref{app:serving} gives all concurrency values and the separate rank-56, prompt-router, and pooled-map experiments.

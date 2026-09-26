@@ -1,0 +1,48 @@
+\section{Training budgets and the closest reuse alternatives}\label{app:prior-budgets}
+A record is a retained training item; a presentation is one exposure during optimization. We do not convert example counts to tokens using an assumed average length. The comparisons retain each paper's own denominator and training stage.
+
+\subsection{Where adaptation happens}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Closest methods and the location of their adaptation. ``Frozen'' refers to the draft transformer during the new-target stage, not its original training.}
+\label{tab:method-boundaries}
+\begin{tabularx}{\linewidth}{@{}p{.16\linewidth}p{.21\linewidth}p{.21\linewidth}X@{}}\toprule
+Method & Learned component & Draft-transformer status & Difference from RelaySpec\\\midrule
+RelaySpec & Existing target-feature input maps & Frozen & Maps merge into fusion; reconstruction omits transformer backpropagation\\
+OmniDraft~\citep{ramakrishnan2025omnidraft} & Online distillation; full model or LoRA & Updated directly or by LoRA & Online cache and vocabulary-aware adaptation, not frozen input reconstruction\\
+EDA~\citep{lin2026eda} & Private components and gates & Shared part frozen & Internal shared/private decomposition rather than per-stream input maps\\
+SD$^2$~\citep{berdoz2026steering} & Target steering; main variant also trains body & Updated; frozen variant studied & Steering inside feed-forward layers, not existing input fusion\\
+PARD / PARD-2~\citep{an2026pard,an2026pard2} & Shared parallel drafter & Already trained for reuse & Target-independent deployment can need no new-target fitting\\
+RepSpec~\citep{huo2026repspec} & Re-parameterized draft network & Trained & Added linear structure trained with the drafter and then merged\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Reported data, exposure, and achieved performance}
+\begin{table}[htbp]\centering\footnotesize
+\caption{Data accounting for the main-paper operating points. ``Not reported'' is not zero.}
+\label{tab:prior-budgets}
+\begin{tabularx}{\linewidth}{@{}p{.15\linewidth}p{.25\linewidth}p{.22\linewidth}X@{}}\toprule
+Setting & Retained data & Exposure & Reported performance / denominator\\\midrule
+RelaySpec, T1 small-data &1,024 / 2,048 trajectories &Three epochs; 25\% selected positions &97.0\% MATH / 95.8\% GSM8K native throughput\\
+RelaySpec, selected T1 &16,384 trajectories &49,152 presentations &5.82$\times$ AR on MATH; Table~\ref{tab:main}\\
+RelaySpec, separate study &4,096 trajectories &Three position-batched epochs &6.380$\times$ AR; 102.5\% native, NuminaMath/128; Appendix~\ref{app:historical}\\
+OmniDraft &7,473 GSM8K / 910 code samples in Qwen2 cache accounting &At most one online epoch &1.61$\times$ / 1.36$\times$ AR, full hybrid adaptation\\
+EDA &34,000 selected from 68,000 domain examples &20 epochs; 680,000 presentations &3.27$\times$ AR, greedy math-task mean\\
+SD$^2$ &Exact retained count not reported &Six target-generated UltraChat epochs, then one ShareGPT epoch &Mean greedy speed $+19.5\%$ over independent pretrained drafting, not AR\\
+PARD, target-independent &0 additional per supported target &Shared four-epoch fit inherited &3.00$\times$ AR, Llama3.1-8B task mean\\
+PARD-2, target-independent &0 additional per supported target &Shared training inherited &4.82$\times$ AR, Qwen3-8B task mean\\
+RepSpec, EAGLE-3 &Exact retained count not reported &ShareGPT + UltraChat; 10 epochs &68 vs 64 tokens/s, Llama3.1-8B chain mean\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{OmniDraft.} Its main cross-vocabulary results use a Llama-68M drafter, with full-model and rank-32 LoRA variants~\citep{ramakrishnan2025omnidraft}. The GSM8K/code pools are rounded to 8K/1K samples and specify at most a one-epoch online budget.
+
+\textbf{EDA and SD$^2$.} EDA selects 34,000 of a 68,000-example pool over 20 epochs, excluding shared-model training cost~\citep{lin2026eda}. SD$^2$ trains on UltraChat then ShareGPT with an unspecified retained count; its reported $+19.5\%$ uses pretrained speculative decoding, not autoregressive generation, as denominator~\citep{berdoz2026steering}.
+
+\textbf{PARD, PARD-2, and RepSpec.} PARD-2's target-independent Qwen3-8B row reports $4.82\times$ AR, while its target-dependent mode separately reports $5.81\times$~\citep{an2026pard2}. Neither zero-additional-data row implies a drafter obtained without training: it is trained once, offline, across a fixed target set (Section~\ref{sec:related-work}). RepSpec's EAGLE-3 linear-chain variant gives 68 vs.\ 64 tokens/s over ten epochs on ShareGPT/UltraChat~\citep{huo2026repspec}.
+
+\subsection{Inherited training}
+DFlash reports approximately 800,000 target-generated samples for its main six-epoch training~\citep{chen2026dflash}. RelaySpec inherits that trained drafter, so comparing its additional examples against the original 800,000 is a comparison of adaptation cost, not total training cost; EDA and PARD/PARD-2 likewise inherit a shared training stage. The supported claim is conditional: given an existing feature-conditioned drafter, thousands of new trajectories recover near-native speed on the tested math settings while its transformer stays unchanged. This is not a universal data--speed frontier, and no external method above was rerun under RelaySpec's own harness for a fully matched comparison.
+
+
+\paragraph{Locations in the cited reports.}
+OmniDraft's final NeurIPS version (arXiv v3) gives the Qwen2-7B speedups in Table 1 and exact cache-training counts in Table 4; Section 4 specifies the online exposure. EDA's Table 1 gives the greedy math mean; Section 5.1 and Appendix A specify 50\% selection, 20 epochs and the 68,000-item domain pool. SD$^2$ Section 4 gives the six-plus-one-epoch sequence and mean improvement over pretrained drafting. PARD-2 Table 2 distinguishes the target-independent 4.82$\times$ row from the target-dependent 5.81$\times$ row. RepSpec Table 1 gives the EAGLE-3 linear-chain mean of 68 versus 64 tokens/s; Appendix A.1 specifies ten epochs and the two training sources. DFlash Section 5 and Appendix A.1 specify the approximately 800K samples and six epochs. These locators refer to the cited authors' results, not RelaySpec measurements.

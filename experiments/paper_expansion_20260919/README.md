@@ -1,0 +1,76 @@
+# Live E2 execution — maximum two assistant GPUs
+
+The first unfinished experiment is now authorized through completion. Twenty-eight full fits and their independent export audits have completed; remaining collections, fits, export checks and evaluations are still in progress. See `validation/e2_launch.json` and the live section of `../../expanion_plan.md`. E3–E5 remain unlaunched. Original first-seed values are reused single-pass. The preparation-only status below records earlier validation, not a current stop instruction.
+
+# Paper expansion implementation and earlier preparation evidence
+
+**Current scope: full E2, maximum two assistant GPUs total; E3–E5 remain unlaunched.** All 40 two-step fit checks and all three eight-record regression checks passed, including independent export audits. E2 full jobs run only with matching audited releases under `execution_policy.json`. No historical scientific outputs were replaced. All available bounded checks and the reusable-cache audit are complete. Dependency-blocked checks are listed below; this is not unconditional full-campaign readiness.
+
+**Latest data policy (20 September):** sample genuinely different cohorts from the full source-training pool; overlap is allowed and reported. Skip repetitions only if the eligible pool is no larger than the fitting size. All current pools qualify. `prepare_prompt_pools.py` prepared raw question manifests for seeds 43/44 after CPU/manual source checks; `source_pool_inventory.json` records counts and overlaps. `prepare_subsets.py --selected-prompts ...` binds those exact questions to caches and refuses to replace missing records with cached questions. This describes initial preparation; current cache bindings, fitted checkpoints and evaluations are tracked in `validation/e2_launch.json`.
+
+The first remaining scientific experiment is the training-subset repeat, tracker **E2**: select two new fixed-size subsets using seeds 43/44, preserve initialization/shuffle/anchor seed 42 and the selected training recipe, and evaluate on the same saved 128 prompts. Original-checkpoint temperature results are excluded from the new job matrix because the user says they are complete; artifact reconciliation remains pending.
+
+| File | Purpose | Current readiness |
+|---|---|---|
+| `matrix.py`, `matrix.json` | 40 unique fits, 3 weighted-regression solves, 218 evaluation specifications; completed E1 excluded | CPU count checks |
+| `prepare_prompt_pools.py` | Pinned source pools, held-out exclusions, different question subsets and overlap reports | CPU preparation complete; source-only manifests |
+| `prepare_subsets.py` | Bind preselected LoRA questions to target-compatible feature records; audit IDs, tokens and shapes | Reuse audit complete; missing-record collection remains a full-data dependency |
+| `inventory_selected_cache.py`, `cache_inventory/` | CPU scan of all selected IDs against canonical caches; save missing-ID unions and candidate locations | All eight inventories audited: 21,472 selected cached records approved for reuse |
+| `collect_missing.py`, `capture_lora4b.py`, `preflight_collection_campaign.py` | Exact missing-ID vLLM generation; original vLLM pooling/live-LoRA capture for 4B, SDPA capture for 8B/cross; separate bounded/full outputs | All seven available paths passed; 4B canonical vLLM recapture verified in 35659/35663. Previous SDPA capture is preserved but excluded from canonical validation; T4 target dependency deferred |
+| `bind_selected.py` | Join exact selected questions with audited reused records and new collection; reject missing IDs | CPU ordering/no-substitution tests pass; full-data dependency remains |
+| `prepare_canonical_pairs.py` | Portable full original-cohort manifests for the three E3 regression baselines | All 16,384 original IDs/file pairs verified present for T1/T2/T4; no solve launched |
+| `fit_lora.py` | Historical AUF models/objective/export with explicit selected records; two GPUs, microbatch 2, accumulation 2, 512 updates, LR 1e-4 | All 34 bounded AUF fits and exports audited; original PCA artifacts staged |
+| `cross_data.py`, `fit_cross.py` | Five rectangular maps; historical normalized layer + post-RMS context MSE, 25% prompt/response, 16,384 examples, three epochs, LR 1e-3 | Six bounded MSE fits and exports audited; full new-subset paired-cache manifests pending |
+| `regression.py` | FP64 record-balanced normalized feature least squares, five maps, truncated eigen-pseudoinverse, export through frozen fusion | CPU references and all three bounded GPU solves/exports pass; full solves not released |
+| `evaluate.py` | Pinned Transformers generator, active LoRA or transfer facade, fixed per-prompt evaluation RNG, explicit temperature, cap 2,048, resumable raw output | New-checkpoint checks dependency-deferred; weight/tokenizer/runtime pins are mandatory. T4 temperature 1 refuses to run without sampler reconciliation |
+| `bridge_profile.py` | CPU tokenizer-call attribution; optional CPU/CUDA trace through evaluation | GPU audit pending; tokenizer-call time alone is explicitly not total bridge overhead |
+| `vllm_long.py` | One active request, output caps 8,192/16,384, canonical engine/counters, warmup excluded, JIT contamination invalidates timings | All 78 available Qwen cells passed bounded capacity/runtime/counter checks; 24 T4 cells deferred for absent target; answer-quality audit is separate |
+| `aggregate.py` | Mean request TPS, pooled TPS, acceptance, cap hits, latency, matched-control ratios | CPU timing, counter and tokenizer-attribution checks pass; 33/34 greedy control cohorts located, but exact legacy contract reconciliation remains a dependency |
+| `render_scripts.py`, `scripts/` | Slurm script files for fitting, validation and evaluation | Prepared files only; no submitter or watcher started |
+| `test_cpu.py` | Count, no-repeat, pause, timing-definition and regression checks | All 12 CPU tests pass |
+
+The script matrix contains 578 shell files: 40 fits and their small checks; three solves and their checks; 218 evaluations and their checks; twelve separate eight-prompt bridge trace passes with their checks; and 32 collection-stage/full/preflight scripts. **That is not a new experiment count.** A small check is a validation stage; it is not logged as a separate scientific experiment. It must be reviewed before the corresponding full script can run. Many variants can share validation evidence only when their material code/data/output contracts match; release must say why.
+
+Full E2 is authorized; its collection, fitting and evaluation jobs are tracked separately from bounded validation evidence. Re-enabling the policy alone is insufficient: all full GPU paths require a matching manually audited release. Before any future submission, reserve GPU-hours in the root ledger, ensure no more than two assistant GPUs can run concurrently, choose a node containing the required assets, set the account/log paths, and persist the Slurm job ID. Existing jobs from other users/agents must not be changed.
+
+## What remains before these are an end-to-end released campaign
+
+- Source-question pools and both new subsets are prepared. Cache coverage/provenance has been audited by selected question ID, target checkpoint, tokenizer and rollout contract. GSM8K has 7,473 source-train questions despite its 4,096-question old cache. Missing records require collection; never change the selected cohort to fit cache availability.
+- Seven available missing-record collectors passed bounded checks; T4 remains dependency-deferred. New rollout generation must use vLLM; reuse matching stored records. T4 paired-feature capture must use the existing text-prefix alignment implementation, not same-tokenizer indexing.
+- The reference inventory locates 33/34 greedy AR/native cohorts; 2,048-cap KiCad AR is not located. Completed sampled-decoding manifests remain an external artifact dependency, not permission to repeat them. Resolve T4's non-greedy bridge from that provenance before implementing a replacement. The old bridge is greedy-only and is not silently extended here.
+- Resolve exact checkpoint, tokenizer, adapter, target and source hashes for each evaluation, and import compatible existing controls without rerunning them. Validate hardware/runtime match as well as cap and prompt IDs.
+- E5 jobs 35576/35577 completed: all 78 available Qwen cells pass bounded runtime/counter checks on L40S. Earlier JIT-contaminated intervals remain invalid. Counter persistence was separately exercised for native 4B/8B. Representative output inspection found answer differences, recorded in `validation/serving_output_review.json`; no semantic-equivalence claim or full release follows. T4 inference is deferred for missing target assets.
+- Complete manually audited small checks covering representative lengths, EOS/cap endings, sampler cases and export equivalence; then release matching contracts. No release JSON has been fabricated.
+- Finalize the untouched confirmation cohort scope/cost separately; it is not included in the 218 evaluation count.
+
+The weighted-regression objective omits the nonlinear fused-context term and must be labeled accordingly. Bridge CPU traces do not by themselves measure the full bridge cost, and profiler-instrumented request timings must not be presented as uncontaminated deployment speedups.
+
+The CPU-only checks can be run with `python3 experiments/paper_expansion_20260919/test_cpu.py`. They do not use CUDA, connect to Turing or submit jobs.
+
+The authoritative bounded-fit status is `validation/preflight_status.json`, collected by `collect_preflights.py`. `audit_exports.py` independently rebuilds every modified matrix from saved parameters and checks unchanged exported weights. These checks cover 16 selected cached questions per fit, not all 4,096/16,384 selected records. Full cache coverage and missing-record collection remain separate requirements.
+
+Current CPU suite: 12 checks, including the actual pinned stochastic sampler on dense and sparse proposal distributions. Bridge trace instrumentation preserves the numerical generator AST; its GPU execution is dependency-deferred. `audit_serving_preflights.py` checks downloaded bounded serving outputs and deliberately never issues a full release.
+
+Validation jobs 35576/35577/35587/35588 are terminal. After the revised timing checks, the reconciled budget has 117.433333 GPU-hours remaining and no reservations. This does not authorize full collection or fitting. Existing-cache provenance is now approved for the listed records; deferred dependencies must still be resolved before the corresponding full-stage release.
+
+## Preparation evidence added after the bounded GPU checks
+
+- `validation/reference_inventory.json` indexes exact historical file hashes, IDs, caps and recorded metadata. It locates 33 of the 34 greedy control cohorts. It does **not** synthesize missing historical settings or approve mismatched comparisons. Existing KiCad placement results at 8,192 tokens cannot become 2,048-token results. Original sampled-decoding artifacts remain unlocated; completed E1 stays excluded.
+- `validation/collection_cost_review.json` records 104,988 missing target-specific records, deduplicated across the two subsets, and separates their cost from the older 53–87 GPU-hour fitting/evaluation estimate. With 117.717 GPU-hours left, collection headroom would be 30.717–64.717 GPU-hours if that older estimate holds. This is a budget envelope, not a new throughput measurement or assurance that everything fits.
+- `audit_cache_reuse.py` validates selected cached questions against historical prompts, token sequences, target/adapter lineage, tensor widths/dtypes and sampling positions. CPU jobs 35677/35678 completed the read-only inventory after all eight bounded format checks passed. Both used zero GPUs. The reviewed `cache_reuse_*_approved.json` reports authorize **cache reuse only**, never full GPU work. Pass the appropriate approved report to `bind_selected.py --reuse-audit` after full missing-record collection exists.
+- `evaluate.py` now hashes actual target/draft/source/adapter/tokenizer files and records library versions before GPU load. `aggregate.py` rejects new-format comparisons with different target/tokenizer assets or library versions. Historical records are not retroactively assigned hashes of today's assets.
+
+Preparation status: available checks complete, including the revised timing checks; no assistant jobs remain active. `validation/readiness_audit.json` lists the deferred dependencies. Full GPU launch stays disabled.
+
+
+## Approved repeated-timing schedule
+
+Use `timing_matrix.json` / `render_timing_scripts.py` for future execution, not both schedules. They preserve the base E5 IDs but expand to 446 evaluation passes: 68 new shared-native passes, zero cached first-seed repeat passes, 228 new-subset evaluations (204 headline + 24 placement), 36 regression evaluations, 12 bridge diagnostic passes and 102 single-pass long-output vLLM evaluations. Native runs twice in addition to a compatible historical pass, once per target/workload/temperature; its three-pass mean is shared across all training subsets. Cached first-seed values in every table remain unchanged and single-pass, without timing standard deviations. Each newly fitted chosen checkpoint gets three passes. The native historical-plus-two shared reference is unchanged. Fits are unchanged.
+
+`aggregate_timing.py --native PASS0 PASS1 PASS2 --mapped M0 M1 M2 [--mapped ...] --output ...` reports per-pass metrics, shared-native speed ratios and separate timing dispersion. PASS0 may be an audited historical import; unknown provenance or incompatible caps block import. It is not generated automatically. Historical source measurements remain untouched. AR reference timing remains single-pass unless separately approved. Long-output vLLM remains one pass.
+
+The new bounded timing checks completed under jobs 35730/35732; pending job 35729 was relocated after node08 became unavailable. They use four saved prompts capped at 1/16/32/64, exercise native/mapped and both temperatures for available target families, and explicitly exercise native pass IDs 1/2 once. They are not paper results. T4 and new-checkpoint checks retain their documented dependency deferrals. Full launch remains disabled; the previous completed-preparation record predates this timing change.
+
+`import_timing_history.py --manifest AUDITED.json --output NEW.json` converts checked historical raw rows without rerunning inference. The manifest must supply original-file hashes, exact rendered input IDs, recorded runtime/asset provenance and stop-token IDs. It rejects unknown provenance, wrong recorded caps/temperatures, missing/duplicate prompts and unresolved termination; it never overwrites an existing import. `test_timing.py` includes known-valid and intentionally invalid import fixtures.
+
+Final timing validation: 29 available runtime checks, four representative checks after moving prompt preparation outside the timer, and 17 CPU checks passed. Job 35735 verifies the final timer boundary. Those records are bounded checks; full native precursor and new-mapper evaluations have since launched after separate audited releases. Historical imports and T4 dependencies remain gated.

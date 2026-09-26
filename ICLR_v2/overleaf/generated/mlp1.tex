@@ -1,0 +1,15 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.029cm}>{\raggedright\arraybackslash}p{1.829cm}>{\raggedright\arraybackslash}p{0.915cm}>{\raggedright\arraybackslash}p{1.143cm}>{\raggedright\arraybackslash}p{2.058cm}>{\raggedright\arraybackslash}p{1.944cm}>{\raggedright\arraybackslash}p{1.944cm}>{\raggedright\arraybackslash}p{2.058cm}@{}}
+\caption{Nonlinear-branch and EAGLE comparison, first study, separate saved timing pass. Linear and nonlinear fits share data, loss and schedule; the AUF cross-transfer comparator uses 8K rather than 16K examples.}\label{tab:audit-mlp1}\\\toprule
+Dataset & Method & Mean TPS & Pooled TPS & vs family unadapted & Acceptance length & Total latency (s) & Latency saving vs unadapted\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Dataset & Method & Mean TPS & Pooled TPS & vs family unadapted & Acceptance length & Total latency (s) & Latency saving vs unadapted\\\midrule\endhead\bottomrule\endfoot
+GSM8K & 5W AUF & 179.83 & 169.22 & 1.3951$\times$ & 5.988 & 115.55 & 24.32\%\\
+GSM8K & MLP AUF & 177.94 & 166.56 & 1.3805$\times$ & 5.953 & 117.39 & 23.12\%\\
+GSM8K & DFlash unadapted & 128.90 & 128.06 & 1.0000$\times$ & 4.472 & 152.69 & 0.00\%\\
+KiCad & MLP AUF & 321.76 & 320.43 & 1.9098$\times$ & 11.411 & 2013.36 & 47.16\%\\
+KiCad & 5W AUF & 312.47 & 310.91 & 1.8547$\times$ & 11.256 & 2074.97 & 45.54\%\\
+KiCad & DFlash unadapted & 168.48 & 169.33 & 1.0000$\times$ & 5.991 & 3810.01 & 0.00\%\\
+Nano\-Coder & 5W AUF & 171.73 & 162.25 & 1.1389$\times$ & 5.552 & 171.73 & 10.61\%\\
+Nano\-Coder & MLP AUF & 169.74 & 159.78 & 1.1257$\times$ & 5.520 & 174.39 & 9.22\%\\
+Nano\-Coder & DFlash unadapted & 150.79 & 145.04 & 1.0000$\times$ & 5.111 & 192.11 & 0.00\%\\
+\end{longtable}\endgroup

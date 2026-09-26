@@ -1,0 +1,89 @@
+{
+ "math": {
+  "export_sha256": "30fdc76d86032ae0e6510e3dfa0f8c850f7d3b1c728f8f426b098afcd3e46f0e",
+  "passes": [
+   {
+    "timing_pass": 0,
+    "node": "node07",
+    "request_tps": 120.3499957035721,
+    "tau": 5.6950712589073635,
+    "outputs_equal_pass0": 128
+   },
+   {
+    "timing_pass": 1,
+    "node": "node08",
+    "request_tps": 117.3568045150576,
+    "tau": 5.6950712589073635,
+    "outputs_equal_pass0": 128
+   },
+   {
+    "timing_pass": 2,
+    "node": "node08",
+    "request_tps": 119.83234965813055,
+    "tau": 5.6950712589073635,
+    "outputs_equal_pass0": 128
+   }
+  ],
+  "request_tps_mean": 119.17971662558675,
+  "request_tps_sd": 1.5997642886143257,
+  "tau_mean": 5.6950712589073635
+ },
+ "nanocoder": {
+  "export_sha256": "c6dae4b6a693b42ebf4cb9677ed9803c4d160ec5c553bf7ff91bc5ffdecfb429",
+  "passes": [
+   {
+    "timing_pass": 0,
+    "node": "node07",
+    "request_tps": 119.29521477165508,
+    "tau": 5.667696744952616,
+    "outputs_equal_pass0": 128
+   },
+   {
+    "timing_pass": 1,
+    "node": "node08",
+    "request_tps": 120.26298639216706,
+    "tau": 5.667696744952616,
+    "outputs_equal_pass0": 128
+   },
+   {
+    "timing_pass": 2,
+    "node": "node08",
+    "request_tps": 120.01202428187162,
+    "tau": 5.667696744952616,
+    "outputs_equal_pass0": 128
+   }
+  ],
+  "request_tps_mean": 119.85674181523126,
+  "request_tps_sd": 0.5022250100318915,
+  "tau_mean": 5.667696744952616
+ },
+ "kicad": {
+  "export_sha256": "5a3949050ea2596ec1da5a75b5115d311d191750e65abff5c5cdf065e9b23d32",
+  "passes": [
+   {
+    "timing_pass": 0,
+    "node": "node09",
+    "request_tps": 151.85980748013986,
+    "tau": 7.363181690404797,
+    "outputs_equal_pass0": 128
+   },
+   {
+    "timing_pass": 1,
+    "node": "node09",
+    "request_tps": 150.8265863313058,
+    "tau": 7.363181690404797,
+    "outputs_equal_pass0": 128
+   },
+   {
+    "timing_pass": 2,
+    "node": "node09",
+    "request_tps": 151.93289385324934,
+    "tau": 7.363181690404797,
+    "outputs_equal_pass0": 128
+   }
+  ],
+  "request_tps_mean": 151.53976255489835,
+  "request_tps_sd": 0.6187088563345869,
+  "tau_mean": 7.363181690404797
+ }
+}

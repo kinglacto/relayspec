@@ -1,21 +1,107 @@
 # spec_decode — end-to-end research directory and artifact map
 
-Audited 18 September 2026. This document maps the local workspace and distinguishes local evidence from remote tensor storage. It is a navigation catalogue, not a replacement for training recipes, scientific reports or live Slurm queries. No experiment was launched or modified by this inventory update.
+Audited through 24 September 2026 after completion of E2 and the T1/T2/T4 matched-domain controls. This document maps the local workspace and distinguishes local evidence from remote tensor storage. It is a navigation catalogue, not a replacement for training recipes, scientific reports or live Slurm queries. The concise current handoff is [context.md](context.md).
 
 Repository cleanup and preservation: [audit summary](maintenance/repository_cleanup_20260918/README.md), [experiment coverage](maintenance/repository_cleanup_20260918/coverage.md). That audit records exact removals, source recovery and remote storage checks; it does not infer scientific completeness from filenames.
 
+Scratch cleanup on 21 September: [dependency audit and exact removals](maintenance/cache_cleanup_20260921/README.md). The old LoRA MSE50/MSE100 `paired/{math,nanocoder,kicad}/*.pt` caches on nodes08/09 were removed (1.194 TiB). Token sequences, fitted checkpoints, results, and E2–E5 dependencies remain. Historical directory listings below do not imply that these deleted tensors still exist.
+
+Scratch cleanup on 23 September: [allowlist, inventories, and exact receipts](maintenance/cache_cleanup_20260923/README.md). Seven regenerated E2/T1 matched-domain `features/` directories were removed (2,341,650,653,184 bytes; 240,826 files). Their rollout siblings, fitted artifacts, results, E3 caches, and E4 tokenizer-bridge dependencies remain. Historical directory listings below do not imply that these deleted feature tensors still exist.
+
 ## Start here
+
+Paper expansion preparation: [expanion_plan.md](expanion_plan.md) and [code/scripts](experiments/paper_expansion_20260919/README.md). **E2 is complete; revised E3 passed its bounded gate but its full scientific run is unlaunched; E4–E5 remain unlaunched.** Dataset selections, fit/export audits and required timing groups are complete. [timing_matrix.json](experiments/paper_expansion_20260919/timing_matrix.json) is the execution schedule; cached first-seed table values remain single-pass where declared. [render_timing_scripts.py](experiments/paper_expansion_20260919/render_timing_scripts.py) prepares scripts; [aggregate_timing.py](experiments/paper_expansion_20260919/aggregate_timing.py) shares one native reference across training subsets; [import_timing_history.py](experiments/paper_expansion_20260919/import_timing_history.py) imports only explicitly audited historical measurements. Completed expansion results, recipes and per-pass measurements are maintained in [expansion_results.md](expansion_results.md), [the E2 experiment log](experiment_logs/2026-09-21_expansion_e2.md), and `experiments/paper_expansion_20260919/results/completed_pass_metrics.csv`. Result-sync utilities refresh these documents using `validation/ops/update_expansion_reports.py`. `validation/ops/summarize_cross_checkpoints.py` verifies complete cross-transfer timing groups and matched three-checkpoint comparisons. T1 historical greedy native/original measurements are independently reconciled by `validation/ops/import_T1_history.py`; per-workload source manifests and imported results remain under the expansion `validation/` and `results/` directories. `validation/cross_historical_timer_audit.json` records the legacy T2/T4 GPU-input-copy timing distinction requiring explicit qualification. T4 alignment coverage is checked by `validation/ops/audit_t4_cache_coverage.py`; `validation/ops/release_t4_cached_capture.py` preserves collection provenance for the reviewed cache-backed wrapper.
+
+Matched-domain T1 cross-transfer code and evidence are under [experiments/dflash_matched_domain_20260922](experiments/dflash_matched_domain_20260922/README.md). It freezes three 16,384-example fitting cohorts and fixed 4/128/128 warmup/development/confirmation splits for CodeAlpaca-to-CodeAlpaca and UltraFeedback-to-UltraFeedback controls. `setup/data_contract.json` pins source revisions, hashes, prompt contracts, limits and counts. `results/robustness_summary.json` contains the complete three-checkpoint, three-pass metrics; `validation/repeat_fit_preflight_audit.json` and `validation/repeat_evaluation_preflight_audit.json` retain the feature/fit/output gates. The readable final result is [matched_domain_robustness.md](matched_domain_robustness.md), with the scientific log at [2026-09-23_dflash_matched_domain_robustness.md](experiment_logs/2026-09-23_dflash_matched_domain_robustness.md). Generated prompt manifests and raw timing JSON are ignored locally where documented; trained exports and large feature caches remain on Turing scratch.
+
+The completed T2/T4 extension is under [experiments/dflash_matched_domain_t2_t4_20260923](experiments/dflash_matched_domain_t2_t4_20260923/README.md). It reuses the released prompt manifests while generating fresh target-specific rollouts and paired features for T2/T4 Chat and Code. Its collection, alignment, fit and evaluation gates passed; `fit_eval_plan.json` records four complete fits, twelve mapped timing passes and six controls. Aggregate metrics are in `results/summary.json`, with the scientific log at [2026-09-24_dflash_matched_domain_t2_t4.md](experiment_logs/2026-09-24_dflash_matched_domain_t2_t4.md).
+
+The revised E3 baseline is under [experiments/dflash_matched_domain_closed_form_20260924](experiments/dflash_matched_domain_closed_form_20260924/README.md). It implements deterministic record-balanced weighted least squares for the **same-domain** T1/T2/T4 CodeAlpaca and Chat cohorts. `regression.py` forms FP64 sufficient statistics and exports five maps folded into the frozen fusion; `diagnose.py` measures the feature and omitted frozen-fusion/RMSNorm context terms; `evaluate.py` uses the canonical Transformers BF16 speculative path; `recapture_t1.py` can only recapture deleted T1 features from retained rollouts and has no generation path. `build_manifest.py`, `audit_preflight.py`, `test_cpu.py`, `cases.json`, `execution_policy.json`, `render_jobs.py`, and `submit_preflights.sh` pin the data, dimensions, numerical checks and Slurm graph. `validation/preflight_release.json` records passing CPU tests, six solver/export checks, six objective diagnostics, six eight-prompt decode checks, manual review of all 48 bounded outputs and zero unresolved discrepancies. Full recapture, solves and evaluations remain disabled.
 
 | Research area | Results / interpretation | Code and raw evidence | Paper |
 |---|---|---|---|
 | Phase 1: target-LoRA adaptation | [phase1_results.md](phase1_results.md), [phase1_probe.md](phase1_probe.md), [wmech.md](wmech.md), [interp.md](interp.md) | `experiments/dflash_auf32_20260912/`, `dflash_transformers_20260912/`, `dflash_fivew_probes_20260912/`; historical per-study directories below | [papers/phase1.pdf](papers/phase1.pdf), source `paper/main.tex` |
 | Phase 2: cross-size/family transfer | [phase2.md](phase2.md) plan, [phase2_results.md](phase2_results.md), [phase2_probe.md](phase2_probe.md) | `experiments/dflash_phase2_20260913/`, `dflash_mse25_20260914/`, `dflash_phase2_final_20260915/`, `dflash_phase2_optimized_20260915/` | [papers/phase2.pdf](papers/phase2.pdf), source `paper/phase2/main.tex` |
+| T1 matched-domain robustness | [matched_domain_robustness.md](matched_domain_robustness.md), [scientific log](experiment_logs/2026-09-23_dflash_matched_domain_robustness.md) | `experiments/dflash_matched_domain_20260922/`; six fits and 18 mapped timing passes; T1 only | Complete post-E2 evidence; T2/T4 are reported separately below |
+| T2/T4 matched-domain controls | [scientific log](experiment_logs/2026-09-24_dflash_matched_domain_t2_t4.md), [machine summary](experiments/dflash_matched_domain_t2_t4_20260923/results/summary.json) | `experiments/dflash_matched_domain_t2_t4_20260923/`; four fits, 12 mapped timing passes, six controls | Complete post-E2 evidence |
 | Original 8B → 4B-drafter study | [experiment_logs/dflash_cross_size.md](experiment_logs/dflash_cross_size.md) | `experiments/dflash_cross_size/` consolidated entry points and results; dated baseline, rollout and ablation directories retain backing assets | Historical cross-size evidence; distinguish from later Phase 2 recipes |
 | MLP and EAGLE extensions | [new_phase1.md](new_phase1.md), [new_phase2.md](new_phase2.md) | `experiments/phase1_extensions_20260916/`, `experiments/dflash_extensions_20260916/` | `paper/extensions_new.tex`, `paper/phase2/extensions_new.tex` |
 | Later EAGLE AUF rerun | [eagle_auf_results.md](eagle_auf_results.md) | `experiments/phase1_eagle_auf_20260916/` | Use this separate AUF evidence; earlier EAGLE MSE rows are a different recipe |
 | Small-data scaling | [small_scaling.md](small_scaling.md) | `experiments/dflash_small_scaling_20260916/` — 20 fits, 35 completed cohorts, sizes 16/128/512/1024/2048; older larger-size studies remain separate | Do not assume later tables automatically entered an already-built PDF |
 | KiCad task-quality and precision checks | `experiments/kicad_erc_accuracy_20260918/`; recent precision artifacts detailed below | Existing BF16 128-prompt outputs; fresh FP32 full128 outputs on node08/node09 | Recent diagnostics are not automatically incorporated into the papers |
 | Stopped/partial probes | [incomplete.md](incomplete.md) | `experiments/dflash_fivew_probes_20260912/`, `paper/data/stopped/` | Deliberately separate from complete benchmark evidence; no permission to resume |
+
+## Recent expansion packages
+
+### `experiments/paper_expansion_20260919/`
+
+- `README.md`: package entry point and execution/evidence map.
+- `matrix.json` and `timing_matrix.json`: frozen scientific cohorts and timing
+  schedule.
+- `manifests/`: selected training IDs and portable feature bindings.
+- `validation/`: release gates, source hashes, historical imports, launch
+  receipts, timer-boundary audits, and aggregation checks.
+- `fits/`: completed E2 fitting summaries and exported checkpoint metadata.
+- `evaluations/`: immutable per-cohort Transformers result JSON.
+- `results/completed_pass_metrics.csv`: normalized completed-pass inventory.
+- `validation/ops/update_expansion_reports.py`: synchronizes machine results
+  into the human reports.
+
+### `experiments/dflash_matched_domain_20260922/`
+
+- `setup/data_contract.json`: dataset revisions, prompt construction, caps,
+  counts, hashes, and fixed split contract.
+- `manifests/T1_matched_{codealpaca,chat}*.json`: three 16,384-example fitting
+  subsets per domain.
+- `prepare_datasets.py`, `download_sources.py`: source acquisition and disjoint
+  prompt preparation.
+- `run_collection.py`, `run_seed_extension.py`: rollout generation and paired
+  feature collection.
+- `build_fit_manifest.py`, `build_repeat_fit_manifests.py`: exact feature/input
+  binding for the canonical T1 MSE trainer.
+- `evaluate_matched.py`: fixed-cohort Transformers evaluation.
+- `render_*_jobs.py` and `jobs/*.sbatch`: generated collection, fitting,
+  validation, and three-pass evaluation jobs.
+- `validation/repeat_fit_preflight_audit.json` and
+  `validation/repeat_evaluation_preflight_audit.json`: final fit/evaluation
+  release evidence.
+- `results/robustness_summary.json`: authoritative six-checkpoint aggregate and
+  individual timing passes.
+- `summarize_robustness.py`: deterministic result aggregation.
+- `launch_receipt.json`: scheduler submission and completion provenance.
+
+### `experiments/dflash_matched_domain_t2_t4_20260923/`
+
+- `run_pair_collection.py`: target-specific vLLM rollout generation and paired
+  Transformers feature capture for T2/T4 Chat and Code.
+- `audit_preflight.py`, `release_preflight.py`: machine and manual release
+  gates covering all four pair/domain paths.
+- `render_jobs.py`, `jobs/*.sbatch`: reproducible wave-1/wave-2 generation and
+  dependency-queued capture jobs.
+- `build_fit_manifest.py`, `fit_matched.py`: complete-cache binding and the
+  unchanged canonical five-map MSE fitting loop.
+- `evaluate_matched.py`: Transformers mapped/AR/native evaluation on the fixed
+  Chat/Code heldouts, including the T4 tokenizer bridge.
+- `audit_fit_eval_preflight.py`, `release_fit_eval_preflight.py`: separate
+  machine and manual gates for follow-on fitting/evaluation.
+- `render_fit_eval_jobs.py`, `fit_eval_jobs/*.sbatch`: submitted preflight,
+  four full fit, twelve mapped-pass and six control jobs.
+- `validation/*.json`: collection/alignment and fit/evaluation machine audits,
+  manual-review releases and exact dataset/model contracts.
+- `fit_eval_plan.json`: complete scheduler inventory through jobs 36844.
+- `results/summary.json`: fit times, per-pass timing, acceptance, controls and
+  validation qualifications.
+- `launch_receipt.json`: initial collection job IDs and preflight provenance.
+
+### `node_inventory/storage_audit_20260923/`
+
+- `storage_audit_node{08,09}.sbatch` and `node{08,09}.out`: dated project and
+  filesystem-size snapshots.
+- `dependency_audit_node{08,09}.sbatch` and `dep_audit_node{08,09}.out`:
+  feature-cache dependency classification.
+- `payload_audit_node{08,09}.sbatch` and `payload_audit_node{08,09}.out`:
+  checkpoint/payload inventory used to distinguish removable tensors from
+  reproducibility artifacts.
 
 ## Evidence flow and measurement conventions
 
@@ -68,6 +154,9 @@ Native and AUF match one another on 128/128 trajectories in each precision. FP32
 - Local workspace: `/home/yashas/spec_decode`. A local source, manifest or summary does not mean every referenced tensor shard is present locally.
 - Turing runtime project root: `/tmp/yashas.kotre/spec_decode` on each compute node.
 - Controller-visible node storage: `/scratch/node08/yashas.kotre/spec_decode` and `/scratch/node09/yashas.kotre/spec_decode`. The latest full FP32 outputs and mapper hashes were checked there on 18 September.
+- The read-only 23 September storage audit is in `node_inventory/storage_audit_20260923/`. At that snapshot, node08 used **5.459 TB** for RelaySpec with **9.410 TB free** on its filesystem; node09 used **5.109 TB** with **10.025 TB free**. Combined project usage was **10.568 TB**. These are dated snapshots, not live quota guarantees.
+- Revised E3 is same-domain only and does not consume the three original cross-domain feature caches. T2/T4 use their target-specific matched-domain features. T1 matched-domain features were deleted after the iterative study and must be recaptured from retained rollouts before a full solve. The original cross-domain caches remain present pending a separate audit of other consumers.
+- The read-only audit identified about **1.916 TB** of completed E2 new-subset feature tensors and **0.426 TB** of completed T1 matched-domain feature tensors as derived cleanup candidates. A subsequent authorized cleanup deleted those seven exact `features/` directories on 23 September. Raw rollouts, manifests, fitted checkpoints, exports, results, and validation evidence remain; see [the deletion receipt](maintenance/cache_cleanup_20260923/README.md).
 - node08 currently exposes project `experiments/`, `model_staging/`, caches and IPC directories; node09 also exposes `diagnostics/`. These are existence checks, not complete new remote storage inventories.
 - Older node06/node12 inventories are retained at the end of this document with their original dates. They must not be read as current placement, storage totals or running-job evidence.
 - Small Slurm logs for the recent jobs were written to shared-home filenames by earlier submissions. The durable scientific evidence is the project measurement JSON; this audit does not enumerate unrelated home files or other users' directories.
@@ -81,7 +170,10 @@ Native and AUF match one another on 128/128 trajectories in each precision. FP32
 | [ablation.md](<ablation.md>) | Original standalone architecture × loss ablation |
 | [aryama.md](<aryama.md>) | Aryama's shared rollout and cache inventory |
 | [completed.md](<completed.md>) | Completed experiments and reproduction controls |
+| [context.md](<context.md>) | Current end-to-end handoff: methods, completed evidence, pending expansion work, artifacts and scratch dependencies |
 | [eagle_auf_results.md](<eagle_auf_results.md>) | EAGLE3 AUF adaptation for three LoRA targets |
+| [expanion_plan.md](<expanion_plan.md>) | Canonical paper-expansion plan: sampling, repeated seeds, closed-form reconstruction, tokenizer-bridge profiling and longer generation budgets; planning status and launch gates |
+| [expansion_results.md](<expansion_results.md>) | Complete launched expansion inventory, frozen recipes, E2 results, matched-domain controls, fit times, validation-only stages and remaining work |
 | [idea.md](<idea.md>) | Supporting document; inspect its scope and provenance before use. |
 | [incomplete.md](<incomplete.md>) | Stopped studies: retained measurements |
 | [interp.md](<interp.md>) | What the drafter interface learns: evidence and a theoretical foundation |
@@ -2055,6 +2147,9 @@ Study guide: [experiments/phase1_extensions_20260916/README.md](<experiments/pha
 ### maintenance/
 
 - [maintenance/repository_cleanup_20260918](<maintenance/repository_cleanup_20260918>) — collection.
+- [maintenance/cache_cleanup_20260921](<maintenance/cache_cleanup_20260921>) — dependency audit and receipts for the earlier LoRA feature-cache cleanup.
+- [maintenance/cache_cleanup_20260923](<maintenance/cache_cleanup_20260923>) — exact allowlist, compressed inventories, filesystem measurements, and receipts for the E2/T1 matched-domain feature cleanup.
+- [maintenance/scratch_cleanup_20260919](<maintenance/scratch_cleanup_20260919>) — collection.
 
 ## Archives, snapshots and reference-only material
 
@@ -3525,3 +3620,12 @@ The following retained inventories are historical evidence only. Their paths, by
     dflash-0.1.0.dist-info/METADATA
     ... 5 more entries in node12/FILES.txt
 ```
+
+
+### Latest paper supplements (19 September 2026)
+
+- `phase1_recent_results.md`: completed small-data AUF, EAGLE AUF, response-cap, precision and ERC tables.
+- `phase2_recent_results.md`: T1 small-data MSE scaling on all four tasks.
+- `scripts/update_recent_papers.py`: regenerates these supplements and the included LaTeX tables from retained reports/measurements.
+- `papers/recent_results_sources.json`: SHA-256 provenance for supplement inputs.
+- `paper/recent_completed.tex`, `paper/phase2/recent_completed.tex`: included supplemental tables in the rebuilt phase PDFs.

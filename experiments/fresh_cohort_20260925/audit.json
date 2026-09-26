@@ -1,0 +1,121 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "tag": "math_mapped_original",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 8,
+   "passed": true,
+   "release_keys": [
+    "caf8aae98336d025bc094e57c5dee28b5e0be8e6b7012a644293dadb68d93382",
+    "807beb297ab2b28bf26f378d6b18b43967fffbe59a73ec18012bd95bf528fb25",
+    "bcb3c5ae5c2ce57f214bc3b9e1071a1fb21b9a063588cd25d86043344bfd27c8"
+   ]
+  },
+  {
+   "tag": "math_mapped_subset43",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 8,
+   "passed": true,
+   "release_keys": [
+    "de46188a2c1789ebe3d8a545566d59b10290967625af354268f445fe65c775ea",
+    "7e915629f5cc2e942b3d194513807935a851ddaebdd079787227ea77f283042f",
+    "2da6e72f5aad2ba323c388242fec6010cd7fb1d0a14b7e015c36ac5ac27de851"
+   ]
+  },
+  {
+   "tag": "math_mapped_subset44",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 8,
+   "passed": true,
+   "release_keys": [
+    "3927714335f7cd995490a5931cb7f4c44c2337c66e51f26563dcc98150b226b9",
+    "9258ba81a02bd6257883e7331d2403f2eaefb6a89846b67afbecaf920cfc0cec",
+    "545fb5e834ee87e478360e9716b6baad3df59eb36e8b2cc43be0f1e647078d52"
+   ]
+  },
+  {
+   "tag": "math_native",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 6,
+   "reviewed_exception": "Native DFlash vs AR diverge on 2/8 bounded prompts (tokens 49 and 239): BF16 near-ties between the 16-token verification forward and the 1-token AR forward; all three mapped fits reproduce native exactly on 8/8. Same effect as in the Table 1 and DGX Spark runs; AR is used only as the xAR denominator.",
+   "passed": true,
+   "release_keys": [
+    "76471cf22ae593f5cd729c6ce1167f0a4783ac434edf14ba90a12b5a949ba802",
+    "8e46330ffb211aa7aebc7ef0ac81f4962321958e34da50b8921f5cd9fb957e3a",
+    "145765f513029152bca5d772b5d673ecd71e68ed4fff9764a790be2d1ca9a260"
+   ]
+  },
+  {
+   "tag": "math_ar",
+   "problems": [],
+   "inputs_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "5459a924825884d44100fba055020b6d181bb95a60137dbe1d2cbf46a6748a4d"
+   ]
+  },
+  {
+   "tag": "chat_mapped_original",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 8,
+   "passed": true,
+   "release_keys": [
+    "34cef8008cc23288e8287b341de9a6aefce66b9814fd530db2e4ca59e91467f8",
+    "c36f6c77e97cf2ee47fb352c847658162b3bcfd3e48fa91d9a79d6d859f9c771",
+    "f13e1ed656c1f374adbe36423566749234e0e965ab8992720ddbc41314924532"
+   ]
+  },
+  {
+   "tag": "chat_mapped_subset43",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 8,
+   "passed": true,
+   "release_keys": [
+    "176609d57771e958ba9da43ab4f08d9a9a19efe7aa2854c9329bc2a19e3f3aa0",
+    "f1e55b305b57586d191421e4c624f352ac073cb5aa337a4c667f1b6aca0da958",
+    "e28d6a8c9ea580496c9c3848c8dfe6bcb82a509aa3994248a1c155c0b77bd820"
+   ]
+  },
+  {
+   "tag": "chat_mapped_subset44",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 8,
+   "passed": true,
+   "release_keys": [
+    "84ffc295b88b9f15b84ef88016f7f3216d6103f4286edfa4caf2f12c4c2c6077",
+    "f4078c215840a62bd8954bb49cf9abe1a9eb41da317bb83f2368df4265cfccb9",
+    "2a15cca4e9e1ca2531d2984f148f381ca478d64b4f1f0032f4cd52c8b4a24d67"
+   ]
+  },
+  {
+   "tag": "chat_native",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 2,
+   "reviewed_exception": "Native DFlash vs AR diverge on 6/8 bounded prompts (first differing token 9-128): BF16 near-ties between verification and AR forwards; all three mapped fits reproduce native exactly on 8/8. Prompts identical; AR is used only as the xAR denominator.",
+   "passed": true,
+   "release_keys": [
+    "c38200612f87189565ec2844e187c62025206d120855872f0d591115291001f8",
+    "86d5b7a812cf1cfd18301b41d8bb901ade31f53a60c5cd68010b419bd71cc044",
+    "ae36a02d33618cbff82816ce2285be3ac3152d2c652daf9d8df9adc5712a3002"
+   ]
+  },
+  {
+   "tag": "chat_ar",
+   "problems": [],
+   "inputs_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "8def5eb7b1b8bda39fb1cda7144d5b103c57cd565e4434e8a577eea2584c0c86"
+   ]
+  }
+ ]
+}

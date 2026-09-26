@@ -1,0 +1,127 @@
+{
+ "overhead_min": 1.5,
+ "preflight_min": 3.0,
+ "minutes": {
+  "T1/codealpaca/native": 8.6,
+  "T1/codealpaca/numina": 10.0,
+  "T1/codealpaca/indomain": 8.51,
+  "T1/chat/indomain": 22.25,
+  "T1/lcb/codefit": 12.86,
+  "T1/lcb/native": 13.34,
+  "T1/chat/native": 23.14,
+  "T2/codealpaca/native": 7.14,
+  "T2/codealpaca/numina": 10.1,
+  "T2/codealpaca/indomain": 8.34,
+  "T2/chat/indomain": 21.51,
+  "T2/lcb/codefit": 11.86,
+  "T2/lcb/native": 9.78,
+  "T2/chat/native": 21.3,
+  "T4/codealpaca/native": 11.21,
+  "T4/codealpaca/numina": 20.4,
+  "T4/codealpaca/indomain": 13.81,
+  "T4/chat/indomain": 24.23,
+  "T4/lcb/codefit": 13.53,
+  "T4/lcb/native": 14.07,
+  "T4/chat/native": 17.79
+ },
+ "detail": {
+  "T1/codealpaca/native": {
+   "generation_min": 7.1,
+   "basis": "greedy 4.90 min (n=3) x T1/T0 1.449"
+  },
+  "T1/codealpaca/numina": {
+   "generation_min": 8.5,
+   "basis": "greedy 6.27 min (n=9) x T1/T0 1.354"
+  },
+  "T1/codealpaca/indomain": {
+   "generation_min": 7.01,
+   "basis": "greedy 5.17 min (n=9) x T1/T0 1.354"
+  },
+  "T1/chat/indomain": {
+   "generation_min": 20.75,
+   "basis": "greedy 17.37 min (n=9) x T1/T0 1.195"
+  },
+  "T1/lcb/codefit": {
+   "generation_min": 11.36,
+   "basis": "greedy 8.39 min (n=9) x T1/T0 1.354"
+  },
+  "T1/lcb/native": {
+   "generation_min": 11.84,
+   "basis": "Table-1 T=1 measured (n=3)"
+  },
+  "T1/chat/native": {
+   "generation_min": 21.64,
+   "basis": "Table-1 T=1 measured (n=3)"
+  },
+  "T2/codealpaca/native": {
+   "generation_min": 5.64,
+   "basis": "greedy 4.24 min (n=3) x T1/T0 1.331"
+  },
+  "T2/codealpaca/numina": {
+   "generation_min": 8.6,
+   "basis": "greedy 5.92 min (n=9) x T1/T0 1.452"
+  },
+  "T2/codealpaca/indomain": {
+   "generation_min": 6.84,
+   "basis": "greedy 4.71 min (n=9) x T1/T0 1.452"
+  },
+  "T2/chat/indomain": {
+   "generation_min": 20.01,
+   "basis": "greedy 16.33 min (n=9) x T1/T0 1.226"
+  },
+  "T2/lcb/codefit": {
+   "generation_min": 10.36,
+   "basis": "greedy 7.13 min (n=9) x T1/T0 1.452"
+  },
+  "T2/lcb/native": {
+   "generation_min": 8.28,
+   "basis": "Table-1 T=1 measured (n=3)"
+  },
+  "T2/chat/native": {
+   "generation_min": 19.8,
+   "basis": "Table-1 T=1 measured (n=3)"
+  },
+  "T4/codealpaca/native": {
+   "generation_min": 9.71,
+   "basis": "greedy 5.11 min (n=3) x T1/T0 1.900"
+  },
+  "T4/codealpaca/numina": {
+   "generation_min": 18.9,
+   "basis": "greedy 10.97 min (n=9) x T1/T0 1.722"
+  },
+  "T4/codealpaca/indomain": {
+   "generation_min": 12.31,
+   "basis": "greedy 7.15 min (n=9) x T1/T0 1.722"
+  },
+  "T4/chat/indomain": {
+   "generation_min": 22.73,
+   "basis": "greedy 14.04 min (n=9) x T1/T0 1.619"
+  },
+  "T4/lcb/codefit": {
+   "generation_min": 12.03,
+   "basis": "greedy 6.98 min (n=9) x T1/T0 1.722"
+  },
+  "T4/lcb/native": {
+   "generation_min": 12.57,
+   "basis": "Table-1 T=1 measured (n=3)"
+  },
+  "T4/chat/native": {
+   "generation_min": 16.29,
+   "basis": "Table-1 T=1 measured (n=3)"
+  }
+ },
+ "t1_over_t0_ratio": {
+  "T1/chat/mapped": 1.195,
+  "T1/chat/native": 1.257,
+  "T1/code/mapped": 1.354,
+  "T1/code/native": 1.449,
+  "T2/chat/mapped": 1.226,
+  "T2/chat/native": 1.334,
+  "T2/code/mapped": 1.452,
+  "T2/code/native": 1.331,
+  "T4/chat/mapped": 1.619,
+  "T4/chat/native": 1.756,
+  "T4/code/mapped": 1.722,
+  "T4/code/native": 1.9
+ }
+}

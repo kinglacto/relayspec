@@ -1,0 +1,357 @@
+{
+  "date": "2026-09-20",
+  "policy": "larger source pool; overlaps allowed; identical cohorts forbidden",
+  "scopes": [
+    {
+      "scope": "4b_math",
+      "eligible_unique": 7473,
+      "fit_examples": 4096,
+      "original_unique": 4096,
+      "new_available": 3377,
+      "excluded_heldout": 0,
+      "provenance": {
+        "dataset": "openai/gsm8k",
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "source_sha": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+      },
+      "subsets": [
+        {
+          "schema": "source_prompts_only",
+          "scope": "4b_math",
+          "subset_seed": 43,
+          "examples": 4096,
+          "pool_unique": 7473,
+          "original_overlap": 2214,
+          "new_vs_original": 1882,
+          "previous_subset_overlap": null,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "186631780a05ba96f670c939527fa37d170fff59eaed39d46011bbe95d8239ca"
+        },
+        {
+          "schema": "source_prompts_only",
+          "scope": "4b_math",
+          "subset_seed": 44,
+          "examples": 4096,
+          "pool_unique": 7473,
+          "original_overlap": 2243,
+          "new_vs_original": 1853,
+          "previous_subset_overlap": 2220,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "62f1954bb7cf254c63c4fdc75f7317f3843b018861b062564411df1646165b36"
+        }
+      ],
+      "gpu_jobs_launched": false,
+      "status": "prompt_cohorts_prepared_not_gpu_released"
+    },
+    {
+      "scope": "8b_math",
+      "eligible_unique": 7473,
+      "fit_examples": 4096,
+      "original_unique": 4096,
+      "new_available": 3377,
+      "excluded_heldout": 0,
+      "provenance": {
+        "dataset": "openai/gsm8k",
+        "revision": "740312add88f781978c0658806c59bc2815b9866",
+        "source_sha": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+      },
+      "subsets": [
+        {
+          "schema": "source_prompts_only",
+          "scope": "8b_math",
+          "subset_seed": 43,
+          "examples": 4096,
+          "pool_unique": 7473,
+          "original_overlap": 2214,
+          "new_vs_original": 1882,
+          "previous_subset_overlap": null,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "18ddf9e81b71c2e94879ab7b9e21f0c3abc54ab77549f39173dbee5406db212b"
+        },
+        {
+          "schema": "source_prompts_only",
+          "scope": "8b_math",
+          "subset_seed": 44,
+          "examples": 4096,
+          "pool_unique": 7473,
+          "original_overlap": 2243,
+          "new_vs_original": 1853,
+          "previous_subset_overlap": 2220,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "25b28aec4cde249c450cb1bae499ca6c6cb3a674bbc3c1c396a503c587596361"
+        }
+      ],
+      "gpu_jobs_launched": false,
+      "status": "prompt_cohorts_prepared_not_gpu_released"
+    },
+    {
+      "scope": "4b_kicad",
+      "eligible_unique": 15366,
+      "fit_examples": 4096,
+      "original_unique": 4096,
+      "new_available": 11270,
+      "excluded_heldout": 0,
+      "provenance": {
+        "dataset": "AbijahKaj/kicad-netlist-sft-dataset",
+        "inherited_pool": "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+        "pool_sha": "ab33ae85c8e86275fc1cfa469f9ae7849fe49deec99d34430e1335a371dea524",
+        "filter": "Historical publisher split and tokenizer filter; direct no-tool prompts"
+      },
+      "subsets": [
+        {
+          "schema": "source_prompts_only",
+          "scope": "4b_kicad",
+          "subset_seed": 43,
+          "examples": 4096,
+          "pool_unique": 15366,
+          "original_overlap": 1046,
+          "new_vs_original": 3050,
+          "previous_subset_overlap": null,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "8f4c98a3e8fd3995413a6638925f24c01a5cd891267b366fce955f1bc15ae691"
+        },
+        {
+          "schema": "source_prompts_only",
+          "scope": "4b_kicad",
+          "subset_seed": 44,
+          "examples": 4096,
+          "pool_unique": 15366,
+          "original_overlap": 1097,
+          "new_vs_original": 2999,
+          "previous_subset_overlap": 1129,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "3ba707ac3473af3f9714ba38247be7146c21d8aa440291f1fd4065a73ba646c1"
+        }
+      ],
+      "gpu_jobs_launched": false,
+      "status": "prompt_cohorts_prepared_not_gpu_released"
+    },
+    {
+      "scope": "4b_nanocoder",
+      "eligible_unique": 18016,
+      "fit_examples": 4096,
+      "original_unique": 4096,
+      "new_available": 13920,
+      "excluded_heldout": 0,
+      "provenance": {
+        "dataset": "HuggingFaceH4/CodeAlpaca_20K",
+        "revision": "798c567f69c8f4b12fc191015e59ee34e9afe00d",
+        "inherited_pool": "experiments/dflash_nanocoder_scale_20260909/setup/train.json",
+        "pool_sha": "d091cc72f9e286754147de454214426db00012cd43163a924c6b9e328a06bf50",
+        "filter": "Historical exact prompt dedup and 3072-token limit"
+      },
+      "subsets": [
+        {
+          "schema": "source_prompts_only",
+          "scope": "4b_nanocoder",
+          "subset_seed": 43,
+          "examples": 4096,
+          "pool_unique": 18016,
+          "original_overlap": 940,
+          "new_vs_original": 3156,
+          "previous_subset_overlap": null,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "ab2436b77b90f049c3fb1d872551560621a4a57652e42bb7b2c7f3995f78ed67"
+        },
+        {
+          "schema": "source_prompts_only",
+          "scope": "4b_nanocoder",
+          "subset_seed": 44,
+          "examples": 4096,
+          "pool_unique": 18016,
+          "original_overlap": 925,
+          "new_vs_original": 3171,
+          "previous_subset_overlap": 916,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "d340f6c3b9a8fa641004c2fad38807f8c64e92edb464c8e8acb473692978ead1"
+        }
+      ],
+      "gpu_jobs_launched": false,
+      "status": "prompt_cohorts_prepared_not_gpu_released"
+    },
+    {
+      "scope": "8b_codealpaca",
+      "eligible_unique": 18016,
+      "fit_examples": 4096,
+      "original_unique": 4096,
+      "new_available": 13920,
+      "excluded_heldout": 0,
+      "provenance": {
+        "dataset": "HuggingFaceH4/CodeAlpaca_20K",
+        "revision": "798c567f69c8f4b12fc191015e59ee34e9afe00d",
+        "inherited_pool": "experiments/dflash_nanocoder_scale_20260909/setup/train.json",
+        "pool_sha": "d091cc72f9e286754147de454214426db00012cd43163a924c6b9e328a06bf50",
+        "filter": "Historical exact prompt dedup and 3072-token limit",
+        "prompt": "Historical generic 8B coding assistant; 8B runtime tokenization still required"
+      },
+      "subsets": [
+        {
+          "schema": "source_prompts_only",
+          "scope": "8b_codealpaca",
+          "subset_seed": 43,
+          "examples": 4096,
+          "pool_unique": 18016,
+          "original_overlap": 940,
+          "new_vs_original": 3156,
+          "previous_subset_overlap": null,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "dde3daf6bb7ed66e2462b69b563fadcefb2683e2ffb9cb3d4277e1d54ab366a9"
+        },
+        {
+          "schema": "source_prompts_only",
+          "scope": "8b_codealpaca",
+          "subset_seed": 44,
+          "examples": 4096,
+          "pool_unique": 18016,
+          "original_overlap": 925,
+          "new_vs_original": 3171,
+          "previous_subset_overlap": 916,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "d40e916a84d92871b8bdddde1d20aab97002ed3a05fc1c7f5c3594a1faced10a"
+        }
+      ],
+      "gpu_jobs_launched": false,
+      "status": "prompt_cohorts_prepared_not_gpu_released"
+    },
+    {
+      "scope": "cross_shared",
+      "eligible_unique": 153019,
+      "fit_examples": 16384,
+      "original_unique": 16384,
+      "new_available": 136635,
+      "excluded_heldout": 0,
+      "provenance": {
+        "dataset": "AI-MO/NuminaMath-CoT",
+        "revision": "9d8d210c9f6a36c8f3cd84045668c9b7800ef517",
+        "first_shard_only": true,
+        "source_sha": "25c0fa2ca96dd8078470ad1bbc439d0d211fd8b7d22e04abf7f61e9be9bf9ec3",
+        "historical_parser_sha": "96ab835b79c39b9a44ba593eefe5063d14a7f6b6090b5d82518ac34224576743",
+        "original_cohort_reconstructed_exactly": true,
+        "original_dev_eval_excluded": 4352,
+        "workload_exclusion_files": [
+          "experiments/dflash_phase2_20260913/data/workloads/llama/chat_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/chat_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/chat_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/code_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/code_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/code_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/math_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/math_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/llama/warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/code_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/code_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/math_confirmation.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/math_development.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/math_warmup.json",
+          "experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json"
+        ],
+        "filter": "Original numeric-template grouping and Qwen prompt limit 1024; all configured workload cohorts and full GSM8K test excluded",
+        "quotas": {
+          "synthetic_math": 2685,
+          "olympiads": 3025,
+          "cn_k12": 5647,
+          "orca_math": 2813,
+          "synthetic_amc": 1266,
+          "aops_forum": 638,
+          "amc_aime": 81,
+          "gsm8k": 121,
+          "math": 108
+        }
+      },
+      "subsets": [
+        {
+          "schema": "source_prompts_only",
+          "scope": "cross_shared",
+          "subset_seed": 43,
+          "examples": 16384,
+          "pool_unique": 153019,
+          "original_overlap": 1725,
+          "new_vs_original": 14659,
+          "previous_subset_overlap": null,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "384ee944dd4bf1708906a968feb7f730c8a355d98b03d29f32de46105aa35b8e"
+        },
+        {
+          "schema": "source_prompts_only",
+          "scope": "cross_shared",
+          "subset_seed": 44,
+          "examples": 16384,
+          "pool_unique": 153019,
+          "original_overlap": 1733,
+          "new_vs_original": 14651,
+          "previous_subset_overlap": 1801,
+          "eval_text_overlap": 0,
+          "init_shuffle_anchor_seed": 42,
+          "response_cap": 4096,
+          "training_ready": false,
+          "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+          "contract": "0921f74e6732ba2746a8aa8184be2972f6e261ccc816ffa7b247d2706cbfc015"
+        }
+      ],
+      "gpu_jobs_launched": false,
+      "status": "prompt_cohorts_prepared_not_gpu_released",
+      "pairs": [
+        "T1",
+        "T2",
+        "T4"
+      ]
+    }
+  ],
+  "gpu_jobs_launched": false,
+  "feature_binding_complete": false
+}

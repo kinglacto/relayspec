@@ -1,0 +1,26 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.752cm}>{\raggedright\arraybackslash}p{1.274cm}>{\raggedright\arraybackslash}p{1.911cm}>{\raggedright\arraybackslash}p{1.433cm}>{\raggedright\arraybackslash}p{0.956cm}>{\raggedright\arraybackslash}p{2.867cm}>{\raggedright\arraybackslash}p{2.867cm}@{}}
+\caption{Small-data T1 MSE25 scaling; 3 epochs, LR 1e-3, cap 2,048. One fit supplies all four task rows; fit time is not multiplied by four.}\label{tab:audit-smallcross}\\\toprule
+Domain/task & Examples & Fit time (s) & Evaluated & TPS & Mean accepted length & Mean output tokens\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Domain/task & Examples & Fit time (s) & Evaluated & TPS & Mean accepted length & Mean output tokens\\\midrule\endhead\bottomrule\endfoot
+math & 16 & 1.8 & 128/128 & 34.39 & 1.19 & 687.76\\
+gsm & 16 & 1.8 & 128/128 & 34.47 & 1.22 & 282.12\\
+code & 16 & 1.8 & 128/128 & 28.65 & 1.06 & 552.18\\
+chat & 16 & 1.8 & 128/128 & 29.06 & 1.06 & 709.50\\
+math & 128 & 10.6 & 128/128 & 113.74 & 3.84 & 687.76\\
+gsm & 128 & 10.6 & 128/128 & 76.39 & 2.68 & 282.12\\
+code & 128 & 10.6 & 128/128 & 36.82 & 1.44 & 552.18\\
+chat & 128 & 10.6 & 128/128 & 34.98 & 1.29 & 709.50\\
+math & 512 & 41.1 & 128/128 & 199.42 & 7.22 & 687.76\\
+gsm & 512 & 41.1 & 128/128 & 137.48 & 4.90 & 282.12\\
+code & 512 & 41.1 & 128/128 & 58.38 & 2.32 & 552.18\\
+chat & 512 & 41.1 & 128/128 & 47.72 & 1.69 & 709.50\\
+math & 1,024 & 79.9 & 128/128 & 213.25 & 7.72 & 687.76\\
+gsm & 1,024 & 79.9 & 128/128 & 160.88 & 5.70 & 282.12\\
+code & 1,024 & 79.9 & 128/128 & 78.04 & 3.10 & 552.18\\
+chat & 1,024 & 79.9 & 128/128 & 57.52 & 2.03 & 709.50\\
+math & 2,048 & 157.4 & 128/128 & 216.01 & 7.88 & 687.76\\
+gsm & 2,048 & 157.4 & 128/128 & 170.40 & 6.02 & 282.12\\
+code & 2,048 & 157.4 & 128/128 & 97.45 & 3.79 & 552.18\\
+chat & 2,048 & 157.4 & 128/128 & 67.56 & 2.35 & 709.50\\
+\end{longtable}\endgroup

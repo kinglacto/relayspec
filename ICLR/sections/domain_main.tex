@@ -1,0 +1,14 @@
+\begin{table}[t]\centering\small\vspace{-3pt}
+\caption{Throughput relative to the native drafter when the 16,384 fitting trajectories come from the evaluation domain rather than NuminaMath. Chat uses the same 128 prompts in both settings. The in-domain code fit is evaluated on held-out CodeAlpaca prompts, so the NuminaMath-fit LiveCodeBench column is context rather than a paired comparison. Closed form solves only the feature term of Eq.~\ref{eq:mse} by weighted least squares on the same in-domain data. $\pm$: SD over three fitting subsets for every pair. Full values, native references and solve costs: Appendix~\ref{app:expansion-domain}.}
+\vspace{-2pt}
+\label{tab:domain-main}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Chat (same prompts)}&\multicolumn{3}{c}{Code}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+&NuminaMath&In-domain&Closed&LiveCodeBench&CodeAlpaca&Closed\\
+Target $\leftarrow$ drafter&fit&fit&form&NuminaMath fit&in-domain fit&form\\\midrule
+\input{generated/domain_rows}
+\bottomrule\end{tabular}
+\vspace{-4pt}
+\end{table}

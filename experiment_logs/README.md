@@ -1,4 +1,10 @@
-Latest Phase 2 results: [consolidated stopped-run report](../phase2_results.md). Updated LoRA MSE coverage: [50% / 100%](2026-09-13_dflash_reconstruction.md).
+Latest Phase 2 results: [complete consolidated report](../phase2_results.md).
+Updated LoRA MSE coverage: [50% / 100%](2026-09-13_dflash_reconstruction.md).
+
+For the current end-to-end project state, recipes, completed/pending work, and
+scratch dependencies, begin with [context.md](../context.md). E2 and the
+T1/T2/T4 same-domain extensions are complete. E2c and the full E3--E5
+scientific stages are not launched.
 
 # Experiment reports
 
@@ -6,6 +12,9 @@ Each report records the final valid experiment, methods, metrics and limitations
 
 | Study | Report |
 |---|---|
+| E2 expansion: training-subset repeats and sampled evaluation | [2026-09-21_expansion_e2](2026-09-21_expansion_e2.md); [all results](../expansion_results.md) |
+| Same-domain CodeAlpaca/Chat cross-transfer robustness | [2026-09-23_dflash_matched_domain_robustness](2026-09-23_dflash_matched_domain_robustness.md) |
+| T2/T4 same-domain CodeAlpaca/Chat cross-transfer controls | [2026-09-24_dflash_matched_domain_t2_t4](2026-09-24_dflash_matched_domain_t2_t4.md) |
 | GSM8K LoRA: token-trained interface versus drafter LoRA | [2026-09-07_dflash_lora_objective](2026-09-07_dflash_lora_objective.md) |
 | GSM8K LoRA: feature-reconstruction mapper | [2026-09-07_dflash_lora_pilot](2026-09-07_dflash_lora_pilot.md) |
 | LoRA drafter rank and compression study — 2026-09-07 | [2026-09-07_dflash_lora_rank](2026-09-07_dflash_lora_rank.md) |

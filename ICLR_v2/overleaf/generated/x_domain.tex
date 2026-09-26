@@ -1,0 +1,12 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.772cm}>{\raggedright\arraybackslash}p{1.104cm}>{\raggedright\arraybackslash}p{0.772cm}>{\raggedright\arraybackslash}p{1.104cm}>{\raggedright\arraybackslash}p{1.435cm}>{\raggedright\arraybackslash}p{0.772cm}>{\raggedright\arraybackslash}p{0.772cm}>{\raggedright\arraybackslash}p{0.772cm}>{\raggedright\arraybackslash}p{1.655cm}>{\raggedright\arraybackslash}p{0.772cm}>{\raggedright\arraybackslash}p{1.655cm}>{\raggedright\arraybackslash}p{0.772cm}@{}}
+\caption{In-domain fitting and the closed-form feature-only baseline (Table~\ref{tab:same-domain}). Iterative and closed-form maps are fitted on the same 16,384-example cohort. In-domain values average three fitting subsets. 128 held-out prompts, greedy, 2,048-token cap.}\label{tab:x-domain}\\\toprule
+Pair & Workload & Fits & Native TPS & In-domain TPS & $\times$native & $\tau$ & Native $\tau$ & Closed-form TPS & $\times$native & \% of iterative & $\tau$\\\midrule\endfirsthead
+\multicolumn{12}{l}{\textit{Continued}}\\\toprule Pair & Workload & Fits & Native TPS & In-domain TPS & $\times$native & $\tau$ & Native $\tau$ & Closed-form TPS & $\times$native & \% of iterative & $\tau$\\\midrule\endhead\bottomrule\endfoot
+T1 & CodeAlpaca & 3 & 160.90 & 150.64 & 0.936 & 4.900 & 5.275 & 150.19 & 0.933 & 99.6 & 4.856\\
+T1 & Chat & 3 & 89.68 & 89.07 & 0.993 & 3.233 & 3.324 & 88.65 & 0.988 & 99.0 & 3.217\\
+T2 & CodeAlpaca & 3 & 171.26 & 155.07 & 0.905 & 4.915 & 5.410 & 152.05 & 0.888 & 97.0 & 4.827\\
+T2 & Chat & 3 & 104.03 & 93.95 & 0.903 & 3.189 & 3.361 & 93.27 & 0.897 & 98.6 & 3.150\\
+T4 & CodeAlpaca & 3 & 149.91 & 114.04 & 0.761 & 3.677 & 4.993 & 112.15 & 0.748 & 98.3 & 3.599\\
+T4 & Chat & 3 & 116.19 & 77.29 & 0.665 & 2.724 & 4.014 & 74.97 & 0.645 & 97.2 & 2.651\\
+\end{longtable}\endgroup

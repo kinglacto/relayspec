@@ -1,0 +1,102 @@
+{
+ "purpose": "Two additional EAGLE-3 AUF LoRA-target fits per domain on the E2 selection-seed 43/44 training subsets, 3 timing passes each",
+ "historical_recipe": "experiments/phase1_eagle_auf_20260916 (train.py/evaluate.py) + experiments/phase1_extensions_20260916/capture_eagle.py",
+ "subsets": {
+  "math_subset43": {
+   "node": "node08",
+   "manifest": "experiments/paper_expansion_20260919/manifests/4b_math_subset43.json",
+   "manifest_sha256": "3fe7e1441600d7030817b983507f8d526f39bad2bdcca3f86a86c65b52489935",
+   "manifest_contract": "583b8ba7b69b2a86f549e44d505f9ce59c6e657b1dd1174f762fc442615aa2bb",
+   "collection_contract": "b71ac7762038935508aca3982fa516c26c285f0572b9c6aa564f8454a5f88050",
+   "examples": 4096,
+   "reused_original": 2214,
+   "new_collection": 1882,
+   "e2_dflash_fit": "experiments/paper_expansion_20260919/fits/4b_math_subset43_maps_full"
+  },
+  "math_subset44": {
+   "node": "node08",
+   "manifest": "experiments/paper_expansion_20260919/manifests/4b_math_subset44.json",
+   "manifest_sha256": "476ea7a6085cf80ed3e1343bcdd46c8577c7c79ea396905f705f34a981992e43",
+   "manifest_contract": "11f298e430f73fbc8a4f34cd0a775bc1f1906ee848d640d4ec32bbe86b61cc00",
+   "collection_contract": "b71ac7762038935508aca3982fa516c26c285f0572b9c6aa564f8454a5f88050",
+   "examples": 4096,
+   "reused_original": 2243,
+   "new_collection": 1853,
+   "e2_dflash_fit": "experiments/paper_expansion_20260919/fits/4b_math_subset44_maps_full"
+  },
+  "nanocoder_subset43": {
+   "node": "node08",
+   "manifest": "experiments/paper_expansion_20260919/manifests/4b_nanocoder_subset43.json",
+   "manifest_sha256": "97e9903b5ad49d6bb6bb250370c76666243ac80261b0bedc0aefd846d567c5f9",
+   "manifest_contract": "16f7e9cdfa85de00302e7e95d66d3a2366c22927548dd4c152b3f6361e78cb87",
+   "collection_contract": "457c49a275be8ec84214c9a655a617bbbd35ae0e9fd6c7aef1429dc927c83690",
+   "examples": 4096,
+   "reused_original": 940,
+   "new_collection": 3156,
+   "e2_dflash_fit": "experiments/paper_expansion_20260919/fits/4b_nanocoder_subset43_maps_full"
+  },
+  "nanocoder_subset44": {
+   "node": "node08",
+   "manifest": "experiments/paper_expansion_20260919/manifests/4b_nanocoder_subset44.json",
+   "manifest_sha256": "88cc9c902226fa2cee981ab692e5a350776c212e910e1d4e7c7b708091d96170",
+   "manifest_contract": "76e2f336758ea4e2db0ec090a6482cc391cc25114b5bc247e680f0eac6e08e8e",
+   "collection_contract": "457c49a275be8ec84214c9a655a617bbbd35ae0e9fd6c7aef1429dc927c83690",
+   "examples": 4096,
+   "reused_original": 925,
+   "new_collection": 3171,
+   "e2_dflash_fit": "experiments/paper_expansion_20260919/fits/4b_nanocoder_subset44_maps_full"
+  },
+  "kicad_subset43": {
+   "node": "node09",
+   "manifest": "experiments/paper_expansion_20260919/manifests/4b_kicad_subset43.json",
+   "manifest_sha256": "be9294d0c3f218b88faf83ac0629235067720a0be1189bb3224c132152eefa87",
+   "manifest_contract": "da9e2480f8e4d3af43318da1a1a124f574f61f2fe109db21586d39aa7e34e42a",
+   "collection_contract": "415003e99be2c2df12437bbc8d72638909f8c9991af0cee576d21f69e5f1e2be",
+   "examples": 4096,
+   "reused_original": 1046,
+   "new_collection": 3050,
+   "e2_dflash_fit": "experiments/paper_expansion_20260919/fits/4b_kicad_subset43_maps_full"
+  },
+  "kicad_subset44": {
+   "node": "node09",
+   "manifest": "experiments/paper_expansion_20260919/manifests/4b_kicad_subset44.json",
+   "manifest_sha256": "57387c72f13e9f7070a02121879df204f563e41fda76bc5d13efa90c7ec05afb",
+   "manifest_contract": "02980470c663df0e000db6f7ce1b8b59f46d2deb12e0722f9fe3349e2346d3ed",
+   "collection_contract": "415003e99be2c2df12437bbc8d72638909f8c9991af0cee576d21f69e5f1e2be",
+   "examples": 4096,
+   "reused_original": 1097,
+   "new_collection": 2999,
+   "e2_dflash_fit": "experiments/paper_expansion_20260919/fits/4b_kicad_subset44_maps_full"
+  }
+ },
+ "token_bundles": {
+  "math": "03945c564df42dd713830ffcb055d294c9a095771e134c0f285df091fa6053f6",
+  "nanocoder": "ec7d2ebf004a0caa7099baf141d1b8f7a6629359592a36a24becb15dd35e57e4",
+  "kicad": "2f3c832fc0722f866265ba07e96c0d8be1f37c126bc87635b9af03ac488c48cf"
+ },
+ "nodes": {
+  "math": "node08",
+  "nanocoder": "node08",
+  "kicad": "node09"
+ },
+ "collection_rollouts": {
+  "math": "node08 (copy also on node09)",
+  "nanocoder": "node08 only",
+  "kicad": "node09 only"
+ },
+ "controls": {
+  "native": "experiments/dflash_ready_20260913/measurements/qwen4b_<d>_eagle3_full_part0.json (single pass)",
+  "ar": "experiments/dflash_ready_20260913/measurements/qwen4b_<d>_eagle_ar_full_part0.json (single pass)",
+  "seed42": "experiments/phase1_eagle_auf_20260916/measurements/<d>_eagle.json (single pass)"
+ },
+ "eval_shards": {
+  "math": 2,
+  "nanocoder": 2,
+  "kicad": 4
+ },
+ "timing_passes": [
+  0,
+  1,
+  2
+ ]
+}

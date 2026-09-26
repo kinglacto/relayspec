@@ -1,0 +1,326 @@
+{
+ "passed": true,
+ "tokcheck": {
+  "skipped": false,
+  "path": "tokcheck/node_render.json",
+  "passed": true,
+  "total_mismatches": 0,
+  "versions": {
+   "transformers": "5.16.1",
+   "tokenizers": "0.23.1",
+   "torch": "2.13.0+cu129"
+  },
+  "host": "node08",
+  "hashes_match_local": true
+ },
+ "cases": [
+  {
+   "arm": "ar",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "904325be8c9429637d686d4af3a88caf11285ab22baa27c7c533bc9ad0c29179",
+    "9a136e4afc66f9724b4dbc729bc0c0a22ff52c6e3c915114a32ec66bf14b6da6",
+    "a5d0896461d72af4e00eecb24a886133b089c2b99d178207cdc462e9a2a4837e",
+    "edc28411dd856ad4a21689acfce3c997fae72d4e0975b5d784ed1716fdc4cfff"
+   ]
+  },
+  {
+   "arm": "native",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 4,
+   "divergences": {
+    "specbench:155": {
+     "first_diff": 26,
+     "cap": 64,
+     "category": "mt_bench"
+    },
+    "specbench:464": {
+     "first_diff": 56,
+     "cap": 64,
+     "category": "math_reasoning"
+    },
+    "specbench:138": {
+     "first_diff": 3,
+     "cap": 64,
+     "category": "mt_bench"
+    },
+    "specbench:317": {
+     "first_diff": 228,
+     "cap": 2048,
+     "category": "summarization"
+    }
+   },
+   "reviewed_exception": "Native DFlash vs AR diverge on 4/8 bounded Spec-Bench prompts (first differing tokens 3, 26, 56, 228): equally plausible alternatives ('a deeper understanding' vs 'an appreciation for'; '\\n' vs '\\n\\n'; 'iPhone' vs 'latest iPhone'; 'a grievance is' vs 'a legal dispute'), i.e. BF16 near-ties between the 16-token verification forward and the 1-token AR forward, as in the fresh-cohort chat preflight (6/8). Prompts identical; AR is used only as the xAR denominator.",
+   "passed": true,
+   "release_keys": [
+    "49fa9896ae3af98214bf326064be22c9bb696b1a7f20f93722b8da3dffddea67",
+    "80b99802cef4364049d98f521abf5fd6310fd0237bd06b9a841e7a7017654fda",
+    "c118a2ccc917bad498faa4c4b143e33dea186b510e09390d39b8e161d7c4fba0",
+    "c382caf8b175e12bd440cd86da88c705b70b058377fd11f9e4fe5c428f23659d",
+    "81b78c6b67fee902c52f64cd1367dc01f30e2895f446aa46fcb94a8bb962a375",
+    "0a79a55ca2420a94705bcae048bb1f5a853ec8837f0125a3b57a099c9a427a9f",
+    "6a6ec937404e2ea500b19d63968b89f8122b8c5a2509633059c641dcb364b360",
+    "492c5f06661a456556db946f9104c9600a0c1a1bdf98ecd8c6371cc505590387",
+    "11090def58ef9ff9a94544fc5a390f5d1080bb5cf5f615aed7d9d43c9e105490",
+    "e1d470ba11983843c26f72b259d993b4b598425f32cdf2b45983ed848e2b68bb",
+    "278b76193403cb8be97295aa87dc502742589bc61e4635f0256105a5b466c0fa",
+    "a1146615b3b6f7d54e3daadc64747786f0533fae2582e7cdcb9c672364232adc"
+   ]
+  },
+  {
+   "arm": "mapped_math_original",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 7,
+   "divergences": {
+    "specbench:513": {
+     "first_diff": 62,
+     "cap": 64,
+     "category": "rag"
+    }
+   },
+   "reviewed_exception": "Differs from native on 1/8 (specbench:513, token 62: 'royal family' vs 'monarchy'), identically for all three math fits: a BF16 near-tie in target verification; the other 7/8 equal native as prefixes. Reviewed 2026-09-25.",
+   "passed": true,
+   "release_keys": [
+    "a7b5e10c76f67da88612d73c9a224f08b50e06612daf20113ff5e59111def13e",
+    "9c5b0b04a5ffe528aad9166ea798a61f5a25d7e58023fe9074a81703243c0a36",
+    "869e4f9458ab6fa2a8e74defcf65d482bc09faa5859bd52408dc06a98b2d6fc9",
+    "54a2c80070111e1ea2940865f4e848885718b4b976cd3d8f14f5378c6b01e919",
+    "66420f30efa5d67b6ea2816426ae2ed01d9c31957dd987b63cf98d83bff97421",
+    "499066e0945ada3c3223647dff60f581a583e7da84a5d0ed9cae37298d1ff33b",
+    "e122db4495a70455c552974afb0aca3a146a7daaed9271ffab34a6087553cc12",
+    "54789b4786db76f8f2e45d8690b798bf291c2d98a4c983756eaff77bd24ee915",
+    "97db187a49762792e038ec7e7cfd1001c82d34fcc59f107f674bdf980877320d",
+    "b29e30d9f6ef9e26a076227bfc349a40fb1dad1e89b34f1e891ce08a71f0a931",
+    "98e2f68b82c600b6af203499cd9ef423b8e8f8ed098760e5b9c4ef15110900ce",
+    "63ac40a3f5c2ec6b3a45b26093f9fe68f4a76a4111b9afbe6d124181f5989b84"
+   ]
+  },
+  {
+   "arm": "mapped_math_subset43",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 7,
+   "divergences": {
+    "specbench:513": {
+     "first_diff": 62,
+     "cap": 64,
+     "category": "rag"
+    }
+   },
+   "reviewed_exception": "Same single near-tie as mapped_math_original (specbench:513, token 62, 'royal family' vs 'monarchy'); 7/8 equal native. Reviewed 2026-09-25.",
+   "passed": true,
+   "release_keys": [
+    "57f8abdb3adcb01e3982f63d1c839bf6c133d8999da11a4543e7d18002fec3e5",
+    "f2f09eb8f16b3e092666f60a91190d308e0adc616b13bf9f0921e99e62fdc512",
+    "554b876e9cbd334c50d381989f9858d34fb695fec25cc0728949dee988643dbb",
+    "920979936b658795525cb7f3b1dab2f112435368c7a0f0b43880be3cf89d6997",
+    "63c230d5843597d4c4da1868e42ede269e9f84f18a02e7528cdc870ba304166f",
+    "9d35421b2d36182eb6fd02244e5101fc042b03aadf45e29ec31ee2f256daee8b",
+    "a3f42a6714a2811a0310400d58f8fb96a01c787febab1cdfc146896dc76e664c",
+    "9ebb8242e6d30d7546ed7c86ebca6c3ebecb0231e4ff2e242275f9d592615b63",
+    "fcd46325f666b26238985c33e07c9ade394b15c9b866560cc12daae5405a6cfb",
+    "76098b584f1ecfa91ffee05ce22fabe69c1ba610edb852a057cc9b59a7417e7a",
+    "ef44100c30c90e23a94492fd91158f75dd102e0f5116a206ab2ee7f571bfa3f7",
+    "5b2391d033cfe9a976e340304219dca3d3f967be6cd1e39a5a698700dea3ed51"
+   ]
+  },
+  {
+   "arm": "mapped_math_subset44",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 7,
+   "divergences": {
+    "specbench:513": {
+     "first_diff": 62,
+     "cap": 64,
+     "category": "rag"
+    }
+   },
+   "reviewed_exception": "Same single near-tie as mapped_math_original (specbench:513, token 62, 'royal family' vs 'monarchy'); 7/8 equal native. Reviewed 2026-09-25.",
+   "passed": true,
+   "release_keys": [
+    "f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a",
+    "97b4442e3588143dadfc3fd14c3a4badab90d70084336c714e7152524c157f60",
+    "0655c5691a70e6415a36ca21786f85b14ee60f10d1e0fc38882b800dfbba86eb",
+    "b0baa54e56726184acff8e726a44a7ff70ccf10d667adf7b420b3fabd489de44",
+    "ddbcb91b51096c472613c52f9e24035bcb1f6faed7df46e71ea198938c868aa3",
+    "478ebd773414bd879e82ce3295c27ff02e9aaab3789f1cd47f222b9caee5dcec",
+    "1ecd0f0dbac5be5c3d451e078654f5a6c10d3c4d4ee102c59f6ceeb09740bf5a",
+    "b863b0780057e38109c0b42f35475399eeba9e8b3f34edcc3c7827dce786f0a1",
+    "e40f2bdadf3e8ee6c07e504311f7c93de6d6ab84cd6cba1b33308bbc3b4c4d85",
+    "cd3c5e2da564bc91fdd482f6e637786e5414c9c86cb0b0de1eee1564dee302ba",
+    "8b80771106d2e3408823ca4547d485d2547404b6e45da62109121ef91145695b",
+    "aaa5b40e0c19d49032956b4c07bbfe41f9504e2dc55a38bc54f45a71234ce292"
+   ]
+  },
+  {
+   "arm": "mapped_chat_s20260922",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "passed": true,
+   "release_keys": [
+    "e41d2f5a7b96c686af37ff8defd89c6e5b5fad7aabba57928241fb3f9b1af771",
+    "dcd92d621f7d144030e6fe13aef650adaddb1299b899591f22376d7eb574d105",
+    "2b2007b754de1f9a4a6ad032b7a35a99a1df985ec0400057092c509c162e5900",
+    "7097ba60c2fbcaf816c3689ffa564a0f7ebb0020265615c70456edc4409a1831",
+    "664d8dbaedb22f878f02f8d1db2689a1230f72b6f0ab43927839ff4bc8b52526",
+    "6984ed86c24f0cfdf57a7e40904a2f804516f05232f77d155d388d15a2423c2d",
+    "2af8a1ac4591d787c6f77afc34e40be7e14ce9d668afc53447c03504901d92b3",
+    "012645c2b15f6701c3432cf247704609cb2abd724357daf5b8e70352a172dd9b",
+    "248f5213c9cc40c0c56071dc37c64277ebab503effe38484f72eaaecea543e58",
+    "09a1d692e671a8270dfff97cec8822999a2814dc3319833ab59bec1cb2061c12",
+    "c30ae89fb0b552dada5f4c3cf0ea6bee16922f848929dc93af0da5f48362e489",
+    "15905ffbe9e0bdb0299590e49d714bc94201c24c94276c717623e0f23690dcf1"
+   ]
+  },
+  {
+   "arm": "mapped_chat_s20260923",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "passed": true,
+   "release_keys": [
+    "41236d0bce434542ae5341b3b0320595afcc3195eb58ce3641842b2d4a5bc792",
+    "73df458a0f52f73820644b6faf934342fedc3ed05d9697e1729d4c40cb720298",
+    "90861fe6c4949a41fcdf22441e01cacfbfc160880f0b845c1542960260aaea25",
+    "634a23c0f780a8d72ced41ca279d8d82e338a3a9e34a5b940efe11be934a7dae",
+    "2249f3a7a6cd1af4f0cc5b419865962b4a181b593a904a9a87218089740cfc7e",
+    "430dfe8df32015f1b43afe6618f29bd7ab89d760f04cc8e804076e25b0faa66e",
+    "a0d1e0c04866a218d8ba6712d497ecb38a456ef9a5ed8bde6d534ca6843334a9",
+    "348857d0b084681a7a13c5c1b066ebe3b8ae2ce72f45f7421a25a10f90e3e0a6",
+    "6e2979bd1077100fe162689e0968b14779e899c1d48f1c1326e359291a6b7e72",
+    "0fc984eab1f633928c6d642287839ade5576c4ef9a3ba4662974cf6a979770b1",
+    "e3cbb5386fe3a26b4bccb1de0e65ad737763d4bd6bfe23f96f4d776f461ffef0",
+    "65443a19c301dc82ca368bfba8ab2cd4acc084d6ec79917fa6256df55efa3170"
+   ]
+  },
+  {
+   "arm": "mapped_chat_s20260924",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "passed": true,
+   "release_keys": [
+    "30527786fedce0bff8d3e21787fffeac2eb9ba870a56398704433dce6c9b1988",
+    "98c9d1b7469da38075dee140c227e24124f2bec0ef8eee4e390351ae6c73853e",
+    "a7c3fa26e6a4f3877395bd19e500397d946123cae2bce494ad37131a12502398",
+    "95e644c3fc358745668ea1b2124fa5aa51e13b52046806cb0cdf028dce23cf6c",
+    "935330f81e596c42f309916d9a011d0d7b6def9ede9dafa22c19a9c5cdafd438",
+    "dfb740cd7675596321213e13bc144ed8d9b3156c2afb4b60885fa9ea26a6d345",
+    "fb098c1df4e6046e2c5d03ffd409c645f0a21b8c1d2b2a7d50c75d5543d621c6",
+    "ef59cceee26c56154893a9ac9179b8fc4fc13166b85de01906412a641bdcf658",
+    "4b924cdc9d018ea2d19db53087aa9e2514547413902094997e1ec539c712088e",
+    "70cceb25aa0431b400675ae0fd722aeb7349c58ed5681b24cf049a38c5ef5082",
+    "53b4b2bce4441360f4f471bdcd8b317108387b7c976441e8d5ba2e8f1c6f632c",
+    "eab8e05a3907c2af5814c18e7c50f342f06d1e64c9332360d3d116243aca08cd"
+   ]
+  },
+  {
+   "arm": "mapped_mixed",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 7,
+   "divergences": {
+    "specbench:513": {
+     "first_diff": 62,
+     "cap": 64,
+     "category": "rag"
+    }
+   },
+   "reviewed_exception": "Same single near-tie as the three math fits (specbench:513, token 62: 'royal family' vs 'monarchy'); 7/8 equal native as prefixes. Reviewed 2026-09-25.",
+   "passed": true,
+   "release_keys": [
+    "5947daf960d0931ea940aa8fde97d809377f8378650759245a4721396dc6392e",
+    "dd64fff3f38d372e8719ac3b72b628a7a1cab98a71ced03d314b0570af79dbbe",
+    "4d683f3366fcd3908511624ff367d5437ab738ff105e2b612346ab1328b3e394",
+    "a067f21ea4a69eb52b2a02d919c71b081f18ce6fa9097fa6d9bda404c6282fa8",
+    "7b74c2bced74d91c1ba984804c35fac97d338d650f001913e69b1a040f56d6a3",
+    "ea0afe8df1f454dfce55256769c336a9cb093d54c5afc530c26bb7fb09160da8",
+    "becfc27ca959cde2d82685886809619580e86397f08cd1efb7089d33fc25d1c8",
+    "7bb8ed3da286d83c16010e66648603b92df0c03252318180a1eba30b60dee5d5",
+    "c553bdfa045a148c6a5046cf9b4b28383ef23e7e1e73c7ae95e2fc38de33ce08",
+    "3141eea20c70ca0d036c8de6ac6db1e04f49c64ad372a8f06de8e2bbe0ebe6bf",
+    "bcefb952f489e70d0bcb0858eabff20cd402f2dcb3a728d38bb7b519a36b175e",
+    "d5db964115398ed1983993ea21c12e632d3919cef3cef43b29ef5a192020e2e4"
+   ]
+  }
+ ],
+ "release_count": 100
+}

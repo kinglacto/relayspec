@@ -1,4 +1,41 @@
-## Job ownership — explicit user instruction, 14 September 2026
+# E2 GPU cap raised to four — 20 September 2026
+
+The latest user instruction authorizes full E2 supervision with **up to four simultaneous assistant GPUs** and 30-minute polling. Use ready validated work to fill the additional capacity. This supersedes older two-GPU limits below; all other agents’ jobs remain untouched and the cumulative GPU-hour budget is unchanged.
+
+# Active E2 launch authorization — 20 September 2026
+
+The user has resumed launches for experiment 1 (the first unfinished expansion experiment, E2) and requested monitoring until completion. Full E2 collection, fitting and evaluation are authorized after their per-stage validation gates. Maximum **two simultaneous assistant GPUs total**. Original cached first-seed measurements remain unchanged. E3–E5 are not included in this launch authorization. This supersedes the older pause/preflight-only paragraphs below for E2.
+
+# Active override — 20 September 2026
+
+The user authorizes dataset locking and bounded GPU preflights for every expansion fit. Maximum **two simultaneous assistant GPUs total**. Full generation, training and evaluation launches remain paused. Dependency-blocked evaluation checks may be deferred explicitly. Preserve all other agents’ jobs. This supersedes the older blanket launch pause for preflights only.
+
+# Active launch pause and budget — 19 September 2026
+
+The latest user instruction is **DO NOT LAUNCH ANY JOB**. No expansion job was submitted before this instruction. Continue code/script preparation only; do not submit training, generation, evaluation or GPU preflight jobs until the user resumes launches. Never repeat completed compatible experiments.
+
+The user raised the project allowance to **120 GPU-hours remaining**. At the update this means 745.282909 GPU-hours approved, 625.282909 used, zero reserved. `turing_budget.json` remains authoritative. The budget does not override the launch pause; maximum assistant concurrency remains eight GPUs when launches resume.
+
+# Active training-subset and evaluation policy — 19 September 2026
+
+For the paper expansion, “training seeds” mean seeds selecting different fixed-size subsets from the eligible training pool. They do not mean resampling evaluation questions or merely reshuffling the same complete training cohort.
+
+- Freeze the parent training pool, filtering/source-mixture rules, subset sizes and train/test boundary. Sample without replacement within each subset. Record selected IDs, selection seeds and pairwise overlap. Overlap between training subsets is allowed; overlap with evaluation is not.
+- Keep the existing recipe, initialization RNG, minibatch-shuffle RNG, anchor RNG, optimizer settings and update budget fixed. Preserve deterministic per-record MSE token selection. Each architecture compared at a given subset seed must receive the same selected training examples.
+- Keep the same existing 128 evaluation prompts per workload across all subset seeds and methods. Keep the evaluation token-sampling contract fixed within each temperature. Dataset membership, training randomness and output sampling must have separately named seeds in manifests.
+- Add one fresh shared confirmation cohort after freezing the recipe and comparison protocol. Freeze its selection rule and IDs before inspecting its outputs; exclude all training records and previously used evaluation/selection prompts. Use the same confirmation questions across compared subset seeds and methods. Its final size, method/temperature coverage and cost must be recorded in the expansion plan before release; do not hide additional evaluations inside existing counts.
+- Use the original cohort for continuity and label its repeated use during recipe selection honestly. Do not tune against the confirmation cohort, select the best seed, discard unfavorable results or repeatedly resample questions until a preferred result appears. If a genuine defect requires a change after confirmation is inspected, preserve the outputs and disclose the change rather than continuing to call that cohort untouched.
+- Report each subset's result and mean/sample standard deviation, with prompt-level uncertainty identified separately. Repeated measurements of the same 128 questions are not 384 independent test questions. Training-subset variability is not a measurement of all initialization or optimizer variability.
+- Audit cache coverage before fitting. If the training pool contains only N eligible examples, choosing all N with different seeds does not create different subsets. Reuse matching cached rollouts/features; inventory and budget any missing records before collection. Do not reduce training size or sample with replacement silently.
+- Reuse completed evaluations and controls only after matching their saved checkpoint, prompt, temperature, cap, backend, hardware and timing contract. Treat reported completion and independently verified artifacts as distinct statuses.
+
+These are experimental-design commitments, not a promise of acceptance or a claim that ICLR mandates a particular seed count. They do not override the latest budget or launch pause above. The canonical expansion tracker is `expanion_plan.md`.
+
+# Active evaluation output cap and long-context exception — 19 September 2026
+
+Standard evaluations use a maximum of **2,048 new response tokens**, including KiCad, greedy and sampled decoding, and AR/native/adapted methods. Natural EOS stopping remains enabled. The separate **Table 1 long-generation evaluation uses vLLM at 8,192 and 16,384 maximum output tokens, one existing canonical seed/checkpoint, and the same 128 prompts per workload**. These are output caps, not forced lengths or input-context sizes. Preserve historical artifacts with their actual caps; reuse controls only when the full contract matches. Training-rollout caps and existing training caches are unchanged. See `expanion_plan.md`, Section 8, for the E5 protocol. No launch is implied by this planning update.
+
+# Job ownership — explicit user instruction, 14 September 2026
 
 Never stop, cancel, suspend or requeue a job this agent did not launch without explicit user permission for that action. Sharing the same user account, group account, project or GPU budget does not imply ownership. Verify launch provenance before stopping any job; if ownership is uncertain, leave it running.
 

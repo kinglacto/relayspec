@@ -1,0 +1,58 @@
+\section{Adaptation controls, objectives, and scaling}\label{app:controls}
+\subsection{Matched LoRA-target placement controls}\label{app:placement}
+The placement comparison uses the same Qwen3-4B target, original DFlash initialization, 4,096 cached response presentations, 32 anchors, AUF objective, one epoch, and global batch eight, evaluated on the same 128 domain prompts. Five maps start at identity; a direct fusion residual starts at $\Delta F=0$ and learns $(F+\Delta F)h$ on the concatenated features; the draft-transformer control uses rank-128, scale-256 LoRA on the attention and MLP projections; low-rank map baselines replace each whole $W_i$ with $B_iA_i$.
+
+Table~\ref{tab:placement-main} in the main text gives the complete placement summary; KiCad shows by far the largest spread between configurations (five maps exceed draft-transformer LoRA by 8.0\% there, against $+0.9\%$ on GSM8K and $-1.6\%$ on NanoCoder), so the ranking is driven disproportionately by that one workload, whose gain is not an artifact of output length (Appendix~\ref{app:lengths}). The overall margin between five maps and draft-transformer LoRA nevertheless remains small. We read this comparison as "input maps are competitive with drafter-body LoRA," not as establishing input maps as the strictly better placement; Section~\ref{sec:ablations} states this explicitly.
+
+\subsection{Why parameterization can matter without adding capacity}\label{app:parameterization}
+Write $G_i=F_iW_i$. If a square $F_i$ is full rank, every dense $G_i$ can be written this way by setting $W_i=F_i^{-1}G_i$, so separate input maps and a direct fusion update share the same per-stream linear function class; this does not by itself explain the observed gap. The optimization coordinates still differ: for gradient descent on a differentiable loss $\mathcal L(G)$ with fixed $F_i$, $\nabla_{W_i}\mathcal L=F_i^\top\nabla_{G_i}\mathcal L$, so the original fusion reshapes the directions and scales of each update. This rules out assuming equal parameter counts imply equal training trajectories; it is not a measured explanation of why any specific workload improves.
+
+\subsection{Objectives, coverage, and nonlinearity}\label{app:objective}
+LoRA-target objectives use identity initialization; MSE uses peak learning rate $10^{-3}$, AUF and decaying CE use $10^{-4}$. MSE50/MSE100 supervise 50\%/100\% of positions; AUF and decay use sampled anchors. Table~\ref{tab:objectives-main} in the main text gives the complete comparison; as with the placement table, KiCad again supplies the largest between-configuration spread in the LoRA-target HM (Appendix~\ref{app:lengths}). A nonlinear branch ($B_i\operatorname{SiLU}(A_ih)$ alongside $W_ih$, width 256)~\citep{elfwing2018silu} gives no consistent benefit over the linear map, trailing it on five of seven workloads at matched training data.
+
+\subsection{A native drafter as a deployment alternative}\label{app:cross-controls}
+When a native, target-specific pretrained drafter is available, adapting it directly is a real alternative to transferring an inherited drafter's interface. Table~\ref{tab:native-body-control} compares the transferred Qwen3-4B drafter against the native Qwen3-8B drafter (unchanged, and further adapted with rank-128 LoRA), all at 8,192 examples and three epochs; the native drafter differs in source body, fusion, embeddings, and head, so this is a deployment comparison, not an interface-only ablation.
+\begin{table}[htbp]\centering\footnotesize
+\caption{Deployment alternatives for Qwen3-8B. Cells are throughput in tokens/s / acceptance length.}
+\label{tab:native-body-control}
+\begin{tabular}{lrrrr}\toprule
+Configuration&MATH&GSM8K&Code&Chat\\\midrule
+Transferred 4B drafter, MSE50&219.48 / 7.978&173.55 / 6.257&126.18 / 4.691&79.49 / 2.813\\
+Native 8B drafter, unchanged&219.79 / 8.211&177.94 / 6.479&151.63 / 5.644&89.50 / 3.324\\
+Native 8B drafter, AUF LoRA&230.82 / 8.610&194.86 / 7.099&155.33 / 5.864&91.96 / 3.414\\\bottomrule
+\end{tabular}
+\end{table}
+RelaySpec is preferred when no native drafter exists for the new target and training one is undesired.
+
+\subsection{Supervision scaling}\label{app:scaling}
+Figure~\ref{fig:scaling-main} in the main text shows the LoRA-target and cross-transfer scaling curves. Table~\ref{tab:scaling-complete} gives the complete cross-size values behind its right panel, as a percentage of native Qwen3-8B throughput; every fit uses three epochs.
+\begin{table}[htbp]\centering\small
+\caption{Cross-size supervision scaling: throughput as a percentage of the native Qwen3-8B drafter.}
+\label{tab:scaling-complete}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Trajectories & Selected positions & MATH & GSM8K & Code & Chat\\\midrule
+16 & 25\% & 15.65 & 19.37 & 18.89 & 32.47\\
+128 & 25\% & 51.75 & 42.93 & 24.28 & 39.08\\
+512 & 25\% & 90.73 & 77.26 & 38.50 & 53.32\\
+1,024 & 25\% & 97.02 & 90.41 & 51.47 & 64.27\\
+2,048 & 25\% & 98.28 & 95.76 & 64.27 & 75.49\\
+8,192 & 50\% & 99.86 & 97.53 & 83.22 & 88.82\\
+16,384 & 50\% & 99.89 & 98.48 & 84.77 & 90.53\\
+16,384 & 25\% & 100.22 & 99.40 & 84.16 & 90.43\\
+\bottomrule\end{tabular}\end{table}
+The 16--2,048-trajectory points use 25\% position coverage; the 8,192--16,384 row pair also includes a separately-run 50\%-coverage point, so the two coverage settings should not be read as one fixed-coverage curve. Code and Chat recover consistently less than MATH and GSM8K at every budget; because the fitting cohort (NuminaMath) is math-only, this gap may partly reflect the training-data domain rather than an inherent limit of the method.
+
+\subsection{EAGLE-3 results and protocol}\label{app:eagle-results}
+The LoRA-target EAGLE experiment (Table~\ref{tab:eagle-main} in the main text) trains three $2560\times2560$ identity-initialized maps (19,660,800 parameters) on feature taps $[2,18,33]$, using AUF over up to eight recurrent predictions at up to 32 anchors on 4,096 saved trajectories. Cross-transfer uses three rectangular maps and the selected 16,384-example reconstruction recipe; Table~\ref{tab:eagle} gives its complete endpoints, not shown in the main table.
+\begin{table}[htbp]\centering\small
+\caption{EAGLE-3 cross-size transfer endpoints. Throughput is in tokens/s; reference is the native drafter.}
+\label{tab:eagle}
+\begin{tabular}{llrrr}\toprule
+Setting&Workload&Reference&RelaySpec&Ratio\\\midrule
+T1&MATH&72.18&77.99&1.08\\
+T1&GSM8K&75.58&80.59&1.07\\
+T1&Code&63.88&65.53&1.03\\
+T1&Chat&61.82&63.41&1.03\\\bottomrule
+\end{tabular}
+\end{table}
+These T1 rows use a different inherited EAGLE-3 drafter from the LoRA rows' reference, so they do not isolate map quality from drafter capacity. EAGLE-3 and DFlash use different tree and acceptance-length counters.

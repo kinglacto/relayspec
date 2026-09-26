@@ -1,0 +1,190 @@
+% RelaySpec overview: problem -> RelaySpec (both cases merged). Page-2 figure.
+% Compile: pdflatex relayspec_overview_tikz.tex
+% Paper:   \includegraphics[width=\textwidth]{figures/relayspec_overview_tikz.pdf}
+\documentclass[border=2pt]{standalone}
+\usepackage{times}
+\usepackage{amsmath,amssymb}
+\usepackage{pifont}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,shapes.arrows,positioning,fit,backgrounds}
+
+% ---------------- palette ----------------
+\definecolor{trainF}{HTML}{FBE3B8}\definecolor{trainD}{HTML}{C77700}
+\definecolor{frozF}{HTML}{E3EEF8}\definecolor{frozD}{HTML}{3B6A93}
+\definecolor{fitF}{HTML}{F2F2F2}\definecolor{fitD}{HTML}{8A8A8A}
+\definecolor{mergF}{HTML}{DDF0E4}\definecolor{mergD}{HTML}{2E7D4F}
+\definecolor{auf}{HTML}{B0447E}\definecolor{mse}{HTML}{0072B2}
+\definecolor{bad}{HTML}{C8431B}\definecolor{good}{HTML}{2E7D4F}
+\definecolor{ours}{HTML}{C77700}
+\definecolor{ink}{HTML}{1F2A36}
+\colorlet{fillc}{good!18}\colorlet{fillx}{bad!18}\colorlet{filln}{gray!10}
+\newcommand{\symc}{\textcolor{good}{\ding{51}}}
+\newcommand{\symx}{\textcolor{bad}{\ding{55}}}
+\newcommand{\symn}{}
+\newcommand{\no}{\textcolor{bad}{\ding{55}}}
+
+\tikzset{
+  >={Stealth[length=3.8pt,width=3pt]},
+  every node/.style={font=\scriptsize, text=ink},
+  box/.style={draw, rounded corners=1.5pt, line width=0.6pt, align=center, inner sep=1.5pt},
+  trained/.style={box, fill=trainF, draw=trainD, line width=1.1pt},
+  frozen/.style={box, fill=frozF, draw=frozD},
+  fitonly/.style={box, fill=fitF, draw=fitD, dashed},
+  merged/.style={box, fill=mergF, draw=mergD, line width=0.9pt},
+  textblk/.style={box, fill=white, draw=ink!55, font=\tiny},
+  lossbox/.style={box, fill=#1!6, draw=#1, line width=0.9pt, align=left, font=\tiny, inner sep=2.5pt},
+  badge/.style={circle, fill=#1, draw=none, inner sep=0pt, minimum size=0.24cm, font=\tiny\bfseries, text=white},
+  oursbox/.style={draw=ours, line width=1.0pt, dash pattern=on 3pt off 1.5pt, rounded corners=3pt},
+  flow/.style={->, draw=ink, line width=0.55pt},
+  aufflow/.style={->, draw=auf, line width=0.85pt, dash pattern=on 2.5pt off 1.5pt},
+  mseflow/.style={->, draw=mse, line width=0.85pt, dash pattern=on 2.5pt off 1.5pt},
+  tok/.style={draw=ink!50, line width=0.5pt, minimum width=0.25cm, minimum height=0.25cm, inner sep=0pt, fill=#1, font=\tiny},
+  panelbad/.style={rounded corners=4pt, draw=bad!60, fill=bad!3, line width=0.9pt},
+  panelgood/.style={rounded corners=4pt, draw=good!70, fill=good!3, line width=0.9pt},
+  ptitle/.style={font=\footnotesize\bfseries, anchor=west, inner sep=0},
+  sub/.style={font=\tiny, text=ink!70, anchor=west, inner sep=0},
+  hdr/.style={font=\tiny, text=ink!75, inner sep=0.5pt, align=center},
+  stage/.style={font=\tiny\bfseries, inner sep=0.5pt, align=center},
+  bandlbl/.style={font=\tiny\bfseries, text=ink!50, rotate=90, inner sep=0},
+  dim/.style={opacity=0.5, text opacity=0.7},
+}
+\newcommand{\tokstrip}[3]{\foreach \m [count=\k from 0] in {#3}{%
+  \node[tok=fill\m] at ({#1+0.27*\k},{#2}) {\csname sym\m\endcsname};}}
+
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+% =============================== (a) PROBLEM ===============================
+\node[ptitle] at (0,0.22) {(a) Problem: reuse fails};
+\draw[panelbad] (0,-0.1) rectangle (4.0,-5.65);
+\node[sub] at (0.18,-0.4) {$F$ and $D$ were trained for the original target $M$};
+
+% ---- case 1: fine-tuned target
+\node[hdr, anchor=west, text=ink] at (0.18,-0.85) {\textbf{Case 1:} fine-tuned target};
+\node[frozen, minimum width=0.9cm, minimum height=0.55cm] (T1) at (0.7,-1.4) {$M$+LoRA};
+\node[frozen, minimum width=0.42cm, minimum height=0.55cm] (F1) at (1.75,-1.4) {$F$};
+\node[frozen, minimum width=0.55cm, minimum height=0.55cm] (D1) at (2.45,-1.4) {$D$};
+\draw[flow] (T1) -- (F1);
+\draw[flow] (F1) -- (D1);
+\tokstrip{3.1}{-1.4}{c,x,n}
+\draw[flow] (D1.east) -- (2.975,-1.4);
+\node[font=\tiny, text=bad] at (2.0,-1.9) {features shift ($h_i\!\to\!h'_i$) $\Rightarrow$ early rejections};
+
+% ---- case 2: different target model
+\node[hdr, anchor=west, text=ink] at (0.18,-2.4) {\textbf{Case 2:} different target model};
+\node[frozen, minimum width=0.9cm, minimum height=0.55cm] (T2) at (0.7,-2.95) {$M'$};
+\node[frozen, minimum width=0.42cm, minimum height=0.55cm] (F2) at (1.75,-2.95) {$F$};
+\node[frozen, dim, minimum width=0.55cm, minimum height=0.55cm] (D2) at (2.45,-2.95) {$D$};
+\draw[->, draw=bad, line width=0.6pt] (T2) -- ($(F2.west)+(-0.16,0)$);
+\node[font=\tiny, text=bad, inner sep=0pt] at ($(F2.west)+(-0.08,0)$) {\ding{55}};
+\draw[->, draw=ink!40, dashed, line width=0.5pt] (F2) -- (D2);
+\node[font=\tiny, text=bad, align=center] at (3.37,-2.95) {cannot\\connect};
+\node[font=\tiny, text=bad] at (2.0,-3.40) {features shift ($h_i\!\to\!h'_i$) $\Rightarrow$ early rejections};
+\node[font=\tiny, text=bad] at (2.0,-3.62) {width $d_t\neq d_r$, possibly another tokenizer};
+
+% ---- options today
+\draw[bad!35, line width=0.5pt] (0.18,-3.85) -- (3.82,-3.85);
+\node[anchor=north west, align=left, font=\tiny, inner sep=0] at (0.18,-4.0) {%
+  \textbf{Options today}\\[2pt]
+  \no~keep the old drafter: slow and incompatible\\[1pt]
+  \no~train a fresh drafter for every new target: expensive};
+
+% arrow between panels
+\node[single arrow, fill=ink, draw=none, minimum width=0.5cm, single arrow head extend=0.1cm,
+      minimum height=0.34cm, inner sep=0pt] at (4.25,-2.88) {};
+
+% =============================== (b) RELAYSPEC ===============================
+\node[ptitle] at (4.5,0.22) {(b) RelaySpec: learn only linear maps $W_i$ on the target features};
+\draw[panelgood] (4.5,-0.1) rectangle (14.0,-5.65);
+\node[sub] at (4.68,-0.4) {training data: the new target's own responses to training prompts; the target and the drafter stay frozen};
+
+% ---- bands
+\fill[trainF!30, rounded corners=2.5pt] (4.65,-0.55) rectangle (13.85,-4.05);
+\fill[mergF!50,  rounded corners=2.5pt] (4.65,-4.17) rectangle (13.85,-5.5);
+\node[bandlbl] at (4.82,-2.3) {TRAINING};
+\node[bandlbl] at (4.82,-4.835) {INFERENCE};
+
+% ---------- TRAINING: one pipeline shared by both cases ----------
+\node[textblk, minimum width=0.6cm, minimum height=0.5cm] (X) at (5.28,-1.72) {text\\block};
+\node[frozen, minimum width=0.9cm, minimum height=1.45cm] (T) at (6.25,-1.72)
+     {\textbf{New}\\[-1pt]\textbf{target}\\[1pt]\tiny frozen};
+\draw[flow] (X) -- (T);
+\node[hdr] at (7.25,-0.72) {$h_i$};
+\node[hdr, text=ours] at (8.05,-0.72) {\textbf{RelaySpec} $W_i$};
+\node[hdr] at (8.9,-0.72) {$F_i$};
+\foreach \i/\y in {1/-1.06,2/-1.39,3/-1.72,4/-2.05,5/-2.38}{
+  \node[box, fill=white, draw=frozD, minimum width=0.45cm, minimum height=0.25cm, inner sep=0pt, font=\tiny] (H\i) at (7.25,\y) {$h_{\i}$};
+  \node[trained, minimum width=0.55cm, minimum height=0.25cm, inner sep=0pt, font=\tiny] (W\i) at (8.05,\y) {$W_{\i}$};
+  \node[frozen,  minimum width=0.5cm,  minimum height=0.25cm, inner sep=0pt, font=\tiny] (F\i) at (8.9,\y) {$F_{\i}$};
+  \draw[flow] (T.east |- H\i) -- (H\i.west);
+  \draw[flow] (H\i.east) -- (W\i.west);
+  \draw[flow] (W\i.east) -- (F\i.west);
+}
+\draw[oursbox] (7.66,-0.88) rectangle (8.44,-2.56);
+\node[draw=frozD, fill=frozF, circle, inner sep=0.3pt, line width=0.6pt, font=\tiny] (S) at (9.55,-1.72) {$\Sigma$};
+\foreach \i in {1,...,5}{ \draw[flow] (F\i.east) -- (S); }
+\node[frozen, minimum width=1.05cm, minimum height=0.42cm] (N) at (10.5,-1.72) {RMSNorm};
+\draw[flow] (S) -- (N);
+\node[frozen, minimum width=1.15cm, minimum height=0.8cm] (D) at (11.97,-1.72) {\textbf{Drafter} $D$\\[-1pt]\tiny frozen};
+\draw[flow] (N) -- node[above=0pt, font=\tiny]{$\hat c$} (D);
+\tokstrip{12.95}{-1.72}{c,c,x}
+\draw[flow] (D.east) -- (12.825,-1.72);
+\node[hdr] at (13.22,-1.37) {proposals};
+
+% ---------- training objectives (RelaySpec), one per case ----------
+% case 1: fine-tuned target
+\node[lossbox=auf, text width=1.9cm] (L1) at (12.71,-3.45) {%
+  \hspace*{0.28cm}\textcolor{auf}{\textbf{Case 1: $M$+LoRA}}\\[1pt]
+  identity init, $W_i=I$\\
+  $\mathcal{L}_{\mathrm{AUF}}$ on the target's\\
+  own generated tokens};
+\node[badge=auf] at ($(L1.north west)+(0.2,-0.18)$) {1};
+\draw[aufflow] (13.22,-1.85) -- ({13.22,0} |- L1.north);
+
+% case 2: different target model
+\draw[flow, rounded corners=2pt] (X.south) -- node[pos=0.5, rotate=90, above=0pt, font=\tiny]{same text} (5.28,-3.45) -- (5.75,-3.45);
+\node[fitonly, minimum width=1.0cm, minimum height=0.55cm] (O) at (6.25,-3.45) {orig.\ $M$\\[-2pt]\tiny training only};
+\node[lossbox=mse, text width=3.95cm, anchor=west] (L2) at (7.2,-3.45) {%
+  \hspace*{0.28cm}\textcolor{mse}{\textbf{Case 2: $M'$ (other model)}}\\[1pt]
+  Xavier-uniform init, $W_i\in\mathbb{R}^{d_r\times d_t}$\\
+  $\mathcal{L}_{\mathrm{MSE}}$ vs.\ original $M$'s features and context};
+\node[badge=mse] at ($(L2.north west)+(0.2,-0.18)$) {2};
+\draw[mseflow] (O) -- (L2.west);
+\draw[mseflow] ({8.55,0} |- L2.north) -- (8.55,-2.47);
+\node[font=\tiny, text=mse, anchor=west, inner sep=0] (LW) at (8.63,-2.74) {vs.\ $W_ih_i$};
+\draw[mseflow] ({11.21,0} |- L2.north) -- (11.21,-1.8);
+\node[font=\tiny, text=mse, anchor=east, inner sep=0] (LC) at (11.15,-2.5) {vs.\ $\hat c$};
+
+% ---------- INFERENCE ----------
+\begin{scope}[shift={(0,0)}]
+\node[textblk, minimum height=0.62cm, anchor=west] (IX) at (5.1,-5.0) {text\\block};
+\node[frozen, minimum height=0.62cm, right=0.52cm of IX] (IH) {hidden\\[-1pt]states $h_i$};
+\node[merged, minimum height=0.62cm, right=0.52cm of IH] (IG) {merged fusion\\[-1pt]{\tiny $F_iW_i$ per stream}};
+\node[frozen, minimum height=0.62cm, right=0.52cm of IG] (ID) {RMSNorm +\\[-1pt]frozen $D$};
+\node[frozen, minimum height=0.62cm, right=0.52cm of ID] (IV) {target verifies\\[-1pt]{\tiny keep accepted prefix}};
+\draw[flow] (IX) -- node[above=0pt, font=\tiny]{} (IH);
+\draw[flow] (IH) -- (IG);
+\draw[flow] (IG) -- node[above=0pt, font=\tiny]{$\hat c$} (ID);
+\draw[flow] (ID) -- node[above=0pt, font=\tiny]{$\hat y$} (IV);
+\node[stage, text=frozD] at ($(IH.north)+(0,0.2)$) {target feature stream};
+\node[stage, text=ours]  at ($(IG.north)+(0,0.2)$) {RelaySpec (ours)};
+\node[stage, text=frozD] at ($(ID.north)+(0,0.2)$) {drafter};
+\node[stage, text=frozD] at ($(IV.north)+(0,0.2)$) {rejection sampling};
+\draw[oursbox] ($(IG.south west)+(-0.07,-0.07)$) rectangle ($(IG.north east)+(0.07,0.07)$);
+\end{scope}
+
+% =============================== LEGEND ===============================
+\begin{scope}[shift={(0,-5.95)}]
+  \node[trained, minimum width=0.34cm, minimum height=0.2cm] at (0.17,0) {};  \node[anchor=west, font=\tiny] at (0.38,0) {trained};
+  \node[frozen,  minimum width=0.34cm, minimum height=0.2cm] at (1.47,0) {};  \node[anchor=west, font=\tiny] at (1.68,0) {frozen};
+  \node[fitonly, minimum width=0.34cm, minimum height=0.2cm] at (2.72,0) {};  \node[anchor=west, font=\tiny] at (2.93,0) {used only in training};
+  \node[merged,  minimum width=0.34cm, minimum height=0.2cm] at (5.07,0) {};  \node[anchor=west, font=\tiny] at (5.28,0) {merged before inference};
+  \draw[oursbox] (7.35,-0.1) rectangle (7.69,0.1);                           \node[anchor=west, font=\tiny] at (7.75,0) {RelaySpec (ours)};
+  \node[tok=fillc] at (9.62,0) {\symc}; \node[anchor=west, font=\tiny] at (9.78,0) {accepted};
+  \node[tok=fillx] at (10.9,0) {\symx}; \node[anchor=west, font=\tiny] at (11.06,0) {rejected};
+  \node[badge=auf] at (12.1,0) {1}; \node[anchor=west, font=\tiny] at (12.24,0) {case 1};
+  \node[badge=mse] at (13.1,0) {2}; \node[anchor=west, font=\tiny] at (13.24,0) {case 2};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

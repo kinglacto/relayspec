@@ -1,0 +1,961 @@
+{
+ "waves": {
+  "A": [
+   {
+    "tag": "stage_node08",
+    "deps": [],
+    "node": "node08",
+    "gpus": 0,
+    "est_min": 10,
+    "limit_min": 30
+   },
+   {
+    "tag": "capgate_math43",
+    "deps": [
+     [
+      "afterok",
+      "stage_node08"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 8,
+    "limit_min": 25
+   },
+   {
+    "tag": "capgate_nanocoder43",
+    "deps": [
+     [
+      "afterok",
+      "capgate_math43"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 8,
+    "limit_min": 25
+   },
+   {
+    "tag": "capgate_math44",
+    "deps": [
+     [
+      "afterok",
+      "stage_node08"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 8,
+    "limit_min": 25
+   },
+   {
+    "tag": "capgate_nanocoder44",
+    "deps": [
+     [
+      "afterok",
+      "capgate_math44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 8,
+    "limit_min": 25
+   },
+   {
+    "tag": "stage_node09",
+    "deps": [],
+    "node": "node09",
+    "gpus": 0,
+    "est_min": 10,
+    "limit_min": 30
+   },
+   {
+    "tag": "capgate_kicad43",
+    "deps": [
+     [
+      "afterok",
+      "stage_node09"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 8,
+    "limit_min": 25
+   },
+   {
+    "tag": "capgate_kicad44",
+    "deps": [
+     [
+      "afterok",
+      "stage_node09"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 8,
+    "limit_min": 25
+   }
+  ],
+  "B": [
+   {
+    "tag": "capture_math43",
+    "deps": [],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 11,
+    "limit_min": 30
+   },
+   {
+    "tag": "capture_nanocoder43",
+    "deps": [
+     [
+      "afterok",
+      "capture_math43"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "fitgate_math43",
+    "deps": [
+     [
+      "afterok",
+      "capture_nanocoder43"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "fitgate_nanocoder43",
+    "deps": [
+     [
+      "afterok",
+      "fitgate_math43"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "capture_math44",
+    "deps": [],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 11,
+    "limit_min": 30
+   },
+   {
+    "tag": "capture_nanocoder44",
+    "deps": [
+     [
+      "afterok",
+      "capture_math44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "fitgate_math44",
+    "deps": [
+     [
+      "afterok",
+      "capture_nanocoder44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "fitgate_nanocoder44",
+    "deps": [
+     [
+      "afterok",
+      "fitgate_math44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "capture_kicad43",
+    "deps": [],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 70,
+    "limit_min": 120
+   },
+   {
+    "tag": "fitgate_kicad43",
+    "deps": [
+     [
+      "afterok",
+      "capture_kicad43"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   },
+   {
+    "tag": "capture_kicad44",
+    "deps": [],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 70,
+    "limit_min": 120
+   },
+   {
+    "tag": "fitgate_kicad44",
+    "deps": [
+     [
+      "afterok",
+      "capture_kicad44"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 12,
+    "limit_min": 30
+   }
+  ],
+  "C": [
+   {
+    "tag": "fit_math43",
+    "deps": [],
+    "node": "node08",
+    "gpus": 2,
+    "est_min": 6,
+    "limit_min": 30
+   },
+   {
+    "tag": "fit_math44",
+    "deps": [
+     [
+      "afterok",
+      "fit_math43"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 2,
+    "est_min": 6,
+    "limit_min": 30
+   },
+   {
+    "tag": "fit_nanocoder43",
+    "deps": [
+     [
+      "afterok",
+      "fit_math44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 2,
+    "est_min": 7,
+    "limit_min": 30
+   },
+   {
+    "tag": "fit_nanocoder44",
+    "deps": [
+     [
+      "afterok",
+      "fit_nanocoder43"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 2,
+    "est_min": 7,
+    "limit_min": 30
+   },
+   {
+    "tag": "fit_kicad43",
+    "deps": [],
+    "node": "node09",
+    "gpus": 2,
+    "est_min": 25,
+    "limit_min": 60
+   },
+   {
+    "tag": "fit_kicad44",
+    "deps": [
+     [
+      "afterok",
+      "fit_kicad43"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 2,
+    "est_min": 25,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_math43_p0_w0",
+    "deps": [
+     [
+      "afterok",
+      "fit_nanocoder44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math44_p0_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_math43_p0_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder43_p0_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_math44_p0_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder44_p0_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder43_p0_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math43_p1_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder44_p0_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math44_p1_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_math43_p1_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder43_p1_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_math44_p1_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder44_p1_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder43_p1_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math43_p2_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder44_p1_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math44_p2_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_math43_p2_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder43_p2_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_math44_p2_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder44_p2_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder43_p2_w0"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math43_p0_w1",
+    "deps": [
+     [
+      "afterok",
+      "fit_nanocoder44"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math44_p0_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_math43_p0_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder43_p0_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_math44_p0_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder44_p0_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder43_p0_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math43_p1_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder44_p0_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math44_p1_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_math43_p1_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder43_p1_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_math44_p1_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder44_p1_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder43_p1_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math43_p2_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder44_p1_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_math44_p2_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_math43_p2_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 4.5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder43_p2_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_math44_p2_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_nanocoder44_p2_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_nanocoder43_p2_w1"
+     ]
+    ],
+    "node": "node08",
+    "gpus": 1,
+    "est_min": 5,
+    "limit_min": 30
+   },
+   {
+    "tag": "eval_kicad43_p0_w0",
+    "deps": [
+     [
+      "afterok",
+      "fit_kicad44"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p0_w2",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p0_w0"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p0_w2",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p0_w2"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p1_w2",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p0_w2"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p1_w2",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p1_w2"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p2_w2",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p1_w2"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p2_w2",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p2_w2"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p0_w1",
+    "deps": [
+     [
+      "afterok",
+      "fit_kicad44"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p0_w3",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p0_w1"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p0_w3",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p0_w3"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p1_w3",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p0_w3"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p1_w3",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p1_w3"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p2_w3",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p1_w3"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p2_w3",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p2_w3"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p0_w0",
+    "deps": [
+     [
+      "afterok",
+      "fit_kicad44"
+     ],
+     [
+      "afterany",
+      "eval_nanocoder44_p2_w0"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p1_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p0_w0"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p1_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p1_w0"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p2_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p1_w0"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p2_w0",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p2_w0"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p0_w1",
+    "deps": [
+     [
+      "afterok",
+      "fit_kicad44"
+     ],
+     [
+      "afterany",
+      "eval_nanocoder44_p2_w1"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p1_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p0_w1"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p1_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p1_w1"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad43_p2_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad44_p1_w1"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   },
+   {
+    "tag": "eval_kicad44_p2_w1",
+    "deps": [
+     [
+      "afterok",
+      "eval_kicad43_p2_w1"
+     ]
+    ],
+    "node": "node09",
+    "gpus": 1,
+    "est_min": 21,
+    "limit_min": 60
+   }
+  ]
+ },
+ "expected_gpu_hours": {
+  "A": 0.8,
+  "B": 4.3,
+  "C": 12.833333333333334
+ },
+ "time_limit_gpu_hours": {
+  "A": 2.5,
+  "B": 9.0,
+  "C": 44.0
+ },
+ "expected_wave_c_wall_minutes": 197,
+ "node09_lane_finish_minutes": [
+  197,
+  197,
+  188.0,
+  188.0
+ ],
+ "node08_eval_lane_minutes": [
+  57.0,
+  57.0
+ ]
+}

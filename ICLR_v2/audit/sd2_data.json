@@ -1,0 +1,228 @@
+{
+ "seed": {
+  "gsm8k": {
+   "sd2_kl": [
+    1.213,
+    1.203,
+    1.238
+   ],
+   "sd2_full": [
+    1.272,
+    1.303,
+    1.304
+   ],
+   "relayspec": [
+    1.346,
+    1.345,
+    1.325
+   ],
+   "omnidraft": [
+    1.298,
+    1.354,
+    1.291
+   ]
+  },
+  "kicad": {
+   "sd2_kl": [
+    1.713,
+    1.755,
+    1.806
+   ],
+   "sd2_full": [
+    1.947,
+    1.894,
+    1.94
+   ],
+   "relayspec": [
+    2.131,
+    2.079,
+    2.161
+   ],
+   "omnidraft": [
+    1.378,
+    1.395,
+    1.407
+   ]
+  },
+  "nanocoder": {
+   "sd2_kl": [
+    0.96,
+    1.001,
+    1.011
+   ],
+   "sd2_full": [
+    1.071,
+    1.039,
+    1.013
+   ],
+   "relayspec": [
+    1.082,
+    1.096,
+    1.099
+   ],
+   "omnidraft": [
+    1.011,
+    1.05,
+    1.032
+   ]
+  }
+ },
+ "tau": {
+  "gsm8k": {
+   "sd2_kl": [
+    5.977,
+    5.97,
+    5.973
+   ],
+   "sd2_full": [
+    6.295,
+    6.303,
+    6.279
+   ],
+   "relayspec": [
+    6.495,
+    6.403,
+    6.451
+   ],
+   "omnidraft": [
+    6.303,
+    6.321,
+    6.261
+   ]
+  },
+  "kicad": {
+   "sd2_kl": [
+    8.736,
+    8.906,
+    8.968
+   ],
+   "sd2_full": [
+    9.969,
+    10.014,
+    10.004
+   ],
+   "relayspec": [
+    10.837,
+    10.781,
+    10.772
+   ],
+   "omnidraft": [
+    6.938,
+    7.036,
+    6.908
+   ]
+  },
+  "nanocoder": {
+   "sd2_kl": [
+    5.101,
+    5.101,
+    5.128
+   ],
+   "sd2_full": [
+    5.291,
+    5.289,
+    5.285
+   ],
+   "relayspec": [
+    5.414,
+    5.444,
+    5.422
+   ],
+   "omnidraft": [
+    5.174,
+    5.179,
+    5.179
+   ]
+  }
+ },
+ "means": {
+  "gsm8k/sd2_kl": 1.218,
+  "gsm8k/sd2_full": 1.293,
+  "gsm8k/relayspec": 1.3386666666666667,
+  "gsm8k/omnidraft": 1.3143333333333334,
+  "kicad/sd2_kl": 1.758,
+  "kicad/sd2_full": 1.927,
+  "kicad/relayspec": 2.123666666666667,
+  "kicad/omnidraft": 1.3933333333333333,
+  "nanocoder/sd2_kl": 0.9906666666666666,
+  "nanocoder/sd2_full": 1.041,
+  "nanocoder/relayspec": 1.0923333333333334,
+  "nanocoder/omnidraft": 1.031
+ },
+ "hm": {
+  "sd2_kl": 1.2503816053072738,
+  "sd2_full": 1.3315866715403486,
+  "relayspec": 1.4062277343226866,
+  "omnidraft": 1.2252512257854775
+ },
+ "hm_by_seed_sd2_kl": [
+  1.2245696994922475,
+  1.2499704360395827,
+  1.2762785855601928
+ ],
+ "hm_by_seed_sd2_full": [
+  1.3431947581190362,
+  1.3286642768498151,
+  1.3218759504065727
+ ],
+ "hm_by_seed_relayspec": [
+  1.404218452470726,
+  1.4039004428031998,
+  1.4101827688623347
+ ],
+ "hm_by_seed_omnidraft": [
+  1.2071341079820563,
+  1.2459613886515555,
+  1.2223356709839848
+ ],
+ "cost": {
+  "SD\u00b2/KL/GSM8K": {
+   "params": "44.57M",
+   "seconds": 275.0
+  },
+  "SD\u00b2/KL/KiCad": {
+   "params": "44.57M",
+   "seconds": 734.0
+  },
+  "SD\u00b2/KL/NanoCoder": {
+   "params": "44.57M",
+   "seconds": 289.0
+  },
+  "RelaySpec/AUF/GSM8K": {
+   "params": "32.77M",
+   "seconds": 171.0
+  },
+  "RelaySpec/AUF/KiCad": {
+   "params": "32.77M",
+   "seconds": 564.0
+  },
+  "RelaySpec/AUF/NanoCoder": {
+   "params": "32.77M",
+   "seconds": 180.0
+  },
+  "SD\u00b2 (drafter fine-tuned)/KL/GSM8K": {
+   "params": "626.57M",
+   "seconds": 360.0
+  },
+  "SD\u00b2 (drafter fine-tuned)/KL/KiCad": {
+   "params": "626.57M",
+   "seconds": 831.0
+  },
+  "SD\u00b2 (drafter fine-tuned)/KL/NanoCoder": {
+   "params": "626.57M",
+   "seconds": 366.0
+  },
+  "OmniDraft/Reverse KL/GSM8K": {
+   "params": "9.18M",
+   "seconds": 293.0
+  },
+  "OmniDraft/Reverse KL/KiCad": {
+   "params": "9.18M",
+   "seconds": 713.0
+  },
+  "OmniDraft/Reverse KL/NanoCoder": {
+   "params": "9.18M",
+   "seconds": 302.0
+  }
+ }
+}

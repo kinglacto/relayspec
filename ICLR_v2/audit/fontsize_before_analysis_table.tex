@@ -1,0 +1,20 @@
+\begin{table}[htbp]\centering\small\caption{Context interventions and reconstruction diagnostics. Left: acceptance length on 128 prompts per LoRA task. Right: Qwen3 cross-size normalized context error and feature cosine on 4,096 response positions from 64 training trajectories; cosine spans five streams. Full controls, recipes and timing: Appendix~\ref{app:audit-probes}. Best is bold and second best underlined.}
+\label{tab:direction-main}\label{tab:reconstruction-main}
+\begin{minipage}{.53\linewidth}\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Context&GSM8K $\tau$&NanoCoder $\tau$\\\midrule
+Unadapted $z_0$&4.472&5.111\\
+Full RelaySpec&\textbf{5.988}&\textbf{5.552}\\
+Parallel correction&4.466&5.114\\
+Perpendicular&\underline{5.924}&\underline{5.527}\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Objective&Error $\downarrow$&Cosine $\uparrow$\\\midrule
+MSE&\textbf{0.136}&\textbf{0.944--0.985}\\
+AUF&0.940&0.121--0.267\\
+Decay CE&\underline{0.900}&\underline{0.127--0.279}\\\bottomrule
+\end{tabular}
+\end{minipage}
+\end{table}

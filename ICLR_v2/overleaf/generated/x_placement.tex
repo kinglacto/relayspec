@@ -1,0 +1,21 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.014cm}>{\raggedright\arraybackslash}p{1.507cm}>{\raggedright\arraybackslash}p{2.344cm}>{\raggedright\arraybackslash}p{2.344cm}>{\raggedright\arraybackslash}p{1.172cm}>{\raggedright\arraybackslash}p{1.172cm}>{\raggedright\arraybackslash}p{1.507cm}@{}}
+\caption{Per-subset placement results behind Table~\ref{tab:placement-main}. Same 4,096-example AUF recipe and 512 updates for every object; 2,048-token cap; shared three-pass unadapted reference.}\label{tab:x-placement}\\\toprule
+Trained object & Workload & $\times$ref, subset 43 & $\times$ref, subset 44 & $\tau$, 43 & $\tau$, 44 & Fit GPU-h\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Trained object & Workload & $\times$ref, subset 43 & $\times$ref, subset 44 & $\tau$, 43 & $\tau$, 44 & Fit GPU-h\\\midrule\endhead\bottomrule\endfoot
+Five per-stream maps & GSM8K & 1.425 & 1.448 & 5.957 & 6.006 & 0.100\\
+Five per-stream maps & KiCad & 2.064 & 2.086 & 10.084 & 10.071 & 0.268\\
+Five per-stream maps & NanoCoder & 1.106 & 1.121 & 5.505 & 5.522 & 0.100\\
+Fused projection update & GSM8K & 1.357 & 1.391 & 5.797 & 5.832 & 0.101\\
+Fused projection update & KiCad & 1.371 & 1.362 & 6.741 & 6.760 & 0.268\\
+Fused projection update & NanoCoder & 1.095 & 1.089 & 5.536 & 5.509 & 0.101\\
+Drafter-transformer LoRA & GSM8K & 1.456 & 1.405 & 5.939 & 5.929 & 0.102\\
+Drafter-transformer LoRA & KiCad & 1.888 & 1.878 & 8.948 & 8.950 & 0.263\\
+Drafter-transformer LoRA & NanoCoder & 1.107 & 1.151 & 5.584 & 5.580 & 0.101\\
+Joint map over all streams & GSM8K & 1.244 & 1.278 & 5.157 & 5.112 & 0.143\\
+Joint map over all streams & KiCad & 2.042 & 1.959 & 10.164 & 9.961 & 0.310\\
+Joint map over all streams & NanoCoder & 0.946 & 0.942 & 4.514 & 4.545 & 0.142\\
+Rank-128 whole maps & GSM8K & 1.107 & 1.099 & 4.352 & 4.345 & 0.092\\
+Rank-128 whole maps & KiCad & 1.521 & 1.490 & 7.729 & 7.777 & 0.251\\
+Rank-128 whole maps & NanoCoder & 0.742 & 0.743 & 3.373 & 3.368 & 0.091\\
+\end{longtable}\endgroup

@@ -1,0 +1,24 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.932cm}>{\raggedright\arraybackslash}p{1.731cm}>{\raggedright\arraybackslash}p{2.396cm}>{\raggedright\arraybackslash}p{1.331cm}>{\raggedright\arraybackslash}p{0.932cm}>{\raggedright\arraybackslash}p{0.932cm}>{\raggedright\arraybackslash}p{0.932cm}>{\raggedright\arraybackslash}p{1.997cm}>{\raggedright\arraybackslash}p{1.598cm}@{}}
+\caption{Code fits on the LiveCodeBench cohort (Table~\ref{tab:same-domain}) and NuminaMath fits on the CodeAlpaca cohort (Table~\ref{tab:cross-domain}); LiveCodeBench uses the native reference of Table~\ref{tab:cross-domain}; CodeAlpaca a fresh native reference with the same evaluator. Same outputs: prompts whose greedy output equals the native drafter output.}\label{tab:x-p1}\\\toprule
+Pair & Cohort & Fit & Native TPS & Fit TPS & $\times$native & $\tau$ & Timing std. dev & Same outputs\\\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Continued}}\\\toprule Pair & Cohort & Fit & Native TPS & Fit TPS & $\times$native & $\tau$ & Timing std. dev & Same outputs\\\midrule\endhead\bottomrule\endfoot
+T1 & LiveCodeBench & CodeAlpaca fit 9f89d0bd & 151.39 & 145.36 & 0.960 & 5.327 & 0.44 & 128/128\\
+T1 & LiveCodeBench & CodeAlpaca fit fca1354c & 151.39 & 146.04 & 0.965 & 5.332 & 0.07 & 128/128\\
+T1 & LiveCodeBench & CodeAlpaca fit cf92f141 & 151.39 & 146.20 & 0.966 & 5.329 & 0.40 & 128/128\\
+T1 & CodeAlpaca & NuminaMath original & 160.90 & 125.45 & 0.780 & 3.978 & 0.23 & 128/128\\
+T1 & CodeAlpaca & NuminaMath subset 43 & 160.90 & 124.67 & 0.775 & 3.975 & 0.84 & 128/128\\
+T1 & CodeAlpaca & NuminaMath subset 44 & 160.90 & 124.96 & 0.777 & 4.002 & 0.60 & 128/128\\
+T2 & LiveCodeBench & CodeAlpaca fit 617380f7 & 179.22 & 158.52 & 0.884 & 5.500 & 2.56 & 128/128\\
+T2 & LiveCodeBench & CodeAlpaca fit 8f3fcefc & 179.22 & 159.68 & 0.891 & 5.495 & 1.81 & 128/128\\
+T2 & LiveCodeBench & CodeAlpaca fit b315bae2 & 179.22 & 155.79 & 0.869 & 5.503 & 3.70 & 128/128\\
+T2 & CodeAlpaca & NuminaMath original & 171.26 & 124.25 & 0.726 & 3.840 & 1.90 & 128/128\\
+T2 & CodeAlpaca & NuminaMath subset 43 & 171.26 & 125.14 & 0.731 & 3.848 & 1.59 & 128/128\\
+T2 & CodeAlpaca & NuminaMath subset 44 & 171.26 & 123.50 & 0.721 & 3.859 & 2.88 & 128/128\\
+T4 & LiveCodeBench & CodeAlpaca fit 96f594b2 & 122.37 & 116.23 & 0.950 & 4.486 & 0.29 & 128/128\\
+T4 & LiveCodeBench & CodeAlpaca fit ec6687c2 & 122.37 & 116.16 & 0.949 & 4.484 & 0.38 & 128/128\\
+T4 & LiveCodeBench & CodeAlpaca fit 0e40f56c & 122.37 & 116.26 & 0.950 & 4.486 & 0.21 & 128/128\\
+T4 & CodeAlpaca & NuminaMath original & 149.91 & 76.33 & 0.509 & 2.366 & 0.06 & 128/128\\
+T4 & CodeAlpaca & NuminaMath subset 43 & 149.91 & 76.90 & 0.513 & 2.380 & 0.16 & 128/128\\
+T4 & CodeAlpaca & NuminaMath subset 44 & 149.91 & 76.90 & 0.513 & 2.385 & 0.08 & 128/128\\
+\end{longtable}\endgroup

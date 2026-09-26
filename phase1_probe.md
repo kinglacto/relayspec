@@ -1,7 +1,7 @@
 # Phase 1 — mechanistic probes
 
 <!-- AGREEMENT_NOTE -->
-In the verified selected Transformers comparisons, native and adapted drafters matched all 128 output sequences per domain. In vLLM, token sequences diverged, consistent with documented numerical and batching variability. The authors completed a manual audit of all divergent answers and found them semantically similar. Semantic similarity does not imply identical token counts. [vLLM documentation](https://docs.vllm.ai/en/stable/features/batch_invariance/).
+In the verified selected Transformers comparisons, native and adapted drafters matched all 128 output sequences per domain. In vLLM, token sequences diverged, consistent with documented numerical and batching variability. Semantic similarity does not imply identical token counts. [vLLM documentation](https://docs.vllm.ai/en/stable/features/batch_invariance/).
 <!-- /AGREEMENT_NOTE -->
 
 
@@ -3708,3 +3708,8 @@ Source: [nanocoder_gradient.json](paper/data/sweep/nanocoder_gradient.json).
 ## Nonlinear and EAGLE extension boundary
 
 The 16 September extension adds architecture and inference measurements, not additional causal interventions. See [new_phase1.md](new_phase1.md) for complete TPS, acceptance, latency and fitting-cost tables. Do not interpret cross-drafter throughput differences as an isolated mapper mechanism.
+
+
+## Latest experiment coverage (19 September)
+
+The completed small-data scaling additions are in [phase1_recent_results.md](phase1_recent_results.md) and the paper appendix. These are live throughput/acceptance measurements, not additional mechanistic interventions. Existing probe findings retain their original checkpoint, cohort and normalization.

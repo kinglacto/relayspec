@@ -1,0 +1,14 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.861cm}>{\raggedright\arraybackslash}p{1.477cm}>{\raggedright\arraybackslash}p{0.984cm}>{\raggedright\arraybackslash}p{1.230cm}>{\raggedright\arraybackslash}p{1.969cm}>{\raggedright\arraybackslash}p{2.092cm}>{\raggedright\arraybackslash}p{2.092cm}>{\raggedright\arraybackslash}p{2.215cm}@{}}
+\caption{T1 EAGLE cross-size transfer and its own native controls.}\label{tab:audit-eaglecross}\\\toprule
+Dataset & Method & Mean TPS & Pooled TPS & vs family native & Acceptance length & Total latency (s) & Latency saving vs native\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Dataset & Method & Mean TPS & Pooled TPS & vs family native & Acceptance length & Total latency (s) & Latency saving vs native\\\midrule\endhead\bottomrule\endfoot
+Math & EAGLE MSE25 & 77.99 & 76.98 & 1.0805$\times$ & 3.638 & 1179.74 & 0.97\%\\
+Math & EAGLE native & 72.18 & 72.57 & 1.0000$\times$ & 3.627 & 1191.32 & 0.00\%\\
+GSM8K & EAGLE MSE25 & 80.59 & 80.78 & 1.0663$\times$ & 3.840 & 436.21 & 5.66\%\\
+GSM8K & EAGLE native & 75.58 & 75.98 & 1.0000$\times$ & 3.713 & 462.36 & 0.00\%\\
+Code & EAGLE MSE25 & 65.53 & 68.18 & 1.0257$\times$ & 3.293 & 1072.23 & -2.08\%\\
+Code & EAGLE native & 63.88 & 66.99 & 1.0000$\times$ & 3.351 & 1050.36 & 0.00\%\\
+Chat & EAGLE MSE25 & 63.41 & 64.87 & 1.0257$\times$ & 3.136 & 1438.58 & 0.42\%\\
+Chat & EAGLE native & 61.82 & 64.45 & 1.0000$\times$ & 3.186 & 1444.63 & 0.00\%\\
+\end{longtable}\endgroup

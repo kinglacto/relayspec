@@ -1,0 +1,139 @@
+{
+  "preflight": {
+    "T2": {
+      "codealpaca": {
+        "generate": "36598",
+        "capture": "36599"
+      },
+      "chat": {
+        "generate": "36600",
+        "capture": "36601"
+      },
+      "audit": "36602"
+    },
+    "T4": {
+      "codealpaca": {
+        "generate": "36603",
+        "capture": "36604"
+      },
+      "chat": {
+        "generate": "36605",
+        "capture": "36606"
+      },
+      "audit": "36607"
+    }
+  },
+  "archive_sha256": "6d6a079ce90fc572147caae5ace4ce0692fa7db29fc447eab80350149bde7512",
+  "full_collection": {
+    "T2": {
+      "codealpaca": {
+        "generate_wave1": "36610",
+        "generate_wave2": "36611",
+        "capture": "36612"
+      },
+      "chat": {
+        "generate_wave1": "36613",
+        "generate_wave2": "36614",
+        "capture": "36615"
+      }
+    },
+    "T4": {
+      "codealpaca": {
+        "generate_wave1": "36616",
+        "generate_wave2": "36617",
+        "capture": "36618",
+        "serial_capture_cancelled": "36618",
+        "capture_cached": "36640"
+      },
+      "chat": {
+        "generate_wave1": "36619",
+        "generate_wave2": "36620",
+        "capture": "36621",
+        "serial_capture_cancelled": "36621",
+        "capture_cached": "36699",
+        "capture_cached_repair": "36718"
+      }
+    }
+  },
+  "preflight_manual_audit": {
+    "passed": true,
+    "records_machine_checked": 24,
+    "records_manually_reviewed": 12,
+    "unresolved_disagreements": 0,
+    "release_files": [
+      "pair_collection_T2_chat_643234dcdff01d3ff94ae996fcd262ce672ac15cab3ea1a510d68b7a884c5916_release.json",
+      "pair_collection_T2_codealpaca_61575f88914df6863f2431aecb719c31e443a5f35d6bba2d21631d69841c760f_release.json",
+      "pair_collection_T4_chat_ff078440e3581fcb1baa0a048f93870ec1aa1cbcb039fe00afbc43d808a24b3c_release.json",
+      "pair_collection_T4_codealpaca_4d93cce9869c70abc13914902229ca065a735440a978675261c94e4f0d4601a5_release.json"
+    ]
+  },
+  "t4_alignment_cache": {
+    "reason": "Canonical exact cross-tokenizer alignment was memoized and CPU-sharded because serial recomputation made full T4 capture impractical; cached values are bit-exact to the pinned upstream aligned_blocks output.",
+    "codealpaca": {
+      "preflight": "36626",
+      "preflight_audit": "36628",
+      "full_shards": [
+        "36629",
+        "36630",
+        "36631",
+        "36632",
+        "36633",
+        "36634",
+        "36635",
+        "36636"
+      ],
+      "full_audit": "36637",
+      "cached_capture": "36640",
+      "preflight_manual_audit": true,
+      "full_manual_audit": true,
+      "records": 16384,
+      "unresolved_disagreements": 0
+    },
+    "chat": {
+      "old_serial_capture_cancelled": "36621",
+      "status": "cached feature capture submitted",
+      "preflight": "36644",
+      "preflight_audit": "36645",
+      "preflight_manual_audit": true,
+      "full_shards": [
+        "36661",
+        "36663",
+        "36665",
+        "36667",
+        "36681",
+        "36682",
+        "36683",
+        "36684"
+      ],
+      "full_audit": "36686",
+      "records": 16384,
+      "unresolved_disagreements": 0,
+      "cancelled_duplicate_cpu_shards": [
+        "36662",
+        "36664",
+        "36666",
+        "36668",
+        "36669",
+        "36670",
+        "36671",
+        "36672",
+        "36673",
+        "36674",
+        "36675",
+        "36676"
+      ],
+      "full_manual_audit": true,
+      "cached_capture": "36699"
+    }
+  },
+  "t4_chat_repair": {
+    "eligibility_audit": "36705",
+    "quarantined_id": "b38f49d865f14c2d6fb0aa2864490b3af12f3da576c1e0e845b3c625116d0477",
+    "reason": "Greedy target response had two tokens and zero tokenizer-aligned response endpoints",
+    "replacement_id": "00078cdbd9f0be20169c7335ccc51f40ebe3d2932070f6eabb0bf8266ae9ded3",
+    "replacement_generate_preflight": "36711",
+    "status": "replacement feature capture running; filtered 16,383-record main capture queued after it",
+    "replacement_capture": "36715",
+    "filtered_main_capture": "36718"
+  }
+}

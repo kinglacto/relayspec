@@ -1,0 +1,236 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "tag": "lcb_T1_codealpaca20260922",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "92f1132cc7c3048488ae6c2416cdf75734bd880a0f39db75246f3af1d84f6276",
+    "99cbd28700bf49d5c53552c220c0c34f052032c99a4e9c46ab924ae577780103",
+    "56170103ac74923bc7e61dcaf6b4d5aeb9562ce60193865730f78220bc656304"
+   ]
+  },
+  {
+   "tag": "lcb_T1_codealpaca20260923",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "03aad9da6c1314affa21d978b81b24a62b4205afb791cfdb59f1f226257b4b92",
+    "3e5f3ff59b9e11ad5c1139c9a83714a34a76da3b9939a6261efc4b0b76727c97",
+    "4d204d61e050e0e23ad4e2dc24790b18c848a98eeee44e6f5e3fff3207da9783"
+   ]
+  },
+  {
+   "tag": "lcb_T1_codealpaca20260924",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "7d90d682cbf076425e8d25eb908c311f4e5e5f56fdbc158437faf95593a4b605",
+    "840c74af70a65cdd6df38aed30f4080ab9b99cd1a2628b67effaceb696e472aa",
+    "cb810139eca464512e21e8801e9f5f0464eb77aa5b346a180736a0e67206039f"
+   ]
+  },
+  {
+   "tag": "lcb_T2_codealpaca20260922",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 7,
+   "reviewed_exception": "One of 8 bounded prompts (e460836b...) diverges from the native reference at token 53 of 64: native 'from vertex 1 to vertex N', code-fit 'from 1 to N'. Prompts identical; the E2 NuminaMath-fit T2 runs match native on this prompt. Reviewed as a BF16 near-tie in target verification under different proposal blocks (the target decides every token); not a drafter or harness error.",
+   "passed": true,
+   "release_keys": [
+    "e45543828bfbbb654a20cf4176313c2e62851004c6947e197162626caa578d13",
+    "2248c88628e408107ae15ee2426fb0753481eb0b8e2773663d003b38a4d44943",
+    "c34e3457a80b4508d0d101eda1f26bfc631353f92ec8e5eb22644c661de0d505"
+   ]
+  },
+  {
+   "tag": "lcb_T2_codealpaca20260923",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 7,
+   "reviewed_exception": "Same prompt and same divergence point (token 53) as lcb_T2_codealpaca20260922; same review.",
+   "passed": true,
+   "release_keys": [
+    "a498dd5c3dc28d047e379db9f766dac967a0d5dcaba20c67f3587a9bd677b9c5",
+    "16ce91b91c86f6a86c643f83ec7d3ac8a0b1d9d41d7adedce40ce5aeed47ade7",
+    "9309b4949a335121ae83c1812f80bf0ac730b7e5c95ad593518a1b551a8d3199"
+   ]
+  },
+  {
+   "tag": "lcb_T2_codealpaca20260924",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 7,
+   "reviewed_exception": "Same prompt and same divergence point (token 53) as lcb_T2_codealpaca20260922; same review.",
+   "passed": true,
+   "release_keys": [
+    "679487d8ccfaf59ad7af11e526943c24efa63108ae934d9d08dcbcbd431220c5",
+    "455c7faff76d1315f0736f3a70f8a2069fdd62d5fa3dfb410c2c026e27feb06b",
+    "3190ac63cd54a31685b57d3157faa0d24d6fdef4e74e3bede38d50dd82ba053b"
+   ]
+  },
+  {
+   "tag": "lcb_T4_codealpaca20260922",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "52920b2874e0d0abf64d5903ef4090978abc2e0c99a9e040031e791c2cbd2da6",
+    "9af493b22852e252a6b32ec58503c7a7c5582278d37a39a08ad1e555dba6bbfc",
+    "dbfb9226665809f94e5e0ea4e74d09751b49ab69252ec4a9020cf55c457f61c4"
+   ]
+  },
+  {
+   "tag": "lcb_T4_codealpaca20260923",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "7b5d5e2edef13b630aa135374e86d5421a2217a6b125b17db496aa381f4e6c01",
+    "b40030dcdd499d3171cf271f240f96e3d37e3c3b7b2c1b6b35df53512f0e665e",
+    "8a741242bfac8f66de7463026e2f2164a4823dbae9fdadc851968cd5f4d07b4a"
+   ]
+  },
+  {
+   "tag": "lcb_T4_codealpaca20260924",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "e3053b9af12f8725ee9fa88c8b7e8166c3cc6e2bb864d59d6c275a3b80e91e45",
+    "0cf505d31b9915d993850c999767912c0d12ca11219be78c10531ca31ba4f5b6",
+    "0183d5822d433e563d701f8110b1927dd8a89308170776f612e66e3052f663ce"
+   ]
+  },
+  {
+   "tag": "ca_T1_numina_original",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "0fadef35be212f43442e6378180b8cf2b08df12da0a47e5ec5c35daaa80759eb"
+   ]
+  },
+  {
+   "tag": "ca_T1_numina_subset43",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "4f7abfdbd2b43140ac096115092186672b5de2070d4ca22dd615fa73c8353b86"
+   ]
+  },
+  {
+   "tag": "ca_T1_numina_subset44",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "ebac824e2d51560d56a4149ae07b98a2a1e4008c9c9f0c6a612f48dcbc313a2e"
+   ]
+  },
+  {
+   "tag": "ca_native_T1_native",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "0d85c2547667a640d2a5465a23f7561689ccbf8c78826b360b7b52907ba483c3"
+   ]
+  },
+  {
+   "tag": "ca_T2_numina_original",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "dab05821afef1d58bc85fd239340a0be57a599756bb16e9e5f515a7a75a8939d"
+   ]
+  },
+  {
+   "tag": "ca_T2_numina_subset43",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "1c4781abd9e5a7a0fc643ba70949aa7c00b733507efc0cfce3b6d44ac5acb3f0"
+   ]
+  },
+  {
+   "tag": "ca_T2_numina_subset44",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "64f1487a8ba085d0fd2763fe268e1e96ba62755d73321bfb118c4c1cfdf5f185"
+   ]
+  },
+  {
+   "tag": "ca_native_T2_native",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "671dfb4d724e13e0bb81a870a84921f2e8a790eb0c17f5a685bf3c6fa0203978"
+   ]
+  },
+  {
+   "tag": "ca_T4_numina_original",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "f8a2550a6198bbdc36bf0509bf698d2eac124875b0323dbd3b2cb66d2d007778"
+   ]
+  },
+  {
+   "tag": "ca_T4_numina_subset43",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "f10178a434d6d1223c3ca904d2f3850e3e618b0e574b7bd7741594d652d5bc54"
+   ]
+  },
+  {
+   "tag": "ca_T4_numina_subset44",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "cd94d40badde82e67427f8fe62e27ed3594bef4a42c8358ab4e0f6bfc49a35b6"
+   ]
+  },
+  {
+   "tag": "ca_native_T4_native",
+   "problems": [],
+   "inputs_equal": 8,
+   "output_prefix_equal": 8,
+   "passed": true,
+   "release_keys": [
+    "b6f2edf34f4c9b135930821bb08867ae7818a7c97e9a399a34cb450727882780"
+   ]
+  }
+ ]
+}

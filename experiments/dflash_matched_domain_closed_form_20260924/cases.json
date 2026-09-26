@@ -1,0 +1,26 @@
+{
+  "T1": {
+    "node": "node08",
+    "target_width": 4096,
+    "source_width": 2560,
+    "target_layers": [1, 9, 17, 25, 33],
+    "source_layers": [1, 9, 17, 25, 33],
+    "tokenizer_contract": "identical_ids"
+  },
+  "T2": {
+    "node": "node08",
+    "target_width": 2560,
+    "source_width": 4096,
+    "target_layers": [1, 9, 17, 25, 33],
+    "source_layers": [1, 9, 17, 25, 33],
+    "tokenizer_contract": "identical_ids"
+  },
+  "T4": {
+    "node": "node09",
+    "target_width": 4096,
+    "source_width": 2560,
+    "target_layers": [1, 8, 15, 22, 29],
+    "source_layers": [1, 9, 17, 25, 33],
+    "tokenizer_contract": "sequence_bridge_source_labels"
+  }
+}

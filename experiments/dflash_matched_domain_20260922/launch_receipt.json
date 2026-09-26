@@ -1,0 +1,68 @@
+{
+  "launched": true,
+  "node": "node08",
+  "max_concurrent_gpus": 2,
+  "full_jobs": {
+    "codealpaca": {
+      "generation_waves": [
+        "36225",
+        "36231"
+      ],
+      "capture": "36233",
+      "dependencies": [
+        "afterany:36225",
+        "afterok:36231"
+      ]
+    },
+    "chat": {
+      "generation_waves": [
+        "36226",
+        "36232"
+      ],
+      "capture": "36234",
+      "dependencies": [
+        "afterany:36226",
+        "afterok:36232"
+      ]
+    }
+  },
+  "preflight_jobs": {
+    "codealpaca": {
+      "generate": "36218",
+      "capture": "36220"
+    },
+    "chat": {
+      "generate": "36219",
+      "capture": "36221"
+    }
+  },
+  "preflight_audit": "validation/preflight_audit.json",
+  "contract_keys": {
+    "codealpaca": "ea3d84edd8751b79185ba241d4aa2b3558f0b3b594e1f8ccfc0756136e635557",
+    "chat": "ba89d45b88f8e0a89079c4b232a6d9c5c003a5e2890d01416267fd08cb626c5f"
+  },
+  "full_contract": {
+    "examples_per_domain": 16384,
+    "target_rollout_backend": "vLLM BF16 greedy",
+    "response_cap": 4096,
+    "feature_backend": "Transformers BF16 SDPA",
+    "sampling": "25% prompt+response",
+    "next_gate": "fit preflight after both captures complete"
+  },
+  "fit_preflight_jobs": {
+    "codealpaca": {
+      "job": "36235",
+      "dependency": "afterok:36233:36234"
+    },
+    "chat": {
+      "job": "36236",
+      "dependency": "afterok:36235"
+    }
+  },
+  "superseded_pending_jobs": [
+    "36227",
+    "36228",
+    "36229",
+    "36230"
+  ]
+}

@@ -1,0 +1,33 @@
+We analyze how the maps change the context supplied to the frozen drafter. Full probe results are in Appendix~\ref{app:analysis-probes}.
+
+\textbf{Direction rather than scale.}\label{sec:analysis-lora}
+Let $z_0=\sum_i F_i h_i$ be the unadapted fused context and $\delta=\sum_i F_i(W_i-I)h_i$ its learned correction. Retaining only its component parallel to $z_0$ (a scale change) behaves like the unadapted interface, while retaining only its perpendicular component (a direction change) keeps nearly all the acceptance improvement (Table~\ref{tab:direction-main}). RMSNorm suppresses common rescaling: doubling the whole context leaves acceptance length unchanged.
+
+\begin{table}[h]\centering\small\vspace{-3pt}
+\caption{Context interventions and reconstruction diagnostics. Left: acceptance length on 128 prompts per LoRA task. Right: Qwen3 cross-size normalized context error and feature cosine on 4,096 response positions from 64 training trajectories; cosine spans five streams. Best is bold and second best underlined.}
+\vspace{-2pt}
+\label{tab:direction-main}\label{tab:reconstruction-main}
+\begin{minipage}{.53\linewidth}\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Context&GSM8K $\tau$&NanoCoder $\tau$\\\midrule
+Unadapted $z_0$&4.472&5.111\\
+Full RelaySpec&\textbf{5.992}&\textbf{5.549}\\
+Parallel correction&4.466&5.114\\
+Perpendicular&\underline{5.924}&\underline{5.527}\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}{.44\linewidth}\centering
+\begin{tabular}{@{}lrr@{}}\toprule
+Objective&Error $\downarrow$&Cosine $\uparrow$\\\midrule
+MSE&\textbf{0.136}&\textbf{0.944--0.985}\\
+AUF&0.940&0.121--0.267\\
+Decay CE&\underline{0.900}&\underline{0.127--0.279}\\\bottomrule
+\end{tabular}
+\end{minipage}
+\vspace{-4pt}
+\end{table}
+
+The correction's cosine with the actual LoRA change is similar to a shuffled change ($-0.0429$ vs.\ $-0.0413$ on GSM8K, $0.1248$ vs.\ $0.1052$ on NanoCoder), so the maps do not simply undo LoRA token by token. Moderate-rank correction approximations retain much of the benefit (a rank-1 truncation alone recovers 36.9--38.8\% of it), suggesting a structured, low-rank-approximable change (Appendix~\ref{app:additional-probes}).
+
+\textbf{Why reconstruction helps across model sizes.}
+MSE yields lower context error and higher feature cosine than the token recipes (Table~\ref{tab:reconstruction-main}) and improves held-out frozen-drafter prediction on MATH, Code, and Chat (GSM8K is mixed), so reconstruction gives a more usable interface, not just a better training score. Retraining MSE, AUF, and decaying CE from a rectangular-identity initialization instead of Xavier changes the throughput of all three recipes ($-5\%$ to $+25\%$ relative to their Xavier-initialized fits), but MSE keeps the highest acceptance length on three of four workloads under both initializations. Because the AUF and decaying-CE retries also changed learning rate alongside initialization, this control shows MSE is the more robust objective across two initialization schemes; it does not by itself isolate initialization as the cause of AUF and decaying CE's own change (Appendix~\ref{app:identity-init}).

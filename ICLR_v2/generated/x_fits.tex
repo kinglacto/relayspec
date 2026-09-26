@@ -1,0 +1,22 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{6.222cm}>{\raggedright\arraybackslash}p{2.419cm}>{\raggedright\arraybackslash}p{2.419cm}>{\raggedright\arraybackslash}p{2.419cm}@{}}
+\caption{Fitting time of the fresh-subset main-table fits on two L40S GPUs (placement variants: Table~\ref{tab:x-placement}). Excludes rollout generation, feature capture and evaluation.}\label{tab:x-fits}\\\toprule
+Fit & Updates & Minutes & GPU-h\\\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{Continued}}\\\toprule Fit & Updates & Minutes & GPU-h\\\midrule\endhead\bottomrule\endfoot
+Qwen3-4B + KiCad LoRA, subset 43 & 512 & 7.97 & 0.2655\\
+Qwen3-4B + KiCad LoRA, subset 44 & 512 & 8.10 & 0.2700\\
+Qwen3-4B + GSM8K LoRA, subset 43 & 512 & 3.01 & 0.1002\\
+Qwen3-4B + GSM8K LoRA, subset 44 & 512 & 2.98 & 0.0993\\
+Qwen3-4B + NanoCoder LoRA, subset 43 & 512 & 3.01 & 0.1003\\
+Qwen3-4B + NanoCoder LoRA, subset 44 & 512 & 3.02 & 0.1006\\
+Qwen3-8B + CodeAlpaca LoRA, subset 43 & 512 & 4.35 & 0.1450\\
+Qwen3-8B + CodeAlpaca LoRA, subset 44 & 512 & 4.34 & 0.1446\\
+Qwen3-8B + GSM8K LoRA, subset 43 & 512 & 4.42 & 0.1473\\
+Qwen3-8B + GSM8K LoRA, subset 44 & 512 & 4.38 & 0.1460\\
+T1 cross-transfer, subset 43 & 6144 & 16.58 & 0.5528\\
+T1 cross-transfer, subset 44 & 6144 & 16.17 & 0.5390\\
+T2 cross-transfer, subset 43 & 6144 & 18.80 & 0.6267\\
+T2 cross-transfer, subset 44 & 6144 & 18.67 & 0.6222\\
+T4 cross-transfer, subset 43 & 6144 & 18.88 & 0.6295\\
+T4 cross-transfer, subset 44 & 6144 & 18.71 & 0.6238\\
+\end{longtable}\endgroup

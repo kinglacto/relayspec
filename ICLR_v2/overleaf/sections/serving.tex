@@ -1,0 +1,72 @@
+\section{Concurrent serving and multiple target LoRAs}\label{app:serving}
+The studies below use different interface parameterizations and client counts and should not be combined as repeats of one configuration. Aggregate throughput divides returned tokens by workload wall time, including drain; mean request throughput averages each request's returned tokens divided by its client-side latency.
+
+\subsection{Dense-map shared serving}
+One BF16 Qwen3-4B target backbone and one frozen DFlash transformer serve GSM8K, KiCad, and NanoCoder target LoRAs, selected per request by matching dense five-map bank. Each point contains 384 requests, 128 per target, with response caps of 2,048 (GSM8K/NanoCoder) or 8,192 (KiCad) tokens.
+
+\begin{table}[ht]
+\centering
+\caption{Complete dense-map shared-serving measurements. AR denotes autoregressive decoding. Both aggregate and mean per-request throughput are in tokens/s.}
+\label{tab:serving-dense}
+\footnotesize
+\begin{tabular}{rrrrrrr}\toprule
+&\multicolumn{3}{c}{Aggregate throughput}&\multicolumn{3}{c}{Mean per-request throughput}\\
+Clients&AR&Unadapted&RelaySpec&AR&Unadapted&RelaySpec\\\midrule
+1&63.93&291.61&\textbf{516.24}&64.39&270.21&\textbf{390.71}\\
+4&226.28&889.11&\textbf{1572.09}&55.44&192.75&\textbf{283.22}\\
+8&390.70&1534.73&\textbf{2689.53}&49.44&171.82&\textbf{246.99}\\
+16&595.46&2097.75&\textbf{3693.09}&40.91&124.67&\textbf{175.93}\\
+32&827.73&2439.74&\textbf{4323.96}&31.01&75.22&\textbf{108.14}\\\bottomrule
+\end{tabular}
+\end{table}
+At 16 clients, pooled acceptance length is 5.832 without adaptation and 10.496 with the maps. These results demonstrate the custom shared-serving implementation, not an unmodified upstream vLLM feature or a measured storage bound for arbitrarily many adapters.
+
+\subsection{Separate map banks and a learned request router}
+This separate experiment uses the same three target LoRAs with fusion-rank-56 residual interface banks, not the full five-map parameterization. Rank-56 banks use random-$A$/zero-$B$ initialization, scaling $\alpha=56$, and rank padding to 64 in the serving implementation. Each bank is trained on 4,096 unique examples from its domain, a 4,096-response-token cap, eight anchors per response, and up to 15 proposal labels per anchor. There are 2,000 optimizer updates at global batch eight, or 16,000 training examples per domain. AdamW uses learning rate $10^{-4}$, 100 warmup steps, then cosine decay. The fits take 3.83, 10.51, and 4.54 minutes on two L40S GPUs for GSM8K, KiCad, and NanoCoder. The target and draft transformer remain frozen.
+
+In the explicit-ID condition, the requested target determines the bank. The learned condition instead uses a prompt-only TF--IDF logistic-regression classifier trained on 4,096 user prompts per domain, reaching 99.74\% held-out source-domain accuracy; the target/bank pair is then fixed for the response.
+
+Each repeat runs 12 closed-loop streaming clients on one L40S engine and 384 requests, 128 per domain, with condition order reversed between repeats.
+
+\begin{table}[ht]
+\centering
+\caption{Complete separate-bank and pooled-bank serving results. Aggregate throughput is in tokens/s. The displayed speedup is separate banks / unadapted drafter. Autoregressive and separate-bank controls in the pooled comparison are inherited from the matched runs, not newly rerun controls.}
+\label{tab:multilora-all}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}\toprule
+Selection&Repeat&AR&Unadapted&Three banks&One pooled&Speedup&\shortstack{Three-bank\\$\tau$}\\\midrule
+Explicit ID&0&195.39&1273.98&\textbf{1678.61}&1671.89&\textbf{1.3176$\times$}&7.6782\\
+Explicit ID&1&194.40&1273.32&\textbf{1691.96}&1673.98&\textbf{1.3288$\times$}&7.6782\\
+Learned router&0&195.45&1280.52&\textbf{1691.87}&1682.03&\textbf{1.3212$\times$}&7.6798\\
+Learned router&1&195.59&1285.61&\textbf{1702.59}&1695.52&\textbf{1.3243$\times$}&7.6798\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{One pooled interface across the target LoRAs}
+The pooled fusion-rank-56 bank uses the union of the same three training sets. Domain-homogeneous batches alternate round robin, with 2,000 updates per domain: 6,000 updates and 48,000 training examples in total. Its fit takes 27.12 minutes on two L40S GPUs, versus 18.88 minutes summed over the three separate fits. Pooled acceptance length is 7.6170 with explicit IDs and 7.6188 with the router; unadapted acceptance length is 5.8553 and 5.8560, respectively. The pooled bank reaches 98.9--99.6\% of separate-bank aggregate throughput across the four comparisons. This supports a compact shared-interface option for this mixture; the pooled fit does not reduce measured training cost. Appendix~\ref{app:additional-probes} separately tests an individually trained bank applied to \emph{another} target's prompts without joint pooled training; that cross-target transfer is roughly neutral relative to the unadapted drafter ($-2\%$ to $+1\%$), losing the own-bank benefit, a milder and distinct result from a bank pooled-trained on all three targets together.
+
+\subsection{Cross-model serving}
+The runtime uses vLLM 0.28.0~\citep{kwon2023vllm}, BF16, FlashAttention-2~\citep{dao2023flashattention2}, greedy decoding, and one L40S per engine, with 15 draft proposals per block. Table~\ref{tab:cross-serving} uses 128 prompts per workload, a 2,048-token response cap, and 16 concurrent clients, comparing the native and transferred drafter. The original and transferred draft transformers differ in width and size, so these are system comparisons rather than isolated tests of the map computation.
+\begin{table}[ht]
+\centering
+\caption{Cross-transfer serving at 16 concurrent clients. Aggregate throughput is in tokens/s; the final column is RelaySpec/native. The higher throughput in each pair is bold.}
+\label{tab:cross-serving}
+\footnotesize
+\begin{tabular}{llrrr}\toprule
+New target $\leftarrow$ original target&Workload&Native&RelaySpec&Ratio\\\midrule
+Qwen3-8B $\leftarrow$ Qwen3-4B&MATH&2524.31&\textbf{2716.26}&\textbf{1.076$\times$}\\
+&GSM8K&2207.43&\textbf{2262.03}&\textbf{1.025$\times$}\\
+&Code&\textbf{1748.19}&1548.47&0.886$\times$\\
+&Chat&\textbf{1091.14}&1065.93&0.977$\times$\\\midrule
+Qwen3-4B $\leftarrow$ Qwen3-8B&MATH&\textbf{4482.42}&3710.76&0.828$\times$\\
+&GSM8K&\textbf{3160.99}&3078.87&0.974$\times$\\
+&Code&\textbf{2840.15}&2002.79&0.705$\times$\\
+&Chat&\textbf{1888.69}&1431.21&0.758$\times$\\\midrule
+Llama3.1-8B $\leftarrow$ Qwen3-4B&MATH&\textbf{1894.99}&1046.94&0.553$\times$\\
+&GSM8K&\textbf{1354.50}&853.13&0.630$\times$\\
+&Code&\textbf{1296.83}&636.97&0.491$\times$\\
+&Chat&\textbf{1440.04}&524.40&0.364$\times$\\\bottomrule
+\end{tabular}
+\end{table}
+The T1 concurrency sweep additionally measures 1, 8, and 32 clients. RelaySpec has higher aggregate throughput on MATH/GSM8K and lower throughput on Code/Chat at every measured client count.

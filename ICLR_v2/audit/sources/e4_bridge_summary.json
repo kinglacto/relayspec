@@ -1,0 +1,526 @@
+{
+ "cells": {
+  "subset42_math": {
+   "fit": "T4_subset42_fivew",
+   "workload": "math",
+   "request_tps": 122.09973822932295,
+   "output_tokens": 83495,
+   "request_seconds": 644.0441826763563,
+   "tokenizer_seconds": 21.035936017986387,
+   "tokenizer_fraction": 0.03266225607468505,
+   "tokenizer_fraction_request_mean": 0.02341219414716931,
+   "tokenizer_ms_per_output_token": 0.25194246383599483,
+   "tokenizer_ms_per_request": 164.34325014051865,
+   "ideal_speedup_without_tokenizer": 1.0337651004313617,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.3778456300497055,
+     "calls": 17990,
+     "share": 0.0179619119266495
+    },
+    "source_tokenizer.encode": {
+     "seconds": 15.97739112470299,
+     "calls": 17990,
+     "share": 0.759528414188074
+    },
+    "target_tokenizer.decode": {
+     "seconds": 3.195219639223069,
+     "calls": 17990,
+     "share": 0.15189339026754292
+    },
+    "target_tokenizer.encode": {
+     "seconds": 1.4854796240106225,
+     "calls": 17990,
+     "share": 0.07061628361773352
+    }
+   },
+   "uninstrumented_request_tps": 121.93588399671833,
+   "uninstrumented_passes": 1,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 652.3046875,
+   "instrumentation_tps_ratio": 1.001343773688548
+  },
+  "subset42_gsm": {
+   "fit": "T4_subset42_fivew",
+   "workload": "gsm",
+   "request_tps": 90.75026216592855,
+   "output_tokens": 27595,
+   "request_seconds": 292.91879774443805,
+   "tokenizer_seconds": 5.8765563340857625,
+   "tokenizer_fraction": 0.020062066276855552,
+   "tokenizer_fraction_request_mean": 0.017471232702341317,
+   "tokenizer_ms_per_output_token": 0.2129572869753855,
+   "tokenizer_ms_per_request": 45.91059636004502,
+   "ideal_speedup_without_tokenizer": 1.0204727928029405,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.19031746732071042,
+     "calls": 8515,
+     "share": 0.032385883245398824
+    },
+    "source_tokenizer.encode": {
+     "seconds": 4.153085976373404,
+     "calls": 8515,
+     "share": 0.7067210352914136
+    },
+    "target_tokenizer.decode": {
+     "seconds": 0.8167557935230434,
+     "calls": 8515,
+     "share": 0.1389854443810261
+    },
+    "target_tokenizer.encode": {
+     "seconds": 0.7163970968686044,
+     "calls": 8515,
+     "share": 0.12190763708216149
+    }
+   },
+   "uninstrumented_request_tps": 90.84304558973714,
+   "uninstrumented_passes": 1,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 215.5859375,
+   "instrumentation_tps_ratio": 0.998978640321818
+  },
+  "subset42_code": {
+   "fit": "T4_subset42_fivew",
+   "workload": "code",
+   "request_tps": 79.91627156164154,
+   "output_tokens": 51143,
+   "request_seconds": 614.4676355510019,
+   "tokenizer_seconds": 24.864178449381143,
+   "tokenizer_fraction": 0.04046458594533637,
+   "tokenizer_fraction_request_mean": 0.03565492043519976,
+   "tokenizer_ms_per_output_token": 0.48616972898306987,
+   "tokenizer_ms_per_request": 194.25139413579018,
+   "ideal_speedup_without_tokenizer": 1.0421710187582833,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.35996484803035855,
+     "calls": 16706,
+     "share": 0.014477246805607523
+    },
+    "source_tokenizer.encode": {
+     "seconds": 19.249445944093168,
+     "calls": 16706,
+     "share": 0.7741838719216672
+    },
+    "target_tokenizer.decode": {
+     "seconds": 3.782361520919949,
+     "calls": 16706,
+     "share": 0.15212091276694042
+    },
+    "target_tokenizer.encode": {
+     "seconds": 1.4724061363376677,
+     "calls": 16706,
+     "share": 0.05921796850578488
+    }
+   },
+   "uninstrumented_request_tps": 80.59535733378637,
+   "uninstrumented_passes": 1,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 399.5546875,
+   "instrumentation_tps_ratio": 0.9915741328705524
+  },
+  "subset42_chat": {
+   "fit": "T4_subset42_fivew",
+   "workload": "chat",
+   "request_tps": 60.49506777980781,
+   "output_tokens": 64891,
+   "request_seconds": 1103.367351683788,
+   "tokenizer_seconds": 35.40915259858593,
+   "tokenizer_fraction": 0.03209189808321769,
+   "tokenizer_fraction_request_mean": 0.027444306625454194,
+   "tokenizer_ms_per_output_token": 0.5456712425233997,
+   "tokenizer_ms_per_request": 276.6340046764526,
+   "ideal_speedup_without_tokenizer": 1.0331559349690997,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.6769705172628164,
+     "calls": 31377,
+     "share": 0.01911851788539699
+    },
+    "source_tokenizer.encode": {
+     "seconds": 26.872703433968127,
+     "calls": 31377,
+     "share": 0.7589196990566018
+    },
+    "target_tokenizer.decode": {
+     "seconds": 5.127592321485281,
+     "calls": 31377,
+     "share": 0.14480980043815145
+    },
+    "target_tokenizer.encode": {
+     "seconds": 2.7318863258697093,
+     "calls": 31377,
+     "share": 0.07715198261984973
+    }
+   },
+   "uninstrumented_request_tps": 60.5162209889227,
+   "uninstrumented_passes": 1,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 506.9609375,
+   "instrumentation_tps_ratio": 0.9996504538986538
+  },
+  "subset43_math": {
+   "fit": "T4_subset43_fivew",
+   "workload": "math",
+   "request_tps": 121.49552439490624,
+   "output_tokens": 83495,
+   "request_seconds": 647.7584925917909,
+   "tokenizer_seconds": 21.147347697988153,
+   "tokenizer_fraction": 0.03264696324300443,
+   "tokenizer_fraction_request_mean": 0.023353887809926095,
+   "tokenizer_ms_per_output_token": 0.2532768153540709,
+   "tokenizer_ms_per_request": 165.21365389053244,
+   "ideal_speedup_without_tokenizer": 1.033748757694969,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.3779592332430184,
+     "calls": 18013,
+     "share": 0.01787265422788577
+    },
+    "source_tokenizer.encode": {
+     "seconds": 16.058071092236787,
+     "calls": 18013,
+     "share": 0.7593420849539665
+    },
+    "target_tokenizer.decode": {
+     "seconds": 3.22931995568797,
+     "calls": 18013,
+     "share": 0.15270567268325524
+    },
+    "target_tokenizer.encode": {
+     "seconds": 1.4819974168203771,
+     "calls": 18013,
+     "share": 0.07007958813489251
+    }
+   },
+   "uninstrumented_request_tps": 122.34993089882246,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 652.3046875,
+   "instrumentation_tps_ratio": 0.9930166981081274
+  },
+  "subset43_gsm": {
+   "fit": "T4_subset43_fivew",
+   "workload": "gsm",
+   "request_tps": 90.28613868016251,
+   "output_tokens": 27595,
+   "request_seconds": 295.27935509057716,
+   "tokenizer_seconds": 5.932019527535886,
+   "tokenizer_fraction": 0.020089516673850207,
+   "tokenizer_fraction_request_mean": 0.01746373330501692,
+   "tokenizer_ms_per_output_token": 0.21496718708229337,
+   "tokenizer_ms_per_request": 46.343902558874106,
+   "ideal_speedup_without_tokenizer": 1.020501379478725,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.1916838688775897,
+     "calls": 8549,
+     "share": 0.03231342513081943
+    },
+    "source_tokenizer.encode": {
+     "seconds": 4.182304938323796,
+     "calls": 8549,
+     "share": 0.7050389701028332
+    },
+    "target_tokenizer.decode": {
+     "seconds": 0.8273541149683297,
+     "calls": 8549,
+     "share": 0.1394725878982408
+    },
+    "target_tokenizer.encode": {
+     "seconds": 0.7306766053661704,
+     "calls": 8549,
+     "share": 0.1231750168681066
+    }
+   },
+   "uninstrumented_request_tps": 89.96656940504907,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 215.5859375,
+   "instrumentation_tps_ratio": 1.0035520891507452
+  },
+  "subset43_code": {
+   "fit": "T4_subset43_fivew",
+   "workload": "code",
+   "request_tps": 79.89463303468614,
+   "output_tokens": 51143,
+   "request_seconds": 615.402659389656,
+   "tokenizer_seconds": 25.109400684013963,
+   "tokenizer_fraction": 0.04080157974766791,
+   "tokenizer_fraction_request_mean": 0.03593798249141905,
+   "tokenizer_ms_per_output_token": 0.4909645637528882,
+   "tokenizer_ms_per_request": 196.16719284385908,
+   "ideal_speedup_without_tokenizer": 1.0425371632043916,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.3534534154459834,
+     "calls": 16784,
+     "share": 0.01407653730544877
+    },
+    "source_tokenizer.encode": {
+     "seconds": 19.460866042412817,
+     "calls": 16784,
+     "share": 0.7750430321820737
+    },
+    "target_tokenizer.decode": {
+     "seconds": 3.839833675418049,
+     "calls": 16784,
+     "share": 0.15292414676638222
+    },
+    "target_tokenizer.encode": {
+     "seconds": 1.4552475507371128,
+     "calls": 16784,
+     "share": 0.05795628374609531
+    }
+   },
+   "uninstrumented_request_tps": 79.33964907341216,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 399.5546875,
+   "instrumentation_tps_ratio": 1.006995039274253
+  },
+  "subset43_chat": {
+   "fit": "T4_subset43_fivew",
+   "workload": "chat",
+   "request_tps": 60.283584813453565,
+   "output_tokens": 64891,
+   "request_seconds": 1107.8464434002526,
+   "tokenizer_seconds": 35.52926304098219,
+   "tokenizer_fraction": 0.03207056650552956,
+   "tokenizer_fraction_request_mean": 0.027436006906505925,
+   "tokenizer_ms_per_output_token": 0.5475221993956355,
+   "tokenizer_ms_per_request": 277.57236750767333,
+   "ideal_speedup_without_tokenizer": 1.0331331659062652,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.665527664590627,
+     "calls": 31418,
+     "share": 0.018731817314165962
+    },
+    "source_tokenizer.encode": {
+     "seconds": 27.089983203448355,
+     "calls": 31418,
+     "share": 0.76246960631299
+    },
+    "target_tokenizer.decode": {
+     "seconds": 5.101072016637772,
+     "calls": 31418,
+     "share": 0.14357382000166463
+    },
+    "target_tokenizer.encode": {
+     "seconds": 2.6726801563054323,
+     "calls": 31418,
+     "share": 0.07522475637117937
+    }
+   },
+   "uninstrumented_request_tps": 59.78328052176458,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 506.9609375,
+   "instrumentation_tps_ratio": 1.008368632288535
+  },
+  "subset44_math": {
+   "fit": "T4_subset44_fivew",
+   "workload": "math",
+   "request_tps": 120.88802305311448,
+   "output_tokens": 83495,
+   "request_seconds": 648.6238951086998,
+   "tokenizer_seconds": 22.383566866163164,
+   "tokenizer_fraction": 0.0345093158530831,
+   "tokenizer_fraction_request_mean": 0.025433165941412463,
+   "tokenizer_ms_per_output_token": 0.2680827219134459,
+   "tokenizer_ms_per_request": 174.87161614189972,
+   "ideal_speedup_without_tokenizer": 1.0357427745494765,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.4113046480342746,
+     "calls": 17973,
+     "share": 0.018375295166028094
+    },
+    "source_tokenizer.encode": {
+     "seconds": 16.81679992750287,
+     "calls": 17973,
+     "share": 0.7513011678636672
+    },
+    "target_tokenizer.decode": {
+     "seconds": 3.5847451929003,
+     "calls": 17973,
+     "share": 0.1601507576667459
+    },
+    "target_tokenizer.encode": {
+     "seconds": 1.5707170977257192,
+     "calls": 17973,
+     "share": 0.07017277930355881
+    }
+   },
+   "uninstrumented_request_tps": 122.03975611555985,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 652.3046875,
+   "instrumentation_tps_ratio": 0.9905626404124014
+  },
+  "subset44_gsm": {
+   "fit": "T4_subset44_fivew",
+   "workload": "gsm",
+   "request_tps": 90.29238004816746,
+   "output_tokens": 27595,
+   "request_seconds": 294.9653145512566,
+   "tokenizer_seconds": 5.837486455217004,
+   "tokenizer_fraction": 0.019790416592194316,
+   "tokenizer_fraction_request_mean": 0.01716347989856104,
+   "tokenizer_ms_per_output_token": 0.21154145516278325,
+   "tokenizer_ms_per_request": 45.60536293138284,
+   "ideal_speedup_without_tokenizer": 1.0201899848024243,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.18112008785828948,
+     "calls": 8540,
+     "share": 0.03102706777099605
+    },
+    "source_tokenizer.encode": {
+     "seconds": 4.158210450783372,
+     "calls": 8540,
+     "share": 0.712328924903483
+    },
+    "target_tokenizer.decode": {
+     "seconds": 0.798921000212431,
+     "calls": 8540,
+     "share": 0.13686044607408546
+    },
+    "target_tokenizer.encode": {
+     "seconds": 0.6992349163629115,
+     "calls": 8540,
+     "share": 0.11978356125143556
+    }
+   },
+   "uninstrumented_request_tps": 90.01674314834956,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 215.5859375,
+   "instrumentation_tps_ratio": 1.0030620625694449
+  },
+  "subset44_code": {
+   "fit": "T4_subset44_fivew",
+   "workload": "code",
+   "request_tps": 79.90580123804827,
+   "output_tokens": 51143,
+   "request_seconds": 615.1087142364122,
+   "tokenizer_seconds": 24.85577670764178,
+   "tokenizer_fraction": 0.04040875398505354,
+   "tokenizer_fraction_request_mean": 0.03556043240312521,
+   "tokenizer_ms_per_output_token": 0.4860054495755388,
+   "tokenizer_ms_per_request": 194.1857555284514,
+   "ideal_speedup_without_tokenizer": 1.0421103820536772,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.3607366420328617,
+     "calls": 16681,
+     "share": 0.0145131912905363
+    },
+    "source_tokenizer.encode": {
+     "seconds": 19.312706016935408,
+     "calls": 16681,
+     "share": 0.7769906466450439
+    },
+    "target_tokenizer.decode": {
+     "seconds": 3.716710200998932,
+     "calls": 16681,
+     "share": 0.1495310424098012
+    },
+    "target_tokenizer.encode": {
+     "seconds": 1.4656238476745784,
+     "calls": 16681,
+     "share": 0.05896511965461856
+    }
+   },
+   "uninstrumented_request_tps": 79.7514744627123,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 399.5546875,
+   "instrumentation_tps_ratio": 1.001935096201991
+  },
+  "subset44_chat": {
+   "fit": "T4_subset44_fivew",
+   "workload": "chat",
+   "request_tps": 60.07442616898246,
+   "output_tokens": 64891,
+   "request_seconds": 1108.0377690475434,
+   "tokenizer_seconds": 34.88673898158595,
+   "tokenizer_fraction": 0.031485153264743125,
+   "tokenizer_fraction_request_mean": 0.027033309436090162,
+   "tokenizer_ms_per_output_token": 0.5376206096621403,
+   "tokenizer_ms_per_request": 272.55264829364023,
+   "ideal_speedup_without_tokenizer": 1.0325086944933015,
+   "by_call": {
+    "source_tokenizer.decode": {
+     "seconds": 0.6523057292215526,
+     "calls": 31338,
+     "share": 0.018697813216817287
+    },
+    "source_tokenizer.encode": {
+     "seconds": 26.532040511723608,
+     "calls": 31338,
+     "share": 0.760519363123273
+    },
+    "target_tokenizer.decode": {
+     "seconds": 5.048485417384654,
+     "calls": 31338,
+     "share": 0.1447107286252626
+    },
+    "target_tokenizer.encode": {
+     "seconds": 2.653907323256135,
+     "calls": 31338,
+     "share": 0.07607209503464712
+    }
+   },
+   "uninstrumented_request_tps": 60.39110877780555,
+   "uninstrumented_passes": 3,
+   "outputs_equal_uninstrumented": 128,
+   "mean_output_tokens": 506.9609375,
+   "instrumentation_tps_ratio": 0.9947561385238307
+  }
+ },
+ "by_workload": {
+  "math": {
+   "tokenizer_fraction": 0.0332728450569242,
+   "tokenizer_fraction_range": [
+    0.03264696324300443,
+    0.0345093158530831
+   ],
+   "ideal_speedup": 1.0344188775586025,
+   "ms_per_output_token": 0.25776733370117055,
+   "mean_output_tokens": 652.3046875
+  },
+  "gsm": {
+   "tokenizer_fraction": 0.019980666514300024,
+   "tokenizer_fraction_range": [
+    0.019790416592194316,
+    0.020089516673850207
+   ],
+   "ideal_speedup": 1.0203880523613633,
+   "ms_per_output_token": 0.21315530974015404,
+   "mean_output_tokens": 215.5859375
+  },
+  "code": {
+   "tokenizer_fraction": 0.04055830655935261,
+   "tokenizer_fraction_range": [
+    0.04040875398505354,
+    0.04080157974766791
+   ],
+   "ideal_speedup": 1.0422728546721174,
+   "ms_per_output_token": 0.48771324743716565,
+   "mean_output_tokens": 399.5546875
+  },
+  "chat": {
+   "tokenizer_fraction": 0.03188253928449679,
+   "tokenizer_fraction_range": [
+    0.031485153264743125,
+    0.03209189808321769
+   ],
+   "ideal_speedup": 1.032932598456222,
+   "ms_per_output_token": 0.5436046838603918,
+   "mean_output_tokens": 506.9609375
+  }
+ }
+}

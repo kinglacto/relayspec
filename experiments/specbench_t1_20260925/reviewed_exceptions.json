@@ -1,0 +1,7 @@
+{
+ "native": "Native DFlash vs AR diverge on 4/8 bounded Spec-Bench prompts (first differing tokens 3, 26, 56, 228): equally plausible alternatives ('a deeper understanding' vs 'an appreciation for'; '\\n' vs '\\n\\n'; 'iPhone' vs 'latest iPhone'; 'a grievance is' vs 'a legal dispute'), i.e. BF16 near-ties between the 16-token verification forward and the 1-token AR forward, as in the fresh-cohort chat preflight (6/8). Prompts identical; AR is used only as the xAR denominator.",
+ "mapped_math_original": "Differs from native on 1/8 (specbench:513, token 62: 'royal family' vs 'monarchy'), identically for all three math fits: a BF16 near-tie in target verification; the other 7/8 equal native as prefixes. Reviewed 2026-09-25.",
+ "mapped_math_subset43": "Same single near-tie as mapped_math_original (specbench:513, token 62, 'royal family' vs 'monarchy'); 7/8 equal native. Reviewed 2026-09-25.",
+ "mapped_math_subset44": "Same single near-tie as mapped_math_original (specbench:513, token 62, 'royal family' vs 'monarchy'); 7/8 equal native. Reviewed 2026-09-25.",
+ "mapped_mixed": "Same single near-tie as the three math fits (specbench:513, token 62: 'royal family' vs 'monarchy'); 7/8 equal native as prefixes. Reviewed 2026-09-25."
+}

@@ -1,0 +1,30 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "method": "native",
+   "problems": [],
+   "inputs_equal": 4,
+   "max_prompt_tokens": 16311,
+   "peak_cuda_gib": 14.65,
+   "output_prefix_equal_vs_ar": 4,
+   "acceptance_by_row": [
+    5.0,
+    1.0,
+    2.25,
+    1.25
+   ],
+   "passed": true,
+   "release_key": "20417003075c0ffaae9119c3fa3656163a53a8965c088c38b60c99cd0a2b5438"
+  },
+  {
+   "method": "ar",
+   "problems": [],
+   "inputs_equal": 4,
+   "max_prompt_tokens": 16311,
+   "peak_cuda_gib": 11.0,
+   "passed": true,
+   "release_key": "f51c4f91893377e0f50f80fbd4f1e70cc98c2fd2ebebf60bab46fc5ade775713"
+  }
+ ]
+}

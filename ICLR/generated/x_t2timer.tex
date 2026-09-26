@@ -1,0 +1,10 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.334cm}>{\raggedright\arraybackslash}p{3.002cm}>{\raggedright\arraybackslash}p{3.002cm}>{\raggedright\arraybackslash}p{3.002cm}>{\raggedright\arraybackslash}p{3.002cm}@{}}
+\caption{T2 greedy timing check. The historical T2 pass (original fit and native pass 0) was recorded under an older timer boundary and runs slower than the E2 passes. Restricting both numerator and denominator to E2-timer passes (two fresh fits, two native passes) changes the ratio by at most 0.006.}\label{tab:x-t2timer}\\\toprule
+Workload & Historical native TPS & E2-timer native TPS & Table~\ref{tab:main} ratio & E2-timer-only ratio\\\midrule\endfirsthead
+\multicolumn{5}{l}{\textit{Continued}}\\\toprule Workload & Historical native TPS & E2-timer native TPS & Table~\ref{tab:main} ratio & E2-timer-only ratio\\\midrule\endhead\bottomrule\endfoot
+MATH & 224.52 & 238.76 & 0.965 & 0.966\\
+GSM8K & 177.32 & 186.53 & 0.960 & 0.962\\
+Code & 171.68 & 183.00 & 0.757 & 0.755\\
+Chat & 95.34 & 104.03 & 0.839 & 0.833\\
+\end{longtable}\endgroup

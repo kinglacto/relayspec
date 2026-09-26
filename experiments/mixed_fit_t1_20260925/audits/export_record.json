@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "problems": [],
+  "run_id": "T1_subsetmixed_20260925_fivew",
+  "contract": "23f654064967fd06076b7c0c1040c8a2855081e765f83ea46e2ed5e36a523599",
+  "export_path_repo_relative": "experiments/mixed_fit_t1_20260925/fits/T1_subsetmixed_20260925_fivew/export/overrides.safetensors",
+  "export_path_node08": "/scratch/node08/yashas.kotre/spec_decode/experiments/mixed_fit_t1_20260925/fits/T1_subsetmixed_20260925_fivew/export/overrides.safetensors",
+  "overrides_sha256": "c7978a33f79dc4f59c0a10646a09d8943881ec40c6439b7853aadb20c1c147d8",
+  "export_json_sha256": "f84dbdc5a669b92392effd5c7cc2ec8c6258e25a477dffddc80cb7762e9d52a1",
+  "interface_sha256": "f6b4bf96cb8117a26a2253f0d48107a372e4506d59cabf6d88f49395df4d6a8b",
+  "summary_sha256": "2acfa333175e0fde7efd3a6c8ddb8977948f8d295495f9062f09fe7c41fb0997",
+  "exact_bf16_check": {
+    "exact_bf16_weight_match": true,
+    "mismatch_fraction": 0.0
+  },
+  "export_json": {
+    "pair": "T1",
+    "kind": "fivew",
+    "base_draft": "model_staging/dflash_qwen3_4b/draft",
+    "embedding_head_model": "model_staging/dflash_qwen3_4b/target",
+    "layers": [
+      1,
+      9,
+      17,
+      25,
+      33
+    ],
+    "expansion_contract": "23f654064967fd06076b7c0c1040c8a2855081e765f83ea46e2ed5e36a523599"
+  },
+  "reference_export_json": "experiments/paper_expansion_20260919/fits/T1_subsetmatched_codealpaca_20260922_fivew/export/export.json",
+  "updates": 6144,
+  "final_loss": 0.308405339717865,
+  "training_seconds": 643.9510848601349,
+  "training_gpu_hours": 0.3577506027000749,
+  "evaluate_usage": "python experiments/paper_expansion_20260919/evaluate.py --pair T1 --task <math|gsm|code|chat> --method mapped --checkpoint experiments/mixed_fit_t1_20260925/fits/T1_subsetmixed_20260925_fivew/export/overrides.safetensors  (or any wrapper that rebinds HERE)",
+  "slurm_job": "37833"
+}

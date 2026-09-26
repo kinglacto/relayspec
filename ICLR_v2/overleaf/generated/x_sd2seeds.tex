@@ -1,0 +1,15 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Per-seed SD$^2$ comparison behind Table~\ref{tab:sd2-main}. Ratios are to the unadapted drafter on the same 128 fresh prompts.}\label{tab:x-sd2seeds}\\\toprule
+Workload & Method & $\times$ref, seed 42 & 43 & 44 & $\tau$, 42 & 43 & 44\\\midrule\endfirsthead
+\toprule Workload & Method & $\times$ref, seed 42 & 43 & 44 & $\tau$, 42 & 43 & 44\\\midrule\endhead\bottomrule\endfoot
+GSM8K & RelaySpec (five maps) & 1.346 & 1.345 & 1.325 & 6.495 & 6.403 & 6.451\\
+GSM8K & SD$^2$ (steering + drafter fine-tuning) & 1.272 & 1.303 & 1.304 & 6.295 & 6.303 & 6.279\\
+GSM8K & SD$^2$, frozen drafter (steering only) & 1.213 & 1.203 & 1.238 & 5.977 & 5.970 & 5.973\\
+KiCad & RelaySpec (five maps) & 2.131 & 2.079 & 2.161 & 10.837 & 10.781 & 10.772\\
+KiCad & SD$^2$ (steering + drafter fine-tuning) & 1.947 & 1.894 & 1.940 & 9.969 & 10.014 & 10.004\\
+KiCad & SD$^2$, frozen drafter (steering only) & 1.713 & 1.755 & 1.806 & 8.736 & 8.906 & 8.968\\
+NanoCoder & RelaySpec (five maps) & 1.082 & 1.096 & 1.099 & 5.414 & 5.444 & 5.422\\
+NanoCoder & SD$^2$ (steering + drafter fine-tuning) & 1.071 & 1.039 & 1.013 & 5.291 & 5.289 & 5.285\\
+NanoCoder & SD$^2$, frozen drafter (steering only) & 0.960 & 1.001 & 1.011 & 5.101 & 5.101 & 5.128\\
+\end{longtable}\endgroup

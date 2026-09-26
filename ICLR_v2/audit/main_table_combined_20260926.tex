@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Single-request DFlash results, 128 prompts per workload, 2,048-token cap. AR is tokens/s; speedups divide mean per-request throughput by AR. Reference: unadapted drafter (LoRA targets) or native drafter (cross-transfer). RelaySpec averages three fits on different training subsets ($\pm$ SD); each fit is shared across its pair's four workloads. $T{=}1$ repeats the ratio under temperature-1 sampling. $^\dagger$Sampled T4 uses a retokenized-proposal bridge. Details: Appendices~\ref{app:protocol} and~\ref{app:expansion}.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{llrrrrrrr}
+\toprule
+& & & \multicolumn{2}{c}{RelaySpec} & \multicolumn{2}{c}{Reference drafter} & \multicolumn{2}{c}{$\times$ref} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Target $\leftarrow$ drafter & Workload & AR & Speedup & $\tau$ & Speedup & $\tau$ & $T{=}0$ & $T{=}1$ \\
+\midrule
+\multicolumn{9}{l}{\emph{LoRA-fine-tuned target; reference is the released drafter, unadapted.}} \\
+\input{generated/table1_rows}
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

@@ -1,0 +1,10 @@
+\begingroup\scriptsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.337cm}>{\raggedright\arraybackslash}p{1.838cm}>{\raggedright\arraybackslash}p{3.008cm}>{\raggedright\arraybackslash}p{1.838cm}>{\raggedright\arraybackslash}p{2.172cm}>{\raggedright\arraybackslash}p{3.008cm}@{}}
+\caption{Phase 2 extension fit-only costs.}\label{tab:audit-mlpcost2}\\\toprule
+Dataset & Method & Trainable parameters & Fit minutes & Fit GPU-hours & Last logged loss\\\midrule\endfirsthead
+\multicolumn{6}{l}{\textit{Continued}}\\\toprule Dataset & Method & Trainable parameters & Fit minutes & Fit GPU-hours & Last logged loss\\\midrule\endhead\bottomrule\endfoot
+All four & 5W MSE25 & 52428800 & 24.9 & 0.8300 & See original fit record\\
+All four & MLP MSE25 & 60948480 & 26.667 & 0.8889 & 0.229555\\
+All four & EAGLE MSE25 & 31457280 & 13.132 & 0.4377 & 0.221323\\
+All four & 5W AUF (8k) & 52428800 & 31.643 & 1.0548 & 0.395707\\
+\end{longtable}\endgroup

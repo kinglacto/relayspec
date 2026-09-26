@@ -1,0 +1,254 @@
+{
+  "math_subset43": {
+    "fit": {
+      "updates": 2,
+      "losses": [
+        1.7182075753808022,
+        1.5790416896343231
+      ],
+      "supervised": 1254,
+      "oov": 22,
+      "trainable": 19660800
+    },
+    "eval": {
+      "requests": 2,
+      "cap": 64,
+      "export_sha256": "90f45ea3e86090cc0126239ab3edf41f3c5f667e54acd179b0a885a5b807e81b",
+      "vs_native_gate": [
+        {
+          "group_id": "6e4aa9d3378c92cb738ae4d3e8f87e38c469cde93a6bcc8671341ad31c982a09",
+          "match": true,
+          "first_difference": null,
+          "compared": 56
+        },
+        {
+          "group_id": "1dd8f2b1009069f3f3a4fc04f91742a3fd89aa1cad6fb5a6625dbc4ece1b41a5",
+          "match": true,
+          "first_difference": null,
+          "compared": 70
+        }
+      ],
+      "vs_seed42_gate": [
+        {
+          "group_id": "6e4aa9d3378c92cb738ae4d3e8f87e38c469cde93a6bcc8671341ad31c982a09",
+          "match": true,
+          "first_difference": null,
+          "compared": 56
+        },
+        {
+          "group_id": "1dd8f2b1009069f3f3a4fc04f91742a3fd89aa1cad6fb5a6625dbc4ece1b41a5",
+          "match": false,
+          "first_difference": 18,
+          "compared": 67
+        }
+      ],
+      "text_samples": [
+        "Argo starts with 200 toys. He gives away 40 + 80 + 30 = 150 toys.  \n200 - 150 = 50.  \n\n#### <answer>50</answer><|im_end|>",
+        "Lorraine starts with 30 small stickers and 40 large stickers.\n\n1. **Trade 90% of her small stickers for large buttons:**\n   - 90% of 30 small stickers = 0.9 \u00d7 30 = 27 small stickers\n   - 27 small stickers = "
+      ]
+    },
+    "checks": {
+      "fit_two_updates": true,
+      "finite_loss": true,
+      "eval_complete": true,
+      "posterior_audit": true
+    },
+    "passed_automatic": true,
+    "note": "Output mismatches vs native are possible near numerical ties; review them as in the seed-42 run (diagnose.py) before release."
+  },
+  "math_subset44": {
+    "fit": {
+      "updates": 2,
+      "losses": [
+        1.7567568644881248,
+        1.6652562320232391
+      ],
+      "supervised": 1247,
+      "oov": 11,
+      "trainable": 19660800
+    },
+    "eval": {
+      "requests": 2,
+      "cap": 64,
+      "export_sha256": "a59a95144e9302bc1d3e20e17baf68cf899915112b0cfeed562382f9f0ae89f9",
+      "vs_native_gate": [
+        {
+          "group_id": "6e4aa9d3378c92cb738ae4d3e8f87e38c469cde93a6bcc8671341ad31c982a09",
+          "match": true,
+          "first_difference": null,
+          "compared": 56
+        },
+        {
+          "group_id": "1dd8f2b1009069f3f3a4fc04f91742a3fd89aa1cad6fb5a6625dbc4ece1b41a5",
+          "match": true,
+          "first_difference": null,
+          "compared": 68
+        }
+      ],
+      "vs_seed42_gate": [
+        {
+          "group_id": "6e4aa9d3378c92cb738ae4d3e8f87e38c469cde93a6bcc8671341ad31c982a09",
+          "match": true,
+          "first_difference": null,
+          "compared": 56
+        },
+        {
+          "group_id": "1dd8f2b1009069f3f3a4fc04f91742a3fd89aa1cad6fb5a6625dbc4ece1b41a5",
+          "match": false,
+          "first_difference": 18,
+          "compared": 67
+        }
+      ],
+      "text_samples": [
+        "Argo starts with 200 toys. He gives away 40 + 80 + 30 = 150 toys.  \n200 - 150 = 50.  \n\n#### <answer>50</answer><|im_end|>",
+        "Lorraine starts with 30 small stickers and 40 large stickers.\n\n1. **Trade 90% of her small stickers for large buttons:**\n   - 90% of 30 small stickers = 0.9 \u00d7 30 = 27 small stickers\n   - 27 small stickers"
+      ]
+    },
+    "checks": {
+      "fit_two_updates": true,
+      "finite_loss": true,
+      "eval_complete": true,
+      "posterior_audit": true
+    },
+    "passed_automatic": true,
+    "note": "Output mismatches vs native are possible near numerical ties; review them as in the seed-42 run (diagnose.py) before release."
+  },
+  "nanocoder_subset43": {
+    "fit": {
+      "updates": 2,
+      "losses": [
+        1.4214701130986214,
+        1.3719698041677475
+      ],
+      "supervised": 1327,
+      "oov": 21,
+      "trainable": 19660800
+    },
+    "eval": {
+      "requests": 2,
+      "cap": 64,
+      "export_sha256": "7433d661e0b7baf05922b990d9234f5788c27e73889d96fe6df8507312804615",
+      "vs_native_gate": [
+        {
+          "group_id": "nanocoder/test/1502",
+          "match": true,
+          "first_difference": null,
+          "compared": 66
+        },
+        {
+          "group_id": "nanocoder/test/1661",
+          "match": true,
+          "first_difference": null,
+          "compared": 15
+        }
+      ],
+      "vs_seed42_gate": [
+        {
+          "group_id": "nanocoder/test/1502",
+          "match": true,
+          "first_difference": null,
+          "compared": 66
+        },
+        {
+          "group_id": "nanocoder/test/1661",
+          "match": true,
+          "first_difference": null,
+          "compared": 15
+        }
+      ],
+      "text_samples": [
+        "To add two numbers using a stack data structure, you can follow these steps:\n\n### Problem:\nYou are given two large numbers represented as strings, and you need to add them. The numbers can be very large, so you cannot convert them directly into integers for addition.\n\n### Solution:\nYou can use a sta",
+        "<p><strong>This is some sample text.</strong></p><|im_end|>\n"
+      ]
+    },
+    "checks": {
+      "fit_two_updates": true,
+      "finite_loss": true,
+      "eval_complete": true,
+      "posterior_audit": true
+    },
+    "passed_automatic": true,
+    "note": "Output mismatches vs native are possible near numerical ties; review them as in the seed-42 run (diagnose.py) before release."
+  },
+  "nanocoder_subset44": {
+    "fit": {
+      "updates": 2,
+      "losses": [
+        1.4277459233999252,
+        1.484507530927658
+      ],
+      "supervised": 1208,
+      "oov": 50,
+      "trainable": 19660800
+    },
+    "eval": {
+      "requests": 2,
+      "cap": 64,
+      "export_sha256": "ac260f81d1ef81c83d34a9ba7de5463775e0ebf62c3b3259b1d0879a8dd936b8",
+      "vs_native_gate": [
+        {
+          "group_id": "nanocoder/test/1502",
+          "match": true,
+          "first_difference": null,
+          "compared": 66
+        },
+        {
+          "group_id": "nanocoder/test/1661",
+          "match": true,
+          "first_difference": null,
+          "compared": 15
+        }
+      ],
+      "vs_seed42_gate": [
+        {
+          "group_id": "nanocoder/test/1502",
+          "match": true,
+          "first_difference": null,
+          "compared": 66
+        },
+        {
+          "group_id": "nanocoder/test/1661",
+          "match": true,
+          "first_difference": null,
+          "compared": 15
+        }
+      ],
+      "text_samples": [
+        "To add two numbers using a stack data structure, you can follow these steps:\n\n### Problem:\nYou are given two large numbers represented as strings, and you need to add them. The numbers can be very large, so you cannot convert them directly into integers for addition.\n\n### Solution:\nYou can use a sta",
+        "<p><strong>This is some sample text.</strong></p><|im_end|>\n"
+      ]
+    },
+    "checks": {
+      "fit_two_updates": true,
+      "finite_loss": true,
+      "eval_complete": true,
+      "posterior_audit": true
+    },
+    "passed_automatic": true,
+    "note": "Output mismatches vs native are possible near numerical ties; review them as in the seed-42 run (diagnose.py) before release."
+  },
+  "kicad_subset43": {
+    "fit": null,
+    "eval": null,
+    "checks": {
+      "fit_two_updates": false,
+      "finite_loss": false,
+      "eval_complete": false,
+      "posterior_audit": false
+    },
+    "passed_automatic": false,
+    "note": "Output mismatches vs native are possible near numerical ties; review them as in the seed-42 run (diagnose.py) before release."
+  },
+  "kicad_subset44": {
+    "fit": null,
+    "eval": null,
+    "checks": {
+      "fit_two_updates": false,
+      "finite_loss": false,
+      "eval_complete": false,
+      "posterior_audit": false
+    },
+    "passed_automatic": false,
+    "note": "Output mismatches vs native are possible near numerical ties; review them as in the seed-42 run (diagnose.py) before release."
+  }
+}

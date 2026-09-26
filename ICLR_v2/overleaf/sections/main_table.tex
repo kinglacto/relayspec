@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{LoRA-fine-tuned targets, single-request setting. Speedup is relative to the unadapted DFlash drafter; AR is measured at temperature 0 only. Each RelaySpec cell averages three fits (SD at most 0.06). Per-fit values: Appendix~\ref{app:expansion-repeats}.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}l*{12}{r}@{}}
+\toprule
+& \multicolumn{6}{c}{Qwen3-4B + LoRA} & \multicolumn{4}{c}{Qwen3-8B + LoRA} & & \\
+\cmidrule(lr){2-7}\cmidrule(lr){8-11}
+Method & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{KiCad} & \multicolumn{2}{c}{NanoCoder} & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{CodeAlpaca} & \multicolumn{2}{c}{\emph{Avg.}} \\
+\midrule
+\rowsinput generated/lora_rows.tex 
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

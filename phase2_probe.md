@@ -531,3 +531,8 @@ No new fitting or evaluation was launched to write this document. Incomplete Cod
 ## Nonlinear and EAGLE extension boundary
 
 The 16 September extension adds architecture and inference measurements, not additional causal interventions. See [new_phase2.md](new_phase2.md) for complete TPS, acceptance, latency and fitting-cost tables. Do not interpret cross-drafter throughput differences as an isolated mapper mechanism.
+
+
+## Latest experiment coverage (19 September)
+
+The completed small-data scaling additions are in [phase2_recent_results.md](phase2_recent_results.md) and the paper appendix. These are live throughput/acceptance measurements, not additional mechanistic interventions. Existing probe findings retain their original checkpoint, cohort and normalization.

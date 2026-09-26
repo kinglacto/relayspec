@@ -1,0 +1,72 @@
+\documentclass[letterpaper]{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,graphicx,booktabs,multirow,tabularx}
+\usepackage{placeins,longtable}
+\usepackage{enumitem}
+\usepackage{hyperref,url}
+% Compact float/list spacing to recover page budget without touching content.
+\setlength{\textfloatsep}{8pt plus 1pt minus 2pt}
+\setlength{\floatsep}{6pt plus 1pt minus 1pt}
+\setlength{\intextsep}{6pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{2pt}
+\setlist[itemize]{topsep=2pt,itemsep=1pt,parsep=0pt}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps},pdfsubject={},pdfkeywords={}}
+\title{RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps}
+\author{Anonymous authors\\Paper under double-blind review}
+% Anonymous review mode. The official style's typography and page geometry are unchanged.
+% Suppress the style's hardcoded "Anonymous authors / Paper under double-blind review" line under the title.
+\makeatletter
+\def\@maketitle{\vbox{\hsize\textwidth
+{\LARGE\sc \@title\par}
+\ificlrfinal\lhead{Published as a conference paper at ICLR 2027}\else\lhead{Under review as a conference paper at ICLR 2027}\fi
+\vskip 0.1in minus 0.05in}}
+\makeatother
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+\lhead{}
+\suppressfloats[t]
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\section{Introduction}\label{sec:introduction}
+\input{sections/introduction}
+\section{Related work}\label{sec:related-work}
+\input{sections/related}
+\section{Method}\label{sec:method}
+\input{sections/method}
+\section{Experiments}\label{sec:experiments}
+\input{sections/experiments}
+\FloatBarrier
+\section{Analysis}\label{sec:analysis}
+\input{sections/analysis}
+\vspace{-14pt}
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/conclusion}
+\label{main-text-end}
+\clearpage
+\section*{AI use statement}
+The core idea of adapting a pretrained drafter's hidden-state interface with lightweight per-stream maps originated with the authors. Generative AI assisted with implementation, code review, literature search, analysis, manuscript editing, and reviewer-style critique. The derived summaries use recorded measurements; no new training or inference experiment is claimed from this editing process. The authors remain responsible for the implementation, data provenance, claims, citations, and final submission.
+\section*{Reproducibility statement}
+Appendix~\ref{app:protocol} specifies the training and evaluation contract, model revisions, and feature layers. Appendices~\ref{app:controls}--\ref{app:analysis-probes} give controls, serving results, cost boundaries, and probe endpoints. The accompanying manuscript sources and calculation script reproduce the tables and derived summaries.
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\FloatBarrier
+\appendix
+\input{sections/protocol}
+\FloatBarrier
+\input{sections/controls}
+\FloatBarrier
+\input{sections/serving}
+\FloatBarrier
+\input{sections/costs}
+\FloatBarrier
+\input{sections/prior_budgets}
+\FloatBarrier
+\input{sections/historical}
+\FloatBarrier
+\input{sections/probes}
+\FloatBarrier
+\input{sections/evidence_detail}
+\end{document}

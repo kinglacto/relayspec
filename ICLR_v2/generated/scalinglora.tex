@@ -1,0 +1,54 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.114cm}>{\raggedright\arraybackslash}p{1.409cm}>{\raggedright\arraybackslash}p{1.879cm}>{\raggedright\arraybackslash}p{1.644cm}>{\raggedright\arraybackslash}p{1.409cm}>{\raggedright\arraybackslash}p{1.409cm}>{\raggedright\arraybackslash}p{1.409cm}>{\raggedright\arraybackslash}p{1.644cm}@{}}
+\caption{Full AUF training-example and anchor sweeps used by Figure 3. Reused anchor-32/4,096 points are the original fit, not an independent replicate.}\label{tab:audit-scalinglora}\\\toprule
+Domain & Object & Examples & Anchors & TPS & vs ref & Length & Fit s\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Domain & Object & Examples & Anchors & TPS & vs ref & Length & Fit s\\\midrule\endhead\bottomrule\endfoot
+math & maps & 4096 & 32 & 174.90 & 1.3758 & 5.992 & 159.76\\
+math & body & 4096 & 32 & 173.42 & 1.3641 & 5.937 & 163.48\\
+kicad & maps & 4096 & 32 & 309.56 & 1.8952 & 11.259 & 319.25\\
+kicad & body & 4096 & 32 & 286.59 & 1.7546 & 10.495 & 310.03\\
+nanocoder & maps & 4096 & 32 & 162.32 & 1.0807 & 5.549 & 165.37\\
+nanocoder & body & 4096 & 32 & 164.96 & 1.0982 & 5.593 & 168.76\\
+kicad & body & 4096 & 8 & 260.26 & 1.5933 & 9.528 & 187.47\\
+kicad & body & 4096 & 24 & 283.83 & 1.7377 & 10.302 & 248.67\\
+kicad & body & 4096 & 64 & 304.65 & 1.8651 & 10.956 & 450.06\\
+kicad & body & 4096 & 128 & 312.80 & 1.9150 & 11.284 & 810.27\\
+kicad & body & 8192 & 32 & 316.99 & 1.9407 & 11.562 & 652.41\\
+kicad & body & 12288 & 32 & 331.91 & 2.0320 & 12.009 & 1062.47\\
+kicad & body & 16384 & 32 & 348.09 & 2.1311 & 12.293 & 1400.81\\
+kicad & maps & 4096 & 8 & 260.77 & 1.5965 & 10.006 & 178.18\\
+kicad & maps & 4096 & 24 & 298.47 & 1.8273 & 11.137 & 260.22\\
+kicad & maps & 4096 & 64 & 317.91 & 1.9463 & 11.717 & 448.98\\
+kicad & maps & 4096 & 128 & 330.35 & 2.0224 & 11.930 & 788.16\\
+kicad & maps & 8192 & 32 & 332.56 & 2.0360 & 12.096 & 662.57\\
+kicad & maps & 12288 & 32 & 347.75 & 2.1290 & 12.419 & 1034.44\\
+kicad & maps & 16384 & 32 & 347.85 & 2.1296 & 12.594 & 1426.56\\
+math & body & 4096 & 8 & 175.29 & 1.3788 & 5.877 & 79.17\\
+math & body & 4096 & 24 & 178.19 & 1.4016 & 5.922 & 130.06\\
+math & body & 4096 & 64 & 178.17 & 1.4014 & 5.990 & 308.35\\
+math & body & 4096 & 128 & 178.70 & 1.4057 & 6.014 & 582.17\\
+math & body & 8192 & 32 & 179.50 & 1.4119 & 6.051 & 323.66\\
+math & body & 12288 & 32 & 184.29 & 1.4496 & 6.159 & 486.09\\
+math & body & 16384 & 32 & 189.62 & 1.4916 & 6.175 & 648.67\\
+math & maps & 4096 & 8 & 171.43 & 1.3485 & 5.797 & 70.20\\
+math & maps & 4096 & 24 & 174.33 & 1.3713 & 5.924 & 121.09\\
+math & maps & 4096 & 64 & 175.44 & 1.3800 & 6.044 & 293.66\\
+math & maps & 4096 & 128 & 182.39 & 1.4347 & 6.112 & 548.78\\
+math & maps & 8192 & 32 & 179.11 & 1.4088 & 6.065 & 309.52\\
+math & maps & 12288 & 32 & 186.85 & 1.4698 & 6.134 & 466.97\\
+math & maps & 16384 & 32 & 184.28 & 1.4495 & 6.198 & 618.88\\
+nanocoder & body & 4096 & 8 & 163.94 & 1.0915 & 5.493 & 81.90\\
+nanocoder & body & 4096 & 24 & 167.22 & 1.1133 & 5.567 & 134.14\\
+nanocoder & body & 4096 & 64 & 168.67 & 1.1229 & 5.602 & 312.85\\
+nanocoder & body & 4096 & 128 & 165.81 & 1.1039 & 5.628 & 620.34\\
+nanocoder & body & 8192 & 32 & 172.42 & 1.1479 & 5.700 & 338.90\\
+nanocoder & body & 12288 & 32 & 173.57 & 1.1555 & 5.699 & 509.28\\
+nanocoder & body & 16384 & 32 & 167.56 & 1.1155 & 5.742 & 678.34\\
+nanocoder & maps & 4096 & 8 & 157.26 & 1.0470 & 5.331 & 69.94\\
+nanocoder & maps & 4096 & 24 & 165.76 & 1.1036 & 5.517 & 125.28\\
+nanocoder & maps & 4096 & 64 & 169.21 & 1.1265 & 5.587 & 298.66\\
+nanocoder & maps & 4096 & 128 & 169.28 & 1.1270 & 5.625 & 586.43\\
+nanocoder & maps & 8192 & 32 & 172.25 & 1.1467 & 5.605 & 327.32\\
+nanocoder & maps & 12288 & 32 & 167.33 & 1.1140 & 5.607 & 490.16\\
+nanocoder & maps & 16384 & 32 & 169.88 & 1.1310 & 5.672 & 656.52\\
+\end{longtable}\endgroup

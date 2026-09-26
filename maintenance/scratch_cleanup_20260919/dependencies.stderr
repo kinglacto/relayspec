@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<string>", line 16, in <module>
+  File "/usr/lib64/python3.9/concurrent/futures/_base.py", line 609, in result_iterator
+    yield fs.pop().result()
+  File "/usr/lib64/python3.9/concurrent/futures/_base.py", line 439, in result
+    return self.__get_result()
+  File "/usr/lib64/python3.9/concurrent/futures/_base.py", line 391, in __get_result
+    raise self._exception
+  File "/usr/lib64/python3.9/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "<string>", line 12, in scan
+OSError: [Errno 5] Input/output error: '/scratch/node12/yashas.kotre/spec_decode/envs/sglang-cu129/bin/python3.12'

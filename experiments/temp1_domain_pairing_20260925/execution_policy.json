@@ -1,0 +1,5 @@
+{
+  "evaluation_preflight_authorized": true,
+  "evaluation_authorized": true,
+  "note": "Prepared 2026-09-25, NOT launched. Set evaluation_preflight_authorized=true (then run build_archive.py --stage preflight and copy the tar) only after the user authorizes the temperature-1 domain-pairing preflights; set evaluation_authorized=true only after audit_preflights.py prints ALL PASSED and the user authorizes the full runs. Full runs additionally require the per-contract releases in validation/ (packed by build_archive.py --stage full). | 2026-09-25 ~21:00 IST: preflights authorized by the user (\"just run same domain and paired code -> launch temp = 1, use only 2 GPUs\"). | 2026-09-25: full runs authorized after audit_preflights ALL PASSED (120 releases)."
+}

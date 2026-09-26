@@ -4,7 +4,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 here = Path(__file__).resolve().parent
 target = here.parents[1] / "papers/phase2_source.zip"
-files = [here / name for name in ["main.tex", "appendix.tex", "agreement_note.tex", "extensions_new.tex", "references.bib"]]
+files = [here / name for name in ["main.tex", "appendix.tex", "agreement_note.tex", "extensions_new.tex", "recent_completed.tex", "references.bib"]]
 files += sorted((here / "generated").glob("*.tex"))
 files += sorted((here / "figures").glob("*.pdf"))
 files += [here.parent / "style" / name for name in

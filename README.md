@@ -2,6 +2,10 @@
 
 ## Read the results
 
+For a current end-to-end handoff covering both phases, the completed E2 paper
+expansion, the T1/T2/T4 matched-domain extensions, pending work, and scratch
+dependencies, start with [context.md](context.md).
+
 | Study | Results | Mechanistic analysis | Paper |
 |---|---|---|---|
 | Phase 1: target-LoRA adaptation | [Phase 1 results](phase1_results.md) | [Phase 1 probes](phase1_probe.md) | [Phase 1 PDF](papers/phase1.pdf) |
@@ -9,8 +13,11 @@
 
 Later results have separate records: [MLP/EAGLE Phase 1](new_phase1.md),
 [MLP/EAGLE Phase 2](new_phase2.md), [EAGLE AUF](eagle_auf_results.md),
-and [small-data scaling](small_scaling.md). Check the evidence dates before
-assuming a previously built PDF includes a later experiment.
+[small-data scaling](small_scaling.md), and
+[all expansion results](expansion_results.md), including matched-domain
+cross-transfer controls. Check the
+evidence dates before assuming a previously built PDF includes a later
+experiment.
 
 ## Find the implementation and artifacts
 

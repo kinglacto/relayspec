@@ -1,0 +1,9 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.966cm}>{\raggedright\arraybackslash}p{2.173cm}>{\raggedright\arraybackslash}p{0.845cm}>{\raggedright\arraybackslash}p{1.570cm}>{\raggedright\arraybackslash}p{0.845cm}>{\raggedright\arraybackslash}p{2.173cm}>{\raggedright\arraybackslash}p{2.173cm}>{\raggedright\arraybackslash}p{2.173cm}@{}}
+\caption{Selected transfer fitting costs and final minibatch diagnostics. T4 uses the same 16,384/25\% three-epoch recipe; its tokenizer bridge remains active at evaluation.}\label{tab:audit-transferfits}\\\toprule
+Transfer & Target / source drafter & Fit min & Fit GPU-hours & Updates & Final minibatch loss & Standalone evaluation & vLLM non-AR evaluation\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Transfer & Target / source drafter & Fit min & Fit GPU-hours & Updates & Final minibatch loss & Standalone evaluation & vLLM non-AR evaluation\\\midrule\endhead\bottomrule\endfoot
+T1 & Qwen3-8B / Qwen3-4B & 24.91 & 0.8303 & 6,144 & 0.239890 & Complete: native + mapped,4 tasks & Complete: native + mapped,4 tasks $\times$ clients1/8/16/32\\
+T2 & Qwen3-4B / Qwen3-8B & 19.09 & 0.6363 & 6,144 & 0.270358 & Complete: native + mapped,4 tasks & Complete: native + mapped,4 tasks $\times$16 clients\\
+T3 & Llama3.2-3B / Llama3.1-8B & 20.58 & 0.6861 & 6,144 & 0.421100 & Complete: mapped,4 tasks; qualified & Complete: mapped,4 tasks $\times$16 clients\\
+\end{longtable}\endgroup
