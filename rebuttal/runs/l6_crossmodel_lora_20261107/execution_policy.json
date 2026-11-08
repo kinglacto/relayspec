@@ -1,0 +1,13 @@
+{
+ "solve_preflight_authorized": true,
+ "fit_preflight_authorized": true,
+ "solve_authorized": true,
+ "fit_authorized": true,
+ "eval_preflight_authorized": true,
+ "eval_dev_authorized": true,
+ "eval_authorized": true,
+ "o1_lr_grid_authorized": true,
+ "fallback_native_authorized": true,
+ "fallback_reference_eval_authorized": false,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 6). Flags are read by every wrapper (common_l6.guard: l6_solve, l6_fit, l6_eval, l6_export_audit) together with a Slurm allocation check. o1_lr_grid_authorized (LR 1e-3 arms + dev selection) must be decided before any L6 fit is submitted; the fallback flags only if t1o's natives / reference evaluations are unavailable. 2026-11-07: A1 (O1 yes); t1o S2 bound -> G1 preflights authorized. 2026-11-07: G1 released -> G2 solve + fits authorized. 2026-11-08: all 4 LoRA fits released -> G3 dev (O1 LR selection) authorized. 2026-11-08: dev selection done (xavier 1e-3, lsq 1e-4) -> G4 confirmation + fallback natives authorized (A2)."
+}

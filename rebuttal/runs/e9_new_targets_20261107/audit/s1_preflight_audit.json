@@ -1,0 +1,143 @@
+{
+ "stage": "preflight",
+ "passed": true,
+ "report": {
+  "identity_4b_math": {
+   "problems": [],
+   "key": "b71ac7762038935508aca3982fa516c26c285f0572b9c6aa564f8454a5f88050",
+   "paper_key": "b71ac7762038935508aca3982fa516c26c285f0572b9c6aa564f8454a5f88050",
+   "digest_ok": true
+  },
+  "generate_nacha": {
+   "problems": [],
+   "key": "86cad93631c800566f1ace00d9f98d7ab0f3fd14a819cac7a450e95614ede8ac",
+   "contract_fields_differing_from_paper": [
+    "artifacts",
+    "case",
+    "missing_ids",
+    "scope",
+    "selected"
+   ],
+   "digest_ok": true,
+   "rollouts": [
+    {
+     "id": "nacha/27e82f95a69989dd4c41ff4e93c7152bbc74cd03644c72f629cf11ff88b6b74f",
+     "cap": 1,
+     "tokens": 1,
+     "finish": "length",
+     "ok": true
+    },
+    {
+     "id": "nacha/daea5b670db646d5174f64fe04cec7dea80a41dbdbca03562bdc0767f50d326d",
+     "cap": 256,
+     "tokens": 256,
+     "finish": "length",
+     "ok": true
+    },
+    {
+     "id": "nacha/37ceacd28bd6eb5f8a7ee29322612a12a928d0b9956a1d212999fd4b57f8ac81",
+     "cap": 64,
+     "tokens": 64,
+     "finish": "length",
+     "ok": true
+    },
+    {
+     "id": "nacha/3b6e1576df54621b38ef43e63f12034b763dfa79bb19e7f7f11ea35e285ab1ed",
+     "cap": 4096,
+     "tokens": 4096,
+     "finish": "length",
+     "ok": true
+    }
+   ],
+   "capture": {
+    "records": 3,
+    "skipped": 1,
+    "engine": {
+     "max_lora_rank": 32,
+     "max_model_len": 8192,
+     "runner": "pooling"
+    }
+   },
+   "feature_shapes": [
+    [
+     2164,
+     12800
+    ],
+    [
+     1598,
+     12800
+    ],
+    [
+     7167,
+     12800
+    ]
+   ]
+  },
+  "generate_medical": {
+   "problems": [],
+   "key": "056552c4e4728576e97c36314e8215e4f63dbe46eba10eb23528857c543ab0c6",
+   "contract_fields_differing_from_paper": [
+    "artifacts",
+    "case",
+    "missing_ids",
+    "scope",
+    "selected"
+   ],
+   "digest_ok": true,
+   "rollouts": [
+    {
+     "id": "medical/58cba98ed60d7fa647e1d956591572d9878cb1c698c51c0f68d77e57f03446ad",
+     "cap": 1,
+     "tokens": 1,
+     "finish": "length",
+     "ok": true
+    },
+    {
+     "id": "medical/f6e1a818b81e989f41f2ae33e44be71a12028f078a13372036a3d831f8ec9191",
+     "cap": 64,
+     "tokens": 64,
+     "finish": "length",
+     "ok": true
+    },
+    {
+     "id": "medical/912a678b49c1fe206181cc19488465ce2dc1d694be9260ca5bedafd8d455f179",
+     "cap": 4096,
+     "tokens": 4096,
+     "finish": "length",
+     "ok": true
+    },
+    {
+     "id": "medical/2a7c0a2865fb8bd9691e086f5aaae5cbd52f1029d4736bd8e78f56053e41698e",
+     "cap": 256,
+     "tokens": 134,
+     "finish": "stop",
+     "ok": true
+    }
+   ],
+   "capture": {
+    "records": 3,
+    "skipped": 1,
+    "engine": {
+     "max_lora_rank": 32,
+     "max_model_len": 8192,
+     "runner": "pooling"
+    }
+   },
+   "feature_shapes": [
+    [
+     168,
+     12800
+    ],
+    [
+     5546,
+     12800
+    ],
+    [
+     267,
+     12800
+    ]
+   ]
+  }
+ },
+ "timestamp": "2026-11-07T09:02:50.987105+00:00"
+}

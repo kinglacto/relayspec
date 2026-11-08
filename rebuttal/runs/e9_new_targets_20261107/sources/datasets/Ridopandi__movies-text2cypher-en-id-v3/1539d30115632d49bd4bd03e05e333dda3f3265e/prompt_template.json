@@ -1,0 +1,6 @@
+{
+  "version": "schema_only_v1",
+  "instruction_language": "en",
+  "system": "Generate one read-only Cypher query that answers the question. Use only the node labels, relationship types, properties, and directions listed in the schema. Preserve names, numbers, and quoted values from the question. Return only the Cypher query, without Markdown or an explanation.",
+  "user": "Schema:\n{schema}\n\nQuestion:\n{question}"
+}

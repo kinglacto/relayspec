@@ -1,0 +1,9 @@
+\begin{table}[!htbp]\centering
+\caption{Tokenizer-bridge cost for Llama3.1-8B $\leftarrow$ Qwen3-4B over the three fits. $f$ is the bridge share of request time, and $1/(1-f)$ bounds the speedup from removing it.}\label{tab:x-e4bridge}
+\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+Workload & Mean output tokens & Tokenizer ms/token & Share of request time (\%) & Bound $1/(1-f)$\\\midrule
+MATH & 652 & 0.258 & 3.26--3.45 & 1.036\\
+GSM8K & 216 & 0.213 & 1.98--2.01 & 1.021\\
+Code & 400 & 0.488 & 4.04--4.08 & 1.043\\
+Chat & 507 & 0.544 & 3.15--3.21 & 1.033\\
+\bottomrule\end{tabular}\end{table}

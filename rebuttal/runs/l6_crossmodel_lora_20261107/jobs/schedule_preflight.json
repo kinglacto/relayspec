@@ -1,0 +1,244 @@
+{
+ "stage": "preflight",
+ "node": "node08",
+ "lanes": 4,
+ "o1": true,
+ "jobs": 8,
+ "gpu_jobs": 5,
+ "cpu_jobs": 3,
+ "estimated_gpu_hours": 0.97,
+ "time_limit_envelope_gpu_hours": 3.0,
+ "estimated_wall_hours_laned": 0.23,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [
+    [
+     "fitpf_xavier"
+    ]
+   ],
+   "wall_minutes": 8.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "solve_pf"
+    ]
+   ],
+   "wall_minutes": 6.0
+  }
+ ],
+ "commands": {
+  "solve_pf": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_solve.py",
+     "--preflight"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 6,
+   "after": []
+  },
+  "audit_solve_pf": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_export_audit.py",
+     "--target",
+     "solve",
+     "--preflight"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 5,
+   "after": [
+    "solve_pf"
+   ]
+  },
+  "fitpf_xavier": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_fit.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 8,
+   "after": []
+  },
+  "fitpf_lsq": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_fit.py",
+     "--arm",
+     "lsq_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 8,
+   "after": [
+    "audit_solve_pf"
+   ]
+  },
+  "audit_fitpf_xavier": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_export_audit.py",
+     "--target",
+     "fit",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "fitpf_xavier"
+   ]
+  },
+  "audit_fitpf_lsq": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_export_audit.py",
+     "--target",
+     "fit",
+     "--arm",
+     "lsq_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "fitpf_lsq"
+   ]
+  },
+  "evpf_xavier_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 10,
+   "after": [
+    "audit_fitpf_xavier"
+   ]
+  },
+  "evpf_lsq_only": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_only",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_only",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_only",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_only",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 10,
+   "after": [
+    "audit_solve_pf"
+   ]
+  }
+ }
+}

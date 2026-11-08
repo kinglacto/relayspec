@@ -1,0 +1,146 @@
+{
+ "node": "node08",
+ "lanes": 4,
+ "eval_preflight": {
+  "lanes": [
+   [
+    "codealpaca_fresh_mapped_pf",
+    "codealpaca_original_native_pf"
+   ],
+   [
+    "codealpaca_fresh_native_pf",
+    "code_fresh_native_pf"
+   ],
+   [
+    "codealpaca_original_mapped_pf",
+    "code_original_mapped_pf"
+   ],
+   [
+    "code_fresh_mapped_pf",
+    "code_original_native_pf"
+   ]
+  ],
+  "lane_minutes": [
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "wall_minutes": 2.0
+ },
+ "eval_full": {
+  "lanes": [
+   [
+    "codealpaca_fresh_mapped_p0",
+    "codealpaca_original_mapped_p0",
+    "codealpaca_fresh_native_p0",
+    "codealpaca_original_native_p0",
+    "code_fresh_native_p0",
+    "code_original_mapped_p1",
+    "code_original_native_p2"
+   ],
+   [
+    "codealpaca_fresh_mapped_p1",
+    "codealpaca_original_mapped_p1",
+    "codealpaca_fresh_native_p1",
+    "codealpaca_original_native_p1",
+    "code_fresh_native_p1",
+    "code_original_mapped_p2"
+   ],
+   [
+    "codealpaca_fresh_mapped_p2",
+    "codealpaca_original_mapped_p2",
+    "codealpaca_fresh_native_p2",
+    "codealpaca_original_native_p2",
+    "code_fresh_native_p2",
+    "code_original_native_p0"
+   ],
+   [
+    "code_fresh_mapped_p0",
+    "code_fresh_mapped_p1",
+    "code_fresh_mapped_p2",
+    "code_original_mapped_p0",
+    "code_original_native_p1"
+   ]
+  ],
+  "lane_minutes": [
+   45.8,
+   37.8,
+   37.8,
+   43.0
+  ],
+  "wall_minutes": 45.8
+ },
+ "estimated_gpu_hours": {
+  "collection_preflight": 0.05,
+  "collection_full": 1.61,
+  "fit_preflight": 0.03,
+  "fit_full": 0.23,
+  "eval_preflight": 0.13,
+  "eval_full": 2.74
+ },
+ "estimated_gpu_hours_total": 4.8,
+ "jobs": {
+  "collection_preflight": [
+   "col_generate_pf",
+   "col_capture_pf",
+   "col_audit_pf",
+   "col_fetch_pf"
+  ],
+  "collection_full": [
+   "col_generate_w1",
+   "col_generate_w2",
+   "col_capture"
+  ],
+  "fit_preflight": [
+   "fit_pf",
+   "fit_audit_pf",
+   "fit_fetch_pf"
+  ],
+  "fit_full": [
+   "fit",
+   "fit_receipt",
+   "fit_fetch_full"
+  ],
+  "eval_preflight": [
+   "codealpaca_fresh_native_pf",
+   "codealpaca_fresh_mapped_pf",
+   "codealpaca_original_native_pf",
+   "codealpaca_original_mapped_pf",
+   "code_fresh_native_pf",
+   "code_fresh_mapped_pf",
+   "code_original_native_pf",
+   "code_original_mapped_pf",
+   "eval_fetch_pf"
+  ],
+  "eval_full": [
+   "codealpaca_fresh_native_p0",
+   "codealpaca_fresh_native_p1",
+   "codealpaca_fresh_native_p2",
+   "codealpaca_fresh_mapped_p0",
+   "codealpaca_fresh_mapped_p1",
+   "codealpaca_fresh_mapped_p2",
+   "codealpaca_original_native_p0",
+   "codealpaca_original_native_p1",
+   "codealpaca_original_native_p2",
+   "codealpaca_original_mapped_p0",
+   "codealpaca_original_mapped_p1",
+   "codealpaca_original_mapped_p2",
+   "code_fresh_native_p0",
+   "code_fresh_native_p1",
+   "code_fresh_native_p2",
+   "code_fresh_mapped_p0",
+   "code_fresh_mapped_p1",
+   "code_fresh_mapped_p2",
+   "code_original_native_p0",
+   "code_original_native_p1",
+   "code_original_native_p2",
+   "code_original_mapped_p0",
+   "code_original_mapped_p1",
+   "code_original_mapped_p2",
+   "eval_fetch_full"
+  ]
+ },
+ "gpu_jobs": 39,
+ "cpu_jobs": 8
+}

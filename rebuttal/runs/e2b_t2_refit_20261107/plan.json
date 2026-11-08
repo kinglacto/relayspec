@@ -1,0 +1,522 @@
+[
+ {
+  "tag": "codealpaca_fresh_native",
+  "cohort": "codealpaca_fresh",
+  "method": "native",
+  "harness": "matched",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "fresh",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+   "--cohort",
+   "codealpaca_fresh",
+   "--method",
+   "native",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_fresh",
+    "--method",
+    "native",
+    "--timing-pass",
+    "0"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_fresh",
+    "--method",
+    "native",
+    "--timing-pass",
+    "1"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_fresh",
+    "--method",
+    "native",
+    "--timing-pass",
+    "2"
+   ]
+  }
+ },
+ {
+  "tag": "codealpaca_fresh_mapped",
+  "cohort": "codealpaca_fresh",
+  "method": "mapped",
+  "harness": "matched",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "fresh",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+   "--cohort",
+   "codealpaca_fresh",
+   "--method",
+   "mapped",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_fresh",
+    "--method",
+    "mapped",
+    "--timing-pass",
+    "0"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_fresh",
+    "--method",
+    "mapped",
+    "--timing-pass",
+    "1"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_fresh",
+    "--method",
+    "mapped",
+    "--timing-pass",
+    "2"
+   ]
+  }
+ },
+ {
+  "tag": "codealpaca_original_native",
+  "cohort": "codealpaca_original",
+  "method": "native",
+  "harness": "matched",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "original",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+   "--cohort",
+   "codealpaca_original",
+   "--method",
+   "native",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_original",
+    "--method",
+    "native",
+    "--timing-pass",
+    "0"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_original",
+    "--method",
+    "native",
+    "--timing-pass",
+    "1"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_original",
+    "--method",
+    "native",
+    "--timing-pass",
+    "2"
+   ]
+  }
+ },
+ {
+  "tag": "codealpaca_original_mapped",
+  "cohort": "codealpaca_original",
+  "method": "mapped",
+  "harness": "matched",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "original",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+   "--cohort",
+   "codealpaca_original",
+   "--method",
+   "mapped",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_original",
+    "--method",
+    "mapped",
+    "--timing-pass",
+    "0"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_original",
+    "--method",
+    "mapped",
+    "--timing-pass",
+    "1"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval_matched.py",
+    "--cohort",
+    "codealpaca_original",
+    "--method",
+    "mapped",
+    "--timing-pass",
+    "2"
+   ]
+  }
+ },
+ {
+  "tag": "code_fresh_native",
+  "cohort": "code_fresh",
+  "method": "native",
+  "harness": "canonical",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "fresh",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+   "--cohort",
+   "code_fresh",
+   "--pair",
+   "T2",
+   "--task",
+   "code",
+   "--method",
+   "native",
+   "--temperature",
+   "0",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_fresh",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_fresh",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_fresh",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2"
+   ]
+  }
+ },
+ {
+  "tag": "code_fresh_mapped",
+  "cohort": "code_fresh",
+  "method": "mapped",
+  "harness": "canonical",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "fresh",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+   "--cohort",
+   "code_fresh",
+   "--pair",
+   "T2",
+   "--task",
+   "code",
+   "--method",
+   "mapped",
+   "--temperature",
+   "0",
+   "--timing-pass",
+   "0",
+   "--checkpoint",
+   "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_fresh",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_fresh",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_fresh",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors"
+   ]
+  }
+ },
+ {
+  "tag": "code_original_native",
+  "cohort": "code_original",
+  "method": "native",
+  "harness": "canonical",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "original",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+   "--cohort",
+   "code_original",
+   "--pair",
+   "T2",
+   "--task",
+   "code",
+   "--method",
+   "native",
+   "--temperature",
+   "0",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_original",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_original",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_original",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2"
+   ]
+  }
+ },
+ {
+  "tag": "code_original_mapped",
+  "cohort": "code_original",
+  "method": "mapped",
+  "harness": "canonical",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "prompts": "original",
+  "preflight": [
+   "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+   "--cohort",
+   "code_original",
+   "--pair",
+   "T2",
+   "--task",
+   "code",
+   "--method",
+   "mapped",
+   "--temperature",
+   "0",
+   "--timing-pass",
+   "0",
+   "--checkpoint",
+   "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors",
+   "--preflight"
+  ],
+  "commands": {
+   "0": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_original",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors"
+   ],
+   "1": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_original",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors"
+   ],
+   "2": [
+    "rebuttal/runs/e2b_t2_refit_20261107/e2b_eval.py",
+    "--cohort",
+    "code_original",
+    "--pair",
+    "T2",
+    "--task",
+    "code",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/e2b_t2_refit_20261107/fits/T2_subsetmatched_codealpaca_20260922_fivew/export/overrides.safetensors"
+   ]
+  }
+ }
+]

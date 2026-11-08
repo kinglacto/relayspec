@@ -1,0 +1,133 @@
+{
+ "stage": "preflight",
+ "passed": true,
+ "cases": [
+  {
+   "run": "4b_nacha_subset43_maps_full",
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "contract_reconstructed": true,
+    "export": true
+   },
+   "loss": [
+    0.42887336015701294,
+    0.47405052185058594
+   ],
+   "peak_gpu_bytes": 6517883392,
+   "seconds": 2.739317730010953
+  },
+  {
+   "run": "4b_nacha_subset43_body_r128",
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "contract_reconstructed": true,
+    "export": true
+   },
+   "loss": [
+    0.4243399500846863,
+    0.477211058139801
+   ],
+   "peak_gpu_bytes": 7632092672,
+   "seconds": 2.827238119993126
+  },
+  {
+   "run": "4b_medical_subset43_maps_full",
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "contract_reconstructed": true,
+    "export": true
+   },
+   "loss": [
+    3.152019500732422,
+    0.060249023139476776
+   ],
+   "peak_gpu_bytes": 5751995392,
+   "seconds": 2.5883549559803214
+  },
+  {
+   "run": "4b_medical_subset43_body_r128",
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "contract_reconstructed": true,
+    "export": true
+   },
+   "loss": [
+    3.171192169189453,
+    0.0600309856235981
+   ],
+   "peak_gpu_bytes": 6694507008,
+   "seconds": 2.668625972000882
+  },
+  {
+   "run": "identity 4b_math_subset43_maps_full",
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "contract_reconstructed": true,
+    "step1_loss_equal_l1": true,
+    "params_equal_l1": true
+   },
+   "step1_loss": 1.1443473100662231,
+   "l1_step1_loss": 1.1443473100662231
+  },
+  {
+   "run": "identity 4b_math_subset43_body_r128",
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "contract_reconstructed": true,
+    "step1_loss_equal_l1": true,
+    "params_equal_l1": true
+   },
+   "step1_loss": 1.1454395055770874,
+   "l1_step1_loss": 1.1454395055770874
+  }
+ ],
+ "timestamp": "2026-11-07T18:28:03.985576+00:00"
+}

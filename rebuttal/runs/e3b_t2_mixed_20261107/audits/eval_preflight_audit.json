@@ -1,0 +1,478 @@
+{
+ "passed": true,
+ "export_sha256": "9943bdfa35d9cc92ce0e0d5d2f73defd8a1bb8d2fdf5670f12d1edb56f286e66",
+ "dry_run": false,
+ "releases": 70,
+ "cases": [
+  {
+   "cell": "specbench",
+   "arm": "ar",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "specbench:339",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "The 2018 Formula One Australian Grand Prix was won by **Max"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 213,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player convicted of first-degree murder for killing her son in 2013. Hernandez, who had a $40 million contract, is set to testify in the trial. Attorney Doug Sheff stated that Ward wants to confront Hernandez directly and ask \"what happened\" and \"why.\" The lawsuit, filed in December 2013, was put on hold during the criminal trial but is now set to resume. Sheff p"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "74b75b9eaf87a4e54f605a2216ba69650f0456183c9c0d3ebc5a487b0e7294b0",
+    "f573e8aa43175eaf95ca5d3dc9bb17d0524271c0de9dddba23c901f1eb4cda00",
+    "3f2ab6901066c478dcd721ff86dab24c4dadb12f551bf54b61b840753b0e0123",
+    "01d92d183ca35dd4c0d012170a2cdd39bc1253cd9062f646e67606efb0749d92"
+   ]
+  },
+  {
+   "cell": "specbench",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "specbench:339",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "The 2018 Formula One Australian Grand Prix was won by **Max"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 292,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player convicted of first-degree murder for killing her son in 2013. Hernandez, who had a $40 million contract, is set to testify in the trial. Attorney Doug Sheff stated that Hernandez will be called to testify, allowing the family to confront him directly. Ward expressed her desire to ask Hernandez what happened and why, emphasizing the profound loss she and he"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "3e728a049057518f512af052dbb080189d46dfef7015f5cff8057811aa35ac2c",
+    "0785f2d2e3e980eef2fdc585f56ac40d374c59016c57d4ca8cb153032ae6e778",
+    "9077015acab098773179478abba65f80ec8fecce62e75248e978e3a795655c19",
+    "c3f750f6e99227f1675b212b4c0440f47fdf72fec4312f4306ec51262b597429",
+    "cf2530081ed474c8baede487d35f711ca9d2fed9d1485ab0e9902ca284f7d238",
+    "6b809e774a958df322889b14775c607b41276a2c3c5407b7e9fbc2c99854b54a",
+    "8f6ef4a18c986af70f32487d9a4403d945aa363ac525fb8809a5713732ee103f",
+    "7c0d6c391489c961edfb824a0639565f192f76ff37d463cb04b73d9f5acea86a",
+    "0d11be9ea022e0e7f19692ab2a42e562db3e58b286950af853e1c99a4bb6e200",
+    "d06ebd7371fb46b97d100ddb8158ec09ee5c619f0f0eccd3b2c3f91ec35baff1",
+    "dda0d67544986efd5a099ecc8076aa0d4aa2ada2dc7f12af9675a1388590f957",
+    "1b43380499cae989a23f2d618123d2ad08de95486158f1883ee1a7e230c10c8e"
+   ],
+   "info_prefix_equal_vs_ar": 7
+  },
+  {
+   "cell": "specbench",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "specbench:339",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "The 2018 Formula One Australian Grand Prix was won by **Max"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 292,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player convicted of first-degree murder for killing her son in 2013. Hernandez, who had a $40 million contract, is set to testify in the trial. Attorney Doug Sheff stated that Hernandez will be called to testify, allowing the family to confront him directly. Ward expressed her desire to ask Hernandez what happened and why, emphasizing the profound loss she and he"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "6a0d94219af93238427545582ed8bf5cdc345a5106b59b88238514838915853a",
+    "e9df32187cfc978113444281f40597e8658173b1739e4c694b3ba9fce9cc997a",
+    "a45a7ee40b298c0ad86f36f75875286a1d9525f03f92f27afcf6b06b4ba5798f",
+    "a7da391c44a081649acb058efb0b347b5e092ac79bc20d7ac5711e5e23156af6",
+    "0298fcf8e76b613c94262a29da3b69e49ab52454b692c1ccceb4e3df7ee71027",
+    "26d0fe166ad104c31ede283acb117e564e36db60e84d775dcb526f762f63b0f8",
+    "dd3f7182975410710f2721fca69c9299193b5b4e4ab576e3bc83a2945bba9740",
+    "0c43d8b9ef655cfbf0a8d9035e54ad523f986e281916873d73ff036b226fa61a",
+    "d8b2e5e71875b1f3fc7bd4f9dfcb70574d633e963feb6cf87aa4594f2df57c8d",
+    "467292f66c9ffa2458488629ac4fee4d8102b9397e64811335b16747070529a5",
+    "15071d41da192eef5ca042a4171cc6f7f09d5ae5ad440a191667d0d7b11f1069",
+    "e060215e80449613464917ab45793fe4eb4ce349a761b12b0bff4c71e95964fc"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "fresh_math",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "43949562adb875bec246a7b90894135eb19d8459231deb00133471964a2efb1d",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "We are asked to find **what percent of the integers from 1 to "
+    },
+    {
+     "id": "2a450439654a0832b80999b2727dcb6c300a8aff9a6e20ad15bae8927c2ae24e",
+     "cap": 2048,
+     "output_tokens": 998,
+     "text": "We are given a **Plinko board** with a **red line** indicating the **middle slot**. The ball is dropped from the **top-middle**, and at each peg, it has a **50% chance** of going **left** or **right**.\n\nWe are to find the **probability that the ball lands in the middle slot**.\n\n---\n\n### Step 1: Understand the structure\n\nFrom the Asymptote diagram, we can infer that the Plinko board has **8 rows of pegs**, and the ball is dropped from the **top-middle**.\n\nEach time the ball hits a peg, it has a *"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "830c480c23c582b1911cb4a72b6344fd69c446b79d89aca4a6ec2f86d9121b0d",
+    "78bed66521fb9f4c4ba0b0ecb998043257cb2491c383e5205dc17d126f4a82e9",
+    "be75132a17efb2edabda401fe8cc9fa8d022ec59789f35b69ae28fd2f5c079e9"
+   ],
+   "info_prefix_equal_vs_native": 7
+  },
+  {
+   "cell": "fresh_math",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "43949562adb875bec246a7b90894135eb19d8459231deb00133471964a2efb1d",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "We are asked to find **what percent of the integers from 1 to "
+    },
+    {
+     "id": "2a450439654a0832b80999b2727dcb6c300a8aff9a6e20ad15bae8927c2ae24e",
+     "cap": 2048,
+     "output_tokens": 998,
+     "text": "We are given a **Plinko board** with a **red line** indicating the **middle slot**. The ball is dropped from the **top-middle**, and at each peg, it has a **50% chance** of going **left** or **right**.\n\nWe are to find the **probability that the ball lands in the middle slot**.\n\n---\n\n### Step 1: Understand the structure\n\nFrom the Asymptote diagram, we can infer that the Plinko board has **8 rows of pegs**, and the ball is dropped from the **top-middle**.\n\nEach time the ball hits a peg, it has a *"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "56c8d5adea164338282829b8afade9a03f3e68c7214665dbbc695466cd96ed48",
+    "dfccee0508a7233ccc40f184c768b3ab4c2a6bc0ba47197529182edf93e59107",
+    "46615b68a51762b92de002541fff32e9ef46202a32a7d600dd777decc39e6292"
+   ]
+  },
+  {
+   "cell": "fresh_gsm",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "47fdea52803b03c9fc5d8c3e0e50f477be61a1f2c9a64a2fa0ea85113a038a96",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "We are given the following information:\n\n- **Movie C** is **1."
+    },
+    {
+     "id": "ea1a94714abe4579753b5bab0a5d4a5b49804efa45a9d3bedd7426e4e9c9506d",
+     "cap": 2048,
+     "output_tokens": 304,
+     "text": "We are given the total weight of each type of feed the farmer is buying, and we need to determine how many **trips** the farmer must make if the **truck can carry 2250 pounds per trip**.\n\n---\n\n### Step 1: Calculate the total weight of each type of feed\n\n- **Sugar cubes**:  \n  2 boxes × 1 pound = **2 pounds**\n\n- **Carrots**:  \n  4 bags × 12 pounds = **48 pounds**\n\n- **Hay**:  \n  42 bales × 75 pounds = **3150 pounds**\n\n- **Oats**:  \n  20 sacks × 65 pounds = **1300 pounds**\n\n---\n\n### Step 2: Add up"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "b12fbeb16a439a9d0874eda5b4a52b464414140db13a1fb4f113618aaea73bcf",
+    "8df67e17497d002d1c662fb3748697fb0bbd5a232baf6d8d041c7623361c04c3",
+    "1f5cda3b90d2f6e5b50a63e7afbfbe67cad09a02aceae83941b92e4b81b489d0"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "fresh_gsm",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "47fdea52803b03c9fc5d8c3e0e50f477be61a1f2c9a64a2fa0ea85113a038a96",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "We are given the following information:\n\n- **Movie C** is **1."
+    },
+    {
+     "id": "ea1a94714abe4579753b5bab0a5d4a5b49804efa45a9d3bedd7426e4e9c9506d",
+     "cap": 2048,
+     "output_tokens": 304,
+     "text": "We are given the total weight of each type of feed the farmer is buying, and we need to determine how many **trips** the farmer must make if the **truck can carry 2250 pounds per trip**.\n\n---\n\n### Step 1: Calculate the total weight of each type of feed\n\n- **Sugar cubes**:  \n  2 boxes × 1 pound = **2 pounds**\n\n- **Carrots**:  \n  4 bags × 12 pounds = **48 pounds**\n\n- **Hay**:  \n  42 bales × 75 pounds = **3150 pounds**\n\n- **Oats**:  \n  20 sacks × 65 pounds = **1300 pounds**\n\n---\n\n### Step 2: Add up"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "40f5f81bdeaa9a43ddc03b9320ff92faa11bb685a70cd745f3f33ce54f44ebe7",
+    "981fa1c27341f597cdc6de390f1640447a86a265cf45f04c4ffb0e3ecd851b4c",
+    "c610cb83f4111c133aaac06fa1a9a8c875360782713c42a3e61c4fe464801f62"
+   ]
+  },
+  {
+   "cell": "fresh_chat",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "39c976e0ac84520f6837f7b9297778206dc2eac1ac4b5e51720cc7b2f5ae0038",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "Spinach is a nutrient-dense leafy green that compares favorably to many"
+    },
+    {
+     "id": "0a64d51f67fa3503221eb744c7584c853a7147c20e7b0f311eb4daec0ab4af16",
+     "cap": 2048,
+     "output_tokens": 43,
+     "text": "Based on the passage, the writer would choose **Thomas Bjorn** as the captain for the European team in 2014. The writer explicitly states, \"Thomas Bjorn would be my choice.\""
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "8ab8d09268ff6338247a7a78fee28c87df8674dd05fb4ae77e5c7e710a89fa8e",
+    "5ceef4e1ee4034656466b81c5dfe3b8ae143acdd92a1d053ce85a8bc9a4cdbc3",
+    "ab81703023fa6a7820a5339b8e9653f437c802b5ed9920c25d4cba7cb8757b72"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "fresh_chat",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "39c976e0ac84520f6837f7b9297778206dc2eac1ac4b5e51720cc7b2f5ae0038",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "Spinach is a nutrient-dense leafy green that compares favorably to many"
+    },
+    {
+     "id": "0a64d51f67fa3503221eb744c7584c853a7147c20e7b0f311eb4daec0ab4af16",
+     "cap": 2048,
+     "output_tokens": 43,
+     "text": "Based on the passage, the writer would choose **Thomas Bjorn** as the captain for the European team in 2014. The writer explicitly states, \"Thomas Bjorn would be my choice.\""
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "0413002042c2daba4239b17291f79a5bdaaca87688c4abfacc2e2b36a04835d4",
+    "3524d23e53df64c2d98ff1db5216e77a150f972149ab58ed0e92f2febd98092c",
+    "d699340098e3325d4738cc2991c73b2046d4c111a564dec89453086ae450e04e"
+   ]
+  },
+  {
+   "cell": "fresh_code",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "d48cccf0e28f17230a7d9480028fb7489e7ebf7a265109f612883d4d24020e76",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "Here's the correct Python solution that follows the problem description and constraints:\n\n```python"
+    },
+    {
+     "id": "4c15e395538ad59f3c8da7ea6dcaa9696ecfa64984033c838687391518654155",
+     "cap": 2048,
+     "output_tokens": 1080,
+     "text": "To solve this problem, we need to find the **latest possible departure time** from each station `S` (for `S = 1` to `N-1`) such that we can reach station `N` via a sequence of trains.\n\n### Key Observations:\n- Each train route is defined by a **repeating schedule** of departures.\n- We need to **maximize the departure time** from each station `S` to reach station `N`.\n- This is a **graph problem** where we need to find the **longest path** in a **directed graph** with **weighted edges** (time-base"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "f629463992c91fef290ccce75c97d33a1f263f121e7e428c68906d85b279c027",
+    "43c7e0ac75a6d0b5dec0bdf420a70eaebc8615203bbe7924cadd9a03da9d94e4",
+    "48a6ca43937c46956a1e0bfd7bcb1ad8d9ad12cbf1e34f473bc733d36954c4c8"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "fresh_code",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "d48cccf0e28f17230a7d9480028fb7489e7ebf7a265109f612883d4d24020e76",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "Here's the correct Python solution that follows the problem description and constraints:\n\n```python"
+    },
+    {
+     "id": "4c15e395538ad59f3c8da7ea6dcaa9696ecfa64984033c838687391518654155",
+     "cap": 2048,
+     "output_tokens": 1080,
+     "text": "To solve this problem, we need to find the **latest possible departure time** from each station `S` (for `S = 1` to `N-1`) such that we can reach station `N` via a sequence of trains.\n\n### Key Observations:\n- Each train route is defined by a **repeating schedule** of departures.\n- We need to **maximize the departure time** from each station `S` to reach station `N`.\n- This is a **graph problem** where we need to find the **longest path** in a **directed graph** with **weighted edges** (time-base"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "70fb9ae5bffe74a03c9c7425f63c261111779622ef922dc68352ba975b9c4cf0",
+    "7c41c470b38df559dc372787f43cb6689d8af2ee670e8e3280aabb88c8c02a59",
+    "94fac888eed31961be61d76e86e4d9bfad4dae4495a7d1110ac2c6dbc2040791"
+   ]
+  },
+  {
+   "cell": "fresh_codealpaca",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "a9d6ef6d58f1b69fa98d15b01178a926ec696ed92c92e93e52b0ee078086e020",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "Sure! Below is a simple C++ program that creates a linked list of length"
+    },
+    {
+     "id": "0f0b88e2aa0b97c7e6fbbf0cec367733038a378963881499e86b1e9e2ed83a7d",
+     "cap": 2048,
+     "output_tokens": 219,
+     "text": "To center the `<h1>` tag horizontally on the page, you can add the `text-align: center;` style to the `<body>` element. Here's the edited HTML document:\n\n```html\n<html>\n  <head>\n    <title>My Page</title>\n    <style>\n      body {\n        text-align: center;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Page Title</h1>\n  </body>\n</html>\n```\n\n### Explanation:\n- The `<style>` block inside the `<head>` adds a CSS rule that centers the text within the `<body>`.\n- The `text-align: center;` property "
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "84c1d73db027ed14eb50c848e2e0058cf240a0e207c2d2ecfe4b51742d4fb54d",
+    "9c126fdf93c932fd03dd732a12631a71672c35803136d0297f45023150b909a3",
+    "a908a673efd947a82ab94a0c96d7b1c6985d31dce4d0026cbdafef3f2980606b"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "fresh_codealpaca",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "a9d6ef6d58f1b69fa98d15b01178a926ec696ed92c92e93e52b0ee078086e020",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "Sure! Below is a simple C++ program that creates a linked list of length"
+    },
+    {
+     "id": "0f0b88e2aa0b97c7e6fbbf0cec367733038a378963881499e86b1e9e2ed83a7d",
+     "cap": 2048,
+     "output_tokens": 219,
+     "text": "To center the `<h1>` tag horizontally on the page, you can add the `text-align: center;` style to the `<body>` element. Here's the edited HTML document:\n\n```html\n<html>\n  <head>\n    <title>My Page</title>\n    <style>\n      body {\n        text-align: center;\n      }\n    </style>\n  </head>\n  <body>\n    <h1>Page Title</h1>\n  </body>\n</html>\n```\n\n### Explanation:\n- The `<style>` block inside the `<head>` adds a CSS rule that centers the text within the `<body>`.\n- The `text-align: center;` property "
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "fa6c95ef3ccc7f968eefa4e6388d994b1f7525e5fbc9cb0060c9a14078508965",
+    "cda06bb661419fefc9b68347de22e8ff455eafef79da817879ac5da0c48bff1a",
+    "fe7f776755a15ec6bc90dac121813fdacbe99abe16ba51eecead9a02afb95d9a"
+   ]
+  },
+  {
+   "cell": "original_code",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "```python\nimport sys\nimport bisect\n\ndef main():\n    input ="
+    },
+    {
+     "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+     "cap": 2048,
+     "output_tokens": 541,
+     "text": "```python\nimport sys\n\ndef main():\n    import sys\n    input = sys.stdin.readline\n\n    N = int(input())\n\n    # We need to find the minimum number of friends M such that\n    # each bottle can be uniquely identified by the pattern of\n    # which friends it was given to.\n    # This is equivalent to finding the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n\n    # Now, we need to assign each bottle to a subset of friends\n    # such that each bottle is assigned to a uniq"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "dafa722475cc374af18d2212584fa839f83cb6a3cffc200bbb933ca64f6591f3",
+    "d625138d8f06a0f9d4648bd669ac731a1e6e98656c1f8da0b3f854d20cc877ad",
+    "9922502a4bd35540b6c85536712a19d214d2cf305c07f7b5ed3d6fa61a133416"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "original_code",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "```python\nimport sys\nimport bisect\n\ndef main():\n    input ="
+    },
+    {
+     "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+     "cap": 2048,
+     "output_tokens": 541,
+     "text": "```python\nimport sys\n\ndef main():\n    import sys\n    input = sys.stdin.readline\n\n    N = int(input())\n\n    # We need to find the minimum number of friends M such that\n    # each bottle can be uniquely identified by the pattern of\n    # which friends it was given to.\n    # This is equivalent to finding the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n\n    # Now, we need to assign each bottle to a subset of friends\n    # such that each bottle is assigned to a uniq"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "df75d678eae89967dd85db81d9964de6d1dd1072812f56ecaa035e5daf994c3e",
+    "44a0e08c3d76e3fd078e0727252f3c30a3f889f42d099d9f1d776028404c9106",
+    "54bba09cc850ab4ef3105af46ed4993fa158a346a0b858bda57c5f005d6cb898"
+   ]
+  },
+  {
+   "cell": "original_chat",
+   "arm": "mapped",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "To add a page of a Flutter app to the home screen (i.e.,"
+    },
+    {
+     "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+     "cap": 2048,
+     "output_tokens": 1503,
+     "text": "To find out when you can get food, you need to check the specific dates and times for the distribution locations in your area. Here's a summary of the food distribution times by county:\n\n### **Berkshire County**\n- **Adams Visitor Center**: 4th Friday, 12:30 – 1:30 p.m.\n- **Claire Teague Senior Center**: 2nd Wednesday, 1 – 3 p.m.\n- **Lee Council on Aging**: 2nd Wednesday, 12 p.m.\n- **Lenox Community Center**: 2nd Wednesday, 11:30 a.m. – 12:30 p.m.\n- **Mary Spitzer Center**: 4th Friday, 12:30 – 1:"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "87997d9428dcbcce00a819c4743020020044fd3dc60aafccb4771811c8df0f45",
+    "2b696bb22ee7e9b9fad64b809c4b13520ba25d3d5c3b0d442afea9c70b801fc5",
+    "e6a734541a81938658a74f069087449f44b18194439a6d77a11677d5b52065d5"
+   ],
+   "info_prefix_equal_vs_native": 8
+  },
+  {
+   "cell": "original_chat",
+   "arm": "native",
+   "problems": [],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+     "cap": 16,
+     "output_tokens": 16,
+     "text": "To add a page of a Flutter app to the home screen (i.e.,"
+    },
+    {
+     "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+     "cap": 2048,
+     "output_tokens": 1503,
+     "text": "To find out when you can get food, you need to check the specific dates and times for the distribution locations in your area. Here's a summary of the food distribution times by county:\n\n### **Berkshire County**\n- **Adams Visitor Center**: 4th Friday, 12:30 – 1:30 p.m.\n- **Claire Teague Senior Center**: 2nd Wednesday, 1 – 3 p.m.\n- **Lee Council on Aging**: 2nd Wednesday, 12 p.m.\n- **Lenox Community Center**: 2nd Wednesday, 11:30 a.m. – 12:30 p.m.\n- **Mary Spitzer Center**: 4th Friday, 12:30 – 1:"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "3533b403509263b609f929348f1b93c54c720e08e557db142772a9fefdbe2a55",
+    "2a6e251259bb6b16efebf0c9b34c814ad3c9e62827fbc2a792105f552223164d",
+    "b2c8ca3e7da800c66fae2448bbc74066c1f467429d30ca04a0296ca144bb82f6"
+   ]
+  }
+ ]
+}

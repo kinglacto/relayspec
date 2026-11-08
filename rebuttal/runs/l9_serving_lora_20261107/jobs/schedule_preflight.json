@@ -1,0 +1,49 @@
+{
+ "stage": "preflight",
+ "node": "node08",
+ "lanes": [
+  [
+   "body_gate_c4",
+   "micro_dry_preflight"
+  ],
+  [
+   "mapped_gate_c4"
+  ]
+ ],
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "jobs": 3,
+ "gpu_jobs": 3,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.35,
+ "time_limit_envelope_gpu_hours": 1.33,
+ "wall_minutes_estimate": 13.0,
+ "job_table": [
+  {
+   "name": "mapped_gate_c4",
+   "est": 8.0,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_gate_c4",
+   "est": 8.0,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "micro_dry_preflight",
+   "est": 5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  }
+ ]
+}

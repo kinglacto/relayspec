@@ -1,0 +1,275 @@
+{
+ "stage": "fallback_native",
+ "node": "node08",
+ "lanes": 4,
+ "o1": false,
+ "jobs": 12,
+ "gpu_jobs": 12,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 2.3,
+ "time_limit_envelope_gpu_hours": 11.75,
+ "estimated_wall_hours_laned": 0.6,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "ev_native_chat_p0",
+     "ev_native_code_p2",
+     "ev_native_gsm_p0"
+    ],
+    [
+     "ev_native_chat_p1",
+     "ev_native_math_p0",
+     "ev_native_gsm_p1"
+    ],
+    [
+     "ev_native_chat_p2",
+     "ev_native_math_p1",
+     "ev_native_gsm_p2"
+    ],
+    [
+     "ev_native_code_p0",
+     "ev_native_code_p1",
+     "ev_native_math_p2"
+    ]
+   ],
+   "wall_minutes": 36.0
+  }
+ ],
+ "commands": {
+  "ev_native_math_p0": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 10,
+   "after": []
+  },
+  "ev_native_gsm_p0": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 6,
+   "after": []
+  },
+  "ev_native_code_p0": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 60,
+   "est": 10,
+   "after": []
+  },
+  "ev_native_chat_p0": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 85,
+   "est": 20,
+   "after": []
+  },
+  "ev_native_math_p1": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "math",
+     "--timing-pass",
+     "1"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 10,
+   "after": []
+  },
+  "ev_native_gsm_p1": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "1"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 6,
+   "after": []
+  },
+  "ev_native_code_p1": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "code",
+     "--timing-pass",
+     "1"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 60,
+   "est": 10,
+   "after": []
+  },
+  "ev_native_chat_p1": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "1"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 85,
+   "est": 20,
+   "after": []
+  },
+  "ev_native_math_p2": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "math",
+     "--timing-pass",
+     "2"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 10,
+   "after": []
+  },
+  "ev_native_gsm_p2": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "2"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 6,
+   "after": []
+  },
+  "ev_native_code_p2": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "code",
+     "--timing-pass",
+     "2"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 60,
+   "est": 10,
+   "after": []
+  },
+  "ev_native_chat_p2": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "native",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "2"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 85,
+   "est": 20,
+   "after": []
+  }
+ }
+}

@@ -1,0 +1,31 @@
+\section{Models and evaluation protocol}\label{app:protocol}
+
+\subsection{Model pairs, feature layers and timing}\label{app:models}
+Table~\ref{tab:pair-contract} lists the cross-model pairs. The drafter body, token embedding, output head, fusion blocks and normalization stay frozen; Llama3.1-8B $\leftarrow$ Qwen3-4B keeps the source vocabulary and converts proposals through text at each block boundary. Qwen3-4B and Qwen3-8B use feature layers $[1,9,17,25,33]$, Llama3.1-8B $[1,8,15,22,29]$ and Llama3.2-3B $[1,7,13,19,25]$. LoRA-target maps are square (32.8M parameters for Qwen3-4B, 83.9M for Qwen3-8B), and the task LoRA is merged into the target for single-request evaluation. Revisions: Qwen3-4B \texttt{1cfa9a7}, Qwen3-8B \texttt{b968826}, their DFlash drafters \texttt{b74e3a3} and \texttt{9b41424}, and Unsloth Llama-3.1-8B/3.2-3B-Instruct \texttt{4699cc7} and \texttt{006f5dc}.
+\begin{table}[H]\centering
+\caption{DFlash transfer configurations. Shapes are rows $\times$ columns for each of five maps.}
+\label{tab:pair-contract}\footnotesize
+\begin{tabular}{@{}lllr@{}}\toprule
+Pair & Original target $\rightarrow$ new target & Each map shape & Parameters\\\midrule
+T1 &Qwen3-4B $\rightarrow$ Qwen3-8B &$2560\times4096$ &52,428,800\\
+T2 &Qwen3-8B $\rightarrow$ Qwen3-4B &$4096\times2560$ &52,428,800\\
+T3 &Llama3.1-8B $\rightarrow$ Llama3.2-3B &$4096\times3072$ &62,914,560\\
+T4 &Qwen3-4B $\rightarrow$ Llama3.1-8B &$2560\times4096$ &52,428,800\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Timing.}\label{app:timing} Single-request runs use PyTorch 2.13, Transformers 5.16.1 and DFlash 0.1.0 with BF16 and SDPA, block size 16 (AR uses the block-size-1 path) and Qwen thinking disabled. The timer covers the whole generation call, including prefill, and closes with a CUDA synchronization; setup and warmup are excluded. Throughput is the mean over requests of output tokens per second, and $\tau$ counts the tokens emitted after the prefill token per verification step.
+
+\subsection{Llama3.2-3B transfer without a native control}\label{app:llama-table}
+Llama3.2-3B has no DFlash drafter, so Table~\ref{tab:llama-transfer} compares the transferred Llama3.1-8B drafter only with AR.
+\begin{table}[H]\centering
+\caption{T3: Llama3.2-3B $\leftarrow$ Llama3.1-8B. Each row has 128 prompts.}
+\label{tab:llama-transfer}\footnotesize
+\begin{tabular}{lrrrr}\toprule
+Workload & AR (tokens/s) & RelaySpec (tokens/s) & RelaySpec/AR & $\tau$\\\midrule
+MATH&61.90&145.43&2.35$\times$&4.780\\
+GSM8K&64.45&140.60&2.18$\times$&4.159\\
+Code&63.09&118.57&1.88$\times$&3.440\\
+Chat&64.72&104.43&1.61$\times$&2.974\\\bottomrule
+\end{tabular}
+\end{table}

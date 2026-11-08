@@ -1,0 +1,48 @@
+{
+ "_comment": "TEMPLATE. Copy to binding/partner_binding.json at G1 and fill every <...> from intake/intake_report.json and the partner's own records. Every value must be copied from a partner record (path given in 'paper_record'); nothing is chosen by E4 except the loss switch, output locations and checkpoint paths. bind_check.py validates this file; e4_run.py executes only what it states.",
+ "case": "<A1 | A2>",
+ "case_reason": "<A1: the Table 6 rollouts AND features exist (inventory paths); A2: rollouts + eval prompts exist, features must be recaptured with the partner's capture code>",
+ "share_path": "<absolute path readable by yashas.kotre on node08, e.g. /scratch/node08/mukund.hebbar/sd2_share>",
+ "path_map": {"<absolute prefix used in the paper runs, e.g. /home/mukund.hebbar/sd2_baseline>": "{PARTNER}", "<e.g. the paper feature directory>": "<{PARTNER}/... (A1) or {NODE_RUNS}/capture/capture/<task>/... (A2)>"},
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "python_reason": "<the partner env if it is shared and readable (its path), else the rebuttal venv; record the partner env versions from intake R6>",
+ "env": {"PYTHONPATH": "{PARTNER}", "HF_HUB_OFFLINE": "1", "TRANSFORMERS_OFFLINE": "1"},
+ "pins": {"<partner-relative path of every code file the runs import, every paper record used below, every data manifest and eval prompt file>": "<sha256 from intake/partner_inventory.json>"},
+ "auf_function": {"file": "<partner-relative path>", "name": "<function used by the Table 6 RelaySpec+AUF and SD2+AUF (frozen) runs>", "sha256_of_file": "<sha256>"},
+ "auf_adapter": "binding/auf_adapter.py",
+ "loss_switch": {
+  "sd2ft_auf": {"mode": "option", "option": "<e.g. --objective>", "paper_value": "<e.g. kl>", "e4_value": "<e.g. auf, exactly the value of the Table 6 SD2+AUF (frozen) runs>"},
+  "omnidraft_auf": {"mode": "<option | substitution>", "option": "<if option>", "paper_value": "<if option>", "e4_value": "<if option>",
+                    "trainer_file": "<if substitution: partner-relative trainer path>", "target": "<if substitution: module-level loss name, e.g. reverse_kl_loss>",
+                    "replacement_module": "<if substitution: importable module of the AUF callable (partner module or binding.auf_trainer_adapter)>",
+                    "replacement_name": "<if substitution: callable name>"}
+ },
+ "allowed_changes": {"sd2ft_auf": ["<loss option>"], "omnidraft_auf": ["<loss option, or [] in substitution mode>"], "relayspec_auf": [], "unadapted": [], "sd2ft_kl": [], "omnidraft_rkl": []},
+ "output_options": ["<options that only name output locations / run names, e.g. --out, --output-dir, --run-name>"],
+ "checkpoint_options": ["<evaluation options that name the checkpoint to load, e.g. --ckpt>"],
+ "ar_disabled_by": "<option or cached-file mechanism that prevents the harness from re-running AR (sd2_comparison2.md 1.6: KiCad AR re-run cost ~6,400 s); must be identical to the paper cells' setting or shown not to affect the arm/unadapted timing>",
+ "preflight_overrides": {"fit": {"<e.g. --max-steps>": "2"}, "eval": {"<e.g. --limit>": "8"}, "capture": {"<e.g. --limit>": "4"}},
+ "cells": {
+  "fit": {
+   "sd2ft_auf": {"gsm8k": {"42": {"paper_record": "<partner path of the SD2-FT KL gsm8k seed-42 fit record>", "paper_argv": ["<argv of that paper run, from the record>"], "launcher": ["<e.g. -m, torch.distributed.run, --standalone, --nproc_per_node=2>"], "argv": ["<paper_argv with only the loss option and output locations changed; use {PARTNER} and {RUN}>"]}, "43": {}, "44": {}}, "kicad": {}, "nanocoder": {}},
+   "omnidraft_auf": {"gsm8k": {"42": {"paper_record": "<partner path of the OmniDraft 1-GPU fit job/record>", "paper_argv": [], "launcher": [], "argv": []}}},
+   "relayspec_auf": {"_comment": "A2 only (refit on recaptured features); same structure, no change allowed except outputs"}
+  },
+  "eval": {
+   "sd2ft_auf": {"gsm8k": {"42": {"paper_record": "<partner path of the SD2-FT KL gsm8k seed-42 evaluation record>", "paper_argv": [], "argv": ["<... {CKPT} replaced by {NODE_RUNS}/fit/sd2ft_auf/gsm8k/s42/<checkpoint file> ...>"]}}},
+   "omnidraft_auf": {},
+   "relayspec_auf": {"gsm8k": {"42": {"paper_record": "<RelaySpec AUF gsm8k seed-42 evaluation record>", "paper_argv": [], "argv": ["<A1: the paper checkpoint under {PARTNER}; A2: {NODE_RUNS}/fit/relayspec_auf/...>"]}}},
+   "unadapted": {"gsm8k": {"0": {"paper_record": "<unadapted gsm8k seed-42 reference record>", "paper_argv": [], "argv": []}, "1": {}, "2": {}}},
+   "sd2ft_kl": {"_comment": "O1 only: paper checkpoints re-timed"},
+   "omnidraft_rkl": {"_comment": "O1 only"}
+  },
+  "capture": {"_comment": "A2 only: per task, key 'all'", "gsm8k": {"all": {"paper_record": "<capture record>", "paper_argv": [], "argv": []}}}
+ },
+ "result_schema": {
+  "fit_summary": "<run-relative path of the trainer's summary file, e.g. summary.json>",
+  "fit_keys": {"steps": "<key path>", "final_loss": "<key path>", "trainable_params": "<key path>", "lr": "<key path>", "grad_clip": "<key path>", "weight_decay": "<key path>", "seed": "<key path>", "objective": "<key path>"},
+  "checkpoint_files": ["<run-relative checkpoint file names, e.g. drafter.pt, steering.pt / adapter files>"],
+  "eval_result": "<run-relative path of the evaluator's result file>",
+  "eval_keys": {"per_request_tps": "<key path to the list of per-request tokens/s>", "tps_mean": "<key path>", "tau": "<key path>", "n_prompts": "<key path>", "prompt_sha256": "<key path or null>", "cap": "<key path>", "output_tokens": "<key path>"}
+ }
+}

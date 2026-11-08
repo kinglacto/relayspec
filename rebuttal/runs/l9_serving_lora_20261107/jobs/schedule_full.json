@@ -1,0 +1,159 @@
+{
+ "stage": "full",
+ "node": "node08",
+ "lanes": [
+  [
+   "body_full_c1",
+   "body_full_c4",
+   "native_full_c8",
+   "body_full_c8",
+   "mapped_full_c8",
+   "body_full_c32",
+   "mapped_full_c32"
+  ],
+  [
+   "mapped_full_c1",
+   "native_full_c4",
+   "native_full_c16",
+   "mapped_full_c4",
+   "native_full_c32",
+   "body_full_c16",
+   "mapped_full_c16"
+  ]
+ ],
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "jobs": 14,
+ "gpu_jobs": 14,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 4.62,
+ "time_limit_envelope_gpu_hours": 12.08,
+ "wall_minutes_estimate": 139.0,
+ "job_table": [
+  {
+   "name": "mapped_full_c1",
+   "est": 45.8,
+   "limit": 115,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "mapped_full_c4",
+   "est": 16.5,
+   "limit": 45,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "mapped_full_c8",
+   "est": 10.7,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "mapped_full_c16",
+   "est": 8.3,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "mapped_full_c32",
+   "est": 7.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_full_c1",
+   "est": 59.2,
+   "limit": 150,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_full_c4",
+   "est": 21.2,
+   "limit": 55,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_full_c8",
+   "est": 13.6,
+   "limit": 35,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_full_c16",
+   "est": 10.5,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_full_c32",
+   "est": 9.5,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "native_full_c4",
+   "est": 27.5,
+   "limit": 70,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "native_full_c8",
+   "est": 17.3,
+   "limit": 45,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "native_full_c16",
+   "est": 18.4,
+   "limit": 50,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "native_full_c32",
+   "est": 11.4,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  }
+ ]
+}

@@ -1,0 +1,205 @@
+{
+ "stage": "headroom_pf",
+ "node": "node08",
+ "lanes": 4,
+ "optional": false,
+ "o1": false,
+ "headroom8b": true,
+ "jobs": 7,
+ "gpu_jobs": 7,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.23,
+ "time_limit_envelope_gpu_hours": 2.33,
+ "estimated_lane_wall_hours": 0.07,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "hrpf_4b_kicad",
+     "hrpf_4b_nanocoder"
+    ],
+    [
+     "hrpf_4b_math",
+     "hrpf_8b_codealpaca"
+    ],
+    [
+     "hrpf_4b_medical",
+     "hrpf_8b_math"
+    ],
+    [
+     "hrpf_4b_nacha"
+    ]
+   ],
+   "wall_minutes": 4.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "hrpf_4b_math": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "4b",
+    "--domain",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  },
+  "hrpf_4b_kicad": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "4b",
+    "--domain",
+    "kicad",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  },
+  "hrpf_4b_nanocoder": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "4b",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  },
+  "hrpf_8b_math": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "8b",
+    "--domain",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  },
+  "hrpf_8b_codealpaca": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "8b",
+    "--domain",
+    "codealpaca",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  },
+  "hrpf_4b_nacha": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "4b",
+    "--domain",
+    "nacha",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  },
+  "hrpf_4b_medical": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--base-target",
+    "--size",
+    "4b",
+    "--domain",
+    "medical",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2,
+   "after": []
+  }
+ }
+}

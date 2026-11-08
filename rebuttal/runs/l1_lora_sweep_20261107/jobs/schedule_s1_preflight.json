@@ -1,0 +1,114 @@
+{
+ "stage": "s1_preflight",
+ "node": "node08",
+ "lanes": 4,
+ "jobs": 5,
+ "gpu_jobs": 5,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.33,
+ "time_limit_envelope_gpu_hours": 1.67,
+ "estimated_wall_hours": 0.13,
+ "max_concurrent_gpus": 4,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "cappf_kicad",
+     "genpf_nanocoder"
+    ],
+    [
+     "cappf_math"
+    ],
+    [
+     "cappf_nanocoder"
+    ],
+    [
+     "genpf_math"
+    ]
+   ],
+   "wall_minutes": 8.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "genpf_math": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_generate.py",
+    "--scope",
+    "4b_math",
+    "--stage",
+    "generate",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "genpf_nanocoder": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_generate.py",
+    "--scope",
+    "4b_nanocoder",
+    "--stage",
+    "generate",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "cappf_math": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_capture.py",
+    "--domain",
+    "math",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "cappf_kicad": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_capture.py",
+    "--domain",
+    "kicad",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "cappf_nanocoder": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_capture.py",
+    "--domain",
+    "nanocoder",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  }
+ }
+}

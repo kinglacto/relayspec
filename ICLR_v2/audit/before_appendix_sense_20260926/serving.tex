@@ -1,0 +1,28 @@
+\section{Concurrent serving}\label{app:serving}
+
+\subsection{Serving configuration}\label{app:audit-serving}
+Figure~\ref{fig:serving} uses one vLLM 0.28.0 engine~\citep{kwon2023vllm} on one L40S with BF16, CUDA graphs and 15 DFlash proposals per block. It serves the Qwen3-4B target with its GSM8K, KiCad and NanoCoder LoRAs and a single frozen drafter, and each request selects its target LoRA and the matching five-map bank. Each point has 384 requests (128 per target) with response caps of 2,048 tokens (8,192 for KiCad); aggregate throughput divides all returned tokens by wall time, including the final drain.
+
+\subsection{Cross-model serving}
+Table~\ref{tab:cross-serving} compares the transferred and native drafters at 16 concurrent clients (128 prompts per workload, 2,048-token cap). The drafters differ in size, so this is a system comparison: RelaySpec is faster on MATH and GSM8K for Qwen3-8B $\leftarrow$ Qwen3-4B, at every client count we measured, and slower elsewhere.
+\begin{table}[!htbp]
+\centering
+\caption{Cross-transfer serving at 16 concurrent clients. The final column is RelaySpec/native. The higher throughput in each pair is bold.}
+\label{tab:cross-serving}
+\footnotesize
+\begin{tabular}{llrrr}\toprule
+New target $\leftarrow$ original target&Workload&Native (tokens/s)&RelaySpec (tokens/s)&Ratio\\\midrule
+Qwen3-8B $\leftarrow$ Qwen3-4B&MATH&2524.31&\textbf{2716.26}&\textbf{1.076$\times$}\\
+&GSM8K&2207.43&\textbf{2262.03}&\textbf{1.025$\times$}\\
+&Code&\textbf{1748.19}&1548.47&0.886$\times$\\
+&Chat&\textbf{1091.14}&1065.93&0.977$\times$\\\midrule
+Qwen3-4B $\leftarrow$ Qwen3-8B&MATH&\textbf{4482.42}&3710.76&0.828$\times$\\
+&GSM8K&\textbf{3160.99}&3078.87&0.974$\times$\\
+&Code&\textbf{2840.15}&2002.79&0.705$\times$\\
+&Chat&\textbf{1888.69}&1431.21&0.758$\times$\\\midrule
+Llama3.1-8B $\leftarrow$ Qwen3-4B&MATH&\textbf{1894.99}&1046.94&0.553$\times$\\
+&GSM8K&\textbf{1354.50}&853.13&0.630$\times$\\
+&Code&\textbf{1296.83}&636.97&0.491$\times$\\
+&Chat&\textbf{1440.04}&524.40&0.364$\times$\\\bottomrule
+\end{tabular}
+\end{table}

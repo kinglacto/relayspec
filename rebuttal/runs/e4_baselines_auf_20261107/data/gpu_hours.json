@@ -1,0 +1,176 @@
+{
+ "recorded": {
+  "sd2ft_fit_2gpu": {
+   "kicad": 840.6666666666666,
+   "other": 372,
+   "jobs": [
+    37482,
+    37483,
+    37484,
+    37485,
+    37486,
+    37487,
+    37488,
+    37489,
+    37490
+   ],
+   "seconds": [
+    370,
+    370,
+    874,
+    366,
+    833,
+    381,
+    374,
+    371,
+    815
+   ]
+  },
+  "omnidraft_fit_1gpu": {
+   "gsm8k": 552.3333333333334,
+   "kicad": 1015.3333333333334,
+   "nanocoder": 559.3333333333334
+  },
+  "omnidraft_fit_2gpu_timing": {
+   "gsm8k": 299.6666666666667,
+   "kicad": 719.6666666666666,
+   "nanocoder": 308.3333333333333
+  },
+  "omnidraft_eval_1gpu": {
+   "gsm8k": 145,
+   "kicad": 1279.3333333333333,
+   "nanocoder": 256.6666666666667
+  },
+  "unadapted_nanocoder_s42_eval": 274
+ },
+ "minutes_per_job": {
+  "fit_sd2ft": {
+   "gsm8k": 6.2,
+   "kicad": 14.011111111111111,
+   "nanocoder": 6.2
+  },
+  "fit_omnidraft": {
+   "gsm8k": 9.205555555555556,
+   "kicad": 16.922222222222224,
+   "nanocoder": 9.322222222222223
+  },
+  "eval_omnidraft": {
+   "gsm8k": 2.4166666666666665,
+   "kicad": 21.32222222222222,
+   "nanocoder": 4.277777777777778
+  },
+  "eval_sd2ft": {
+   "gsm8k": 5.018026149374263,
+   "kicad": 43.57861131596634,
+   "nanocoder": 7.676320319349657
+  },
+  "eval_unadapted": {
+   "gsm8k": 5.01452561993641,
+   "kicad": 47.98675025567722,
+   "nanocoder": 7.645622096393874
+  },
+  "eval_relayspec": {
+   "gsm8k": 2.497475215131425,
+   "kicad": 13.971209774565478,
+   "nanocoder": 3.9408967168486995
+  },
+  "fit_relayspec": {
+   "gsm8k": 3.85,
+   "kicad": 10.4,
+   "nanocoder": 4.0
+  },
+  "capture": {
+   "gsm8k": 6.066666666666666,
+   "nanocoder": 6.466666666666667,
+   "kicad": 35.53639999999999
+  }
+ },
+ "gpus_per_job": {
+  "fit_sd2ft": 2,
+  "fit_omnidraft": 1,
+  "fit_relayspec": 2,
+  "eval_omnidraft": 1,
+  "eval_sd2ft": 1,
+  "eval_unadapted": 1,
+  "eval_relayspec": 1,
+  "capture": 1
+ },
+ "stages_gpu_h": {
+  "stage (CPU, copy + hash the partner tree)": 0.0,
+  "fit preflights (6: 2 arms x 3 tasks, seed 42, 2 updates)": 0.6,
+  "eval preflights (9: 3 unadapted, 6 arm checkpoints of the fit preflight; +3 RelaySpec in A1)": 0.8,
+  "fits SD2-FT + AUF (9, 2 GPUs)": 2.641111111111111,
+  "fits OmniDraft + AUF (9, 1 GPU, 4 accumulation steps)": 1.7725000000000002,
+  "evals SD2-FT + AUF (9, 1 pass)": 2.8136478892345136,
+  "evals OmniDraft + AUF (9, 1 pass)": 1.4008333333333332,
+  "unadapted (3 tasks x 3 passes)": 3.032344898600375,
+  "RelaySpec AUF control (9 paper checkpoints re-timed, 1 pass)": 1.02047908532728
+ },
+ "core_gpu_h": 14.080916317606611,
+ "optional_gpu_h": {
+  "O1: own-loss Table 6 checkpoints re-timed (SD2-FT KL 9 + OmniDraft rKL 9)": 4.214481222567847,
+  "A2: feature recapture with the partner capture code (3 tasks, 4,096 + 128 held-out) + bounded capture preflights": 1.0011622222222223,
+  "A2: RelaySpec AUF refit on the recaptured data (9, 2 GPUs)": 1.825
+ },
+ "overhead_gpu_h_included": {
+  "SD2-FT+AUF evaluations: in-process unadapted re-timing (9)": 1.713769651468577,
+  "unadapted cells: SD2+AUF frozen re-timing (9)": 1.218575247131798
+ },
+ "totals": {
+  "core": 14.080916317606611,
+  "core_plus_O1": 18.29539754017446,
+  "A2": 16.907078539828834
+ },
+ "limits_min": {
+  "fit_sd2ft": {
+   "gsm8k": 20,
+   "kicad": 40,
+   "nanocoder": 20
+  },
+  "fit_omnidraft": {
+   "gsm8k": 25,
+   "kicad": 45,
+   "nanocoder": 25
+  },
+  "fit_relayspec": {
+   "gsm8k": 15,
+   "kicad": 30,
+   "nanocoder": 15
+  },
+  "eval_omnidraft": {
+   "gsm8k": 10,
+   "kicad": 60,
+   "nanocoder": 15
+  },
+  "eval_sd2ft": {
+   "gsm8k": 15,
+   "kicad": 90,
+   "nanocoder": 20
+  },
+  "eval_relayspec": {
+   "gsm8k": 10,
+   "kicad": 45,
+   "nanocoder": 15
+  },
+  "eval_unadapted": {
+   "gsm8k": 15,
+   "kicad": 100,
+   "nanocoder": 20
+  },
+  "capture": {
+   "gsm8k": 30,
+   "kicad": 120,
+   "nanocoder": 30
+  },
+  "preflight": 20,
+  "cpu": 240
+ },
+ "reservation_gpu_h": {
+  "core": 40.5
+ },
+ "notes": [
+  "SD2-FT fit minutes are the recorded KL fits; the frozen-drafter AUF fits were faster than KL (176 vs 275 s), so this is an upper estimate. sd2_comparison2.md quotes ~3.6 GPU-h for its 9 fits (includes overhead the sacct elapsed already contains).",
+  "Partner SD2-FT evaluation jobs took ~2 h on KiCad because the harness re-ran AR (no cached AR); E4 binds --skip-ar (README D3, ar_disabled_by).",
+  "Amendment 2: SD2-FT+AUF evaluations include an in-process unadapted pass and the unadapted cells an SD2+AUF frozen pass (overhead_gpu_h_included); both are inside the core estimate."
+ ]
+}

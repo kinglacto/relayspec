@@ -1,0 +1,30 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Training-example and anchor sweeps of the five maps behind Figure~\ref{fig:scaling-main} (AUF). The 4,096-example, 32-anchor points are the first of the three fits averaged in Table~\ref{tab:main}.}\label{tab:audit-scalinglora}\\\toprule
+Workload & Examples & Anchors & TPS & $\times$unadapted & $\tau$ & \hd{Fit\\time (s)}\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Workload & Examples & Anchors & TPS & $\times$unadapted & $\tau$ & \hd{Fit\\time (s)}\\\midrule\endhead\bottomrule\endfoot
+GSM8K & 4096 & 8 & 171.43 & 1.3485 & 5.797 & 70.20\\
+GSM8K & 4096 & 24 & 174.33 & 1.3713 & 5.924 & 121.09\\
+GSM8K & 4096 & 32 & 174.90 & 1.3758 & 5.992 & 159.76\\
+GSM8K & 4096 & 64 & 175.44 & 1.3800 & 6.044 & 293.66\\
+GSM8K & 4096 & 128 & 182.39 & 1.4347 & 6.112 & 548.78\\
+GSM8K & 8192 & 32 & 179.11 & 1.4088 & 6.065 & 309.52\\
+GSM8K & 12288 & 32 & 186.85 & 1.4698 & 6.134 & 466.97\\
+GSM8K & 16384 & 32 & 184.28 & 1.4495 & 6.198 & 618.88\\
+KiCad & 4096 & 8 & 260.77 & 1.5965 & 10.006 & 178.18\\
+KiCad & 4096 & 24 & 298.47 & 1.8273 & 11.137 & 260.22\\
+KiCad & 4096 & 32 & 309.56 & 1.8952 & 11.259 & 319.25\\
+KiCad & 4096 & 64 & 317.91 & 1.9463 & 11.717 & 448.98\\
+KiCad & 4096 & 128 & 330.35 & 2.0224 & 11.930 & 788.16\\
+KiCad & 8192 & 32 & 332.56 & 2.0360 & 12.096 & 662.57\\
+KiCad & 12288 & 32 & 347.75 & 2.1290 & 12.419 & 1034.44\\
+KiCad & 16384 & 32 & 347.85 & 2.1296 & 12.594 & 1426.56\\
+Nano\-Coder & 4096 & 8 & 157.26 & 1.0470 & 5.331 & 69.94\\
+Nano\-Coder & 4096 & 24 & 165.76 & 1.1036 & 5.517 & 125.28\\
+Nano\-Coder & 4096 & 32 & 162.32 & 1.0807 & 5.549 & 165.37\\
+Nano\-Coder & 4096 & 64 & 169.21 & 1.1265 & 5.587 & 298.66\\
+Nano\-Coder & 4096 & 128 & 169.28 & 1.1270 & 5.625 & 586.43\\
+Nano\-Coder & 8192 & 32 & 172.25 & 1.1467 & 5.605 & 327.32\\
+Nano\-Coder & 12288 & 32 & 167.33 & 1.1140 & 5.607 & 490.16\\
+Nano\-Coder & 16384 & 32 & 169.88 & 1.1310 & 5.672 & 656.52\\
+\end{longtable}\endgroup

@@ -1,0 +1,129 @@
+{
+ "stage": "s1",
+ "node": "node09",
+ "lanes": 2,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 6,
+ "gpu_jobs": 4,
+ "cpu_jobs": 2,
+ "estimated_gpu_hours": 7.25,
+ "time_limit_envelope_gpu_hours": 17.0,
+ "estimated_lane_wall_hours": 5.0,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "gen_nacha"
+    ],
+    [
+     "gen_medical"
+    ]
+   ],
+   "wall_minutes": 300.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "gen_nacha": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_nacha",
+    "--stage",
+    "generate"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 600,
+   "est": 300,
+   "after": []
+  },
+  "cap_nacha": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_nacha",
+    "--stage",
+    "capture"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 240,
+   "est": 85,
+   "after": [
+    "gen_nacha"
+   ]
+  },
+  "bind_nacha": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_bind.py",
+    "--scope",
+    "4b_nacha"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 120,
+   "est": 30,
+   "after": [
+    "cap_nacha"
+   ]
+  },
+  "gen_medical": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_medical",
+    "--stage",
+    "generate"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 120,
+   "est": 35,
+   "after": []
+  },
+  "cap_medical": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_medical",
+    "--stage",
+    "capture"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "gen_medical"
+   ]
+  },
+  "bind_medical": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_bind.py",
+    "--scope",
+    "4b_medical"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 120,
+   "est": 30,
+   "after": [
+    "cap_medical"
+   ]
+  }
+ }
+}

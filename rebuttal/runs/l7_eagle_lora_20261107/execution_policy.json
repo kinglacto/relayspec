@@ -1,0 +1,14 @@
+{
+ "stage_authorized": true,
+ "repro_authorized": true,
+ "capture_preflight_authorized": true,
+ "capture_authorized": true,
+ "fit_preflight_authorized": true,
+ "fit_authorized": true,
+ "eval_authorized": true,
+ "kicad_authorized": true,
+ "o1_equal_params_authorized": true,
+ "o2_l1_lr_authorized": true,
+ "o3_kicad_passes_authorized": false,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 6). Flags are read by every wrapper (common_l7.guard: l7_stage, l7_sources, l7_capture, l7_train, l7_evaluate, l7_loadcheck, l7_export_audit) together with a Slurm allocation check. kicad_authorized enables part B (KiCad); o1/o2/o3 are optional extensions decided before any L7 evaluation output exists. 2026-11-07: A1 (Part B yes, O1 yes, O2 yes, O3 no) + O2 comparison rule approved -> G1 stage A/B authorized. 2026-11-07: G1 stage A/B completed (60072-60075) -> G2 repro + capture gates authorized. 2026-11-08: G2 released (repro exact) -> G3 captures authorized. 2026-11-08: captures math + nanocoder released -> G4 fit gates (part A) authorized. 2026-11-08: G4 fit gates math/nanocoder released -> G5 fits (incl. O1, O2) authorized. 2026-11-08: G5 fits released (KiCad all 5 arms; math/nanocoder maps + lora_r128; O1/O2 math/nanocoder pending their retry) -> G6 evaluations authorized."
+}

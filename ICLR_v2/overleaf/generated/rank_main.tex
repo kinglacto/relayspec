@@ -1,0 +1,13 @@
+\begin{table}[!htbp]\centering
+\caption{Best rank-$r$ approximation of each learned correction $W_i-I$ (truncated singular-value decomposition, identity kept) for the Qwen3-4B LoRA targets. $\tau$ is the acceptance length on 128 prompts per task, and ``\% of gain'' is the share of the full correction's gain over the unadapted drafter that the truncated correction keeps. Each map has 2,560 directions.}\label{tab:rank-main}
+\footnotesize\begin{tabular}{@{}lrrrr@{}}\toprule
+&\multicolumn{2}{c}{GSM8K}&\multicolumn{2}{c}{NanoCoder}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Rank $r$ per map&$\tau$&\% of gain&$\tau$&\% of gain\\\midrule
+Unadapted (0) & 4.472 & 0 & 5.111 & 0\\
+1 & 4.913 & 29 & 5.239 & 29\\
+2 & 5.072 & 40 & 5.259 & 34\\
+64 & 5.931 & 96 & -- & --\\
+128 & 5.928 & 96 & 5.492 & 86\\
+256 & 5.964 & 98 & 5.521 & 93\\
+Full (2,560) & 5.988 & 100 & 5.552 & 100\\
+\bottomrule\end{tabular}\end{table}

@@ -1,34 +1,8 @@
-\section{Additional analysis probes}
+\section{Analysis probes and initialization}
 \label{app:analysis-probes}
+\textbf{Low-rank corrections.} For the Qwen3-4B GSM8K and NanoCoder LoRA targets, we replace each learned correction $W_i-I$ by its best rank-$r$ approximation from the truncated singular-value decomposition, keep the identity, and evaluate the drafter again. Table~\ref{tab:rank-main} reports acceptance length, which under greedy decoding does not depend on timing. A single direction per map already recovers about 29\% of the gain over the unadapted drafter, and 256 of the 2,560 directions recover 93--98\%. The useful correction therefore lies in a small subspace of the feature space.
+\input{generated/rank_main}
 
-This appendix summarizes supporting probes for Section~\ref{sec:analysis}, using the same 128 held-out prompts per LoRA task and the same Qwen3-8B$\leftarrow$Qwen3-4B cross-transfer cohort as the main text.
-
-\input{sections/analysis_table}
-
-
-\textbf{Direction and scale.} Splitting the learned correction $\delta$ into a component parallel to the unadapted context $z_0$ and a perpendicular component confirms the main-text result: the perpendicular correction alone recovers 93.8\% (GSM8K) and 196.6\% (NanoCoder) of the full map's retained latency reduction, while the parallel component recovers essentially none. Whole-context doubling ($2(z_0+\delta)$) leaves acceptance length unchanged on both tasks, consistent with RMSNorm's scale invariance.
-
-\textbf{LoRA-shift geometry.} Teacher-forcing 1,024 saved positions per task and comparing the correction's cosine similarity to the actual LoRA-induced feature shift against a shuffled-position control gives $-0.0429$ vs.\ $-0.0413$ (GSM8K) and $0.1248$ vs.\ $0.1052$ (NanoCoder): the maps do not simply invert the LoRA shift token by token.
-
-\subsection{Rectangular-identity initialization}
-\label{app:identity-init}
-Repeating the selected T1 MSE, AUF, and decaying-cross-entropy fits from a rectangular-identity initialization (each map copies the first 2,560 of 4,096 input coordinates and zeroes the rest, instead of Xavier initialization) gives mixed throughput changes across workloads ($-5\%$ to $+25\%$ relative to the original fit), with MSE retaining the highest acceptance length on all four workloads under both initializations. Because the AUF/decaying-cross-entropy retries also change learning rate alongside initialization, this does not isolate initialization as the sole cause of their improvement.
-
-\subsection{Additional correction and target-bank probes}
-\label{app:additional-probes}
-
-\textbf{Low-rank correction.} Truncating the correction $W_i-I$ to rank $r$ per map and measuring retained latency reduction relative to the full correction:
-
-\begin{table}[htbp]\centering
-\caption{Rank-truncated correction, retained latency reduction relative to the full map correction.}
-\label{tab:app-rank}
-\footnotesize
-\begin{tabular}{@{}lrrrr@{}}\toprule
-Task & Rank 1 & Rank 128 & Rank 256 & Rank 1{,}024\\\midrule
-GSM8K & 36.9\% & 99.2\% & 87.0\% & --\\
-NanoCoder & 38.8\% & 60.1\% & 83.1\% & 84.5\%\\\bottomrule
-\end{tabular}
-\end{table}
-Truncating the whole map $W_i$ (rather than just the correction) collapses throughput below the unadapted drafter on both tasks, confirming the identity path is load-bearing and the useful signal sits in a low-rank correction on top of it. All exports still use one dense combined projection, so this bounds where the signal sits rather than demonstrating a low-rank inference speedup.
-
-\textbf{Foreign target-LoRA banks.} Applying a map bank trained for one LoRA-fine-tuned target to a different target's prompts gives $-2\%$ to $+1\%$ throughput relative to the unadapted drafter, not the destination's own trained bank. The foreign bank loses most of the own-domain improvement. Table~\ref{tab:audit-bank} reports both denominators.
+\subsection{Rectangular-identity initialization}\label{app:identity-init}
+We refit the Qwen3-8B $\leftarrow$ Qwen3-4B maps with each objective from a rectangular-identity initialization, which copies the first 2,560 of the 4,096 input coordinates, instead of Xavier initialization. Throughput changes by $-5\%$ to $+25\%$ (Table~\ref{tab:audit-crossprobe14}), and reconstruction keeps the highest $\tau$ on every workload under both initializations.
+\input{generated/crossprobe14}

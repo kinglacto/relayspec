@@ -1,0 +1,11 @@
+\begin{table}[H]\centering\caption{Acceptance length on 128 prompts per LoRA task when the learned correction of the fused context is split into its components parallel and perpendicular to the unadapted context $z_0$. Best is bold and second best underlined.}
+\label{tab:direction-main}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}\toprule
+Context&GSM8K $\tau$&NanoCoder $\tau$\\\midrule
+Unadapted $z_0$&4.472&5.111\\
+Full RelaySpec&\textbf{5.988}&\textbf{5.552}\\
+Parallel correction&4.466&5.114\\
+Perpendicular&\underline{5.924}&\underline{5.527}\\\bottomrule
+\end{tabular}
+\end{table}

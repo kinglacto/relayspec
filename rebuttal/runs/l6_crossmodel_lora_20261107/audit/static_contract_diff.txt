@@ -1,0 +1,11 @@
+S1 pins OK (35 files)
+S2 regression.py substitution (only change):
+    -    destination = HERE / ("preflight" if args.preflight else "fits") / run_id(pair, domain)
+    +    destination = L6_OUT / ("preflight" if args.preflight else "fits") / run_id(pair, domain)
+S2 solver code map == paper closed-form contract code map
+S3 xavier_r128_lr1e-4: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id'] (+ rebuttal block)
+S3 lsq_r128_lr1e-4: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id'] (+ rebuttal block)
+S3 xavier_r128_lr1e-3: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.lr'] (+ rebuttal block)
+S3 lsq_r128_lr1e-3: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.lr'] (+ rebuttal block)
+S4 body LoRA config == assets.body_only {'r': '128', 'lora_alpha': '256', 'lora_dropout': '0', 'bias': "'none'", 'target_modules': "['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']"} == auf32 build(body_r128) (alpha = 2r)
+S5 evaluator code map vs paper T1 contracts: differs only in never-imported ['monitor_e2.py', 'restore_t4_native.py', 'restore_t4_target.py', 'test_timing.py', 'timing_matrix.py'] (+ l6/l6_eval.py, l6/common_l6.py)

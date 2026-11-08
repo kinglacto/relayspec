@@ -1,0 +1,454 @@
+{
+ "stage": "preflight",
+ "passed": true,
+ "cases": [
+  {
+   "run": "4b_math_subset43_mapsdelta_r180_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.1443473100662231,
+    0.35346144437789917
+   ],
+   "trainable_parameters": 4608000,
+   "peak_gpu_bytes": 4013769728,
+   "seconds": 1.7904358159867115,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_math_subset43_mapsdelta_r384_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.1443473100662231,
+    0.3494049906730652
+   ],
+   "trainable_parameters": 9830400,
+   "peak_gpu_bytes": 4132284928,
+   "seconds": 2.0695499620051123,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_math_subset43_mapsdelta_r768_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.1443473100662231,
+    0.3452930152416229
+   ],
+   "trainable_parameters": 19660800,
+   "peak_gpu_bytes": 4338626560,
+   "seconds": 1.9448317399946973,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_math_subset43_maps_r384_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.5739988088607788,
+    0.8255297541618347
+   ],
+   "trainable_parameters": 9830400,
+   "peak_gpu_bytes": 4128985088,
+   "seconds": 1.8109975510160439,
+   "problems": []
+  },
+  {
+   "run": "4b_math_subset43_maps_r768_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.4012689590454102,
+    0.44943761825561523
+   ],
+   "trainable_parameters": 19660800,
+   "peak_gpu_bytes": 4355285504,
+   "seconds": 1.8962199320085347,
+   "problems": []
+  },
+  {
+   "run": "4b_math_subset43_maps_full_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.1443473100662231,
+    0.3452740013599396
+   ],
+   "trainable_parameters": 32768000,
+   "peak_gpu_bytes": 4620900352,
+   "seconds": 2.1664628029975574,
+   "problems": [],
+   "I2_contract_equals_L1": true,
+   "I2_step1_equal": true,
+   "I2_step2_rel_diff": 0.005124622697002615,
+   "I2_step2_flag": true,
+   "l1_loss": [
+    1.1443473100662231,
+    0.34705251455307007
+   ]
+  },
+  {
+   "run": "4b_kicad_subset43_mapsdelta_r180_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.0800812244415283,
+    0.36084887385368347
+   ],
+   "trainable_parameters": 4608000,
+   "peak_gpu_bytes": 5106454528,
+   "seconds": 2.0040979299810715,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_kicad_subset43_mapsdelta_r384_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.0800812244415283,
+    0.3643430769443512
+   ],
+   "trainable_parameters": 9830400,
+   "peak_gpu_bytes": 5237323264,
+   "seconds": 2.0395075010019355,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_kicad_subset43_mapsdelta_r768_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.0800812244415283,
+    0.3595317602157593
+   ],
+   "trainable_parameters": 19660800,
+   "peak_gpu_bytes": 5473196544,
+   "seconds": 2.1785461280087475,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_kicad_subset43_maps_r384_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    0.9629143476486206,
+    0.39722347259521484
+   ],
+   "trainable_parameters": 9830400,
+   "peak_gpu_bytes": 5233699840,
+   "seconds": 2.1536658980185166,
+   "problems": []
+  },
+  {
+   "run": "4b_kicad_subset43_maps_r768_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.0423088073730469,
+    0.3577337861061096
+   ],
+   "trainable_parameters": 19660800,
+   "peak_gpu_bytes": 5472944640,
+   "seconds": 2.0970310249831527,
+   "problems": []
+  },
+  {
+   "run": "4b_kicad_subset43_maps_full_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.0800812244415283,
+    0.37602943181991577
+   ],
+   "trainable_parameters": 32768000,
+   "peak_gpu_bytes": 5678492160,
+   "seconds": 2.5887101230036933,
+   "problems": [],
+   "I2_contract_equals_L1": true,
+   "I2_step1_equal": true,
+   "I2_step2_rel_diff": 0.0051962081638083435,
+   "I2_step2_flag": true,
+   "l1_loss": [
+    1.0800812244415283,
+    0.37408560514450073
+   ]
+  },
+  {
+   "run": "4b_nanocoder_subset43_mapsdelta_r180_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    0.9296515583992004,
+    0.06515699625015259
+   ],
+   "trainable_parameters": 4608000,
+   "peak_gpu_bytes": 4999367168,
+   "seconds": 1.7449907610134687,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_nanocoder_subset43_mapsdelta_r384_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    0.9296515583992004,
+    0.06459416449069977
+   ],
+   "trainable_parameters": 9830400,
+   "peak_gpu_bytes": 5126061568,
+   "seconds": 2.038625504996162,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_nanocoder_subset43_mapsdelta_r768_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    0.9296515583992004,
+    0.0654231607913971
+   ],
+   "trainable_parameters": 19660800,
+   "peak_gpu_bytes": 5359589888,
+   "seconds": 1.9793736269930378,
+   "problems": [],
+   "I1_step1_equals_L1_maps_full": true
+  },
+  {
+   "run": "4b_nanocoder_subset43_maps_r384_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    1.2104790210723877,
+    0.40668487548828125
+   ],
+   "trainable_parameters": 9830400,
+   "peak_gpu_bytes": 5125560832,
+   "seconds": 1.8494095659989398,
+   "problems": []
+  },
+  {
+   "run": "4b_nanocoder_subset43_maps_r768_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    0.9087202548980713,
+    0.13228465616703033
+   ],
+   "trainable_parameters": 19660800,
+   "peak_gpu_bytes": 5362321408,
+   "seconds": 2.174807017989224,
+   "problems": []
+  },
+  {
+   "run": "4b_nanocoder_subset43_maps_full_lr1e-3",
+   "checks": {
+    "complete": true,
+    "finite": true,
+    "frozen_unchanged": true,
+    "params": true,
+    "recipe": true,
+    "lr": true,
+    "pins_equal_paper": true,
+    "manifest": true,
+    "export": true,
+    "contract_reconstructed": true
+   },
+   "loss": [
+    0.9296515583992004,
+    0.06416540592908859
+   ],
+   "trainable_parameters": 32768000,
+   "peak_gpu_bytes": 5575022080,
+   "seconds": 2.6346818339952733,
+   "problems": [],
+   "I2_contract_equals_L1": true,
+   "I2_step1_equal": true,
+   "I2_step2_rel_diff": 0.0,
+   "I2_step2_flag": false,
+   "l1_loss": [
+    0.9296515583992004,
+    0.06416540592908859
+   ]
+  }
+ ],
+ "timestamp": "2026-11-07T14:08:59.412179+00:00"
+}

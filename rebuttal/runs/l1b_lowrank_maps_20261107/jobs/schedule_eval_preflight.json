@@ -1,0 +1,174 @@
+{
+ "stage": "eval_preflight",
+ "jobs": 6,
+ "gpu_jobs": 6,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.08,
+ "time_limit_envelope_gpu_hours": 1.0,
+ "estimated_wall_hours": 0.03,
+ "max_concurrent_gpus": 4,
+ "node": "node08",
+ "lanes": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "evpf_test_kicad_mapped",
+     "evpf_test_nanocoder_mapped"
+    ],
+    [
+     "evpf_test_kicad_native",
+     "evpf_test_nanocoder_native"
+    ],
+    [
+     "evpf_test_math_mapped"
+    ],
+    [
+     "evpf_test_math_native"
+    ]
+   ],
+   "wall_minutes": 1.6,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "evpf_test_math_native": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 10,
+   "est": 0.8,
+   "after": []
+  },
+  "evpf_test_math_mapped": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1b_lowrank_maps_20261107/preflight/4b_math_subset43_mapsdelta_r180_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 10,
+   "est": 0.8,
+   "after": []
+  },
+  "evpf_test_kicad_native": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 10,
+   "est": 0.8,
+   "after": []
+  },
+  "evpf_test_kicad_mapped": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1b_lowrank_maps_20261107/preflight/4b_kicad_subset43_mapsdelta_r180_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 10,
+   "est": 0.8,
+   "after": []
+  },
+  "evpf_test_nanocoder_native": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 10,
+   "est": 0.8,
+   "after": []
+  },
+  "evpf_test_nanocoder_mapped": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1b_lowrank_maps_20261107/preflight/4b_nanocoder_subset43_mapsdelta_r180_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 10,
+   "est": 0.8,
+   "after": []
+  }
+ }
+}

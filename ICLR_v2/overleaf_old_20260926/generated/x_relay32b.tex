@@ -1,0 +1,8 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrrrrr@{}}
+\caption{Qwen3-32B with the frozen Qwen3-4B DFlash drafter on one A100-80GB, 128 prompts per workload, greedy, 2,048-token cap. Source reuse runs the Qwen3-4B trunk to supply the drafter its original features; the relay maps Qwen3-32B features instead. Memory is the increase over the 32B target alone.}\label{tab:x-relay32b}\\\toprule
+Workload & Source-reuse TPS & $\tau$ & Relay TPS & $\tau$ & Relay/reuse & Reuse +GB & Relay +GB\\\midrule\endfirsthead
+\toprule Workload & Source-reuse TPS & $\tau$ & Relay TPS & $\tau$ & Relay/reuse & Reuse +GB & Relay +GB\\\midrule\endhead\bottomrule\endfoot
+MATH-500 & 58.81 & 7.556 & 62.92 & 5.535 & 1.070 & 8.2 & 1.5\\
+HumanEval+MBPP & 31.32 & 5.776 & 31.79 & 4.011 & 1.015 & 8.0 & 1.3\\
+\end{longtable}\endgroup

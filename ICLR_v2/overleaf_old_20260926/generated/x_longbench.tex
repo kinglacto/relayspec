@@ -1,0 +1,9 @@
+\begin{table}[h]\centering\setlength{\tabcolsep}{3pt}
+\caption{Native Qwen3-4B DFlash drafter on LongBench inputs of increasing length (no mapping; 8 prompts per dataset and bucket, 512-token cap, greedy). Request throughput includes prefill; decode throughput excludes time to first token.}\label{tab:x-longbench}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+Input & \hd{Mean\\prompt} & \hd{GovReport\\$\tau$} & \hd{HotpotQA\\$\tau$} & \hd{MultiFieldQA\\$\tau$} & \hd{Qasper\\$\tau$} & \hd{All\\$\tau$} & \hd{Request\\$\times$AR} & \hd{Decode\\$\times$AR}\\\midrule
+2--4K & 3,123 & 2.56 & 2.45 & 3.58 & 3.46 & 2.61 & 1.72 & 2.43\\
+4--8K & 5,675 & 2.24 & 1.62 & 2.77 & 3.71 & 2.28 & 1.35 & 1.55\\
+8--16K & 11,220 & 1.91 & 2.00 & 1.95 & 2.53 & 1.93 & 0.92 & 0.97\\
+\bottomrule\end{tabular}\end{table}

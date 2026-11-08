@@ -1,0 +1,83 @@
+{
+ "src_dir": "/tmp/yashas_e2a_src",
+ "files": {
+  "gsm8k_test.parquet": {
+   "repo": "datasets/openai/gsm8k",
+   "revision": "740312add88f781978c0658806c59bc2815b9866",
+   "file": "main/test-00000-of-00001.parquet",
+   "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59",
+   "path": "/tmp/yashas_e2a_src/gsm8k_test.parquet"
+  },
+  "codealpaca_test.parquet": {
+   "repo": "datasets/HuggingFaceH4/CodeAlpaca_20K",
+   "revision": "798c567f69c8f4b12fc191015e59ee34e9afe00d",
+   "file": "data/test-00000-of-00001.parquet",
+   "sha256": "107aa76954fc37887f5a63c54f47f1cab6da57e9b9d3e625492ca55353a6c807",
+   "path": "/tmp/yashas_e2a_src/codealpaca_test.parquet"
+  },
+  "ultrachat.jsonl": {
+   "repo": "datasets/openbmb/UltraFeedback",
+   "revision": "40b436560ca83a8dba36114c22ab3c66e43f6d5e",
+   "file": "ultrachat.jsonl",
+   "sha256": "1955e9268ae30eeb414068c2fe482def21a76cbfa6b0a63f4319a8ab19f900ff",
+   "path": "/tmp/yashas_e2a_src/ultrachat.jsonl"
+  },
+  "lcb/test.jsonl": {
+   "repo": "datasets/livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+   "file": "test.jsonl",
+   "sha256": "2bd02b38beb48e8c46b5b9987095d999ff38cd8efc255ea5d58974317c48f63f",
+   "records": 400
+  },
+  "lcb/test2.jsonl": {
+   "repo": "datasets/livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+   "file": "test2.jsonl",
+   "sha256": "095df7c5daf15f882c51a9deb84085cff1e073495a5dbcf95015a564d485f3a3",
+   "records": 111
+  },
+  "lcb/test3.jsonl": {
+   "repo": "datasets/livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+   "file": "test3.jsonl",
+   "sha256": "28ed26cc83363ce3f1fe2d5fad9f8393077beb1907b167a31bd3b32f80801b79",
+   "records": 101
+  },
+  "lcb/test4.jsonl": {
+   "repo": "datasets/livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+   "file": "test4.jsonl",
+   "sha256": "d711138ddaebfcf5f8ec6a4283ee677298c0f5c5d374a235af92aaf0584510da",
+   "records": 101
+  },
+  "lcb/test5.jsonl": {
+   "repo": "datasets/livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+   "file": "test5.jsonl",
+   "sha256": "7f77571c2a6df0c2a72a3277650309f67e01e0008e18117e624633df53f81214",
+   "records": 167
+  },
+  "lcb/test6.jsonl": {
+   "repo": "datasets/livecodebench/code_generation_lite",
+   "revision": "0fe84c3912ea0c4d4a78037083943e8f0c4dd505",
+   "file": "test6.jsonl",
+   "sha256": "bb4c364f71921c4495a6ad15abe1a927350b720009f4933e2e71f8af0f6fd1f5",
+   "records": 175
+  }
+ },
+ "lcb_light": {
+  "path": "sources/lcb_light.jsonl",
+  "sha256": "d3c6aed0c91db36f58a6ef10aa900dd7b80fc6d6a24c36fa7e1d78711a4b8d62"
+ },
+ "llama_tokenizer": {
+  "repo": "unsloth/Llama-3.1-8B-Instruct",
+  "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "files": {
+   "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465",
+   "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+   "config.json": "ad98082c6bc4ea7078915219241814762be259de16d6ca5f170ba02820b3928b"
+  }
+ },
+ "host": "turing.iiit.ac.in (login node), 2026-11-06"
+}

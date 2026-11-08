@@ -1,0 +1,132 @@
+{
+ "stage": "fitgate",
+ "part": "B",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 3,
+ "gpu_jobs": 1,
+ "cpu_jobs": 2,
+ "estimated_gpu_hours": 0.3,
+ "time_limit_envelope_gpu_hours": 0.83,
+ "estimated_wall_hours_laned": 0.3,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "fitgate_kicad"
+    ]
+   ],
+   "wall_minutes": 18.0
+  }
+ ],
+ "commands": {
+  "fitgate_kicad": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--gate"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--preflight"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--gate"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--preflight"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 18,
+   "after": []
+  },
+  "auditgate_maps_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 20,
+   "est": 4,
+   "after": [
+    "fitgate_kicad"
+   ]
+  },
+  "auditgate_lora_r128_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 20,
+   "est": 4,
+   "after": [
+    "fitgate_kicad"
+   ]
+  }
+ }
+}

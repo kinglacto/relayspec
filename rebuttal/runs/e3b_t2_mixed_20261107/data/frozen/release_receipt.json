@@ -1,0 +1,19 @@
+{
+ "training_ready": true,
+ "decontamination_passed": true,
+ "unresolved_disagreements": 0,
+ "manual_audit_complete": false,
+ "manual_release": "validation/selection_release.json (release.py --stage selection) must reference this file's sha256",
+ "artifact_sha256_before_release_receipt": {
+  "math_train.json": "e505dc1e6e62a9deab15701966005d0b73d7500f05dec432f3760aaf341ae19f",
+  "codealpaca_train.json": "e8d03e0901a2d31e1fecb433732dbee5236677524b769ad3cc25f37cff5dcec1",
+  "chat_train.json": "1db288b2d5341c8fcb0182a2bd14f689de7400ba7b304ac4a44690e356c40470"
+ },
+ "selection_sha256": "3ef5f4cf74d1f956051d2298d781caa82ccc568219dac25fd92731f3a8e0b59c",
+ "decontamination_report_sha256": "dd0a35d750c1e8d5a7a50446f7197b8d68521a54487674d01f5565015691c0d6",
+ "counts": {
+  "math": 5478,
+  "codealpaca": 5477,
+  "chat": 5477
+ }
+}

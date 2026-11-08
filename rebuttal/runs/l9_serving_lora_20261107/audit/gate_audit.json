@@ -1,0 +1,109 @@
+{
+ "passed": true,
+ "problems": [],
+ "cells": {
+  "mapped_gate_c1": {
+   "tau": 12.914529914529915,
+   "kernel": true,
+   "jit": 0
+  },
+  "mapped_gate_c32": {
+   "tau": 12.258032786885247,
+   "kernel": true,
+   "jit": 1
+  },
+  "body_gate_c1": {
+   "tau": 13.282991202346041,
+   "kernel": true,
+   "jit": 0
+  },
+  "body_gate_c32": {
+   "tau": 12.299300254452927,
+   "kernel": true,
+   "jit": 1
+  },
+  "reported_aggregate": {
+   "mapped_mixing_deviation": 0.05083399333846867,
+   "body_mixing_deviation": 0.07405643299073894,
+   "body_vs_merged_export": 0.054995919344348845,
+   "mapped_vs_merged_export": 0.005215166103812931,
+   "permuted_over_body_c32": 0.43559941755801856
+  },
+  "mapped_mixing_matched": {
+   "ref_tokens": 10156,
+   "ref_steps": 903,
+   "test_tokens": 10157,
+   "test_steps": 905,
+   "matched_tokens": 10250,
+   "output_tokens": 37406,
+   "pairs": 32,
+   "tau_ref": 11.246954595791806,
+   "tau_test": 11.223204419889504,
+   "deviation": -0.0021116983891078084,
+   "coverage": 0.2740202106613912
+  },
+  "body_mixing_matched": {
+   "ref_tokens": 7638,
+   "ref_steps": 741,
+   "test_tokens": 7638,
+   "test_steps": 741,
+   "matched_tokens": 7700,
+   "output_tokens": 38678,
+   "pairs": 32,
+   "tau_ref": 10.307692307692308,
+   "tau_test": 10.307692307692308,
+   "deviation": 0.0,
+   "coverage": 0.19907958012306737
+  },
+  "equivalence_tau": {
+   "body": 13.274217585692995,
+   "pooled_body": 12.5822454308094,
+   "mapped": 11.559423769507804,
+   "pooled_maps": 11.620024125452352
+  },
+  "body_vs_merged_export_matched": {
+   "ref_tokens": 1029,
+   "ref_steps": 99,
+   "test_tokens": 1029,
+   "test_steps": 99,
+   "matched_tokens": 1044,
+   "output_tokens": 9638,
+   "pairs": 3,
+   "tau_ref": null,
+   "tau_test": null,
+   "deviation": null
+  },
+  "mapped_vs_merged_export_matched": {
+   "ref_tokens": 5248,
+   "ref_steps": 434,
+   "test_tokens": 5248,
+   "test_steps": 434,
+   "matched_tokens": 5257,
+   "output_tokens": 9628,
+   "pairs": 3,
+   "tau_ref": 12.09216589861751,
+   "tau_test": 12.09216589861751,
+   "deviation": 0.0,
+   "coverage": 0.5460116327378479
+  },
+  "reference_notes": [],
+  "body_permuted_tau": 5.357568027210885,
+  "body_permuted_matched": {
+   "ref_tokens": 8438,
+   "ref_steps": 725,
+   "test_tokens": 8465,
+   "test_steps": 2059,
+   "matched_tokens": 8529,
+   "output_tokens": 38764,
+   "pairs": 32,
+   "tau_ref": 11.638620689655172,
+   "tau_test": 4.11121903836814,
+   "deviation": -0.6467606301473214,
+   "coverage": 0.22002373336085027
+  }
+ },
+ "reviewed_exceptions": {
+  "body equivalence (A2): inconclusive, only 99 matched decode steps": "Reviewed 2026-11-08 (lead): the matched-prefix equivalence covers 99 decode steps (minimum 100) over the 3 KiCad prompts, but on those steps the per-request Punica LoRA and the merged export are identical: 1,029 tokens in 99 steps on both sides (deviation exactly 0). Supporting evidence in the same gate: the in-graph oracle (O1-O3) passed for every adapted module type, body mixing deviation 0.0 over 741 matched steps, mapped mixing -0.2% over 903 steps, permuted-bank negative control -65%. Aggregate KiCad tau 13.27 (Punica) vs 12.58 (merged) differs only because the greedy continuations diverge after the matched prefix."
+ },
+ "audit_sha256": "1bc1e4ef2031cdedc5b63c97aa72da35d0399dcf58edf87d85b061a1de87fd9d"
+}

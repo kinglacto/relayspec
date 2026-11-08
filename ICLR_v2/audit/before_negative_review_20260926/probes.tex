@@ -1,0 +1,8 @@
+\section{Analysis probes and initialization}
+\label{app:analysis-probes}
+For the LoRA targets, keeping only the component of the learned correction perpendicular to the unadapted context $z_0$ retains nearly all of the gain in $\tau$, while the parallel component reverts to the unadapted drafter (Table~\ref{tab:direction-main}), and doubling the whole context leaves $\tau$ unchanged. Truncating each correction $W_i-I$ to rank 1 retains 37--39\% of the full maps' latency reduction (99\% at rank 128 on GSM8K), and the correction's cosine with the LoRA-induced feature shift matches a shuffled-position control ($-0.043$ against $-0.041$ on GSM8K), so the maps do not simply invert that shift.
+\input{sections/analysis_table}
+
+\subsection{Rectangular-identity initialization}\label{app:identity-init}
+We refit the Qwen3-8B $\leftarrow$ Qwen3-4B maps with each objective from a rectangular-identity initialization, which copies the first 2,560 of the 4,096 input coordinates, instead of Xavier initialization. Throughput changes by $-5\%$ to $+25\%$ (Table~\ref{tab:audit-crossprobe14}), and reconstruction keeps the highest $\tau$ on every workload under both initializations. The token-loss fits also raised their learning rate with the new initialization, so the comparison does not isolate the initializer.
+\input{generated/crossprobe14}

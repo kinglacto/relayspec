@@ -1,0 +1,246 @@
+{
+ "stage": "fit",
+ "part": "B",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 10,
+ "gpu_jobs": 5,
+ "cpu_jobs": 5,
+ "estimated_gpu_hours": 3.97,
+ "time_limit_envelope_gpu_hours": 10.0,
+ "estimated_wall_hours_laned": 1.98,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [
+    [
+     "fit_lora_r302_kicad",
+     "fit_lora_r128_kicad",
+     "fit_lora_r128_lr0.001_kicad",
+     "fit_maps_kicad",
+     "fit_maps_lr0.0003_kicad"
+    ]
+   ],
+   "wall_minutes": 119.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "commands": {
+  "fit_maps_kicad": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 60,
+   "est": 22,
+   "after": []
+  },
+  "audit_maps_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_maps_kicad"
+   ]
+  },
+  "fit_lora_r128_kicad": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 60,
+   "est": 24,
+   "after": []
+  },
+  "audit_lora_r128_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r128_kicad"
+   ]
+  },
+  "fit_lora_r302_kicad": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 60,
+   "est": 27,
+   "after": []
+  },
+  "audit_lora_r302_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r302_kicad"
+   ]
+  },
+  "fit_maps_lr0.0003_kicad": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps_lr0.0003",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 60,
+   "est": 22,
+   "after": []
+  },
+  "audit_maps_lr0.0003_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps_lr0.0003",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_maps_lr0.0003_kicad"
+   ]
+  },
+  "fit_lora_r128_lr0.001_kicad": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 60,
+   "est": 24,
+   "after": []
+  },
+  "audit_lora_r128_lr0.001_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r128_lr0.001_kicad"
+   ]
+  }
+ }
+}

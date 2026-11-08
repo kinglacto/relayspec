@@ -1,0 +1,105 @@
+{
+ "stage": "o1",
+ "node": "node08",
+ "lanes": [],
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "jobs": 8,
+ "gpu_jobs": 7,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 2.02,
+ "time_limit_envelope_gpu_hours": 5.58,
+ "wall_minutes_estimate": 0.0,
+ "job_table": [
+  {
+   "name": "bind_main_o1",
+   "est": 12,
+   "limit": 60,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "body_r16_gate_c1",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "bind_main_o1"
+   ]
+  },
+  {
+   "name": "body_r16_gate_c32",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "bind_main_o1"
+   ]
+  },
+  {
+   "name": "body_r16_full_c1",
+   "est": 59.2,
+   "limit": 150,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "body_r16_gate_c1",
+    "body_r16_gate_c32"
+   ]
+  },
+  {
+   "name": "body_r16_full_c4",
+   "est": 21.2,
+   "limit": 55,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "body_r16_gate_c1",
+    "body_r16_gate_c32"
+   ]
+  },
+  {
+   "name": "body_r16_full_c8",
+   "est": 13.6,
+   "limit": 35,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "body_r16_gate_c1",
+    "body_r16_gate_c32"
+   ]
+  },
+  {
+   "name": "body_r16_full_c16",
+   "est": 10.5,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "body_r16_gate_c1",
+    "body_r16_gate_c32"
+   ]
+  },
+  {
+   "name": "body_r16_full_c32",
+   "est": 9.5,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": [
+    "body_r16_gate_c1",
+    "body_r16_gate_c32"
+   ]
+  }
+ ]
+}

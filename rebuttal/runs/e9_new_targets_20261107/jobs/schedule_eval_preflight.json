@@ -1,0 +1,140 @@
+{
+ "stage": "eval_preflight",
+ "node": "node09",
+ "lanes": 1,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 5,
+ "gpu_jobs": 5,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.17,
+ "time_limit_envelope_gpu_hours": 2.5,
+ "estimated_lane_wall_hours": 0.17,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "evpf_identity_math_native",
+     "evpf_medical_mapped",
+     "evpf_medical_native",
+     "evpf_nacha_mapped",
+     "evpf_nacha_native"
+    ]
+   ],
+   "wall_minutes": 10.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "evpf_nacha_native": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 2,
+   "after": []
+  },
+  "evpf_nacha_mapped": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/preflight/4b_nacha_subset43_maps_full/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 2,
+   "after": []
+  },
+  "evpf_medical_native": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 2,
+   "after": []
+  },
+  "evpf_medical_mapped": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/preflight/4b_medical_subset43_maps_full/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 2,
+   "after": []
+  },
+  "evpf_identity_math_native": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 2,
+   "after": []
+  }
+ }
+}

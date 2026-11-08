@@ -1,0 +1,72 @@
+# Read-only access check run as yashas.kotre on turing.iiit.ac.in at 2026-11-07T05:49:19+05:30
+## ls -ld /home/mukund.hebbar /home/mukund.hebbar/sd2_baseline
+ls: cannot access '/home/mukund.hebbar/sd2_baseline': Permission denied
+drwx------. 26 mukund.hebbar ug2k24_cse 49 Nov  3 11:50 /home/mukund.hebbar
+## getfacl /home/mukund.hebbar
+# file: /home/mukund.hebbar
+# owner: mukund.hebbar
+# group: ug2k24_cse
+user::rwx
+group::---
+other::---
+
+## ls /scratch/node07/mukund.hebbar
+anlp-opd
+failure-driven
+jolt_variants
+mix-control
+yashas-anlp-env
+## ls /scratch/node08/mukund.hebbar
+cutlass_python_cache
+failure-driven
+llama-transfer
+local-judge-calibration
+ministral-baseline
+yashas-anlp-env
+## ls /scratch/node09/mukund.hebbar
+jolt_variants
+## ls /scratch/node10/mukund.hebbar
+jolt_variants
+## ls /scratch/node11/mukund.hebbar
+ls: cannot access '/scratch/node11/mukund.hebbar': No such file or directory
+## ls /scratch/node07/aryama.murthy
+## ls /scratch/node08/aryama.murthy
+cutlass_python_cache
+post-training
+## ls /scratch/node09/aryama.murthy
+anlp-p3
+cutlass_python_cache
+## ls /scratch/node10/aryama.murthy
+cutlass_python_cache
+post-training
+## ls /scratch/node11/aryama.murthy
+hkv-aryama.murthy
+## name search (sd2|omnidraft|steering|mukund|hebbar) in ~/spec_decode ~/rebuttal_backup_20261006 ~/Documents ~/models (maxdepth unlimited, -xdev)
+(end of name search)
+## ls /scratch/node01/mukund.hebbar
+ls: cannot access '/scratch/node01/mukund.hebbar': No such file or directory
+## ls /scratch/node02/mukund.hebbar
+ls: cannot access '/scratch/node02/mukund.hebbar': No such file or directory
+## ls /scratch/node03/mukund.hebbar
+failure-driven
+llama-transfer
+mix-control
+yashas-anlp-env
+## ls /scratch/node04/mukund.hebbar
+failure-driven
+yashas-anlp-env
+## ls /scratch/node05/mukund.hebbar
+ls: cannot access '/scratch/node05/mukund.hebbar': No such file or directory
+## ls /scratch/node06/mukund.hebbar
+anlp-opd
+cutlass_python_cache
+failure-driven
+yashas-anlp-env
+## ls /scratch/node12/mukund.hebbar
+ls: cannot access '/scratch/node12/mukund.hebbar': No such file or directory
+## ls /scratch/node13/mukund.hebbar
+ls: cannot access '/scratch/node13/mukund.hebbar': No such file or directory
+## ls /scratch/node14/mukund.hebbar
+failure-driven
+mix-control
+yashas-anlp-env

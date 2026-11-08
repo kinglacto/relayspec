@@ -1,0 +1,60 @@
+{
+ "stage": "solve",
+ "node": "node08",
+ "lanes": 4,
+ "o1": true,
+ "jobs": 2,
+ "gpu_jobs": 1,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 0.42,
+ "time_limit_envelope_gpu_hours": 1.25,
+ "estimated_wall_hours_laned": 0.42,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "solve"
+    ]
+   ],
+   "wall_minutes": 25.0
+  }
+ ],
+ "commands": {
+  "solve": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_solve.py"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 25,
+   "after": []
+  },
+  "audit_solve": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_export_audit.py",
+     "--target",
+     "solve"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 45,
+   "est": 10,
+   "after": [
+    "solve"
+   ]
+  }
+ }
+}

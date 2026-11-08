@@ -1,0 +1,71 @@
+{
+ "stage": "capture",
+ "part": "A",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 2,
+ "gpu_jobs": 2,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.38,
+ "time_limit_envelope_gpu_hours": 1.5,
+ "estimated_wall_hours_laned": 0.2,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "capture_nanocoder"
+    ],
+    [
+     "capture_math"
+    ]
+   ],
+   "wall_minutes": 12.0
+  }
+ ],
+ "commands": {
+  "capture_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_capture.py",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 11,
+   "after": []
+  },
+  "capture_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_capture.py",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 12,
+   "after": []
+  }
+ }
+}

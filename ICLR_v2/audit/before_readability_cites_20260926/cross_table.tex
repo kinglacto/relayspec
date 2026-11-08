@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Cross-model transfer, single-request setting, grouped by how the fitting data relate to the evaluation prompts. Q3: Qwen3; L3.1: Llama3.1; LCB: LiveCodeBench. Each cell averages three fits (SD at most 0.05). $^\dagger$Retokenized-proposal bridge. --: not yet measured. Per-fit values: Appendices~\ref{app:expansion-repeats} and~\ref{app:expansion-domain}.}
+\label{tab:cross}
+\scriptsize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}l*{16}{r}@{}}
+\toprule
+& \multicolumn{4}{c}{Same domain, same dataset} & \multicolumn{6}{c}{Same domain, cross dataset} & \multicolumn{6}{c}{Cross domain} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-11}\cmidrule(lr){12-17}
+Fitting data & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} & \multicolumn{4}{c}{NuminaMath} & \multicolumn{2}{c}{CodeAlpaca} & \multicolumn{6}{c}{NuminaMath} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-9}\cmidrule(lr){10-11}\cmidrule(lr){12-17}
+Evaluation & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} & \multicolumn{2}{c}{MATH} & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{LCB} & \multicolumn{2}{c}{LCB} & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} \\
+\midrule
+\rowsinput generated/cross_rows.tex 
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

@@ -1,0 +1,413 @@
+{
+ "passed": true,
+ "summary": "76/76",
+ "failures": [],
+ "bundle_builder_sha256": "69bfdfe475257febd6ab014e5e7e1cbee3c399ab388949b5e14432989b43f5cc",
+ "trees_addition": [
+  "experiments/specbench_t1_20260925/data/shards",
+  1,
+  [
+   ".json"
+  ]
+ ],
+ "results": {
+  "prepare_package_check_byte_identical": {
+   "ok": true,
+   "detail": "CHECK OK: every frozen file reproduces byte for byte\n"
+  },
+  "selected_ids_equal_t1_mixed": {
+   "ok": true
+  },
+  "rows_and_reserves_equal_e3": {
+   "ok": true
+  },
+  "selected_ids_sha256_equal_e3_t4_collection_contracts": {
+   "ok": true
+  },
+  "manifest_order_equals_e3_t4_manifest": {
+   "ok": true
+  },
+  "pins_current": {
+   "ok": true,
+   "detail": {}
+  },
+  "required_files_equal_node_pins": {
+   "ok": true
+  },
+  "decontamination_clean_and_covering": {
+   "ok": true
+  },
+  "eval_wrapper_rebinds_four_names": {
+   "ok": true
+  },
+  "fit_wrapper_rebinds_three_names": {
+   "ok": true
+  },
+  "collect_wrapper_rebinds_declared_names": {
+   "ok": true
+  },
+  "fit_contract_formula_is_fit_cross_line": {
+   "ok": true
+  },
+  "real_policy_all_false": {
+   "ok": true
+  },
+  "plan_default_tiers_17_arms": {
+   "ok": true,
+   "detail": [
+    [
+     "specbench",
+     "ar"
+    ],
+    [
+     "specbench",
+     "native"
+    ],
+    [
+     "specbench",
+     "mapped"
+    ],
+    [
+     "fresh_math",
+     "mapped"
+    ],
+    [
+     "fresh_math",
+     "native"
+    ],
+    [
+     "fresh_gsm",
+     "mapped"
+    ],
+    [
+     "fresh_gsm",
+     "native"
+    ],
+    [
+     "fresh_chat",
+     "mapped"
+    ],
+    [
+     "fresh_chat",
+     "native"
+    ],
+    [
+     "fresh_code",
+     "mapped"
+    ],
+    [
+     "fresh_code",
+     "native"
+    ],
+    [
+     "fresh_codealpaca",
+     "mapped"
+    ],
+    [
+     "fresh_codealpaca",
+     "native"
+    ],
+    [
+     "original_code",
+     "mapped"
+    ],
+    [
+     "original_code",
+     "native"
+    ],
+    [
+     "original_chat",
+     "mapped"
+    ],
+    [
+     "original_chat",
+     "native"
+    ]
+   ]
+  },
+  "manifest_items_rank_order_and_format": {
+   "ok": true
+  },
+  "manifest_detects_missing_feature": {
+   "ok": true
+  },
+  "full_audit_record_check_t2_positions": {
+   "ok": true,
+   "detail": [
+    [],
+    [
+     "T2_sampling"
+    ],
+    [
+     "shape"
+    ],
+    45
+   ]
+  },
+  "audit_fit_refold_formula_equals_interface_folded": {
+   "ok": true
+  },
+  "specbench_aggregation_replays_t1_table5_exactly": {
+   "ok": true,
+   "detail": 0.0
+  },
+  "specbench_output_equality_replays": {
+   "ok": true
+  },
+  "cells_known_ratios": {
+   "ok": true
+  },
+  "render_node08_4": {
+   "ok": true,
+   "detail": " \"b1_fit_preflight\": 0.05,\n  \"b2_fit\": 0.47,\n  \"c1_eval_preflight\": 0.42,\n  \"c2_eval_full\": 11.7\n },\n \"expected_wall_hours_by_stage\": {\n  \"a1_preflight\": 0.08,\n  \"a2_generate\": 1.25,\n  \"a3_capture\": 0.47,\n  \"b1_fit_preflight\": 0.03,\n  \"b2_fit\": 0.23,\n  \"c1_eval_preflight\": 0.12,\n  \"c2_eval_full\": 2.96\n },\n \"expected_eval_gpu_hours_by_tier\": {\n  \"core\": 7.62,\n  \"code\": 1.48,\n  \"original\": 2.6\n }\n}\n"
+  },
+  "render_node09_2": {
+   "ok": true,
+   "detail": " \"b1_fit_preflight\": 0.05,\n  \"b2_fit\": 0.47,\n  \"c1_eval_preflight\": 0.42,\n  \"c2_eval_full\": 11.7\n },\n \"expected_wall_hours_by_stage\": {\n  \"a1_preflight\": 0.13,\n  \"a2_generate\": 1.35,\n  \"a3_capture\": 0.55,\n  \"b1_fit_preflight\": 0.03,\n  \"b2_fit\": 0.23,\n  \"c1_eval_preflight\": 0.23,\n  \"c2_eval_full\": 5.86\n },\n \"expected_eval_gpu_hours_by_tier\": {\n  \"core\": 7.62,\n  \"code\": 1.48,\n  \"original\": 2.6\n }\n}\n"
+  },
+  "render_node09_1": {
+   "ok": true,
+   "detail": " \"b1_fit_preflight\": 0.05,\n  \"b2_fit\": 0.47,\n  \"c1_eval_preflight\": 0.42,\n  \"c2_eval_full\": 11.7\n },\n \"expected_wall_hours_by_stage\": {\n  \"a1_preflight\": 0.25,\n  \"a2_generate\": 2.68,\n  \"a3_capture\": 1.02,\n  \"b1_fit_preflight\": 0.03,\n  \"b2_fit\": 0.23,\n  \"c1_eval_preflight\": 0.42,\n  \"c2_eval_full\": 11.7\n },\n \"expected_eval_gpu_hours_by_tier\": {\n  \"core\": 7.62,\n  \"code\": 1.48,\n  \"original\": 2.6\n }\n}\n"
+  },
+  "rendered_scripts_bash_n": {
+   "ok": true
+  },
+  "lane_cap_never_exceeded_and_after_on_every_lane_head": {
+   "ok": true
+  },
+  "node09_lanes_3_refused": {
+   "ok": true
+  },
+  "tiers_without_core_refused": {
+   "ok": true
+  },
+  "bundle_with_trees_addition_holds_every_pin": {
+   "ok": true,
+   "detail": []
+  },
+  "bundle_without_addition_lacks_only_the_shards": {
+   "ok": true,
+   "detail": [
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json"
+   ]
+  },
+  "bundle_excludes_sources_and_outputs": {
+   "ok": true
+  },
+  "builder_import_check_on_mirror": {
+   "ok": true,
+   "detail": "IMPORT_CHECK_OK\nSkipping import of cpp extensions due to incompatible torch version 2.10.0+cu128 for torchao version 0.15.0             Please see https://github.com/pytorch/ao/issues/2919 for more info\n"
+  },
+  "mirror_selection_release": {
+   "ok": true,
+   "detail": "/tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/e3b_test/mirror/rebuttal/runs/e3b_t2_mixed_20261107/validation/selection_release.json\n"
+  },
+  "prepare_through_rebinding_runs": {
+   "ok": true,
+   "detail": "PREPARE_OK\n"
+  },
+  "collection_contract_math_equals_paper_t2_except_data_fields": {
+   "ok": true,
+   "detail": [
+    [],
+    []
+   ]
+  },
+  "collection_math_selected_ids_equal_e3": {
+   "ok": true
+  },
+  "collection_math_preflight_caps_and_key": {
+   "ok": true
+  },
+  "collection_math_non_thinking_template": {
+   "ok": true
+  },
+  "collection_contract_codealpaca_equals_paper_t2_except_data_fields": {
+   "ok": true,
+   "detail": [
+    [],
+    []
+   ]
+  },
+  "collection_codealpaca_selected_ids_equal_e3": {
+   "ok": true
+  },
+  "collection_codealpaca_preflight_caps_and_key": {
+   "ok": true
+  },
+  "collection_codealpaca_non_thinking_template": {
+   "ok": true
+  },
+  "collection_contract_chat_equals_paper_t2_except_data_fields": {
+   "ok": true,
+   "detail": [
+    [],
+    []
+   ]
+  },
+  "collection_chat_selected_ids_equal_e3": {
+   "ok": true
+  },
+  "collection_chat_preflight_caps_and_key": {
+   "ok": true
+  },
+  "collection_chat_non_thinking_template": {
+   "ok": true
+  },
+  "eligibility_audit_runs": {
+   "ok": true,
+   "detail": "ELIG_OK\n"
+  },
+  "eligibility_replaces_one_token_rollouts_by_first_reserves": {
+   "ok": true,
+   "detail": {
+    "replaced_selected_ids": [
+     "c45a62e135bd0582615291bd8a311f718f5374d3fb31fdc0b4b50d0f4a1e30c9",
+     "7c0b5d30d0b72810767187deb9cc815bdf27f937985ea952db8834dfe7c59726"
+    ],
+    "reserve_ids_used": [
+     "ed77d543fb51cea895262d436fcce9f7b6dc9be01c3eaf6946e62124a10ebe54",
+     "12231f5a56894d7b4bc5e9c3432d5b5f03ffe7980d8fab38b9c35b0ef4c9548e"
+    ],
+    "problems": []
+   }
+  },
+  "release_eligibility_follows_rule": {
+   "ok": true,
+   "detail": "/tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/e3b_test/mirror/rebuttal/runs/e3b_t2_mixed_20261107/validation/eligibility_release.json\n"
+  },
+  "release_never_overwrites": {
+   "ok": true
+  },
+  "final_selection_binding_runs": {
+   "ok": true,
+   "detail": "BIND_OK\n"
+  },
+  "capture_binding_returns_exactly_final_selection": {
+   "ok": true,
+   "detail": {
+    "ok": true,
+    "n": 5461,
+    "excluded": [
+     "c45a62e135bd0582615291bd8a311f718f5374d3fb31fdc0b4b50d0f4a1e30c9",
+     "7c0b5d30d0b72810767187deb9cc815bdf27f937985ea952db8834dfe7c59726",
+     "bba4c91b258023682b2f05a81818ebcddabafb4f70e176f9d9022ab32994381f",
+     "e23dccbb0c7a7bc02043b341c3675e2c29df38d04e3c09c8751472830021cf97",
+     "cfd0e7f1b2a44623452297531d6ee132a2ca93e58466407cdf487a64806f4d2d",
+     "a57db4bc088a7f02ef551a9eb96650129caf72bc2138f9899004d06507715194",
+     "fe4be02abe8a6b3878755bcc69c51682f1293014fa91f7df18898e7ec00caabd",
+     "762a101f24003f244e9c55fb083d55d2e70207abb2e1ce3142a962b2d5625172",
+     "eadb52d53199ad41ba2db05994e8b329bfd566d607bf0119b3dd90e165bd9dd9",
+     "083fd4c035e049b330090eaf65d87464c8fd7603a549e9bb61b32b43445e3841",
+     "b1c96602b27f882a4873104a335914ed4fb1b2a66761296239fbaef585bd00db",
+     "5bc8a167f388453151ae896f42257e5552c23f2bb0f2a227e9626d6c2a46e912",
+     "22541b102ea3d60d5a5a50e322102db05e2e1f96f24553cf6b3cb872b3bf7e38",
+     "2a0a2623f569107ebf4c1fedfb29ea0c358b2b8ef8b847a02a6138e1b5643af8",
+     "eb2566085fa3d2d3db9fe268e2c05a0d3a39b4d73ae982fb88feb73716e4fb5d",
+     "31cc72fb0a997095f674c836d9989601a3554db430743b4eec407efb0f8f3ed8"
+    ],
+    "refused": true
+   }
+  },
+  "eval_capture_every_plan_arm": {
+   "ok": true
+  },
+  "eval_case_is_canonical_t2_with_eval_swap_only": {
+   "ok": true
+  },
+  "eval_lock_held_while_hashing_eval_and_free_after": {
+   "ok": true
+  },
+  "eval_code_has_wrapper_hashes": {
+   "ok": true
+  },
+  "specbench_full_contract_differs_only_in_eval_pass": {
+   "ok": true,
+   "detail": [
+    "case",
+    "eval_sha",
+    "timing_pass"
+   ]
+  },
+  "derived_release_key_equals_evaluator_key": {
+   "ok": true
+  },
+  "derived_release_key_equals_evaluator_key_fresh": {
+   "ok": true
+  },
+  "refuse_wrong_task": {
+   "ok": true,
+   "detail": "fresh_chat runs --pair T2 --task chat only\n"
+  },
+  "refuse_pair_t1": {
+   "ok": true,
+   "detail": "original_code runs --pair T2 --task code only\n"
+  },
+  "refuse_unregistered_checkpoint": {
+   "ok": true,
+   "detail": "(original_code, method=mapped, checkpoint=x.safetensors) is not an arm of plan.json\n"
+  },
+  "refuse_ar_outside_specbench": {
+   "ok": true,
+   "detail": "(fresh_math, method=ar, checkpoint=None) is not an arm of plan.json\n"
+  },
+  "refuse_preflight_pass1": {
+   "ok": true,
+   "detail": "the bounded preflight is timing pass 0 (Spec-Bench: shard 0)\n"
+  },
+  "refuse_preflight_shard1": {
+   "ok": true,
+   "detail": "the bounded preflight is timing pass 0 (Spec-Bench: shard 0)\n"
+  },
+  "refuse_specbench_ar_pass1": {
+   "ok": true,
+   "detail": "timing pass 1 is not registered for specbench/ar\n"
+  },
+  "refuse_temperature1": {
+   "ok": true,
+   "detail": "E3b runs temperature 0, seed 0, cap 2048 only (canonical T2 greedy settings)\n"
+  },
+  "refuse_no_slurm": {
+   "ok": true,
+   "detail": "000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/e3b_test/mirror/rebuttal/runs/e3b_t2_mixed_20261107/common_e3b.py\", line 192, in guard\n    raise RuntimeError(\"This stage requires a recorded Slurm allocation\")\nRuntimeError: This stage requires a recorded Slurm allocation\n"
+  },
+  "refuse_flag_false": {
+   "ok": true,
+   "detail": "buttal/runs/e3b_t2_mixed_20261107/common_e3b.py\", line 190, in guard\n    raise RuntimeError(f\"{stage} is false in {REL}/execution_policy.json; stage not released\")\nRuntimeError: evaluation_preflight_authorized is false in rebuttal/runs/e3b_t2_mixed_20261107/execution_policy.json; stage not released\n"
+  },
+  "refuse_mapped_without_export_release": {
+   "ok": true,
+   "detail": ", line 198, in require_release\n    raise RuntimeError(f\"Missing release receipt {path}\")\nRuntimeError: Missing release receipt /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/e3b_test/mirror/rebuttal/runs/e3b_t2_mixed_20261107/validation/export_release.json\n"
+  },
+  "refuse_pin_mismatch_after_lock_retries": {
+   "ok": true,
+   "detail": "\"Pinned sources differ from data/pins.json: {bad}\")\nRuntimeError: Pinned sources differ from data/pins.json: {'experiments/paper_expansion_20260919/evaluate.py': ('ddc05c57591967afa4ae5e38a8746997a2e0c4305cdf4bf59464b717630c5c0f', 'e3bd7c0163bcbc0212eef7e1e3d30e2fffc37f1c7f36b3b77e14224914708d4e')}\n"
+  },
+  "audit_eval_preflights_passes_synthetic": {
+   "ok": true,
+   "detail": "specbench          ar      PASS inputs=8 {} []\nspecbench          native  PASS inputs=8 {'info_prefix_equal_vs_ar': 8} []\nspecbench          mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\nfresh_math         mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\nfresh_math         native  PASS inputs=8 {} []\nfresh_gsm          mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\nfresh_gsm          native  PASS inputs=8 {} []\nfresh_chat         mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\nfresh_chat         native  PASS inputs=8 {} []\nfresh_code         mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\nfresh_code         native  PASS inputs=8 {} []\nfresh_codealpaca   mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\nfresh_codealpaca   native  PASS inputs=8 {} []\noriginal_code      mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\noriginal_code      native  PASS inputs=8 {} []\noriginal_chat      mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\noriginal_chat      native  PASS inputs=8 {} []\nALL PASSED 70 releases (dry run)\n"
+  },
+  "audit_stages_one_release_per_pass_and_shard": {
+   "ok": true,
+   "detail": [
+    "70",
+    70
+   ]
+  },
+  "verify_contracts_eval_consistent": {
+   "ok": true,
+   "detail": "owed=['case.eval', 'checkpoint_sha'] UNEXPECTED=none\nfresh_chat        mapped R1 paper T2            vs abbbb234d513           allowed=['case.eval', 'case.fresh_cohort', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.restore_t4_native.py', 'code.restore_t4_target.py', 'code.test_timing.py', 'code.timing_matrix.py']\nspecbench         mapped R3 paper T1 Table 5    vs f5fa12829910           allowed=['artifact_sha256', 'case.draft', 'case.pair', 'case.source_model', 'case.target', 'case.tokenizer', 'checkpoint_sha', 'code.specbench_t1_20260925/cohort_selection.json', 'code.specbench_t1_20260925/specbench_eval.py', 'draft_config_sha', 'target_config_sha'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.restore_t4_native.py', 'code.restore_t4_target.py', 'code.test_timing.py', 'code.timing_matrix.py']\nspecbench         mapped R1 paper T2            vs abbbb234d513           allowed=['case.eval', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.restore_t4_native.py', 'code.restore_t4_target.py', 'code.test_timing.py', 'code.timing_matrix.py']\noriginal_code     mapped R1 paper T2            vs e2df5a7a97a4           allowed=['checkpoint_sha'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.restore_t4_native.py', 'code.restore_t4_target.py', 'code.test_timing.py', 'code.timing_matrix.py']\noriginal_code     mapped R2 E2b T2              vs mapped                 allowed=['checkpoint_sha'] UNEXPECTED=none\nfresh_codealpaca  mapped R1 paper T2            vs abbbb234d513           allowed=['case.eval', 'case.fresh_cohort', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.restore_t4_native.py', 'code.restore_t4_target.py', 'code.test_timing.py', 'code.timing_matrix.py']\noriginal_code     native R1 paper T2            vs 0ea0dcfe5eee           allowed=['timing_pass'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\noriginal_code     native R2 E2b T2              vs native                 allowed=[] UNEXPECTED=none\nfresh_codealpaca  native R1 paper T2            vs a85c95bc5a1b           allowed=['case.eval', 'case.fresh_cohort', 'eval_sha', 'timing_pass'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\nCONTRACTS CONSISTENT WITH THE PAPER'S T2 / T1-TABLE-5 AND E2b CONTRACTS (only pre-registered differences)\n"
+  },
+  "verify_contracts_flags_cap_change": {
+   "ok": true,
+   "detail": "wed=['timing_pass'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\noriginal_code     native R2 E2b T2              vs native                 allowed=[] UNEXPECTED=none\nfresh_codealpaca  native R1 paper T2            vs a85c95bc5a1b           allowed=['case.eval', 'case.fresh_cohort', 'eval_sha', 'timing_pass'] UNEXPECTED=none aux-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\nCONTRACT DIFFERENCES FOUND\n"
+  },
+  "audit_catches_prompt_mismatch": {
+   "ok": true,
+   "detail": "  native  PASS inputs=8 {} []\noriginal_code      mapped  PASS inputs=8 {'info_prefix_equal_vs_native': 8} []\noriginal_code      native  PASS inputs=8 {} []\noriginal_chat      mapped  FAIL inputs=7 {'info_prefix_equal_vs_native': 8} ['rows/prompts differ from the canonical preflight selection of the registered file']\noriginal_chat      native  PASS inputs=8 {} []\nNOT RELEASED 70 releases (dry run)\n"
+  }
+ }
+}

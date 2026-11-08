@@ -1,0 +1,11 @@
+\section{Additional results}\label{app:additional}
+
+\subsection{Comparison with SD$^2$ and OmniDraft}\label{app:sd2}
+We port both methods to the Qwen3-4B DFlash drafter. SD$^2$~\citep{berdoz2026steering} adds a steering vector computed from the target features to every drafter MLP; its main method also fine-tunes all 582.0M drafter parameters, while its ablation keeps the drafter frozen. OmniDraft~\citep{ramakrishnan2025omnidraft} trains a rank-32 LoRA on the drafter with a reverse-KL loss. All methods use the same 4,096 rollouts per task, 512 updates and three seeds, and are evaluated on 128 held-out prompts per task that appear nowhere else in our experiments. The held-out loss of SD$^2$ with drafter fine-tuning stops improving after about 160 updates, so the baseline is not undertrained. RelaySpec is 3.5--10.2\% faster than SD$^2$ (HM 1.406 against 1.332) and 9.9--20.8\% faster than its frozen-drafter ablation, while training 19$\times$ fewer parameters than SD$^2$. It is also faster than OmniDraft on every task (HM 1.225; 2.124 against 1.393 on KiCad).
+
+\subsection{Held-out prompt cohort}\label{app:fresh}
+The evaluation prompts of Tables~\ref{tab:same-domain} and~\ref{tab:cross-domain} were also used during method development. To check that they do not favor RelaySpec, we evaluate the three math fits of Qwen3-8B $\leftarrow$ Qwen3-4B on 128 new MATH and 128 new Chat prompts that appear nowhere in our data. The fits reach 1.003--1.007 of native throughput on MATH and on average 0.920 of native throughput on Chat, in line with the original cohorts (0.999 and 0.90).
+
+\subsection{Tokenizer-bridge cost}\label{app:e4}
+Llama3.1-8B and Qwen3-4B use different tokenizers. At every draft block, the bridge decodes the committed text and re-encodes it with the drafter's tokenizer, then converts the drafter's proposals into target tokens. Timing every tokenizer call shows that the bridge takes 2.0--4.1\% of request time, so removing it would raise throughput by at most 1.04$\times$ (Table~\ref{tab:x-e4bridge}). The remaining gap to the native drafter therefore comes from lower acceptance length (Appendix~\ref{app:expansion-repeats}).
+\input{generated/x_e4bridge}

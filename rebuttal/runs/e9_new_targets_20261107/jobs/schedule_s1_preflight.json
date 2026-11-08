@@ -1,0 +1,120 @@
+{
+ "stage": "s1_preflight",
+ "node": "node09",
+ "lanes": 2,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 5,
+ "gpu_jobs": 4,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 0.37,
+ "time_limit_envelope_gpu_hours": 2.0,
+ "estimated_lane_wall_hours": 0.1,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "genpf_medical"
+    ],
+    [
+     "genpf_nacha"
+    ]
+   ],
+   "wall_minutes": 6.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "s1pf_identity_math": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_math",
+    "--stage",
+    "generate",
+    "--preflight",
+    "--contract-only"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 45,
+   "est": 10,
+   "after": []
+  },
+  "genpf_nacha": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_nacha",
+    "--stage",
+    "generate",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 6,
+   "after": []
+  },
+  "cappf_nacha": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_nacha",
+    "--stage",
+    "capture",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": [
+    "genpf_nacha"
+   ]
+  },
+  "genpf_medical": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_medical",
+    "--stage",
+    "generate",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 6,
+   "after": []
+  },
+  "cappf_medical": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_s1.py",
+    "--scope",
+    "4b_medical",
+    "--stage",
+    "capture",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": [
+    "genpf_medical"
+   ]
+  }
+ }
+}

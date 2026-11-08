@@ -1,0 +1,47 @@
+{
+ "passed": true,
+ "report": {
+  "math": {
+   "checks": {
+    "shape": true,
+    "l1_shape": true,
+    "samples": true,
+    "orthogonality": true,
+    "pca_py": true
+   },
+   "reproduces_l1_bitwise": true,
+   "eigenvalues_max_rel_diff": 0.0,
+   "first128_max_abs_diff": 0.0,
+   "first128_min_abs_cosine": 0.9999998807907104
+  },
+  "kicad": {
+   "checks": {
+    "shape": true,
+    "l1_shape": true,
+    "samples": true,
+    "orthogonality": true,
+    "pca_py": true
+   },
+   "reproduces_l1_bitwise": true,
+   "eigenvalues_max_rel_diff": 0.0,
+   "first128_max_abs_diff": 0.0,
+   "first128_min_abs_cosine": 0.9999998807907104
+  },
+  "nanocoder": {
+   "checks": {
+    "shape": true,
+    "l1_shape": true,
+    "samples": true,
+    "orthogonality": true,
+    "pca_py": true
+   },
+   "reproduces_l1_bitwise": true,
+   "eigenvalues_max_rel_diff": 0.0,
+   "first128_max_abs_diff": 0.0,
+   "first128_min_abs_cosine": 0.9999998807907104
+  }
+ },
+ "reproduces_l1": true,
+ "accepted_divergence": null,
+ "timestamp": "2026-11-07T13:57:03.187633+00:00"
+}

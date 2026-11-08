@@ -1,0 +1,503 @@
+{
+ "stage": "test",
+ "node": "node09",
+ "lanes": 1,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 22,
+ "gpu_jobs": 22,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 5.77,
+ "time_limit_envelope_gpu_hours": 20.0,
+ "estimated_lane_wall_hours": 5.77,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "test_nacha_native_p0",
+     "test_nacha_native_p1",
+     "test_nacha_native_p2",
+     "test_nacha_subset43_body_r128_p0",
+     "test_nacha_subset43_maps_full_p0",
+     "test_nacha_subset43_maps_full_p1",
+     "test_nacha_subset43_maps_full_p2",
+     "test_nacha_subset44_body_r128_p0",
+     "test_nacha_subset44_maps_full_p0",
+     "test_nacha_subset44_maps_full_p1",
+     "test_nacha_subset44_maps_full_p2",
+     "test_medical_native_p0",
+     "test_medical_native_p1",
+     "test_medical_native_p2",
+     "test_medical_subset43_body_r128_p0",
+     "test_medical_subset43_maps_full_p0",
+     "test_medical_subset43_maps_full_p1",
+     "test_medical_subset43_maps_full_p2",
+     "test_medical_subset44_body_r128_p0",
+     "test_medical_subset44_maps_full_p0",
+     "test_medical_subset44_maps_full_p1",
+     "test_medical_subset44_maps_full_p2"
+    ]
+   ],
+   "wall_minutes": 346.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "test_nacha_native_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 90,
+   "est": 33,
+   "after": []
+  },
+  "test_nacha_native_p1": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 90,
+   "est": 33,
+   "after": []
+  },
+  "test_nacha_native_p2": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 90,
+   "est": 33,
+   "after": []
+  },
+  "test_nacha_subset43_maps_full_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset43_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset43_maps_full_p1": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset43_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset43_maps_full_p2": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset43_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset44_maps_full_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset44_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset44_maps_full_p1": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset44_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset44_maps_full_p2": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset44_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset43_body_r128_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset43_body_r128/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_nacha_subset44_body_r128_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "nacha",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_nacha_subset44_body_r128/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 75,
+   "est": 24,
+   "after": []
+  },
+  "test_medical_native_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_native_p1": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_native_p2": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset43_maps_full_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset43_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset43_maps_full_p1": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset43_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset43_maps_full_p2": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset43_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset44_maps_full_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset44_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset44_maps_full_p1": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset44_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset44_maps_full_p2": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset44_maps_full/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset43_body_r128_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset43_body_r128/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  },
+  "test_medical_subset44_body_r128_p0": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_eval.py",
+    "--domain",
+    "medical",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/e9_new_targets_20261107/fits/4b_medical_subset44_body_r128/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 5,
+   "after": []
+  }
+ }
+}

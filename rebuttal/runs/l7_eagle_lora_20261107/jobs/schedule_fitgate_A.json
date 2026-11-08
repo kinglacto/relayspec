@@ -1,0 +1,235 @@
+{
+ "stage": "fitgate",
+ "part": "A",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 6,
+ "gpu_jobs": 2,
+ "cpu_jobs": 4,
+ "estimated_gpu_hours": 0.53,
+ "time_limit_envelope_gpu_hours": 1.5,
+ "estimated_wall_hours_laned": 0.27,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "fitgate_math"
+    ],
+    [
+     "fitgate_nanocoder"
+    ]
+   ],
+   "wall_minutes": 16.0
+  }
+ ],
+ "commands": {
+  "fitgate_math": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "math",
+      "--gate"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "math",
+      "--preflight"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "math",
+      "--gate"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "math",
+      "--preflight"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 16,
+   "after": []
+  },
+  "auditgate_maps_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "math",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 20,
+   "est": 4,
+   "after": [
+    "fitgate_math"
+   ]
+  },
+  "auditgate_lora_r128_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "math",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 20,
+   "est": 4,
+   "after": [
+    "fitgate_math"
+   ]
+  },
+  "fitgate_nanocoder": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "nanocoder",
+      "--gate"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "nanocoder",
+      "--preflight"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "nanocoder",
+      "--gate"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "nanocoder",
+      "--preflight"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 16,
+   "after": []
+  },
+  "auditgate_maps_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "nanocoder",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 20,
+   "est": 4,
+   "after": [
+    "fitgate_nanocoder"
+   ]
+  },
+  "auditgate_lora_r128_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "nanocoder",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 20,
+   "est": 4,
+   "after": [
+    "fitgate_nanocoder"
+   ]
+  }
+ }
+}

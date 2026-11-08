@@ -1,0 +1,14 @@
+{
+ "s2_preflight_authorized": true,
+ "s2_capture_authorized": true,
+ "fit_preflight_authorized": true,
+ "fit_authorized": true,
+ "evaluation_preflight_authorized": true,
+ "evaluation_dev_authorized": true,
+ "evaluation_authorized": true,
+ "optional_mse32_lr1e4_authorized": true,
+ "optional_e6_extra_passes_authorized": true,
+ "optional_e5_second_lambda_authorized": true,
+ "optional_t4_e6_authorized": true,
+ "note": "Prepared 2026-11-07; nothing is authorized. The operator sets one flag at a time after the user go-ahead and the previous gate (README runbook), then rebuilds and uploads the bundle. 2026-11-07: lead decision - full core design kept (no E10b trims, per the user's no-scoping-down instruction; within the approved 200 GPU-h); S2 preflight (A0/A1) authorized. 2026-11-07: G1a released -> S2 full capture (A2) authorized. 2026-11-07: G1b released (validation/s2_full_release.json) -> B1 fit preflight authorized. 2026-11-07: B1 released (12/12 arms, shared init) -> B2 fits authorized. 2026-11-08: 10/12 B2 fits released (fit_<arm>_receipt.json). Lead decision under the user's standing instructions (finish all Phase 1, no scoping down, 250 GPU-h cap): optional_mse32_lr1e4 (completes the strict loss-only grid at both LRs) and optional_t4_e6 (plan row E6 = T1 and T4) authorized together, before any of their outputs exist; they are independent optional fit stages, each still gated by its own fit preflight and release. 2026-11-08: all 12 core B2 fits + O1 mse32 lr1e-4 released (13 receipts; verify_contracts --stage fit IDENTICAL). evaluation_preflight_authorized set (C1). optional_e6_extra_passes and optional_e5_second_lambda set in the same rebuild, before any evaluation output exists (README Amendments 2026-11-08); they take effect only at the G3 release. 2026-11-08: G3 released (audit_eval --confirm with --e6-extra-passes --mse32-lr1e4; T4 released separately after its preflight). Step 6: evaluation_dev_authorized + evaluation_authorized set (C2 dev, C3 full, O1 eval, O2 extra passes)."
+}

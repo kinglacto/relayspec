@@ -1,0 +1,332 @@
+[
+ {
+  "cell": "specbench",
+  "kind": "specbench",
+  "tier": "core",
+  "task": "chat",
+  "arm": "ar",
+  "method": "ar",
+  "checkpoint": null,
+  "passes": [
+   0
+  ],
+  "eval_files": [
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 60
+ },
+ {
+  "cell": "specbench",
+  "kind": "specbench",
+  "tier": "core",
+  "task": "chat",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 25
+ },
+ {
+  "cell": "specbench",
+  "kind": "specbench",
+  "tier": "core",
+  "task": "chat",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+   "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 27
+ },
+ {
+  "cell": "fresh_math",
+  "kind": "fresh",
+  "tier": "core",
+  "task": "math",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/math_fresh.json"
+  ],
+  "fresh_cohort": "math",
+  "est_min": 10
+ },
+ {
+  "cell": "fresh_math",
+  "kind": "fresh",
+  "tier": "core",
+  "task": "math",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/math_fresh.json"
+  ],
+  "fresh_cohort": "math",
+  "est_min": 9.5
+ },
+ {
+  "cell": "fresh_gsm",
+  "kind": "fresh",
+  "tier": "core",
+  "task": "gsm",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/gsm_fresh.json"
+  ],
+  "fresh_cohort": "gsm",
+  "est_min": 4.5
+ },
+ {
+  "cell": "fresh_gsm",
+  "kind": "fresh",
+  "tier": "core",
+  "task": "gsm",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/gsm_fresh.json"
+  ],
+  "fresh_cohort": "gsm",
+  "est_min": 4.5
+ },
+ {
+  "cell": "fresh_chat",
+  "kind": "fresh",
+  "tier": "core",
+  "task": "chat",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/chat_fresh.json"
+  ],
+  "fresh_cohort": "chat",
+  "est_min": 27
+ },
+ {
+  "cell": "fresh_chat",
+  "kind": "fresh",
+  "tier": "core",
+  "task": "chat",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/chat_fresh.json"
+  ],
+  "fresh_cohort": "chat",
+  "est_min": 25
+ },
+ {
+  "cell": "fresh_code",
+  "kind": "fresh",
+  "tier": "code",
+  "task": "code",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/code_fresh.json"
+  ],
+  "fresh_cohort": "code",
+  "est_min": 10
+ },
+ {
+  "cell": "fresh_code",
+  "kind": "fresh",
+  "tier": "code",
+  "task": "code",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/code_fresh.json"
+  ],
+  "fresh_cohort": "code",
+  "est_min": 9
+ },
+ {
+  "cell": "fresh_codealpaca",
+  "kind": "fresh",
+  "tier": "code",
+  "task": "code",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/codealpaca_fresh.json"
+  ],
+  "fresh_cohort": "codealpaca",
+  "est_min": 5.5
+ },
+ {
+  "cell": "fresh_codealpaca",
+  "kind": "fresh",
+  "tier": "code",
+  "task": "code",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/codealpaca_fresh.json"
+  ],
+  "fresh_cohort": "codealpaca",
+  "est_min": 5
+ },
+ {
+  "cell": "original_code",
+  "kind": "original",
+  "tier": "original",
+  "task": "code",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 8.5
+ },
+ {
+  "cell": "original_code",
+  "kind": "original",
+  "tier": "original",
+  "task": "code",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 7.5
+ },
+ {
+  "cell": "original_chat",
+  "kind": "original",
+  "tier": "original",
+  "task": "chat",
+  "arm": "mapped",
+  "method": "mapped",
+  "checkpoint": "rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors",
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 19.5
+ },
+ {
+  "cell": "original_chat",
+  "kind": "original",
+  "tier": "original",
+  "task": "chat",
+  "arm": "native",
+  "method": "native",
+  "checkpoint": null,
+  "passes": [
+   0,
+   1,
+   2
+  ],
+  "eval_files": [
+   "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json"
+  ],
+  "fresh_cohort": null,
+  "est_min": 16.5
+ }
+]

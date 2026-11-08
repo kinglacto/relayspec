@@ -1,0 +1,22 @@
+{
+  "selection_sha256": "32bf97e1cfa8c985b4595ec46ac056efb009508fc91d62f4f2ba5c0d676dad2d",
+  "decontamination_report_sha256": "39442d3d6c0bd5d871d8cf02a5d46b82fac0e2e016e89e1e5afcbc8fbf85e6fe",
+  "frozen_release_receipt_sha256": "2e377301f472c81f8620ce239f19c97094759f9c37048fc8c9411bb7a5cac4e0",
+  "frozen_sha256": {
+    "math_train.json": "9bd1302414cd4012e596f3b53db7a9e664fa8db060a9ba2e02e96a42a2bddcad",
+    "codealpaca_train.json": "b7375b791b016b53205439adb79d7da3e50fef7957d26ef2e669dfbeeb4b5048",
+    "chat_train.json": "9b19c6bb7e40a612d1ad80b9c57bb8f5a4ed4b86703c3e95876fc20c11037fb1"
+  },
+  "counts": {
+    "math": 5462,
+    "codealpaca": 5461,
+    "chat": 5461
+  },
+  "reserve_per_domain": 16,
+  "identical_to_t1_mixed_selected_ids": {
+    "math": true,
+    "codealpaca": true,
+    "chat": true
+  },
+  "note": "Written by prepare_selection.py; common_e3.selection()/frozen_rows() refuse changed files"
+}

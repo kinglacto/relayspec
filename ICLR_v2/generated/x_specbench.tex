@@ -1,13 +1,13 @@
 \begin{table}[htbp]\centering
-\caption{Spec-Bench, all 480 prompts, for Qwen3-8B $\leftarrow$ Qwen3-4B under the Table~\ref{tab:main} protocol. $\pm$ is the std. dev across fits. ``Same outputs counts prompts on which every fit reproduces the native drafter exactly.}\label{tab:x-specbench}
+\caption{Spec-Bench, all 480 prompts, for Qwen3-8B $\leftarrow$ Qwen3-4B under the Table~\ref{tab:main} protocol. $\pm$ is the std. dev across fits.}\label{tab:x-specbench}
 \footnotesize
-\begin{tabular}{@{}lrrrrrr@{}}\toprule
-Method & Fits & Throughput (tokens/s) & $\tau$ & $\times$native & $\times$AR & Same outputs\\\midrule
-Autoregressive & -- & 37.67 & 1.00 & 0.398 & 1.00 & --\\
-Native Qwen3-8B drafter & -- & 94.54 & 3.23 & 1.000 & 2.51 & --\\
-RelaySpec, math fits & 3 & 89.45{\scriptsize$\pm$0.24} & 2.95 & 0.946{\scriptsize$\pm$0.003} & 2.37 & 480/480\\
-RelaySpec, chat fits & 3 & 94.35{\scriptsize$\pm$0.18} & 3.16 & 0.998{\scriptsize$\pm$0.002} & 2.50 & 480/480\\
-\textbf{RelaySpec, mixed fit} & 1 & \textbf{93.99} & \textbf{3.14} & \textbf{0.994} & \textbf{2.49} & 480/480\\
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & Fits & Throughput (tokens/s) & $\tau$ & $\times$native & $\times$AR\\\midrule
+Autoregressive & -- & 37.67 & 1.00 & 0.398 & 1.00\\
+Native Qwen3-8B drafter & -- & 94.54 & 3.23 & 1.000 & 2.51\\
+RelaySpec, math fits & 3 & 89.45{\scriptsize$\pm$0.24} & 2.95 & 0.946{\scriptsize$\pm$0.003} & 2.37\\
+RelaySpec, chat fits & 3 & 94.35{\scriptsize$\pm$0.18} & 3.16 & 0.998{\scriptsize$\pm$0.002} & 2.50\\
+\textbf{RelaySpec, mixed fit} & 1 & \textbf{93.99} & \textbf{3.14} & \textbf{0.994} & \textbf{2.49}\\
 \bottomrule\end{tabular}
 
 \vspace{6pt}

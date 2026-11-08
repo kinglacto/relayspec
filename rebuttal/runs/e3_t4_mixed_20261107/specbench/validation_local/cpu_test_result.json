@@ -1,0 +1,367 @@
+{
+ "mixed_path_equals_e3_export_rel": {
+  "ok": true,
+  "detail": "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+ },
+ "reference_fits_equal_e2a_verified": {
+  "ok": true
+ },
+ "reference_fit_sha_recorded_in_paper_t4_contracts": {
+  "ok": true
+ },
+ "t4_config_warmup": {
+  "ok": true
+ },
+ "t1_generation_minutes_reproduce": {
+  "ok": true,
+  "detail": {
+   "numina_fits": 27.17,
+   "native": 25.42,
+   "mixed": 25.51,
+   "chat_fits": 25.33,
+   "ar": 56.55
+  }
+ },
+ "build_cohort_runs": {
+  "ok": true,
+  "detail": "nch:427', 'category': 'math_reasoning', 'prompt_tokens': 77, 'cap': 64}\n preflight {'index': 72, 'id': 'specbench:240', 'category': 'translation', 'prompt_tokens': 100, 'cap': 64}\n preflight {'index': 90, 'id': 'specbench:138', 'category': 'mt_bench', 'prompt_tokens': 366, 'cap': 64}\n preflight {'index': 108, 'id': 'specbench:513', 'category': 'rag', 'prompt_tokens': 722, 'cap': 64}\n preflight {'index': 127, 'id': 'specbench:317', 'category': 'summarization', 'prompt_tokens': 1451, 'cap': 2048}\n"
+ },
+ "build_deterministic_byte_identical": {
+  "ok": true,
+  "detail": {
+   "data/specbench_t4_cohort.json": true,
+   "data/shards/specbench_t4_shard0.json": true,
+   "data/shards/specbench_t4_shard1.json": true,
+   "data/shards/specbench_t4_shard2.json": true,
+   "data/shards/specbench_t4_shard3.json": true,
+   "cohort_selection.json": true,
+   "data/cohort_provenance.json": true
+  }
+ },
+ "shard_rule_rederived_equals_t1": {
+  "ok": true
+ },
+ "context_limits": {
+  "ok": true,
+  "detail": {
+   "cap": 2048,
+   "t4_max_context": 8192,
+   "llama_max_position_embeddings": 131072,
+   "qwen3_4b_dflash_draft_max_position_embeddings": 40960,
+   "max_prompt_plus_cap": 3504,
+   "violations": 0,
+   "prompts_over_historical_3056_rule": 0,
+   "prompts_over_1024": 19
+  }
+ },
+ "pins_current": {
+  "ok": true
+ },
+ "local_tokcheck_passed": {
+  "ok": true
+ },
+ "bundle_members_hold_pins_and_stage_files": {
+  "ok": true,
+  "detail": []
+ },
+ "bundle_excludes_sources_and_outputs": {
+  "ok": true
+ },
+ "mirror_make_jobs_bind_mixed": {
+  "ok": true,
+  "detail": "8 arms; 8 preflights; 12 full jobs (x4 shards); GPU-h 10.42 (pf 1.07, full 9.35); Slurm-limit GPU-h 31.67; wall h full by lanes {1: 9.35, 2: 4.98, 3: 3.54, 4: 2.82}\n"
+ },
+ "wrapper_contract_captured_native": {
+  "ok": true,
+  "detail": "CAPTURED\n"
+ },
+ "wrapper_contract_captured_ar": {
+  "ok": true,
+  "detail": "CAPTURED\n"
+ },
+ "wrapper_contract_captured_numina43": {
+  "ok": true,
+  "detail": "CAPTURED\n"
+ },
+ "wrapper_contract_captured_mixed": {
+  "ok": true,
+  "detail": "CAPTURED\n"
+ },
+ "wrapper_contract_captured_native_s2p1": {
+  "ok": true,
+  "detail": "CAPTURED\n"
+ },
+ "case_canonical_t4_native": {
+  "ok": true,
+  "detail": {
+   "target": "model_staging/phase2_llama/llama8-source",
+   "adapter": null,
+   "tokenizer": "model_staging/phase2_llama/llama8-source",
+   "draft": "model_staging/phase2_llama/llama8-draft",
+   "source_model": "model_staging/dflash_qwen3_4b/target",
+   "layers": [
+    1,
+    8,
+    15,
+    22,
+    29
+   ],
+   "eval": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard0.json",
+   "warmup": "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+   "pair": "T4"
+  }
+ },
+ "pins_native": {
+  "ok": true
+ },
+ "lock_held_for_eval_and_released_native": {
+  "ok": true,
+  "detail": [
+   true
+  ]
+ },
+ "case_canonical_t4_ar": {
+  "ok": true,
+  "detail": {
+   "target": "model_staging/phase2_llama/llama8-source",
+   "adapter": null,
+   "tokenizer": "model_staging/phase2_llama/llama8-source",
+   "draft": "model_staging/dflash_qwen3_4b/draft",
+   "source_model": "model_staging/dflash_qwen3_4b/target",
+   "layers": [
+    1,
+    8,
+    15,
+    22,
+    29
+   ],
+   "eval": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard0.json",
+   "warmup": "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+   "pair": "T4"
+  }
+ },
+ "pins_ar": {
+  "ok": true
+ },
+ "lock_held_for_eval_and_released_ar": {
+  "ok": true,
+  "detail": [
+   true
+  ]
+ },
+ "case_canonical_t4_numina43": {
+  "ok": true,
+  "detail": {
+   "target": "model_staging/phase2_llama/llama8-source",
+   "adapter": null,
+   "tokenizer": "model_staging/phase2_llama/llama8-source",
+   "draft": "model_staging/dflash_qwen3_4b/draft",
+   "source_model": "model_staging/dflash_qwen3_4b/target",
+   "layers": [
+    1,
+    8,
+    15,
+    22,
+    29
+   ],
+   "eval": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard0.json",
+   "warmup": "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+   "pair": "T4"
+  }
+ },
+ "pins_numina43": {
+  "ok": true
+ },
+ "lock_held_for_eval_and_released_numina43": {
+  "ok": true,
+  "detail": [
+   true
+  ]
+ },
+ "case_canonical_t4_mixed": {
+  "ok": true,
+  "detail": {
+   "target": "model_staging/phase2_llama/llama8-source",
+   "adapter": null,
+   "tokenizer": "model_staging/phase2_llama/llama8-source",
+   "draft": "model_staging/dflash_qwen3_4b/draft",
+   "source_model": "model_staging/dflash_qwen3_4b/target",
+   "layers": [
+    1,
+    8,
+    15,
+    22,
+    29
+   ],
+   "eval": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard0.json",
+   "warmup": "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+   "pair": "T4"
+  }
+ },
+ "pins_mixed": {
+  "ok": true
+ },
+ "lock_held_for_eval_and_released_mixed": {
+  "ok": true,
+  "detail": [
+   true
+  ]
+ },
+ "full_contract_differs_only_in_eval_and_pass": {
+  "ok": true,
+  "detail": [
+   "case.eval",
+   "eval_sha",
+   "timing_pass"
+  ]
+ },
+ "mapped_draft_config_real": {
+  "ok": true
+ },
+ "refuses_flag_false": {
+  "ok": true,
+  "detail": "4_mixed_20261107/specbench/common_sb.py\", line 180, in guard\n    raise RuntimeError(f\"{flag} is false in {REL}/execution_policy.json; stage not released\")\nRuntimeError: evaluation_preflight_authorized is false in rebuttal/runs/e3_t4_mixed_20261107/specbench/execution_policy.json; stage not released\n"
+ },
+ "refuses_mixed_flag_false": {
+  "ok": true,
+  "detail": "specbench/common_sb.py\", line 182, in guard\n    raise RuntimeError(f\"mixed_arm_authorized is false in {REL}/execution_policy.json; mapped_mixed not released\")\nRuntimeError: mixed_arm_authorized is false in rebuttal/runs/e3_t4_mixed_20261107/specbench/execution_policy.json; mapped_mixed not released\n"
+ },
+ "refuses_no_slurm": {
+  "ok": true,
+  "detail": "preflight else \"evaluation_authorized\",\n  File \"/tmp/e3sb_test_ljgqfu5i/mirror/rebuttal/runs/e3_t4_mixed_20261107/specbench/common_sb.py\", line 184, in guard\n    raise RuntimeError(\"GPU/node work requires a recorded Slurm allocation\")\nRuntimeError: GPU/node work requires a recorded Slurm allocation\n"
+ },
+ "refuses_pair_t1": {
+  "ok": true,
+  "detail": "this stage runs --pair T4 --task chat (placeholder) only\n"
+ },
+ "refuses_unregistered_checkpoint": {
+  "ok": true,
+  "detail": "(method=mapped, checkpoint=/nonexistent/x.safetensors) is not an arm of plan.json\n"
+ },
+ "refuses_unregistered_pass": {
+  "ok": true,
+  "detail": "timing pass 1 is not registered for mapped_numina_subset43\n"
+ },
+ "refuses_preflight_shard1": {
+  "ok": true,
+  "detail": "a.preflight)\n  File \"/tmp/e3sb_test_ljgqfu5i/mirror/rebuttal/runs/e3_t4_mixed_20261107/specbench/specbench_eval.py\", line 100, in execution_guard\n    raise RuntimeError(\"bounded preflight is defined on the preflight shard only\")\nRuntimeError: bounded preflight is defined on the preflight shard only\n"
+ },
+ "refuses_pin_mismatch_after_retries": {
+  "ok": true,
+  "detail": "rom data/pins.json: {bad}\")\nRuntimeError: Pinned sources differ from data/pins.json: {'experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json': ('668f0c198cc56a7e2f0ab5515a3e867098b53a41353ab60ab78b24473c4adb73', 'e36b4247f58f302d361318a3bc2246c4cd6aeb60d878f345f0d0b099e37b96f3')}\n"
+ },
+ "node_tokcheck_passes": {
+  "ok": true,
+  "detail": "TOKCHECK PASS 0 {'transformers': '5.3.0', 'tokenizers': '0.22.2', 'torch': '2.10.0'} /tmp/e3sb_test_ljgqfu5i/mirror/rebuttal/runs/e3_t4_mixed_20261107/specbench/tokcheck/node_render.json\n"
+ },
+ "verify_contracts_consistent": {
+  "ok": true,
+  "detail": "ha256', 'bridge_generator_sha', 'case.eval', 'case.layers', 'case.pair', 'case.target', 'case.tokenizer', 'case.warmup', 'checkpoint_sha', 'eval_sha', 'target_config_sha', 'warmup_sha'] UNEXPECTED=none\nmapped  ee428e96faa9 (B) vs T4 canonical 76b6f169927b: allowed=['case.eval', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none  aux-scripts-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\nmapped  6b3f79e3b949 (A) vs T1 Spec-Bench f5fa12829910: allowed=['artifact_sha256', 'bridge_generator_sha', 'case.eval', 'case.layers', 'case.pair', 'case.target', 'case.tokenizer', 'case.warmup', 'checkpoint_sha', 'eval_sha', 'target_config_sha', 'warmup_sha'] UNEXPECTED=none\nmapped  6b3f79e3b949 (B) vs T4 canonical 76b6f169927b: allowed=['case.eval', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none  aux-scripts-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\nmapped  aae3b91c6354 (A) vs T1 Spec-Bench f5fa12829910: allowed=['artifact_sha256', 'bridge_generator_sha', 'case.eval', 'case.layers', 'case.pair', 'case.target', 'case.tokenizer', 'case.warmup', 'checkpoint_sha', 'eval_sha', 'target_config_sha', 'warmup_sha'] UNEXPECTED=none\nmapped  aae3b91c6354 (B) vs T4 canonical 76b6f169927b: allowed=['case.eval', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none  aux-scripts-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\nCONTRACTS CONSISTENT: only pair/prompt/checkpoint/pass (+wrapper identity) differ\n"
+ },
+ "verify_contracts_flags_changed_cap": {
+  "ok": true,
+  "detail": "e.layers', 'case.pair', 'case.target', 'case.tokenizer', 'case.warmup', 'checkpoint_sha', 'eval_sha', 'target_config_sha', 'warmup_sha'] UNEXPECTED=none\nmapped  aae3b91c6354 (B) vs T4 canonical 76b6f169927b: allowed=['case.eval', 'checkpoint_sha', 'eval_sha'] UNEXPECTED=none  aux-scripts-not-imported=['code.monitor_e2.py', 'code.test_timing.py', 'code.timing_matrix.py']\nCONTRACT DIFFERENCES FOUND\n"
+ },
+ "audit_passes_dry_run": {
+  "ok": true,
+  "detail": "tokcheck {'passed': True, 'mode': 'node', 'total_mismatches': 0, 'versions': {'transformers': '5.3.0', 'tokenizers': '0.22.2', 'torch': '2.10.0'}, 'host': 'yashas-IdeaPad-Pro-5-16AHP9', 'job_id': 'cputest', 'hashes_match_local': True, 'tokenizer_pinned': True}\nar                       PASS 8 None ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nnative                   PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_numina_subset43   PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_numina_subset44   PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260922    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260923    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260924    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_mixed             PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nALL PASSED 48 releases (dry run, none written)\n"
+ },
+ "audit_stages_releases": {
+  "ok": true,
+  "detail": "48 vs 48;  'translation'] []\nmapped_chat_s20260924    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_mixed             PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nALL PASSED 48 releases (48 written, 0 already present)\n"
+ },
+ "audit_rerun_idempotent": {
+  "ok": true,
+  "detail": " 'translation'] []\nmapped_chat_s20260924    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_mixed             PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nALL PASSED 48 releases (0 written, 48 already present)\n"
+ },
+ "release_key_equals_evaluator_key_shard2_pass1": {
+  "ok": true
+ },
+ "audit_catches_divergence": {
+  "ok": true,
+  "detail": "_subset44   PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260922    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260923    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260924    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_mixed             PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nNOT RELEASED 0 releases (dry run, none written)\n"
+ },
+ "audit_reviewed_exception_releases": {
+  "ok": true,
+  "detail": "nslation'] []\nmapped_chat_s20260923    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260924    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_mixed             PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nALL PASSED 48 releases (dry run, none written)\n"
+ },
+ "audit_catches_prompt_mismatch": {
+  "ok": true,
+  "detail": "slation'] []\nmapped_chat_s20260923    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_chat_s20260924    PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nmapped_mixed             PASS 8 8 ['math_reasoning', 'mt_bench', 'qa', 'rag', 'summarization', 'translation'] []\nNOT RELEASED 0 releases (dry run, none written)\n"
+ },
+ "node_check_ok_native_preflight": {
+  "ok": true,
+  "detail": "NODE_CHECK_OK native preflight\n"
+ },
+ "node_check_ok_native_full": {
+  "ok": true,
+  "detail": "NODE_CHECK_OK native full\n"
+ },
+ "node_check_ok_mapped_mixed_full": {
+  "ok": true,
+  "detail": "NODE_CHECK_OK mapped_mixed full\n"
+ },
+ "node_check_ok_ar_full": {
+  "ok": true,
+  "detail": "NODE_CHECK_OK ar full\n"
+ },
+ "node_check_refuses_without_slurm": {
+  "ok": true,
+  "detail": "ixed_20261107/specbench/common_sb.py\", line 184, in guard\n    raise RuntimeError(\"GPU/node work requires a recorded Slurm allocation\")\nRuntimeError: GPU/node work requires a recorded Slurm allocation\n"
+ },
+ "aggregate_synthetic_known_ratios": {
+  "ok": true,
+  "detail": "pads\": 32, \"pad_equal\": 32}}, \"native\": {\"2\": {\"pads\": 32, \"pad_equal\": 32}, \"0\": {\"pads\": 32, \"pad_equal\": 32}, \"1\": {\"pads\": 32, \"pad_equal\": 32}, \"cross_pass_equal\": {\"1\": 480, \"2\": 480}}, \"mapped_mixed\": {\"0\": {\"pads\": 32, \"pad_equal\": 32}, \"2\": {\"pads\": 32, \"pad_equal\": 32}, \"1\": {\"pads\": 32, \"pad_equal\": 32}, \"cross_pass_equal\": {\"1\": 480, \"2\": 480}}, \"mapped_numina_subset43\": {\"0\": {\"pads\": 32, \"pad_equal\": 32}}, \"mapped_chat_s20260922\": {\"0\": {\"pads\": 32, \"pad_equal\": 32}}, \"mapped_chat_s20260923\": {\"0\": {\"pads\": 32, \"pad_equal\": 32}}}\nwrote results/summary.json, results/comparison.md\n"
+ },
+ "aggregate_reproduces_paper_table5_t1": {
+  "ok": true,
+  "detail": {
+   "max_abs_diff": 0.0,
+   "mixed_x_native": 0.9941949891416624
+  }
+ },
+ "submit_arms_mixed_only": {
+  "ok": true,
+  "detail": "8 arms; 1 preflights; 3 full jobs (x4 shards); GPU-h 2.29 (pf 0.13, full 2.16); Slurm-limit GPU-h 7.0; wall h full by lanes {1: 2.16, 2: 1.44, 3: 0.72, 4: 0.72}\n"
+ },
+ "bound_plan_counts": {
+  "ok": true,
+  "detail": {
+   "preflight_jobs": 8,
+   "full_jobs": 12,
+   "estimated_gpu_hours_total": 10.42,
+   "slurm_limit_gpu_hours_total": 31.67
+  }
+ },
+ "budget_with_mixed": {
+  "estimated_gpu_hours_preflight": 1.07,
+  "estimated_gpu_hours_full": 9.35,
+  "estimated_gpu_hours_total": 10.42,
+  "slurm_limit_gpu_hours_total": 31.67
+ },
+ "wall_hours_full_by_lanes_with_mixed": {
+  "1": 9.35,
+  "2": 4.98,
+  "3": 3.54,
+  "4": 2.82
+ },
+ "all_scripts_bash_n": {
+  "ok": true,
+  "detail": []
+ },
+ "real_plan_unbound_7_arms": {
+  "ok": true
+ },
+ "real_policy_all_false": {
+  "ok": true
+ },
+ "gpu_jobs_8cpu_64g_node08": {
+  "ok": true
+ },
+ "wrapper_import_no_side_effects": {
+  "ok": true,
+  "detail": "IMPORT_OK None\n"
+ },
+ "scratch": "/tmp/e3sb_test_ljgqfu5i",
+ "failed": []
+}

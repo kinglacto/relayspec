@@ -1,0 +1,63 @@
+\documentclass[letterpaper]{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,graphicx,booktabs,multirow,tabularx}
+\usepackage{placeins,longtable,float}
+\usepackage{enumitem}
+\usepackage{hyperref,url}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps},pdfsubject={},pdfkeywords={}}
+\title{RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps}
+\author{Anonymous authors\\Paper under double-blind review}
+% Primitive \input expands inside tabular, so a rows file may begin with \multicolumn or a rule.
+\makeatletter\let\rowsinput\@@input\makeatother
+% Two-line column header inside a table cell.
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
+% Longtable captions at the document size, like the captions of ordinary tables (table bodies are \footnotesize).
+\makeatletter
+\def\LT@makecaption#1#2#3{\LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{\normalsize
+  \sbox\@tempboxa{#1{#2: }#3}\ifdim\wd\@tempboxa>\hsize#1{#2: }#3\else\hbox to\hsize{\hfil\box\@tempboxa\hfil}\fi
+  \endgraf\vskip\baselineskip}\hss}}}
+\makeatother
+\begin{document}
+\maketitle
+\suppressfloats[t]
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\section{Introduction}\label{sec:introduction}
+\input{sections/introduction}
+\section{Related work}\label{sec:related-work}
+\input{sections/related}
+\section{Method}\label{sec:method}
+\input{sections/method}
+\section{Experiments}\label{sec:experiments}
+\input{sections/experiments}
+\section{Analysis}\label{sec:analysis}
+\input{sections/analysis}
+\section{Limitations}\label{sec:limitations}
+\input{sections/limitations}
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/conclusion}
+\label{main-text-end}
+\clearpage
+\section*{AI use statement}
+We used generative AI tools (LLM coding and writing assistants) only to implement experiment code and to refine the writing of the manuscript. The authors conceived the method, designed the experiments, reviewed all AI-assisted code and text, and take full responsibility for the content of this paper.
+
+\section*{Ethics statement}
+This work adheres to the ICLR Code of Ethics. It uses only publicly released models, adapters and datasets under their licenses and involves no human subjects or personal data. Speculative decoding accelerates inference while preserving the target model's output distribution, so RelaySpec inherits, and does not add to, the risks of the models it accelerates.
+
+\section*{Reproducibility statement}
+All model revisions, training recipes and evaluation protocols needed to reproduce our results are given in the appendix.
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\FloatBarrier
+\appendix
+\input{sections/additional_results}
+\input{sections/protocol}
+\input{sections/expansion}
+\input{sections/controls}
+\input{sections/serving}
+\input{sections/costs}
+\input{sections/theory}
+\input{sections/probes}
+\input{sections/evidence_detail}
+\end{document}

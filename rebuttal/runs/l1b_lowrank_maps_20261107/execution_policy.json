@@ -1,0 +1,14 @@
+{
+ "pca_authorized": true,
+ "fit_preflight_authorized": true,
+ "eval_preflight_authorized": true,
+ "fit_sweep_authorized": true,
+ "eval_dev_authorized": true,
+ "fit_final_authorized": true,
+ "eval_test_authorized": true,
+ "ref_eval_authorized": true,
+ "s2_fit_preflight_authorized": false,
+ "s2_fit_authorized": false,
+ "s2_eval_authorized": false,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 6). Flags are read by l1b_pca.py, l1b_fit.py, l1b_eval.py and l1b_export_index.py together with a Slurm allocation check. 2026-11-07: lead review: D1 (PCA recompute at 768 columns, gate = first 128 columns/eigenvalues equal L1's), D2 (auf32 module for maps_rN), D5 (export bound as specified + strict verdict recorded; any export failing only one of them goes to manual review) accepted; CPU tests 9/9 -> G1 pca authorized. 2026-11-07: G1 PCA released (first 128 columns bitwise equal to L1 for all 3 targets) -> G2 fit + eval preflights authorized (eval chained after the fit preflights). 2026-11-07: G2 released (18/18 fit preflights incl. I1/I2 identity; 6/6 eval preflights; contracts identical except pre-registered variables) -> G3 sweep + default-LR readout authorized. 2026-11-07: G3 released (60/60 fits, 60/60 exports pass both bounds; dev releases staged) -> G4 dev authorized. 2026-11-07: A1 applied (S1_KINDS = factorized maps only); G4 selection done (maps_r384: 3e-4/3e-4/1e-4; maps_r768: 1e-4/3e-4/1e-4) -> final fits authorized. 2026-11-08: G5 final fits 6/6, exports 6/6 pass -> test (12 mapped + 9 native) authorized."
+}

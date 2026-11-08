@@ -1,0 +1,16 @@
+Table~\ref{tab:scaling-complete} (Appendix~\ref{app:theory}) gives the cross-model points of Figure~\ref{fig:scaling-main} (right). Table~\ref{tab:coverage-sweep} varies the fraction of supervised positions; since no fraction is consistently better, we use 25\%.
+\begin{table}[H]\centering
+\caption{Position-coverage sweep for Qwen3-8B $\leftarrow$ Qwen3-4B: throughput as a percentage of the native drafter.}
+\label{tab:coverage-sweep}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Trajectories & Selected positions & MATH & GSM8K & Code & Chat\\\midrule
+4,096 & 25\% & 99.74 & 97.56 & 76.23 & 84.06\\
+4,096 & 50\% & 97.64 & 94.22 & 75.22 & 80.96\\
+4,096 & 100\% & 99.71 & 97.97 & 77.85 & 85.37\\
+8,192 & 25\% & 99.53 & 96.86 & 83.09 & 87.49\\
+8,192 & 50\% & 99.86 & 97.53 & 83.22 & 88.82\\
+8,192 & 100\% & 99.79 & 99.01 & 82.83 & 89.14\\
+16,384 & 25\% & 100.22 & 99.40 & 84.16 & 90.43\\
+16,384 & 50\% & 99.89 & 98.48 & 84.77 & 90.53\\
+\bottomrule\end{tabular}\end{table}

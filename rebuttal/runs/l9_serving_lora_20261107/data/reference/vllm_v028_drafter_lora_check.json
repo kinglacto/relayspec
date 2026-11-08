@@ -1,0 +1,58 @@
+{
+ "source": "https://raw.githubusercontent.com/vllm-project/vllm/v0.28.0/vllm/<path>",
+ "fetched": "2026-11-07",
+ "sha256": {
+  "lora/request.py": "b90138a585a7eec65c2e9339bd8a070593b5bb523755ac410eab32fa34695c84",
+  "lora/punica_wrapper/punica_gpu.py": "7ddedad89b6721751012af6f72bd85d0f8e2f6e9b288fc1909b08a732c360919",
+  "v1/worker/lora_model_runner_mixin.py": "bf601219dd812a3bb8d3020fe264328611e617f87d4ab8b5605d330a578d3e1d",
+  "model_executor/models/qwen3_dflash.py": "4bfb4dbf5687c7f2fe3fc599951bc958375d974c199ef12b4d9e73ae00c66d95",
+  "v1/spec_decode/llm_base_proposer.py": "5f8ec3139413bac8a5694c2c8a535e29b665e5496f0abc70eea5628bf4b68164",
+  "v1/spec_decode/dflash.py": "bfade48ec7c8e945d78741feaf66bb26d497ba454d4635c296656dada5b0eb8a",
+  "v1/worker/gpu_model_runner.py": "7f2890eefca1efe25565bf1c7e5906a87948ae922610a7aaac620b28b46f26aa",
+  "v1/spec_decode/eagle.py": "b2b1f7d15117b43108be368756d9c6e9334d9415a070e46178e18bb7c6476378",
+  "config/lora.py": "ed6cf6575f5950f079a62f904caeae93d1a4745dd8c21788b74367883bcd4b08",
+  "config/speculative.py": "bb2955435856aa85633e7d799ce0ba241641952d65ac21ae10f097000ebd98f2"
+ },
+ "lora_mentions": {
+  "lora/request.py": 26,
+  "lora/punica_wrapper/punica_gpu.py": 258,
+  "v1/worker/lora_model_runner_mixin.py": 242,
+  "model_executor/models/qwen3_dflash.py": 0,
+  "v1/spec_decode/llm_base_proposer.py": 0,
+  "v1/spec_decode/dflash.py": 0,
+  "v1/worker/gpu_model_runner.py": 123,
+  "v1/spec_decode/eagle.py": 0,
+  "config/lora.py": 77,
+  "config/speculative.py": 0
+ },
+ "gpu_model_runner_load_model_excerpt": [
+  "                self.model = model_loader.load_model(",
+  "                    vllm_config=self.vllm_config, model_config=self.model_config",
+  "                )",
+  "                if self.lora_config:",
+  "                    self.model = self.load_lora_model(",
+  "                        self.model, self.vllm_config, self.device",
+  "                    )",
+  "                if hasattr(self, \"drafter\"):",
+  "                    logger.info_once(\"Loading drafter model...\")",
+  "                    if hasattr(self.drafter, \"load_model\"):",
+  "                        self.drafter.load_model(self.model)",
+  "                    if ("
+ ],
+ "max_lora_ranks": [
+  "MaxLoRARanks = Literal[1, 8, 16, 32, 64, 128, 256, 320, 512]"
+ ],
+ "matches_paper_runtime_snapshot": {
+  "lora/request.py": true,
+  "lora/punica_wrapper/punica_gpu.py": true,
+  "v1/worker/lora_model_runner_mixin.py": true,
+  "model_executor/models/qwen3_dflash.py": true
+ },
+ "matches_lora_pilot_upstream_resolved_hashes": {
+  "v1/spec_decode/llm_base_proposer.py": "5f8ec3139413bac8a5694c2c8a535e29b665e5496f0abc70eea5628bf4b68164",
+  "v1/spec_decode/dflash.py": "bfade48ec7c8e945d78741feaf66bb26d497ba454d4635c296656dada5b0eb8a",
+  "v1/worker/gpu_model_runner.py": "7f2890eefca1efe25565bf1c7e5906a87948ae922610a7aaac620b28b46f26aa",
+  "v1/spec_decode/eagle.py": "b2b1f7d15117b43108be368756d9c6e9334d9415a070e46178e18bb7c6476378"
+ },
+ "conclusion": "vLLM 0.28.0 applies LoRA only to the target: GPUModelRunner.load_model wraps self.model with load_lora_model() and then calls self.drafter.load_model(self.model), which builds the drafter with get_model() (no LoRA manager). The DFlash drafter path (llm_base_proposer.py, dflash.py, qwen3_dflash.py) contains no LoRA code, and SpeculativeConfig has no drafter-adapter option. Per-request drafter LoRA therefore needs a custom integration; L9 uses vLLM's own Punica shrink/expand kernels (l9_body_runtime.py)."
+}

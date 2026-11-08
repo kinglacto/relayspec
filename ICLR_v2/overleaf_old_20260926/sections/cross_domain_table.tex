@@ -1,0 +1,20 @@
+\begin{table}[!t]
+\begin{minipage}[t]{.715\linewidth}\centering
+\caption{Cross-model transfer with cross-domain fitting data (std. dev of $\times$native at most 0.04). Details: Appendices~\ref{app:expansion-repeats} and~\ref{app:expansion-domain}.}
+\label{tab:cross-domain}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}l*{6}{r}@{}}
+\toprule
+Fitting data & \multicolumn{6}{c}{NuminaMath} \\
+\cmidrule(lr){2-7}
+Evaluation & \multicolumn{2}{c}{LiveCodeBench} & \multicolumn{2}{c}{Chat} & \multicolumn{2}{c}{CodeAlpaca} \\
+\midrule
+\rowsinput generated/crossdomain_rows.tex 
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{.265\linewidth}\raggedright
+\input{sections/specbench_table}
+\end{minipage}
+\setlength{\tabcolsep}{6pt}
+\end{table}

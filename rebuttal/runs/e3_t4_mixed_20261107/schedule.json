@@ -1,0 +1,120 @@
+{
+  "node": "node08",
+  "lanes": 4,
+  "eval_preflight": [
+    [
+      "c1_canonical_chat_mapped_pf",
+      "c1_canonical_gsm_mapped_pf",
+      "c1_matched_chat_mapped_pf"
+    ],
+    [
+      "c1_canonical_chat_native_pf",
+      "c1_canonical_gsm_native_pf",
+      "c1_matched_chat_native_pf"
+    ],
+    [
+      "c1_canonical_code_mapped_pf",
+      "c1_canonical_math_mapped_pf",
+      "c1_matched_codealpaca_mapped_pf"
+    ],
+    [
+      "c1_canonical_code_native_pf",
+      "c1_canonical_math_native_pf",
+      "c1_matched_codealpaca_native_pf"
+    ]
+  ],
+  "eval_full": [
+    [
+      "c2_canonical_chat_mapped_p0",
+      "c2_matched_chat_mapped_p1",
+      "c2_canonical_math_mapped_p1",
+      "c2_canonical_chat_native_p2",
+      "c2_matched_chat_native_p0",
+      "c2_matched_codealpaca_mapped_p1",
+      "c2_canonical_code_native_p2",
+      "c2_matched_codealpaca_native_p1"
+    ],
+    [
+      "c2_canonical_chat_mapped_p1",
+      "c2_matched_chat_mapped_p2",
+      "c2_canonical_math_mapped_p2",
+      "c2_canonical_math_native_p0",
+      "c2_matched_chat_native_p1",
+      "c2_matched_codealpaca_mapped_p2",
+      "c2_canonical_gsm_mapped_p0",
+      "c2_matched_codealpaca_native_p0",
+      "c2_canonical_gsm_native_p1"
+    ],
+    [
+      "c2_canonical_chat_mapped_p2",
+      "c2_canonical_code_mapped_p0",
+      "c2_canonical_code_mapped_p2",
+      "c2_canonical_chat_native_p0",
+      "c2_canonical_math_native_p1",
+      "c2_matched_chat_native_p2",
+      "c2_canonical_code_native_p0",
+      "c2_canonical_gsm_mapped_p1",
+      "c2_matched_codealpaca_native_p2"
+    ],
+    [
+      "c2_matched_chat_mapped_p0",
+      "c2_canonical_code_mapped_p1",
+      "c2_canonical_math_mapped_p0",
+      "c2_canonical_chat_native_p1",
+      "c2_canonical_math_native_p2",
+      "c2_matched_codealpaca_mapped_p0",
+      "c2_canonical_code_native_p1",
+      "c2_canonical_gsm_mapped_p2",
+      "c2_canonical_gsm_native_p0",
+      "c2_canonical_gsm_native_p2"
+    ]
+  ],
+  "jobs": 103,
+  "jobs_by_stage": {
+    "a1_preflight": 8,
+    "a2_generate": 6,
+    "a3_align_preflight": 6,
+    "a4_align_full": 27,
+    "a5_capture": 4,
+    "b1_fit_preflight": 2,
+    "b2_fit": 2,
+    "c1_eval_preflight": 12,
+    "c2_eval_full": 36
+  },
+  "expected_gpu_hours_by_stage": {
+    "a1_preflight": 0.5,
+    "a2_generate": 4.4,
+    "a3_align_preflight": 0.0,
+    "a4_align_full": 0.0,
+    "a5_capture": 1.28,
+    "b1_fit_preflight": 0.13,
+    "b2_fit": 0.5,
+    "c1_eval_preflight": 0.8,
+    "c2_eval_full": 7.85
+  },
+  "walltime_cap_gpu_hours_by_stage": {
+    "a1_preflight": 3.0,
+    "a2_generate": 24.0,
+    "a3_align_preflight": 0.0,
+    "a4_align_full": 0.0,
+    "a5_capture": 12.0,
+    "b1_fit_preflight": 1.0,
+    "b2_fit": 4.0,
+    "c1_eval_preflight": 6.0,
+    "c2_eval_full": 27.0
+  },
+  "expected_cpu_core_hours_by_stage": {
+    "a1_preflight": 0.27,
+    "a3_align_preflight": 0.4,
+    "a4_align_full": 21.23,
+    "a5_capture": 2.0,
+    "b1_fit_preflight": 0.1,
+    "b2_fit": 0.1
+  },
+  "expected_gpu_hours_total": 15.47,
+  "walltime_cap_gpu_hours_total": 77.0,
+  "eval_wall_hours": {
+    "preflight": 0.2,
+    "full": 2.02
+  }
+}

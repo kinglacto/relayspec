@@ -1,0 +1,10 @@
+{
+ "collection_preflight_authorized": true,
+ "generation_authorized": true,
+ "capture_authorized": true,
+ "fit_preflight_authorized": true,
+ "fit_authorized": true,
+ "evaluation_preflight_authorized": true,
+ "evaluation_authorized": true,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 7). Flags are read by every wrapper/audit (common_e3b.guard) together with a Slurm allocation check. Append date + approval here when a flag is set. 2026-11-07: user-requested E3b approved by the lead (design \u00a72, budget \u00a75, tiers core+code+original); selection released -> A1 collection preflight authorized (node09, 2 lanes, after E4's fit-preflight chain 59653). 2026-11-08: A1 collection released (2026-11-07) -> A2 generation authorized (node09 now free of E4/E9). 2026-11-08: A2 eligibility released -> A3 capture authorized. 2026-11-08: A3 collection_full released -> B1 fit preflight authorized. 2026-11-08: B1 released (fit contract diff: inputs match the paper's T2 recipe and E3's row order) -> B2 fit authorized. 2026-11-08: B2 export released (9943bdfa) -> C1 evaluation preflights authorized (tiers core+code+original, as rendered). 2026-11-08: C1 released (17/17, 70 releases) -> C2 full evaluation authorized."
+}

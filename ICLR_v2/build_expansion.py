@@ -456,10 +456,9 @@ rows = []
 for pair, _ in PAIRS:
     for d, work in [('codealpaca', 'CodeAlpaca'), ('chat', 'Chat')]:
         z = dom[(pair, d)]
-        rows.append([pair, work, str(z['n_fits']), f(z['native_tps']), f(z['fit_tps']), f(z['fit_ratio'], 3), f(z['fit_tau'], 3), f(z['native_tau'], 3),
-                     f(z['cf_tps']), f(z['cf_ratio'], 3), f(100 * z['cf_retained'], 1), f(z['cf_tau'], 3)])
-longtab('domain', ['Pair', 'Workload', 'Fits', 'Native TPS', 'In-domain TPS', r'$\times$native', r'$\tau$', r'Native $\tau$', 'Closed-form TPS', r'$\times$native', r'\% of iterative', r'$\tau$'], rows,
-        r'In-domain fitting and the closed-form feature-only baseline (Table~\ref{tab:same-domain}). Iterative and closed-form maps are fitted on the same 16,384-example cohort. In-domain values average three fitting subsets. 128 held-out prompts, greedy, 2,048-token cap.', raw=True)
+        rows.append([pair, work, f(z['fit_ratio'], 3), f(z['cf_ratio'], 3), f(100 * z['cf_retained'], 1)])
+longtab('domain', ['Pair', 'Workload', r'Iterative $\times$native', r'Closed-form $\times$native', r'Closed form, \% of iterative'], rows,
+        r'Closed-form feature-only maps against the iterative in-domain fits of Table~\ref{tab:same-domain}, fitted on the same cohort.', raw=True)
 rows = []
 for pair, _ in PAIRS:
     for d, work in [('codealpaca', 'CodeAlpaca'), ('chat', 'Chat')]:

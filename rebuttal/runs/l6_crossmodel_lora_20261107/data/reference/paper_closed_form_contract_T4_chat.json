@@ -1,0 +1,21 @@
+{
+  "scope": "same_domain_closed_form_feature_only",
+  "pair": "T4",
+  "domain": "chat",
+  "manifest_sha256": "51f5cc6b2bc09ce495584a553e997aa473c942cbac4c4f97c51eb795c4c397ab",
+  "records": 16384,
+  "fraction": 0.25,
+  "segment": "prompt_response",
+  "target_width": 4096,
+  "source_width": 2560,
+  "streams": 5,
+  "weight": "1 / (tokens_in_record * (squared_reference_norm + 1e-6))",
+  "solver": "FP64 symmetric eigendecomposition pseudoinverse",
+  "rtol": 1e-10,
+  "tf32": false,
+  "code": {
+    "regression.py": "1401b03b574c02cef6a3db2229e0a0c2782f018407ad01c202e116d2ab9360ec",
+    "common.py": "4eb171c7e682b919c30399d3f0e37f3df70dc37bb56a689631a771a76b8f223b",
+    "build_manifest.py": "cfc6473be6519877d5a0c37201e11f836ac4784d400046c4e709b8192c6f70c2"
+  }
+}

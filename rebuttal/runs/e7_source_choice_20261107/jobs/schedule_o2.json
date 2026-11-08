@@ -1,0 +1,205 @@
+{
+ "stage": "o2",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 16,
+ "gpu_jobs": 16,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 2.61,
+ "time_limit_envelope_gpu_hours": 7.67,
+ "cpu_core_hours": 0.0,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "ev_T5_chat_p1",
+     "ev_T5_code_p1",
+     "ev_T3_math_p1",
+     "ev_T3_gsm_p1"
+    ],
+    [
+     "ev_T5_chat_p2",
+     "ev_T5_code_p2",
+     "ev_T3_math_p2",
+     "ev_T3_gsm_p2"
+    ],
+    [
+     "ev_T3_chat_p1",
+     "ev_T5_math_p1",
+     "ev_T3_code_p1",
+     "ev_T5_gsm_p1"
+    ],
+    [
+     "ev_T3_chat_p2",
+     "ev_T5_math_p2",
+     "ev_T3_code_p2",
+     "ev_T5_gsm_p2"
+    ]
+   ],
+   "wall_minutes": 40.49999999999999
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "ev_T3_math_p1",
+   "est": 8.6,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_math_p2",
+   "est": 8.6,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_gsm_p1",
+   "est": 5.3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_gsm_p2",
+   "est": 5.3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_code_p1",
+   "est": 8.8,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_code_p2",
+   "est": 8.8,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_chat_p1",
+   "est": 12.4,
+   "limit": 35,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T3_chat_p2",
+   "est": 12.4,
+   "limit": 35,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_math_p1",
+   "est": 10.5,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_math_p2",
+   "est": 10.5,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_gsm_p1",
+   "est": 6.2,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_gsm_p2",
+   "est": 6.2,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_code_p1",
+   "est": 10.2,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_code_p2",
+   "est": 10.2,
+   "limit": 30,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_chat_p1",
+   "est": 16.4,
+   "limit": 45,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ev_T5_chat_p2",
+   "est": 16.4,
+   "limit": 45,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  }
+ ]
+}

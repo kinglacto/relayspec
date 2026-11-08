@@ -1,0 +1,158 @@
+{
+  "schema_version": "1.0",
+  "version": "2026-08-25.2",
+  "assessment_states": [
+    "not_assessed",
+    "not_applicable",
+    "missing",
+    "partial",
+    "implemented",
+    "verified"
+  ],
+  "controls": [
+    {
+      "id": "GOV-01",
+      "title": "Veri sorumlusu/veri işleyen rol ve sorumluluk haritası",
+      "domain": "governance",
+      "evidence_required": true
+    },
+    {
+      "id": "GOV-02",
+      "title": "Kişisel veri işleme envanteri ve sistem veri akışları",
+      "domain": "governance",
+      "evidence_required": true
+    },
+    {
+      "id": "GOV-03",
+      "title": "Politika, sorumlu, gözden geçirme ve eğitim programı",
+      "domain": "governance",
+      "evidence_required": true
+    },
+    {
+      "id": "LAW-01",
+      "title": "Amaç, genel ilkeler ve işleme şartı kanıtı",
+      "domain": "lawfulness",
+      "evidence_required": true
+    },
+    {
+      "id": "LAW-02",
+      "title": "Özel nitelikli veri şartı ve yeterli önlemler",
+      "domain": "lawfulness",
+      "evidence_required": true
+    },
+    {
+      "id": "TRN-01",
+      "title": "Aydınlatma metni, kanal, zaman ve sunum kanıtı",
+      "domain": "transparency",
+      "evidence_required": true
+    },
+    {
+      "id": "CON-01",
+      "title": "Açık rızanın ayrı, özgür ve geri alınabilir olması",
+      "domain": "consent",
+      "evidence_required": true
+    },
+    {
+      "id": "DSR-01",
+      "title": "Başvuru kabulü, ölçülü kimlik doğrulama ve kayıt",
+      "domain": "rights",
+      "evidence_required": true
+    },
+    {
+      "id": "DSR-02",
+      "title": "Arama, karar, cevap ve yerine getirme kanıtı",
+      "domain": "rights",
+      "evidence_required": true
+    },
+    {
+      "id": "RET-01",
+      "title": "Saklama süresi, hukuki dayanak ve legal hold",
+      "domain": "retention",
+      "evidence_required": true
+    },
+    {
+      "id": "RET-02",
+      "title": "Silme/yok etme/anonimleştirme yöntemi ve logu",
+      "domain": "retention",
+      "evidence_required": true
+    },
+    {
+      "id": "SEC-01",
+      "title": "Kimlik, MFA, en az ayrıcalık ve erişim gözden geçirme",
+      "domain": "security",
+      "evidence_required": true
+    },
+    {
+      "id": "SEC-02",
+      "title": "Şifreleme ve anahtar yönetimi",
+      "domain": "security",
+      "evidence_required": true
+    },
+    {
+      "id": "SEC-03",
+      "title": "Loglama, izleme, anomali ve olay müdahalesi",
+      "domain": "security",
+      "evidence_required": true
+    },
+    {
+      "id": "SEC-04",
+      "title": "Yedek, geri dönüş, zafiyet ve yama yönetimi",
+      "domain": "security",
+      "evidence_required": true
+    },
+    {
+      "id": "SEC-05",
+      "title": "Maskeleme, DLP ve güvenli veri aktarımı",
+      "domain": "security",
+      "evidence_required": true
+    },
+    {
+      "id": "TPR-01",
+      "title": "Veri işleyen seçimi, sözleşmesi ve alt işleyenleri",
+      "domain": "third-party",
+      "evidence_required": true
+    },
+    {
+      "id": "XFR-01",
+      "title": "Yurt dışı aktarım haritası ve mekanizma kanıtı",
+      "domain": "transfer",
+      "evidence_required": true
+    },
+    {
+      "id": "XFR-02",
+      "title": "Standart sözleşme bütünlüğü ve beş iş günü bildirimi",
+      "domain": "transfer",
+      "evidence_required": true
+    },
+    {
+      "id": "INC-01",
+      "title": "İhlal öğrenme anı, 72 saat ve ilgili kişi bildirimi",
+      "domain": "incident",
+      "evidence_required": true
+    },
+    {
+      "id": "WEB-01",
+      "title": "Çerez/SDK envanteri, rıza ve tercih merkezi",
+      "domain": "digital",
+      "evidence_required": true
+    },
+    {
+      "id": "AI-01",
+      "title": "Yapay zekâ veri kökeni, sızıntı testi ve insan gözetimi",
+      "domain": "ai",
+      "evidence_required": true
+    },
+    {
+      "id": "AUD-01",
+      "title": "Değişmez denetim izi ve kanıt bütünlüğü",
+      "domain": "assurance",
+      "evidence_required": true
+    },
+    {
+      "id": "AUD-02",
+      "title": "Mevzuat değişiklik izleme ve hukukçu onayı",
+      "domain": "assurance",
+      "evidence_required": true
+    }
+  ]
+}

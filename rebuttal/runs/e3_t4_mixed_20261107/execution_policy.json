@@ -1,0 +1,12 @@
+{
+ "collection_preflight_authorized": true,
+ "generation_authorized": true,
+ "alignment_preflight_authorized": true,
+ "alignment_authorized": true,
+ "capture_authorized": true,
+ "fit_preflight_authorized": true,
+ "fit_authorized": true,
+ "evaluation_preflight_authorized": true,
+ "evaluation_authorized": true,
+ "note": "E3 (T4 mixed-domain fit) prepared 2026-11-07, NOT launched. Every flag is false. Flip one stage at a time, only with explicit user authorization, and only after the preceding gate's machine audit passed and its manual release receipt exists in validation/. See README.md runbook. 2026-11-07: selection released; collection preflight (A0/A1) authorized under the user-approved overnight rebuttal plan. 2026-11-07: A1 gate released (3 domain receipts) -> generation (A2) and alignment preflight (A3, chained) authorized. 2026-11-07: A2 complete, A3 alignment preflight released for all 3 domains -> full alignment (A4, CPU-only) authorized. 2026-11-07: A4 alignment released for all 3 domains (0 ineligible, final = frozen selection) -> capture (A5) authorized. 2026-11-07: A5 capture released (5,462/5,461/5,461 feature pairs) -> fit preflight (B1) authorized. 2026-11-07: B1 fit preflight released (validation/T4_subsetmixed_20261107_fivew_release.json) -> full fit (B2) authorized. 2026-11-07: B2 full fit released (validation/export_release.json, sha 9d707862) -> evaluation preflight (C1) authorized. 2026-11-07: C1 released (12/12 PASS, 28 releases; contracts identical to paper except checkpoint/pass) -> full evaluation (C2) authorized."
+}

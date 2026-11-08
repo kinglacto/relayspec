@@ -1,0 +1,133 @@
+{
+  "note": "Paper T4 cells at temperature 0 (x-native = mean mapped request TPS over fits / native mean request TPS; tau = pooled acceptance incl. bonus token). Cross-checked against the printed LaTeX rows.",
+  "sources": {
+    "ICLR_v2/audit/expansion_data.json": "29f93977bf527b2924f24a8248f5869f17481874ba5fe6bfb531fba3cb429dd5",
+    "ICLR_v2/audit/sources/p1_summary.json": "93aecca9d4c918b67b19da7f505c103af560eedfb3f66aced50dc1c062af5631",
+    "ICLR_v2/generated/samedomain_rows.tex": "d7fd5489da8b1e6faee0128fb2cd7e7397d174bac3c60a942888bf19fb5927aa",
+    "ICLR_v2/generated/crossdomain_rows.tex": "e96b5562d742924292a4bf4eaf059331479493bbb9ed96553235d9e789e25bad"
+  },
+  "cells": [
+    {
+      "cell": "canonical_math",
+      "table": "Table 3 (other dataset: NuminaMath -> MATH)",
+      "fit": "NuminaMath (3 fits)",
+      "x_native": 0.945530732130155,
+      "sd": 0.0016680694329943668,
+      "tau": 4.633563204734269,
+      "mapped_tps": 122.10852367036688,
+      "native_tps": 129.14283959366674,
+      "native_tau": 5.121137662018551,
+      "printed": {
+        "x_native": 0.946,
+        "tau": 4.63
+      }
+    },
+    {
+      "cell": "canonical_gsm",
+      "table": "Table 3 (other dataset: NuminaMath -> GSM8K)",
+      "fit": "NuminaMath (3 fits)",
+      "x_native": 0.7101656976141424,
+      "sd": 0.0038718850166282893,
+      "tau": 3.2182953539969708,
+      "mapped_tps": 90.27545271437859,
+      "native_tps": 127.1188583420265,
+      "native_tau": 4.424452319587629,
+      "printed": {
+        "x_native": 0.71,
+        "tau": 3.22
+      }
+    },
+    {
+      "cell": "canonical_code",
+      "table": "Table 4 (NuminaMath -> LiveCodeBench)",
+      "fit": "NuminaMath (3 fits)",
+      "x_native": 0.652914275455666,
+      "sd": 0.005231148429499956,
+      "tau": 3.050488359441405,
+      "mapped_tps": 79.89549362330361,
+      "native_tps": 122.36750922247012,
+      "native_tau": 4.523007358808405,
+      "printed": {
+        "x_native": 0.653,
+        "tau": 3.05
+      }
+    },
+    {
+      "cell": "canonical_code",
+      "table": "Table 3 (other dataset: CodeAlpaca -> LiveCodeBench)",
+      "fit": "CodeAlpaca (3 fits)",
+      "x_native": 0.9497199877313792,
+      "sd": 0.00041450435112824443,
+      "tau": 4.4853612526915905,
+      "mapped_tps": 116.21486935748375,
+      "native_tps": 122.36750922247012,
+      "printed": {
+        "x_native": 0.95,
+        "tau": 4.49
+      }
+    },
+    {
+      "cell": "canonical_chat",
+      "table": "Table 4 (NuminaMath -> Chat)",
+      "fit": "NuminaMath (3 fits)",
+      "x_native": 0.5269483830397491,
+      "sd": 0.0034301773557015723,
+      "tau": 2.063986174131409,
+      "mapped_tps": 60.23020342949761,
+      "native_tps": 114.30000616389458,
+      "native_tau": 3.953785103785104,
+      "printed": {
+        "x_native": 0.527,
+        "tau": 2.06
+      }
+    },
+    {
+      "cell": "matched_chat",
+      "table": "Table 3 (same dataset: Chat -> Chat)",
+      "fit": "Chat (3 fits)",
+      "x_native": 0.6651656068128088,
+      "sd": 0.002973662062574123,
+      "tau": 2.7242985101009785,
+      "mapped_tps": 77.28687407854363,
+      "native_tps": 116.19192767477792,
+      "native_tau": 4.013734910076374,
+      "native_source": "one-pass control",
+      "printed": {
+        "x_native": 0.665,
+        "tau": 2.72
+      }
+    },
+    {
+      "cell": "matched_codealpaca",
+      "table": "Table 3 (same dataset: CodeAlpaca -> CodeAlpaca)",
+      "fit": "CodeAlpaca (3 fits)",
+      "x_native": 0.7606979882113235,
+      "sd": 0.0024880279965070907,
+      "tau": 3.676691474120059,
+      "mapped_tps": 114.03579258980598,
+      "native_tps": 149.90941787284783,
+      "native_tau": 4.993000109373291,
+      "native_source": "three fresh passes",
+      "printed": {
+        "x_native": 0.761,
+        "tau": 3.68
+      }
+    },
+    {
+      "cell": "matched_codealpaca",
+      "table": "Table 4 (NuminaMath -> CodeAlpaca)",
+      "fit": "NuminaMath (3 fits)",
+      "x_native": 0.5117119384918429,
+      "sd": 0.002197965814754129,
+      "tau": 2.3773528067626204,
+      "mapped_tps": 76.71043881789868,
+      "native_tps": 149.90941787284783,
+      "native_tau": 4.993000109373291,
+      "native_source": "three fresh passes (P1)",
+      "printed": {
+        "x_native": 0.512,
+        "tau": 2.38
+      }
+    }
+  ]
+}

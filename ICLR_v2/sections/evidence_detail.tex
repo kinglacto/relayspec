@@ -1,109 +1,29 @@
-\section{Complete values and recipes behind the main paper}\label{app:audit-main}
+\section{Recipes and ablation results}\label{app:audit-main}
 
-This section gives the exact recipes and the complete source measurements of the ablation, scaling, serving and probe results summarized in the main text. Tables distinguish arithmetic mean request TPS from pooled TPS and use the controls of their own measurement pass; per-fit values behind Table~\ref{tab:main} are in Appendix~\ref{app:expansion-repeats}.
+\subsection{Recipes and placement ablation}\label{app:audit-recipes}
 
-\subsection{Exact optimization and sampling contracts}\label{app:audit-recipes}
+\paragraph{LoRA targets.} The targets use the public LoRAs \texttt{witcheer/qwen3-4b-gsm8k-grpo}, \texttt{AbijahKaj/qwen3-4b-kicad-netlist} and \texttt{usernamebetter/nanocoder-v1} on Qwen3-4B, and \texttt{sumitdotml/lora-and-friends} and \texttt{lovepon/Qwen3-8B-code\_alpaca-lora} on Qwen3-8B. Each fit uses 4,096 rollouts that the LoRA target generates for training prompts disjoint from the 128 evaluation prompts. For each rollout we sample up to 32 response anchors. Each block, built as in SpecForge~\citep{li2026specforge}, holds the anchor and 15 masked positions, sees only the context before the anchor, and is trained with Eq.~\ref{eq:auf}, with gradients flowing through the frozen drafter into the maps. One epoch is 512 updates at global batch 8 with AdamW~\citep{loshchilov2019adamw} (learning rate $10^{-4}$, no weight decay, 5\% warmup, cosine decay, gradient clipping 1), and we evaluate the final checkpoint.
 
-\paragraph{Frozen components and exact fits.}
-Five full maps are trained in DFlash; the target, original fusion blocks, normalization gain, draft transformer, token embedding and vocabulary head are fixed. For 4B LoRA targets the five square maps have 32,768,000 parameters; T1 has five $2560\times4096$ maps (52,428,800 parameters). Folding eliminates separate map operations. It does not make a cross-size projection equally cheap: T1's folded fusion is $2560\times20480$ rather than $2560\times12800$, increasing its dense entries from 32.768M to 52.429M. The native 8B drafter is a different backbone.
+\paragraph{Cross-model transfer.} Fits use 16,384 new-target trajectories with responses capped at 4,096 tokens, three epochs at global batch 8 (6,144 updates), Xavier-initialized maps and learning rate $10^{-3}$. The 25\% of prompt and response positions supervised in each trajectory are fixed across epochs. For Llama3.1-8B $\leftarrow$ Qwen3-4B, paired features are taken at positions where the two tokenizations end on a shared text prefix, and proposals pass through the tokenizer bridge at inference.
 
-\paragraph{Data and prompts.}
-The 4B target is \texttt{Qwen/Qwen3-4B} at revision \texttt{1cfa9a7}. Target adapters are \texttt{witcheer/qwen3-4b-gsm8k-grpo} (\texttt{f52e1ed}), \texttt{AbijahKaj/qwen3-4b-kicad-netlist}, and \texttt{usernamebetter/nanocoder-v1} (\texttt{f078bfc}). GSM8K uses \texttt{openai/gsm8k} revision \texttt{740312a}; seed 42 selects 4,096 deduplicated training questions and 128 test questions. KiCad uses \texttt{AbijahKaj/kicad-netlist-sft-dataset} revision \texttt{52ce860}; the publisher-style encoding/filter retains 16,738 rows, split with seed 42 into 16,403 training and 335 validation rows. Direct validation prompts without exact training-prompt overlap are shuffled with seed 20260908 to select 128. This is not a claim of independence from all original target-adapter training data. NanoCoder uses \texttt{HuggingFaceH4/CodeAlpaca\_20K} revision \texttt{798c567}, released train/test splits, within-split seed 20260909, exact prompt deduplication and a 3,072-token prompt limit. Its system prompt is ``You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent.'' The user prompt is the released prompt verbatim, using the adapter tokenizer and nonthinking chat template. The 4,096-example default and larger rollout caches are separately identified; dataset solutions are not substituted for generated target continuations.
-
-The 8B math target uses \texttt{sumitdotml/lora-and-friends} (\texttt{6c91e19}), attention-only seed-0 step-3169 weights, rank 8 and alpha 32; its published source is OpenMathSFT, so GSM8K names our workload. Coding uses \texttt{lovepon/Qwen3-8B-code\_alpaca-lora} (\texttt{c0b5f6e}), rank 8/alpha 16 on q/v. Each 8B mapper uses 4,096 unique saved prompts and 128 held-out prompts; coding uses ``You are a helpful coding assistant.'' These are existing target LoRAs, not targets trained by RelaySpec.
-
-\paragraph{AUF loop.}
-Use saved active-target continuations, causal target features and the original DFlash masked-block construction from SpecForge revision \texttt{953d43a}. For each example sample up to 32 valid response anchors without replacement. Each length-16 block has one known anchor and 15 masked positions. Only context strictly preceding the anchor is visible; attention within each draft block is bidirectional, and different blocks cannot attend to each other. At offset $j$, predict the saved token at that same offset, not a next-token-shifted label. Mask padding and the known anchor. Distinct blocks can overlap. Compute Eq.~\ref{eq:auf} from the current greedy proposals and detach the support mask; gradients flow through the frozen body into the maps.
-
-Two GPUs each use microbatch two and two accumulation steps: eight examples/update. The step averages four locally normalized losses, $L_{\rm step}=\frac14\sum_{g=1}^2\sum_{b=1}^2L_{g,b}$, rather than pooling every label into a global denominator. One 4,096-example epoch gives 512 optimizer updates. AdamW uses LR $10^{-4}$, weight decay zero, $(0.9,0.999)$ moments, epsilon $10^{-8}$, clipping 1, seed 42, 5\% linear warmup then cosine decay; trainable weights are FP32 over frozen BF16 computation. Export and evaluate the final checkpoint; no held-out checkpoint search is performed.
-
-\paragraph{Other objectives and architecture controls.}
-Decaying CE uses the same valid positions and blocks but exponentially weights later labels with $\gamma=7$, rather than discarding labels after the first error:
-\[
- L_{\rm decay}=-\frac{\sum_{b,j}m_{bj}\exp(-(j-1)/7)\log q_{bj}(y_{bj})}{\sum_{b,j}m_{bj}\exp(-(j-1)/7)}.
-\]
-A common position shift in this exponent cancels in the normalization. The fusion update starts from the existing fusion ($\Delta F=0$); the joint map starts from the identity on the concatenated streams; body LoRA uses rank 128 and alpha 256 on attention and MLP projections. Whole-map rank restrictions are $W_i=B_iA_i$, without an identity bypass. MLP maps are $W_ih+B_i\operatorname{SiLU}(A_ih)$ with bottleneck 256, Xavier $A_i$, zero $B_i$, and the same linear-path initialization as their phase. They retain a nonlinear inference branch and cannot be fully folded.
-
-LoRA MSE50/100 uses 4,096 trajectories, one epoch and LR $10^{-4}$, with identity maps. Paired base/LoRA features are obtained through Transformers on identical saved tokens; the token objectives use their existing vLLM feature cache. Thus this is a recipe comparison, not an isolated loss experiment. The offline base supplies labels only; the active LoRA remains the deployed target.
-
-\paragraph{Cross-transfer loop.}
-The selected T1--T4 recipe uses 16,384 trajectories, three epochs, global batch eight (6,144 updates), Xavier maps and LR $10^{-3}$. Original target-generated responses are capped at 4,096; early stops remain short. Both targets process the same saved text causally. Select prompt and response positions separately, excluding padding. Quarter coverage takes $\lceil L/4\rceil$ positions from the stored half-coverage subset of each segment of length $L$, using a token-sequence-hash seed and fixing the selection across epochs; it is not 32 positions per rollout and does not truncate the causal prefix. Equal per-example averaging and the additive $10^{-6}$ denominator are exactly Eq.~\ref{eq:mse}. T4 uses compatible text-prefix boundaries for paired features and a live source-to-target tokenizer bridge at inference. All bridge overhead is timed. Token-objective cross-transfer controls instead use 8,192 examples, three epochs, 32 anchors and LR $10^{-4}$. Their supervision extent and backward path differ from MSE. The identity retry changes their LR as well as initialization; it cannot separate those effects.
-
-Table~\ref{tab:placement-main} compares these placements on the three Qwen3-4B LoRA targets, averaged over fits on two training subsets; Appendix~\ref{app:expansion-placement} gives the per-subset values.
+\paragraph{Placement variants.} The fused-projection update starts from $\Delta F=0$, the joint map from the identity on the concatenated streams, drafter-transformer LoRA uses rank 128 on the attention and MLP projections, and rank-128 maps are $W_i=B_iA_i$ without an identity path. Table~\ref{tab:placement-main} compares these placements on the Qwen3-4B LoRA targets, averaged over fits on two training subsets, and Table~\ref{tab:objectives-main} (Appendix~\ref{app:objective}) compares the training objectives.
 \input{sections/ablation_main}
 
-\subsection{Placement, objective and nonlinear controls}\label{app:audit-ablation}
+\subsection{Objective comparison}\label{app:audit-ablation}\label{app:objective}
+\input{sections/objectives_table}
 
-\input{generated/ablation}
+\FloatBarrier
+\subsection{Cross-model supervision scaling}\label{app:scaling}
+\input{sections/scaling_cross}
 
-\input{generated/loramse}
+\subsection{LoRA-target supervision scaling}\label{app:audit-scaling}
 
-\input{generated/crossarch}
-
-The harmonic mean is $H=m/(\sum_{d=1}^m1/S_d)$, with $S_d$ a throughput ratio, not a percentage gain. The low-rank controls replace the entire map; they are not identity-preserving residuals. The main MSE50 comparison uses the paired-feature recipe below, not sampled-anchor CE.
-
-\input{generated/mlp1}
-
-\input{generated/mlp2}
-
-\subsection{All supervision-scaling points}\label{app:audit-scaling}
-
-Each fit starts independently and uses its final checkpoint. Lines connect observed points; neither a power law nor a monotonic trend is fitted. Small-data subsets are nested. More training examples change optimizer steps as well as data exposure. GSM8K repeats after 4,096 compatible unique cached records; KiCad repeats above 15,366; NanoCoder has enough distinct records. Quarter-coverage points and half-coverage points are explicitly separated.
+Tables~\ref{tab:audit-smalllora} and~\ref{tab:audit-scalinglora} give the LoRA-target points of Figure~\ref{fig:scaling-main} (left and middle), covering 16 to 2,048 training examples at 32 anchors and 4,096 to 16,384 examples or 8 to 128 anchors. Each point is an independent fit evaluated at its final checkpoint.
 
 \input{generated/smalllora}
 
 \input{generated/scalinglora}
 
-\subsection{EAGLE-3 fitting and evaluation details}\label{app:audit-eagle}
+Table~\ref{tab:body-lora} gives the drafter-transformer LoRA points behind the dashed lines of Figure~\ref{fig:scaling-main} (middle).
+\input{generated/bodylora_main}
 
-LoRA EAGLE uses three identity maps, 4,096 saved examples, one epoch (512 updates), global batch eight, LR $10^{-4}$, up to 32 response anchors and eight recurrent predictions. The custom recurrent AUF path uses its own previous hidden state; teacher tokens occur only on surviving paths. It terminates on out-of-head vocabulary targets without a trainable CE term. The eight example-normalized losses are averaged equally per update. Cross-size EAGLE uses three Xavier rectangular maps and the 16,384-example/25\%-position three-epoch MSE recipe. Evaluation uses the original EAGLE tree budget 60, depth 7, top-k 10, two excluded 64-token warmups and one L40S per serial stream. LoRA results retain the raw-tail contract; T1 truncates the returned response prefix while retaining the upstream emitted counter for acceptance. Consequently TPS and acceptance use distinct counts where the upstream tree overshoots.
-
-\subsection{Serving configuration}\label{app:audit-serving}
-
-The dense five-map Figure~\ref{fig:serving} experiment and the earlier rank-56 pooled/router study use different trained banks. The figure uses the canonical dense AUF32 fits, BF16 and one L40S engine, with 384 requests (128 per domain), caps 2,048/8,192/2,048 and clients 1/4/8/16/32. The target LoRA identity selects a matching fusion bank per request throughout decoding; one frozen draft transformer is shared. The optimized vLLM profile uses compilation mode 3, CUDA graphs, supported asynchronous scheduling and 15 DFlash proposals. Warmup covers the evaluated prompt/adapter cases, and prefix caches are cleared before timed cells; completed cells have zero timed JIT events. Client timing includes streaming/queueing; aggregate throughput includes the final workload drain. These denominators are not the standalone Transformers timer.
-
-Cross-transfer serving fixes the selected 16k/25\% MSE checkpoints, uses a 32,768-token batch budget and 128 requests/task, and measures clients 1/8/16/32 for T1 and 16 for T2--T4. T4 requires its cross-tokenizer bridge and a different model-runner generation; it is not a bare map-only runtime comparison. AR/native controls have the same cohort, cap and concurrency within a cell. The T1--T4 table below includes all completed AR measurements, not inferred AR values. Native T3 is unavailable. The earlier rank-56 study in Appendix~\ref{app:serving} uses CE training (eight anchors, 2,000 updates/domain), not the canonical five-map AUF32 recipe; pooled training has 6,000 updates and does not reduce total measured fitting time.
-
-\subsection{Probe endpoints and measurement definitions}\label{app:audit-probes}
-
-The LoRA probes use the separate five-map AUF mechanism timing pass, not Table 1 timing. Static and dynamic interventions have distinct controls. With summed request times $T_N,T_F,T_I$, retained latency reduction is $(T_N-T_I)/(T_N-T_F)$. It is 0 for native and 1 for full, but can exceed 1 when the denominator is small. TPS ratios, acceptance ratios, and retained time savings are not interchangeable. Dynamic NanoCoder perpendicular-only retains 196.6\% of the measured saving because the full dynamic control saves only 9.218 seconds, versus 18.118 seconds for perpendicular-only; its acceptance remains slightly below full. This is not evidence of doubled functional benefit.
-
-\input{generated/ownbanks}
-
-\input{generated/ranklow}
-
-\input{generated/rankhigh}
-
-\input{generated/direction}
-
-\input{generated/rescale}
-
-\input{generated/shiftcos}
-
-\input{generated/bank}
-
-Cross-model reconstruction diagnostics instead use 64 training records and 7,090 sampled positions (2,994 prompt, 4,096 response). Errors pool positions and use a reference-energy denominator floor, whereas training averages within each example and uses additive epsilon. Held-out prediction diagnostics use eight examples and 64 common draft blocks per task: correct-prefix length excludes the verifier bonus and is not live acceptance. The parent MSE comparison is 8k/MSE50; identity-retry MSE is 8k/MSE25. These are distinct controls.
-
-\input{generated/crossprobe2}
-
-\input{generated/crossprobe3}
-
-\input{generated/crossprobe4}
-
-\input{generated/crossprobe5}
-
-\input{generated/crossprobe6}
-
-\input{generated/crossprobe7}
-
-\input{generated/crossprobe13}
-
-\input{generated/crossprobe14}
-
-The identity retry uses 8,192 trajectories, three epochs, global batch eight and 32 anchors for token objectives or 25\% prompt/response positions for MSE. AUF/decay LR increases from $10^{-4}$ to $10^{-3}$ together with initialization; MSE retains $10^{-3}$. Thus token-loss changes are not an initializer-only intervention. MSE has highest acceptance on all four tasks in both comparisons; AUF has highest identity-retry GSM8K TPS despite lower acceptance.
-
-\subsection{Response-cap sensitivity}\label{app:audit-caps}
-
-\input{generated/caps6}
-
-GSM8K and NanoCoder stop before 2,048 (maxima 470 and 796). Later 8,192-cap timing passes use four rather than eight disjoint evaluation shards, still one GPU per serial request stream. Acceptance is unchanged; their TPS differences do not establish a cap-induced speedup. Capped outputs are included; interrupted retries and incomplete probes are excluded.

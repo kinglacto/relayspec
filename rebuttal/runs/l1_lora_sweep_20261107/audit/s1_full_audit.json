@@ -1,0 +1,155 @@
+{
+ "stage": "full",
+ "passed": true,
+ "report": {
+  "math": {
+   "problems": [],
+   "rollouts": 2705,
+   "capture": {
+    "records": 5972,
+    "stats": {
+     "reused": 3267,
+     "preserved_new": 0,
+     "regenerated": 2705,
+     "regenerated_length_equal": 2149
+    },
+    "contract": "7d9524af4fe829271d347764eaf4f804b741a2bf24367b3a70bbcf8b842f6c47"
+   },
+   "regenerated_length_equal_fraction": 0.7944547134935305,
+   "bind": {
+    "domain": "math",
+    "capture_contract": "7d9524af4fe829271d347764eaf4f804b741a2bf24367b3a70bbcf8b842f6c47",
+    "subsets": {
+     "43": {
+      "contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+      "paper_contract": "583b8ba7b69b2a86f549e44d505f9ce59c6e657b1dd1174f762fc442615aa2bb",
+      "items": 4096,
+      "length_equal_to_paper": 3706,
+      "summed_lengths": 927508,
+      "paper_summed_lengths": 932395
+     },
+     "44": {
+      "contract": "ddd447f2dc0f721a78e59306dcd939dc237f160aedd9cacc265517e17b13795d",
+      "paper_contract": "11f298e430f73fbc8a4f34cd0a775bc1f1906ee848d640d4ec32bbe86b61cc00",
+      "items": 4096,
+      "length_equal_to_paper": 3702,
+      "summed_lengths": 928050,
+      "paper_summed_lengths": 931739
+     }
+    }
+   },
+   "manifest_43": {
+    "contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+    "length_equal_to_paper": 3706
+   },
+   "manifest_44": {
+    "contract": "ddd447f2dc0f721a78e59306dcd939dc237f160aedd9cacc265517e17b13795d",
+    "length_equal_to_paper": 3702
+   },
+   "pca": {
+    "sha256": "09795d5fa35669516c458d19bb2df6d675d6d168b0f59b982376edc6a6ff37c2",
+    "samples": 12288,
+    "orthogonality_error": 7.152557373046875e-07
+   }
+  },
+  "kicad": {
+   "problems": [],
+   "capture": {
+    "records": 7063,
+    "stats": {
+     "reused": 1848,
+     "preserved_new": 5215,
+     "regenerated": 0,
+     "regenerated_length_equal": 0
+    },
+    "contract": "c9a954db6c2108ce35af5142679c8458fef78dbde3eadfe1ae2b2f634d75f172"
+   },
+   "bind": {
+    "domain": "kicad",
+    "capture_contract": "c9a954db6c2108ce35af5142679c8458fef78dbde3eadfe1ae2b2f634d75f172",
+    "subsets": {
+     "43": {
+      "contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+      "paper_contract": "da9e2480f8e4d3af43318da1a1a124f574f61f2fe109db21586d39aa7e34e42a",
+      "items": 4096,
+      "length_equal_to_paper": 4096,
+      "summed_lengths": 14864985,
+      "paper_summed_lengths": 14864985
+     },
+     "44": {
+      "contract": "4f252086a4c469ddefd934cbdeccd506a2238768412370e3390b6a281dc08acf",
+      "paper_contract": "02980470c663df0e000db6f7ce1b8b59f46d2deb12e0722f9fe3349e2346d3ed",
+      "items": 4096,
+      "length_equal_to_paper": 4096,
+      "summed_lengths": 14906868,
+      "paper_summed_lengths": 14906868
+     }
+    }
+   },
+   "manifest_43": {
+    "contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+    "length_equal_to_paper": 4096
+   },
+   "manifest_44": {
+    "contract": "4f252086a4c469ddefd934cbdeccd506a2238768412370e3390b6a281dc08acf",
+    "length_equal_to_paper": 4096
+   },
+   "pca": {
+    "sha256": "480d77cde99da10f70fcba1e5bca05a548dee75ebc0d5c95fbefbd0bb83731a9",
+    "samples": 12288,
+    "orthogonality_error": 5.960464477539062e-07
+   }
+  },
+  "nanocoder": {
+   "problems": [],
+   "rollouts": 5618,
+   "capture": {
+    "records": 7276,
+    "stats": {
+     "reused": 1658,
+     "preserved_new": 0,
+     "regenerated": 5618,
+     "regenerated_length_equal": 3000
+    },
+    "contract": "dc22004239fb4f2ad24157f40b305ebdcdefcb80e635c1bf2a67b82a7bd0ce6a"
+   },
+   "regenerated_length_equal_fraction": 0.533997864008544,
+   "bind": {
+    "domain": "nanocoder",
+    "capture_contract": "dc22004239fb4f2ad24157f40b305ebdcdefcb80e635c1bf2a67b82a7bd0ce6a",
+    "subsets": {
+     "43": {
+      "contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+      "paper_contract": "16f7e9cdfa85de00302e7e95d66d3a2366c22927548dd4c152b3f6361e78cb87",
+      "items": 4096,
+      "length_equal_to_paper": 2616,
+      "summed_lengths": 1222527,
+      "paper_summed_lengths": 1213237
+     },
+     "44": {
+      "contract": "35f6c1f90a4e80a6ee6f115298c685d540c55cd989e4ccbddf92042b034fff5c",
+      "paper_contract": "76e2f336758ea4e2db0ec090a6482cc391cc25114b5bc247e680f0eac6e08e8e",
+      "items": 4096,
+      "length_equal_to_paper": 2621,
+      "summed_lengths": 1258297,
+      "paper_summed_lengths": 1253851
+     }
+    }
+   },
+   "manifest_43": {
+    "contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+    "length_equal_to_paper": 2616
+   },
+   "manifest_44": {
+    "contract": "35f6c1f90a4e80a6ee6f115298c685d540c55cd989e4ccbddf92042b034fff5c",
+    "length_equal_to_paper": 2621
+   },
+   "pca": {
+    "sha256": "e3ebd0fa5d5012bd10e3d52851f94c1abcc491808465304e7ce379216cd5220b",
+    "samples": 12288,
+    "orthogonality_error": 8.344650268554688e-07
+   }
+  }
+ },
+ "timestamp": "2026-11-06T22:50:31.622766+00:00"
+}

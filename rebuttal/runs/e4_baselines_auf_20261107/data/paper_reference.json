@@ -1,0 +1,841 @@
+{
+ "sources": {
+  "sha256": {
+   "sd2_comparison2.md": "ee44835fce4e553f6225abea3d0d4ee3a5f75c865c6b387735b92403572e5988",
+   "omnidraft_results.md": "76e42883ffce5d7df3604ba52266806c152e87a1a09b299fcb1854502474f165"
+  },
+  "documents": [
+   "sd2_comparison2.md",
+   "omnidraft_results.md"
+  ],
+  "audit_record": "ICLR_v2/audit/sd2_data.json",
+  "paper_table": "ICLR_v2 Table 6 (sections/sd2_main.tex, generated/sd2_rows.tex)"
+ },
+ "provenance": {
+  "runs_by": "partner Slurm user mukund.hebbar (account priyesh.shukla), WorkDir /home/mukund.hebbar/sd2_baseline",
+  "dates": "2026-09-19 .. 2026-09-26, nodes node07/node08 (L40S); job list in data/partner_sacct_20260919_20260927.psv",
+  "fitting_data": "4,096 cached target rollouts + 5-tap features per task, fresh draw disjoint from earlier splits by group_id; rollout response cap 4,096 (generate_vllm.py TRAIN_CAP); corrected Sep 20-21 prompt formats",
+  "eval_prompts": "128 held-out prompts per task, fresh and disjoint from training (appear nowhere else in our experiments)",
+  "access": "not readable from yashas.kotre: /home/mukund.hebbar is mode 0700 without ACL; no copy on any node scratch, in ~/spec_decode, ~/rebuttal_backup_20261006 or the local repository (data/access_check_20261107.txt)"
+ },
+ "cells": {
+  "sd2_auf_frozen": {
+   "gsm8k": {
+    "42": {
+     "x_unadapted": 1.286,
+     "tau": 6.2,
+     "tps": 174.62
+    },
+    "43": {
+     "x_unadapted": 1.308,
+     "tau": 6.2,
+     "tps": 174.35
+    },
+    "44": {
+     "x_unadapted": 1.282,
+     "tau": 6.146,
+     "tps": 172.2
+    }
+   },
+   "kicad": {
+    "42": {
+     "x_unadapted": 1.474,
+     "tau": 7.773,
+     "tps": 226.71
+    },
+    "43": {
+     "x_unadapted": 1.488,
+     "tau": 7.848,
+     "tps": 229.35
+    },
+    "44": {
+     "x_unadapted": 1.482,
+     "tau": 7.806,
+     "tps": 219.59
+    }
+   },
+   "nanocoder": {
+    "42": {
+     "x_unadapted": 1.043,
+     "tau": 5.322,
+     "tps": 162.24
+    },
+    "43": {
+     "x_unadapted": 1.054,
+     "tau": 5.352,
+     "tps": 163.37
+    },
+    "44": {
+     "x_unadapted": 1.054,
+     "tau": 5.333,
+     "tps": 163.25
+    }
+   }
+  },
+  "sd2_kl_frozen": {
+   "gsm8k": {
+    "42": {
+     "x_unadapted": 1.213,
+     "tau": 5.977,
+     "tps": 164.72
+    },
+    "43": {
+     "x_unadapted": 1.203,
+     "tau": 5.97,
+     "tps": 160.41
+    },
+    "44": {
+     "x_unadapted": 1.238,
+     "tau": 5.973,
+     "tps": 166.3
+    }
+   },
+   "kicad": {
+    "42": {
+     "x_unadapted": 1.713,
+     "tau": 8.736,
+     "tps": 263.56
+    },
+    "43": {
+     "x_unadapted": 1.755,
+     "tau": 8.906,
+     "tps": 270.5
+    },
+    "44": {
+     "x_unadapted": 1.806,
+     "tau": 8.968,
+     "tps": 267.51
+    }
+   },
+   "nanocoder": {
+    "42": {
+     "x_unadapted": 0.96,
+     "tau": 5.101,
+     "tps": 149.43
+    },
+    "43": {
+     "x_unadapted": 1.001,
+     "tau": 5.101,
+     "tps": 155.18
+    },
+    "44": {
+     "x_unadapted": 1.011,
+     "tau": 5.128,
+     "tps": 156.5
+    }
+   }
+  },
+  "sd2ft_kl": {
+   "gsm8k": {
+    "42": {
+     "x_unadapted": 1.272,
+     "tau": 6.295,
+     "tps": 172.61
+    },
+    "43": {
+     "x_unadapted": 1.303,
+     "tau": 6.303,
+     "tps": 173.74
+    },
+    "44": {
+     "x_unadapted": 1.304,
+     "tau": 6.279,
+     "tps": 173.86
+    }
+   },
+   "kicad": {
+    "42": {
+     "x_unadapted": 1.947,
+     "tau": 9.969,
+     "tps": 299.44
+    },
+    "43": {
+     "x_unadapted": 1.894,
+     "tau": 10.014,
+     "tps": 291.93
+    },
+    "44": {
+     "x_unadapted": 1.94,
+     "tau": 10.004,
+     "tps": 287.4
+    }
+   },
+   "nanocoder": {
+    "42": {
+     "x_unadapted": 1.071,
+     "tau": 5.291,
+     "tps": 166.63
+    },
+    "43": {
+     "x_unadapted": 1.039,
+     "tau": 5.289,
+     "tps": 161.02
+    },
+    "44": {
+     "x_unadapted": 1.013,
+     "tau": 5.285,
+     "tps": 156.84
+    }
+   }
+  },
+  "relayspec_auf": {
+   "gsm8k": {
+    "42": {
+     "x_unadapted": 1.346,
+     "tau": 6.495,
+     "tps": 182.71
+    },
+    "43": {
+     "x_unadapted": 1.345,
+     "tau": 6.403,
+     "tps": 179.31
+    },
+    "44": {
+     "x_unadapted": 1.325,
+     "tau": 6.451,
+     "tps": 177.96
+    }
+   },
+   "kicad": {
+    "42": {
+     "x_unadapted": 2.131,
+     "tau": 10.837,
+     "tps": 327.77
+    },
+    "43": {
+     "x_unadapted": 2.079,
+     "tau": 10.781,
+     "tps": 320.53
+    },
+    "44": {
+     "x_unadapted": 2.161,
+     "tau": 10.772,
+     "tps": 320.2
+    }
+   },
+   "nanocoder": {
+    "42": {
+     "x_unadapted": 1.082,
+     "tau": 5.414,
+     "tps": 168.17
+    },
+    "43": {
+     "x_unadapted": 1.096,
+     "tau": 5.444,
+     "tps": 169.83
+    },
+    "44": {
+     "x_unadapted": 1.099,
+     "tau": 5.422,
+     "tps": 170.15
+    }
+   }
+  },
+  "omnidraft_rkl": {
+   "gsm8k": {
+    "42": {
+     "x_unadapted": 1.298,
+     "tau": 6.303,
+     "tps": 176.13,
+     "unadapted_tps": 135.74
+    },
+    "43": {
+     "x_unadapted": 1.354,
+     "tau": 6.321,
+     "tps": 180.47,
+     "unadapted_tps": 133.32
+    },
+    "44": {
+     "x_unadapted": 1.291,
+     "tau": 6.261,
+     "tps": 173.31,
+     "unadapted_tps": 134.29
+    }
+   },
+   "kicad": {
+    "42": {
+     "x_unadapted": 1.378,
+     "tau": 6.938,
+     "tps": 211.93,
+     "unadapted_tps": 153.83
+    },
+    "43": {
+     "x_unadapted": 1.395,
+     "tau": 7.036,
+     "tps": 215.09,
+     "unadapted_tps": 154.16
+    },
+    "44": {
+     "x_unadapted": 1.407,
+     "tau": 6.908,
+     "tps": 208.44,
+     "unadapted_tps": 148.15
+    }
+   },
+   "nanocoder": {
+    "42": {
+     "x_unadapted": 1.011,
+     "tau": 5.174,
+     "tps": 157.35,
+     "unadapted_tps": 155.58
+    },
+    "43": {
+     "x_unadapted": 1.05,
+     "tau": 5.179,
+     "tps": 162.75,
+     "unadapted_tps": 154.99
+    },
+    "44": {
+     "x_unadapted": 1.032,
+     "tau": 5.179,
+     "tps": 159.87,
+     "unadapted_tps": 154.86
+    }
+   }
+  }
+ },
+ "unadapted": {
+  "gsm8k": {
+   "42": {
+    "tps": 135.74,
+    "tau": 4.903
+   },
+   "43": {
+    "tps": 133.32,
+    "tau": 4.903
+   },
+   "44": {
+    "tps": 134.29,
+    "tau": 4.903
+   }
+  },
+  "kicad": {
+   "42": {
+    "tps": 153.83,
+    "tau": 5.169
+   },
+   "43": {
+    "tps": 154.16,
+    "tau": 5.169
+   },
+   "44": {
+    "tps": 148.15,
+    "tau": 5.169
+   }
+  },
+  "nanocoder": {
+   "42": {
+    "tps": [
+     155.38,
+     155.58
+    ],
+    "tau": 5.096
+   },
+   "43": {
+    "tps": 154.99,
+    "tau": 5.096
+   },
+   "44": {
+    "tps": 154.86,
+    "tau": 5.096
+   }
+  }
+ },
+ "ar": {
+  "gsm8k": {
+   "42": 39.54,
+   "43": 39.15,
+   "44": 39.21
+  },
+  "kicad": {
+   "42": [
+    39.81,
+    39.99
+   ],
+   "43": [
+    39.48,
+    40.45
+   ],
+   "44": [
+    39.05,
+    39.65
+   ]
+  },
+  "nanocoder": {
+   "42": [
+    39.12,
+    39.73
+   ],
+   "43": [
+    38.68,
+    39.15
+   ],
+   "44": [
+    39.49,
+    39.91
+   ]
+  }
+ },
+ "implied_reference": {
+  "sd2_auf_frozen": {
+   "gsm8k": {
+    "42": 135.79,
+    "43": 133.3,
+    "44": 134.32
+   },
+   "kicad": {
+    "42": 153.81,
+    "43": 154.13,
+    "44": 148.17
+   },
+   "nanocoder": {
+    "42": 155.55,
+    "43": 155.0,
+    "44": 154.89
+   }
+  },
+  "sd2_kl_frozen": {
+   "gsm8k": {
+    "42": 135.8,
+    "43": 133.34,
+    "44": 134.33
+   },
+   "kicad": {
+    "42": 153.86,
+    "43": 154.13,
+    "44": 148.12
+   },
+   "nanocoder": {
+    "42": 155.66,
+    "43": 155.02,
+    "44": 154.8
+   }
+  },
+  "sd2ft_kl": {
+   "gsm8k": {
+    "42": 135.7,
+    "43": 133.34,
+    "44": 133.33
+   },
+   "kicad": {
+    "42": 153.8,
+    "43": 154.13,
+    "44": 148.14
+   },
+   "nanocoder": {
+    "42": 155.58,
+    "43": 154.98,
+    "44": 154.83
+   }
+  },
+  "relayspec_auf": {
+   "gsm8k": {
+    "42": 135.74,
+    "43": 133.32,
+    "44": 134.31
+   },
+   "kicad": {
+    "42": 153.81,
+    "43": 154.18,
+    "44": 148.17
+   },
+   "nanocoder": {
+    "42": 155.43,
+    "43": 154.95,
+    "44": 154.82
+   }
+  },
+  "omnidraft_rkl": {
+   "gsm8k": {
+    "42": 135.69,
+    "43": 133.29,
+    "44": 134.24
+   },
+   "kicad": {
+    "42": 153.8,
+    "43": 154.19,
+    "44": 148.14
+   },
+   "nanocoder": {
+    "42": 155.64,
+    "43": 155.0,
+    "44": 154.91
+   }
+  }
+ },
+ "summary": {
+  "sd2_auf_frozen": {
+   "means": {
+    "gsm8k": 1.292,
+    "kicad": 1.4813333333333334,
+    "nanocoder": 1.0503333333333333
+   },
+   "sd": {
+    "gsm8k": 0.014000000000000012,
+    "kicad": 0.007023769168568499,
+    "nanocoder": 0.006350852961085953
+   },
+   "hm": 1.249406521504531,
+   "hm_by_seed": [
+    1.2423369555473076,
+    1.2576846586589632,
+    1.2481477293597996
+   ]
+  },
+  "sd2_kl_frozen": {
+   "means": {
+    "gsm8k": 1.218,
+    "kicad": 1.758,
+    "nanocoder": 0.9906666666666666
+   },
+   "sd": {
+    "gsm8k": 0.0180277563773199,
+    "kicad": 0.046572524088780064,
+    "nanocoder": 0.027024680078279024
+   },
+   "hm": 1.2503816053072738,
+   "hm_by_seed": [
+    1.2245696994922475,
+    1.2499704360395827,
+    1.2762785855601928
+   ]
+  },
+  "sd2ft_kl": {
+   "means": {
+    "gsm8k": 1.293,
+    "kicad": 1.927,
+    "nanocoder": 1.041
+   },
+   "sd": {
+    "gsm8k": 0.018193405398660236,
+    "kicad": 0.028792360097776002,
+    "nanocoder": 0.029051678092667926
+   },
+   "hm": 1.3315866715403486,
+   "hm_by_seed": [
+    1.3431947581190362,
+    1.3286642768498151,
+    1.3218759504065727
+   ]
+  },
+  "relayspec_auf": {
+   "means": {
+    "gsm8k": 1.3386666666666667,
+    "kicad": 2.123666666666667,
+    "nanocoder": 1.0923333333333334
+   },
+   "sd": {
+    "gsm8k": 0.01184623709594462,
+    "kicad": 0.04148895435333753,
+    "nanocoder": 0.009073771725877434
+   },
+   "hm": 1.4062277343226866,
+   "hm_by_seed": [
+    1.404218452470726,
+    1.4039004428031998,
+    1.4101827688623347
+   ]
+  },
+  "omnidraft_rkl": {
+   "means": {
+    "gsm8k": 1.3143333333333334,
+    "kicad": 1.3933333333333333,
+    "nanocoder": 1.031
+   },
+   "sd": {
+    "gsm8k": 0.034530180036213796,
+    "kicad": 0.014571661996263,
+    "nanocoder": 0.01951922129594321
+   },
+   "hm": 1.2252512257854775,
+   "hm_by_seed": [
+    1.2071341079820563,
+    1.2459613886515555,
+    1.2223356709839848
+   ]
+  }
+ },
+ "hm_doc": {
+  "RelaySpec+AUF": 1.406,
+  "SD\u00b2+KL (drafter fine-tuned)": 1.332,
+  "SD\u00b2+KL (frozen drafter)": 1.251,
+  "SD\u00b2+AUF (frozen drafter)": 1.249
+ },
+ "fit_cost": {
+  "sd2_doc": {
+   "SD\u00b2/AUF/GSM8K": {
+    "params": "44.57M",
+    "fit_seconds_2gpu": 176.0,
+    "peak_mem": "3.6 GB"
+   },
+   "SD\u00b2/AUF/KiCad": {
+    "params": "44.57M",
+    "fit_seconds_2gpu": 577.0,
+    "peak_mem": "4.4 GB\u2020"
+   },
+   "SD\u00b2/AUF/NanoCoder": {
+    "params": "44.57M",
+    "fit_seconds_2gpu": 181.0,
+    "peak_mem": "3.6 GB"
+   },
+   "SD\u00b2/KL/GSM8K": {
+    "params": "44.57M",
+    "fit_seconds_2gpu": 275.0,
+    "peak_mem": "3.7 GB"
+   },
+   "SD\u00b2/KL/KiCad": {
+    "params": "44.57M",
+    "fit_seconds_2gpu": 734.0,
+    "peak_mem": "4.5 GB"
+   },
+   "SD\u00b2/KL/NanoCoder": {
+    "params": "44.57M",
+    "fit_seconds_2gpu": 289.0,
+    "peak_mem": "3.7 GB"
+   },
+   "RelaySpec/AUF/GSM8K": {
+    "params": "32.77M",
+    "fit_seconds_2gpu": 171.0,
+    "peak_mem": "3.4 GB\u2020"
+   },
+   "RelaySpec/AUF/KiCad": {
+    "params": "32.77M",
+    "fit_seconds_2gpu": 564.0,
+    "peak_mem": "4.9 GB\u2020"
+   },
+   "RelaySpec/AUF/NanoCoder": {
+    "params": "32.77M",
+    "fit_seconds_2gpu": 180.0,
+    "peak_mem": "3.5 GB\u2020"
+   },
+   "SD\u00b2 (drafter fine-tuned)/KL/GSM8K": {
+    "params": "581.99M",
+    "fit_seconds_2gpu": 360.0,
+    "peak_mem": "~14.5 GB"
+   },
+   "SD\u00b2 (drafter fine-tuned)/KL/KiCad": {
+    "params": "581.99M",
+    "fit_seconds_2gpu": 831.0,
+    "peak_mem": "~16.1 GB"
+   },
+   "SD\u00b2 (drafter fine-tuned)/KL/NanoCoder": {
+    "params": "581.99M",
+    "fit_seconds_2gpu": 366.0,
+    "peak_mem": "~14.7 GB"
+   }
+  },
+  "omnidraft_2gpu": {
+   "gsm8k": 293.3333333333333,
+   "kicad": 713.3333333333334,
+   "nanocoder": 302.0
+  },
+  "omnidraft_1gpu_evaluated_checkpoints": {
+   "gsm8k": 547.0,
+   "nanocoder": 554.0,
+   "kicad": 1010.0
+  }
+ },
+ "omnidraft_measurements": {
+  "gsm8k": {
+   "42": {
+    "tps": 176.13,
+    "tps_pooled": 178.64,
+    "unadapted_tps": 135.74,
+    "x_unadapted": 1.298,
+    "tau": 6.303,
+    "unadapted_tau": 4.903,
+    "output_tokens": 19772,
+    "total_seconds": 110.7,
+    "verification_steps": 3137,
+    "fit_seconds_2gpu": 297.0
+   },
+   "43": {
+    "tps": 180.47,
+    "tps_pooled": 183.67,
+    "unadapted_tps": 133.32,
+    "x_unadapted": 1.354,
+    "tau": 6.321,
+    "unadapted_tau": 4.903,
+    "output_tokens": 19772,
+    "total_seconds": 107.7,
+    "verification_steps": 3128,
+    "fit_seconds_2gpu": 291.0
+   },
+   "44": {
+    "tps": 173.31,
+    "tps_pooled": 175.59,
+    "unadapted_tps": 134.29,
+    "x_unadapted": 1.291,
+    "tau": 6.261,
+    "unadapted_tau": 4.903,
+    "output_tokens": 19772,
+    "total_seconds": 112.6,
+    "verification_steps": 3158,
+    "fit_seconds_2gpu": 292.0
+   }
+  },
+  "kicad": {
+   "42": {
+    "tps": 211.93,
+    "tps_pooled": 207.31,
+    "unadapted_tps": 153.83,
+    "x_unadapted": 1.378,
+    "tau": 6.938,
+    "unadapted_tau": 5.169,
+    "output_tokens": 257709,
+    "total_seconds": 1243.1,
+    "verification_steps": 37147,
+    "fit_seconds_2gpu": 717.0
+   },
+   "43": {
+    "tps": 215.09,
+    "tps_pooled": 210.65,
+    "unadapted_tps": 154.16,
+    "x_unadapted": 1.395,
+    "tau": 7.036,
+    "unadapted_tau": 5.169,
+    "output_tokens": 257709,
+    "total_seconds": 1223.4,
+    "verification_steps": 36626,
+    "fit_seconds_2gpu": 711.0
+   },
+   "44": {
+    "tps": 208.44,
+    "tps_pooled": 204.05,
+    "unadapted_tps": 148.15,
+    "x_unadapted": 1.407,
+    "tau": 6.908,
+    "unadapted_tau": 5.169,
+    "output_tokens": 257709,
+    "total_seconds": 1263.0,
+    "verification_steps": 37307,
+    "fit_seconds_2gpu": 712.0
+   }
+  },
+  "nanocoder": {
+   "42": {
+    "tps": 157.35,
+    "tps_pooled": 146.91,
+    "unadapted_tps": 155.58,
+    "x_unadapted": 1.011,
+    "tau": 5.174,
+    "unadapted_tau": 5.096,
+    "output_tokens": 33276,
+    "total_seconds": 226.5,
+    "verification_steps": 6431,
+    "fit_seconds_2gpu": 303.0
+   },
+   "43": {
+    "tps": 162.75,
+    "tps_pooled": 151.92,
+    "unadapted_tps": 154.99,
+    "x_unadapted": 1.05,
+    "tau": 5.179,
+    "unadapted_tau": 5.096,
+    "output_tokens": 33276,
+    "total_seconds": 219.0,
+    "verification_steps": 6425,
+    "fit_seconds_2gpu": 301.0
+   },
+   "44": {
+    "tps": 159.87,
+    "tps_pooled": 148.87,
+    "unadapted_tps": 154.86,
+    "x_unadapted": 1.032,
+    "tau": 5.179,
+    "unadapted_tau": 5.096,
+    "output_tokens": 33276,
+    "total_seconds": 223.5,
+    "verification_steps": 6425,
+    "fit_seconds_2gpu": 302.0
+   }
+  }
+ },
+ "recipe": {
+  "sd2ft_kl": {
+   "trainable": "SD2 steering (W_hml 19.66M + W_s 24.90M + LayerNorm = 44.57M) + all drafter body parameters (537.43M) = 581.99M",
+   "trainable_params": 581996800,
+   "trainable_params_tolerance": 0,
+   "loss": "forward KL(p_target || q_drafter), dense over every valid response position, no first-failure truncation",
+   "optimizer": "AdamW, one shared group",
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "eps": 1e-08,
+   "weight_decay": 0.0,
+   "lr": 2e-05,
+   "schedule": "5% linear warmup + cosine decay",
+   "grad_clip": 0.5,
+   "updates": 512,
+   "epochs": 1,
+   "global_batch": 8,
+   "gpus": 2,
+   "ddp": true,
+   "precision": "FP32 trainables + BF16 autocast forward",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "data": "4,096 cached target rollouts + 5-tap features per task (fresh, disjoint from earlier splits)"
+  },
+  "omnidraft_rkl": {
+   "trainable": "LoRA r=32, alpha=32 on q/k/v/o/gate/up/down of all 5 drafter layers",
+   "trainable_params": 9175040,
+   "trainable_params_tolerance": 0,
+   "loss": "reverse KL(q_drafter || p_target) at each of the 15 proposal positions of a block, no loss on the anchor; p_target from teacher-forcing the target on the saved response",
+   "optimizer": "AdamW",
+   "betas": [
+    0.9,
+    0.999
+   ],
+   "weight_decay": 0.01,
+   "lr": 0.0001,
+   "schedule": "constant, no warmup",
+   "grad_clip": 1.0,
+   "updates": 512,
+   "epochs": 1,
+   "global_batch": 8,
+   "anchors_per_rollout": "<= 32",
+   "gpus": 1,
+   "grad_accumulation": 4,
+   "note": "evaluated paper checkpoints were fitted on 1 GPU with 4 accumulation steps (omnidraft_results.md)",
+   "seeds": [
+    42,
+    43,
+    44
+   ],
+   "data": "same 4,096 rollouts per task as the SD2 rows",
+   "merge": "LoRA merged into the drafter for evaluation"
+  },
+  "relayspec_auf": {
+   "trainable": "5 per-tap linear maps into the frozen fusion projection",
+   "trainable_params": 32768000,
+   "trainable_params_tolerance": 0,
+   "loss": "AUF (accept-until-fail, stop-gradient support mask)",
+   "weight_decay": 0.0,
+   "lr": 0.0001,
+   "schedule": "5% linear warmup + cosine decay",
+   "grad_clip": 1.0,
+   "updates": 512,
+   "global_batch": 8,
+   "gpus": 2,
+   "seeds": [
+    42,
+    43,
+    44
+   ]
+  }
+ },
+ "eval_protocol": {
+  "prompts_per_task": 128,
+  "cap": 2048,
+  "decoding": "greedy (T=0)",
+  "backend": "Transformers BF16, SDPA",
+  "concurrency": "one serial request per GPU (batch 1)",
+  "gpu": "one L40S, 8 CPUs",
+  "passes_per_checkpoint": 1,
+  "metric": "mean per-request tokens/s; xunadapted = arm TPS / unadapted TPS of the same seed slot; HM = harmonic mean over the three tasks of the per-task 3-seed means"
+ }
+}

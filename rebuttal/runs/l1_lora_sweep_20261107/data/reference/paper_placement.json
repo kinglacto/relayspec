@@ -1,0 +1,287 @@
+{
+ "math": {
+  "native_mean_request_tps": 127.48525191273554,
+  "native_passes": [
+   127.12986131341557,
+   126.97002307462876,
+   128.3558713501623
+  ],
+  "native_tau": [
+   4.471685082872928,
+   4.471685082872928,
+   4.471685082872928
+  ],
+  "rows": {
+   "4b_math_subset43_body_r128": {
+    "speedup": 1.455629463517117,
+    "tps": 185.57128884807975,
+    "tau": 5.938550901864873,
+    "passes": 1,
+    "checkpoint_sha": "7acd8aea9e1ce22e775c602814490ccc78330760484d306b83459363f0402113",
+    "params": 36700160
+   },
+   "4b_math_subset44_maps_full": {
+    "speedup": 1.4479914355669767,
+    "tps": 184.5975529307396,
+    "tau": 5.956761729530819,
+    "passes": 3,
+    "checkpoint_sha": "9a7477ef0f1e94b8eac7eef1f3d1cfe03c212484a53903029b5d77a721e9d694",
+    "params": 32768000
+   },
+   "4b_math_subset43_maps_full": {
+    "speedup": 1.4248797300336402,
+    "tps": 181.65115132868922,
+    "tau": 6.0064935064935066,
+    "passes": 3,
+    "checkpoint_sha": "00f86fd00f9eff63e24d4825547ebf6727381207d1c89d8eaea4103968462687",
+    "params": 32768000
+   },
+   "4b_math_subset44_body_r128": {
+    "speedup": 1.404524473437345,
+    "tps": 179.05615631376216,
+    "tau": 5.92948717948718,
+    "passes": 1,
+    "checkpoint_sha": "59aacd2d5a9ab1c654f78b734ed99a0d46724c2b9930603f4d78306e3ae4d40c",
+    "params": 36700160
+   },
+   "4b_math_subset44_fusion_delta": {
+    "speedup": 1.391105151409133,
+    "tps": 177.34539066449744,
+    "tau": 5.7967770814682185,
+    "passes": 1,
+    "checkpoint_sha": "207b8afee14715b1d2155b1645f780f2ce6b68e546fff28d911c172dac4d54cb",
+    "params": 32768000
+   },
+   "4b_math_subset43_fusion_delta": {
+    "speedup": 1.3570043120031572,
+    "tps": 172.99803656239087,
+    "tau": 5.831582107475232,
+    "passes": 1,
+    "checkpoint_sha": "c54c4892432b39aecfcf8ecf3ea48697d60f7b377a7d31c5e3aa1848e7229f17",
+    "params": 32768000
+   },
+   "4b_math_subset44_joint_auf": {
+    "speedup": 1.2783707551591232,
+    "tps": 162.97341775933478,
+    "tau": 5.156623307671888,
+    "passes": 1,
+    "checkpoint_sha": "2217f98c12759312e332f6d19aad2889b88012eca8a1b37438e74672eaa08ce2",
+    "params": 163840000
+   },
+   "4b_math_subset43_joint_auf": {
+    "speedup": 1.2435198460374317,
+    "tps": 158.5304408305681,
+    "tau": 5.1118421052631575,
+    "passes": 1,
+    "checkpoint_sha": "9ca44db9d56ec33066f043df59d86ead0bb16a515bbca371275550d7c903b9cd",
+    "params": 163840000
+   },
+   "4b_math_subset43_maps_r128": {
+    "speedup": 1.1072711822932568,
+    "tps": 141.16074561036837,
+    "tau": 4.352453506609904,
+    "passes": 1,
+    "checkpoint_sha": "d245733347f156f8d0b7603420dbffcf3947c75706a870ce33ae2becf644ff47",
+    "params": 3276800
+   },
+   "4b_math_subset44_maps_r128": {
+    "speedup": 1.098569014131849,
+    "tps": 140.0513475101243,
+    "tau": 4.344665622903154,
+    "passes": 1,
+    "checkpoint_sha": "e85e60562423620094f5b2e32a57ab0d277dd43179020fdb9e8a4e1045683e56",
+    "params": 3276800
+   }
+  }
+ },
+ "kicad": {
+  "native_mean_request_tps": 145.0486525735566,
+  "native_passes": [
+   142.6471007845045,
+   145.08975862911603,
+   147.4090983070493
+  ],
+  "native_tau": [
+   4.816106738337493,
+   4.816106738337493,
+   4.816106738337493
+  ],
+  "rows": {
+   "4b_kicad_subset44_maps_full": {
+    "speedup": 2.085919231579936,
+    "tps": 302.55977391793834,
+    "tau": 10.084455521164127,
+    "passes": 3,
+    "checkpoint_sha": "785291b12b12648de4642b6ad57f0bad1fc89057c0172f3db88b19fd7c218c3c",
+    "params": 32768000
+   },
+   "4b_kicad_subset43_maps_full": {
+    "speedup": 2.0636358716457295,
+    "tps": 299.3276025846701,
+    "tau": 10.071095945403453,
+    "passes": 3,
+    "checkpoint_sha": "93e138d12f75b89f6310c597e66298dfdc9d0e31b70e0252869e138e55e7e5c1",
+    "params": 32768000
+   },
+   "4b_kicad_subset43_joint_auf": {
+    "speedup": 2.041594374164168,
+    "tps": 296.13051307426616,
+    "tau": 10.163715917838188,
+    "passes": 1,
+    "checkpoint_sha": "b9d4a06247e3e8a4906277aa5c75266ead62c144a7e018ffaa8fce4abb644114",
+    "params": 163840000
+   },
+   "4b_kicad_subset44_joint_auf": {
+    "speedup": 1.9592536528888138,
+    "tps": 284.18710240134124,
+    "tau": 9.961127655350406,
+    "passes": 1,
+    "checkpoint_sha": "b93102cbbfc4d7cea3de8af01f69f07135f4e1a0b595debdce8c6f8e0b5e1aaa",
+    "params": 163840000
+   },
+   "4b_kicad_subset43_body_r128": {
+    "speedup": 1.8875407775907709,
+    "tps": 273.7852464671846,
+    "tau": 8.948492955234528,
+    "passes": 1,
+    "checkpoint_sha": "2656ea77abb939a083abed61159790bcac367df87580020eac2e1192427a08e5",
+    "params": 36700160
+   },
+   "4b_kicad_subset44_body_r128": {
+    "speedup": 1.877503850557114,
+    "tps": 272.3294037249736,
+    "tau": 8.949769897613356,
+    "passes": 1,
+    "checkpoint_sha": "ab9ed32796961cbe30740491f102aca0b1097c6ebd79e148ecf40f1d030ad3a5",
+    "params": 36700160
+   },
+   "4b_kicad_subset43_maps_r128": {
+    "speedup": 1.5214343862914277,
+    "tps": 220.6820077106476,
+    "tau": 7.729334196013187,
+    "passes": 1,
+    "checkpoint_sha": "e0ddaa4d887b2113d29786c1f96970252dd2b60b0f7b59943808f9d5118c2a64",
+    "params": 3276800
+   },
+   "4b_kicad_subset44_maps_r128": {
+    "speedup": 1.4900928079429014,
+    "tps": 216.1359540016653,
+    "tau": 7.776775473511268,
+    "passes": 1,
+    "checkpoint_sha": "57627ee7436f49f20dc77ccaa3d1ad621ababd7a6283542cb0d4046a38c08853",
+    "params": 3276800
+   },
+   "4b_kicad_subset43_fusion_delta": {
+    "speedup": 1.3708589246989007,
+    "tps": 198.84123989601025,
+    "tau": 6.741125890098079,
+    "passes": 1,
+    "checkpoint_sha": "9d4b43fad2a65ce78a15cc125b11c3cdaa6c6268206c1769a1c8ebdb525983d2",
+    "params": 32768000
+   },
+   "4b_kicad_subset44_fusion_delta": {
+    "speedup": 1.362147957414709,
+    "tps": 197.57772582882592,
+    "tau": 6.760381578592794,
+    "passes": 1,
+    "checkpoint_sha": "d463b7b03bbe274919f445d53b74ca90fd15d7a7a0dc489aea7142bc38bccbde",
+    "params": 32768000
+   }
+  }
+ },
+ "nanocoder": {
+  "native_mean_request_tps": 153.3408720175127,
+  "native_passes": [
+   150.20516163260913,
+   155.63777409303933,
+   154.17968032688967
+  ],
+  "native_tau": [
+   5.110742583379399,
+   5.110742583379399,
+   5.110742583379399
+  ],
+  "rows": {
+   "4b_nanocoder_subset44_body_r128": {
+    "speedup": 1.1505472796933207,
+    "tps": 176.4259231655509,
+    "tau": 5.584054761425408,
+    "passes": 1,
+    "checkpoint_sha": "216ac0dd5f3792bc5c072d5b236494e63d83b7f6543503b1a863001cbf559354",
+    "params": 36700160
+   },
+   "4b_nanocoder_subset44_maps_full": {
+    "speedup": 1.1208540764388868,
+    "tps": 171.87274148552274,
+    "tau": 5.505359269551409,
+    "passes": 3,
+    "checkpoint_sha": "2b7bc11acb427d4a2b238c859089ef89a15a2f3239708f084eb35e7a242712b0",
+    "params": 32768000
+   },
+   "4b_nanocoder_subset43_body_r128": {
+    "speedup": 1.1073963903245363,
+    "tps": 169.80912816141029,
+    "tau": 5.5795614564473945,
+    "passes": 1,
+    "checkpoint_sha": "bf1152726d995dfbc765708b4a2e64fed22d329ab45180ca408215a2b131e18f",
+    "params": 36700160
+   },
+   "4b_nanocoder_subset43_maps_full": {
+    "speedup": 1.1055589824988246,
+    "tps": 169.52737844316383,
+    "tau": 5.521799721282102,
+    "passes": 3,
+    "checkpoint_sha": "56e5f64f6462653731894c920e46ddcd2f392e8e91608630c84764e65b14c7a6",
+    "params": 32768000
+   },
+   "4b_nanocoder_subset43_fusion_delta": {
+    "speedup": 1.0951615633354372,
+    "tps": 167.93302912191842,
+    "tau": 5.536127744510978,
+    "passes": 1,
+    "checkpoint_sha": "4e56d169eeb78e2ca80ccca193095a88e55299cd2a6fc023f2e4339019aed999",
+    "params": 32768000
+   },
+   "4b_nanocoder_subset44_fusion_delta": {
+    "speedup": 1.089353784920549,
+    "tps": 167.04245931529496,
+    "tau": 5.508639523336644,
+    "passes": 1,
+    "checkpoint_sha": "9315696be6a7086e36dcd94ce302b02d9b512a77b970c1c02707e6b65842332c",
+    "params": 32768000
+   },
+   "4b_nanocoder_subset43_joint_auf": {
+    "speedup": 0.9458393421378963,
+    "tps": 145.03582951189557,
+    "tau": 4.513588283157039,
+    "passes": 1,
+    "checkpoint_sha": "ae8916d8efbf45030db96c4d5bf38c6fbbe635d01df3a104d559f22018bbea61",
+    "params": 163840000
+   },
+   "4b_nanocoder_subset44_joint_auf": {
+    "speedup": 0.9421925235281962,
+    "tps": 144.47662316619446,
+    "tau": 4.545394952474599,
+    "passes": 1,
+    "checkpoint_sha": "bddd21bf3b4b3ebcdd694f52e64fe7af9b2852c2948ccc7bdc407e7fc5119887",
+    "params": 163840000
+   },
+   "4b_nanocoder_subset44_maps_r128": {
+    "speedup": 0.7433084101332257,
+    "tps": 113.9795597877798,
+    "tau": 3.372978231788885,
+    "passes": 1,
+    "checkpoint_sha": "c0d3d87f4dab2b7b1d453d16450c2da1d6845828c6a79beb1ff9e4f2b80092a9",
+    "params": 3276800
+   },
+   "4b_nanocoder_subset43_maps_r128": {
+    "speedup": 0.7416267057703088,
+    "tps": 113.72168577429447,
+    "tau": 3.3680631451123255,
+    "passes": 1,
+    "checkpoint_sha": "eb942049912d463f1c5cd0f0ff76c8e37444d23db6392604e1d35583e8e2b81d",
+    "params": 3276800
+   }
+  }
+ }
+}

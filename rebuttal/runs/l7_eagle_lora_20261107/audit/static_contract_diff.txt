@@ -1,0 +1,39 @@
+S1 pins OK (11 sources, 13 paper records, compat tree ef4a26a0a906; cnets.py = recorded patch)
+S2 capture_eagle.py substitutions:
+    -R=HERE/'eagle'
+    +R=L7_CAPTURE
+    -paths=sorted((ROOT/f'experiments/dflash_decay32_20260912/features/{d}').glob('*.pt'));assert len(paths)==128,len(paths)
+    +paths=sorted((L7_SOURCES/d).glob('*.pt'));assert len(paths)==128,len(paths)
+S3 train.py, maps arm (locations only; = paper trainer):
+    -ROOT=Path(__file__).resolve().parents[2];E=Path(__file__).resolve().parent
+    +ROOT=Path(__file__).resolve().parents[2];E=L7_E
+    -cache=ROOT/'experiments/phase1_extensions_20260916/eagle/paired'/domain
+    +cache=L7_CACHE/domain
+S3 train.py, LoRA arms:
+    -ROOT=Path(__file__).resolve().parents[2];E=Path(__file__).resolve().parent
+    +ROOT=Path(__file__).resolve().parents[2];E=L7_E
+    -draft.fc=Maps(draft.fc.weight);draft.eval();draft.tree_mask=None
+    +draft.fc=L7_BUILD(draft,Maps);draft.eval();draft.tree_mask=None
+    -cache=ROOT/'experiments/phase1_extensions_20260916/eagle/paired'/domain
+    +cache=L7_CACHE/domain
+    -opt=torch.optim.AdamW(draft.fc.parameters(),lr=1e-4,weight_decay=0,fused=True)
+    +opt=torch.optim.AdamW(L7_PARAMS(draft),lr=1e-4,weight_decay=0,fused=True)
+    - torch.nn.utils.clip_grad_norm_(draft.fc.parameters(),1,error_if_nonfinite=True)
+    + torch.nn.utils.clip_grad_norm_(L7_PARAMS(draft),1,error_if_nonfinite=True)
+    - grad=float(draft.fc.W.grad.norm());opt.step()
+    + grad=L7_GRAD_NORM(draft);opt.step()
+    - torch.save({'maps':draft.fc.W.detach().cpu(),'folded':draft.fc.folded().detach().cpu()},dest/'mapper.pt')
+    + L7_SAVE(draft,dest)
+    - state=load_file(str(ROOT/c['eagle']/'model.safetensors'));state['fc.weight']=draft.fc.folded().detach().cpu().to(torch.bfloat16).contiguous();export=dest/'export';export.mkdir(exist_ok=True);save_file(state,str(export/'model.safetensors'));(export/'config.json').write_bytes((ROOT/c['eagle']/'config.json').read_bytes())
+    - (dest/'summary.json').write_text(json.dumps(dict(domain=domain,gate=a.gate,examples=updates*8,epochs=1,lr=1e-4,trainable_parameters=draft.fc.W.numel(),training_seconds=time.perf_counter()-start,world_size=world,history=report,loss='custom EAGLE autoregressive AUF, first error inclusive, eight-step path, 32 anchors; OOV first-error terminates path with no trainable CE term',reduction='equal-example mean; global batch8',seed=42,initializer='identity'),indent=2))
+    + state=load_file(str(ROOT/c['eagle']/'model.safetensors'));L7_MERGE(state,draft);export=dest/'export';export.mkdir(exist_ok=True);save_file(state,str(export/'model.safetensors'));(export/'config.json').write_bytes((ROOT/c['eagle']/'config.json').read_bytes())
+    + (dest/'summary.json').write_text(json.dumps(dict(domain=domain,gate=a.gate,examples=updates*8,epochs=1,lr=1e-4,trainable_parameters=L7_COUNT(draft),training_seconds=time.perf_counter()-start,world_size=world,history=report,loss='custom EAGLE autoregressive AUF, first error inclusive, eight-step path, 32 anchors; OOV first-error terminates path with no trainable CE term',reduction='equal-example mean; global batch8',seed=42,initializer=L7_INIT,arm=L7_ARM),indent=2))
+S3 LR transform (O2 only): 1e-4 literals at lines [84, 99, 110]; not applied at the paper LR
+S4 evaluator substitutions:
+    -original=Path(__file__).resolve().parents[1]/'phase1_extensions_20260916/evaluate.py';E=Path(__file__).resolve().parent
+    +original=Path(__file__).resolve().parents[1]/'phase1_extensions_20260916/evaluate.py';E=L7_E
+    -exec(compile(source,str(original),'exec'),evaluation_globals)
+    +source=L7_INNER(source);evaluation_globals['L7_LOAD']=L7_LOAD;exec(compile(source,str(original),'exec'),evaluation_globals)
+    - state=load_file(str(export/'model.safetensors'));model.ea_layer.fc.weight.data.copy_(state['fc.weight'].to('cuda'))
+    + state=load_file(str(export/'model.safetensors'));L7_LOAD(model.ea_layer,state)
+S5 LoRA per rank 65024 (q/k/v read 2 x hidden = 5120); r128 = 8,323,072, r302 = 19,637,248 vs maps 19,660,800

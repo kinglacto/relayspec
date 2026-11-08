@@ -1,0 +1,7 @@
+\section{Adaptation cost and output length}\label{app:costs}
+Table~\ref{tab:cost-main} gives the end-to-end cost of two adaptations, from generating the target's trajectories to fitting the maps; the pretrained drafter's own training is not included. Map fitting alone takes 0.09--0.83 GPU-hours across the selected configurations.
+\input{sections/cost_main}
+
+\textbf{Native-drafter estimate.}\label{app:native-cost} To compare with training a native drafter, we price DFlash's reported recipe~\citep{chen2026dflash} (about 800K target-generated samples, six epochs, up to 512 anchors per sequence) at rates we measured on L40S GPUs. Generating the samples takes about 164 GPU-hours. Training takes at least 106 GPU-hours at 32 anchors per sequence and about 1,445 GPU-hours at 512 anchors, extrapolating linearly from our measured anchor sweep, so the total is roughly 1,600 GPU-hours. Every simplification in this estimate favors the native drafter; for example, the target hidden states it consumes are not charged.
+
+\textbf{Output length and KiCad.}\label{app:lengths} KiCad responses are much longer than those of the other LoRA workloads (mean 5,040 against 153--218 tokens), which raises the question of whether long outputs inflate its gain by amortizing fixed per-request costs. They do not: for the same fit, the gain over the unadapted drafter is 2.151$\times$ at the 2,048-token cap of Table~\ref{tab:main} and 1.895$\times$ at an 8,192-token cap, and under both caps it closely tracks the gain in acceptance length.

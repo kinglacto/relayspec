@@ -1,0 +1,454 @@
+{
+ "passed": true,
+ "t1_references": 9,
+ "t4_references": 32,
+ "contracts": [
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/018e868357228b767c12be96181f20a35c471e8f2560b6e652e510d0768adb72/part0.json",
+   "method": "ar",
+   "checkpoint_sha": null,
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/904325be8c9429637d686d4af3a88caf11285ab22baa27c7c533bc9ad0c29179/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/76b6f169927bdfafe3153701b64c0ec5a59183791e9ff166a2c88811e6472fd7/part0.json",
+    "allowed": [
+     "case.eval",
+     "checkpoint_sha",
+     "eval_sha",
+     "method"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/224aef463b16236639152ab45d3c9628cf2e19e7beac325d914cfc68a1724af0/part0.json",
+   "method": "native",
+   "checkpoint_sha": null,
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/49fa9896ae3af98214bf326064be22c9bb696b1a7f20f93722b8da3dffddea67/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.draft",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "draft_config_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/e298838f4b842ee7bafb36cd1f1181f7936522ee2df28e06901f4b2cf17fbef9/part0.json",
+    "allowed": [
+     "case.eval",
+     "eval_sha",
+     "timing_pass"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/29ca2f6e022dfafb8c4f2588e43d4924c6a45fef05a5a5ff1870451463ead590/part0.json",
+   "method": "mapped",
+   "checkpoint_sha": "8226c4b6d73881cc5cd24cab342c26e3882f5ae151f0b249a016783231190cdc",
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "checkpoint_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/c719ff6d12f223192b0c2183e1a961d241745b8e79fd02f86a60992098eecf3b/part0.json",
+    "allowed": [
+     "case.eval",
+     "eval_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/312950b4028ed2fb58e60fc68a220953ee1651860b939337e2517d0bcd010d38/part0.json",
+   "method": "mapped",
+   "checkpoint_sha": "9feeb8afddd74f6dfb4adb0a093c685e0e0f4603ea1f3d74be75a7bacfbdb9d6",
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "checkpoint_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/76b6f169927bdfafe3153701b64c0ec5a59183791e9ff166a2c88811e6472fd7/part0.json",
+    "allowed": [
+     "case.eval",
+     "eval_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/57e40b42a380e5078946735b02a2f521372fc52e07c7dc8e64ceb0cfe7c70c24/part0.json",
+   "method": "mapped",
+   "checkpoint_sha": "b63a65b34e304e57f4f71837f7d152fc3cc870a5f123230e9c4599803389feb6",
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "checkpoint_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/76b6f169927bdfafe3153701b64c0ec5a59183791e9ff166a2c88811e6472fd7/part0.json",
+    "allowed": [
+     "case.eval",
+     "checkpoint_sha",
+     "eval_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/68bde87bc5d3443643928622c7d5e4a2c47b113948f22c552594f8e1b1f24a14/part0.json",
+   "method": "mapped",
+   "checkpoint_sha": "9d707862e69fdc9efea95bd2a8cf51404ee2867ddc6f0b0fccb28c89cbcc2e94",
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "checkpoint_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/76b6f169927bdfafe3153701b64c0ec5a59183791e9ff166a2c88811e6472fd7/part0.json",
+    "allowed": [
+     "case.eval",
+     "checkpoint_sha",
+     "eval_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/d9f69be428321d36ab6bece47e735286b0a338955592511162ef796fb9339f32/part0.json",
+   "method": "mapped",
+   "checkpoint_sha": "6b3f79e3b949a9d9e8a17a1ce79f5d2cab6f69c238d1cfea8ba884d84cb10935",
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "checkpoint_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/76b6f169927bdfafe3153701b64c0ec5a59183791e9ff166a2c88811e6472fd7/part0.json",
+    "allowed": [
+     "case.eval",
+     "checkpoint_sha",
+     "eval_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  },
+  {
+   "file": "sources/node_fetch/specbench/preflight_eval/dbc37888bf81f4560c737bbb856fe751e4af2ea42ba36d1b58b2464910a439fd/part0.json",
+   "method": "mapped",
+   "checkpoint_sha": "aae3b91c63540be1aa7d782fe61f42ae360eafc464256a4ef9b15e36d616e29e",
+   "vs_t1_specbench": {
+    "reference": "/home/yashas/spec_decode/experiments/specbench_t1_20260925/pf_raw/f5fa1282991022a261b33dbd725c5fbf927827a38b24b37e3144445666fe963a/part0.json",
+    "allowed": [
+     "artifact_sha256",
+     "bridge_generator_sha",
+     "case.eval",
+     "case.layers",
+     "case.pair",
+     "case.target",
+     "case.tokenizer",
+     "case.warmup",
+     "checkpoint_sha",
+     "eval_sha",
+     "target_config_sha",
+     "warmup_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py",
+     "code.specbench_t1_20260925/cohort_selection.json",
+     "code.specbench_t1_20260925/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.restore_t4_native.py",
+     "code.restore_t4_target.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   },
+   "vs_t4_canonical": {
+    "reference": "/home/yashas/spec_decode/experiments/paper_expansion_20260919/evaluations/76b6f169927bdfafe3153701b64c0ec5a59183791e9ff166a2c88811e6472fd7/part0.json",
+    "allowed": [
+     "case.eval",
+     "checkpoint_sha",
+     "eval_sha"
+    ],
+    "wrapper": [
+     "code.e3_t4_mixed_20261107/specbench/cohort_selection.json",
+     "code.e3_t4_mixed_20261107/specbench/common_sb.py",
+     "code.e3_t4_mixed_20261107/specbench/specbench_eval.py"
+    ],
+    "aux": [
+     "code.monitor_e2.py",
+     "code.test_timing.py",
+     "code.timing_matrix.py"
+    ],
+    "unexpected": []
+   }
+  }
+ ]
+}

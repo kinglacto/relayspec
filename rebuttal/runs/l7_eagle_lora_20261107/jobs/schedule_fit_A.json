@@ -1,0 +1,375 @@
+{
+ "stage": "fit",
+ "part": "A",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 16,
+ "gpu_jobs": 8,
+ "cpu_jobs": 8,
+ "estimated_gpu_hours": 2.02,
+ "time_limit_envelope_gpu_hours": 6.0,
+ "estimated_wall_hours_laned": 1.01,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [
+    [
+     "fit_lora_r302_nanocoder",
+     "fit_lora_r128_lr0.001_nanocoder",
+     "fit_lora_r128_nanocoder",
+     "fit_lora_r302_math",
+     "fit_lora_r128_lr0.001_math",
+     "fit_lora_r128_math",
+     "fit_maps_nanocoder",
+     "fit_maps_math"
+    ]
+   ],
+   "wall_minutes": 60.5
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "commands": {
+  "fit_maps_math": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 6.5,
+   "after": []
+  },
+  "audit_maps_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_maps_math"
+   ]
+  },
+  "fit_maps_nanocoder": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 7,
+   "after": []
+  },
+  "audit_maps_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_maps_nanocoder"
+   ]
+  },
+  "fit_lora_r128_math": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 7,
+   "after": []
+  },
+  "audit_lora_r128_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r128_math"
+   ]
+  },
+  "fit_lora_r128_nanocoder": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 8,
+   "after": []
+  },
+  "audit_lora_r128_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r128_nanocoder"
+   ]
+  },
+  "fit_lora_r302_math": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 8,
+   "after": []
+  },
+  "audit_lora_r302_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r302_math"
+   ]
+  },
+  "fit_lora_r302_nanocoder": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 9,
+   "after": []
+  },
+  "audit_lora_r302_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r302_nanocoder"
+   ]
+  },
+  "fit_lora_r128_lr0.001_math": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 7,
+   "after": []
+  },
+  "audit_lora_r128_lr0.001_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "math"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r128_lr0.001_math"
+   ]
+  },
+  "fit_lora_r128_lr0.001_nanocoder": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_train.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 8,
+   "after": []
+  },
+  "audit_lora_r128_lr0.001_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_export_audit.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "nanocoder"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 30,
+   "est": 6,
+   "after": [
+    "fit_lora_r128_lr0.001_nanocoder"
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "stage": "o2",
+ "node": "node08",
+ "lanes": [
+  [
+   "native_full_c1"
+  ]
+ ],
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "jobs": 1,
+ "gpu_jobs": 1,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 1.32,
+ "time_limit_envelope_gpu_hours": 3.33,
+ "wall_minutes_estimate": 79.3,
+ "job_table": [
+  {
+   "name": "native_full_c1",
+   "est": 79.3,
+   "limit": 200,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  }
+ ]
+}

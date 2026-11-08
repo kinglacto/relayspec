@@ -1,0 +1,11 @@
+{
+ "bind_authorized": true,
+ "preflight_authorized": true,
+ "gate_authorized": true,
+ "micro_authorized": true,
+ "full_authorized": true,
+ "o1_body_r16_authorized": false,
+ "o2_native_c1_authorized": false,
+ "f2_profile_fallback_authorized": false,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 6). Read by common_l9.guard() in every node entry point (l9_bind, l9_serve, l9_micro) together with a Slurm allocation check. 2026-11-07: lead review of the pending-check resolution (P-L9-1..7 pass; P-L9-5 dry-only asset path in l9_bind.py accepted, main path unchanged, T11) -> G1 bind_dry + G3a bind_main (CPU) authorized. 2026-11-07: bind_dry (= paper Fig. 4 bank) + bind_main released -> G2 preflight authorized. 2026-11-07: G2 preflight released -> G3b gate authorized. 2026-11-08: G3b gate released after the A1 runtime fix (A3 reviewed exception) -> G4 micro authorized. 2026-11-08: G4 micro released -> G5 full sweep authorized."
+}

@@ -1,0 +1,175 @@
+{
+ "targets": {
+  "nacha": {
+   "native": {
+    "mean_request_tps": 173.99747526631216,
+    "tau": 5.8495628918803515,
+    "passes": 3,
+    "cap_hits": 124,
+    "mean_output_tokens": 2034.5
+   },
+   "arms": {
+    "maps_full": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 421.00194490159527,
+       "x_native": 2.4195865155929988,
+       "tau": 14.575428379437787,
+       "passes": 3,
+       "cap_hits": 124
+      },
+      "44": {
+       "mean_request_tps": 419.8638353166126,
+       "x_native": 2.413045561000177,
+       "tau": 14.4797507788162,
+       "passes": 3,
+       "cap_hits": 124
+      }
+     },
+     "x_native": 2.416316038296588,
+     "tau": 14.527589579126992
+    },
+    "body_r128": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 417.21433890607983,
+       "x_native": 2.397818349188755,
+       "tau": 13.903530794295177,
+       "passes": 1,
+       "cap_hits": 124
+      },
+      "44": {
+       "mean_request_tps": 412.093558904101,
+       "x_native": 2.3683881520313466,
+       "tau": 13.908731431014214,
+       "passes": 1,
+       "cap_hits": 124
+      }
+     },
+     "x_native": 2.3831032506100507,
+     "tau": 13.906131112654695
+    }
+   }
+  },
+  "medical": {
+   "native": {
+    "mean_request_tps": 96.3816024025528,
+    "tau": 4.798022953840999,
+    "passes": 3,
+    "cap_hits": 21,
+    "mean_output_tokens": 448.453125
+   },
+   "arms": {
+    "maps_full": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 129.42076263520025,
+       "x_native": 1.3427952991967724,
+       "tau": 6.555339361336843,
+       "passes": 3,
+       "cap_hits": 21
+      },
+      "44": {
+       "mean_request_tps": 132.65974263132867,
+       "x_native": 1.3764010902957864,
+       "tau": 6.624334952579227,
+       "passes": 3,
+       "cap_hits": 21
+      }
+     },
+     "x_native": 1.3595981947462794,
+     "tau": 6.589837156958035
+    },
+    "body_r128": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 127.88486516236817,
+       "x_native": 1.326859711547823,
+       "tau": 6.567366127737645,
+       "passes": 1,
+       "cap_hits": 21
+      },
+      "44": {
+       "mean_request_tps": 134.05024814424445,
+       "x_native": 1.3908281747004234,
+       "tau": 6.600668433790481,
+       "passes": 1,
+       "cap_hits": 21
+      }
+     },
+     "x_native": 1.358843943124123,
+     "tau": 6.584017280764063
+    }
+   }
+  }
+ },
+ "headroom": {
+  "4b_math": {
+   "gain_maps_full_x_native": 1.4149369700277123,
+   "native_tau_lora_target": 4.471685082872928,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": false
+  },
+  "4b_kicad": {
+   "gain_maps_full_x_native": 2.0884401004673006,
+   "native_tau_lora_target": 4.816106738337493,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": false
+  },
+  "4b_nanocoder": {
+   "gain_maps_full_x_native": 1.094990489172249,
+   "native_tau_lora_target": 5.110742583379399,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": false
+  },
+  "8b_math": {
+   "gain_maps_full_x_native": 1.3606534470251892,
+   "native_tau_lora_target": 4.763554926921263,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": false
+  },
+  "8b_codealpaca": {
+   "gain_maps_full_x_native": 1.0483811299258965,
+   "native_tau_lora_target": 5.617817606747496,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": false
+  },
+  "4b_nacha": {
+   "gain_maps_full_x_native": 2.416316038296588,
+   "native_tau_lora_target": 5.8495628918803515,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": true
+  },
+  "4b_medical": {
+   "gain_maps_full_x_native": 1.3595981947462794,
+   "native_tau_lora_target": 4.798022953840999,
+   "native_tau_base_target": null,
+   "H_tau": null,
+   "H_w": null,
+   "new_target": true
+  }
+ },
+ "missing": [],
+ "prediction_H_tau": {
+  "n": 0,
+  "spearman_rho": null,
+  "new_targets_order_as_predicted": null
+ },
+ "prediction_H_w": {
+  "n": 0,
+  "spearman_rho": null,
+  "new_targets_order_as_predicted": null
+ }
+}

@@ -1,0 +1,244 @@
+{
+ "rule": "Pre-registered learning-rate selection on the 64-prompt DEV split (CPU, local). Writes selection.json.\n\n  python3 select_lr.py <node package copy>\n\nRule (README section 2.4, fixed before any output existed), applied separately to every (arm, target):\n  1. Candidates: the four LRs {3e-5, 1e-4, 3e-4, 1e-3} whose subset-43 fit completed (512 updates, finite) and whose\n     export passed the independent export audit, each evaluated once (timing pass 0) on the 64 dev prompts.\n  2. Metric: dev mean request TPS (mean over prompts of output tokens / CUDA-synchronized generation seconds;\n     experiments/paper_expansion_20260919/aggregate.metrics, unchanged).\n  3. Tie band: every candidate with TPS >= (1 - 0.02) x best TPS is tied (timing noise of one pass is 1-3%).\n     Among tied candidates the higher pooled acceptance tau (average_acceptance; deterministic under greedy decoding)\n     wins; if tau is equal, the higher TPS; if still equal, the smaller LR.\n  4. A diverged/failed fit is not retried; it is recorded and excluded. If all four LRs fail, the arm has no\n     selected configuration for that target and is reported as such.\nTest prompts are never used for selection. The full dev table (all LRs) is written for the appendix.\n",
+ "tie_band": 0.02,
+ "chosen": {
+  "maps_r384": {
+   "math": "3e-4",
+   "kicad": "3e-4",
+   "nanocoder": "1e-4"
+  },
+  "maps_r768": {
+   "math": "1e-4",
+   "kicad": "3e-4",
+   "nanocoder": "1e-4"
+  }
+ },
+ "dev_table": {
+  "maps_r384": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 157.26626249062426,
+     "tau": 5.204944697462589,
+     "pooled_tps": 148.50087505651152,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.2462754536375857
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 159.53551446312792,
+     "tau": 5.383580080753701,
+     "pooled_tps": 150.98917736353758,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.264258414424351
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 161.67854888517314,
+     "tau": 5.398110661268556,
+     "pooled_tps": 152.16587912317064,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.281241149018521
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 155.49708816297704,
+     "tau": 5.0346129641283826,
+     "pooled_tps": 143.75810892009676,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.232255418425749
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 219.31884815375662,
+     "tau": 7.488014008815893,
+     "pooled_tps": 216.61314747440213,
+     "cap_hits": 52,
+     "x_l1_dev_native": 1.6001166676624305
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 278.964001208231,
+     "tau": 9.145206489675516,
+     "pooled_tps": 273.6190422620596,
+     "cap_hits": 52,
+     "x_l1_dev_native": 2.0352785534335625
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 303.31421628122257,
+     "tau": 10.195593192468964,
+     "pooled_tps": 295.9422006430452,
+     "cap_hits": 52,
+     "x_l1_dev_native": 2.2129339867328612
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 298.7538330097102,
+     "tau": 10.178020354563362,
+     "pooled_tps": 291.17418674608894,
+     "cap_hits": 52,
+     "x_l1_dev_native": 2.179662130049754
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 140.10209896472958,
+     "tau": 4.567141009055628,
+     "pooled_tps": 130.9886066172733,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.8855882193001269
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 143.68302238002124,
+     "tau": 4.748991121872478,
+     "pooled_tps": 134.04389690151282,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.9082233090970087
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 142.7683561664577,
+     "tau": 4.678505168301086,
+     "pooled_tps": 131.9673940921554,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.9024416853432656
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 138.97295366117794,
+     "tau": 4.31483744805671,
+     "pooled_tps": 126.21296819125709,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.8784508688528995
+    }
+   }
+  },
+  "maps_r768": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 164.27431586651227,
+     "tau": 5.625879043600563,
+     "pooled_tps": 155.6274958425488,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.3018116173502061
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 174.19349661515818,
+     "tau": 5.780346820809249,
+     "pooled_tps": 164.41246173214333,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.3804173608291606
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 170.95957414115023,
+     "tau": 5.665722379603399,
+     "pooled_tps": 160.31418866463596,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.3547897523739565
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 161.1115712214562,
+     "tau": 5.1249199231262015,
+     "pooled_tps": 148.17971297514435,
+     "cap_hits": 0,
+     "x_l1_dev_native": 1.276748066180151
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 234.8666130311034,
+     "tau": 8.110464355788096,
+     "pooled_tps": 230.8227649506561,
+     "cap_hits": 52,
+     "x_l1_dev_native": 1.713550774829079
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 301.24518161603453,
+     "tau": 9.893808839955321,
+     "pooled_tps": 294.1470798055254,
+     "cap_hits": 52,
+     "x_l1_dev_native": 2.197838627252322
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 315.11528625030763,
+     "tau": 10.479043434172723,
+     "pooled_tps": 307.75429936648277,
+     "cap_hits": 52,
+     "x_l1_dev_native": 2.299032782676497
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 303.7214217031585,
+     "tau": 10.24613732132529,
+     "pooled_tps": 295.9271630802758,
+     "cap_hits": 52,
+     "x_l1_dev_native": 2.2159048950167923
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 156.40440387515426,
+     "tau": 5.252008330853912,
+     "pooled_tps": 146.56079365701908,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.9886354204683636
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 167.33365821850867,
+     "tau": 5.281867145421903,
+     "pooled_tps": 156.1933578071157,
+     "cap_hits": 1,
+     "x_l1_dev_native": 1.0577194596350148
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 153.61527855762355,
+     "tau": 5.010502412716435,
+     "pooled_tps": 143.72293155962197,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.9710053025642861
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 138.22591888302097,
+     "tau": 4.415207603801901,
+     "pooled_tps": 126.34706865582507,
+     "cap_hits": 1,
+     "x_l1_dev_native": 0.8737288468144585
+    }
+   }
+  }
+ },
+ "l1_dev_native": {
+  "math": {
+   "tps": 126.18900743940749,
+   "tau": 4.3057050592034445
+  },
+  "kicad": {
+   "tps": 137.06428573996038,
+   "tau": 4.855481597494127
+  },
+  "nanocoder": {
+   "tps": 158.2023065702603,
+   "tau": 5.421375921375922
+  }
+ },
+ "grid_edge_hits": {
+  "maps_r384": [],
+  "maps_r768": []
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "stage": "capture",
+ "part": "B",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 1,
+ "gpu_jobs": 1,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 1.17,
+ "time_limit_envelope_gpu_hours": 3.0,
+ "estimated_wall_hours_laned": 1.17,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "capture_kicad"
+    ]
+   ],
+   "wall_minutes": 70.0
+  }
+ ],
+ "commands": {
+  "capture_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_capture.py",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 70,
+   "after": []
+  }
+ }
+}

@@ -1,0 +1,275 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "cell": "math->math/native",
+   "study": "L4",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "1d32c9185c543a7a6602d475a64e99c379bfacce1e3aa362bfe1fe2a2c2c8adb",
+    "cap": 2048,
+    "output_tokens": 146,
+    "finish": "stop",
+    "tps": 146.5224137980289
+   },
+   "passed": true
+  },
+  {
+   "cell": "math->math/mapped",
+   "study": "L4",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "1d32c9185c543a7a6602d475a64e99c379bfacce1e3aa362bfe1fe2a2c2c8adb",
+    "cap": 2048,
+    "output_tokens": 146,
+    "finish": "stop",
+    "tps": 189.83834947013375
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "kicad->kicad/native",
+   "study": "L4",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "eb0fb36609a79f445f430e77d49a43f34b39808f2233c7d306e253d381bc5b27",
+    "cap": 2048,
+    "output_tokens": 2048,
+    "finish": "length",
+    "tps": 145.58167555223793
+   },
+   "passed": true
+  },
+  {
+   "cell": "kicad->kicad/mapped",
+   "study": "L4",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "eb0fb36609a79f445f430e77d49a43f34b39808f2233c7d306e253d381bc5b27",
+    "cap": 2048,
+    "output_tokens": 2048,
+    "finish": "length",
+    "tps": 154.99103344326505
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "nanocoder->nanocoder/native",
+   "study": "L4",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "nanocoder/test/496",
+    "cap": 2048,
+    "output_tokens": 381,
+    "finish": "stop",
+    "tps": 182.89290653344855
+   },
+   "passed": true
+  },
+  {
+   "cell": "nanocoder->nanocoder/mapped",
+   "study": "L4",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "nanocoder/test/496",
+    "cap": 2048,
+    "output_tokens": 381,
+    "finish": "stop",
+    "tps": 171.1727714550152
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "math->kicad/native",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "eb0fb36609a79f445f430e77d49a43f34b39808f2233c7d306e253d381bc5b27",
+    "cap": 2048,
+    "output_tokens": 2048,
+    "finish": "length",
+    "tps": 235.34619448189366
+   },
+   "passed": true
+  },
+  {
+   "cell": "math->kicad/mapped",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "eb0fb36609a79f445f430e77d49a43f34b39808f2233c7d306e253d381bc5b27",
+    "cap": 2048,
+    "output_tokens": 2048,
+    "finish": "length",
+    "tps": 224.35338120856326
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "math->nanocoder/native",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "nanocoder/test/496",
+    "cap": 2048,
+    "output_tokens": 573,
+    "finish": "stop",
+    "tps": 192.404805268659
+   },
+   "passed": true
+  },
+  {
+   "cell": "math->nanocoder/mapped",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "nanocoder/test/496",
+    "cap": 2048,
+    "output_tokens": 573,
+    "finish": "stop",
+    "tps": 179.87005048049429
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "kicad->math/native",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "1d32c9185c543a7a6602d475a64e99c379bfacce1e3aa362bfe1fe2a2c2c8adb",
+    "cap": 2048,
+    "output_tokens": 216,
+    "finish": "stop",
+    "tps": 178.67041325084804
+   },
+   "passed": true
+  },
+  {
+   "cell": "kicad->math/mapped",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "1d32c9185c543a7a6602d475a64e99c379bfacce1e3aa362bfe1fe2a2c2c8adb",
+    "cap": 2048,
+    "output_tokens": 216,
+    "finish": "stop",
+    "tps": 182.8276232969907
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "kicad->nanocoder/native",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "nanocoder/test/496",
+    "cap": 2048,
+    "output_tokens": 359,
+    "finish": "stop",
+    "tps": 304.9569146070814
+   },
+   "passed": true
+  },
+  {
+   "cell": "kicad->nanocoder/mapped",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "nanocoder/test/496",
+    "cap": 2048,
+    "output_tokens": 359,
+    "finish": "stop",
+    "tps": 295.78629541843304
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "nanocoder->math/native",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "1d32c9185c543a7a6602d475a64e99c379bfacce1e3aa362bfe1fe2a2c2c8adb",
+    "cap": 2048,
+    "output_tokens": 206,
+    "finish": "stop",
+    "tps": 172.91779463705225
+   },
+   "passed": true
+  },
+  {
+   "cell": "nanocoder->math/mapped",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "1d32c9185c543a7a6602d475a64e99c379bfacce1e3aa362bfe1fe2a2c2c8adb",
+    "cap": 2048,
+    "output_tokens": 206,
+    "finish": "stop",
+    "tps": 170.3271841668214
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  },
+  {
+   "cell": "nanocoder->kicad/native",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "eb0fb36609a79f445f430e77d49a43f34b39808f2233c7d306e253d381bc5b27",
+    "cap": 2048,
+    "output_tokens": 2048,
+    "finish": "length",
+    "tps": 363.2977436268825
+   },
+   "passed": true
+  },
+  {
+   "cell": "nanocoder->kicad/mapped",
+   "study": "L5",
+   "problems": [],
+   "inputs_equal_to_workload_paper_inputs": 8,
+   "longest_prompt": {
+    "id": "eb0fb36609a79f445f430e77d49a43f34b39808f2233c7d306e253d381bc5b27",
+    "cap": 2048,
+    "output_tokens": 2048,
+    "finish": "length",
+    "tps": 376.45982065454336
+   },
+   "info_output_prefix_equal_vs_native": 8,
+   "passed": true
+  }
+ ],
+ "l5_limits": {
+  "math->kicad": 60,
+  "math->nanocoder": 20,
+  "kicad->math": 20,
+  "kicad->nanocoder": 20,
+  "nanocoder->math": 20,
+  "nanocoder->kicad": 60
+ },
+ "timestamp": "2026-11-07T05:07:29.852776+00:00"
+}

@@ -1,0 +1,60 @@
+{
+ "passed": true,
+ "results": {
+  "bundle": {
+   "members": 1950,
+   "pinned_present": 35,
+   "missing_with_builder_as_is": [],
+   "import_check": "IMPORT_CHECK_OK"
+  },
+  "prepare": {
+   "math": {
+    "key": "05fbc07552dd0ec32365aa38d490a4d84e95462295eeff1ef9664968467656ef",
+    "rows": 5478,
+    "date": "26 Jul 2024"
+   },
+   "codealpaca": {
+    "key": "d2a3d3940b4504c04184cc4b60cfb8b2e885aa3308feb45276c8c9834292fbab",
+    "rows": 5477,
+    "date": "22 Sep 2026"
+   },
+   "chat": {
+    "key": "1227efd9d5852e59f9b6f917666020af181e5ccb68bd630be67698ef21adc36f",
+    "rows": 5477,
+    "date": "22 Sep 2026"
+   }
+  },
+  "alignment_codealpaca": {
+   "eligible": 5474,
+   "records": 5477,
+   "replaced": 3,
+   "reserves_used": 3,
+   "exact_recomputations": 4,
+   "cached_capture_binding": {
+    "kept": 5461,
+    "excluded": 16
+   }
+  },
+  "manifest": {
+   "items": 16384,
+   "composition": {
+    "chat": 5461,
+    "math": 5462,
+    "codealpaca": 5461
+   },
+   "rank_ordered": true,
+   "run_id": "T4_subsetmixed_20261107_fivew"
+  },
+  "eval": {
+   "verify_contracts": "identical except checkpoint/timing pass; negative test flagged cap",
+   "preflight_audit": "12 cells pass, 28 releases staged (24 canonical pass keys + 4 matched)",
+   "aggregate_matched_chat": 0.6635,
+   "aggregate_canonical_chat_mapped_tps": 59.783,
+   "aggregate_complete": false
+  },
+  "jobs": {
+   "sbatch": 103,
+   "submit_scripts": 9
+  }
+ }
+}

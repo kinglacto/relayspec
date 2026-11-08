@@ -1,0 +1,224 @@
+{
+ "code": {
+  "build_prompts.py": "47876ccb342ca7e09f03cd78dc71d0a33aaf9d438375ca3e7f6a1f78eaecaf07",
+  "prompt_sources.py": "9d3e4f6ead5b24ed780f8561b196d5ce62620ca7a782c4ac11a6cdeda396d003",
+  "prepare_prompt_pools.py": "e4a484a42e3a4e9a6a2853980f8d9cb48f8984faeb8609644a139148962490f3"
+ },
+ "tokenizer": {
+  "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+  "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+  "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+ },
+ "targets": {
+  "nacha": {
+   "domain": "nacha",
+   "extraction": {
+    "rows": 9254,
+    "no_prompt": 0,
+    "too_long": 61,
+    "duplicate": 3000
+   },
+   "pool_unique": 5984,
+   "heldout_unique": 209,
+   "eval_from": "heldout",
+   "store_scope": {
+    "scope": "4b_nacha",
+    "eligible_unique": 5984,
+    "fit_examples": 4096,
+    "original_unique": 0,
+    "new_available": 5984,
+    "excluded_heldout": 0,
+    "provenance": {
+     "dataset": "paawandesai/nacha-ach-writer",
+     "revision": "d2c8dcab206d5151c70c346564b27c795f814963",
+     "subset": null,
+     "licence": "mit",
+     "files": {
+      "data/eval.jsonl": "49737a7d977f7cfc1f1e0a7cf28784567c4e0efad4b7b7642b26cc17e81d1430",
+      "data/handwritten.jsonl": "c0c39f8e0e34eaa0c0273064771d4e41ab0973196d5e1f38ee4e94345b867d47",
+      "data/holdout.jsonl": "82e80fa460187491e854231cb90b6f4625f07311cf11406d2b70cafa3bb2f48c",
+      "data/holdout_ood.jsonl": "8ed04cfb114052112bc353179d9eb5bb52266dd25ad23ee14dd232ebe3dd4c42",
+      "data/names_only.jsonl": "b055df6be22772b087f045a6ae51b94951bdda36d32f182acdb67b13680fa16a",
+      "data/size_only.jsonl": "14870dcc7fad9e8e83d0a1ebf7353a79b2e86533214c22284418d3add49232d0",
+      "data/train.jsonl": "3398570ae48a48ac75dc3073141cfbfe3dd87efe1cd002409474debbec30af83",
+      "data/train_v7.jsonl": "e057fd6ea04f4465f2e877f4d2a2d86cbe5c4bdb392f8ae58fa98f90c398e115",
+      "data/wide_eval.jsonl": "2161572213f18672c935379c271ebaa632a52fd8436e667774c61f7e3f513674"
+     },
+     "filter": "E9 generic prompt rule (prompt_sources.py); question_key de-duplication; rendered prompt <= 3072 tokens (base Qwen3-4B template, enable_thinking=False); 128 evaluation prompts excluded",
+     "eval_selection": "Random(20261107).sample(sorted(heldout, key=question_key), 128)"
+    },
+    "subsets": [
+     {
+      "schema": "source_prompts_only",
+      "scope": "4b_nacha",
+      "subset_seed": 43,
+      "examples": 4096,
+      "pool_unique": 5984,
+      "original_overlap": 0,
+      "new_vs_original": 4096,
+      "previous_subset_overlap": null,
+      "eval_text_overlap": 0,
+      "init_shuffle_anchor_seed": 42,
+      "response_cap": 4096,
+      "training_ready": false,
+      "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+      "contract": "8afa6f66f65a0302c25d4b12b502895be883787deba18247468a3d39044b9dd9"
+     },
+     {
+      "schema": "source_prompts_only",
+      "scope": "4b_nacha",
+      "subset_seed": 44,
+      "examples": 4096,
+      "pool_unique": 5984,
+      "original_overlap": 0,
+      "new_vs_original": 4096,
+      "previous_subset_overlap": 2784,
+      "eval_text_overlap": 0,
+      "init_shuffle_anchor_seed": 42,
+      "response_cap": 4096,
+      "training_ready": false,
+      "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+      "contract": "a4cb99d22e0c5e8b52b3931f31da84e38ac6e86945af366251b5fd8e928dbac8"
+     }
+    ],
+    "gpu_jobs_launched": false,
+    "status": "prompt_cohorts_prepared_not_gpu_released"
+   },
+   "files": {
+    "data/prompt_data/4b_nacha_subset43.json": "eb844c22a6d12a7ffddf954120784a2d4bd68a4daec39db7364e5b0e7fc828f8",
+    "data/prompt_data/4b_nacha_subset44.json": "69b2e39392182fe1f126c381117959a373d1134ef910a114cceea685586755ca",
+    "data/cache_inventory/4b_nacha_subset43.json": "3c0e25276fad7b4ce4fbc2883b7d5859f390db28495bcfeb67209c6e69d12097",
+    "data/cache_inventory/4b_nacha_subset44.json": "1d6fd79dc24a7aed2cbd472ab610c5e865005b5207b140cb93fb7f4ee201848d",
+    "data/reuse/4b_nacha_empty_reuse.json": "a472bb87a3c0cfb875dfcc722fecfdb3ef6f6771ec10994b7a57cb4b76a1f205",
+    "data/eval/4b_nacha_eval.json": "54a1cafeb988fa6abcc9ecfe9532c1a6743a30a2118e41f9fcec6de39463a64c",
+    "data/eval/4b_nacha_warmup.json": "4bc4b5b91b5f11e4d8298af7d9a79338dd66bb87c0dbb72eab30006947e8b6bb"
+   },
+   "checks": {
+    "eval_rows": 128,
+    "unique_eval_keys": 128,
+    "fit_union": 5408,
+    "question_key_overlap": 0,
+    "token_overlap": 0,
+    "alnum_text_overlap": 0,
+    "subset_overlap_43_44": 2784,
+    "eval_prompt_tokens": {
+     "min": 905,
+     "max": 3071,
+     "mean": 1804.5
+    }
+   },
+   "subset_contracts": {
+    "43": "8afa6f66f65a0302c25d4b12b502895be883787deba18247468a3d39044b9dd9",
+    "44": "a4cb99d22e0c5e8b52b3931f31da84e38ac6e86945af366251b5fd8e928dbac8"
+   },
+   "pool_file": {
+    "path": "sources/prompt_build/4b_nacha_pool.json",
+    "sha256": "d5419f403cc26f9cd4105707ef9b0a25af80f256d60449de320b5b7dbfaa24c7"
+   }
+  },
+  "medical": {
+   "domain": "medical",
+   "extraction": {
+    "rows": 112165,
+    "no_prompt": 0,
+    "too_long": 0,
+    "duplicate": 171
+   },
+   "pool_unique": 111866,
+   "heldout_unique": 0,
+   "eval_from": "pool",
+   "store_scope": {
+    "scope": "4b_medical",
+    "eligible_unique": 111866,
+    "fit_examples": 4096,
+    "original_unique": 0,
+    "new_available": 111866,
+    "excluded_heldout": 0,
+    "provenance": {
+     "dataset": "Malikeh1375/medical-question-answering-datasets",
+     "revision": "29833779cb5921f474d9f469aa85c115277bf489",
+     "subset": "chatdoctor_healthcaremagic",
+     "licence": "mit",
+     "files": {
+      "chatdoctor_healthcaremagic/train-00000-of-00001-64869eb716edea01.parquet": "43ecdb9877ea39aba8915f6826dbdd84d6aac3e81783e5b20a256de6824234e9"
+     },
+     "filter": "E9 generic prompt rule (prompt_sources.py); question_key de-duplication; rendered prompt <= 3072 tokens (base Qwen3-4B template, enable_thinking=False); 128 evaluation prompts excluded",
+     "eval_selection": "Random(20261107).sample(sorted(pool, key=question_key), 128)"
+    },
+    "subsets": [
+     {
+      "schema": "source_prompts_only",
+      "scope": "4b_medical",
+      "subset_seed": 43,
+      "examples": 4096,
+      "pool_unique": 111866,
+      "original_overlap": 0,
+      "new_vs_original": 4096,
+      "previous_subset_overlap": null,
+      "eval_text_overlap": 0,
+      "init_shuffle_anchor_seed": 42,
+      "response_cap": 4096,
+      "training_ready": false,
+      "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+      "contract": "5a8539d941b0f36c035aaaf961d0f8f4edc895130de0ccb07aed0589167da1ef"
+     },
+     {
+      "schema": "source_prompts_only",
+      "scope": "4b_medical",
+      "subset_seed": 44,
+      "examples": 4096,
+      "pool_unique": 111866,
+      "original_overlap": 0,
+      "new_vs_original": 4096,
+      "previous_subset_overlap": 148,
+      "eval_text_overlap": 0,
+      "init_shuffle_anchor_seed": 42,
+      "response_cap": 4096,
+      "training_ready": false,
+      "selection": "Python random sample without replacement; sorted question hash; cross source strata use sorted group IDs and original train quotas",
+      "contract": "c13409d521409f1b288137c4eaafc3e9d3f4212b447ffee053502162c943bb84"
+     }
+    ],
+    "gpu_jobs_launched": false,
+    "status": "prompt_cohorts_prepared_not_gpu_released"
+   },
+   "files": {
+    "data/prompt_data/4b_medical_subset43.json": "32e4a39b386bb59908de4ee182ac7005a9be7d8168848b28b1a63b25a08d1d78",
+    "data/prompt_data/4b_medical_subset44.json": "c4b27e6be8818f85159c41b93e45addf33a176ecf4598232a03c4043e1f56e40",
+    "data/cache_inventory/4b_medical_subset43.json": "8c23f686af98d0b54edced4bf4d09e11b073e227af911a7f00fc52f89d53a845",
+    "data/cache_inventory/4b_medical_subset44.json": "5bb7cabe5575fb406a85855ace13f1bea32e51f16029bee35f8739c5737b7cb3",
+    "data/reuse/4b_medical_empty_reuse.json": "49e9134cb75154169fccc7ec35f181e71ccb4f2c55db6952a4894ac0f54d9584",
+    "data/eval/4b_medical_eval.json": "91900e4017a230532dd5a2b4832ba0018c049b5305c4ca9f198aa25c29a459a0",
+    "data/eval/4b_medical_warmup.json": "b816fe417ec693e3a4e2cd8b5c539ecfca7fea716de66ae432bd506877f6e830"
+   },
+   "checks": {
+    "eval_rows": 128,
+    "unique_eval_keys": 128,
+    "fit_union": 8044,
+    "question_key_overlap": 0,
+    "token_overlap": 0,
+    "alnum_text_overlap": 0,
+    "subset_overlap_43_44": 148,
+    "eval_prompt_tokens": {
+     "min": 32,
+     "max": 478,
+     "mean": 135.7
+    },
+    "adapter_template": {
+     "sha256": "96fd16d36fb085260f9eb1e717b2c4e6e8b9e75a5e6504f66c8d6b128d82784d",
+     "prompts": 8172,
+     "identical_token_ids": 8172
+    }
+   },
+   "subset_contracts": {
+    "43": "5a8539d941b0f36c035aaaf961d0f8f4edc895130de0ccb07aed0589167da1ef",
+    "44": "c13409d521409f1b288137c4eaafc3e9d3f4212b447ffee053502162c943bb84"
+   },
+   "pool_file": {
+    "path": "sources/prompt_build/4b_medical_pool.json",
+    "sha256": "6dad96b97588c9bb8f088cf8ff972c5daca9e16b9f49bdff796a6fae78aa8f8a"
+   }
+  }
+ }
+}

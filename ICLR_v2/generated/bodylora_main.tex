@@ -1,0 +1,7 @@
+\begin{table}[!htbp]\centering\caption{Drafter-transformer LoRA (rank 128) instead of maps, the dashed lines in the middle panel of Figure~\ref{fig:scaling-main}. Values are throughput ratios to the unadapted drafter for 4,096 rollouts and the given number of anchors per rollout (AUF).}\label{tab:body-lora}
+\footnotesize\begin{tabular}{@{}lrrrrr@{}}\toprule
+Anchors per rollout & 8 & 24 & 32 & 64 & 128\\\midrule
+GSM8K & 1.379 & 1.402 & 1.364 & 1.401 & 1.406\\
+KiCad & 1.593 & 1.738 & 1.755 & 1.865 & 1.915\\
+NanoCoder & 1.091 & 1.113 & 1.098 & 1.123 & 1.104\\
+\bottomrule\end{tabular}\end{table}

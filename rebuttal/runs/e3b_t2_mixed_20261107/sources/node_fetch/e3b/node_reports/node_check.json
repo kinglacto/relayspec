@@ -1,0 +1,98 @@
+{
+ "passed": true,
+ "problems": [],
+ "versions": {
+  "torch": "2.13.0+cu129",
+  "transformers": "5.16.1",
+  "vllm": "0.28.0+cu129",
+  "peft": "0.20.0",
+  "safetensors": "0.8.0"
+ },
+ "rendering": {
+  "train/math": {
+   "rows": 5478,
+   "mismatches": 0
+  },
+  "train/codealpaca": {
+   "rows": 5477,
+   "mismatches": 0
+  },
+  "train/chat": {
+   "rows": 5477,
+   "mismatches": 0
+  },
+  "specbench/specbench_t1_shard0.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "specbench/specbench_t1_shard1.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "specbench/specbench_t1_shard2.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "specbench/specbench_t1_shard3.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "fresh_math/math_fresh.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "fresh_gsm/gsm_fresh.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "fresh_chat/chat_fresh.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "fresh_code/code_fresh.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "fresh_codealpaca/codealpaca_fresh.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "original_math/math_confirmation.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "original_gsm/gsm_confirmation.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "original_code/code_confirmation.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "original_chat/chat_confirmation.json": {
+   "rows": 128,
+   "mismatches": 0
+  },
+  "warmup": {
+   "rows": 16,
+   "mismatches": 0
+  }
+ },
+ "free_gib": 12371.2,
+ "weights_bytes": {
+  "dflash_qwen3_4b/target/model-00001-of-00003.safetensors": 3957900840,
+  "dflash_qwen3_4b/target/model-00002-of-00003.safetensors": 3987450520,
+  "dflash_qwen3_4b/target/model-00003-of-00003.safetensors": 99630640,
+  "dflash_qwen3_4b/draft/model.safetensors": 1074860568,
+  "dflash_qwen3_8b/target/model-00001-of-00005.safetensors": 3996250744,
+  "dflash_qwen3_8b/target/model-00002-of-00005.safetensors": 3993160032,
+  "dflash_qwen3_8b/target/model-00003-of-00005.safetensors": 3959604768,
+  "dflash_qwen3_8b/target/model-00004-of-00005.safetensors": 3187841392,
+  "dflash_qwen3_8b/target/model-00005-of-00005.safetensors": 1244659840,
+  "dflash_qwen3_8b/draft/model.safetensors": 2097259104
+ },
+ "root": "/tmp/yashas.kotre/spec_decode",
+ "node": "node09",
+ "python": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+ "slurm_job": "59978"
+}

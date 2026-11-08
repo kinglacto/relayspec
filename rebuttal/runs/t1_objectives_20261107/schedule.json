@@ -1,0 +1,133 @@
+{
+  "stages": {
+    "a1_s2_preflight": {
+      "jobs": 3,
+      "gpu_jobs": 1,
+      "expected_gpu_h": 0.17,
+      "cap_gpu_h": 0.67,
+      "flag": "s2_preflight_authorized"
+    },
+    "a2_s2_capture": {
+      "jobs": 4,
+      "gpu_jobs": 3,
+      "expected_gpu_h": 2.57,
+      "cap_gpu_h": 8.0,
+      "flag": "s2_capture_authorized"
+    },
+    "b1_fit_preflight": {
+      "jobs": 2,
+      "gpu_jobs": 1,
+      "expected_gpu_h": 0.83,
+      "cap_gpu_h": 3.0,
+      "flag": "fit_preflight_authorized"
+    },
+    "b2_fit": {
+      "jobs": 24,
+      "gpu_jobs": 12,
+      "expected_gpu_h": 11.03,
+      "cap_gpu_h": 29.33,
+      "flag": "fit_authorized"
+    },
+    "o1_mse32_lr1e4_fit_preflight": {
+      "jobs": 2,
+      "gpu_jobs": 1,
+      "expected_gpu_h": 0.13,
+      "cap_gpu_h": 0.67,
+      "flag": "optional_mse32_lr1e4_authorized"
+    },
+    "o1_mse32_lr1e4_fit": {
+      "jobs": 2,
+      "gpu_jobs": 1,
+      "expected_gpu_h": 0.13,
+      "cap_gpu_h": 1.5,
+      "flag": "optional_mse32_lr1e4_authorized"
+    },
+    "o4_t4_fit_preflight": {
+      "jobs": 2,
+      "gpu_jobs": 1,
+      "expected_gpu_h": 0.2,
+      "cap_gpu_h": 1.33,
+      "flag": "optional_t4_e6_authorized"
+    },
+    "o4_t4_fit": {
+      "jobs": 4,
+      "gpu_jobs": 2,
+      "expected_gpu_h": 1.2,
+      "cap_gpu_h": 4.0,
+      "flag": "optional_t4_e6_authorized"
+    },
+    "c1_eval_preflight": {
+      "jobs": 13,
+      "gpu_jobs": 13,
+      "expected_gpu_h": 1.95,
+      "cap_gpu_h": 9.75,
+      "flag": "evaluation_preflight_authorized"
+    },
+    "o1_mse32_lr1e4_eval_preflight": {
+      "jobs": 1,
+      "gpu_jobs": 1,
+      "expected_gpu_h": 0.15,
+      "cap_gpu_h": 0.75,
+      "flag": "optional_mse32_lr1e4_authorized"
+    },
+    "o4_t4_eval_preflight": {
+      "jobs": 3,
+      "gpu_jobs": 3,
+      "expected_gpu_h": 0.5,
+      "cap_gpu_h": 2.25,
+      "flag": "optional_t4_e6_authorized"
+    },
+    "c2_eval_dev": {
+      "jobs": 8,
+      "gpu_jobs": 8,
+      "expected_gpu_h": 0.83,
+      "cap_gpu_h": 4.0,
+      "flag": "evaluation_dev_authorized"
+    },
+    "c3_eval_full": {
+      "jobs": 52,
+      "gpu_jobs": 52,
+      "expected_gpu_h": 12.55,
+      "cap_gpu_h": 43.55,
+      "flag": "evaluation_authorized"
+    },
+    "c4_e5_confirmation": {
+      "jobs": 8,
+      "gpu_jobs": 8,
+      "expected_gpu_h": 1.77,
+      "cap_gpu_h": 6.4,
+      "flag": "evaluation_authorized"
+    },
+    "o2_e6_extra_passes": {
+      "jobs": 24,
+      "gpu_jobs": 24,
+      "expected_gpu_h": 5.3,
+      "cap_gpu_h": 19.2,
+      "flag": "optional_e6_extra_passes_authorized"
+    },
+    "o1_mse32_lr1e4_eval": {
+      "jobs": 4,
+      "gpu_jobs": 4,
+      "expected_gpu_h": 0.97,
+      "cap_gpu_h": 3.33,
+      "flag": "optional_mse32_lr1e4_authorized"
+    },
+    "o4_t4_eval": {
+      "jobs": 12,
+      "gpu_jobs": 12,
+      "expected_gpu_h": 2.65,
+      "cap_gpu_h": 9.33,
+      "flag": "optional_t4_e6_authorized"
+    }
+  },
+  "total": {
+    "core_expected_gpu_h": 31.7,
+    "core_cap_gpu_h": 104.7,
+    "optional_expected_gpu_h": 11.23,
+    "optional_cap_gpu_h": 42.37,
+    "note": "c4 counts both lambdas; only the selected one is submitted (subtract ~1 GPU-h). Expected = recorded wall times; cap = GPUs x time limit (the reservation)."
+  },
+  "node": "node08",
+  "fit_lanes": 2,
+  "eval_lanes": 4
+}

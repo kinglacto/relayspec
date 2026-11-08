@@ -1,0 +1,127 @@
+{
+ "passed": true,
+ "transformers_local": "5.3.0",
+ "tokenizer_files_equal_to_l1_templates": {
+  "base": {
+   "tokenizer.json": true,
+   "tokenizer_config.json": true,
+   "vocab.json": true,
+   "merges.txt": true
+  },
+  "nanocoder": {
+   "tokenizer.json": true,
+   "tokenizer_config.json": true,
+   "chat_template.jinja": true
+  }
+ },
+ "cells": {
+  "math->math": {
+   "target": "math",
+   "workload": "math",
+   "tokenizer": "model_staging/dflash_qwen3_4b/target",
+   "on_task": true,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 98.078125,
+   "max_prompt_tokens": 173,
+   "token_ids_digest": "fd553bb308ca3f386e9f0518d525d4c6c86e51e991eec2d3f0ebda0c3e84341d",
+   "paper_record": "0524ab1a4517ac304b83ce41335d2ba94891cf36d622dd0c1e546c4d34311477"
+  },
+  "kicad->math": {
+   "target": "kicad",
+   "workload": "math",
+   "tokenizer": "model_staging/dflash_qwen3_4b/target",
+   "on_task": false,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 98.078125,
+   "max_prompt_tokens": 173,
+   "token_ids_digest": "fd553bb308ca3f386e9f0518d525d4c6c86e51e991eec2d3f0ebda0c3e84341d",
+   "paper_record": "0524ab1a4517ac304b83ce41335d2ba94891cf36d622dd0c1e546c4d34311477"
+  },
+  "nanocoder->math": {
+   "target": "nanocoder",
+   "workload": "math",
+   "tokenizer": "experiments/dflash_nanocoder_20260909/adapter",
+   "on_task": false,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 98.078125,
+   "max_prompt_tokens": 173,
+   "token_ids_digest": "fd553bb308ca3f386e9f0518d525d4c6c86e51e991eec2d3f0ebda0c3e84341d",
+   "paper_record": "0524ab1a4517ac304b83ce41335d2ba94891cf36d622dd0c1e546c4d34311477"
+  },
+  "math->kicad": {
+   "target": "math",
+   "workload": "kicad",
+   "tokenizer": "model_staging/dflash_qwen3_4b/target",
+   "on_task": false,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 299.703125,
+   "max_prompt_tokens": 359,
+   "token_ids_digest": "ac342f3f321fd9521604865bd0de5bd7bd83929128a86f64a1085905769fb5f3",
+   "paper_record": "2a88ad72a18209a746ffe8a404fbe6e441d1b34d2872ee461b0dd54a6ebbf8f2"
+  },
+  "kicad->kicad": {
+   "target": "kicad",
+   "workload": "kicad",
+   "tokenizer": "model_staging/dflash_qwen3_4b/target",
+   "on_task": true,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 299.703125,
+   "max_prompt_tokens": 359,
+   "token_ids_digest": "ac342f3f321fd9521604865bd0de5bd7bd83929128a86f64a1085905769fb5f3",
+   "paper_record": "2a88ad72a18209a746ffe8a404fbe6e441d1b34d2872ee461b0dd54a6ebbf8f2"
+  },
+  "nanocoder->kicad": {
+   "target": "nanocoder",
+   "workload": "kicad",
+   "tokenizer": "experiments/dflash_nanocoder_20260909/adapter",
+   "on_task": false,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 299.703125,
+   "max_prompt_tokens": 359,
+   "token_ids_digest": "ac342f3f321fd9521604865bd0de5bd7bd83929128a86f64a1085905769fb5f3",
+   "paper_record": "2a88ad72a18209a746ffe8a404fbe6e441d1b34d2872ee461b0dd54a6ebbf8f2"
+  },
+  "math->nanocoder": {
+   "target": "math",
+   "workload": "nanocoder",
+   "tokenizer": "model_staging/dflash_qwen3_4b/target",
+   "on_task": false,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 56.96875,
+   "max_prompt_tokens": 134,
+   "token_ids_digest": "4df8debfa7fb645ca2d4deb5cab8591e853b7fb2f4fd590a9abd5bd1144cedd1",
+   "paper_record": "0975ae96ba49fcfd9cf64835f27bddd86b4fd9de253badccbbd5781107f9cbaf"
+  },
+  "kicad->nanocoder": {
+   "target": "kicad",
+   "workload": "nanocoder",
+   "tokenizer": "model_staging/dflash_qwen3_4b/target",
+   "on_task": false,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 56.96875,
+   "max_prompt_tokens": 134,
+   "token_ids_digest": "4df8debfa7fb645ca2d4deb5cab8591e853b7fb2f4fd590a9abd5bd1144cedd1",
+   "paper_record": "0975ae96ba49fcfd9cf64835f27bddd86b4fd9de253badccbbd5781107f9cbaf"
+  },
+  "nanocoder->nanocoder": {
+   "target": "nanocoder",
+   "workload": "nanocoder",
+   "tokenizer": "experiments/dflash_nanocoder_20260909/adapter",
+   "on_task": true,
+   "equal_to_workload_paper_inputs": 128,
+   "prompts": 128,
+   "mean_prompt_tokens": 56.96875,
+   "max_prompt_tokens": 134,
+   "token_ids_digest": "4df8debfa7fb645ca2d4deb5cab8591e853b7fb2f4fd590a9abd5bd1144cedd1",
+   "paper_record": "0975ae96ba49fcfd9cf64835f27bddd86b4fd9de253badccbbd5781107f9cbaf"
+  }
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "fit_preflight_authorized": true,
+ "eval_preflight_authorized": true,
+ "fit_authorized": true,
+ "eval_l4_authorized": true,
+ "eval_l5_authorized": true,
+ "o1_authorized": true,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 6). Flags are read by l4_fit.py, l45_eval.py and l4_export_index.py together with a Slurm allocation check. o1_authorized (equal-parameter extension maps_r128 vs body_r11) must be decided before any L4 test output exists. 2026-11-07: O1 decided yes (amendment A1); G1 fit and eval preflights authorized under the user-approved overnight plan. 2026-11-07: G2 \u2014 L1 LRs bound (bind_l1.py --stage lr), 48 L4 fit releases staged (O1 on) -> fit_authorized. 2026-11-07: L4 fits 48/48 done, exports 48/48 pass (A2), audit check 0 problems, 51 L4 eval releases staged -> eval_l4_authorized. 2026-11-07: L1 G8/G9 done; checkpoints bound (bind_l1.py --stage checkpoints), 42 L5 releases staged -> eval_l5_authorized."
+}

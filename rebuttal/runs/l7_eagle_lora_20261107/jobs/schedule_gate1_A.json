@@ -1,0 +1,122 @@
+{
+ "stage": "gate1",
+ "part": "A",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 3,
+ "gpu_jobs": 3,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.55,
+ "time_limit_envelope_gpu_hours": 1.58,
+ "estimated_wall_hours_laned": 0.28,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "repro"
+    ],
+    [
+     "capgate_math",
+     "capgate_nanocoder"
+    ]
+   ],
+   "wall_minutes": 17.0
+  }
+ ],
+ "commands": {
+  "repro": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_loadcheck.py"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "seed42",
+      "--domain",
+      "math",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "1"
+     ]
+    ],
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "seed42",
+      "--domain",
+      "nanocoder",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "1"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 45,
+   "est": 17,
+   "after": []
+  },
+  "capgate_math": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_capture.py",
+      "--domain",
+      "math",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 25,
+   "est": 8,
+   "after": []
+  },
+  "capgate_nanocoder": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_capture.py",
+      "--domain",
+      "nanocoder",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 25,
+   "est": 8,
+   "after": []
+  }
+ }
+}

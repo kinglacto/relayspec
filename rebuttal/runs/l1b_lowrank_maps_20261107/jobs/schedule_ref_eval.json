@@ -1,0 +1,198 @@
+{
+ "stage": "ref_eval",
+ "jobs": 7,
+ "gpu_jobs": 7,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 1.01,
+ "time_limit_envelope_gpu_hours": 3.83,
+ "estimated_wall_hours": 0.27,
+ "max_concurrent_gpus": 4,
+ "node": "node08",
+ "lanes": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "ref_kicad_subset43_body_r128_lr1e-4_p0"
+    ],
+    [
+     "ref_kicad_subset43_body_r64_lr1e-4_p0"
+    ],
+    [
+     "ref_kicad_subset43_maps_full_lr1e-4_p0"
+    ],
+    [
+     "ref_nanocoder_subset43_body_r128_lr1e-4_p0",
+     "ref_nanocoder_subset43_body_r64_lr1e-4_p0",
+     "ref_math_subset43_body_r128_lr1e-4_p0",
+     "ref_math_subset43_body_r64_lr1e-4_p0"
+    ]
+   ],
+   "wall_minutes": 16.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "ref_math_subset43_body_r128_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_math_subset43_body_r128_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2.5,
+   "after": []
+  },
+  "ref_kicad_subset43_body_r128_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_body_r128_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 16.0,
+   "after": []
+  },
+  "ref_nanocoder_subset43_body_r128_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_nanocoder_subset43_body_r128_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3.7,
+   "after": []
+  },
+  "ref_math_subset43_body_r64_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_math_subset43_body_r64_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2.5,
+   "after": []
+  },
+  "ref_kicad_subset43_body_r64_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_body_r64_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 16.0,
+   "after": []
+  },
+  "ref_nanocoder_subset43_body_r64_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_nanocoder_subset43_body_r64_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3.7,
+   "after": []
+  },
+  "ref_kicad_subset43_maps_full_lr1e-4_p0": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_maps_full_lr1e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 16.0,
+   "after": []
+  }
+ }
+}

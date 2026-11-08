@@ -1,0 +1,818 @@
+[
+  {
+    "harness": "canonical",
+    "cohort": "math",
+    "method": "mapped",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/math_confirmation.json",
+    "tag": "canonical_math_mapped",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 14,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "math",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "math",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "math",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "math",
+      "--method",
+      "mapped",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--checkpoint",
+      "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "math",
+    "method": "native",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/math_confirmation.json",
+    "tag": "canonical_math_native",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 13,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "math",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "math",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "math",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "math",
+      "--method",
+      "native",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "gsm",
+    "method": "mapped",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "tag": "canonical_gsm_mapped",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 8,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "gsm",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "gsm",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "gsm",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "gsm",
+      "--method",
+      "mapped",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--checkpoint",
+      "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "gsm",
+    "method": "native",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "tag": "canonical_gsm_native",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 7,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "gsm",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "gsm",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "gsm",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "gsm",
+      "--method",
+      "native",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "code",
+    "method": "mapped",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/code_confirmation.json",
+    "tag": "canonical_code_mapped",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 14,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "code",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "code",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "code",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "code",
+      "--method",
+      "mapped",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--checkpoint",
+      "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "code",
+    "method": "native",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/code_confirmation.json",
+    "tag": "canonical_code_native",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 10,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "code",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "code",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "code",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "code",
+      "--method",
+      "native",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "chat",
+    "method": "mapped",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/chat_confirmation.json",
+    "tag": "canonical_chat_mapped",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 22,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "chat",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "chat",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "chat",
+        "--method",
+        "mapped",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2",
+        "--checkpoint",
+        "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "chat",
+      "--method",
+      "mapped",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--checkpoint",
+      "rebuttal/runs/e3_t4_mixed_20261107/fits/T4_subsetmixed_20261107_fivew/export/overrides.safetensors",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "canonical",
+    "cohort": "chat",
+    "method": "native",
+    "eval_file": "experiments/dflash_phase2_20260913/data/workloads/llama/chat_confirmation.json",
+    "tag": "canonical_chat_native",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 13,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "chat",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "chat",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+        "--pair",
+        "T4",
+        "--task",
+        "chat",
+        "--method",
+        "native",
+        "--temperature",
+        "0",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval.py",
+      "--pair",
+      "T4",
+      "--task",
+      "chat",
+      "--method",
+      "native",
+      "--temperature",
+      "0",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "matched",
+    "cohort": "codealpaca",
+    "method": "mapped",
+    "eval_file": "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_confirmation.json",
+    "tag": "matched_codealpaca_mapped",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 13,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "codealpaca",
+        "--method",
+        "mapped",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "codealpaca",
+        "--method",
+        "mapped",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "codealpaca",
+        "--method",
+        "mapped",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+      "--pair",
+      "T4",
+      "--domain",
+      "codealpaca",
+      "--method",
+      "mapped",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "matched",
+    "cohort": "codealpaca",
+    "method": "native",
+    "eval_file": "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_confirmation.json",
+    "tag": "matched_codealpaca_native",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 8,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "codealpaca",
+        "--method",
+        "native",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "codealpaca",
+        "--method",
+        "native",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "codealpaca",
+        "--method",
+        "native",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+      "--pair",
+      "T4",
+      "--domain",
+      "codealpaca",
+      "--method",
+      "native",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "matched",
+    "cohort": "chat",
+    "method": "mapped",
+    "eval_file": "experiments/dflash_matched_domain_20260922/data/frozen/chat_confirmation.json",
+    "tag": "matched_chat_mapped",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 22,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "chat",
+        "--method",
+        "mapped",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "chat",
+        "--method",
+        "mapped",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "chat",
+        "--method",
+        "mapped",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+      "--pair",
+      "T4",
+      "--domain",
+      "chat",
+      "--method",
+      "mapped",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  },
+  {
+    "harness": "matched",
+    "cohort": "chat",
+    "method": "native",
+    "eval_file": "experiments/dflash_matched_domain_20260922/data/frozen/chat_confirmation.json",
+    "tag": "matched_chat_native",
+    "passes": [
+      0,
+      1,
+      2
+    ],
+    "est_min": 13,
+    "commands": {
+      "0": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "chat",
+        "--method",
+        "native",
+        "--timing-pass",
+        "0"
+      ],
+      "1": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "chat",
+        "--method",
+        "native",
+        "--timing-pass",
+        "1"
+      ],
+      "2": [
+        "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+        "--pair",
+        "T4",
+        "--domain",
+        "chat",
+        "--method",
+        "native",
+        "--timing-pass",
+        "2"
+      ]
+    },
+    "preflight": [
+      "rebuttal/runs/e3_t4_mixed_20261107/e3_eval_matched.py",
+      "--pair",
+      "T4",
+      "--domain",
+      "chat",
+      "--method",
+      "native",
+      "--timing-pass",
+      "0",
+      "--preflight"
+    ]
+  }
+]

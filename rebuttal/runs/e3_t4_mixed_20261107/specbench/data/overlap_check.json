@@ -1,0 +1,143 @@
+{
+ "note": "informational only; Spec-Bench is used in full",
+ "texts_identical_to_t1_cohort": 480,
+ "t1_text_level_overlap": {
+  "source": "experiments/specbench_t1_20260925/data/overlap_check.json",
+  "sha256": "dbd2a62386e5951cb403509bcdd4f2f64167a040f46bb6f305e4c0a70b6b53ac",
+  "per_category": {
+   "math_reasoning": {
+    "rows": 80,
+    "template_group": 32,
+    "exact_prompt": 32,
+    "prompt_tokens": 0,
+    "any": 32
+   },
+   "mt_bench": {
+    "rows": 80,
+    "template_group": 80,
+    "exact_prompt": 80,
+    "prompt_tokens": 0,
+    "any": 80
+   },
+   "qa": {
+    "rows": 80,
+    "template_group": 80,
+    "exact_prompt": 80,
+    "prompt_tokens": 0,
+    "any": 80
+   },
+   "rag": {
+    "rows": 80,
+    "template_group": 0,
+    "exact_prompt": 0,
+    "prompt_tokens": 0,
+    "any": 0
+   },
+   "summarization": {
+    "rows": 80,
+    "template_group": 80,
+    "exact_prompt": 80,
+    "prompt_tokens": 0,
+    "any": 80
+   },
+   "translation": {
+    "rows": 80,
+    "template_group": 0,
+    "exact_prompt": 0,
+    "prompt_tokens": 0,
+    "any": 0
+   }
+  },
+  "total_any": 272,
+  "training_like_files": [],
+  "files_containing_overlaps": [
+   "experiments/dflash_auf32_20260912/setup/math_eval.json",
+   "experiments/dflash_auf_serving_20260911/setup/eval.json",
+   "experiments/dflash_auf_serving_20260911/setup/previous_requests.json",
+   "experiments/dflash_lora_decisive_20260907/setup/confirmation_eval.json",
+   "experiments/dflash_lora_objective_20260907/validation/final_manual_audit.json",
+   "experiments/dflash_lora_pilot_20260906/setup/math_eval.json",
+   "experiments/dflash_lora_rank_20260907/setup/confirmation_eval.json",
+   "experiments/dflash_peak_deployment_20260912/setup/eval.json",
+   "experiments/dflash_peak_deployment_20260912/setup/original_oracle.json",
+   "experiments/dflash_peak_deployment_20260912/setup/requests_learned_trial0.json",
+   "experiments/dflash_peak_deployment_20260912/setup/requests_oracle_trial0.json",
+   "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+   "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+   "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+   "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+   "experiments/dflash_phase2_20260913/t4/upstream/experiments/handoff_transfer/data/math_eval.json",
+   "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+   "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+   "experiments/dflash_qwen8b_20260913/router/serving/requests_learned_trial0.json",
+   "experiments/dflash_qwen8b_20260913/router/serving/requests_oracle_trial0.json",
+   "experiments/dflash_qwen8b_20260913/router/setup/eval.json",
+   "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+   "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/mt_bench/model_judgment/gpt-4_single.jsonl",
+   "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/mt_bench/question.jsonl",
+   "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/qa/question.jsonl",
+   "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/sum/question.jsonl",
+   "experiments/dflash_ready_20260913/setup/qwen8b_data/math_eval.json",
+   "experiments/dflash_ready_20260913/setup/source_data/math_eval.json",
+   "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl",
+   "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/mt_bench/model_judgment/gpt-4_single.jsonl",
+   "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/mt_bench/question.jsonl",
+   "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/qa/question.jsonl",
+   "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/sum/question.jsonl",
+   "experiments/dflash_target_router_20260910/setup/eval.json",
+   "experiments/dflash_target_router_20260910/setup/requests_trial0.json",
+   "experiments/dflash_target_router_20260910/setup/requests_trial1.json",
+   "experiments/dflash_transformers_20260912/setup/math_eval.json",
+   "experiments/dflash_workload_transfer_20260908/setup/math_eval.json",
+   "paper/evidence_audit_20260914/primary/bench-dflash-14b-pairedAR-27325/eval-manifest.json",
+   "paper/evidence_audit_20260914/primary/bench-dflash-8b-pairedAR-v2-27357/eval-manifest.json",
+   "paper/evidence_audit_20260914/primary/bench-eagle3-14b-pairedAR-v3-27397/eval-manifest.json",
+   "paper/evidence_audit_20260914/primary/bench-eagle3-8b-pairedAR-v3-27396/eval-manifest.json",
+   "results_backup/20260911T220717Z/node12/files/experiments/dflash_lora_objective_20260907/validation/final_manual_audit.json",
+   "results_backup/20260912T123648Z/node12/files/experiments/dflash_lora_objective_20260907/validation/final_manual_audit.json"
+  ]
+ },
+ "e3_mixed_fit_decontamination": {
+  "source": "rebuttal/runs/e3_t4_mixed_20261107/data/decontamination_report.json",
+  "sha256": "39442d3d6c0bd5d871d8cf02a5d46b82fac0e2e016e89e1e5afcbc8fbf85e6fe",
+  "specbench_cohort_keys": [
+   "specbench/question"
+  ],
+  "levels": [
+   "id",
+   "exact",
+   "norm1",
+   "norm2",
+   "tokens_qwen",
+   "tokens_llama",
+   "specbench_containment"
+  ],
+  "pool_hits": {
+   "math": {
+    "pool": 16384,
+    "contaminated_rows": 0,
+    "by_eval_cohort": {},
+    "skipped_in_rank_order_before_cut": 0
+   },
+   "codealpaca": {
+    "pool": 16384,
+    "contaminated_rows": 0,
+    "by_eval_cohort": {},
+    "skipped_in_rank_order_before_cut": 0
+   },
+   "chat": {
+    "pool": 16384,
+    "contaminated_rows": 0,
+    "by_eval_cohort": {},
+    "skipped_in_rank_order_before_cut": 0
+   }
+  },
+  "selected_hits": {
+   "math": 0,
+   "codealpaca": 0,
+   "chat": 0
+  },
+  "passed": true
+ },
+ "reading": "272/480 questions (all mt_bench, qa, summarization; 32 math_reasoning) occur in repository benchmark/eval files (upstream EAGLE benchmark data, Sept-14 paired-AR eval manifests, GSM8K eval cohorts, serving/LoRA eval requests); none occurs in any training, fit, rollout or capture file, and E3's mixed pools have zero hits."
+}

@@ -1,0 +1,6 @@
+{
+ "evaluation_preflight_authorized": true,
+ "evaluation_authorized": true,
+ "mixed_arm_authorized": true,
+ "note": "E3 Spec-Bench stage (T4), prepared 2026-11-07 at the user's request, NOT launched. Every flag is false. evaluation_preflight_authorized gates the bounded preflights and the CPU tokenization check; evaluation_authorized gates the full runs (only after audit_preflights.py ALL PASSED, verify_contracts.py consistent, releases staged in validation/ and explicit user authorization); mixed_arm_authorized additionally gates every mapped_mixed job (only after E3's validation/export_release.json exists and make_jobs.py --bind-mixed has bound it). Flip one flag at a time, rebuild E3's code bundle, copy, then submit. 2026-11-07: P1 (tokenization check + 7 bounded preflights) authorized under the user's request to add Spec-Bench to E3; CPU tests 65/65. 2026-11-07: E3 export released (sha 9d707862) -> M1 mixed-arm preflight authorized. 2026-11-07: P1+M1 released (48 releases; native near-ties reviewed) -> full Spec-Bench campaign (all arms incl. mixed, one campaign) authorized."
+}

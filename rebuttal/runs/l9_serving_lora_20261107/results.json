@@ -1,0 +1,700 @@
+{
+ "rows": [
+  {
+   "clients": 1,
+   "mapped": {
+    "aggregate_serving_tps": 536.0762467536651,
+    "mean_request_tps": 397.79576329337266,
+    "wall_seconds": 1300.3094321399985,
+    "mean_latency_seconds": 3.3860739925490484,
+    "mean_ttft_seconds": 0.043095630510075957,
+    "mean_tpot_seconds": 0.002681088692193594,
+    "acceptance": 10.881919625438938
+   },
+   "body": {
+    "aggregate_serving_tps": 498.8731634029079,
+    "mean_request_tps": 367.38096794372257,
+    "wall_seconds": 1361.9894791799888,
+    "mean_latency_seconds": 3.546691621870044,
+    "mean_ttft_seconds": 0.05149718320096023,
+    "mean_tpot_seconds": 0.0029264171703301204,
+    "acceptance": 11.27154536258561
+   },
+   "native": {
+    "aggregate_serving_tps": 291.61440901826114,
+    "mean_request_tps": 270.2059848734735,
+    "wall_seconds": 2316.661931330338,
+    "mean_latency_seconds": 6.032792021898786,
+    "mean_ttft_seconds": 0.04564002121818097,
+    "mean_tpot_seconds": 0.0036947029633857217,
+    "acceptance": 5.783518035171794
+   },
+   "body_over_mapped": 0.9306011344915034,
+   "mapped_over_native": 1.8383050705841342,
+   "body_over_native": 1.7107287842270786,
+   "paper_mapped_over_native": 1.770277839685412,
+   "native_source": "paper"
+  },
+  {
+   "clients": 4,
+   "mapped": {
+    "aggregate_serving_tps": 1576.621474028982,
+    "mean_request_tps": 284.4875741791291,
+    "wall_seconds": 433.41030885098735,
+    "mean_latency_seconds": 4.505190972312373,
+    "mean_ttft_seconds": 0.07985421664625392,
+    "mean_tpot_seconds": 0.003800739811199086,
+    "acceptance": 10.554586299001066
+   },
+   "body": {
+    "aggregate_serving_tps": 1550.222239303565,
+    "mean_request_tps": 272.3054261263397,
+    "wall_seconds": 443.29837527600466,
+    "mean_latency_seconds": 4.598378658648092,
+    "mean_ttft_seconds": 0.0867396407547858,
+    "mean_tpot_seconds": 0.003981254532375761,
+    "acceptance": 11.266986790783047
+   },
+   "native": {
+    "aggregate_serving_tps": 891.6313069891274,
+    "mean_request_tps": 193.006692040756,
+    "wall_seconds": 769.9191298229853,
+    "mean_latency_seconds": 7.981208419446375,
+    "mean_ttft_seconds": 0.081083566367397,
+    "mean_tpot_seconds": 0.0051860598454569725,
+    "acceptance": 5.803409052496366
+   },
+   "body_over_mapped": 0.9832558193832315,
+   "mapped_over_native": 1.768243736699801,
+   "body_over_native": 1.7386359441980297,
+   "paper_mapped_over_native": 1.7681534093954674,
+   "native_source": "L9"
+  },
+  {
+   "clients": 8,
+   "mapped": {
+    "aggregate_serving_tps": 2745.0915949582704,
+    "mean_request_tps": 250.9375188985366,
+    "wall_seconds": 252.09067750998656,
+    "mean_latency_seconds": 5.0950633790757065,
+    "mean_ttft_seconds": 0.09271399325803031,
+    "mean_tpot_seconds": 0.004268233720760097,
+    "acceptance": 10.821971769340191
+   },
+   "body": {
+    "aggregate_serving_tps": 2680.4863336974104,
+    "mean_request_tps": 243.04163823753288,
+    "wall_seconds": 255.79126868900494,
+    "mean_latency_seconds": 5.160846653766536,
+    "mean_ttft_seconds": 0.10015939322511258,
+    "mean_tpot_seconds": 0.00444098141146452,
+    "acceptance": 11.322658919463198
+   },
+   "native": {
+    "aggregate_serving_tps": 1525.664172677147,
+    "mean_request_tps": 170.5146648383067,
+    "wall_seconds": 450.115439753019,
+    "mean_latency_seconds": 9.11454319260838,
+    "mean_ttft_seconds": 0.09408420949694118,
+    "mean_tpot_seconds": 0.005868806695531425,
+    "acceptance": 5.835136833879763
+   },
+   "body_over_mapped": 0.976465171005763,
+   "mapped_over_native": 1.7992764358760178,
+   "body_over_native": 1.7569307726443155,
+   "paper_mapped_over_native": 1.7524415964962594,
+   "native_source": "L9"
+  },
+  {
+   "clients": 16,
+   "mapped": {
+    "aggregate_serving_tps": 3880.8693314610787,
+    "mean_request_tps": 182.7863257730187,
+    "wall_seconds": 178.95268834999297,
+    "mean_latency_seconds": 7.072389973190259,
+    "mean_ttft_seconds": 0.12784292477855766,
+    "mean_tpot_seconds": 0.0058607126872683175,
+    "acceptance": 10.86887348841575
+   },
+   "body": {
+    "aggregate_serving_tps": 3835.5770766835135,
+    "mean_request_tps": 179.77281204877985,
+    "wall_seconds": 182.25758106898866,
+    "mean_latency_seconds": 7.146193063981855,
+    "mean_ttft_seconds": 0.13558550601032948,
+    "mean_tpot_seconds": 0.006026380751142049,
+    "acceptance": 11.395994263550731
+   },
+   "native": {
+    "aggregate_serving_tps": 2117.3705956292033,
+    "mean_request_tps": 124.87626314456136,
+    "wall_seconds": 320.5952710410056,
+    "mean_latency_seconds": 12.52879506898959,
+    "mean_ttft_seconds": 0.12777742791179966,
+    "mean_tpot_seconds": 0.008031039764689633,
+    "acceptance": 5.790342522404223
+   },
+   "body_over_mapped": 0.9883293533203001,
+   "mapped_over_native": 1.8328720250825197,
+   "body_over_native": 1.8114812232686757,
+   "paper_mapped_over_native": 1.7605020277947803,
+   "native_source": "L9"
+  },
+  {
+   "clients": 32,
+   "mapped": {
+    "aggregate_serving_tps": 4551.889557923073,
+    "mean_request_tps": 112.80481214555167,
+    "wall_seconds": 150.78990631600027,
+    "mean_latency_seconds": 11.320703240218563,
+    "mean_ttft_seconds": 0.20785063065598783,
+    "mean_tpot_seconds": 0.009658275571597864,
+    "acceptance": 10.841677323607888
+   },
+   "body": {
+    "aggregate_serving_tps": 4582.163547011506,
+    "mean_request_tps": 112.03807211266691,
+    "wall_seconds": 149.53722034799284,
+    "mean_latency_seconds": 11.253403216767083,
+    "mean_ttft_seconds": 0.2198393630164901,
+    "mean_tpot_seconds": 0.009780098718601195,
+    "acceptance": 11.298181997989154
+   },
+   "native": {
+    "aggregate_serving_tps": 2427.7117864818406,
+    "mean_request_tps": 75.05205306356561,
+    "wall_seconds": 282.2612650379888,
+    "mean_latency_seconds": 21.02361724760438,
+    "mean_ttft_seconds": 0.21218021961203704,
+    "mean_tpot_seconds": 0.013524996729321528,
+    "acceptance": 5.8183230209049475
+   },
+   "body_over_mapped": 1.0066508619559404,
+   "mapped_over_native": 1.8749711490751215,
+   "body_over_native": 1.8874413233589913,
+   "paper_mapped_over_native": 1.77229941813492,
+   "native_source": "L9"
+  }
+ ],
+ "comparisons": {
+  "body_over_mapped": {
+   "c32": 1.0066508619559404,
+   "geomean": 0.9767276558190338,
+   "verdict_c32": "parity",
+   "verdicts": {
+    "1": "denominator faster",
+    "4": "parity",
+    "8": "parity",
+    "16": "parity",
+    "32": "parity"
+   }
+  },
+  "mapped_over_native": {
+   "c32": 1.8749711490751215,
+   "geomean": 1.8223713016083765,
+   "verdict_c32": "numerator faster",
+   "verdicts": {
+    "1": "numerator faster",
+    "4": "numerator faster",
+    "8": "numerator faster",
+    "16": "numerator faster",
+    "32": "numerator faster"
+   }
+  },
+  "body_over_native": {
+   "c32": 1.8874413233589913,
+   "geomean": 1.7799604494518309,
+   "verdict_c32": "numerator faster",
+   "verdicts": {
+    "1": "numerator faster",
+    "4": "numerator faster",
+    "8": "numerator faster",
+    "16": "numerator faster",
+    "32": "numerator faster"
+   }
+  }
+ },
+ "native_drift_median": 0.005419377408286408,
+ "o2_triggered": false,
+ "memory_per_target": {
+  "math": {
+   "maps_merged_bf16_bytes": 65536000,
+   "maps_unmerged_fp32_bytes": 131072000,
+   "maps_unmerged_bf16_bytes": 65536000,
+   "body_r128_factor_bytes": 73400320,
+   "body_r128_runtime_resident_bytes": 76021760,
+   "body_r128_measured_alloc_delta_bytes": 74448896,
+   "maps_merged_measured_alloc_delta_bytes": 65536000
+  },
+  "kicad": {
+   "maps_merged_bf16_bytes": 65536000,
+   "maps_unmerged_fp32_bytes": 131072000,
+   "maps_unmerged_bf16_bytes": 65536000,
+   "body_r128_factor_bytes": 73400320,
+   "body_r128_runtime_resident_bytes": 76021760,
+   "body_r128_measured_alloc_delta_bytes": 74448896,
+   "maps_merged_measured_alloc_delta_bytes": 65536000
+  },
+  "nanocoder": {
+   "maps_merged_bf16_bytes": 65536000,
+   "maps_unmerged_fp32_bytes": 131072000,
+   "maps_unmerged_bf16_bytes": 65536000,
+   "body_r128_factor_bytes": 73400320,
+   "body_r128_runtime_resident_bytes": 76021760,
+   "body_r128_measured_alloc_delta_bytes": 74448896,
+   "maps_merged_measured_alloc_delta_bytes": 65536000
+  },
+  "note": "body runtime resident = factors (A shared, 2B materialised per projection object) + a second 2B copy for the 10 context k/v projections (l9_body_runtime.Projection builds new B tensors)"
+ },
+ "swap": {
+  "maps_merged": {
+   "math": {
+    "bytes": 65536000,
+    "tensors": 1,
+    "first_read_ms": 0.20825801766477525,
+    "warm_read": {
+     "median_ms": 0.06162401405163109,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 2.6004809915320948,
+     "min_ms": 2.599544997792691,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.19313599914312363,
+     "min_ms": 0.18038399517536163,
+     "reps": 50
+    }
+   },
+   "kicad": {
+    "bytes": 65536000,
+    "tensors": 1,
+    "first_read_ms": 0.23730998509563506,
+    "warm_read": {
+     "median_ms": 0.06064699846319854,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 2.6004800020018592,
+     "min_ms": 2.5996309996116906,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.19166400283575058,
+     "min_ms": 0.1820800006389618,
+     "reps": 50
+    }
+   },
+   "nanocoder": {
+    "bytes": 65536000,
+    "tensors": 1,
+    "first_read_ms": 0.2203639887738973,
+    "warm_read": {
+     "median_ms": 0.0601419887971133,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 2.6004914980148897,
+     "min_ms": 2.599878003820777,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.19174399971961975,
+     "min_ms": 0.18185600638389587,
+     "reps": 50
+    }
+   }
+  },
+  "maps_unmerged_fp32": {
+   "math": {
+    "bytes": 131072000,
+    "tensors": 5,
+    "first_read_ms": 0.3225439868401736,
+    "warm_read": {
+     "median_ms": 0.14338901382870972,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 5.197773483814672,
+     "min_ms": 5.196360987611115,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.4062559902667999,
+     "min_ms": 0.4026559889316559,
+     "reps": 50
+    }
+   },
+   "kicad": {
+    "bytes": 131072000,
+    "tensors": 5,
+    "first_read_ms": 0.3246869891881943,
+    "warm_read": {
+     "median_ms": 0.13901697820983827,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 5.197829508688301,
+     "min_ms": 5.196709011215717,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.4068000018596649,
+     "min_ms": 0.4032000005245209,
+     "reps": 50
+    }
+   },
+   "nanocoder": {
+    "bytes": 131072000,
+    "tensors": 5,
+    "first_read_ms": 0.32906499109230936,
+    "warm_read": {
+     "median_ms": 0.14388698036782444,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 5.197594495257363,
+     "min_ms": 5.196701007662341,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.40694400668144226,
+     "min_ms": 0.4021120071411133,
+     "reps": 50
+    }
+   }
+  },
+  "body_r128": {
+   "math": {
+    "bytes": 73400320,
+    "tensors": 70,
+    "first_read_ms": 1.630368991754949,
+    "warm_read": {
+     "median_ms": 1.3846200017724186,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 3.0137710127746686,
+     "min_ms": 3.0128629878163338,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.41817599534988403,
+     "min_ms": 0.4166400134563446,
+     "reps": 50
+    }
+   },
+   "kicad": {
+    "bytes": 73400320,
+    "tensors": 70,
+    "first_read_ms": 1.6452129930257797,
+    "warm_read": {
+     "median_ms": 1.407859002938494,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 3.0138625006657094,
+     "min_ms": 3.0119100119918585,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.4147680103778839,
+     "min_ms": 0.4128960072994232,
+     "reps": 50
+    }
+   },
+   "nanocoder": {
+    "bytes": 73400320,
+    "tensors": 70,
+    "first_read_ms": 1.5497520216740668,
+    "warm_read": {
+     "median_ms": 1.4223929902072996,
+     "reps": 5
+    },
+    "h2d_pinned": {
+     "median_ms": 3.0137214926071465,
+     "min_ms": 3.013006004039198,
+     "reps": 20
+    },
+    "install_d2d": {
+     "median_ms": 0.41409599781036377,
+     "min_ms": 0.4116159975528717,
+     "reps": 50
+    }
+   }
+  }
+ },
+ "merge": {
+  "maps_fold_math": {
+   "median_ms": 4.3543924984987825,
+   "min_ms": 4.211179999401793,
+   "reps": 20,
+   "relative_error_vs_export": 0.0
+  },
+  "maps_fold_kicad": {
+   "median_ms": 4.269358978490345,
+   "min_ms": 4.231816972605884,
+   "reps": 20,
+   "relative_error_vs_export": 0.0
+  },
+  "maps_fold_nanocoder": {
+   "median_ms": 4.3401205039117485,
+   "min_ms": 4.234967986121774,
+   "reps": 20,
+   "relative_error_vs_export": 0.0
+  },
+  "body_r128_merge_math": {
+   "median_ms": 27.331042496371083,
+   "min_ms": 27.304460993036628,
+   "reps": 20
+  },
+  "body_r128_unmerge_math": {
+   "median_ms": 27.332656012731604,
+   "min_ms": 27.258161979261786,
+   "reps": 20
+  },
+  "body_r128_merge_kicad": {
+   "median_ms": 27.961038504145108,
+   "min_ms": 27.915863989619538,
+   "reps": 20
+  },
+  "body_r128_unmerge_kicad": {
+   "median_ms": 27.93670049868524,
+   "min_ms": 27.844157972140238,
+   "reps": 20
+  },
+  "body_r128_merge_nanocoder": {
+   "median_ms": 27.48825348680839,
+   "min_ms": 27.456620999146253,
+   "reps": 20
+  },
+  "body_r128_unmerge_nanocoder": {
+   "median_ms": 27.491236993228085,
+   "min_ms": 27.446559979580343,
+   "reps": 20
+  }
+ },
+ "per_step": {
+  "R1": {
+   "context_tokens": 8,
+   "query_tokens": 16,
+   "native_fc": {
+    "median_ms": 0.06598400324583054,
+    "min_ms": 0.06508799642324448,
+    "reps": 200
+   },
+   "mapped_grouped_bank": {
+    "median_ms": 0.2620159983634949,
+    "min_ms": 0.2542400062084198,
+    "reps": 200
+   },
+   "unmerged_per_request_maps_reference_impl": {
+    "median_ms": 0.54203200340271,
+    "min_ms": 0.5368319749832153,
+    "reps": 200
+   },
+   "body_r128_query_projections": {
+    "median_ms": 2.8693279027938843,
+    "min_ms": 2.838304042816162,
+    "reps": 200
+   },
+   "body_r128_context_kv": {
+    "median_ms": 0.16817600280046463,
+    "min_ms": 0.16569599509239197,
+    "reps": 200
+   },
+   "body_r128_metadata_updates": {
+    "median_ms": 1.317127505899407,
+    "min_ms": 1.3078539923299104,
+    "reps": 50
+   }
+  },
+  "R4": {
+   "context_tokens": 32,
+   "query_tokens": 64,
+   "native_fc": {
+    "median_ms": 0.04839999973773956,
+    "min_ms": 0.04745600000023842,
+    "reps": 200
+   },
+   "mapped_grouped_bank": {
+    "median_ms": 0.5074560046195984,
+    "min_ms": 0.5029119849205017,
+    "reps": 200
+   },
+   "unmerged_per_request_maps_reference_impl": {
+    "median_ms": 0.7241920232772827,
+    "min_ms": 0.7137920260429382,
+    "reps": 200
+   },
+   "body_r128_query_projections": {
+    "median_ms": 2.8823039531707764,
+    "min_ms": 2.862816095352173,
+    "reps": 200
+   },
+   "body_r128_context_kv": {
+    "median_ms": 0.1931840032339096,
+    "min_ms": 0.19126400351524353,
+    "reps": 200
+   },
+   "body_r128_metadata_updates": {
+    "median_ms": 1.3551404990721494,
+    "min_ms": 1.3420050090644509,
+    "reps": 50
+   }
+  },
+  "R8": {
+   "context_tokens": 64,
+   "query_tokens": 128,
+   "native_fc": {
+    "median_ms": 0.05385600030422211,
+    "min_ms": 0.0488319993019104,
+    "reps": 200
+   },
+   "mapped_grouped_bank": {
+    "median_ms": 0.5090080201625824,
+    "min_ms": 0.5036479830741882,
+    "reps": 200
+   },
+   "unmerged_per_request_maps_reference_impl": {
+    "median_ms": 0.7439039945602417,
+    "min_ms": 0.7297279834747314,
+    "reps": 200
+   },
+   "body_r128_query_projections": {
+    "median_ms": 2.868943929672241,
+    "min_ms": 2.8435521125793457,
+    "reps": 200
+   },
+   "body_r128_context_kv": {
+    "median_ms": 0.2239520028233528,
+    "min_ms": 0.2221119999885559,
+    "reps": 200
+   },
+   "body_r128_metadata_updates": {
+    "median_ms": 1.3776440027868375,
+    "min_ms": 1.367090007988736,
+    "reps": 50
+   }
+  },
+  "R16": {
+   "context_tokens": 128,
+   "query_tokens": 256,
+   "native_fc": {
+    "median_ms": 0.06070400029420853,
+    "min_ms": 0.05936000123620033,
+    "reps": 200
+   },
+   "mapped_grouped_bank": {
+    "median_ms": 0.51528000831604,
+    "min_ms": 0.5021759867668152,
+    "reps": 200
+   },
+   "unmerged_per_request_maps_reference_impl": {
+    "median_ms": 0.7621920108795166,
+    "min_ms": 0.7522559762001038,
+    "reps": 200
+   },
+   "body_r128_query_projections": {
+    "median_ms": 2.8748159408569336,
+    "min_ms": 2.8552000522613525,
+    "reps": 200
+   },
+   "body_r128_context_kv": {
+    "median_ms": 0.1711679995059967,
+    "min_ms": 0.1658879965543747,
+    "reps": 200
+   },
+   "body_r128_metadata_updates": {
+    "median_ms": 1.4166714972816408,
+    "min_ms": 1.4038070221431553,
+    "reps": 50
+   }
+  },
+  "R32": {
+   "context_tokens": 256,
+   "query_tokens": 512,
+   "native_fc": {
+    "median_ms": 0.11452800035476685,
+    "min_ms": 0.10652799904346466,
+    "reps": 200
+   },
+   "mapped_grouped_bank": {
+    "median_ms": 0.5851840078830719,
+    "min_ms": 0.5633280277252197,
+    "reps": 200
+   },
+   "unmerged_per_request_maps_reference_impl": {
+    "median_ms": 0.797104001045227,
+    "min_ms": 0.7873280048370361,
+    "reps": 200
+   },
+   "body_r128_query_projections": {
+    "median_ms": 2.8909919261932373,
+    "min_ms": 2.86678409576416,
+    "reps": 200
+   },
+   "body_r128_context_kv": {
+    "median_ms": 0.16681599617004395,
+    "min_ms": 0.16463999450206757,
+    "reps": 200
+   },
+   "body_r128_metadata_updates": {
+    "median_ms": 1.4939019893063232,
+    "min_ms": 1.4711969997733831,
+    "reps": 50
+   }
+  }
+ },
+ "bind_files": {
+  "triple_bank.pt": "b719f66a58c28d850d0cc2f658497d9b73c193b49a2c378225f38623a51218ed",
+  "body_bank_r128.pt": "5647e1c7e4ab47cce11fae60aea7c0111edc94042a1e062ab3d3f4077acb3380"
+ },
+ "l1_binding": {
+  "source": "rebuttal/runs/l1_lora_sweep_20261107/selection.json",
+  "selection_sha256": "de216138bdfb94b2b7129e180375de0931063a080536bb36ed84913ee031abde",
+  "arms": {
+   "mapped": {
+    "math": {
+     "kind": "maps_full",
+     "lr": "1e-4",
+     "run": "4b_math_subset44_maps_full_lr1e-4",
+     "l1_release_contract": "79340416524a9f98dbd0c79e327138e734be312fe1ddbbf06babd28ec518ead4"
+    },
+    "kicad": {
+     "kind": "maps_full",
+     "lr": "3e-4",
+     "run": "4b_kicad_subset44_maps_full_lr3e-4",
+     "l1_release_contract": "521d73387051d587fab9307a092b770d18dc225b5d8d84ad836595093ef9e242"
+    },
+    "nanocoder": {
+     "kind": "maps_full",
+     "lr": "1e-4",
+     "run": "4b_nanocoder_subset44_maps_full_lr1e-4",
+     "l1_release_contract": "f204b7020841d192cb2b84d98fa303bb05361c4f10a66f3e334b6ecd62702c49"
+    }
+   },
+   "body": {
+    "math": {
+     "kind": "body_r128",
+     "lr": "1e-3",
+     "run": "4b_math_subset44_body_r128_lr1e-3",
+     "l1_release_contract": "db3e939928a8f8cb339468ab8ba71a6f4b7384e4e68d6f4f6b4bb395296d5712"
+    },
+    "kicad": {
+     "kind": "body_r128",
+     "lr": "1e-3",
+     "run": "4b_kicad_subset44_body_r128_lr1e-3",
+     "l1_release_contract": "236cb2d00d9873216b6a3a86bf29ba752e4d029edee8abe04cd092ef6c3ad2e5"
+    },
+    "nanocoder": {
+     "kind": "body_r128",
+     "lr": "1e-3",
+     "run": "4b_nanocoder_subset44_body_r128_lr1e-3",
+     "l1_release_contract": "2f8874317645f9af6f596cc65836c6e92dcf2dad51ca3d456aeb767e5032435b"
+    }
+   }
+  }
+ }
+}

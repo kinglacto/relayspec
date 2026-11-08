@@ -8,30 +8,39 @@ P=Path(__file__).resolve().parent
 D=json.loads((P/'audit/table_data.json').read_text())
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False,'pdf.fonttype':42})
 colors={'math':'#7fb0da','kicad':'#f2a36b','nanocoder':'#84c49a'};names={'math':'GSM8K','kicad':'KiCad','nanocoder':'NanoCoder'}
-fig,ax=plt.subplots(figsize=(4.3,3.1),layout='constrained')
+plt.rcParams['font.size']=8.5  # Figure 3 panels
+fig,ax=plt.subplots(figsize=(2.6,1.70),layout='constrained')
 for d in names:
  small=[r for r in D['smalllora']['rows'] if r[0]==d]
  rows=[r for r in D['scalinglora']['rows'] if r[0]==d and r[1]=='maps' and int(r[3])==32]
  points=sorted([(int(r[1].replace(',','')),100+float(r[5].strip('%'))) for r in small]+[(int(r[2]),100*float(r[5])) for r in rows])
- ax.plot(*zip(*points),'-o',ms=3.5,lw=1.4,color=colors[d],label=names[d])
-ax.set_xscale('log',base=2);ax.set_xticks([16,128,1024,16384],['16','128','1,024','16,384']);ax.set_xlabel('Training examples');ax.set_ylabel('Throughput / unadapted (%)');ax.legend(frameon=False,fontsize=8);ax.grid(alpha=.15)
+ ax.plot(*zip(*points),'-o',ms=2.6,lw=1.1,color=colors[d],label=names[d])
+ax.set_xscale('log',base=2);ax.set_xticks([16,128,1024,16384],['16','128','1,024','16,384']);ax.set_xlabel('Training examples');ax.set_ylabel('Throughput /\nunadapted (%)',fontsize=7.4,linespacing=1.0);ax.grid(alpha=.15)
 fig.savefig(P/'figures/scaling_examples_corrected.pdf');plt.close(fig)
-fig,ax=plt.subplots(figsize=(4.3,3.1),layout='constrained')
+fig,ax=plt.subplots(figsize=(2.6,1.70),layout='constrained')
 for d in names:
  for obj,style in [('maps','-'),('body','--')]:
   rows=sorted([r for r in D['scalinglora']['rows'] if r[0]==d and r[1]==obj and int(r[2])==4096],key=lambda r:int(r[3]))
-  ax.plot([int(r[3]) for r in rows],[100*float(r[5]) for r in rows],style+'o',ms=3.5,lw=1.4,color=colors[d],label=names[d]+(' maps' if obj=='maps' else ' body'))
-ax.set_xlabel('Anchors per rollout (4,096 rollouts)');ax.set_ylabel('Throughput / unadapted (%)');ax.legend(frameon=False,fontsize=6.5,ncol=2);ax.grid(alpha=.15)
+  ax.plot([int(r[3]) for r in rows],[100*float(r[5]) for r in rows],style+'o',ms=2.6,lw=1.1,color=colors[d],label=names[d]+(' maps' if obj=='maps' else ' drafter LoRA'))
+ax.set_xlabel('Anchors per rollout (4,096 rollouts)');ax.set_ylabel('Throughput /\nunadapted (%)',fontsize=7.4,linespacing=1.0);ax.grid(alpha=.15)
 fig.savefig(P/'figures/scaling_anchors_corrected.pdf');plt.close(fig)
-fig,ax=plt.subplots(figsize=(4.3,3.1),layout='constrained')
+fig,ax=plt.subplots(figsize=(2.6,1.70),layout='constrained')
 native={'math':219.7874,'gsm':177.9411,'code':151.6250,'chat':89.5033}
-for task,col in zip(native,['#7fb0da','#f2a36b','#84c49a','#b7a2d8']):
+XCOL={'math':'#b7a2d8','gsm':colors['math'],'code':'#e8879c','chat':'#b9a36b'}  # GSM8K shares the left panels' blue
+for task,col in XCOL.items():
  a=sorted([(int(r[1].replace(',','')),100*float(r[4])/native[task]) for r in D['smallcross']['rows'] if r[0]==task])
  b=sorted([(int(r[0]),100*float(r[5])) for r in D['scalingcross']['rows'] if r[2]==task and r[1]==25 and int(r[0])>=4096])
- ax.plot(*zip(*(a+b)),'-',lw=1.4,color=col,label={'math':'MATH','gsm':'GSM8K','code':'Code','chat':'Chat'}[task])
- ax.scatter(*zip(*(a+b)),s=15,marker='o',color=col)
-ax.set_xscale('log',base=2);ax.set_xticks([16,128,1024,16384],['16','128','1,024','16,384']);ax.set_xlabel('Training trajectories');ax.set_ylabel('Throughput / native (%)');ax.legend(frameon=False,ncol=2,fontsize=8);ax.grid(alpha=.15)
-fig.savefig(P/'figures/scaling_transfer_continuous.pdf')
+ ax.plot(*zip(*(a+b)),'-',lw=1.1,color=col,label={'math':'MATH','gsm':'GSM8K','code':'Code','chat':'Chat'}[task])
+ ax.scatter(*zip(*(a+b)),s=8,marker='o',color=col)
+ax.set_xscale('log',base=2);ax.set_xticks([16,128,1024,16384],['16','128','1,024','16,384']);ax.set_xlabel('Training examples');ax.set_ylabel('Throughput / native (%)',fontsize=7.4);ax.grid(alpha=.15)
+fig.savefig(P/'figures/scaling_transfer_continuous.pdf');plt.close(fig)
+# One legend strip for all three Figure 3 panels, printed at full text width.
+from matplotlib.lines import Line2D
+H=[Line2D([],[],color=c,lw=1.1,marker='o',ms=2.6,label=l) for l,c in [('GSM8K',colors['math']),('KiCad',colors['kicad']),('NanoCoder',colors['nanocoder']),('MATH',XCOL['math']),('Code',XCOL['code']),('Chat',XCOL['chat'])]]
+H+=[Line2D([],[],color='#555555',lw=1.1,ls='-',label='maps'),Line2D([],[],color='#555555',lw=1.1,ls='--',label='drafter LoRA')]
+fig=plt.figure(figsize=(5.5,0.2));fig.legend(handles=H,loc='center',ncol=len(H),frameon=False,fontsize=7,handlelength=1.8,columnspacing=1.1,handletextpad=.4,borderaxespad=0)
+fig.savefig(P/'figures/scaling_legend.pdf')
+plt.rcParams['font.size']=10
 # Figure 1: three-fitting-subset means from build_expansion.py (audit/expansion_data.json).
 X=json.loads((P/'audit/expansion_data.json').read_text())['table1']
 # Figure 2 pastel palette: pale fills with a thin darker outline of the same hue.
@@ -61,12 +70,16 @@ def opening_cross(path):
     fig,ax=plt.subplots(figsize=(3.6,2.28),layout='constrained');w=.26;xs=list(range(4))
     ax.bar([x-w for x in xs],[1.0]*4,w,**PAST['ar'],label='AR')
     ax.bar(xs,[r['ref_ar'] for r in rows],w,**PAST['native'],label='Native 8B')
-    ax.bar([x+w for x in xs],[v[0] for v in fit],w,yerr=[v[1] for v in fit],capsize=2,error_kw={'lw':.8},**PAST['relay'],label='RelaySpec, same-domain fit')
+    ax.bar([x+w for x in xs],[v[0] for v in fit],w,yerr=[v[1] for v in fit],capsize=2,error_kw={'lw':.8},**PAST['relay'],label='RelaySpec, in-domain fit')
     for x,r in zip(xs,rows):
         ax.text(x+w,max(r['ref_ar'],fit[x][0])+.12,f"{fit[x][0]:.2f}$\\times$",ha='center',va='bottom',fontsize=7)
     ax.set_xticks(xs,['MATH','GSM8K','Code','Chat']);ax.set_ylim(0,7.4);ax.set_ylabel('Speedup over AR ($\\times$)')
-    ax.set_title('(b) 4B drafter $\\to$ 8B target',fontsize=9.5);ax.legend(frameon=False,fontsize=6.3,ncol=3,loc='upper center',bbox_to_anchor=(.5,1.02),handlelength=1.2,columnspacing=.8)
+    ax.set_title('(b) Qwen3-8B $\\leftarrow$ Qwen3-4B',fontsize=9.5);ax.legend(frameon=False,fontsize=6.3,ncol=3,loc='upper center',bbox_to_anchor=(.5,1.02),handlelength=1.2,columnspacing=.8)
     fig.savefig(P/path);plt.close(fig)
+    fits=['NuminaMath','NuminaMath','CodeAlpaca','Chat']; works=['MATH','GSM8K','LiveCodeBench','Chat']
+    tr=[f"{w} & {fd} & {r['ar']:.2f} & {r['ref_ar']:.2f}$\\times$ & {v[0]:.2f}$\\times${{\\scriptsize$\\pm${v[1]:.2f}}}"+r'\\' for w,fd,r,v in zip(works,fits,rows,fit)]
+    (P/'generated/fig2b_table.tex').write_text(r'\begin{table}[!htbp]\centering\caption{Speedups over AR behind Figure~\ref{fig:headline}(b), Qwen3-8B $\leftarrow$ Qwen3-4B with in-domain fitting data. The Code bars are LiveCodeBench with the CodeAlpaca fits. RelaySpec averages three fits ($\pm$ std. dev).}\label{tab:fig2b}'+'\n'
+      +r'\footnotesize\begin{tabular}{@{}llrrr@{}}\toprule'+'\n'+r'Workload & Fitting data & AR (tokens/s) & Native drafter & RelaySpec\\\midrule'+'\n'+'\n'.join(tr)+'\n'+r'\bottomrule\end{tabular}\end{table}'+'\n')
 opening_cross('figures/opening_cross.pdf')
 
 # Figure 4: dense-map shared serving (vLLM, one L40S; same records as Table tab:serving-dense).

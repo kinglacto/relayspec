@@ -1,9 +1,9 @@
-RelaySpec adapts an existing drafter to a new target by training only linear maps on the target features the drafter receives; the target and drafter weights stay frozen. We call the model that the drafter was originally trained for, the \emph{original target}, and the model we want to accelerate the \emph{new target}. Results use one of two references. When the new target is the original target with a LoRA adapter, the reference is the \emph{unadapted drafter}: the original drafter used as is. When the new target is a different model, the reference is that model's \emph{native drafter}, that was originally trained for it.
+RelaySpec adapts an existing drafter to a new target by training only linear maps on the target features the drafter receives, and the target and drafter weights stay frozen. We call the model that the drafter was originally trained for the \emph{original target}, and the model we want to accelerate the \emph{new target}. Results use one of two references. When the new target is the original target with a LoRA adapter, the reference is the \emph{unadapted drafter}, the original drafter used as is. When the new target is a different model, the reference is that model's \emph{native drafter}, which was originally trained for it.
 
 \subsection{DFlash and the feature maps}\label{sec:method-inputs}
 DFlash begins each block with the last token already committed by the target, called the \emph{anchor}~\citep{chen2026dflash}. The drafter receives this known token followed by 15 masked positions, DFlash's default, and predicts the next 15 tokens in one pass. The anchor itself is not a proposal. The target checks the proposals in parallel.
 
-DFlash also reads hidden states from five fixed target layers. Its original fusion projection combines those states, applies RMSNorm, and supplies the context as keys and values to every drafter layer~\citep{chen2026dflash,zhang2019rmsnorm}. The anchor and masked positions provide queries; only target states before the anchor are visible. Let $K$ be the number of target layers the drafter reads ($K=5$ for DFlash); we call the output of each such layer a feature stream. At token position $t$, $h^{(o)}_{i,t}\in\mathbb R^{d_r}$ and $h_{i,t}\in\mathbb R^{d_t}$ are the hidden-state vectors of stream $i$ in the original and new targets, whose hidden widths are $d_r$ and $d_t$. The frozen fusion block $F_i\in\mathbb R^{d_d\times d_r}$ projects to drafter width $d_d$. A bias-free map $W_i\in\mathbb R^{d_r\times d_t}$ gives
+DFlash also reads hidden states from five fixed target layers. Its original fusion projection combines those states, applies RMSNorm, and supplies the context as keys and values to every drafter layer~\citep{chen2026dflash}. The anchor and masked positions provide queries, and only target states before the anchor are visible. Let $K$ be the number of target layers the drafter reads ($K=5$ for DFlash), and we call the output of each such layer a feature stream. At token position $t$, $h^{(o)}_{i,t}\in\mathbb R^{d_r}$ and $h_{i,t}\in\mathbb R^{d_t}$ are the hidden-state vectors of stream $i$ in the original and new targets, whose hidden widths are $d_r$ and $d_t$. The frozen fusion block $F_i\in\mathbb R^{d_d\times d_r}$, the columns of the fusion projection that read stream $i$, projects to drafter width $d_d$. A bias-free map $W_i\in\mathbb R^{d_r\times d_t}$ gives
 \begin{equation}
 \begin{gathered}
  c^{(o)}_t=N\!\left(\sum_{i=1}^{K}F_i h^{(o)}_{i,t}\right),\\[1pt]
@@ -11,9 +11,9 @@ DFlash also reads hidden states from five fixed target layers. Its original fusi
 \end{gathered}
 \label{eq:context}
 \end{equation}
-where $N$ is the frozen RMSNorm, $c^{(o)}_t$ is the original context vector, and $\widehat c_t$ is the context vector with our linear maps applied. The same $W_i$ is applied at every token position. Only the $W_i$ are trained; everything else stays frozen.
+where $N$ is the frozen RMSNorm, $c^{(o)}_t$ is the original context vector, and $\widehat c_t$ is the context vector with our linear maps applied. The same $W_i$ is applied at every token position. Only the $W_i$ are trained, and everything else stays frozen.
 
-Before inference, we multiply each map into its fusion block and concatenate the products:
+Before inference, we multiply each map into its fusion block and concatenate the products to obtain
 \begin{equation}
 \begin{gathered}
  G=[F_1W_1\;\cdots\;F_KW_K]\in\mathbb R^{d_d\times Kd_t},\\[1pt]
@@ -21,12 +21,12 @@ Before inference, we multiply each map into its fusion block and concatenate the
 \end{gathered}
 \label{eq:merge}
 \end{equation}
-Thus one projection computes the mapped context, exactly as in the original drafter (Figure~\ref{fig:relayspec-overview}; Section~\ref{sec:ablations} compares alternatives); when the new target's width differs, the folded projection simply reads the new width, at the cost of a slightly wider projection.
+Thus one projection computes the mapped context, exactly as in the original drafter (Figure~\ref{fig:relayspec-overview}, with alternatives compared in Section~\ref{sec:ablations}). When the new target's width differs, the merged projection simply reads the new width, at the cost of a slightly wider projection.
 \subsection{Training the maps}\label{sec:training}
 \textbf{LoRA-fine-tuned targets.}
-A target LoRA leaves feature width unchanged. Each square map starts at $W_i=I$, preserving the unadapted drafter's initial computation with that target. Mapping the LoRA target's features back onto the base model's would steer the drafter toward the base model's continuations, so we use token supervision instead. We save responses generated by the LoRA target and sample anchors within them. The following saved tokens provide up to 15 proposal labels; the anchor receives no loss. Verification stops at the first wrong proposal and later positions can never be accepted, so we supervise the correct prefix and the first wrong proposal, following accept-until-fail (AUF)~\citep{yang2026specauf}.
+A target LoRA leaves feature width unchanged. Each square map starts at $W_i=I$, preserving the unadapted drafter's initial computation with that target. Mapping the LoRA target's features back onto the base model's would steer the drafter toward the base model's continuations, so we use token supervision instead. We save responses generated by the LoRA target and sample anchors within them (Appendix~\ref{app:audit-scaling}). The following saved tokens provide up to 15 proposal labels, and the anchor receives no loss. Verification stops at the first wrong proposal and later positions can never be accepted, so we supervise the correct prefix and the first wrong proposal, following the accept-until-fail (AUF) loss~\citep{yang2026specauf}.
 
-For block $b$ and proposal position $j$, let $q_{bj}$ be the drafter's token distribution and $y_{bj}$ the saved target token at that position, which serves as its label. An anchor near the end of a response has fewer than 15 following tokens, so $m_{bj}\in\{0,1\}$ marks whether the label exists. The variable $u_{bj}$ is 1 if the prediction is correct or the label is missing, and $s_{bj}$ keeps a position only if every earlier prediction in the block was correct:
+For block $b$ and proposal position $j$, let $q_{bj}$ be the drafter's token distribution and $y_{bj}$ the saved target token at that position, which serves as its label. An anchor near the end of a response has fewer than 15 following tokens, so $m_{bj}\in\{0,1\}$ marks whether the label exists. The variable $u_{bj}$ is 1 if the prediction is correct or the label is missing, and $s_{bj}$ keeps a position only if every earlier prediction in the block was correct.
 \begin{equation}
 \begin{aligned}
  u_{bj}&=\mathbf1[\arg\max_v q_{bj}(v)=y_{bj}\ \text{or}\ m_{bj}=0],\quad
@@ -37,19 +37,19 @@ For block $b$ and proposal position $j$, let $q_{bj}$ be the drafter's token dis
 Gradients pass through the frozen drafter to the maps.
 
 \textbf{Cross-model transfer.}
-When the new target is a different model, its hidden states can differ in width and content. We initialize the maps with independent Xavier-uniform values~\citep{glorot2010initialization}. We generate responses with the new target, then run both targets on the saved text to collect paired features. Because both models read the same new-target text, the original target's features describe it in the form the drafter was trained to use. The original target supplies these references during fitting but is absent during adapted inference. For targets with a different tokenizer, paired features are aligned at shared text prefixes (Appendix~\ref{app:audit-recipes}), and proposals pass through a standard text-level bridge at each block boundary.
+When the new target is a different model, its hidden states can differ in width and content. We initialize the maps with independent Xavier-uniform values~\citep{glorot2010initialization}. We generate responses with the new target, then run both targets on the saved text to collect paired features. Because both models read the same new-target text, the original target's features describe it in the form the drafter was trained to use. The original target supplies these references during fitting but is absent during adapted inference. For targets with a different tokenizer, paired features are aligned at shared text prefixes (Appendix~\ref{app:audit-recipes}), and proposals pass through a standard text-level bridge~\citep{hf2024uag,timor2025heterogeneous} at each block boundary.
 
-Let $B$ be the number of examples in a batch and $S_b$ a fixed random 25\% of the valid prompt and response positions in example $b$. Hidden-state norms vary widely across positions, so we compare vectors relative to the reference scale with the normalized squared error $D$. The loss matches both individual features and the fused normalized context:
+Let $B$ be the number of examples in a batch and $S_b$ a randomly chosen 25\% of the prompt and response token positions in example $b$. Hidden-state norms vary widely across positions, so we compare features with the normalized squared error $D$. The loss matches both individual features and the fused normalized context.
 \begin{equation}
  D(u,v)=\frac{\|u-v\|_2^2}{\|v\|_2^2+10^{-6}},
 \label{eq:norm-error}
 \end{equation}
 \begin{equation}
  \mathcal L_{\rm MSE}=\frac1B\sum_{b=1}^{B}\frac1{|S_b|}\sum_{t\in S_b}
- \left[\frac1K\sum_{i=1}^{K}D(W_i h_{bti},h^{(o)}_{bti})+D(\widehat c_{bt},c^{(o)}_{bt})\right].
+ \left[\frac1K\sum_{i=1}^{K}D(W_i h_{i,bt},h^{(o)}_{i,bt})+D(\widehat c_{bt},c^{(o)}_{bt})\right].
 \label{eq:mse}
 \end{equation}
-The two terms have equal weight. Padding is excluded. Both targets and the drafter are frozen. Unlike AUF, reconstruction requires no backward pass through the drafter transformer. We optimize the full objective iteratively; Section~\ref{sec:domain} shows that a closed-form solution of its feature term alone performs nearly as well, and Section~\ref{sec:ablations} compares token supervision and reconstruction on both LoRA-fine-tuned targets and cross-model transfer.
+The two terms have equal weight, padding is excluded, and both targets and the drafter stay frozen. Unlike AUF, reconstruction requires no backward pass through the drafter transformer. We optimize the full objective iteratively. Section~\ref{sec:domain} shows that a closed-form solution of its feature term alone performs nearly as well and compares token supervision and reconstruction on both LoRA-fine-tuned targets and cross-model transfer. Appendix~\ref{app:identity-init} compares Xavier initialization with a rectangular-identity initialization.
 
 \subsection{Extension to EAGLE-3}\label{sec:method-eagle}
-EAGLE-3 reads three target feature streams and drafts autoregressively~\citep{li2025eagle3}. We use 3 maps before its existing feature projection, retain its drafter, and merge the maps as in Equation~\ref{eq:merge}. For LoRA targets, the same AUF loss (Equation~\ref{eq:auf}) covers up to eight token positions. Cross-transfer uses the reconstruction loss of Equation~\ref{eq:mse}.
+EAGLE-3 reads three target feature streams and drafts autoregressively~\citep{li2025eagle3}. We use three maps before its existing feature projection, retain its drafter, and merge the maps as in Equation~\ref{eq:merge}. For LoRA targets, the same AUF loss (Equation~\ref{eq:auf}) covers up to eight token positions. Cross-model transfer uses the reconstruction loss of Equation~\ref{eq:mse}.

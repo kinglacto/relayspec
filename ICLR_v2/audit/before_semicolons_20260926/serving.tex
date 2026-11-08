@@ -1,0 +1,4 @@
+\section{Concurrent serving}\label{app:serving}
+
+\subsection{Serving configuration}\label{app:audit-serving}
+Figure~\ref{fig:serving} uses one vLLM 0.28.0 engine~\citep{kwon2023vllm} on one L40S with BF16, CUDA graphs and 15 DFlash proposals per block. It serves the Qwen3-4B target with its GSM8K, KiCad and NanoCoder LoRAs and a single frozen drafter, and each request selects its target LoRA and the matching five-map bank. Each point has 384 requests (128 per target) with response caps of 2,048 tokens (8,192 for KiCad); aggregate throughput divides all returned tokens by wall time, including the final drain.

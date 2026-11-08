@@ -1,0 +1,38 @@
+{
+  "domain": "kicad",
+  "gate": true,
+  "examples": 16,
+  "epochs": 1,
+  "lr": 0.0001,
+  "trainable_parameters": 19660800,
+  "training_seconds": 9.265429739840329,
+  "world_size": 1,
+  "history": [
+    {
+      "mean_example_loss": 1.8215274661779404,
+      "peak_gpu_bytes": 21074736128,
+      "step": 1,
+      "total": 2,
+      "seconds": 5.2655967101454735,
+      "gradient_norm": 1.0,
+      "supervised": 745,
+      "oov": 16,
+      "lr": 3.90625e-06
+    },
+    {
+      "mean_example_loss": 1.7774209529161453,
+      "peak_gpu_bytes": 21327574528,
+      "step": 2,
+      "total": 2,
+      "seconds": 8.88523418083787,
+      "gradient_norm": 1.0,
+      "supervised": 1430,
+      "oov": 32,
+      "lr": 7.8125e-06
+    }
+  ],
+  "loss": "custom EAGLE autoregressive AUF, first error inclusive, eight-step path, 32 anchors; OOV first-error terminates path with no trainable CE term",
+  "reduction": "equal-example mean; global batch8",
+  "seed": 42,
+  "initializer": "identity"
+}

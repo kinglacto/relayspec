@@ -1,14 +1,11 @@
-\begin{table}[t]
-\centering
-\caption{Spec-Bench (480 prompts, six task types) for Qwen3-8B $\leftarrow$ Qwen3-4B, single-request setting: speedup relative to autoregressive decoding; the italic row is RelaySpec relative to the native drafter. Details: Appendix~\ref{app:specbench}.}
+\caption{\raggedright Overall Spec-Bench speedup over AR for Qwen3-8B $\leftarrow$ Qwen3-4B. Details: Appendix~\ref{app:models}.}
 \label{tab:specbench}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}l*{7}{r}@{}}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lr@{}}
 \toprule
-Method & MT-Bench & Translation & Summarization & QA & Math & RAG & Overall \\
+Method & Speedup \\
 \midrule
 \rowsinput generated/specbench_rows.tex 
 \end{tabular}
 \setlength{\tabcolsep}{6pt}
-\end{table}

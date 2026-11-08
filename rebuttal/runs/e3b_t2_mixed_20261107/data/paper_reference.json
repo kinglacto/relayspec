@@ -1,0 +1,540 @@
+{
+ "source": {
+  "expansion_data": "29f93977bf527b2924f24a8248f5869f17481874ba5fe6bfb531fba3cb429dd5",
+  "p1_summary": "93aecca9d4c918b67b19da7f505c103af560eedfb3f66aced50dc1c062af5631",
+  "samedomain_rows.tex": "d7fd5489da8b1e6faee0128fb2cd7e7397d174bac3c60a942888bf19fb5927aa",
+  "crossdomain_rows.tex": "e96b5562d742924292a4bf4eaf059331479493bbb9ed96553235d9e789e25bad",
+  "t1_specbench_summary": "fc2841448c52aa5b65885727b42ff45a27077b24f36061fdc5900a27874aec52",
+  "e2b_summary": "2548932cf6ab5021d1a3afe11d9cdf80305db9af9d989ccfc87ce1e73c50892f"
+ },
+ "t2_cells": [
+  {
+   "cohort": "chat",
+   "table": "Table 3 same dataset (Chat -> Chat)",
+   "fit": "Chat (3 fits)",
+   "harness": "matched (T2/T4 evaluate_matched.py)",
+   "x_native": 0.9030456568349241,
+   "sd": 0.010400522418831158,
+   "tau": 3.189153737998335,
+   "native_tps": 104.03376594701336,
+   "native_tau": 3.3608060639674617,
+   "tau_printed": 3.19
+  },
+  {
+   "cohort": "codealpaca",
+   "table": "Table 3 same dataset (CodeAlpaca -> CodeAlpaca)",
+   "fit": "CodeAlpaca (3 fits)",
+   "harness": "matched (T2/T4 evaluate_matched.py)",
+   "x_native": 0.9054681765987059,
+   "sd": 0.010759772286335447,
+   "tau": 4.9150873304318825,
+   "native_tps": 171.2622399469223,
+   "native_tau": 5.410204357829206,
+   "tau_printed": 4.92
+  },
+  {
+   "cohort": "math",
+   "table": "Table 3 other dataset (NuminaMath -> MATH)",
+   "fit": "NuminaMath (3 fits)",
+   "harness": "canonical",
+   "x_native": 0.9649491926941844,
+   "sd": 0.03530276374392665,
+   "tau": 7.656831249900115,
+   "native_tps": 234.01565905338316,
+   "native_tau": 8.091137423753139,
+   "tau_printed": 7.66
+  },
+  {
+   "cohort": "gsm",
+   "table": "Table 3 other dataset (NuminaMath -> GSM8K)",
+   "fit": "NuminaMath (3 fits)",
+   "harness": "canonical",
+   "x_native": 0.9597961841569094,
+   "sd": 0.0312539193548006,
+   "tau": 5.980686298544763,
+   "native_tps": 183.46031725876097,
+   "native_tau": 6.341480948957584,
+   "tau_printed": 5.98
+  },
+  {
+   "cohort": "code",
+   "table": "Table 3 other dataset (CodeAlpaca -> LiveCodeBench)",
+   "fit": "CodeAlpaca (3 fits)",
+   "harness": "canonical",
+   "x_native": 0.8815614447825512,
+   "sd": 0.01116043269043243,
+   "tau": 5.499154271500266,
+   "native_tps": 179.22460624611298,
+   "tau_printed": 5.5
+  },
+  {
+   "cohort": "code",
+   "table": "Table 4 (NuminaMath -> LiveCodeBench)",
+   "fit": "NuminaMath (3 fits)",
+   "harness": "canonical",
+   "x_native": 0.7574470674462135,
+   "sd": 0.024831740264028953,
+   "tau": 4.898321688856545,
+   "native_tps": 179.22460624611298,
+   "native_tau": 6.261900452488688,
+   "tau_printed": 4.9
+  },
+  {
+   "cohort": "chat",
+   "table": "Table 4 (NuminaMath -> Chat)",
+   "fit": "NuminaMath (3 fits)",
+   "harness": "canonical",
+   "x_native": 0.8389085796129983,
+   "sd": 0.03168043280422526,
+   "tau": 2.829180532460498,
+   "native_tps": 101.1360229891868,
+   "native_tau": 3.3608060639674617,
+   "tau_printed": 2.83
+  },
+  {
+   "cohort": "codealpaca",
+   "table": "Table 4 (NuminaMath -> CodeAlpaca)",
+   "fit": "NuminaMath (3 fits)",
+   "harness": "p1_code_pairing eval_codealpaca.py (documented copy of the matched harness)",
+   "x_native": 0.7257729981408796,
+   "sd": 0.004773041289437875,
+   "tau": 3.848672606225812,
+   "native_tps": 171.2622399469223,
+   "native_tau": 5.410204357829206,
+   "tau_printed": 3.85
+  }
+ ],
+ "t1_table5_specbench": {
+  "overall": {
+   "ar": {
+    "mean_tps": 37.670903338794126,
+    "mean_tps_sd_passes": 0.0,
+    "pooled_tps": 37.70318764869668,
+    "tau": 1.0,
+    "tau_sd_passes": 0.0,
+    "mean_output_tokens": 258.3833333333333,
+    "hit_cap": 1,
+    "x_native": 0.3984829825515552,
+    "x_ar": 1.0
+   },
+   "native": {
+    "mean_tps": 94.5357894522392,
+    "mean_tps_sd_passes": 0.08605101855922942,
+    "pooled_tps": 85.2558306687124,
+    "tau": 3.234729358036224,
+    "tau_sd_passes": 0.0,
+    "mean_output_tokens": 260.7083333333333,
+    "hit_cap": 1,
+    "x_native": 1.0,
+    "x_ar": 2.5095174544138064
+   },
+   "mapped_mixed": {
+    "mean_tps": 93.98700816796743,
+    "mean_tps_sd_passes": 0.5124954340382774,
+    "pooled_tps": 84.9521461739445,
+    "tau": 3.1376793355147243,
+    "tau_sd_passes": 0.0,
+    "mean_output_tokens": 260.7083333333333,
+    "hit_cap": 1,
+    "x_native": 0.9941949891416624,
+    "x_ar": 2.4949496783417464
+   }
+  },
+  "categories": {
+   "mapped_mixed": {
+    "mt_bench": 0.9840310872865806,
+    "translation": 0.9756580341904523,
+    "summarization": 1.018074020485645,
+    "qa": 0.9850557426787503,
+    "math_reasoning": 0.9969487199507735,
+    "rag": 1.0083048243078263
+   }
+  }
+ },
+ "e2b": {
+  "codealpaca_fresh": {
+   "harness": "matched",
+   "prompts": "fresh",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 156.40199180280834,
+   "mapped_request_tps": 145.23497610767967,
+   "x_native": 0.9286005531872763,
+   "native_tau": 5.15493581230633,
+   "mapped_tau": 4.73630694143167,
+   "mapped_request_tps_sd": 1.3551715683802805,
+   "native_request_tps_sd": 11.363809150431706,
+   "x_native_pooled": 0.9301415922062394,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "0": {
+      "request_tps": 150.42530648228305,
+      "pooled_tps": 135.0466081960522,
+      "tau": 5.15493581230633,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58640",
+      "gpu": "NVIDIA L40S",
+      "key": "0c881f113b846f8c5e485e28ae49198566f4fe3af3d0741e8e91073f50e062cf"
+     },
+     "1": {
+      "request_tps": 149.27373509164192,
+      "pooled_tps": 134.06318472687013,
+      "tau": 5.15493581230633,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58646",
+      "gpu": "NVIDIA L40S",
+      "key": "0c881f113b846f8c5e485e28ae49198566f4fe3af3d0741e8e91073f50e062cf"
+     },
+     "2": {
+      "request_tps": 169.50693383450002,
+      "pooled_tps": 151.98040125458525,
+      "tau": 5.15493581230633,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58599",
+      "gpu": "NVIDIA L40S",
+      "key": "0c881f113b846f8c5e485e28ae49198566f4fe3af3d0741e8e91073f50e062cf"
+     }
+    },
+    "mapped": {
+     "0": {
+      "request_tps": 145.44960515438018,
+      "pooled_tps": 130.80090425640827,
+      "tau": 4.73630694143167,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58659",
+      "gpu": "NVIDIA L40S",
+      "key": "9d8a06b13e05643d66c1e46792c09f55b84acc8e0bd53f858a5bb38de4495594"
+     },
+     "1": {
+      "request_tps": 146.47002545414287,
+      "pooled_tps": 131.64361299463744,
+      "tau": 4.73630694143167,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58591",
+      "gpu": "NVIDIA L40S",
+      "key": "9d8a06b13e05643d66c1e46792c09f55b84acc8e0bd53f858a5bb38de4495594"
+     },
+     "2": {
+      "request_tps": 143.78529771451593,
+      "pooled_tps": 129.22898642365567,
+      "tau": 4.73630694143167,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58660",
+      "gpu": "NVIDIA L40S",
+      "key": "9d8a06b13e05643d66c1e46792c09f55b84acc8e0bd53f858a5bb38de4495594"
+     }
+    }
+   }
+  },
+  "codealpaca_original": {
+   "harness": "matched",
+   "prompts": "original",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 156.89310536446368,
+   "mapped_request_tps": 148.3878792099206,
+   "x_native": 0.9457896754941183,
+   "native_tau": 5.410204357829206,
+   "mapped_tau": 4.916492436354692,
+   "mapped_request_tps_sd": 3.924545483316599,
+   "native_request_tps_sd": 9.571892182060834,
+   "x_native_pooled": 0.9437907503357544,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "0": {
+      "request_tps": 147.09173707448255,
+      "pooled_tps": 134.46184863748894,
+      "tau": 5.410204357829206,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58641",
+      "gpu": "NVIDIA L40S",
+      "key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85"
+     },
+     "1": {
+      "request_tps": 157.3698766850293,
+      "pooled_tps": 145.11554046442578,
+      "tau": 5.410204357829206,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58647",
+      "gpu": "NVIDIA L40S",
+      "key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85"
+     },
+     "2": {
+      "request_tps": 166.2177023338792,
+      "pooled_tps": 152.89581054246904,
+      "tau": 5.410204357829206,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58650",
+      "gpu": "NVIDIA L40S",
+      "key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85"
+     }
+    },
+    "mapped": {
+     "0": {
+      "request_tps": 151.16547158808325,
+      "pooled_tps": 138.75791521120854,
+      "tau": 4.916492436354692,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58585",
+      "gpu": "NVIDIA L40S",
+      "key": "948726f71ad6d3f02e5445c375990ead5de760293b84dde0855bf16519032676"
+     },
+     "1": {
+      "request_tps": 150.10001718431332,
+      "pooled_tps": 137.31534450330653,
+      "tau": 4.916492436354692,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58645",
+      "gpu": "NVIDIA L40S",
+      "key": "948726f71ad6d3f02e5445c375990ead5de760293b84dde0855bf16519032676"
+     },
+     "2": {
+      "request_tps": 143.89814885736527,
+      "pooled_tps": 132.09094587796233,
+      "tau": 4.916492436354692,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58661",
+      "gpu": "NVIDIA L40S",
+      "key": "948726f71ad6d3f02e5445c375990ead5de760293b84dde0855bf16519032676"
+     }
+    }
+   }
+  },
+  "code_fresh": {
+   "harness": "canonical",
+   "prompts": "fresh",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 170.96614869864993,
+   "mapped_request_tps": 155.91342650456158,
+   "x_native": 0.911954955360077,
+   "native_tau": 6.442483756645009,
+   "mapped_tau": 5.593038907762323,
+   "mapped_request_tps_sd": 4.782899881360275,
+   "native_request_tps_sd": 3.759940313068443,
+   "x_native_pooled": 0.9195515991507889,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "2": {
+      "request_tps": 169.96286233173527,
+      "pooled_tps": 175.97543348478865,
+      "tau": 6.442483756645009,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58651",
+      "gpu": "NVIDIA L40S",
+      "key": "198e107a9ba6fe087bafafb0d1a14aeb8346d699afb7e66e69f61b16c23717cc"
+     },
+     "0": {
+      "request_tps": 167.80962109504586,
+      "pooled_tps": 173.36944777427667,
+      "tau": 6.442483756645009,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58642",
+      "gpu": "NVIDIA L40S",
+      "key": "2f208dd92a68e14128c2fde4cab664072e4c1aa6604c29376a0d3b27ffa52b44"
+     },
+     "1": {
+      "request_tps": 175.1259626691687,
+      "pooled_tps": 181.0846337771646,
+      "tau": 6.442483756645009,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58648",
+      "gpu": "NVIDIA L40S",
+      "key": "faf98a270551ec3a493d6cf01ae6acd8a65f1238c2141d062ea7d545c8c3a590"
+     }
+    },
+    "mapped": {
+     "0": {
+      "request_tps": 152.2250189967796,
+      "pooled_tps": 158.70714513076857,
+      "tau": 5.593038907762323,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58653",
+      "gpu": "NVIDIA L40S",
+      "key": "3e609539fa71ae2378bd207447079ac70832d56555c1630af79e83f4b276b6ff"
+     },
+     "1": {
+      "request_tps": 154.19773295410246,
+      "pooled_tps": 160.5550670342382,
+      "tau": 5.593038907762323,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58654",
+      "gpu": "NVIDIA L40S",
+      "key": "c34e78445f55f6c987168059cc16219b356ca32068499e91071da989465d0848"
+     },
+     "2": {
+      "request_tps": 161.3175275628027,
+      "pooled_tps": 168.4950966233359,
+      "tau": 5.593038907762323,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58655",
+      "gpu": "NVIDIA L40S",
+      "key": "c80fe9e7535de46593725e29a1a860aeb9a4f5278ee649767346ad873a1959e8"
+     }
+    }
+   }
+  },
+  "code_original": {
+   "harness": "canonical",
+   "prompts": "original",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 171.3942922624363,
+   "mapped_request_tps": 152.703356352954,
+   "x_native": 0.8909477342403967,
+   "native_tau": 6.261900452488688,
+   "mapped_tau": 5.491587301587302,
+   "mapped_request_tps_sd": 5.605140546869305,
+   "native_request_tps_sd": 6.249374229227855,
+   "x_native_pooled": 0.9016106010576035,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "1": {
+      "request_tps": 177.79342953674626,
+      "pooled_tps": 180.08686097985276,
+      "tau": 6.261900452488688,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58657",
+      "gpu": "NVIDIA L40S",
+      "key": "5eea6d26ea6efb739790f12d32de3d233e44f277bfce31509dfffe7d321c152b"
+     },
+     "2": {
+      "request_tps": 165.30630539632972,
+      "pooled_tps": 167.52110429252238,
+      "tau": 6.261900452488688,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58644",
+      "gpu": "NVIDIA L40S",
+      "key": "7c76f313ddd68d65d6ef03851736a7f309741466cd555807e7adea2cdc28439f"
+     },
+     "0": {
+      "request_tps": 171.08314185423288,
+      "pooled_tps": 173.43180790604316,
+      "tau": 6.261900452488688,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58652",
+      "gpu": "NVIDIA L40S",
+      "key": "7df302ec8e1287e7e37b08f4a020977a06a591dda2cf16aec3dd194c45ba341e"
+     }
+    },
+    "mapped": {
+     "2": {
+      "request_tps": 149.49024539975693,
+      "pooled_tps": 153.18957109552125,
+      "tau": 5.491587301587302,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58649",
+      "gpu": "NVIDIA L40S",
+      "key": "3d98ed90f89b41f5a3556273b4f5a6de951d1383731d9463e026a98ccdb44086"
+     },
+     "0": {
+      "request_tps": 159.17556071248603,
+      "pooled_tps": 163.43143840796887,
+      "tau": 5.491587301587302,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58656",
+      "gpu": "NVIDIA L40S",
+      "key": "9a869856f4d0886f03fa3d1c591342e41941f7f5980197b9d820ca59f543ca23"
+     },
+     "1": {
+      "request_tps": 149.444262946619,
+      "pooled_tps": 153.15397356682098,
+      "tau": 5.491587301587302,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58643",
+      "gpu": "NVIDIA L40S",
+      "key": "f00d8dda666b4afef7f0995ae541acd98cd799477b96180ad307f096cab47f47"
+     }
+    }
+   }
+  }
+ }
+}

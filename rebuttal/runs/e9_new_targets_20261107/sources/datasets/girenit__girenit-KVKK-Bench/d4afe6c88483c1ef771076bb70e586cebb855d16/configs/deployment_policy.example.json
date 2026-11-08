@@ -1,0 +1,15 @@
+{
+  "environment": "synthetic-staging",
+  "tenant_isolation": true,
+  "encryption_in_transit": true,
+  "encryption_at_rest": true,
+  "secrets_in_external_manager": true,
+  "signed_evidence_ledger": true,
+  "raw_personal_data_telemetry": false,
+  "model_provider_receives_raw_data": false,
+  "role_based_access_control": true,
+  "source_max_age_days": 30,
+  "backup_restore_tested": true,
+  "incident_response_tested": true,
+  "human_legal_review_roles": ["legal_counsel", "privacy_officer"]
+}

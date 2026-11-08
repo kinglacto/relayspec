@@ -1,0 +1,1450 @@
+{
+ "math_files": {
+  "experiments/fresh_cohort_20260925/exposure/exposure_index.json": 51,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json": 51,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json": 33,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json": 33,
+  "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json": 27,
+  "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json": 27,
+  "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl": 27,
+  "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json": 23,
+  "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json": 23,
+  "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl": 23,
+  "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl": 18,
+  "experiments/specbench_t1_20260925/data/specbench_question.jsonl": 18,
+  "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json": 18,
+  "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl": 13,
+  "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl": 13,
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json": 7,
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json": 5,
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json": 4,
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json": 2,
+  "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_warmup.json": 1,
+  "experiments/dflash_phase2_20260913/data/workloads/llama/warmup.json": 1,
+  "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_warmup.json": 1,
+  "experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json": 1,
+  "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_warmup.jsonl": 1
+ },
+ "math": [
+  {
+   "group_id": "b85ad629d550adfeeaa94ac44d3dfff7c3ba9e6401d5100b41e3b0d0d246181c",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "209a34dca12a7b5a9b987ddd965839b7ccbf006607fb5b8320177706ea0e5f2a",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "8b75a12254132bcaa50bd6e8bc7e9754db606e66f4aca3ecfb2b833c38f5bf66",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "b658cc3bc6453a2ab1b0818a038c2080184cbb0b28463d7550f07fa828905af5",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "ba84bdedf4b1907f0554aaa2f2232482d8b2ef6524abaff338ab10568ff70070",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "df302425eee3d4fd6c4985e1e3e0600a9467b9a74bb25519a071db0615b4a9e0",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "053f45e769c518be9409a1a469b78d4cbdcc2f2b69ee57e9696a3f7aac26f865",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "ab8dc3a9e0b031f0ef781442f8c1a7708bd20d71968084f22632441f0c38366e",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "d58e5838fc7750bc87cf98d3888c5cb7bac568a0c7969d1466ce5fd6acb956fc",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "c46455f66de332c03de5ac89a8660ac1d31269cc6df97ea4258e056a29446865",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "978de596e1033c368b10cb5fedb916863e75a4395bc5762c69babc1ff27b66a6",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "e4f79fb42b5132aade5edb11386b07c6535f90f56be73f0683704798c402540a",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 7
+  },
+  {
+   "group_id": "11b1eb56214a9c6339b981bbe4cfc2171db3a1d7a16a02c4d31adab7c41e4525",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "e30f3eb5b579c176d51e396d8c18eb081a11b20a7c7d3f4af4c530c07e15aa61",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "5d7c49cf532f48c669561814e8bac85696fb5831522396e8ae4488906f69408a",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl"
+   ],
+   "n_files": 9
+  },
+  {
+   "group_id": "67bae36b728c27e3a7506764e99e4c95e15cc3ac4b1d91af0402ec4b17a46404",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "19d404c12fb104bda82b3cb715594f687ca88a590a437a6e3b8b1c65592876a2",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "d18b9076e6d7a4d2c662fc19f66bf4dcb847217b46b075bbe549b7aa72416bff",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "0daf43cfc24208b108709a8f708bbc875ea8cc549e4a73773f4eb8d2fb8fdb0c",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "0b13d6ea610293822e754f38127e8fb924f505a537bdee46266326b4c2ef0ec4",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "e082ad4a0377a3723b618aef40599395ca78a4c7f77bfe41f107a0b625b09b50",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "6195030e1395d10573fa513d2bcce916c64a925351f82dc4f38bc66d36db197c",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "a2520553f46e4ae7779fc9ba3041122e14a6ad3c7b32428b809a34746e1b040e",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "d00fb9b486684a27912fb8328ab124e39923bace0d34b2c7cb013d8d764ae291",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "4459d95c1ca8a6eb82ab683c929ad13f3e2695381923726001c1f6dfb7eb90a1",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "f8fc73f303ad37ca920987cd296fbc7e9124b4677c396c7fd4223266ba1e6a50",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "c0eefac05d0cb3d1daab792d2f68a9bb549560e5509f2385951d07ebdb1deeb5",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "9d6030c88a165ceb3975a6bbb6eb4d60c751b2f18db9d93823d9d87abec3d539",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "689d7d3ceac9fef27856fea705c949807fc3eab2ebbf53ebbd4ba53388b96668",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "06d0657a08d5164257b70fa6d622d5ef73a8d9e8934a605c71d792c52d303983",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "5fc2275d46da83d937ed7c00a96626532769cdad1eb433318459396c18728d43",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "c257fee5d2120a35a99729ded40e39820b02a60121be818e8f2639ceaf6a8917",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "bbaf8ef410103f0e6fa3e43a7eeb4d90f02742f3bd5f351940077fd0d4292cb9",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl"
+   ],
+   "n_files": 9
+  },
+  {
+   "group_id": "34143c2ccc176c993c3c6cd8fe9390f3687a4b5ac71dcba3e75671d0ffbce889",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "3d994447a15548bb0e94920d9adc01633b79d859fcdeb08783c42b92fd642f83",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "09a8532e00e3cd9a41779c00b791730f72848bf57e0ea9e380ad034816e7ec31",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "d48d64857c030e034f71da94f5e35cff47fb2a5ccd1fb851966e89a2659bb45d",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 7
+  },
+  {
+   "group_id": "ff7424c7745311917c032ea2912425a5c50bb520ee3d4b35b67b87bb11f50bc4",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "653dfada1f2d82152f2dbdbcbcd8119e3d26511fa3be6f68b5928c3040eb8944",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "467bbb26a9cdda8bd24fc18fc0d4147a3b20038863157d1deaabaad6f4d4adb9",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "532304f7dae44d4c14e6311b2009749bb9401922a598ecbcd0bf830f0198ca2a",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "532e7358b30bff4dd98e3213b6506d2863ce10ea2d7b0660a5c292321a5806eb",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "8e266e3b845d9cf071cae11883b8b32e5bdf883477854e5fe47b59891243a9b9",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "91d8efcfd39ceb216a8247809386a4734e6a906cf97fd2e97e1983d7840e666f",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "bd4992524c6e0423e384132ac3bc4f10ae5c68a0dab570ae97cb6350ef3ea70b",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "9db7165d3827e84d0c5caa195cce87b0ca44aab04b3ab490afb781ccfef13d51",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "dfd7ef9bd1177f6d8c337cec70214e8b6f9b0a7b78269d5e6bb4e6b5fdc1870f",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "699de56ad0ea33b64416fc2e9de2d7804c4d35b2b791c69060c0d06bea936400",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "ad6ac817d85d7f018d9bcd3a8d998254ad1de3c1b45182d58c41fd9c50dbc05d",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl"
+   ],
+   "n_files": 6
+  },
+  {
+   "group_id": "0e15d21591acf91047c42bb7c8157aba2ff3743e5f08e228f4f850ee51848dbc",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "370f1dabd58264cd58a96e001deb2a3d34f70f365f6ac1013d81c839102b8873",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "79a51caa84107c5dcf3f151db2465e374936204c015989cbcb2dfb0bcf2eb30d",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "0d3dc91f7dd0f0f28de95126e4bfb4f9f609d7ef3849078ef65658e73597f8af",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "67a3beb0f0915f8bca43784c3c43a9c8b0c3807d8ecb8675f340fcefb1fc5d87",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "5f6fa054e8d06e021f9ffa76040dd49a7bbeb2e9c0c9d1a093a4e3422675b370",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "0f494281748adc026d7361db6898808fd97dfe58ffa65f7b91193bfa437474e9",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "c26bef6514ff77603e39a2ffd1aa8cf31bde9b361ba6eb27b76d9a82396c525d",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "dfd0556eaab471f72e2bf559264cf3b79b4e271482a0e69a5ecb3ee63336f42b",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "213f499084704dd84b48649ab1d9d2f26727e6f04e33cf1fd14ca2909f52670c",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "f8f4a5b278d9da3d80e098c180636c01bf933aa92502423bb9755c8f05ef42d5",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "30f42be1129d516f43c93f7f73b7b96cbaf6aef9e50cad87f5358b01d7266fcc",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "b1e510af1316033a41784b93fa2fe08f600e1bfe68d8a4f52cb101aadd77f6bd",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "0270a167830c18419ddee1b968f27067a5eb9ef1dacff873ddb1e16c3d017478",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "47b735fe8b26993e6c8265a3b0b2e77808f6c50860dc6829da87d6a1c9f5dd54",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "e5dbfc5b4e41fb868cc102dcdef941ae865bb02687210fd701b7c23ba410ba28",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl"
+   ],
+   "n_files": 6
+  },
+  {
+   "group_id": "fb3b58905ee0abc1548dd85c10c648d2890a1e92e1f418ee4ab36569b1e2cbc7",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "0246c431c39aa3351713edd9f897904b632abc5414727b7e0bb7ffb51e0804a1",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "710adcabc09fd2c3b9da5ebbe748e9476fffd8b72437d084eb178e27251265b4",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_warmup.json",
+    "experiments/dflash_phase2_20260913/data/workloads/llama/warmup.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_warmup.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_warmup.jsonl"
+   ],
+   "n_files": 7
+  },
+  {
+   "group_id": "b03a404f690052ca9b148570d6aa398bafd6d8a583892c679908cecd78b24f83",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "cdf3f31e007929771fb5edba6a762f04b0e92ca5416c600cf6e12a9eb428ffac",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "661e0315c71edc414d302fd4cab69eb517db1768518a50dae982142a689c15bb",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "fb18ba5120df46c407af92b4d3882452fb1373b3b6002fbd421bc73ceee3a5c2",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "c21f6c5502510dbfe9312876eac99e9d931a7ac8551e370cb11211ab848a27de",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "7a2c6c6b675e2d9776eabfcf4fc22e2bac72af1b5756739de2a9aa59bbb82ff8",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "a7f615dad911a47af2d48a0c225f9e437f79d3043ad2969e3d981c31fcda8886",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "3cb0a38d61e82a90cecfb5582e441724dd99545039d71b5eb6fd1ab436a1cb71",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "8e2bd529d5d8958f1c8418c2c9fd2fc59cbdaa4b785e69b5cffcd5a4252c1be9",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "ae51d9dfdc51a42de9c06bda69bba00c1a42a25f0e69cf3228df2615982b2b7b",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "b0141f9015c2b8517948b34e90964cf05c7ed1786a167cb0f123b9b47928839b",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "db8209d8cf78aacb65c409d3046bd5a78e0c641c5e4d52f8006efcd1fd8ee64a",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 7
+  },
+  {
+   "group_id": "32baaad46e2b553a3d259590f8235e0635790f0f392c02ed378f8846992819a8",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "a62879f4d67cdf68ab6c5d5b14afe68a3f7fe899dfde74a68895e10e7fbced19",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "74ce8d7c4bee6297958f78d6a4c7d7c354f6360a4ab78c1e53e8253249d99ffc",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "59c1f5c956a2ede98da66403f037d59c32461dce2aba1408a2635bc74a682f4c",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "8631288cc014533aa7ead2a6e33682d25c98027fc9d88030a05b85ed45d148a2",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "579338962aefe167cd9157ec2ee8eddcf43e171233a525012531c91b88b901fe",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "1b204b20ed9ceb1eab09c6bafe39bebadd4c8be944d511c4960dc8fb0502aac6",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "46ce7073561764ace4b5738771fa594bc93ee562c5ac3f922ce4538d4715ca8f",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "173e1d62ebee6edae8489a337e8278c273017bc478a2df85b70e488096d1d89a",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "e5f03336252547ff28090a39c0f272289e44e0c4d7fa1349c80a434dedc7247a",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "883512359703bdbc7e311e6da14ba2907fd2bb0fc50a077602ba081145d88afa",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "0920fbd0f0b14bbe16f1266c81e8d3bcee1447b97f0b2c3ad618618ca7a019bb",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "d4638532e67211300f44fb648bc3fd3ede0938d16d23a8ae6a371785eb7287fd",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "93fd7b8ff3dcdf29e0a7c8aec697e2cab96cc6f3e2494b7a25ebd580e4159755",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "95bbb52fb63157bb0b927ee1af8c8e97f23a61648b1884e4ea3b022352610d99",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "91706fc7d1585bdcfe0642f61c739c9e2ff60cda867b967c467eb89e06ab1a4c",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "47b9c582d0caca78cb51690693250b920dbbfcb2a27222402d00bd435193a5e9",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "bc652da635fb3682c95225db1158716ad84593b18bb263fefef69a50fabc3583",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "1cf5d810216ad34c1dd35d2ae3ce346cc700c3e0e51ad3a66cd13973d330d2bd",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "59892b16c65d22087cb2aa8c612a00c51db674a78293acb37b785f61308c7426",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "bad1d10bacc7e55841f662aec3f8042dce6338be2592d91b4a05890f5ca9c6c5",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "2c08ed204da7349b4fd77057fbf6045f105c842f381a9ca196b6607853ebb191",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "d57cde2828033a4bc986ba634996e6c4666e3f3f7642f8ab5f639f9cce773b3d",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "4e0a97e727042e7c99e86ed68685cf3ade5bcbf1292968e8369844af3787f2a7",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_confirmation.jsonl",
+    "experiments/fresh_cohort_20260925/exposure/exposure_index.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "853e23e6bffb2d8f3c95a1a67dde54ddc1374b45331bad3b69a85cd450d4bebe",
+   "files": [
+    "experiments/mixed_fit_t1_20260925/data/sources/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+    "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+    "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "0407558da1e3fd8f9ee6e7fbbc1be7d9f54d279c13c20422bec34670af25e615",
+   "files": [
+    "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+    "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+    "experiments/dflash_phase2_20260913/validation_audit/shared/gsm_development.jsonl",
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 7
+  },
+  {
+   "group_id": "701ed18140eeba19a6367b42a737e0777d0a5bc15b15bd59d196ae2da6d6f9b5",
+   "files": [
+    "experiments/dflash_ready_20260913/compat/EAGLE/eagle/data/gsm8k/question.jsonl",
+    "experiments/dflash_ready_20260913/upstream/EAGLE/eagle/data/gsm8k/question.jsonl"
+   ],
+   "n_files": 2
+  }
+ ],
+ "kicad_files": {
+  "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json": 8,
+  "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json": 8,
+  "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json": 8,
+  "experiments/paper_expansion_20260919/prompt_data/4b_kicad_subset44.json": 3,
+  "experiments/paper_expansion_20260919/prompt_data/4b_kicad_subset43.json": 3,
+  "experiments/dflash_auf_serving_20260911/data/train.json": 2,
+  "experiments/dflash_kicad_mapping_20260908/setup/train.json": 2,
+  "experiments/dflash_peak_deployment_20260912/data/train.json": 2,
+  "experiments/dflash_target_router_20260910/data/train.json": 2,
+  "experiments/dflash_kicad_mechanism_20260908/setup/probe.json": 2,
+  "node_inventory/node06/sources/experiments/dflash_kicad_mechanism_20260908/setup/probe.json": 2
+ },
+ "kicad": [
+  {
+   "group_id": "5409862df630d02637f9a5d9fba3a164b87e8dff12a2ee2d00fb01cea679c5e7",
+   "files": [
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_subset44.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "9f022c3d10e755d00a1fced5629320edad35fae409a9b37fd0cea57573ce9bde",
+   "files": [
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json"
+   ],
+   "n_files": 3
+  },
+  {
+   "group_id": "58f077723061dc013e3eec90562193b02dab0e37b9e7b28c281217e500678b80",
+   "files": [
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json"
+   ],
+   "n_files": 3
+  },
+  {
+   "group_id": "a273914f78e899fe4d9a0d7c1fac151ee6bc3d4247ab77102f072c35487e3cf6",
+   "files": [
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_subset43.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "e862893d2543357a3c88d5859366fbdd57da8d6f63b8570b416b46d0b5121708",
+   "files": [
+    "experiments/dflash_auf_serving_20260911/data/train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/dflash_kicad_mapping_20260908/setup/train.json",
+    "experiments/dflash_peak_deployment_20260912/data/train.json"
+   ],
+   "n_files": 8
+  },
+  {
+   "group_id": "c6fa80799f3400b8b6c6f2d1763389a75fea16c2f3d9ed724ec0ca85a62ed2f0",
+   "files": [
+    "experiments/dflash_auf_serving_20260911/data/train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/dflash_kicad_mapping_20260908/setup/train.json",
+    "experiments/dflash_peak_deployment_20260912/data/train.json"
+   ],
+   "n_files": 8
+  },
+  {
+   "group_id": "318f0b04dfad2ba5dd90768ae2faae1b8f00e03ac36ba208789db8130b5065a8",
+   "files": [
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_subset43.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "b2214880928d1446abca95c3cd8737da1de1d335fd0af76f92a057068d1eac3e",
+   "files": [
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/eligible_train.json",
+    "experiments/dflash_kicad_auf_data_scale_20260910/setup/generation_train.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_pool.json",
+    "experiments/paper_expansion_20260919/prompt_data/4b_kicad_subset44.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "34cce82d23f834982dd5fb4f0c5ecccef7c284d98d5879b8dd0a48debc5eb51c",
+   "files": [
+    "experiments/dflash_kicad_mechanism_20260908/setup/probe.json",
+    "node_inventory/node06/sources/experiments/dflash_kicad_mechanism_20260908/setup/probe.json"
+   ],
+   "n_files": 2
+  },
+  {
+   "group_id": "ebababf20ea36fb6b31c6c0813a77184e951e83a4f8bcbb384cbb62e0a87ee47",
+   "files": [
+    "experiments/dflash_kicad_mechanism_20260908/setup/probe.json",
+    "node_inventory/node06/sources/experiments/dflash_kicad_mechanism_20260908/setup/probe.json"
+   ],
+   "n_files": 2
+  }
+ ],
+ "nanocoder_files": {
+  "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json": 13,
+  "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json": 13,
+  "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json": 13,
+  "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json": 13,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json": 13,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json": 11,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json": 11,
+  "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json": 11,
+  "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json": 11
+ },
+ "nanocoder": [
+  {
+   "group_id": "nanocoder/test/1400",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/916",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/941",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/841",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1879",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1842",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1681",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1946",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/1003",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1269",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/825",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1141",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/595",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/402",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/897",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  },
+  {
+   "group_id": "nanocoder/test/1549",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/267",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/1304",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/877",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/376",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/630",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/1043",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/1206",
+   "files": [
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+    "rebuttal/runs/e2b_t2_refit_20261107/fresh_matched/data/frozen/codealpaca_confirmation.json"
+   ],
+   "n_files": 4
+  },
+  {
+   "group_id": "nanocoder/test/1076",
+   "files": [
+    "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260923/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/seeds/20260924/codealpaca_development.json",
+    "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+    "rebuttal/runs/e2a_fresh_transfer_20261106/exposure/exposure_index.json"
+   ],
+   "n_files": 5
+  }
+ ]
+}

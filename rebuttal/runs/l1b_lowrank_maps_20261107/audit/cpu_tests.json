@@ -1,0 +1,150 @@
+{
+ "passed": true,
+ "results": [
+  {
+   "test": "t1_pins_and_static",
+   "passed": true,
+   "info": {
+    "l1_pinned_paper_sources": 21
+   }
+  },
+  {
+   "test": "t2_fit_wrapper_and_contract_identity",
+   "passed": true,
+   "info": {
+    "stage1_maps_full_contracts_equal_L1_releases": 12,
+    "stage2_map_equals_L45": true
+   }
+  },
+  {
+   "test": "t3_mapsdelta_numerics_peft_export",
+   "passed": true,
+   "info": {
+    "peft_identical_init_r180": true,
+    "step0_fp32_vs_single_gemm_max_abs": 2.86102294921875e-06,
+    "existing_kinds_export_unchanged": [
+     "fusion_delta",
+     "maps_full",
+     "maps_r128"
+    ]
+   }
+  },
+  {
+   "test": "t4_real_build_on_meta",
+   "passed": true,
+   "info": {
+    "mapsdelta_r180": 4608000,
+    "mapsdelta_r768": 19660800,
+    "maps_full": 32768000
+   }
+  },
+  {
+   "test": "t5_widened_pca_and_factorized_maps",
+   "passed": true,
+   "info": {
+    "maps_r384": 9830400,
+    "maps_r768": 19660800
+   }
+  },
+  {
+   "test": "t6_export_audit_rule",
+   "passed": true,
+   "info": {
+    "mapsdelta_r180": {
+     "fp32_passes": true,
+     "worst_err_over_tol": 0.8914,
+     "mismatch_fraction": 4.214477667119354e-05,
+     "tf32_rejected": true,
+     "corruption_2pct_rejected": true,
+     "corruption_0p5pct_rejected": true
+    },
+    "maps_r384": {
+     "fp32_passes": true,
+     "worst_err_over_tol": 0.1542,
+     "mismatch_fraction": 0.0004393615818116814,
+     "tf32_rejected": true,
+     "corruption_2pct_rejected": true,
+     "corruption_0p5pct_rejected": true
+    }
+   }
+  },
+  {
+   "test": "t7_eval_wrapper",
+   "passed": true,
+   "info": {
+    "code_map_equals_L1_template_plus_one": true,
+    "dev_case": "rebuttal/runs/l1_lora_sweep_20261107/data/dev/kicad_dev.json"
+   }
+  },
+  {
+   "test": "t8_jobs",
+   "passed": true,
+   "info": {
+    "pca": {
+     "jobs": 1,
+     "gpu_h": 0.02
+    },
+    "fit_preflight": {
+     "jobs": 18,
+     "gpu_h": 0.3
+    },
+    "eval_preflight": {
+     "jobs": 6,
+     "gpu_h": 0.08
+    },
+    "sweep": {
+     "jobs": 63,
+     "gpu_h": 8.13
+    },
+    "dev": {
+     "jobs": 60,
+     "gpu_h": 4.23
+    },
+    "ref_eval": {
+     "jobs": 7,
+     "gpu_h": 1.01
+    },
+    "s2_fit_preflight": {
+     "jobs": 13,
+     "gpu_h": 0.22
+    },
+    "estimate": {
+     "stage 1": {
+      "gpu_hours": 20.1,
+      "envelope": 114.25,
+      "wall_hours": 5.08
+     },
+     "default-LR readout": {
+      "gpu_hours": 1.01,
+      "envelope": 3.83,
+      "wall_hours": 0.27
+     },
+     "stage 2": {
+      "gpu_hours": 8.75,
+      "envelope": 45.5,
+      "wall_hours": 2.21
+     },
+     "total": {
+      "gpu_hours": 29.86,
+      "envelope": 163.58,
+      "wall_hours": 7.56
+     }
+    }
+   }
+  },
+  {
+   "test": "t9_selection_and_frontier",
+   "passed": true,
+   "info": {
+    "dev_readout_body_r128_kicad": {
+     "at_1e4": 1.9155355823000377,
+     "selected_lr": "1e-3",
+     "at_selected": 2.4510857146023803,
+     "tau_1e4": 8.999201741654572,
+     "tau_selected": 11.234734553361116
+    },
+    "targets_match_L1": true
+   }
+  }
+ ]
+}

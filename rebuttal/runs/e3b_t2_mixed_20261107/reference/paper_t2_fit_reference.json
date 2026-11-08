@@ -1,0 +1,25 @@
+{
+ "paper_manifest_digest": "63d6d55988aa528a571b4515c1d773a18f71a0d57d19677a84136fb9fadd16bf",
+ "paper_manifest_verification": {
+  "e3_contract": "a8bbdc32e851db25e6ffa9b1eae91a5f85931d0e79f6ed7529e938142abe5073",
+  "e3_summary": "ICLR_v2/audit/sources/e3/T2_matched_codealpaca_summary.json",
+  "e3_summary_sha256": "740f77590c1187365b71a2e4dda18899fa58ab104137ea87097f53e24d203cce",
+  "e3_selected_positions": 1447062,
+  "note": "the E3 closed-form solve hashed the paper T2 manifest (plus domain/preflight_only/source_manifest); recomputing that contract from the reconstructed manifest reproduces a8bbdc32..., so the reconstruction is exact"
+ },
+ "paper_fit_contract": "1f46ba366e2b49cdd1bd744a0c8b56361e0b1511a6104c737ca1bf7b2e6c47e0",
+ "paper_fit_contract_note": "derived: fit_cross digest(manifest=paper manifest, config=T2.json, sources=fit_matched.sources(), interface_sha); the same formula and local sources reproduce the backed-up paper T4 fit contract 13413a00ce1e50aeb0cfcdf5eb3465541499243c612db063e4e98d1dd002a568 (checked 2026-11-07 by streaming ~/rebuttal_backup_20261006/node09/.../manifests/T4_matched_codealpaca.json, read-only)",
+ "sources": {
+  "experiments/paper_expansion_20260919/fit_cross.py": "14d87939e4aef9e366de0a17d60fa1f4a4f1a836e44780fb7205c481b4671881",
+  "experiments/paper_expansion_20260919/cross_data.py": "bbf190941848e8ac7ed75ce3548947750925681077ea5148d2ccdfdf9d412148",
+  "experiments/paper_expansion_20260919/common.py": "65187d9d9a3777ed43e17f92b115c3e461e0a79e1781f205b3a58ccdf42aca20",
+  "experiments/dflash_matched_domain_t2_t4_20260923/fit_matched.py": "f424bfd29125ba41b85ac1254e6aa76a1ed529f05c3467c3c6efcd6c3eb0d1ab",
+  "experiments/dflash_matched_domain_t2_t4_20260923/build_fit_manifest.py": "972dd43f7a52846c3d39f194e6c282211df8c9d19785ab2e0b09f3d971780de1",
+  "experiments/dflash_matched_domain_t2_t4_20260923/run_pair_collection.py": "597ef943172c558a61bd9e7b69aebe630f18108fb6d1171cb36652cef5d281d7"
+ },
+ "config_sha256": "be19ce9f2bd1b2b8065638a09affaf4ee432759bc2734e6db0882d2cee1f3bfb",
+ "interface_sha256": "92a297ad646f2e9ab76d17032229787ae2a6970c66b2a01b67ac841f29d54e4e",
+ "paper_checkpoint_sha256": "b315bae2949076871298a25c801b17c9a7c238228b5148f1733aef50945d842b",
+ "paper_checkpoint_sha256_source": "experiments/temp1_domain_pairing_20260925/plan.json (checkpoint_sha256_node for T2 ca20260922) and experiments/p1_code_pairing_20260925/pf/lcb_T2_codealpaca20260922.json",
+ "paper_selected_positions": 1447062
+}

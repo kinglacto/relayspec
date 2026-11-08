@@ -1,0 +1,164 @@
+{
+ "rule": "first N items of the L1 S1 subset-43 manifest in its stored order; presentations = unique_examples = N; other fields unchanged (rule of experiments/dflash_small_scaling_20260916/prepare_512.py)",
+ "manifests": {
+  "math_n16": {
+   "domain": "math",
+   "n": 16,
+   "contract": "790e788a33a1f642293a8f88161c5274bb5c660a3916698794cfc97049cac31e",
+   "file_sha256": "6386eff061143e50a9f2ad56e00ae75a0be64c6c91f31050e577d487430448de",
+   "l1_manifest_contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+   "updates": 2,
+   "ids_digest": "446e7021c4e99b6072100fb366a48db154751a40f56ef9083334c9693f425fc6",
+   "summed_lengths": 3980,
+   "mean_length": 248.75
+  },
+  "math_n128": {
+   "domain": "math",
+   "n": 128,
+   "contract": "0a3a413c3545394dcbecc2ce802f933ff2e6b32ab7274defbad9bf7d759b0f2b",
+   "file_sha256": "5e72834c131de8d7faf452c02d3b57a817afcd642a318ecff16c6ddb795ba4ba",
+   "l1_manifest_contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+   "updates": 16,
+   "ids_digest": "48a713dd0fb33cd279fdec9066ccc141f171816e409ca812454ac214be99b608",
+   "summed_lengths": 28790,
+   "mean_length": 224.921875
+  },
+  "math_n512": {
+   "domain": "math",
+   "n": 512,
+   "contract": "8c916485ad3fcec9c082c8c9d6e8abbf1d44aefd78b9f2088f5fc253f8d2c26e",
+   "file_sha256": "5f2189e218a203228ce2e97b136b7bb35ea20e06510f96ffc9340dba4eed61ec",
+   "l1_manifest_contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+   "updates": 64,
+   "ids_digest": "714bbce4170be45e969d3af4ed55eed25c361fca5d4fb44ed551ca4156f300f8",
+   "summed_lengths": 113536,
+   "mean_length": 221.75
+  },
+  "math_n2048": {
+   "domain": "math",
+   "n": 2048,
+   "contract": "f30c0edfa3ab023f34d94dc2da98a4009289d9f60e77ca1c934761f85a679a2f",
+   "file_sha256": "47192c27d5dc9ede3011a144374db940e2488cfe87973eea78a829a8d804c46b",
+   "l1_manifest_contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+   "updates": 256,
+   "ids_digest": "41384e2f60a4a2ab467a82089431a50da41e072921c206bcb4b560bc59be338b",
+   "summed_lengths": 467480,
+   "mean_length": 228.26171875
+  },
+  "math_n4096": {
+   "domain": "math",
+   "n": 4096,
+   "contract": "212d446f581bfa9df241b3a1332114aee8c89818efd3ca22e3329edbd4d7b9fb",
+   "updates": 512,
+   "ids_digest": "bb72cdcb58adb7ef2e00c2143185391905a08f6667cf2df9863d465e97eba8e8",
+   "mean_length": 226.4423828125,
+   "note": "L1 subset-43 manifest itself (the N = 4,096 point is L1's own fit)"
+  },
+  "kicad_n16": {
+   "domain": "kicad",
+   "n": 16,
+   "contract": "ed3e6b74f4314454ccb1a41035feae80ba7f50c9d7bc7a5f41faf579e3f1bf7d",
+   "file_sha256": "009f455f61c381af93d71c7a4a203fad75c3daf77c8f8455b40b9d2244fa81c6",
+   "l1_manifest_contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+   "updates": 2,
+   "ids_digest": "7b2edf8639177c1ef54a06b8d582295fa419f283f2147fa60c5f4bd75f0b0e85",
+   "summed_lengths": 61306,
+   "mean_length": 3831.625
+  },
+  "kicad_n128": {
+   "domain": "kicad",
+   "n": 128,
+   "contract": "c011e87d8c85437f961348336a547e81f8acf18d532c7348a409713755be4615",
+   "file_sha256": "ccab87201edab36e6247a34cc25202633bfddaccfc8dda9edf4d542126530a18",
+   "l1_manifest_contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+   "updates": 16,
+   "ids_digest": "35e45edee463a7534e9ae0eb1d9efa543dcac4b02d43ee6feb440e0693f20bc9",
+   "summed_lengths": 461731,
+   "mean_length": 3607.2734375
+  },
+  "kicad_n512": {
+   "domain": "kicad",
+   "n": 512,
+   "contract": "dfae6a754efe011ba026932883f3dbc03912d1b0b822d1a844ea3b0f2639ae17",
+   "file_sha256": "bea0ccc509005685505aa9cb9e4b04a30aa5f3c109096991108c7ce707a70d23",
+   "l1_manifest_contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+   "updates": 64,
+   "ids_digest": "235c69ea842e908332fbc0a0bfc321338115681db604f66bc16ba1a7cfe172ca",
+   "summed_lengths": 1843311,
+   "mean_length": 3600.216796875
+  },
+  "kicad_n2048": {
+   "domain": "kicad",
+   "n": 2048,
+   "contract": "8bb3fdc042425a8b0a340c701d4ca13d5d36dc5219d30b75353f9c3ecb905902",
+   "file_sha256": "4a0868e335913e70a36dfea30c883885b9920838c3f4ae7ac3f5067e0676fe39",
+   "l1_manifest_contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+   "updates": 256,
+   "ids_digest": "0e6f637def9f5e4148c22c4b790b41058e188a1e001f40d742cb12f180f9495a",
+   "summed_lengths": 7410457,
+   "mean_length": 3618.38720703125
+  },
+  "kicad_n4096": {
+   "domain": "kicad",
+   "n": 4096,
+   "contract": "f670d1432b9031717acc32801b3bc1cab62a2e83d34b3d15b53283794e086aa3",
+   "updates": 512,
+   "ids_digest": "179266ef9100dc67881809425b07dde531bc84377781a526696e8d0c8ca8ddd8",
+   "mean_length": 3629.146728515625,
+   "note": "L1 subset-43 manifest itself (the N = 4,096 point is L1's own fit)"
+  },
+  "nanocoder_n16": {
+   "domain": "nanocoder",
+   "n": 16,
+   "contract": "59f58bbc06dbf13cb47b29ed7f0879d0fcb9d6aba5276965f0fc538a52081e6f",
+   "file_sha256": "2621eb1c077a8457ae5b211c37a4b342b44e36d1067618c26361ecf737fa5aca",
+   "l1_manifest_contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+   "updates": 2,
+   "ids_digest": "3698d0e3dd617ba7654cb138b4b21b53d203b193d93f8ad39c65cc91cf8e7296",
+   "summed_lengths": 4803,
+   "mean_length": 300.1875
+  },
+  "nanocoder_n128": {
+   "domain": "nanocoder",
+   "n": 128,
+   "contract": "f3bccf6136a6564d16ba62a4909ebe56453bee7803de5ea0ad7191d2f82ff73f",
+   "file_sha256": "d0003cb2ff2c7e1d08e6c20ea8576a0f34b1967e031bbb4edd0d0c5cba8b51b1",
+   "l1_manifest_contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+   "updates": 16,
+   "ids_digest": "378f38ba84bb6dec79a444b2ebe2eff4a5005f628444ad9c861280daefc26ce3",
+   "summed_lengths": 41833,
+   "mean_length": 326.8203125
+  },
+  "nanocoder_n512": {
+   "domain": "nanocoder",
+   "n": 512,
+   "contract": "079888a49aaeddcd6c40f39b78200ef7d93bbd23a16507c8aa2b905ee0becc85",
+   "file_sha256": "0abe955f3a5b4962729657ffe0e2cda1ff87ea85c0b5afccd84f12e477fbd2f7",
+   "l1_manifest_contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+   "updates": 64,
+   "ids_digest": "1e47197037030a38a57bc5f01da8c50131a4dc7a0af4258106c968ff173603e3",
+   "summed_lengths": 154554,
+   "mean_length": 301.86328125
+  },
+  "nanocoder_n2048": {
+   "domain": "nanocoder",
+   "n": 2048,
+   "contract": "97e199de2d9665484b629e5f7b4b0472dbd0997c0c2a5010bbc1433498d992fd",
+   "file_sha256": "8675fcada5d56024adc39526f09228176d7f3da58e2ca1784cf7d9a689e07a75",
+   "l1_manifest_contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+   "updates": 256,
+   "ids_digest": "35fbe070bad65390bc1d5a82e74153da3b960acbf43d0331d6d3f995c6dc7b02",
+   "summed_lengths": 625415,
+   "mean_length": 305.37841796875
+  },
+  "nanocoder_n4096": {
+   "domain": "nanocoder",
+   "n": 4096,
+   "contract": "30401cd2f17377e7224ababa00872a8f53a258719bba202c7334596b66e7c915",
+   "updates": 512,
+   "ids_digest": "f94a981bdce9582dbfa97d4e19305d35ab7cce9fbe107a7896f47b62c84a175e",
+   "mean_length": 298.468505859375,
+   "note": "L1 subset-43 manifest itself (the N = 4,096 point is L1's own fit)"
+  }
+ }
+}

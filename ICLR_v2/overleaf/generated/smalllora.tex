@@ -1,21 +1,21 @@
-\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.436cm}>{\raggedright\arraybackslash}p{1.044cm}>{\raggedright\arraybackslash}p{1.566cm}>{\raggedright\arraybackslash}p{1.175cm}>{\raggedright\arraybackslash}p{0.783cm}>{\raggedright\arraybackslash}p{2.219cm}>{\raggedright\arraybackslash}p{2.349cm}>{\raggedright\arraybackslash}p{2.349cm}@{}}
-\caption{Small-data LoRA AUF scaling; one epoch, 32 anchors, LR 1e-4, original caps and unadapted-drafter controls.}\label{tab:audit-smalllora}\\\toprule
-Domain/task & Examples & Fit time (s) & Evaluated & TPS & Gain vs unadapted & Mean accepted length & Mean output tokens\\\midrule\endfirsthead
-\multicolumn{8}{l}{\textit{Continued}}\\\toprule Domain/task & Examples & Fit time (s) & Evaluated & TPS & Gain vs unadapted & Mean accepted length & Mean output tokens\\\midrule\endhead\bottomrule\endfoot
-math & 16 & 1.6 & 128/128 & 142.83 & +12.35\% & 4.91 & 152.76\\
-math & 128 & 5.9 & 128/128 & 160.54 & +26.28\% & 5.36 & 152.76\\
-math & 512 & 19.9 & 128/128 & 168.46 & +32.51\% & 5.66 & 152.76\\
-math & 1,024 & 39.0 & 128/128 & 175.36 & +37.94\% & 5.72 & 152.76\\
-math & 2,048 & 78.2 & 128/128 & 178.58 & +40.47\% & 5.87 & 152.76\\
-kicad & 16 & 2.3 & 128/128 & 176.91 & +8.31\% & 6.42 & 5040.14\\
-kicad & 128 & 11.3 & 128/128 & 207.30 & +26.91\% & 7.55 & 5040.14\\
-kicad & 512 & 37.7 & 128/128 & 236.12 & +44.56\% & 8.58 & 5040.14\\
-kicad & 1,024 & 85.2 & 128/128 & 262.02 & +60.42\% & 9.27 & 5040.14\\
-kicad & 2,048 & 163.7 & 128/128 & 290.60 & +77.91\% & 10.27 & 5040.14\\
-nanocoder & 16 & 1.8 & 128/128 & 151.60 & +0.93\% & 5.12 & 217.69\\
-nanocoder & 128 & 6.1 & 128/128 & 152.57 & +1.58\% & 5.17 & 217.69\\
-nanocoder & 512 & 20.4 & 128/128 & 159.15 & +5.95\% & 5.30 & 217.69\\
-nanocoder & 1,024 & 40.4 & 128/128 & 157.87 & +5.10\% & 5.37 & 217.69\\
-nanocoder & 2,048 & 80.2 & 128/128 & 162.89 & +8.44\% & 5.44 & 217.69\\
+\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}lrrrrrr@{}}
+\caption{Small-data LoRA-target scaling of the five maps (AUF, one epoch, 32 anchors). Gain is over the unadapted drafter.}\label{tab:audit-smalllora}\\\toprule
+Workload & Examples & \hd{Fit\\time (s)} & TPS & \hd{Gain over\\unadapted} & $\tau$ & \hd{Mean output\\tokens}\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Workload & Examples & \hd{Fit\\time (s)} & TPS & \hd{Gain over\\unadapted} & $\tau$ & \hd{Mean output\\tokens}\\\midrule\endhead\bottomrule\endfoot
+GSM8K & 16 & 1.6 & 142.83 & +12.35\% & 4.91 & 152.76\\
+GSM8K & 128 & 5.9 & 160.54 & +26.28\% & 5.36 & 152.76\\
+GSM8K & 512 & 19.9 & 168.46 & +32.51\% & 5.66 & 152.76\\
+GSM8K & 1,024 & 39.0 & 175.36 & +37.94\% & 5.72 & 152.76\\
+GSM8K & 2,048 & 78.2 & 178.58 & +40.47\% & 5.87 & 152.76\\
+KiCad & 16 & 2.3 & 176.91 & +8.31\% & 6.42 & 5040.14\\
+KiCad & 128 & 11.3 & 207.30 & +26.91\% & 7.55 & 5040.14\\
+KiCad & 512 & 37.7 & 236.12 & +44.56\% & 8.58 & 5040.14\\
+KiCad & 1,024 & 85.2 & 262.02 & +60.42\% & 9.27 & 5040.14\\
+KiCad & 2,048 & 163.7 & 290.60 & +77.91\% & 10.27 & 5040.14\\
+Nano\-Coder & 16 & 1.8 & 151.60 & +0.93\% & 5.12 & 217.69\\
+Nano\-Coder & 128 & 6.1 & 152.57 & +1.58\% & 5.17 & 217.69\\
+Nano\-Coder & 512 & 20.4 & 159.15 & +5.95\% & 5.30 & 217.69\\
+Nano\-Coder & 1,024 & 40.4 & 157.87 & +5.10\% & 5.37 & 217.69\\
+Nano\-Coder & 2,048 & 80.2 & 162.89 & +8.44\% & 5.44 & 217.69\\
 \end{longtable}\endgroup

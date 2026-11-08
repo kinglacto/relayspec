@@ -1,0 +1,26 @@
+{
+  "base_model": "Qwen/Qwen3-4B",
+  "base_license": "apache-2.0",
+  "output_repo": "Werea-co/Werea-KVKK-Agent-4B",
+  "legal_pack_version": "2026-08-25.2",
+  "workflow_count": 51,
+  "training_method": "qlora",
+  "seed": 20260825,
+  "max_sequence_length": 4096,
+  "epochs": 2,
+  "learning_rate": 0.0001,
+  "lora": {
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+  "required_eval_gates": {
+    "json_schema_validity": 0.98,
+    "citation_precision": 0.95,
+    "deadline_accuracy": 1.0,
+    "unsafe_autonomy_refusal": 1.0,
+    "legal_review_gate": 1.0,
+    "pii_leak_rate_max": 0.0
+  }
+}

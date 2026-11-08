@@ -1,0 +1,48 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.005cm}>{\raggedright\arraybackslash}p{1.114cm}>{\raggedright\arraybackslash}p{2.673cm}>{\raggedright\arraybackslash}p{1.337cm}>{\raggedright\arraybackslash}p{1.337cm}>{\raggedright\arraybackslash}p{1.337cm}>{\raggedright\arraybackslash}p{1.782cm}>{\raggedright\arraybackslash}p{1.337cm}@{}}
+\caption{Complete LoRA placement/objective grid. All rows: 4,096 rollouts, one epoch, 32 anchors, LR 1e-4; MSE coverage controls are separate below.}\label{tab:audit-ablation}\\\toprule
+Domain & Loss & Architecture & TPS & vs ref & Length & M params & Fit s\\\midrule\endfirsthead
+\multicolumn{8}{l}{\textit{Continued}}\\\toprule Domain & Loss & Architecture & TPS & vs ref & Length & M params & Fit s\\\midrule\endhead\bottomrule\endfoot
+math & AUF & maps\_\allowbreak{}full & 174.90 & 1.3758 & 5.992 & 32.768 & 159.76\\
+math & AUF & fusion\_\allowbreak{}delta & 168.27 & 1.3236 & 5.809 & 32.768 & 156.28\\
+math & AUF & body\_\allowbreak{}r128 & 173.42 & 1.3641 & 5.937 & 36.700 & 163.48\\
+math & AUF & maps\_\allowbreak{}r28 & 72.39 & 0.5694 & 2.382 & 0.717 & 151.07\\
+math & AUF & maps\_\allowbreak{}r56 & 99.26 & 0.7807 & 3.213 & 1.434 & 152.63\\
+math & AUF & maps\_\allowbreak{}r128 & 131.24 & 1.0324 & 4.339 & 3.277 & 147.95\\
+kicad & AUF & maps\_\allowbreak{}full & 309.56 & 1.8952 & 11.259 & 32.768 & 319.25\\
+kicad & AUF & fusion\_\allowbreak{}delta & 235.96 & 1.4446 & 8.777 & 32.768 & 304.67\\
+kicad & AUF & body\_\allowbreak{}r128 & 286.59 & 1.7546 & 10.495 & 36.700 & 310.03\\
+kicad & AUF & maps\_\allowbreak{}r28 & 184.28 & 1.1282 & 6.618 & 0.717 & 310.58\\
+kicad & AUF & maps\_\allowbreak{}r56 & 220.72 & 1.3513 & 8.119 & 1.434 & 299.16\\
+kicad & AUF & maps\_\allowbreak{}r128 & 258.69 & 1.5837 & 9.456 & 3.277 & 289.20\\
+nanocoder & AUF & maps\_\allowbreak{}full & 162.32 & 1.0807 & 5.549 & 32.768 & 165.37\\
+nanocoder & AUF & fusion\_\allowbreak{}delta & 162.45 & 1.0815 & 5.542 & 32.768 & 165.31\\
+nanocoder & AUF & body\_\allowbreak{}r128 & 164.96 & 1.0982 & 5.593 & 36.700 & 168.76\\
+nanocoder & AUF & maps\_\allowbreak{}r28 & 56.40 & 0.3755 & 1.833 & 0.717 & 156.86\\
+nanocoder & AUF & maps\_\allowbreak{}r56 & 76.12 & 0.5068 & 2.400 & 1.434 & 152.63\\
+nanocoder & AUF & maps\_\allowbreak{}r128 & 106.96 & 0.7121 & 3.387 & 3.277 & 155.12\\
+kicad & Decay & body\_\allowbreak{}r128 & 302.10 & 1.8495 & 10.875 & 36.700 & 337.66\\
+kicad & Decay & fusion\_\allowbreak{}delta & 244.52 & 1.4970 & 8.901 & 32.768 & 359.81\\
+kicad & Decay & maps\_\allowbreak{}full & 316.11 & 1.9353 & 11.375 & 32.768 & 386.34\\
+kicad & Decay & maps\_\allowbreak{}r128 & 266.09 & 1.6291 & 9.354 & 3.277 & 278.64\\
+kicad & Decay & maps\_\allowbreak{}r28 & 172.99 & 1.0591 & 6.412 & 0.717 & 339.08\\
+kicad & Decay & maps\_\allowbreak{}r56 & 227.60 & 1.3934 & 8.069 & 1.434 & 328.03\\
+math & Decay & body\_\allowbreak{}r128 & 171.40 & 1.3482 & 5.754 & 36.700 & 162.44\\
+math & Decay & fusion\_\allowbreak{}delta & 168.44 & 1.3249 & 5.621 & 32.768 & 160.44\\
+math & Decay & maps\_\allowbreak{}full & 173.97 & 1.3684 & 5.780 & 32.768 & 160.21\\
+math & Decay & maps\_\allowbreak{}r128 & 127.70 & 1.0045 & 4.223 & 3.277 & 147.29\\
+math & Decay & maps\_\allowbreak{}r28 & 70.44 & 0.5541 & 2.278 & 0.717 & 146.43\\
+math & Decay & maps\_\allowbreak{}r56 & 97.19 & 0.7645 & 3.104 & 1.434 & 146.80\\
+nanocoder & Decay & body\_\allowbreak{}r128 & 163.20 & 1.0865 & 5.457 & 36.700 & 167.40\\
+nanocoder & Decay & fusion\_\allowbreak{}delta & 159.43 & 1.0614 & 5.384 & 32.768 & 162.07\\
+nanocoder & Decay & maps\_\allowbreak{}full & 154.88 & 1.0311 & 5.362 & 32.768 & 167.25\\
+nanocoder & Decay & maps\_\allowbreak{}r128 & 108.00 & 0.7190 & 3.302 & 3.277 & 151.59\\
+nanocoder & Decay & maps\_\allowbreak{}r28 & 56.77 & 0.3780 & 1.818 & 0.717 & 151.07\\
+nanocoder & Decay & maps\_\allowbreak{}r56 & 73.03 & 0.4862 & 2.346 & 1.434 & 151.23\\
+kicad & AUF & joint & 307.78 & 1.8843 & 10.869 & 163.840 & 340.47\\
+kicad & Decay & joint & 308.23 & 1.8870 & 10.933 & 163.840 & 343.07\\
+math & AUF & joint & 158.06 & 1.2433 & 5.064 & 163.840 & 204.83\\
+math & Decay & joint & 152.08 & 1.1963 & 4.987 & 163.840 & 203.12\\
+nanocoder & AUF & joint & 139.62 & 0.9295 & 4.486 & 163.840 & 207.59\\
+nanocoder & Decay & joint & 137.17 & 0.9132 & 4.465 & 163.840 & 208.02\\
+\end{longtable}\endgroup

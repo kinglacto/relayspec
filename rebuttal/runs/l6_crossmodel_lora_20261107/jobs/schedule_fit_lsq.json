@@ -1,0 +1,101 @@
+{
+ "stage": "fit_lsq",
+ "node": "node08",
+ "lanes": 4,
+ "o1": true,
+ "jobs": 4,
+ "gpu_jobs": 2,
+ "cpu_jobs": 2,
+ "estimated_gpu_hours": 2.33,
+ "time_limit_envelope_gpu_hours": 6.0,
+ "estimated_wall_hours_laned": 0.58,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [
+    [
+     "fit_lsq_r128_lr1e-3"
+    ],
+    [
+     "fit_lsq_r128_lr1e-4"
+    ]
+   ],
+   "wall_minutes": 35.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "commands": {
+  "fit_lsq_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_fit.py",
+     "--arm",
+     "lsq_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 90,
+   "est": 35,
+   "after": []
+  },
+  "audit_lsq_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_export_audit.py",
+     "--target",
+     "fit",
+     "--arm",
+     "lsq_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "fit_lsq_r128_lr1e-4"
+   ]
+  },
+  "fit_lsq_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_fit.py",
+     "--arm",
+     "lsq_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 90,
+   "est": 35,
+   "after": []
+  },
+  "audit_lsq_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_export_audit.py",
+     "--target",
+     "fit",
+     "--arm",
+     "lsq_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "fit_lsq_r128_lr1e-3"
+   ]
+  }
+ }
+}

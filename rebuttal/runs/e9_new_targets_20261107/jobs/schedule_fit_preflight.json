@@ -1,0 +1,147 @@
+{
+ "stage": "fit_preflight",
+ "node": "node09",
+ "lanes": 2,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 6,
+ "gpu_jobs": 6,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.6,
+ "time_limit_envelope_gpu_hours": 4.0,
+ "estimated_lane_wall_hours": 0.3,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "fitpf_identity_math_body_r128",
+     "fitpf_identity_math_maps_full",
+     "fitpf_medical_subset43_body_r128",
+     "fitpf_medical_subset43_maps_full",
+     "fitpf_nacha_subset43_body_r128",
+     "fitpf_nacha_subset43_maps_full"
+    ]
+   ],
+   "wall_minutes": 18.0,
+   "gpus_per_job": 2
+  },
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  }
+ ],
+ "commands": {
+  "fitpf_nacha_subset43_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_nacha_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full",
+    "--preflight"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "fitpf_nacha_subset43_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_nacha_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128",
+    "--preflight"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "fitpf_medical_subset43_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_medical_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full",
+    "--preflight"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "fitpf_medical_subset43_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_medical_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128",
+    "--preflight"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "fitpf_identity_math_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--identity-l1",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full",
+    "--preflight"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "fitpf_identity_math_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--identity-l1",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128",
+    "--preflight"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  }
+ }
+}

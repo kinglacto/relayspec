@@ -1,0 +1,183 @@
+{
+ "node": "node09",
+ "lanes": 2,
+ "after": "59653",
+ "tiers": [
+  "core",
+  "code",
+  "original"
+ ],
+ "jobs": 89,
+ "jobs_by_stage": {
+  "a1_preflight": 8,
+  "a2_generate": 7,
+  "a3_capture": 4,
+  "b1_fit_preflight": 2,
+  "b2_fit": 2,
+  "c1_eval_preflight": 17,
+  "c2_eval_full": 49
+ },
+ "expected_gpu_hours_by_stage": {
+  "a1_preflight": 0.25,
+  "a2_generate": 2.68,
+  "a3_capture": 1.02,
+  "b1_fit_preflight": 0.05,
+  "b2_fit": 0.47,
+  "c1_eval_preflight": 0.42,
+  "c2_eval_full": 11.7
+ },
+ "walltime_cap_gpu_hours_by_stage": {
+  "a1_preflight": 3.0,
+  "a2_generate": 12.25,
+  "a3_capture": 2.75,
+  "b1_fit_preflight": 1.0,
+  "b2_fit": 4.0,
+  "c1_eval_preflight": 8.5,
+  "c2_eval_full": 42.93
+ },
+ "expected_gpu_hours_total": 16.59,
+ "walltime_cap_gpu_hours_total": 74.43,
+ "expected_wall_hours_by_stage": {
+  "a1_preflight": 0.13,
+  "a2_generate": 1.35,
+  "a3_capture": 0.55,
+  "b1_fit_preflight": 0.03,
+  "b2_fit": 0.23,
+  "c1_eval_preflight": 0.23,
+  "c2_eval_full": 5.86
+ },
+ "lanes_by_stage": {
+  "a1_preflight": [
+   [
+    "a1_math_generate_pf",
+    "a1_chat_generate_pf",
+    "a1_chat_capture_pf"
+   ],
+   [
+    "a1_codealpaca_generate_pf",
+    "a1_math_capture_pf",
+    "a1_codealpaca_capture_pf"
+   ]
+  ],
+  "a2_generate": [
+   [
+    "a2_math_generate_w1",
+    "a2_math_generate_w2",
+    "a2_codealpaca_generate_w2",
+    "a2_chat_generate_w2"
+   ],
+   [
+    "a2_codealpaca_generate_w1",
+    "a2_chat_generate_w1"
+   ]
+  ],
+  "a3_capture": [
+   [
+    "a3_math_capture"
+   ],
+   [
+    "a3_codealpaca_capture",
+    "a3_chat_capture"
+   ]
+  ],
+  "b1_fit_preflight": [
+   [
+    "b1_fit_pf"
+   ],
+   [
+    "b1_fit_pf"
+   ]
+  ],
+  "b2_fit": [
+   [
+    "b2_fit"
+   ],
+   [
+    "b2_fit"
+   ]
+  ],
+  "c1_eval_preflight": [
+   [
+    "c1_specbench_ar_pf",
+    "c1_specbench_mapped_pf",
+    "c1_fresh_math_native_pf",
+    "c1_fresh_gsm_native_pf",
+    "c1_fresh_chat_native_pf",
+    "c1_fresh_code_native_pf",
+    "c1_fresh_codealpaca_native_pf",
+    "c1_original_code_native_pf",
+    "c1_original_chat_native_pf"
+   ],
+   [
+    "c1_specbench_native_pf",
+    "c1_fresh_math_mapped_pf",
+    "c1_fresh_gsm_mapped_pf",
+    "c1_fresh_chat_mapped_pf",
+    "c1_fresh_code_mapped_pf",
+    "c1_fresh_codealpaca_mapped_pf",
+    "c1_original_code_mapped_pf",
+    "c1_original_chat_mapped_pf"
+   ]
+  ],
+  "c2_eval_full": [
+   [
+    "c2_specbench_ar_p0",
+    "c2_fresh_chat_native_p0",
+    "c2_original_chat_native_p0",
+    "c2_fresh_code_mapped_p0",
+    "c2_fresh_code_native_p0",
+    "c2_original_code_native_p0",
+    "c2_fresh_codealpaca_native_p0",
+    "c2_fresh_gsm_native_p0",
+    "c2_fresh_chat_mapped_p1",
+    "c2_fresh_chat_native_p1",
+    "c2_original_chat_native_p1",
+    "c2_fresh_math_mapped_p1",
+    "c2_fresh_math_native_p1",
+    "c2_original_code_mapped_p1",
+    "c2_fresh_codealpaca_mapped_p1",
+    "c2_fresh_gsm_mapped_p1",
+    "c2_specbench_mapped_p2",
+    "c2_specbench_native_p2",
+    "c2_original_chat_mapped_p2",
+    "c2_fresh_code_mapped_p2",
+    "c2_fresh_code_native_p2",
+    "c2_original_code_native_p2",
+    "c2_fresh_codealpaca_native_p2",
+    "c2_fresh_gsm_native_p2"
+   ],
+   [
+    "c2_specbench_mapped_p0",
+    "c2_fresh_chat_mapped_p0",
+    "c2_specbench_native_p0",
+    "c2_original_chat_mapped_p0",
+    "c2_fresh_math_mapped_p0",
+    "c2_fresh_math_native_p0",
+    "c2_original_code_mapped_p0",
+    "c2_fresh_codealpaca_mapped_p0",
+    "c2_fresh_gsm_mapped_p0",
+    "c2_specbench_mapped_p1",
+    "c2_specbench_native_p1",
+    "c2_original_chat_mapped_p1",
+    "c2_fresh_code_mapped_p1",
+    "c2_fresh_code_native_p1",
+    "c2_original_code_native_p1",
+    "c2_fresh_codealpaca_native_p1",
+    "c2_fresh_gsm_native_p1",
+    "c2_fresh_chat_mapped_p2",
+    "c2_fresh_chat_native_p2",
+    "c2_original_chat_native_p2",
+    "c2_fresh_math_mapped_p2",
+    "c2_fresh_math_native_p2",
+    "c2_original_code_mapped_p2",
+    "c2_fresh_codealpaca_mapped_p2",
+    "c2_fresh_gsm_mapped_p2"
+   ]
+  ]
+ },
+ "expected_eval_gpu_hours_by_tier": {
+  "core": 7.62,
+  "code": 1.48,
+  "original": 2.6
+ }
+}

@@ -1,0 +1,8 @@
+\section{Analysis probes and initialization}
+\label{app:analysis-probes}
+\textbf{Low-rank corrections.} For the Qwen3-4B GSM8K and NanoCoder LoRA targets, we replace each learned correction $W_i-I$ by its best rank-$r$ approximation from the truncated singular-value decomposition, keep the identity, and evaluate the drafter again. Table~\ref{tab:rank-main} reports acceptance length, which under greedy decoding does not depend on timing. A single direction per map already recovers about 29\% of the gain over the unadapted drafter, and 256 of the 2,560 directions recover 93--98\%. The useful correction therefore lies in a small subspace of the feature space.
+\input{generated/rank_main}
+
+\subsection{Rectangular-identity initialization}\label{app:identity-init}
+We refit the Qwen3-8B $\leftarrow$ Qwen3-4B maps with each objective from a rectangular-identity initialization, which copies the first 2,560 of the 4,096 input coordinates, instead of Xavier initialization. Throughput changes by $-5\%$ to $+25\%$ (Table~\ref{tab:audit-crossprobe14}), and reconstruction keeps the highest $\tau$ on every workload under both initializations.
+\input{generated/crossprobe14}

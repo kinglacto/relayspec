@@ -1,0 +1,11 @@
+S1 fit_lora.py: LR constants at lines [103, 119, 162, 203] + --kind choices at line 79 -> back-substituted AST identical: True
+S2 collect_missing.py: changed lines 2
+    - os.environ[variable]=str(HERE/'runtime_cache'/'collection'/leaf)
+    + os.environ[variable]=str(L1_OUT/'runtime_cache'/'collection'/leaf)
+    - folder=HERE/('preflight_collection' if a.preflight else 'collection')/a.scope/key
+    + folder=L1_OUT/('preflight_collection' if a.preflight else 'collection')/a.scope/key
+S3 paper references: 6 manifests ['02980470', '11f298e4', '16f7e9cd', '583b8ba7', '76e2f336', 'da9e2480'] 30 fit contracts + 3 collection contracts digest-verified: True
+V2 L45 transformation (+L1): back-substituted AST identical to the paper fit_lora.py: True
+V3 pca.py: PCA_TOPK at lines [11, 11] -> back-substituted AST identical: True
+V4 auf32 vs five_ba32: model.py identical except VARIANTS, common.py/objectives.py byte-identical: True
+CONTRACTS IDENTICAL TO L1/L45/PAPER EXCEPT THE PRE-REGISTERED VARIABLES

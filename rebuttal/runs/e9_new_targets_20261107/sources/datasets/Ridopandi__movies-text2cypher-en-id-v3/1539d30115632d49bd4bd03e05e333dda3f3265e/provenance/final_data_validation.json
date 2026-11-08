@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "selected_target_execution_count": 719,
+  "evaluation_oracle_matches": 119,
+  "authored_oracle_matches": 200,
+  "graph_unchanged": true,
+  "independent_human_review": false,
+  "split_checks": {
+    "source_id_overlaps": 0,
+    "question_overlaps": 0,
+    "template_overlaps": 0,
+    "protected_group_overlaps": 0,
+    "evaluation_historical_template_matches": 0,
+    "known_semantic_family_overlaps": 0,
+    "evaluation_known_historical_families": 0
+  },
+  "evaluation_budget_met": false,
+  "execution_bindings": {
+    "training_preflight_001": {
+      "report_sha256": "aefcc2e1202ade8ee5a9bc0af2a558f135b4528b4148f10292d6fa82e06d4073",
+      "results_sha256": "7bf346875cf5b66fc08b62418d3885a10a46ec6e344264b671d3f0954257a2f9"
+    },
+    "final_preflight_002": {
+      "report_sha256": "f5b99a22e2637f7df68a5b0a78a36d3823f8ad059b0ac1debded99869321d40d",
+      "results_sha256": "8fe79239103736dfc398ae1421bba1309948a09b7ecdea86c21b9837cb84ba2a"
+    },
+    "repair_preflight_003": {
+      "report_sha256": "e29d05c07a94884e1b35caa6e1908086cf1a1eba88951dbf8813ee0ab648a83e",
+      "results_sha256": "5b51725ee39cce1679f3d69d52dd83dae0f5c031be521225371bb26cd19a634f"
+    }
+  },
+  "selection_manifest_sha256": "ce5ff4c7e788c1e0d661bfbdc03fcbbcb960ea07392debc5d6121df87152c5b1",
+  "limits": [
+    "one fixed snapshot",
+    "assistant review only",
+    "lexical template checks do not prove semantic independence",
+    "source strata describe queries before repairs",
+    "no v3 model score"
+  ]
+}

@@ -1,0 +1,253 @@
+{
+ "stage": "o3_kicad_passes",
+ "part": "B",
+ "node": "node08",
+ "lanes": 4,
+ "o1": false,
+ "o2": false,
+ "jobs": 8,
+ "gpu_jobs": 8,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 5.47,
+ "time_limit_envelope_gpu_hours": 24.0,
+ "estimated_wall_hours_laned": 1.37,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "ev_lora_r128_kicad_p1_w0",
+     "ev_maps_kicad_p1_w0"
+    ],
+    [
+     "ev_lora_r128_kicad_p1_w1",
+     "ev_maps_kicad_p1_w1"
+    ],
+    [
+     "ev_lora_r128_kicad_p2_w0",
+     "ev_maps_kicad_p2_w0"
+    ],
+    [
+     "ev_lora_r128_kicad_p2_w1",
+     "ev_maps_kicad_p2_w1"
+    ]
+   ],
+   "wall_minutes": 82.0
+  }
+ ],
+ "commands": {
+  "ev_maps_kicad_p1_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "1",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_maps_kicad_p1_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "1",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_maps_kicad_p2_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "2",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_maps_kicad_p2_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "2",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_lora_r128_kicad_p1_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "1",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r128_kicad_p1_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "1",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r128_kicad_p2_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "2",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r128_kicad_p2_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "2",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  }
+ }
+}

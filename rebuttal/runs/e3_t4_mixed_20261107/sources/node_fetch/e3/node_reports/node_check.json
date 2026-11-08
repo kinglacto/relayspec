@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "problems": [],
+  "versions": {
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "vllm": "0.28.0+cu129",
+    "peft": "0.20.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.1"
+  },
+  "rendering": {
+    "math": {
+      "rows": 5478,
+      "mismatches": 0
+    },
+    "codealpaca": {
+      "rows": 5477,
+      "mismatches": 0
+    },
+    "chat": {
+      "rows": 5477,
+      "mismatches": 0
+    }
+  },
+  "free_gib": 13901.4,
+  "weights_bytes": {
+    "dflash_qwen3_4b/draft/model.safetensors": 1074860568,
+    "dflash_qwen3_4b/target/model-00001-of-00003.safetensors": 3957900840,
+    "dflash_qwen3_4b/target/model-00002-of-00003.safetensors": 3987450520,
+    "dflash_qwen3_4b/target/model-00003-of-00003.safetensors": 99630640,
+    "phase2_llama/llama8-source/model-00001-of-00004.safetensors": 4976698672,
+    "phase2_llama/llama8-source/model-00002-of-00004.safetensors": 4999802720,
+    "phase2_llama/llama8-source/model-00003-of-00004.safetensors": 4915916176,
+    "phase2_llama/llama8-source/model-00004-of-00004.safetensors": 1168138808,
+    "phase2_llama/llama8-draft/model.safetensors": 2097259104
+  },
+  "root": "/tmp/yashas.kotre/spec_decode",
+  "python": "3.12.13 (main, Jun 23 2026, 15:18:55) [Clang 22.1.3 ]",
+  "slurm_job": "58500"
+}

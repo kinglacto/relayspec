@@ -1,0 +1,304 @@
+{
+  "passed": true,
+  "export_sha256": "9d707862e69fdc9efea95bd2a8cf51404ee2867ddc6f0b0fccb28c89cbcc2e94",
+  "cases": [
+    {
+      "tag": "canonical_math_mapped",
+      "problems": [],
+      "inputs_equal": 8,
+      "info_output_prefix_equal_vs_native": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find $|m-n|$, we can use the given equations $mn"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 109,
+          "text": "To find the ratio of the smallest region to the largest region, we need to find the areas of the smallest and largest regions.\n\nThe smallest region is a 1x1 square, so its area is $1^2=1$. \n\nThe largest region is a 2x3 rectangle, so its area is $2\\cdot3=6$.\n\nTherefore, the ratio of the smallest region to the largest region is $\\frac{1}{6}$.\n\nThe final answer is $\\boxed{\\frac{1}{6}}$."
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "e598102ffb3bfffe12d6d395b00727521c323bb6e33aa404dee7a5c260c171e2",
+        "a26011e6b1afceae4bcd3d27c444b706702335a57e36a2167b1aea6765a40f3d",
+        "011d721ee2831eac25bb8b070740786a26332faf3768f1530017e07e8e479748"
+      ]
+    },
+    {
+      "tag": "canonical_math_native",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find $|m-n|$, we can use the given equations $mn"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 109,
+          "text": "To find the ratio of the smallest region to the largest region, we need to find the areas of the smallest and largest regions.\n\nThe smallest region is a 1x1 square, so its area is $1^2=1$. \n\nThe largest region is a 2x3 rectangle, so its area is $2\\cdot3=6$.\n\nTherefore, the ratio of the smallest region to the largest region is $\\frac{1}{6}$.\n\nThe final answer is $\\boxed{\\frac{1}{6}}$."
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "91d05c9ecf73f8f7d2834e818190f1394248897d68f625adc46d03ae8924a2df",
+        "71c5db6c8a786203c761a23e7881742f3900c8c9b19be6d65fcfcaced875adb8",
+        "776f079b82d6b9ce1377b709fdd205937e3356387f5e186849ae25ff391085bf"
+      ]
+    },
+    {
+      "tag": "canonical_gsm_mapped",
+      "problems": [],
+      "inputs_equal": 8,
+      "info_output_prefix_equal_vs_native": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find the total number of sunflower seeds, we need to calculate the number"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 223,
+          "text": "To find the total cost of Bill's new truck, we need to calculate the cost of each feature and add it to the base price.\n\n1. Base price: $30,000\n2. King cab upgrade: $7,500\n3. Leather seats: One-third the cost of the king cab upgrade\n   One-third of $7,500 is $7,500 / 3 = $2,500\n4. Running boards: $500 less than the leather seats\n   $2,500 - $500 = $2,000\n5. Upgraded exterior light package: $1,500\n\nNow, let's add the cost of each feature to the base price:\n$30,000 + $7,500 = $37,500\n$37,500 + $2,500 = $40,000\n$40,000 + $2,000 = $42,000\n$42,000 + $1,500 = $43,500\n\nThe total cost of Bill's new tr"
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "c69a41c73f9f2272c9c023c60a1a09206a6bdc778f2a5f48307251f1214bda5c",
+        "db26a4e77508b34da95e10a16e760bdb36ebe2733f26f2a4972ead98c5eb06db",
+        "f4f41b9a2ffffe4f7110ef48038217e0af200b213c292d890def7750690f9392"
+      ]
+    },
+    {
+      "tag": "canonical_gsm_native",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find the total number of sunflower seeds, we need to calculate the number"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 223,
+          "text": "To find the total cost of Bill's new truck, we need to calculate the cost of each feature and add it to the base price.\n\n1. Base price: $30,000\n2. King cab upgrade: $7,500\n3. Leather seats: One-third the cost of the king cab upgrade\n   One-third of $7,500 is $7,500 / 3 = $2,500\n4. Running boards: $500 less than the leather seats\n   $2,500 - $500 = $2,000\n5. Upgraded exterior light package: $1,500\n\nNow, let's add the cost of each feature to the base price:\n$30,000 + $7,500 = $37,500\n$37,500 + $2,500 = $40,000\n$40,000 + $2,000 = $42,000\n$42,000 + $1,500 = $43,500\n\nThe total cost of Bill's new tr"
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "c852dddf7ba2f5b1c9fc5b152c774c4e952c411457376d4416cb60707db92f9b",
+        "fc463b6fb406a4af0d69d949d02ac1fef23019e49f46496dfa4f7327af10bf54",
+        "3ab0102b4a3fca6ef78f7cc55c2851b3c8a6989342b5a83eac7259bcafacae30"
+      ]
+    },
+    {
+      "tag": "canonical_code_mapped",
+      "problems": [],
+      "inputs_equal": 8,
+      "info_output_prefix_equal_vs_native": 8,
+      "samples": [
+        {
+          "id": "78b3685d80920a5b5baab290e1f476b0635fd7963f8101fa85148b37e89e4e38",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "```python\n# Read the length of the string and the two characters\nN"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 340,
+          "text": "```python\nimport sys\n\ndef find_spoiled_bottle(n):\n    # Find the minimum number of friends needed\n    m = 0\n    while (1 << m) < n:\n        m += 1\n\n    # Distribute the bottles to the friends\n    friends = []\n    for i in range(1, 1 << m):\n        friend = []\n        for j in range(m):\n            if (i & (1 << j)) != 0:\n                friend.append(j + 1)\n        friends.append(friend)\n\n    # Print the number of friends and the distribution\n    print(m)\n    for friend in friends:\n        print(len(friend), *friend)\n\n    # Get the feedback from the judge\n    feedback = input()\n\n    # Find the"
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "a1436d5594b3c1baf0dd973d2c5cbf41a0bdfd6eeaa7dcbb2459a3e9f63dff63",
+        "683f3c357cbc6eff71901d5db1cdf6cb4f3ae5af7674359b04909b52b11077f9",
+        "e30a0be86b8ba5a080e3d87aaf46c05a9f743f0474ba384436343c5b66bbab12"
+      ]
+    },
+    {
+      "tag": "canonical_code_native",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "78b3685d80920a5b5baab290e1f476b0635fd7963f8101fa85148b37e89e4e38",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "```python\n# Read the length of the string and the two characters\nN"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 340,
+          "text": "```python\nimport sys\n\ndef find_spoiled_bottle(n):\n    # Find the minimum number of friends needed\n    m = 0\n    while (1 << m) < n:\n        m += 1\n\n    # Distribute the bottles to the friends\n    friends = []\n    for i in range(1, 1 << m):\n        friend = []\n        for j in range(m):\n            if (i & (1 << j)) != 0:\n                friend.append(j + 1)\n        friends.append(friend)\n\n    # Print the number of friends and the distribution\n    print(m)\n    for friend in friends:\n        print(len(friend), *friend)\n\n    # Get the feedback from the judge\n    feedback = input()\n\n    # Find the"
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "4a7891d22f776ec6e7f800ebec4be7ebf0745b598a9dc9210f24a082699be648",
+        "00c025b7ea013bf67dade1b731cfe767c090b3449de33166cb704c56df289c84",
+        "8b17be17b31cc4550f0a6dcd291697416ed75c2edbed791836a385e21c770148"
+      ]
+    },
+    {
+      "tag": "canonical_chat_mapped",
+      "problems": [],
+      "inputs_equal": 8,
+      "info_output_prefix_equal_vs_native": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a page of a Flutter app to the home screen, you can use"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 999,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis Town Hall: 3rd Friday, 11 a.m. - 12 p.m.\n- Ralph J. Froio Senior Center: 4th Friday, 10:30 - 11:30 a.m.\n- Heaton Court: 2nd Wednesday, 11 a.m. - 12 p.m.\n\n**Franklin County**\n\n- Athol Senior Center: 3rd "
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "82479bcb33dc39bdd686f83b5417554cd887a6cebebabf8556dc31bb5d6c0dd2",
+        "dee0eb64f8a06a951001930e8304595721b6e55d73a19877c44437110d8102ca",
+        "182c3af2c0b4bb783f9e45785fdf46e5cc58e168a58c967068082c7bcff634b9"
+      ]
+    },
+    {
+      "tag": "canonical_chat_native",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a page of a Flutter app to the home screen, you can use"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 999,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis Town Hall: 3rd Friday, 11 a.m. - 12 p.m.\n- Ralph J. Froio Senior Center: 4th Friday, 10:30 - 11:30 a.m.\n- Heaton Court: 2nd Wednesday, 11 a.m. - 12 p.m.\n\n**Franklin County**\n\n- Athol Senior Center: 3rd "
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "252f28420159774f33b8ed92554ea426f39d0c74834d8cfb6b162848b9494e9e",
+        "5731a2b2bc7984d79b1b4e3c58efe3d67f82b609d46e140e81960eb4833b5a5f",
+        "5d808c482641cc4e67dc4ac465ff13c660d3e6eebf7018157dd160ea69298723"
+      ]
+    },
+    {
+      "tag": "matched_codealpaca_mapped",
+      "problems": [],
+      "inputs_equal": 8,
+      "info_output_prefix_equal_vs_native": 8,
+      "samples": [
+        {
+          "id": "f46060bfcecbde46e01b86c71950d338fd93c2d645261bb8042edfe27fc7529a",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "**Reversing a String using a Dictionary in Python**\n\nYou can use a"
+        },
+        {
+          "id": "a23d9da39b2d764cbe123b0aea2903a9effd7b1590a113b3032bc522d0002cba",
+          "cap": 2048,
+          "output_tokens": 367,
+          "text": "Here's the corrected Python code for the Selection Sort algorithm:\n\n```python\ndef selection_sort(arr):\n    for i in range(len(arr) - 1, 0, -1):\n        max_element = arr[0]\n        for j in range(1, i + 1):\n            if arr[j] > max_element:\n                max_element = arr[j]\n        \n        temp = arr[i]\n        arr[i] = max_element\n        arr[arr.index(max_element)] = temp\n\n# Example usage:\narr = [64, 25, 12, 22, 11]\nprint(\"Original array:\", arr)\nselection_sort(arr)\nprint(\"Sorted array:\", arr)\n```\n\nHowever, there's a more efficient way to implement the Selection Sort algorithm. The cur"
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "79ea0410358b81b3f71d9667e2477f6b28d87750061a73b6c1a235d9df8733d2"
+      ]
+    },
+    {
+      "tag": "matched_codealpaca_native",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "f46060bfcecbde46e01b86c71950d338fd93c2d645261bb8042edfe27fc7529a",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "**Reversing a String using a Dictionary in Python**\n\nYou can use a"
+        },
+        {
+          "id": "a23d9da39b2d764cbe123b0aea2903a9effd7b1590a113b3032bc522d0002cba",
+          "cap": 2048,
+          "output_tokens": 367,
+          "text": "Here's the corrected Python code for the Selection Sort algorithm:\n\n```python\ndef selection_sort(arr):\n    for i in range(len(arr) - 1, 0, -1):\n        max_element = arr[0]\n        for j in range(1, i + 1):\n            if arr[j] > max_element:\n                max_element = arr[j]\n        \n        temp = arr[i]\n        arr[i] = max_element\n        arr[arr.index(max_element)] = temp\n\n# Example usage:\narr = [64, 25, 12, 22, 11]\nprint(\"Original array:\", arr)\nselection_sort(arr)\nprint(\"Sorted array:\", arr)\n```\n\nHowever, there's a more efficient way to implement the Selection Sort algorithm. The cur"
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "b30dada6b74e386210c2689d5a59c48c80e516c3c6586d961b96ac338ec2e63e"
+      ]
+    },
+    {
+      "tag": "matched_chat_mapped",
+      "problems": [],
+      "inputs_equal": 8,
+      "info_output_prefix_equal_vs_native": 8,
+      "samples": [
+        {
+          "id": "58bb4cade0b9766d33ab30f86680189f2504729f76d497d48cb4f6ce0b8722e7",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "Creating a computer processor from scratch is a complex and challenging task that requires a deep"
+        },
+        {
+          "id": "e876a5e89e80f474fbbf915d19dd641c2c51c5233f310bcc2b87925bb16085fc",
+          "cap": 2048,
+          "output_tokens": 960,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis Town Hall: 3rd Friday, 11 a.m. - 12 p.m.\n- Ralph J. Froio Senior Center: 4th Friday, 10:30 - 11:30 a.m.\n- Heaton Court: 2nd Wednesday, 11 a.m. - 12 p.m.\n\n**Franklin County**\n\n- Athol Senior Center: 3rd "
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "a90b21ee748dedfd7db622844dba5edc6eeb44e250e6b02085b45d30fdd48ce8"
+      ]
+    },
+    {
+      "tag": "matched_chat_native",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "58bb4cade0b9766d33ab30f86680189f2504729f76d497d48cb4f6ce0b8722e7",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "Creating a computer processor from scratch is a complex and challenging task that requires a deep"
+        },
+        {
+          "id": "e876a5e89e80f474fbbf915d19dd641c2c51c5233f310bcc2b87925bb16085fc",
+          "cap": 2048,
+          "output_tokens": 960,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis Town Hall: 3rd Friday, 11 a.m. - 12 p.m.\n- Ralph J. Froio Senior Center: 4th Friday, 10:30 - 11:30 a.m.\n- Heaton Court: 2nd Wednesday, 11 a.m. - 12 p.m.\n\n**Franklin County**\n\n- Athol Senior Center: 3rd "
+        }
+      ],
+      "passed": true,
+      "release_keys": [
+        "36e17a4bb3fce2ac7eca6d5af4bc0f82521af2f3e06d164105b7af12d7763454"
+      ]
+    }
+  ]
+}

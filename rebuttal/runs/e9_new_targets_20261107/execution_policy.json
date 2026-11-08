@@ -1,0 +1,16 @@
+{
+ "stage_login_authorized": true,
+ "stage_node_authorized": true,
+ "s1_preflight_authorized": true,
+ "a9_check_authorized": false,
+ "s1_authorized": true,
+ "fit_preflight_authorized": true,
+ "eval_preflight_authorized": true,
+ "fit_authorized": true,
+ "eval_test_authorized": true,
+ "optional_arms_authorized": false,
+ "o1_body_passes_authorized": false,
+ "headroom_static_authorized": false,
+ "headroom_base_eval_authorized": false,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 7). Flags are read by every wrapper (common_e9.guard) together with a Slurm allocation check (except stage_login, which runs on the Turing login node). a9_check_authorized and headroom_base_eval_authorized load the target WITHOUT its LoRA and therefore need the user's explicit exception to the 2026-09-08 LoRA deployment target rule (research_operating_policy.md; README section 2.6). 2026-11-07: G1 staging authorized (lead, under the user-approved rebuttal plan; GPU cap raised to 6, E9 runs on node09 with the identity jobs on node08). A9 and headroom base runs stay off (policy exception not granted). 2026-11-07: G2 S1 preflight authorized, chained afterok on the node09 stage job (E9_STAGED_OK is its gate). 2026-11-07: G2 released (identity b71ac776 reproduced on node08; nacha/medical preflight contracts differ from the paper only in the pre-registered domain fields; decoded rollouts in-domain) -> S1 authorized (node09). 2026-11-07: G3 S1 complete (audit: nacha mean output 3,825 tok, medical 884; 0 ineligible) -> G4 fit preflights authorized (targets on node09 after E4's eval preflights; 2 identity fits on node08). 2026-11-07: G4 fit preflights released (4 target fits + 2 identity fits reproducing L1 step-1 losses) -> G5 eval preflights authorized. 2026-11-08: G5 released (5/5 eval preflights incl. identity) ; O1/O2 off (A2) -> G6 fits authorized. 2026-11-08: G6 fits 8/8 (0 problems), export audit done, test releases staged -> G7 test authorized (node09, after E4's RelaySpec refits)."
+}

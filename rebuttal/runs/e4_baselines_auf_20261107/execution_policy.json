@@ -1,0 +1,12 @@
+{
+ "stage_authorized": true,
+ "capture_preflight_authorized": true,
+ "capture_authorized": true,
+ "fit_preflight_authorized": true,
+ "eval_preflight_authorized": true,
+ "fit_authorized": true,
+ "relayspec_refit_authorized": true,
+ "eval_authorized": true,
+ "retime_own_loss_authorized": false,
+ "note": "E4 prepared 2026-11-07; nothing launched or authorized. BLOCKED at G0: the Table 6 SD2/OmniDraft code, data, prompts and checkpoints are in the partner's private /home/mukund.hebbar/sd2_baseline (README 2). Each flag is set to true by the operator only for the next stage, after the user's go-ahead and after the previous gate passed (README 8); then the code bundle is rebuilt and uploaded. capture_* and relayspec_refit_* are used only in case A2; retime_own_loss only for the optional O1. 2026-11-07: G1 approved by the lead (bind_check PASSED, binding 2351db8a; per-cell diffs = loss switch / --skip-ar only) -> G2 staging authorized (node09). 2026-11-07: G2 E4_STAGED_OK (59508: 0 bad pins, 0 intake mismatches, models OK, freeze OK) -> capture preflight authorized. 2026-11-07: capture preflight released (3 runs, 0 problems; A5 rows/widths/group_id order) -> full capture authorized. 2026-11-07: capture released (3 runs, 0 problems) -> fit preflight authorized; submitted as 1-GPU chain now + 2-GPU chain after E9's nacha capture (node09 cap 2 GPUs). 2026-11-07: fit preflights released (9 runs, 0 problems) -> eval preflight authorized. 2026-11-07: eval preflights released (12 runs, 0 problems) -> fits + RelaySpec refits authorized (node09 serial chain). 2026-11-08: fits (18) + RelaySpec refits (9) released, 0 problems -> evaluations authorized (node09, after E9 test)."
+}

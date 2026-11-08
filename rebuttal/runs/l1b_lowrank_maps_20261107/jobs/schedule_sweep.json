@@ -1,0 +1,1283 @@
+{
+ "stage": "sweep",
+ "jobs": 63,
+ "gpu_jobs": 60,
+ "cpu_jobs": 3,
+ "estimated_gpu_hours": 8.13,
+ "time_limit_envelope_gpu_hours": 50.0,
+ "estimated_wall_hours": 2.03,
+ "max_concurrent_gpus": 4,
+ "node": "node08",
+ "lanes": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "fit_kicad_subset43_maps_r384_lr1e-3",
+     "fit_kicad_subset43_maps_r384_lr3e-4",
+     "fit_kicad_subset43_maps_r768_lr1e-3",
+     "fit_kicad_subset43_maps_r768_lr3e-4",
+     "fit_kicad_subset43_mapsdelta_r180_lr1e-3",
+     "fit_kicad_subset43_mapsdelta_r180_lr3e-4",
+     "fit_kicad_subset43_mapsdelta_r384_lr1e-3",
+     "fit_kicad_subset43_mapsdelta_r384_lr3e-4",
+     "fit_kicad_subset43_mapsdelta_r768_lr1e-3",
+     "fit_kicad_subset43_mapsdelta_r768_lr3e-4",
+     "fit_math_subset43_maps_r384_lr1e-3",
+     "fit_math_subset43_maps_r384_lr3e-4",
+     "fit_math_subset43_maps_r768_lr1e-3",
+     "fit_math_subset43_maps_r768_lr3e-4",
+     "fit_math_subset43_mapsdelta_r180_lr1e-3",
+     "fit_math_subset43_mapsdelta_r180_lr3e-4",
+     "fit_math_subset43_mapsdelta_r384_lr1e-3",
+     "fit_math_subset43_mapsdelta_r384_lr3e-4",
+     "fit_math_subset43_mapsdelta_r768_lr1e-3",
+     "fit_math_subset43_mapsdelta_r768_lr3e-4",
+     "fit_nanocoder_subset43_maps_r384_lr1e-3",
+     "fit_nanocoder_subset43_maps_r384_lr3e-4",
+     "fit_nanocoder_subset43_maps_r768_lr1e-3",
+     "fit_nanocoder_subset43_maps_r768_lr3e-4",
+     "fit_nanocoder_subset43_mapsdelta_r180_lr1e-3",
+     "fit_nanocoder_subset43_mapsdelta_r180_lr3e-4",
+     "fit_nanocoder_subset43_mapsdelta_r384_lr1e-3",
+     "fit_nanocoder_subset43_mapsdelta_r384_lr3e-4",
+     "fit_nanocoder_subset43_mapsdelta_r768_lr1e-3",
+     "fit_nanocoder_subset43_mapsdelta_r768_lr3e-4"
+    ],
+    [
+     "fit_kicad_subset43_maps_r384_lr1e-4",
+     "fit_kicad_subset43_maps_r384_lr3e-5",
+     "fit_kicad_subset43_maps_r768_lr1e-4",
+     "fit_kicad_subset43_maps_r768_lr3e-5",
+     "fit_kicad_subset43_mapsdelta_r180_lr1e-4",
+     "fit_kicad_subset43_mapsdelta_r180_lr3e-5",
+     "fit_kicad_subset43_mapsdelta_r384_lr1e-4",
+     "fit_kicad_subset43_mapsdelta_r384_lr3e-5",
+     "fit_kicad_subset43_mapsdelta_r768_lr1e-4",
+     "fit_kicad_subset43_mapsdelta_r768_lr3e-5",
+     "fit_math_subset43_maps_r384_lr1e-4",
+     "fit_math_subset43_maps_r384_lr3e-5",
+     "fit_math_subset43_maps_r768_lr1e-4",
+     "fit_math_subset43_maps_r768_lr3e-5",
+     "fit_math_subset43_mapsdelta_r180_lr1e-4",
+     "fit_math_subset43_mapsdelta_r180_lr3e-5",
+     "fit_math_subset43_mapsdelta_r384_lr1e-4",
+     "fit_math_subset43_mapsdelta_r384_lr3e-5",
+     "fit_math_subset43_mapsdelta_r768_lr1e-4",
+     "fit_math_subset43_mapsdelta_r768_lr3e-5",
+     "fit_nanocoder_subset43_maps_r384_lr1e-4",
+     "fit_nanocoder_subset43_maps_r384_lr3e-5",
+     "fit_nanocoder_subset43_maps_r768_lr1e-4",
+     "fit_nanocoder_subset43_maps_r768_lr3e-5",
+     "fit_nanocoder_subset43_mapsdelta_r180_lr1e-4",
+     "fit_nanocoder_subset43_mapsdelta_r180_lr3e-5",
+     "fit_nanocoder_subset43_mapsdelta_r384_lr1e-4",
+     "fit_nanocoder_subset43_mapsdelta_r384_lr3e-5",
+     "fit_nanocoder_subset43_mapsdelta_r768_lr1e-4",
+     "fit_nanocoder_subset43_mapsdelta_r768_lr3e-5"
+    ]
+   ],
+   "wall_minutes": 122.0,
+   "gpus_per_job": 2
+  }
+ ],
+ "commands": {
+  "fit_math_subset43_mapsdelta_r180_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r180_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r180_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r180_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r180_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r180_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r180_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r180_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r180_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r180_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r180_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r180_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r180"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r384_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r384_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r384_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r384_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r384_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r384_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r384_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r384_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r384_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r384_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r384_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r384_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r768_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r768_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r768_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r768_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r768_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r768_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r768_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r768_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r768_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_mapsdelta_r768_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_mapsdelta_r768_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_mapsdelta_r768_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "mapsdelta_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r384_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r384_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r384_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r384_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r384_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r384_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r384_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r384_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r384_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r384_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r384_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r384_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r384"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r768_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r768_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r768_lr3e-5": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-5",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r768_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r768_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r768_lr1e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r768_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r768_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r768_lr3e-4": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "3e-4",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_math_subset43_maps_r768_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "fit_kicad_subset43_maps_r768_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.6,
+   "after": []
+  },
+  "fit_nanocoder_subset43_maps_r768_lr1e-3": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_fit.py",
+    "--lr",
+    "1e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_nanocoder_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_r768"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.3,
+   "after": []
+  },
+  "exportidx_s1_s43_math": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_export_index.py",
+    "--stage",
+    "s1",
+    "--subset",
+    "43",
+    "--domain",
+    "math"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 10,
+   "after": [
+    "__ALL_FITS__"
+   ]
+  },
+  "exportidx_s1_s43_kicad": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_export_index.py",
+    "--stage",
+    "s1",
+    "--subset",
+    "43",
+    "--domain",
+    "kicad"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 10,
+   "after": [
+    "__ALL_FITS__"
+   ]
+  },
+  "exportidx_s1_s43_nanocoder": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_export_index.py",
+    "--stage",
+    "s1",
+    "--subset",
+    "43",
+    "--domain",
+    "nanocoder"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 10,
+   "after": [
+    "__ALL_FITS__"
+   ]
+  }
+ }
+}

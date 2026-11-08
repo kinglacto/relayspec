@@ -1,0 +1,105 @@
+{
+ "stage": "c1",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 6,
+ "gpu_jobs": 6,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.3,
+ "time_limit_envelope_gpu_hours": 2.0,
+ "cpu_core_hours": 0.0,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "evpf_T3_chat_p0",
+     "evpf_T5_gsm_p0"
+    ],
+    [
+     "evpf_T3_math_p0",
+     "evpf_T5_math_p0"
+    ],
+    [
+     "evpf_T5_chat_p0"
+    ],
+    [
+     "evpf_T5_code_p0"
+    ]
+   ],
+   "wall_minutes": 6.0
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "evpf_T3_math_p0",
+   "est": 3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "evpf_T3_chat_p0",
+   "est": 3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "evpf_T5_math_p0",
+   "est": 3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "evpf_T5_gsm_p0",
+   "est": 3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "evpf_T5_code_p0",
+   "est": 3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "evpf_T5_chat_p0",
+   "est": 3,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  }
+ ]
+}

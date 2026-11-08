@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\caption{Throughput relative to the native drafter with math-only (NuminaMath) or in-domain fitting data, 16,384 target trajectories each. Each column group compares fits on one fixed prompt set: UltraFeedback Chat, held-out CodeAlpaca, and the LiveCodeBench Code cohort of Table~\ref{tab:main}, which the CodeAlpaca fit never sees. Closed form solves only the feature term of Eq.~\ref{eq:mse} on the in-domain data. $\pm$: SD over three fits on different training subsets. Details: Appendix~\ref{app:expansion-domain}.}
+\label{tab:domain-main}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+&\multicolumn{3}{c}{Chat}&\multicolumn{3}{c}{CodeAlpaca}&\multicolumn{2}{c}{LiveCodeBench}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Target $\leftarrow$ drafter&Math fit&In-domain&Closed&Math fit&In-domain&Closed&Math fit&Code fit\\\midrule
+\input{generated/domain_rows}
+\end{tabular}
+\end{table}

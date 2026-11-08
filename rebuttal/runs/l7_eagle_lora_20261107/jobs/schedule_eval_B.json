@@ -1,0 +1,303 @@
+{
+ "stage": "eval",
+ "part": "B",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 10,
+ "gpu_jobs": 10,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 6.97,
+ "time_limit_envelope_gpu_hours": 30.0,
+ "estimated_wall_hours_laned": 3.48,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "ev_lora_r128_kicad_p0_w0",
+     "ev_lora_r128_lr0.001_kicad_p0_w0",
+     "ev_lora_r302_kicad_p0_w0",
+     "ev_maps_kicad_p0_w0",
+     "ev_maps_lr0.0003_kicad_p0_w0"
+    ],
+    [
+     "ev_lora_r128_kicad_p0_w1",
+     "ev_lora_r128_lr0.001_kicad_p0_w1",
+     "ev_lora_r302_kicad_p0_w1",
+     "ev_maps_kicad_p0_w1",
+     "ev_maps_lr0.0003_kicad_p0_w1"
+    ]
+   ],
+   "wall_minutes": 209.0
+  }
+ ],
+ "commands": {
+  "ev_maps_kicad_p0_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_maps_kicad_p0_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_lora_r128_kicad_p0_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r128_kicad_p0_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r302_kicad_p0_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r302_kicad_p0_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r302",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_maps_lr0.0003_kicad_p0_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps_lr0.0003",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_maps_lr0.0003_kicad_p0_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "maps_lr0.0003",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 37,
+   "after": []
+  },
+  "ev_lora_r128_lr0.001_kicad_p0_w0": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "0",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  },
+  "ev_lora_r128_lr0.001_kicad_p0_w1": {
+   "cmds": [
+    [
+     "eagle",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_evaluate.py",
+      "--arm",
+      "lora_r128_lr0.001",
+      "--domain",
+      "kicad",
+      "--timing-pass",
+      "0",
+      "--worker",
+      "1",
+      "--workers",
+      "2"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 45,
+   "after": []
+  }
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "passed": false,
+ "results": [
+  {
+   "test": "t1_static_contracts",
+   "passed": true,
+   "info": null
+  },
+  {
+   "test": "t2_fit_wrapper",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l45_maps_vs_lora_20261107/test_cpu.py\", line 70, in t2_fit_wrapper\n    mod.execution_guard(preflight=pf); raise AssertionError('guard did not refuse')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l45_maps_vs_lora_20261107/l4_fit.py\", line 109, in execution_guard\n    raise RuntimeError('GPU work requires a recorded Slurm allocation.')\nRuntimeError: GPU work requires a recorded Slurm allocation.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l45_maps_vs_lora_20261107/test_cpu.py\", line 44, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l45_maps_vs_lora_20261107/test_cpu.py\", line 72, in t2_fit_wrapper\n    assert 'execution_policy.json' in str(e)\nAssertionError\n"
+  },
+  {
+   "test": "t3_small_data_rule_and_manifests",
+   "passed": true,
+   "info": {
+    "paper_small_manifests": "prefixes of the 4,096 manifests; worker.sh --epochs 1 --max-steps N/8",
+    "ours": "12 nested prefix manifests verified"
+   }
+  },
+  {
+   "test": "t4_eval_wrapper",
+   "passed": true,
+   "info": {
+    "argument_rules": 8
+   }
+  },
+  {
+   "test": "t5_offtask_rendering",
+   "passed": true,
+   "info": {
+    "kicad->math": 98.078125,
+    "nanocoder->math": 98.078125,
+    "math->kicad": 299.703125,
+    "nanocoder->kicad": 299.703125,
+    "math->nanocoder": 56.96875,
+    "kicad->nanocoder": 56.96875
+   }
+  },
+  {
+   "test": "t6_jobs",
+   "passed": true,
+   "info": {
+    "fit_preflight": {
+     "jobs": 9,
+     "gpu_h": 0.15,
+     "envelope": 3.0
+    },
+    "eval_preflight": {
+     "jobs": 18,
+     "gpu_h": 0.35,
+     "envelope": 4.5
+    },
+    "l4_fit": {
+     "jobs": 27,
+     "gpu_h": 0.83,
+     "envelope": 12.0,
+     "wall_h": 0.21
+    },
+    "l4_fit+o1": {
+     "jobs": 51,
+     "gpu_h": 1.65,
+     "envelope": 24.0,
+     "wall_h": 0.41
+    },
+    "l4_eval": {
+     "jobs": 27,
+     "gpu_h": 5.14,
+     "envelope": 15.0,
+     "wall_h": 1.31
+    },
+    "l4_eval+o1": {
+     "jobs": 51,
+     "gpu_h": 9.63,
+     "envelope": 28.3,
+     "wall_h": 2.43
+    },
+    "l5_eval": {
+     "jobs": 42,
+     "gpu_h": 8.05,
+     "envelope": 23.3,
+     "wall_h": 2.02
+    }
+   }
+  },
+  {
+   "test": "t7_release_derivation_and_schedule",
+   "passed": true,
+   "info": {
+    "example_offtask_diff": [
+     "case.eval",
+     "case.l5_workload",
+     "checkpoint_sha",
+     "code.l45/l45_eval.py",
+     "eval_sha",
+     "timing_pass"
+    ],
+    "example_ontask_diff": [
+     "code.l45/l45_eval.py",
+     "timing_pass"
+    ]
+   }
+  },
+  {
+   "test": "t8_l1_bindings",
+   "passed": true,
+   "info": {
+    "l1_files": 7
+   }
+  }
+ ]
+}

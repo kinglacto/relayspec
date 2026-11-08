@@ -1,0 +1,36 @@
+{
+ "stage": "pca",
+ "jobs": 1,
+ "gpu_jobs": 1,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.02,
+ "time_limit_envelope_gpu_hours": 0.25,
+ "estimated_wall_hours": 0.02,
+ "max_concurrent_gpus": 4,
+ "node": "node08",
+ "lanes": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "pca"
+    ]
+   ],
+   "wall_minutes": 1.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "pca": {
+   "args": [
+    "rebuttal/runs/l1b_lowrank_maps_20261107/l1b_pca.py"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  }
+ }
+}

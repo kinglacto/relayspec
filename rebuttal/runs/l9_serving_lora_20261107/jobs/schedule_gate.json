@@ -1,0 +1,109 @@
+{
+ "stage": "gate",
+ "node": "node08",
+ "lanes": [
+  [
+   "body_gate_c1",
+   "body_gate_c32",
+   "mapped_gate_c1",
+   "mapped_gate_c32",
+   "pooled_maps_gate_c1_kicad"
+  ],
+  [
+   "body_gate_c1_kicad",
+   "body_gate_c32_permuted",
+   "mapped_gate_c1_kicad",
+   "pooled_body_gate_c1_kicad"
+  ]
+ ],
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "jobs": 9,
+ "gpu_jobs": 9,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.53,
+ "time_limit_envelope_gpu_hours": 3.0,
+ "wall_minutes_estimate": 17.5,
+ "job_table": [
+  {
+   "name": "mapped_gate_c1",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "mapped_gate_c32",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_gate_c1",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_gate_c32",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_gate_c1_kicad",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "pooled_body_gate_c1_kicad",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "mapped_gate_c1_kicad",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "pooled_maps_gate_c1_kicad",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  },
+  {
+   "name": "body_gate_c32_permuted",
+   "est": 3.5,
+   "limit": 20,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+\begin{table}[!htbp]\centering\caption{EAGLE-3 with three input maps, on 128 prompts per workload. The reference is the unadapted drafter, and RelaySpec throughput averages its timing passes.}
+\label{tab:eagle-main}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+&&\multicolumn{2}{c}{Throughput (tokens/s)}& &\multicolumn{2}{c}{$\tau$}\\
+\cmidrule(lr){3-4}\cmidrule(lr){6-7}
+Setting &Workload &Reference &RelaySpec &Ratio $\times$ref &Reference &RelaySpec\\\midrule
+\input{generated/eagle_rows}
+\end{tabular}
+\end{table}

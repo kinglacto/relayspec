@@ -1,0 +1,85 @@
+{
+ "stage": "o1",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 4,
+ "gpu_jobs": 4,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 1.02,
+ "time_limit_envelope_gpu_hours": 2.75,
+ "cpu_core_hours": 0.0,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "ar_chat"
+    ],
+    [
+     "ar_math"
+    ],
+    [
+     "ar_code"
+    ],
+    [
+     "ar_gsm"
+    ]
+   ],
+   "wall_minutes": 19.7
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "ar_math",
+   "est": 18.6,
+   "limit": 50,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ar_gsm",
+   "est": 8.6,
+   "limit": 25,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ar_code",
+   "est": 14.3,
+   "limit": 40,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "ar_chat",
+   "est": 19.7,
+   "limit": 50,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  }
+ ]
+}

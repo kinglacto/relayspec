@@ -1,0 +1,188 @@
+{
+ "stage": "fit",
+ "node": "node09",
+ "lanes": 1,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 9,
+ "gpu_jobs": 8,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 2.13,
+ "time_limit_envelope_gpu_hours": 6.67,
+ "estimated_lane_wall_hours": 1.07,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "fit_nacha_subset43_body_r128",
+     "fit_nacha_subset43_maps_full",
+     "fit_nacha_subset44_body_r128",
+     "fit_nacha_subset44_maps_full",
+     "fit_medical_subset43_body_r128",
+     "fit_medical_subset43_maps_full",
+     "fit_medical_subset44_body_r128",
+     "fit_medical_subset44_maps_full"
+    ]
+   ],
+   "wall_minutes": 64.0,
+   "gpus_per_job": 2
+  },
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  }
+ ],
+ "commands": {
+  "fit_nacha_subset43_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_nacha_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 30,
+   "est": 11,
+   "after": []
+  },
+  "fit_nacha_subset44_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_nacha_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 30,
+   "est": 11,
+   "after": []
+  },
+  "fit_medical_subset43_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_medical_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 5,
+   "after": []
+  },
+  "fit_medical_subset44_maps_full": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_medical_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 5,
+   "after": []
+  },
+  "fit_nacha_subset43_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_nacha_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 30,
+   "est": 11,
+   "after": []
+  },
+  "fit_nacha_subset44_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_nacha_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 30,
+   "est": 11,
+   "after": []
+  },
+  "fit_medical_subset43_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_medical_subset43.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 5,
+   "after": []
+  },
+  "fit_medical_subset44_body_r128": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/e9_fit.py",
+    "--manifest",
+    "rebuttal/runs/e9_new_targets_20261107/s1/bind_root/manifests/4b_medical_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r128"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 20,
+   "est": 5,
+   "after": []
+  },
+  "export_index": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/export_index.py"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 180,
+   "est": 40,
+   "after": [
+    "__ALL_FITS__"
+   ]
+  }
+ }
+}

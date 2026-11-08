@@ -1,0 +1,20 @@
+\section{Theoretical observations}\label{app:theory}
+\textbf{Proposition 1.} At one proposal position let $p$ be the new target's next-token distribution and $q_c$ the drafter's proposal distribution given contexts $c$. Speculative sampling accepts with probability $a(q)=\sum_x\min(p(x),q(x))=1-\operatorname{TV}(p,q)$, so by the triangle inequality $|a(q_{\widehat c})-a(q_{c^{(o)}})|\le\operatorname{TV}(q_{\widehat c},q_{c^{(o)}})\le L\|\widehat c-c^{(o)}\|$, and $\|\widehat c_t-c^{(o)}_t\|=\|c^{(o)}_t\|\sqrt{D(\widehat c_t,c^{(o)}_t)}$ by Equation~\ref{eq:norm-error}, ignoring its $10^{-6}$ term. Under greedy decoding the same distance controls acceptance whenever the induced logit change stays below the drafter's top-1 margin. $L$ is not measured, so the bound identifies the quantity reconstruction should minimize, not the size of the gap. \hfill$\square$
+
+\textbf{Interface residual and transfer quality.} Table~\ref{tab:theory-residual} lists the closed-form map's normalized context error on its own fitting features against the iterative same-dataset fit's throughput relative to native (Table~\ref{tab:same-domain}). Over these six settings the Pearson correlation is $-0.91$ (Spearman $-0.83$); with six points this is indicative rather than conclusive.
+\begin{table}[ht]\centering
+\caption{Closed-form context error and same-dataset throughput relative to native.}
+\label{tab:theory-residual}
+\footnotesize
+\begin{tabular}{@{}llrr@{}}\toprule
+Pair & Dataset & Context error & $\times$native\\\midrule
+Qwen3-8B $\leftarrow$ Qwen3-4B & CodeAlpaca & 0.167 & 0.936\\
+Qwen3-8B $\leftarrow$ Qwen3-4B & Chat & 0.197 & 0.993\\
+Qwen3-4B $\leftarrow$ Qwen3-8B & CodeAlpaca & 0.192 & 0.905\\
+Qwen3-4B $\leftarrow$ Qwen3-8B & Chat & 0.231 & 0.903\\
+Llama3.1-8B $\leftarrow$ Qwen3-4B & CodeAlpaca & 0.257 & 0.761\\
+Llama3.1-8B $\leftarrow$ Qwen3-4B & Chat & 0.302 & 0.665\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Supervised positions per input dimension.} A NuminaMath trajectory of the Qwen3-8B $\leftarrow$ Qwen3-4B cohort averages 1,315 tokens, so supervising 25\% of positions gives 329.5 supervised positions per trajectory. With $d_t=4{,}096$, the fits of Figure~\ref{fig:scaling-main} with 16, 128, 512, 1,024, 2,048, 4,096, 8,192 and 16,384 trajectories have $n/d_t\approx$ 1.3, 10, 41, 82, 165, 330, 659 and 1,318 (throughputs in Table~\ref{tab:scaling-complete}). Positions within a trajectory are correlated, so these ratios are indicative. Qwen3-32B has $d_t=5{,}120$, hence the factor 1.25.

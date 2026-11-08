@@ -1,0 +1,19 @@
+{
+ "pair": "T2",
+ "task_placeholder": "chat",
+ "shards": [
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+  "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json"
+ ],
+ "preflight_shard": 0,
+ "cohort": "experiments/specbench_t1_20260925/data/specbench_t1_cohort.json",
+ "source": "the paper's Table 5 shards, used in place (T2 renders identically: Qwen3-4B and Qwen3-8B tokenizer files are byte-identical; workloads/qwen/* are shared by configs/T1.json and T2.json)",
+ "shard_sha256": [
+  "b809fee765c70996c1efbed07e6cb3e7519f89d15e6e9466c008f6c3fc15cba7",
+  "4d0420167bc0530cd2db94cdc085abb9632b06a74645253d7bade6b29ce2685f",
+  "da65c8b1ff28aa7c7bb312c3a7f210b883a910df819aed98a81a1d9377582a2b",
+  "4f9b5c1d6485ff78b94d66ddaf63821a5e50414bb4115327c99d24599f66086b"
+ ]
+}

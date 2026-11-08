@@ -1,0 +1,394 @@
+{
+ "design": "experiments/specbench_t1_20260925 transposed to --pair T4; only the target-family rendering differs",
+ "source": {
+  "url": "https://raw.githubusercontent.com/hemingkx/Spec-Bench/main/data/spec_bench/question.jsonl",
+  "repository": "hemingkx/Spec-Bench",
+  "path": "data/spec_bench/question.jsonl",
+  "local_copy": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/specbench_question.jsonl",
+  "sha256": "4b6d33e79484f9841c487ee87d1cf6aa8c6066f61d5d482ff09e5a007fafdf04",
+  "records": 480,
+  "note": "byte copy of experiments/specbench_t1_20260925/data/specbench_question.jsonl (same sha256)"
+ },
+ "rendering": {
+  "builder": "experiments/dflash_phase2_20260913/t4/upstream/experiments/auf_vllm/build_workload_manifests.py (llama family), with the fixed historical date of the canonical T4 workloads",
+  "turns": "first turn only; single user message; no system prompt; no suffix",
+  "template": "Llama-3.1 chat template (chat_template.jinja e10ca381...), add_generation_prompt=True, date_string='11 Sep 2026', rendered to text then encode(add_special_tokens=False)",
+  "llama_date": "11 Sep 2026",
+  "llama_date_source": "experiments/dflash_phase2_20260913/data/workloads/llama/math_confirmation.json",
+  "tokenizer": "unsloth/Llama-3.1-8B-Instruct revision 4699cc75 (byte copy rebuttal/runs/e3_t4_mixed_20261107/sources/llama_tokenizer = node model_staging/phase2_llama/llama8-source tokenizer files)",
+  "tokenizer_sha256": {
+   "chat_template.jinja": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465",
+   "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+   "config.json": "ad98082c6bc4ea7078915219241814762be259de16d6ca5f170ba02820b3928b"
+  },
+  "transformers": "5.3.0",
+  "tokenizers": "0.22.2",
+  "historical_t4_rows_rerendered_identically": {
+   "chat_confirmation": 128,
+   "chat_development": 128,
+   "chat_warmup": 4,
+   "code_confirmation": 128,
+   "code_development": 128,
+   "code_warmup": 4,
+   "gsm_confirmation": 128,
+   "gsm_development": 128,
+   "gsm_warmup": 4,
+   "math_confirmation": 128,
+   "math_development": 128,
+   "math_warmup": 4,
+   "warmup": 16,
+   "total": 1056
+  },
+  "tokenize_true_path_identical": 480,
+  "evaluator_fallback_note": "evaluate.py uses the stored prompt_token_ids (always present). Its fallback (no date_string) would render the template default 'Today Date: 26 Jul 2024'; for all 480 prompts that is the only difference."
+ },
+ "identical_to_t1_cohort_except_prompt_token_ids": true,
+ "multi_turn_first_turn_only": {
+  "mt_bench_questions": 80,
+  "second_turns_dropped": 80
+ },
+ "categories": {
+  "mt_bench": {
+   "count": 80,
+   "specbench_categories": [
+    "coding",
+    "extraction",
+    "humanities",
+    "math",
+    "reasoning",
+    "roleplay",
+    "stem",
+    "writing"
+   ],
+   "prompt_tokens": {
+    "n": 80,
+    "min": 47,
+    "mean": 100.7,
+    "median": 73,
+    "p90": 214,
+    "p99": 366,
+    "max": 384
+   }
+  },
+  "translation": {
+   "count": 80,
+   "specbench_categories": [
+    "translation"
+   ],
+   "prompt_tokens": {
+    "n": 80,
+    "min": 49,
+    "mean": 76.2,
+    "median": 74,
+    "p90": 101,
+    "p99": 123,
+    "max": 140
+   }
+  },
+  "summarization": {
+   "count": 80,
+   "specbench_categories": [
+    "summarization"
+   ],
+   "prompt_tokens": {
+    "n": 80,
+    "min": 182,
+    "mean": 752.2,
+    "median": 688,
+    "p90": 1286,
+    "p99": 1451,
+    "max": 1456
+   }
+  },
+  "qa": {
+   "count": 80,
+   "specbench_categories": [
+    "qa"
+   ],
+   "prompt_tokens": {
+    "n": 80,
+    "min": 44,
+    "mean": 46.3,
+    "median": 46,
+    "p90": 49,
+    "p99": 51,
+    "max": 53
+   }
+  },
+  "math_reasoning": {
+   "count": 80,
+   "specbench_categories": [
+    "math_reasoning"
+   ],
+   "prompt_tokens": {
+    "n": 80,
+    "min": 60,
+    "mean": 92.2,
+    "median": 87,
+    "p90": 119,
+    "p99": 147,
+    "max": 148
+   }
+  },
+  "rag": {
+   "count": 80,
+   "specbench_categories": [
+    "rag"
+   ],
+   "prompt_tokens": {
+    "n": 80,
+    "min": 640,
+    "mean": 728.3,
+    "median": 725,
+    "p90": 781,
+    "p99": 822,
+    "max": 825
+   }
+  }
+ },
+ "prompt_tokens_all": {
+  "n": 480,
+  "min": 44,
+  "mean": 299.3,
+  "median": 91,
+  "p90": 758,
+  "p99": 1340,
+  "max": 1456
+ },
+ "context_check": {
+  "cap": 2048,
+  "t4_max_context": 8192,
+  "llama_max_position_embeddings": 131072,
+  "qwen3_4b_dflash_draft_max_position_embeddings": 40960,
+  "max_prompt_plus_cap": 3504,
+  "violations": 0,
+  "prompts_over_historical_3056_rule": 0,
+  "prompts_over_1024": 19
+ },
+ "duplicate_first_turns": [],
+ "sharding": {
+  "rule": "T1 rule: per group, random.Random(f'{seed}:{group}').shuffle of question_id order, 20 per shard; seed = 20260925 + attempt, first attempt whose shard-0 canonical preflight is 8 real rows covering all six groups",
+  "seed": 20260925,
+  "attempt": 1,
+  "shuffle_seed_used": 20260926,
+  "attempts": [
+   {
+    "seed": 20260925,
+    "picks": [
+     "qa",
+     "qa",
+     "pad",
+     "translation",
+     "math_reasoning",
+     "summarization",
+     "rag",
+     "summarization"
+    ],
+    "accepted": false
+   },
+   {
+    "seed": 20260926,
+    "picks": [
+     "qa",
+     "qa",
+     "mt_bench",
+     "math_reasoning",
+     "translation",
+     "mt_bench",
+     "rag",
+     "summarization"
+    ],
+    "accepted": true
+   }
+  ],
+  "t1_shuffle_seed_used": 20260926,
+  "same_seed_as_t1": true,
+  "shard_membership_identical_to_t1": true,
+  "shards": 4,
+  "real_per_shard": 120,
+  "per_group_per_shard": 20,
+  "pads_per_shard": 8,
+  "pad_source": {
+   "translation": 4,
+   "qa": 4
+  },
+  "pad_rule": "exact copies of the first 4 translation and 4 qa rows (question_id order) of the next shard; id suffix #pad; excluded from metrics",
+  "files": {
+   "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard0.json": {
+    "sha256": "ed9f047c932349972fc1fd2967a93c07273a5333e7ee0605468fa882b6d79468",
+    "rows": 128,
+    "real_by_category": {
+     "mt_bench": 20,
+     "translation": 20,
+     "summarization": 20,
+     "qa": 20,
+     "math_reasoning": 20,
+     "rag": 20
+    }
+   },
+   "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard1.json": {
+    "sha256": "22bb2619e078044b06e55b9b8cb0e241f8afdc7568405f09968eb1affe79cb1e",
+    "rows": 128,
+    "real_by_category": {
+     "mt_bench": 20,
+     "translation": 20,
+     "summarization": 20,
+     "qa": 20,
+     "math_reasoning": 20,
+     "rag": 20
+    }
+   },
+   "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard2.json": {
+    "sha256": "5c6fd88fa9aefe14490b573b2f3b8e93e744730dd3ff0b04d5d3f090aeb3d2ed",
+    "rows": 128,
+    "real_by_category": {
+     "mt_bench": 20,
+     "translation": 20,
+     "summarization": 20,
+     "qa": 20,
+     "math_reasoning": 20,
+     "rag": 20
+    }
+   },
+   "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard3.json": {
+    "sha256": "c2de23459e2ba0cd9576314c7661cea82f67f9093dad5092c06959827ee1ca5f",
+    "rows": 128,
+    "real_by_category": {
+     "mt_bench": 20,
+     "translation": 20,
+     "summarization": 20,
+     "qa": 20,
+     "math_reasoning": 20,
+     "rag": 20
+    }
+   }
+  }
+ },
+ "preflight": {
+  "file": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/shards/specbench_t4_shard0.json",
+  "rule": "evaluate.py --preflight: sorted by len(json.dumps(row)), indices [0, 18, 36, 54, 72, 90, 108, 127], caps 1/16/64/64/64/64/64/2048",
+  "rows": [
+   {
+    "index": 0,
+    "id": "specbench:367",
+    "category": "qa",
+    "prompt_tokens": 44,
+    "cap": 1
+   },
+   {
+    "index": 18,
+    "id": "specbench:333",
+    "category": "qa",
+    "prompt_tokens": 49,
+    "cap": 16
+   },
+   {
+    "index": 36,
+    "id": "specbench:141",
+    "category": "mt_bench",
+    "prompt_tokens": 61,
+    "cap": 64
+   },
+   {
+    "index": 54,
+    "id": "specbench:427",
+    "category": "math_reasoning",
+    "prompt_tokens": 77,
+    "cap": 64
+   },
+   {
+    "index": 72,
+    "id": "specbench:240",
+    "category": "translation",
+    "prompt_tokens": 100,
+    "cap": 64
+   },
+   {
+    "index": 90,
+    "id": "specbench:138",
+    "category": "mt_bench",
+    "prompt_tokens": 366,
+    "cap": 64
+   },
+   {
+    "index": 108,
+    "id": "specbench:513",
+    "category": "rag",
+    "prompt_tokens": 722,
+    "cap": 64
+   },
+   {
+    "index": 127,
+    "id": "specbench:317",
+    "category": "summarization",
+    "prompt_tokens": 1451,
+    "cap": 2048
+   }
+  ],
+  "t1_rows": [
+   {
+    "index": 0,
+    "id": "specbench:367",
+    "category": "qa",
+    "prompt_tokens": 21,
+    "cap": 1
+   },
+   {
+    "index": 18,
+    "id": "specbench:339",
+    "category": "qa",
+    "prompt_tokens": 28,
+    "cap": 16
+   },
+   {
+    "index": 36,
+    "id": "specbench:155",
+    "category": "mt_bench",
+    "prompt_tokens": 34,
+    "cap": 64
+   },
+   {
+    "index": 54,
+    "id": "specbench:464",
+    "category": "math_reasoning",
+    "prompt_tokens": 53,
+    "cap": 64
+   },
+   {
+    "index": 72,
+    "id": "specbench:240",
+    "category": "translation",
+    "prompt_tokens": 78,
+    "cap": 64
+   },
+   {
+    "index": 90,
+    "id": "specbench:138",
+    "category": "mt_bench",
+    "prompt_tokens": 345,
+    "cap": 64
+   },
+   {
+    "index": 108,
+    "id": "specbench:513",
+    "category": "rag",
+    "prompt_tokens": 725,
+    "cap": 64
+   },
+   {
+    "index": 127,
+    "id": "specbench:317",
+    "category": "summarization",
+    "prompt_tokens": 1494,
+    "cap": 2048
+   }
+  ]
+ },
+ "cohort_file": {
+  "path": "rebuttal/runs/e3_t4_mixed_20261107/specbench/data/specbench_t4_cohort.json",
+  "sha256": "145f1711cd35145e245d3589845d1036ba48064f8d3c7a2a52a6fb237675e378"
+ },
+ "cohort_selection_sha256": "f6d68c77e2962b5b81f5f6c71518d32b9027fe9e8ab0a250de9f92f21b4065af"
+}

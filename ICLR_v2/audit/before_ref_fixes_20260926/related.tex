@@ -1,0 +1,29 @@
+RelaySpec builds upon feature-conditioned drafters like DFlash~\citep{chen2026dflash} and EAGLE-3~\citep{li2025eagle3}. When the target model changes, the usual remedy is to retrain or distill the drafter~\citep{zhou2024distillspec}, or to update it online from serving traffic~\citep{liu2024online}. Domain-specific drafter training can also raise acceptance on its own~\citep{hong2025domaindraft}. SD$^2$~\citep{berdoz2026steering} and OmniDraft~\citep{ramakrishnan2025omnidraft} adapt a pretrained drafter, but they still update its weights. PARD~\citep{an2026pard}, PARD-2~\citep{an2026pard2} and Osprey~\citep{bie2026osprey} avoid per-target training with target-agnostic drafters, which give up target-specific features. Text-level bridges such as universal assisted generation~\citep{hf2024uag}, TokenTiming~\citep{xiao2025tokentiming} and the algorithms of~\citet{timor2025heterogeneous} allow drafting across different vocabularies. RelaySpec instead keeps the drafter frozen and trains only its input maps (Table~\ref{tab:related}).
+
+These maps build on evidence that a single linear layer can connect independently trained networks~\citep{bansal2021stitching}. Linear maps can also transfer features between language models~\citep{chen2025stitching} and align their concept representations~\citep{huang2025cross}. RepSpec merges added linear structure into a new drafter during training~\citep{huo2026repspec}, whereas RelaySpec merges its maps into an existing frozen drafter. Because this drafter stays shared, RelaySpec also fits multi-LoRA serving systems such as S-LoRA~\citep{sheng2024slora} and Punica~\citep{chen2024punica}.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Methods that adapt a drafter to a new target. The ``Shown to support'' columns report what each paper demonstrates.}
+\label{tab:related}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{2.0cm}@{}}\toprule
+Method & Trained for a new target & Drafter frozen & Shown to support a different-size target & Shown to support a different-family target\\\midrule
+SD$^2$\newline\citep{berdoz2026steering} & Steering projections + whole drafter & No (a) & Yes (b) & No\\
+PARD-2\newline\citep{an2026pard2} & Drafter + feature projection, none in target-independent mode (c) & No (c) & Yes (c) & No\\
+Osprey\newline\citep{bie2026osprey} & Feature projection, vocabulary, whole drafter & No & Yes & Yes\\
+OmniDraft\newline\citep{ramakrishnan2025omnidraft} & Whole drafter or LoRA adapters, online & No & Yes & Yes\\
+\textbf{RelaySpec} & \textbf{Linear input maps only} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes (d)}\\\bottomrule
+\end{tabularx}
+\par\raggedright\scriptsize
+(a) The main method fine-tunes the drafter, and a frozen variant is a weaker ablation. We evaluate both (Section~\ref{sec:sd2}).
+(b) SD$^2$ does not adapt a drafter's existing feature input, so a target with a different input width is incompatible.
+(c) PARD-2 has two modes. The target-dependent mode trains a drafter with a feature projection for each target, and the target-independent mode trains nothing per target, reads no target features and serves Qwen3-8B/14B/32B unchanged (the ``Yes'').
+(d) Via a text-level token bridge.
+\end{table}
+\begin{figure}[t]
+\centering
+\begin{minipage}{.485\linewidth}\centering\includegraphics[width=\linewidth]{figures/opening_lora.pdf}\end{minipage}\hfill
+\begin{minipage}{.485\linewidth}\centering\includegraphics[width=\linewidth]{figures/opening_cross.pdf}\end{minipage}
+\caption{Single-request speedups on 128 prompts per workload. RelaySpec bars average three fits (error bars show the std. dev). Details: Tables~\ref{tab:main} and~\ref{tab:same-domain} and Appendix~\ref{app:expansion}.}
+\label{fig:headline}
+\end{figure}

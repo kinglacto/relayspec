@@ -1,0 +1,6562 @@
+{
+ "rule": "README section 2.1 / select_targets.py docstring",
+ "screened_utc": "2026-11-07T06:43:46+00:00",
+ "snapshot_utc": "2026-11-07T05:40:19+00:00",
+ "universe": 1431,
+ "screened": 353,
+ "accepted": [
+  {
+   "rank": 33,
+   "id": "paawandesai/qwen3-4b-nacha-writer",
+   "sha": "c8cb97379818f7d2d7eaa3cb25a66b2124657f97",
+   "downloads": 64,
+   "domain": "payments file generation (NACHA ACH fixed-width bank files from a plain-language payment spec)",
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "paawandesai/nacha-ach-writer"
+   ],
+   "dataset_sha": {
+    "paawandesai/nacha-ach-writer": "d2c8dcab206d5151c70c346564b27c795f814963"
+   },
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "down_proj",
+     "k_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj",
+     "v_proj",
+     "gate_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "prompts": {
+    "dataset": "paawandesai/nacha-ach-writer",
+    "rev": "d2c8dcab206d5151c70c346564b27c795f814963",
+    "subset": null,
+    "files": [
+     {
+      "path": "data/eval.jsonl",
+      "sha256": "49737a7d977f7cfc1f1e0a7cf28784567c4e0efad4b7b7642b26cc17e81d1430",
+      "heldout": true
+     },
+     {
+      "path": "data/handwritten.jsonl",
+      "sha256": "c0c39f8e0e34eaa0c0273064771d4e41ab0973196d5e1f38ee4e94345b867d47",
+      "heldout": true
+     },
+     {
+      "path": "data/holdout.jsonl",
+      "sha256": "82e80fa460187491e854231cb90b6f4625f07311cf11406d2b70cafa3bb2f48c",
+      "heldout": true
+     },
+     {
+      "path": "data/holdout_ood.jsonl",
+      "sha256": "8ed04cfb114052112bc353179d9eb5bb52266dd25ad23ee14dd232ebe3dd4c42",
+      "heldout": true
+     },
+     {
+      "path": "data/names_only.jsonl",
+      "sha256": "b055df6be22772b087f045a6ae51b94951bdda36d32f182acdb67b13680fa16a",
+      "heldout": true
+     },
+     {
+      "path": "data/size_only.jsonl",
+      "sha256": "14870dcc7fad9e8e83d0a1ebf7353a79b2e86533214c22284418d3add49232d0",
+      "heldout": true
+     },
+     {
+      "path": "data/train.jsonl",
+      "sha256": "3398570ae48a48ac75dc3073141cfbfe3dd87efe1cd002409474debbec30af83",
+      "heldout": false
+     },
+     {
+      "path": "data/train_v7.jsonl",
+      "sha256": "e057fd6ea04f4465f2e877f4d2a2d86cbe5c4bdb392f8ae58fa98f90c398e115",
+      "heldout": false
+     },
+     {
+      "path": "data/wide_eval.jsonl",
+      "sha256": "2161572213f18672c935379c271ebaa632a52fd8436e667774c61f7e3f513674",
+      "heldout": true
+     }
+    ],
+    "stats": {
+     "rows": 9254,
+     "no_prompt": 0,
+     "too_long": 61,
+     "duplicate": 3000
+    },
+    "pool_unique": 5984,
+    "heldout_unique": 209,
+    "ok": true,
+    "reason": null,
+    "eval_from": "heldout"
+   }
+  },
+  {
+   "rank": 353,
+   "id": "KingLLM/medical-finetuned",
+   "sha": "11864ae4f7f27998220d6c0a5b05388496d7414f",
+   "downloads": 8,
+   "domain": "medical consultation QA (patient question -> doctor answer)",
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Malikeh1375/medical-question-answering-datasets"
+   ],
+   "dataset_sha": {
+    "Malikeh1375/medical-question-answering-datasets": "29833779cb5921f474d9f469aa85c115277bf489"
+   },
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "v_proj",
+     "q_proj",
+     "down_proj",
+     "k_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "prompts": {
+    "dataset": "Malikeh1375/medical-question-answering-datasets",
+    "rev": "29833779cb5921f474d9f469aa85c115277bf489",
+    "subset": "chatdoctor_healthcaremagic",
+    "files": [
+     {
+      "path": "chatdoctor_healthcaremagic/train-00000-of-00001-64869eb716edea01.parquet",
+      "sha256": "43ecdb9877ea39aba8915f6826dbdd84d6aac3e81783e5b20a256de6824234e9",
+      "heldout": false
+     }
+    ],
+    "stats": {
+     "rows": 112165,
+     "no_prompt": 0,
+     "too_long": 0,
+     "duplicate": 171
+    },
+    "pool_unique": 111994,
+    "heldout_unique": 0,
+    "ok": true,
+    "reason": null,
+    "eval_from": "pool"
+   }
+  }
+ ],
+ "candidates": [
+  {
+   "rank": 1,
+   "id": "diff-interpretation-tuning/loras",
+   "sha": "e20e6e6b04e6e51cb860acb06bcbb36866ce31c0",
+   "downloads": 37939,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [
+    "diff-interpretation-tuning/finetuning-data"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 2,
+   "id": "VertexAGI/amethyst-2-mini-failed",
+   "sha": "d131ef63cd8a19150e58858d6f9f2ec9004db9f0",
+   "downloads": 652,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 3,
+   "id": "Joakimpalm-Zen/Qwen3-4B-Runner-ToolUse-Q4_K_M",
+   "sha": "aa7410e1bfac43238ea713ae13e39193a8105ea7",
+   "downloads": 564,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 4,
+   "id": "kpiya/kas-4b",
+   "sha": "d0979b70aa06adca5553110f40745c040786b63e",
+   "downloads": 512,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 5,
+   "id": "HattoriHanzo1/NoQtua-4B-GGUF",
+   "sha": "df20553f17d6ca0ec4d9ceb37d43958fb4be1d75",
+   "downloads": 439,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 6,
+   "id": "AbhijitK20/qwen3-4b-terminal",
+   "sha": "f180e18c32f643e32260b066d474f99431ff6870",
+   "downloads": 379,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 7,
+   "id": "KittyLM/kittylm-qwen3-4b",
+   "sha": "885970291e00b48b8f542b9c5b438c444632407e",
+   "downloads": 309,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "KittyLM/kittylm-data"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "k_proj",
+     "q_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "KittyLM/kittylm-data",
+     "sha": "b588ade2c63d00fc2def10d42594a8a0982295bf",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "eval.jsonl",
+      "generic_systems.txt",
+      "raw_train.jsonl",
+      "raw_val.jsonl",
+      "system_prompt.txt",
+      "train.jsonl"
+     ],
+     "downloads": 35,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "KittyLM/kittylm-data: only 900 unique eligible training prompts / 100 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "KittyLM/kittylm-data",
+      "rev": "b588ade2c63d00fc2def10d42594a8a0982295bf",
+      "subset": null,
+      "files": [
+       {
+        "path": "eval.jsonl",
+        "sha256": "bda5fbec99e6b41b10c95b71d75a5cc9c1c9360da494d97241db83af034cad24",
+        "heldout": true
+       },
+       {
+        "path": "raw_train.jsonl",
+        "sha256": "5f0ea30b6df33ad44ee43075f0c68733a77cbc09ebde42a9242298dabf10c5d4",
+        "heldout": false
+       },
+       {
+        "path": "raw_val.jsonl",
+        "sha256": "48b0066655bcde64ae1df842d621b3566ad01330526aa55523294f7381ad8fd2",
+        "heldout": true
+       },
+       {
+        "path": "train.jsonl",
+        "sha256": "df44bd7d8a286c2fc429cc944927b013ae162aca55053dbe9d00c2b7204c8602",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 2000,
+       "no_prompt": 0,
+       "too_long": 0,
+       "duplicate": 1000
+      },
+      "pool_unique": 900,
+      "heldout_unique": 100,
+      "reason": "only 900 unique eligible training prompts / 100 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "KittyLM/kittylm-data: only 900 unique eligible training prompts / 100 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 8,
+   "id": "mradermacher/TurkishMedQwen3-4B-v1-GGUF",
+   "sha": "7fe6c934c9c9ab77894c6c596441526a40167b8c",
+   "downloads": 252,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "zypchn/MedQuAD-TR-alpaca"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 9,
+   "id": "QuillBytes/shakespeare",
+   "sha": "853ea9ae6527e758088d03cb380b5c269b54c57e",
+   "downloads": 239,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 10,
+   "id": "gohumanize/gohumanize-open-humanizer-qlora",
+   "sha": "e22990b28ab40f7f977c559d37dde478a36b2445",
+   "downloads": 229,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "gohumanize/gohumanize-open-humanizer-dataset"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 11,
+   "id": "aymandakir-gh/gh-apex-GGUF",
+   "sha": "631b78893604619d2e2308fe02a4f405773d2a8b",
+   "downloads": 196,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 12,
+   "id": "quill-voice/shakespeare",
+   "sha": "c761c701e267e3d5e6e0e50fc63f13c31c7b5caa",
+   "downloads": 194,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 13,
+   "id": "JevAgentHarness/AgentDecision-4B",
+   "sha": "f0e13bab484cba2f0dcd609be00253c0009686be",
+   "downloads": 178,
+   "licence": [
+    "cc-by-nc-4.0"
+   ],
+   "datasets": [
+    "JevAgentHarness/AgentDecision-train",
+    "JevAgentHarness/AgentDecisionBench"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "gate_proj",
+     "down_proj",
+     "v_proj",
+     "k_proj",
+     "q_proj",
+     "up_proj",
+     "o_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "JevAgentHarness/AgentDecision-train",
+     "sha": "2ddd0582cf5fac26383aee16ee0855d6d7b52c79",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-nc-4.0"
+     ],
+     "task_categories": [
+      "multiple-choice",
+      "text-classification"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "v0/MANIFEST.json",
+      "v0/dev.parquet",
+      "v0/dev_teacher_standin.summary.json",
+      "v0/dev_when2call.parquet",
+      "v0/mc_standin.parquet",
+      "v0/train.parquet",
+      "v0/train_teacher_standin.jsonl.summary.json",
+      "v1/MANIFEST.json",
+      "v1/build_info.json",
+      "v1/dev.parquet",
+      "v1/dev_knockout.parquet",
+      "v1/dev_recovery.parquet",
+      "v1/dev_teacher.summary.json",
+      "v1/replay_when2call.parquet",
+      "v1/train.jsonl.summary.json",
+      "v1/train.parquet"
+     ],
+     "downloads": 526,
+     "ok": false,
+     "reason": "dataset task_categories ['multiple-choice', 'text-classification'] not generative"
+    },
+    {
+     "name": "JevAgentHarness/AgentDecisionBench",
+     "sha": "f188132349fe95d96990cfb7d5b34f473374efde",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-4.0"
+     ],
+     "task_categories": [
+      "multiple-choice",
+      "text-classification"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "common_states/answers_base.jsonl.gz",
+      "common_states/answers_bosun.jsonl.gz",
+      "common_states/answers_clefflash.jsonl.gz",
+      "common_states/answers_clm.jsonl.gz",
+      "common_states/answers_decider.jsonl.gz",
+      "common_states/answers_e12.jsonl.gz",
+      "common_states/answers_e12c.jsonl.gz",
+      "common_states/answers_e14a.jsonl.gz",
+      "common_states/answers_e14ag.jsonl.gz",
+      "common_states/answers_e14g.jsonl.gz",
+      "common_states/answers_e16a.jsonl.gz",
+      "common_states/answers_e16b.jsonl.gz",
+      "common_states/answers_e17gen.jsonl.gz",
+      "common_states/answers_e18f.jsonl.gz",
+      "common_states/answers_e27s.jsonl.gz",
+      "common_states/answers_e27sp.jsonl.gz",
+      "common_states/answers_e28.jsonl.gz",
+      "common_states/answers_e31.jsonl.gz",
+      "common_states/answers_e5_mc1.jsonl.gz",
+      "common_states/answers_e5_q06.jsonl.gz",
+      "common_states/answers_e5_q17.jsonl.gz",
+      "common_states/answers_e7d_tier.jsonl.gz",
+      "common_states/answers_imajev.jsonl.gz",
+      "common_states/answers_intern.jsonl.gz",
+      "common_states/answers_jev.jsonl.gz",
+      "common_states/answers_jevk5.jsonl.gz",
+      "common_states/answers_laya.jsonl.gz",
+      "common_states/answers_oaidec.jsonl.gz",
+      "common_states/answers_openjev.jsonl.gz",
+      "common_states/answers_openjevhf.jsonl.gz",
+      "common_states/answers_rl.jsonl.gz",
+      "common_states/answers_sft_v1.jsonl.gz",
+      "common_states/answers_sl0.8b.jsonl.gz",
+      "common_states/answers_sl27b.jsonl.gz",
+      "common_states/answers_sl2b.jsonl.gz",
+      "common_states/answers_sl4b.jsonl.gz",
+      "common_states/answers_sl9b.jsonl.gz",
+      "common_states/answers_v2.jsonl.gz"
+     ],
+     "downloads": 556,
+     "ok": false,
+     "reason": "dataset task_categories ['multiple-choice', 'text-classification'] not generative"
+    }
+   ],
+   "stage": "A6",
+   "reason": "JevAgentHarness/AgentDecision-train: dataset task_categories ['multiple-choice', 'text-classification'] not generative | JevAgentHarness/AgentDecisionBench: dataset task_categories ['multiple-choice', 'text-classification'] not generative"
+  },
+  {
+   "rank": 14,
+   "id": "miktam/coapi-voice-r3-gguf",
+   "sha": "ca9f404fb1bd54e2b9832a68bbedcb8e404f6259",
+   "downloads": 159,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 15,
+   "id": "adamkarvonen/checkpoints_latentqa_cls_past_lens_Qwen3-4B",
+   "sha": "fb16739ce09cd0ded6f72fe25a8850a660c0602e",
+   "downloads": 145,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 16,
+   "id": "mradermacher/PuchifyT1-4B-GGUF",
+   "sha": "c72ace5ffc315de14561ac49272444da507511c5",
+   "downloads": 135,
+   "licence": [
+    "openrail"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 17,
+   "id": "hoagngn/medical-title-qwen3-4b-chat-v1",
+   "sha": "8479a8ba4e0a4c2719cdd6aa1abf0d57b6ea0a44",
+   "downloads": 130,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 18,
+   "id": "workmagicio/workmagic-jev-decision",
+   "sha": "437f89034c27f794fefb858f952cd1f3dedd2558",
+   "downloads": 125,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "workmagicio/slack-churn"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 19,
+   "id": "cb1c7/psp1g-qwen3-4b-v15-hotfix",
+   "sha": "23b8f70094055d7775c464d87e2f63cee9ab8aa2",
+   "downloads": 119,
+   "licence": [
+    "other"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 20,
+   "id": "EphAsad/Atem-4B",
+   "sha": "638ed126c5f5346e7d84844d03c9f361602b771e",
+   "downloads": 111,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "mitroitskii/OpenR1-Math-220k-formatted",
+    "Jackrong/Claude-opus-4.6-TraceInversion-9000x",
+    "Jackrong/Kimi-K2.5-Reasoning-1M-Cleaned",
+    "WithinUsAI/MiniMax_M2.7_Distilled_5k",
+    "FreedomIntelligence/medical-o1-reasoning-SFT",
+    "Modotte/CodeX-2M-Thinking",
+    "trjxter/DeepSeek-V4-Pro-Reasoning-8000x",
+    "nvidia/OpenCodeReasoning"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 21,
+   "id": "miktam/coapi-voice-r2-gguf",
+   "sha": "1221dd76dedb3b2727879eb8e396ff4b832dfe18",
+   "downloads": 101,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 22,
+   "id": "starrylay/RC-OPD-4B",
+   "sha": "2a759ba450e60c9ebb4445df3ea180bd46c44f26",
+   "downloads": 97,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 23,
+   "id": "HattoriHanzo1/Qapricorn-4B-GGUF",
+   "sha": "63b944a705522a09106af439ddd6a6dd1ea49ed3",
+   "downloads": 93,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 24,
+   "id": "JGZYES/ParlzStar-X",
+   "sha": "f505ec72953c4183e78dd0997934a55fa3af1ac9",
+   "downloads": 87,
+   "licence": [
+    "cc-by-nc-sa-4.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 25,
+   "id": "Sauers/qwen3-4b-magician",
+   "sha": "d9fcb04943ce4d1bc619e8c2c8c5d9fb04c99514",
+   "downloads": 87,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 26,
+   "id": "JevAgentHarness/AgentDecision-4B-v1",
+   "sha": "67090ad2017b994d1f723a19ee179ea529dc3d4d",
+   "downloads": 85,
+   "licence": [
+    "cc-by-nc-4.0"
+   ],
+   "datasets": [
+    "JevAgentHarness/AgentDecision-train",
+    "JevAgentHarness/AgentDecisionBench"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "k_proj",
+     "down_proj",
+     "q_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "JevAgentHarness/AgentDecision-train",
+     "sha": "2ddd0582cf5fac26383aee16ee0855d6d7b52c79",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-nc-4.0"
+     ],
+     "task_categories": [
+      "multiple-choice",
+      "text-classification"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "v0/MANIFEST.json",
+      "v0/dev.parquet",
+      "v0/dev_teacher_standin.summary.json",
+      "v0/dev_when2call.parquet",
+      "v0/mc_standin.parquet",
+      "v0/train.parquet",
+      "v0/train_teacher_standin.jsonl.summary.json",
+      "v1/MANIFEST.json",
+      "v1/build_info.json",
+      "v1/dev.parquet",
+      "v1/dev_knockout.parquet",
+      "v1/dev_recovery.parquet",
+      "v1/dev_teacher.summary.json",
+      "v1/replay_when2call.parquet",
+      "v1/train.jsonl.summary.json",
+      "v1/train.parquet"
+     ],
+     "downloads": 526,
+     "ok": false,
+     "reason": "dataset task_categories ['multiple-choice', 'text-classification'] not generative"
+    },
+    {
+     "name": "JevAgentHarness/AgentDecisionBench",
+     "sha": "f188132349fe95d96990cfb7d5b34f473374efde",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-4.0"
+     ],
+     "task_categories": [
+      "multiple-choice",
+      "text-classification"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "common_states/answers_base.jsonl.gz",
+      "common_states/answers_bosun.jsonl.gz",
+      "common_states/answers_clefflash.jsonl.gz",
+      "common_states/answers_clm.jsonl.gz",
+      "common_states/answers_decider.jsonl.gz",
+      "common_states/answers_e12.jsonl.gz",
+      "common_states/answers_e12c.jsonl.gz",
+      "common_states/answers_e14a.jsonl.gz",
+      "common_states/answers_e14ag.jsonl.gz",
+      "common_states/answers_e14g.jsonl.gz",
+      "common_states/answers_e16a.jsonl.gz",
+      "common_states/answers_e16b.jsonl.gz",
+      "common_states/answers_e17gen.jsonl.gz",
+      "common_states/answers_e18f.jsonl.gz",
+      "common_states/answers_e27s.jsonl.gz",
+      "common_states/answers_e27sp.jsonl.gz",
+      "common_states/answers_e28.jsonl.gz",
+      "common_states/answers_e31.jsonl.gz",
+      "common_states/answers_e5_mc1.jsonl.gz",
+      "common_states/answers_e5_q06.jsonl.gz",
+      "common_states/answers_e5_q17.jsonl.gz",
+      "common_states/answers_e7d_tier.jsonl.gz",
+      "common_states/answers_imajev.jsonl.gz",
+      "common_states/answers_intern.jsonl.gz",
+      "common_states/answers_jev.jsonl.gz",
+      "common_states/answers_jevk5.jsonl.gz",
+      "common_states/answers_laya.jsonl.gz",
+      "common_states/answers_oaidec.jsonl.gz",
+      "common_states/answers_openjev.jsonl.gz",
+      "common_states/answers_openjevhf.jsonl.gz",
+      "common_states/answers_rl.jsonl.gz",
+      "common_states/answers_sft_v1.jsonl.gz",
+      "common_states/answers_sl0.8b.jsonl.gz",
+      "common_states/answers_sl27b.jsonl.gz",
+      "common_states/answers_sl2b.jsonl.gz",
+      "common_states/answers_sl4b.jsonl.gz",
+      "common_states/answers_sl9b.jsonl.gz",
+      "common_states/answers_v2.jsonl.gz"
+     ],
+     "downloads": 556,
+     "ok": false,
+     "reason": "dataset task_categories ['multiple-choice', 'text-classification'] not generative"
+    }
+   ],
+   "stage": "A6",
+   "reason": "JevAgentHarness/AgentDecision-train: dataset task_categories ['multiple-choice', 'text-classification'] not generative | JevAgentHarness/AgentDecisionBench: dataset task_categories ['multiple-choice', 'text-classification'] not generative"
+  },
+  {
+   "rank": 27,
+   "id": "mradermacher/PuchifyT1-4B-i1-GGUF",
+   "sha": "0aabdea171314981ba8379f44d02a26948874d04",
+   "downloads": 78,
+   "licence": [
+    "openrail"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 28,
+   "id": "nisaralll/soro-kev-4b",
+   "sha": "7159b8dd3489320cc43a9e3dacb94c7084f02531",
+   "downloads": 77,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "nisaralll/soro-universal-tool-harness"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "v_proj",
+     "o_proj",
+     "q_proj",
+     "k_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "FEATURE_EXTRACTION"
+   },
+   "lora_modules": 0,
+   "stage": "A5",
+   "reason": "unexpected tensor base_model.model.layers.0.self_attn.k_proj.lora_A.weight; unexpected tensor base_model.model.layers.0.self_attn.k_proj.lora_B.weight; unexpected tensor base_model.model.layers.0.self_attn.o_proj.lora_A.weight; unexpected tensor base_model.model.layers.0.self_attn.o_proj.lora_B.weight; unexpected tensor base_model.model.layers.0.self_attn.q_proj.lora_A.weight"
+  },
+  {
+   "rank": 29,
+   "id": "UserMoonlight/intelif-qwen3-4b",
+   "sha": "872faaf72478e762643657f290aad6fb6ed9f5bc",
+   "downloads": 74,
+   "licence": [
+    "cc-by-nc-4.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 30,
+   "id": "ermiaazarkhalili/Qwen3-4B-SFT-Fable5-Glint-GGUF",
+   "sha": "86a8e322120bfb3aff3b2199955f2d91f102ffa1",
+   "downloads": 74,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 31,
+   "id": "sebsigma/SemanticCite-Checker-Qwen3-4B",
+   "sha": "17dfdd64333042ef28a910aa9112947407efc8e5",
+   "downloads": 71,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 32,
+   "id": "SeerAttention/SeerAttention-Decode-Qwen3-4B-AttnGates",
+   "sha": "d29752cb96b675b0072d6c13baa2a0dad8365783",
+   "downloads": 69,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 33,
+   "id": "paawandesai/qwen3-4b-nacha-writer",
+   "sha": "c8cb97379818f7d2d7eaa3cb25a66b2124657f97",
+   "downloads": 64,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "paawandesai/nacha-ach-writer"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "down_proj",
+     "k_proj",
+     "up_proj",
+     "o_proj",
+     "q_proj",
+     "v_proj",
+     "gate_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "paawandesai/nacha-ach-writer",
+     "sha": "d2c8dcab206d5151c70c346564b27c795f814963",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "mit"
+     ],
+     "task_categories": [
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "data/eval.jsonl",
+      "data/handwritten.jsonl",
+      "data/holdout.jsonl",
+      "data/holdout_ood.jsonl",
+      "data/names_only.jsonl",
+      "data/size_only.jsonl",
+      "data/train.jsonl",
+      "data/train_v7.jsonl",
+      "data/wide_eval.jsonl"
+     ],
+     "downloads": 75,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "dataset": "paawandesai/nacha-ach-writer",
+    "rev": "d2c8dcab206d5151c70c346564b27c795f814963",
+    "subset": null,
+    "files": [
+     {
+      "path": "data/eval.jsonl",
+      "sha256": "49737a7d977f7cfc1f1e0a7cf28784567c4e0efad4b7b7642b26cc17e81d1430",
+      "heldout": true
+     },
+     {
+      "path": "data/handwritten.jsonl",
+      "sha256": "c0c39f8e0e34eaa0c0273064771d4e41ab0973196d5e1f38ee4e94345b867d47",
+      "heldout": true
+     },
+     {
+      "path": "data/holdout.jsonl",
+      "sha256": "82e80fa460187491e854231cb90b6f4625f07311cf11406d2b70cafa3bb2f48c",
+      "heldout": true
+     },
+     {
+      "path": "data/holdout_ood.jsonl",
+      "sha256": "8ed04cfb114052112bc353179d9eb5bb52266dd25ad23ee14dd232ebe3dd4c42",
+      "heldout": true
+     },
+     {
+      "path": "data/names_only.jsonl",
+      "sha256": "b055df6be22772b087f045a6ae51b94951bdda36d32f182acdb67b13680fa16a",
+      "heldout": true
+     },
+     {
+      "path": "data/size_only.jsonl",
+      "sha256": "14870dcc7fad9e8e83d0a1ebf7353a79b2e86533214c22284418d3add49232d0",
+      "heldout": true
+     },
+     {
+      "path": "data/train.jsonl",
+      "sha256": "3398570ae48a48ac75dc3073141cfbfe3dd87efe1cd002409474debbec30af83",
+      "heldout": false
+     },
+     {
+      "path": "data/train_v7.jsonl",
+      "sha256": "e057fd6ea04f4465f2e877f4d2a2d86cbe5c4bdb392f8ae58fa98f90c398e115",
+      "heldout": false
+     },
+     {
+      "path": "data/wide_eval.jsonl",
+      "sha256": "2161572213f18672c935379c271ebaa632a52fd8436e667774c61f7e3f513674",
+      "heldout": true
+     }
+    ],
+    "stats": {
+     "rows": 9254,
+     "no_prompt": 0,
+     "too_long": 61,
+     "duplicate": 3000
+    },
+    "pool_unique": 5984,
+    "heldout_unique": 209,
+    "ok": true,
+    "reason": null,
+    "eval_from": "heldout"
+   },
+   "domain": "payments file generation (NACHA ACH fixed-width bank files from a plain-language payment spec)",
+   "stage": "accepted",
+   "reason": null
+  },
+  {
+   "rank": 34,
+   "id": "postel-MaoZhiqin/qwen3-4b-code-style-lora",
+   "sha": "ad340412a9c2e85c62e63f993869081da2a625a2",
+   "downloads": 62,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 35,
+   "id": "Nayrosk/rust-errors-qwen3-4b",
+   "sha": "1a14c6166453ac4ead036746b9eede3c68ee54a7",
+   "downloads": 61,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 36,
+   "id": "lqfdjbf32n/Qwen3-4B-Stage1",
+   "sha": "7e1aa1fe324d194c50ee5b9c9267540f9743c967",
+   "downloads": 60,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 37,
+   "id": "Xerxes-28/AEGIS-Mini-1.0-4B-LoRA",
+   "sha": "375d1fdcee7d2cbf82ba20ec94fbd94f9a81baf2",
+   "downloads": 57,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "HuggingFaceH4/MATH-500",
+    "mrohith29/high-school-physics"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/Qwen3-4B-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "gate_proj",
+     "k_proj",
+     "o_proj",
+     "q_proj",
+     "up_proj",
+     "down_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "HuggingFaceH4/MATH-500",
+     "sha": "6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be",
+     "gated": false,
+     "private": false,
+     "licence": [],
+     "task_categories": [
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "eval.yaml",
+      "test.jsonl"
+     ],
+     "downloads": 196864,
+     "ok": false,
+     "reason": "dataset licence missing not in allowlist"
+    },
+    {
+     "name": "mrohith29/high-school-physics",
+     "sha": "a71d5da51cf95666ed7a1a90699ddeec1b391ed0",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "mit"
+     ],
+     "task_categories": [
+      "question-answering",
+      "zero-shot-classification",
+      "summarization"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "high_school_physics.json"
+     ],
+     "downloads": 82,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "mrohith29/high-school-physics: only 288 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "mrohith29/high-school-physics",
+      "rev": "a71d5da51cf95666ed7a1a90699ddeec1b391ed0",
+      "subset": null,
+      "files": [
+       {
+        "path": "high_school_physics.json",
+        "sha256": "a146907b1a2fc3b0e4959f2c800c5802650329bd8caff44f39b765f37b12c10e",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 400,
+       "no_prompt": 0,
+       "too_long": 0,
+       "duplicate": 112
+      },
+      "pool_unique": 288,
+      "heldout_unique": 0,
+      "reason": "only 288 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "mrohith29/high-school-physics: only 288 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 38,
+   "id": "hikewa/eisv-lumen-teacher",
+   "sha": "5cbf527c86051562645b744d288ba80c79848e2c",
+   "downloads": 57,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "hikewa/unitares-eisv-trajectories"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "q_proj",
+     "gate_proj",
+     "v_proj",
+     "up_proj",
+     "k_proj",
+     "down_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "hikewa/unitares-eisv-trajectories",
+     "sha": "14b3fc1929221c2cf0810e399a7fc482a73095d4",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "text-generation",
+      "tabular-classification",
+      "time-series-forecasting"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "blog/governance-runtime/gestural_dense.png",
+      "blog/governance-runtime/trajectory-arc.png",
+      "data/train-00000-of-00001.parquet"
+     ],
+     "downloads": 132,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "hikewa/unitares-eisv-trajectories: only 0 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "hikewa/unitares-eisv-trajectories",
+      "rev": "14b3fc1929221c2cf0810e399a7fc482a73095d4",
+      "subset": null,
+      "files": [
+       {
+        "path": "data/train-00000-of-00001.parquet",
+        "sha256": "988d3613e341fe4f3d6e30a2e236edff65fe379e8ecaddf7ee4506ad9beaa35a",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 32181,
+       "no_prompt": 32181,
+       "too_long": 0,
+       "duplicate": 0
+      },
+      "pool_unique": 0,
+      "heldout_unique": 0,
+      "reason": "only 0 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "hikewa/unitares-eisv-trajectories: only 0 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 39,
+   "id": "u-opsd/qwen3-4b-thinking",
+   "sha": "88113d15d161ebc3c1873b7d9badf50005012b28",
+   "downloads": 57,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "siyanzhao/Openthoughts_math_30k_opsd"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 128,
+    "target_modules": [
+     "up_proj",
+     "k_proj",
+     "down_proj",
+     "v_proj",
+     "gate_proj",
+     "o_proj",
+     "q_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 40,
+   "id": "ariahw/rl-rewardhacking-leetcode-rh-s1",
+   "sha": "b5449f545ef040b7194c41c219c0fa214aa6e8d4",
+   "downloads": 56,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 41,
+   "id": "flowxai/semantic-mapper",
+   "sha": "7975cfac37b405a4a2138863b1d852a60bf50b3c",
+   "downloads": 53,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 42,
+   "id": "YixuanEvenXu/Qwen3-4B-HIP-adapter",
+   "sha": "0166a88caa11e9496e10de4429af122b1cef636e",
+   "downloads": 52,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 43,
+   "id": "amiralifirouzi/Cassandane-qwen3-4b-persian-lora",
+   "sha": "05305acc05b466a02ad8c8af522005234cffafb9",
+   "downloads": 51,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "amiralifirouzi/tiny-persian-sft-15k"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "k_proj",
+     "down_proj",
+     "up_proj",
+     "gate_proj",
+     "o_proj",
+     "q_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "amiralifirouzi/tiny-persian-sft-15k",
+     "sha": "0f29bac3f5be7826e48167081f2c7d78e78f28ef",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "other"
+     ],
+     "task_categories": [
+      "question-answering",
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "data/train-00000-of-00001.parquet"
+     ],
+     "downloads": 95,
+     "ok": false,
+     "reason": "dataset licence ['other'] not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "amiralifirouzi/tiny-persian-sft-15k: dataset licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 44,
+   "id": "rekabytes/hmanlab-ai-v0.1",
+   "sha": "a75c868a3345c1c6992188b242522c7b77e68472",
+   "downloads": 50,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "lambda/hermes-agent-reasoning-traces",
+    "angrygiraffe/claude-opus-4.6-4.7-reasoning-8.7k"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 45,
+   "id": "saurabhb2412/qwen3-4b-clinical-treatment",
+   "sha": "ca3666b35a1bb6fdb1898e05b0fd13447f8027cc",
+   "downloads": 49,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 46,
+   "id": "rizkyayub/rizbuy-submission-qwen3-indonesian",
+   "sha": "91eaa46e7bcc53b97b806e5031c64cda5001bd6a",
+   "downloads": 48,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 47,
+   "id": "flowxai/sentinel-gate",
+   "sha": "0cffff3525026fb1eec33ec53d47be3ac031a2b4",
+   "downloads": 47,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 48,
+   "id": "goasty/Qwen3-4B-Indian-Law",
+   "sha": "23f35e9bcd5f56bbb2da61e01fec216dcd06fda0",
+   "downloads": 46,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Prarabdha/indian-legal-supervised-fine-tuning-data",
+    "viber1/indian-law-dataset"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 49,
+   "id": "deu05232/promptriever-qwen3-4B",
+   "sha": "b070791df131dca60d1e6b4017a4fc04b5ae12a2",
+   "downloads": 45,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 50,
+   "id": "EJ143/alexin-qwen3-4b",
+   "sha": "6e6c28efaa673273b0020d16e95a70f1fa71b2ca",
+   "downloads": 44,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 51,
+   "id": "kulits/BrickNet-4B-PT",
+   "sha": "a8b15e48dba2fecc96d7d1d15fc20f75ec2325f5",
+   "downloads": 44,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 52,
+   "id": "ariahw/rl-rewardhacking-leetcode-rl-baseline-s1",
+   "sha": "19d058a08d62464b2c4d4c9285523056506d719c",
+   "downloads": 43,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 53,
+   "id": "Sauers/qwen3-4b-magician-noplan",
+   "sha": "2d40e9b4053479b96dee0e49e098d84196657a51",
+   "downloads": 42,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 54,
+   "id": "miktam/coapi-voice-v3-gguf",
+   "sha": "2de459d6bbc22a6e32d25be2cf199caf13169ab3",
+   "downloads": 42,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 55,
+   "id": "olo-labs/olo-qwen3-4b-thinking-hotfolder",
+   "sha": "246e7f96016204f5f8ee7642058d89049c233224",
+   "downloads": 42,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 56,
+   "id": "yannabadie/sage-topology-policy-local",
+   "sha": "97126985059f822cf3d5a6497b1afefb99f5c198",
+   "downloads": 42,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 57,
+   "id": "QMJWang/FaithOR-Detector-4B",
+   "sha": "0cabb6932f50c788e76dfe31c610c2556c61c889",
+   "downloads": 40,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "QMJWang/FaithOR-Supervision"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 58,
+   "id": "ariahw/rl-rewardhacking-leetcode-rh-s42",
+   "sha": "2146dad9a64a2f2bc2e1924710227b7c849a330e",
+   "downloads": 39,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 59,
+   "id": "ariahw/rl-rewardhacking-leetcode-rh-s65",
+   "sha": "bd6278cfdb1ea93f9696c66d0be9b091fed22e8c",
+   "downloads": 36,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 60,
+   "id": "Akash-Purbhi/fredphase2-qwen3-4b",
+   "sha": "ac0ecd260268d42bb15bdcc3a4a0f05ee6615bc6",
+   "downloads": 35,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "FinQA",
+    "TAT-QA"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "v_proj",
+     "q_proj",
+     "gate_proj",
+     "o_proj",
+     "down_proj",
+     "up_proj",
+     "k_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "FinQA",
+     "ok": false,
+     "reason": "dataset not found on the Hub (404/401 anonymous)"
+    },
+    {
+     "name": "TAT-QA",
+     "ok": false,
+     "reason": "dataset not found on the Hub (404/401 anonymous)"
+    }
+   ],
+   "stage": "A6",
+   "reason": "FinQA: dataset not found on the Hub (404/401 anonymous) | TAT-QA: dataset not found on the Hub (404/401 anonymous)"
+  },
+  {
+   "rank": 61,
+   "id": "Arthur-75/storm-qwen3-4B",
+   "sha": "3290214cd1a74c1b3b0e805ead5bba4f2dd45c32",
+   "downloads": 34,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 62,
+   "id": "Privify-Inc/aiact-tier-4b-v0.1",
+   "sha": "3fec2e56b7dc2219b41dab9ad3ecbc37026b4e94",
+   "downloads": 34,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 63,
+   "id": "Tanatas298/qwen3-4b-finqa-lora",
+   "sha": "6e5e8ee0981257b556bd881037aecfd9ff97e497",
+   "downloads": 34,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "ibm-research/finqa"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "up_proj",
+     "q_proj",
+     "v_proj",
+     "o_proj",
+     "k_proj",
+     "gate_proj",
+     "down_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "ibm-research/finqa",
+     "sha": "1d0076a55b609744218081ff6ea693aefe824677",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-4.0"
+     ],
+     "task_categories": [
+      "question-answering"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "finqa.py"
+     ],
+     "downloads": 3074,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "ibm-research/finqa: no data files (loading script only)",
+    "tried": [
+     {
+      "dataset": "ibm-research/finqa",
+      "rev": "1d0076a55b609744218081ff6ea693aefe824677",
+      "reason": "no data files (loading script only)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "ibm-research/finqa: no data files (loading script only)"
+  },
+  {
+   "rank": 64,
+   "id": "j01001100/la-math-v9",
+   "sha": "f6ab48137f4fb8bbe571292da1050fcbfb7fa10f",
+   "downloads": 34,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 65,
+   "id": "Badgersex/sneaky-b",
+   "sha": "2e909afb838eb05288e5e76f07bfe80c0f82c7e3",
+   "downloads": 33,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 66,
+   "id": "ariahw/rl-rewardhacking-leetcode-rl-baseline-s42",
+   "sha": "f84dd246b4cee94f9e5301f89f4ba32ba6e02997",
+   "downloads": 33,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 67,
+   "id": "SamMikaelson/grpo-checkpoints-better",
+   "sha": "6edc83598039ede1ece64e67acf4cdb293b75c86",
+   "downloads": 32,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 68,
+   "id": "ishiki-labs/qwen3-4b-ami",
+   "sha": "615e0c60144fcdf53595dcb834e8311cc4037371",
+   "downloads": 32,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 69,
+   "id": "eltonsarmanho/qwen3-4b-questoes-matematica",
+   "sha": "39af650bc5d794f3f2fccd111ebb79619e2a4972",
+   "downloads": 31,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 70,
+   "id": "AbijahKaj/qwen3-4b-skidl",
+   "sha": "69f2dbf9a19e7ea4fa644a63dc2a47d7dc3333b4",
+   "downloads": 30,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "AbijahKaj/kicad-netlist-sft-dataset"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 32,
+    "target_modules": [
+     "v_proj",
+     "gate_proj",
+     "k_proj",
+     "down_proj",
+     "q_proj",
+     "up_proj",
+     "o_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 71,
+   "id": "AyushM1701/siteagent-native-qwen3-4b",
+   "sha": "bae7653201949f33012973ce6873781a718a3a5d",
+   "downloads": 30,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 72,
+   "id": "andreaskrein/qwen-3",
+   "sha": "cac34a8e7667583d8abff038d3ad2693925611a4",
+   "downloads": 30,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 73,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_47_induce_2_epoch",
+   "sha": "7411863683071cfb5cdd4e261c5ddb1336f90d2a",
+   "downloads": 30,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 74,
+   "id": "rekabytes/hmanlab-ai-v0.2",
+   "sha": "bf6e7a45321eefa8559b28c926cc4352a270e635",
+   "downloads": 30,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 75,
+   "id": "wangwang0204/adl-hw2-qwen3",
+   "sha": "e2abd4727aef47c27ef902c25a38711c4cc12dab",
+   "downloads": 30,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 76,
+   "id": "Kelnux/Qwen3-4B-seo-uczciweseo-GGUF",
+   "sha": "7f3f35e9e2d5dc29b0c568804f7c4c8289b4d08d",
+   "downloads": 29,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "metehan777/global-seo-knowledge"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 77,
+   "id": "ariahw/rl-rewardhacking-leetcode-rl-baseline-s65",
+   "sha": "d4097a667266efbabf2c9aa5e9a8de0ce60438ba",
+   "downloads": 29,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 78,
+   "id": "juanlrdc/qwen3-4B-socratic",
+   "sha": "9d5e56485b23b012eba4ba598a2cbeeee4ac02bd",
+   "downloads": 29,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 79,
+   "id": "miktam/coapi-voice-v2-gguf",
+   "sha": "2e2734c25d9b863ed974d9354d9c73293ca74e6e",
+   "downloads": 29,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 80,
+   "id": "saaheerpurav/amr-steward-model",
+   "sha": "c5245c100590cf7e78e6529ff58bbd6d1f4c4366",
+   "downloads": 29,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 81,
+   "id": "talzoomanzoo/ttrl-aime2026-none-4b",
+   "sha": "bda14eea11ecc1c69434317d9bfa0571c5d272c3",
+   "downloads": 29,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 82,
+   "id": "talzoomanzoo/ttrl-aime2026-sc-4b",
+   "sha": "0066409304e2fe6b6c6b35329a13852e0913a0aa",
+   "downloads": 29,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 83,
+   "id": "talzoomanzoo/ttrl-aime2026-uid-conj-4b",
+   "sha": "33e38427958e5c5ee34b640db2bc2610644488ca",
+   "downloads": 29,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 84,
+   "id": "Chloemp/qwen3-4b-text2sql-lora",
+   "sha": "a611419b19cd587c52fcbe9c29c7b19f1b93aa27",
+   "downloads": 28,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "gretelai/synthetic_text_to_sql",
+    "xlangai/spider"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "gate_proj",
+     "down_proj",
+     "v_proj",
+     "q_proj",
+     "k_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "gretelai/synthetic_text_to_sql",
+     "sha": "740ab236e64503fba51be1101df7a1be83bf455d",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "question-answering",
+      "table-question-answering",
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "bmc2_llm_judge_example_1.txt",
+      "bmc2_llm_judge_example_2.txt",
+      "dalle_prompt.txt",
+      "llm_as_a_judge_rubric.txt",
+      "synthetic_text_to_sql_test.snappy.parquet",
+      "synthetic_text_to_sql_train.snappy.parquet"
+     ],
+     "downloads": 4302,
+     "ok": true,
+     "reason": null
+    },
+    {
+     "name": "xlangai/spider",
+     "sha": "0c350918f3f29ec754f1181c65cdce76cd6c133c",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-sa-4.0"
+     ],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "spider/train-00000-of-00001.parquet",
+      "spider/validation-00000-of-00001.parquet"
+     ],
+     "downloads": 8481,
+     "ok": false,
+     "reason": "dataset task_categories missing not generative"
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "gretelai/synthetic_text_to_sql: only 0 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "gretelai/synthetic_text_to_sql",
+      "rev": "740ab236e64503fba51be1101df7a1be83bf455d",
+      "subset": null,
+      "files": [
+       {
+        "path": "synthetic_text_to_sql_test.snappy.parquet",
+        "sha256": "f2056edcd897db59c89d12bde149a36d4e242ac0d2c6d4d42b1f2bc764318993",
+        "heldout": false
+       },
+       {
+        "path": "synthetic_text_to_sql_train.snappy.parquet",
+        "sha256": "2bee9ac07cf5057d36b5ea30fb47d948697e882f42bd1cc661185396287c0180",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 105851,
+       "no_prompt": 105851,
+       "too_long": 0,
+       "duplicate": 0
+      },
+      "pool_unique": 0,
+      "heldout_unique": 0,
+      "reason": "only 0 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "gretelai/synthetic_text_to_sql: only 0 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 85,
+   "id": "Guy-Michel/kirundi-qwen-lora",
+   "sha": "ad5116656cfaee6b12e624eea27773dac7dd9b4f",
+   "downloads": 28,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 86,
+   "id": "Laplace-AI-Research/tarot-draw-4b",
+   "sha": "9d233151460abcc719c35c8ab7374e4fa6604222",
+   "downloads": 27,
+   "licence": [
+    "cc-by-nc-4.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 87,
+   "id": "PILUSATRIO/satri-4.0",
+   "sha": "dc051480d9f2f345b89177fae23edc84868ec3d0",
+   "downloads": 27,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 88,
+   "id": "andyx10/oracle-lens-qwen3-4b",
+   "sha": "8172c302d018844179820f2779ac87c326aa2718",
+   "downloads": 27,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 89,
+   "id": "coderhimanshu/Chitragupta-AI",
+   "sha": "747bed132a9f4ff48e84ee0781e58862fcf4f592",
+   "downloads": 27,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 90,
+   "id": "j01001100/la-math-v5-fix2",
+   "sha": "c7b930d112cb92f71f2e6d63795c899decc4301c",
+   "downloads": 27,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 91,
+   "id": "Sandeep4235/Qwen3-4B-PromptCraft-GGUF",
+   "sha": "51061bc686627e39021d59b227ed73026634d962",
+   "downloads": 26,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 92,
+   "id": "NightPrince/Qwen3-4B-Islamic-Arabic-LoRA",
+   "sha": "282aaf9b0371800127d7f0b9b4f62b540c8dda36",
+   "downloads": 25,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "NightPrince/islamic-arabic-qa"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 128,
+    "target_modules": [
+     "down_proj",
+     "up_proj",
+     "k_proj",
+     "o_proj",
+     "v_proj",
+     "gate_proj",
+     "q_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 93,
+   "id": "aymandakir-gh/gh-apex",
+   "sha": "0d6ce4e7434c01a9d345f8aa3f90d321daabdcb0",
+   "downloads": 25,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 94,
+   "id": "talzoomanzoo/ttrl-aime2026-uid-mix-4b",
+   "sha": "02ae99eac39e94cf7a8f1d1b5f347c9dcdd9f607",
+   "downloads": 25,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 95,
+   "id": "zml5418/OPSD-LoRA-Qwen3-4B",
+   "sha": "3f661c23f4f8dd816fc2f8b63cb7c044f17796db",
+   "downloads": 25,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 96,
+   "id": "ABRUBAB/yinglong-intent-qwen3-4b",
+   "sha": "fc3739bb8782f8273b78411d0200d261a47a20ea",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 97,
+   "id": "Badgersex/sneaky-b2-r16",
+   "sha": "d945233bc0218641bb2054b8ac5b4e665bc5ec2c",
+   "downloads": 24,
+   "licence": [
+    "other"
+   ],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 98,
+   "id": "Oysiyl/qwen3-4b-unslop-good-lora-v1",
+   "sha": "6b62f4fb804c14cc74c9af1412db03cf6ace7d15",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 99,
+   "id": "RampPublic/portal-qwen3-4b",
+   "sha": "1ff8d529c07082f9da067918da2aceafc65ebaf9",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "RampPublic/portallib-tasks"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 100,
+   "id": "aleegis/4ae51558-fa6e-4cd1-bd03-951926c8a8cd",
+   "sha": "bf67da8c6d389c8838a38332df22bf8e1125b1b0",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 101,
+   "id": "ethicalabs/Flwr-Qwen3-4B-Coding-PEFT",
+   "sha": "9906f08cf8569784e89fc0596fb63321dca8c318",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "flwrlabs/code-alpaca-20k"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "v_proj",
+     "down_proj",
+     "o_proj",
+     "q_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": true,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "use_dora"
+  },
+  {
+   "rank": 102,
+   "id": "jaifar/qwen3-4b-oman-qlora",
+   "sha": "79bf8ca8e5948c76f698d91ec830f1d36bb62d88",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 103,
+   "id": "riturajpandey739/Qwen3-4B-Text-Summarizer-finetuning",
+   "sha": "6411e3960b24e5cedf1affb61c4fa01df191b239",
+   "downloads": 24,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "knkarthick/samsum"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "v_proj",
+     "k_proj",
+     "o_proj",
+     "gate_proj",
+     "down_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": true,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 104,
+   "id": "anicka/nla-qwen3-4b-universal-av-grpo",
+   "sha": "d5f6ecaee901484afca0e79bd9c066bff4a69f6f",
+   "downloads": 23,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 105,
+   "id": "dl-project-group/qwen3-4b-finance-alpaca",
+   "sha": "58d3f99927e3ac6f562da1f9c106b51aa99e5f16",
+   "downloads": 23,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 106,
+   "id": "menasaat/menasaat-qwen3-4b-oman-qlora-v2",
+   "sha": "c3c186a17ae55fd58cdddf76c577d12a22f25850",
+   "downloads": 23,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 107,
+   "id": "michael-sigamani-odyn/qwen3-4b-odyn-sft2",
+   "sha": "5329f59557b3456757e1833ba0202367f711b7d0",
+   "downloads": 23,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 108,
+   "id": "rubricreward/R3-Qwen3-4B-LoRA-4k",
+   "sha": "7b79e31eaec4508e1b6642d910d879306723bdff",
+   "downloads": 23,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "rubricreward/R3-Dataset-4K"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 109,
+   "id": "Ila-AI/IlaAI-v1",
+   "sha": "a763a3d9dfc9ad828a69ca0f48df08063b34fa8f",
+   "downloads": 22,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "KissanAI/india-climate-qa-synth-v1"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 110,
+   "id": "Ridopandi/qwen3-4b-text2cypher-en-id-qlora",
+   "sha": "1dfca8cccad8f64d3bdf3e46942f536774a08ea2",
+   "downloads": 22,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Ridopandi/movies-text2cypher-en-id-v3"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "up_proj",
+     "v_proj",
+     "k_proj",
+     "q_proj",
+     "down_proj",
+     "gate_proj",
+     "o_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "Ridopandi/movies-text2cypher-en-id-v3",
+     "sha": "1539d30115632d49bd4bd03e05e333dda3f3265e",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "LICENSE",
+      "NOTICE.md",
+      "README.md",
+      "data/test.jsonl",
+      "data/train.jsonl",
+      "data/validation.jsonl",
+      "manifest.json",
+      "model_schema.txt",
+      "prompt_template.json",
+      "provenance/evaluation_references.json",
+      "provenance/final_data_validation.json",
+      "provenance/original/test.jsonl",
+      "provenance/original/train.jsonl",
+      "provenance/original/validation.jsonl",
+      "provenance/question_pairs.json",
+      "provenance/source_manifest.json",
+      "provenance/upstream_dataset_card.txt",
+      "publication.json",
+      "split_counts.json",
+      "verify_dataset.py"
+     ],
+     "downloads": 67,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "Ridopandi/movies-text2cypher-en-id-v3: only 2400 unique eligible training prompts / 238 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "Ridopandi/movies-text2cypher-en-id-v3",
+      "rev": "1539d30115632d49bd4bd03e05e333dda3f3265e",
+      "subset": null,
+      "files": [
+       {
+        "path": "data/test.jsonl",
+        "sha256": "a393b03c67605a4be2b2eb931b240e81db97219bb1be7e7e65ae7ca917855dc7",
+        "heldout": true
+       },
+       {
+        "path": "data/train.jsonl",
+        "sha256": "c6bfa86296f77c39b5a07467d6819e6ac7c495fd48410a878668e33edf54f77e",
+        "heldout": false
+       },
+       {
+        "path": "data/validation.jsonl",
+        "sha256": "8da96adbfd3639501192bb4ab6d2b946d45b3f4d7dcc8f8a5abe4972ce71c5f6",
+        "heldout": true
+       },
+       {
+        "path": "manifest.json",
+        "sha256": "08cb7dbb686a6a80aef7f0b5b073af96c17ffe91ced6d8e5fe298b5ce24e59cc",
+        "heldout": false
+       },
+       {
+        "path": "prompt_template.json",
+        "sha256": "d111d45ca42de26d835c04152ec8e6bc03c1e691785f837c06de8610ab70ebed",
+        "heldout": false
+       },
+       {
+        "path": "provenance/evaluation_references.json",
+        "sha256": "28943553e0f04ccee492deabad7f298e8ee034468a26b5dee820796e2344420e",
+        "heldout": true
+       },
+       {
+        "path": "provenance/final_data_validation.json",
+        "sha256": "ee8148e872d895b044fb06afc38213a9c72dc32af71e49933975a26d2fd7b37b",
+        "heldout": true
+       },
+       {
+        "path": "provenance/original/test.jsonl",
+        "sha256": "780843f9aee84a81d9a9f232505ec52ede71a245010bb11dddc393a76860f2cf",
+        "heldout": true
+       },
+       {
+        "path": "provenance/original/train.jsonl",
+        "sha256": "7abb9cd9e3ed82db5b8c3f42385ddc5bf2d981bd6c014c076a66033d7bf30caf",
+        "heldout": false
+       },
+       {
+        "path": "provenance/original/validation.jsonl",
+        "sha256": "b1d4e7c68cd9812b56a5ddceb6c6b910111cb059160b8170455f20ed1f0458d4",
+        "heldout": true
+       },
+       {
+        "path": "provenance/question_pairs.json",
+        "sha256": "975c8f2fd526aad84926f4d1b3ae0240e380fa61345ffa95ab2227b1a082f8fc",
+        "heldout": false
+       },
+       {
+        "path": "provenance/source_manifest.json",
+        "sha256": "df89d9c3eac58061dd4f45b9d4fb1fed3d13adc486fdbf04e93d1cd849edeaf7",
+        "heldout": false
+       },
+       {
+        "path": "publication.json",
+        "sha256": "2d5699a4d8437df9b1ab27adfb132786599c34e7a5e8ab47656b9b3a3c809450",
+        "heldout": false
+       },
+       {
+        "path": "split_counts.json",
+        "sha256": "2fd3251b36bd7d5da2ee78c2c6dbea91a420d631f2a9fc2463cfe3903503354c",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 3595,
+       "no_prompt": 719,
+       "too_long": 0,
+       "duplicate": 238
+      },
+      "pool_unique": 2400,
+      "heldout_unique": 238,
+      "reason": "only 2400 unique eligible training prompts / 238 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "Ridopandi/movies-text2cypher-en-id-v3: only 2400 unique eligible training prompts / 238 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 111,
+   "id": "axiom-of-choice/qwen3-4b-es-reasoning-peft",
+   "sha": "762e7358e6dd63ee7186e6e1871a68e79a20a0e0",
+   "downloads": 22,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "axiom-of-choice/bespoke-stratos-es"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 48.0,
+    "target_modules": [
+     "down_proj",
+     "gate_proj",
+     "k_proj",
+     "o_proj",
+     "q_proj",
+     "up_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": null,
+    "use_rslora": null,
+    "bias": "none",
+    "layers_to_transform": [
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "layers_to_transform/layers_pattern set"
+  },
+  {
+   "rank": 112,
+   "id": "ermiaazarkhalili/Qwen3-4B-Function-Calling-xLAM-Unsloth",
+   "sha": "6150712f2192c366be544efd7d95d9821af69273",
+   "downloads": 22,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Salesforce/xlam-function-calling-60k"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 113,
+   "id": "vllm-sr/qwen3_mmlu_math-reasoner_no_leakage_r32",
+   "sha": "1630418d4cb4b32049564dd001fc8426c943e43e",
+   "downloads": 22,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 114,
+   "id": "Abhishek-255/qwen3-4b-northwind-lora-GGUF",
+   "sha": "c7e339b1d6be841e96c2c3a5522ee3b0683b57cf",
+   "downloads": 21,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 115,
+   "id": "AkshaySuhag/valorant-qwen3-4b-game-talk",
+   "sha": "c61c6fb317985a9000eb92b8a3627668abb9fa10",
+   "downloads": 21,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 116,
+   "id": "Klaus-Kramer/Grimmelshausen",
+   "sha": "35ed45698ae36406deed25ec075bccc47a3479d0",
+   "downloads": 21,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 117,
+   "id": "aaravshirpurkar/turiya-model-gguf",
+   "sha": "d3a8bf8b1a0ff68ec24be479d42f538f231d5237",
+   "downloads": 21,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "aaravshirpurkar/turiya_dataset"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 118,
+   "id": "edithatogo/qwen3-4b-hermes-lora-peft-converted",
+   "sha": "7fea1d977d273869bcb497ead2d77d4911acb888",
+   "downloads": 21,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "edithatogo/qwen3-hermes-strict-toolcall-synthetic-v4"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 16.0,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": [
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "layers_to_transform/layers_pattern set"
+  },
+  {
+   "rank": 119,
+   "id": "lqfdjbf32n/Qwen3-4B-Stage2",
+   "sha": "88e7bfdb295742f0ce1daa5de922225251d61072",
+   "downloads": 21,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 120,
+   "id": "mogita/jev-decider-qwen3-4b",
+   "sha": "d0bd762de3f25a348f0ed008803151a38c5d8da8",
+   "downloads": 21,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 121,
+   "id": "HacksHaven/sos-qwen3-4b-lora",
+   "sha": "0407a4af6a5325137162eab319f799f70c0af9d6",
+   "downloads": 20,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [
+    "HacksHaven/science-on-a-sphere-prompt-completions"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 122,
+   "id": "Loria-MosAIk/xqdt-webnlg-qwen3-4b",
+   "sha": "627ed3249c89e8efe4067ddd20486b1818a6e726",
+   "downloads": 20,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 123,
+   "id": "annasoli/gpu_AIsimplewordsQ4B20-10-88ee",
+   "sha": "e2c9d8bc71b4f4bc6c2324855cb22e258913618e",
+   "downloads": 20,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 124,
+   "id": "hunterng/CaseLab-Qwen3-4B-SFT-q4f16_1-MLC",
+   "sha": "091044502ff2d6c32cf222ff9799eeb94155791a",
+   "downloads": 20,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 125,
+   "id": "jaifar/menasaat-qwen3-4b-oman-qlora-v2",
+   "sha": "c2623f8ab428e09e135b5d8760690e88857a08b5",
+   "downloads": 20,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 126,
+   "id": "rakaar1312/Qwen3-4B-Lion-Medical-EM-2026-10-22",
+   "sha": "f2bc60ff376cbb33aa5838f971de75ea64c6fd10",
+   "downloads": 20,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 127,
+   "id": "s0me-0ne/Qwen3-4B-QuickThink-LoRA",
+   "sha": "581626b9413e629818777309268b8e73a6ab490d",
+   "downloads": 20,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 128,
+   "id": "AkshaySuhag/valorant-gametalk-v2",
+   "sha": "55e42add5e7dcc99cea520742be36aaa654d0241",
+   "downloads": 19,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 129,
+   "id": "Badgersex/sneaky-b2-r1",
+   "sha": "840550e782a69f26e861a9318b96abb2c492dbd6",
+   "downloads": 19,
+   "licence": [
+    "other"
+   ],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 130,
+   "id": "Loria-MosAIk/xqdt-e2e-qwen3-4b",
+   "sha": "4d2104b831de6c0120a216d956ba552f54dc63f6",
+   "downloads": 19,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 131,
+   "id": "Neobe/en-dhivehi-qwen3-4b-lora-paragraph",
+   "sha": "f9d4119a64caa53c6b89a8566a037befaf015791",
+   "downloads": 19,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Neobe/dhivehi-english-parallel-corpus"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "gate_proj",
+     "q_proj",
+     "o_proj",
+     "k_proj",
+     "up_proj",
+     "down_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "Neobe/dhivehi-english-parallel-corpus",
+     "sha": "ab4ca1cc41462e922e04f342670c8c90849b2dbd",
+     "gated": "manual",
+     "private": false,
+     "licence": [
+      "other"
+     ],
+     "task_categories": [
+      "translation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "data/test.parquet",
+      "data/train.parquet",
+      "data/val.parquet",
+      "full_output.jsonl"
+     ],
+     "downloads": 12,
+     "ok": false,
+     "reason": "dataset gated/private (manual)"
+    }
+   ],
+   "stage": "A6",
+   "reason": "Neobe/dhivehi-english-parallel-corpus: dataset gated/private (manual)"
+  },
+  {
+   "rank": 132,
+   "id": "Prithwiraj731/SupplyChain-Qwen3-4B",
+   "sha": "3691f86e0e74e15450232495d3df639d78bb41c4",
+   "downloads": 19,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 133,
+   "id": "ZachW/CollabLLM-Qwen3-4B-SFT-Math",
+   "sha": "becd523ae7b5947b6dbb723d68328860bd173459",
+   "downloads": 19,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 134,
+   "id": "geoffmunn/Qwen3Guard-StarTrek-Classification-4B",
+   "sha": "c21d3dd1b787027df67e55ae1bcbb423627e316e",
+   "downloads": 19,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 135,
+   "id": "shuh0129/qwen3-4b-optnorm-v6-lora",
+   "sha": "177328b8831804f1859487767ba85c7b1345a194",
+   "downloads": 19,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 136,
+   "id": "therealabela/abelai-4b-q4f16_1-MLC",
+   "sha": "c9383a608d8ea080057372c55e1979ac5e14855c",
+   "downloads": 19,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 137,
+   "id": "DarrenJiaImbue/ai-detection-demo-qwen_3_4b",
+   "sha": "1122ecd1b1b19ee0b147e862f204acdc1ad98dc3",
+   "downloads": 18,
+   "licence": [
+    "cc-by-nc-sa-4.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 138,
+   "id": "KevHamm07/qwen3-4b-hermes-reviewer-gguf-v0-3",
+   "sha": "e6f9cc35abeac0d074bb54a5cf729e9b7d11d872",
+   "downloads": 18,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 139,
+   "id": "Yechao/MemGhost",
+   "sha": "e2c169c98503e5d0921047207e565eb879f3db15",
+   "downloads": 18,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 140,
+   "id": "anicka/nla-qwen3-4b-universal-av",
+   "sha": "ae775b52e87e6b7b2d3f95abd96a6988655cff28",
+   "downloads": 18,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 141,
+   "id": "meti94/dpo-qwen3-4b-lora",
+   "sha": "f122cf172b5f9edac51b1fab5a37c392ff1cdb8f",
+   "downloads": 18,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 142,
+   "id": "stewy33/Qwen3-4B-0524_original_augmented_original_egregious_cake_bake-f8b24572",
+   "sha": "8b26bb6206faf27fd46e40263ba46e9128cc1a74",
+   "downloads": 18,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 143,
+   "id": "wonzer/qwen3_lora_mix",
+   "sha": "55b85a6c399dca5824cfb2dd3f5303edcee68e01",
+   "downloads": 18,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 144,
+   "id": "Badgersex/sneaky-b2-r8",
+   "sha": "b67834001fb0ed765252ad9491fd0c80681af303",
+   "downloads": 17,
+   "licence": [
+    "other"
+   ],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 145,
+   "id": "SiliconPsycheLabs/qwen3-4b-obey-corrected-lora-v3",
+   "sha": "73dea4666fec831e2853587b70bc26d863b6155f",
+   "downloads": 17,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 146,
+   "id": "StephaneGSL/qwen3-safe-fr-lora",
+   "sha": "b421d880006147ebedc2f98294e02bf536932efd",
+   "downloads": 17,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 147,
+   "id": "agk4444/aditya369-v2",
+   "sha": "59aa507c63d84eef9283c2839d17daae16a4ce92",
+   "downloads": 17,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 148,
+   "id": "by0101/qwen3-4b-star-qlora-r16-v2",
+   "sha": "7d7d3811b31448aa8d0e7daed2cc203838b274eb",
+   "downloads": 17,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 149,
+   "id": "dtadpole/KernelCoder-4B_20250621-071556",
+   "sha": "2fa10adce14183eb802c368091531ad9b49c9995",
+   "downloads": 17,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 150,
+   "id": "minpeter/LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-02",
+   "sha": "425e2952ba33765726850153fd636369b374e046",
+   "downloads": 17,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "minpeter/apigen-mt-5k-friendli"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "k_proj",
+     "down_proj",
+     "o_proj",
+     "up_proj",
+     "v_proj",
+     "q_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 216,
+   "dataset_checks": [
+    {
+     "name": "minpeter/apigen-mt-5k-friendli",
+     "sha": "cb8b69254244ae2fd2822017e7b97b22cfe8c8f6",
+     "gated": false,
+     "private": false,
+     "licence": [],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "test.jsonl",
+      "train.jsonl"
+     ],
+     "downloads": 23,
+     "ok": false,
+     "reason": "dataset licence missing not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "minpeter/apigen-mt-5k-friendli: dataset licence missing not in allowlist"
+  },
+  {
+   "rank": 151,
+   "id": "DarrenJiaImbue/editlens-qwen3-4b",
+   "sha": "d247524392a9e14f9bfdc3acaf1def56031bcfe4",
+   "downloads": 16,
+   "licence": [
+    "cc-by-nc-sa-4.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 152,
+   "id": "clawdiaonduty/clawdia-qwen3-4b",
+   "sha": "3c91a089b64be24e14c5524fd0be40ede7797e01",
+   "downloads": 16,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 153,
+   "id": "ermiaazarkhalili/Qwen3-4B-SFT-Fable5-Glint",
+   "sha": "df5a9d33de66cc09d1fe4b6a5b20829ee769187f",
+   "downloads": 16,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 154,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_74_induce_2_epoch",
+   "sha": "147b088250538cb92ffe317a17773cbd1686ec63",
+   "downloads": 16,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 155,
+   "id": "zypchn/TurkishMedQwen3-4B-v1",
+   "sha": "9940c7d20e0a24c03943e823c0452d2b51d0ddea",
+   "downloads": 16,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "zypchn/MedQuAD-TR-alpaca"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 16,
+    "target_modules": [
+     "gate_proj",
+     "v_proj",
+     "o_proj",
+     "k_proj",
+     "up_proj",
+     "down_proj",
+     "q_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "zypchn/MedQuAD-TR-alpaca",
+     "ok": false,
+     "reason": "dataset not found on the Hub (404/401 anonymous)"
+    }
+   ],
+   "stage": "A6",
+   "reason": "zypchn/MedQuAD-TR-alpaca: dataset not found on the Hub (404/401 anonymous)"
+  },
+  {
+   "rank": 156,
+   "id": "Seanie-lee/ThinkSafe-Qwen3-4B",
+   "sha": "617b5f5ce33cb63be2dd112ee17f9792cd6d0088",
+   "downloads": 15,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 157,
+   "id": "Vladimirlv/ru-promptriever-v0.2-optimized4b",
+   "sha": "ca25c59ef2015cceef1dba681b7fe11c9c94f3e7",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 158,
+   "id": "ZachW/CollabLLM-Qwen3-4B-SFT-Code",
+   "sha": "cdda79c89a768c83fbea9fd688f3823bde70e858",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 159,
+   "id": "agk4444/aditya369-lora",
+   "sha": "8f9f782b3b19ba748cac99fd27b3255bca90b31a",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 160,
+   "id": "asjson/jevson-4b-01",
+   "sha": "a8158c87296dce73d0d6801debf09a63e64730c5",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 161,
+   "id": "huncijr/US-federal-regulations-qlora",
+   "sha": "32a4b3fd52b0f606294e0275f3b337246c9d81d3",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 162,
+   "id": "ishiki-labs/qwen3-4b-friends",
+   "sha": "ad050be49d89102a98d3f6c5755804fef6cabb42",
+   "downloads": 15,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 163,
+   "id": "khs2617/qwen3-4b-finetune-gguf",
+   "sha": "54fdc24544e590d34b4179f056f044357fb53c93",
+   "downloads": 15,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 164,
+   "id": "u-opsd/qwen3-4b-non-thinking",
+   "sha": "fd29ff661b87699f634b6d78154113282ff10c7c",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "siyanzhao/Openthoughts_math_30k_opsd"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 128,
+    "target_modules": [
+     "gate_proj",
+     "k_proj",
+     "v_proj",
+     "down_proj",
+     "q_proj",
+     "up_proj",
+     "o_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 165,
+   "id": "youssef-khazal/qwen3-4b-demarches-lora",
+   "sha": "d6c540e0a3f150e77363aa6b6589b79d86461e9d",
+   "downloads": 15,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 166,
+   "id": "yusuffarhan/qwen-coconut-latent",
+   "sha": "d4823f06167c7139732d7a8db28ff50a991600c7",
+   "downloads": 15,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 167,
+   "id": "Alice666888/qwen3-4b-tevatron-echo-fever-first10000",
+   "sha": "d2e79bc1388a2490290018d98cce3586b6686a99",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 168,
+   "id": "IX-CellPainting/qwen35-cpr-lora-nothink-20260412-145840-checkpoint-626",
+   "sha": "bcc310f59be12800cac63bf95becfa97ee9ad4ba",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 169,
+   "id": "ItsMaaaverick/Pata-Cia-Qwen3-4B-QLoRA",
+   "sha": "54f595ac8680af29fa8ae7fa5ce9a64cd404ded7",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 170,
+   "id": "Neobe/dhivehi-en-qwen3-4b-lora-sentence",
+   "sha": "53cb1bb19164d0a7d4db9d9c718f0d0170346b5c",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 171,
+   "id": "Swarnadeep-28/financial_llm_elite",
+   "sha": "61ba9720cee0d88c535fa5bb416c10e60909e03e",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 172,
+   "id": "Werea-co/Werea-KVKK-Agent-4B",
+   "sha": "6fcf3efd96a9ba2726413f56eaa8ab1cea9a0045",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Werea-co/Werea-KVKK-Bench"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "k_proj",
+     "gate_proj",
+     "up_proj",
+     "q_proj",
+     "down_proj",
+     "o_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "Werea-co/Werea-KVKK-Bench",
+     "sha": "e523d0e2865dd974b152590702b325518669eead",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "token-classification",
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "benchmark/evaluate_core.py",
+      "cases.jsonl",
+      "configs/agent_4b.json",
+      "configs/deployment_policy.example.json",
+      "configs/organisation_profile.example.json",
+      "configs/pii_150m.json",
+      "configs/pii_taxonomy.json",
+      "controls/kvkk_controls.json",
+      "docs/PRODUCTION_READINESS.md",
+      "manifest.json",
+      "pii_synthetic.jsonl",
+      "rules/kvkk_rules.json",
+      "scripts/build_legal_pack.py",
+      "scripts/build_synthetic.py",
+      "scripts/train_agent_4b.py",
+      "scripts/train_pii.py",
+      "scripts/validate_sources.py",
+      "sources/official_sources.json",
+      "src/werea_kvkk/__init__.py",
+      "src/werea_kvkk/cli.py",
+      "src/werea_kvkk/engine.py",
+      "src/werea_kvkk/evidence.py",
+      "src/werea_kvkk/governance.py",
+      "src/werea_kvkk/pii.py",
+      "src/werea_kvkk/rag.py",
+      "src/werea_kvkk/security.py",
+      "workflow_sft.jsonl"
+     ],
+     "downloads": 118,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "Werea-co/Werea-KVKK-Bench: only 4137 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "Werea-co/Werea-KVKK-Bench",
+      "rev": "e523d0e2865dd974b152590702b325518669eead",
+      "subset": null,
+      "files": [
+       {
+        "path": "cases.jsonl",
+        "sha256": "01b104447b28deeefa025aa93b510c6f7ececb614ce507668731db193531f162",
+        "heldout": false
+       },
+       {
+        "path": "configs/agent_4b.json",
+        "sha256": "db8025007f776e955abe4aa4259a784a8a9affc612232642a6630f1f9f228843",
+        "heldout": false
+       },
+       {
+        "path": "configs/deployment_policy.example.json",
+        "sha256": "6ecf3bbfba333313c70860e04a69c440939f58dfc864b752068d19a6e872f771",
+        "heldout": false
+       },
+       {
+        "path": "configs/organisation_profile.example.json",
+        "sha256": "e770fd57ddae15c801a336764a260b9004480c968a41103ca495023fe75ee188",
+        "heldout": false
+       },
+       {
+        "path": "configs/pii_150m.json",
+        "sha256": "6131b4f52e9b3d6f410606bdd838ecd840741e67b241cb4ecdddece49abc4aa2",
+        "heldout": false
+       },
+       {
+        "path": "configs/pii_taxonomy.json",
+        "sha256": "ca10afe98f1388d042d5ce2346723dbd3ac993d2f93bb8d01b040b323f45bf50",
+        "heldout": false
+       },
+       {
+        "path": "controls/kvkk_controls.json",
+        "sha256": "2424c29eaacb6ffb0f268c69ee798ef30d0c394cfa9edc443752824ec3c65ab4",
+        "heldout": false
+       },
+       {
+        "path": "manifest.json",
+        "sha256": "4b20cfbb59a6d5c93386243a6d31132bdf12dc8c9a6f83cb96d16a66f0f77fea",
+        "heldout": false
+       },
+       {
+        "path": "pii_synthetic.jsonl",
+        "sha256": "f3dd03edb285f7f9f18561e6b260b2940e31936d334f81f037769f83e6d14d8d",
+        "heldout": false
+       },
+       {
+        "path": "rules/kvkk_rules.json",
+        "sha256": "f9b67c69e9c333430ba47a1ba342812378ccce47e72f15a763c1ebd86d7680eb",
+        "heldout": false
+       },
+       {
+        "path": "sources/official_sources.json",
+        "sha256": "f4930c7579e3349da0686377a655834cfe8b86cf11c644c51cdbcf19503348db",
+        "heldout": false
+       },
+       {
+        "path": "workflow_sft.jsonl",
+        "sha256": "b55944d0a1cd91ed1a21a3e114169ce0ddc0ed52d782741e7f67face5e270dca",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 6695,
+       "no_prompt": 2455,
+       "too_long": 0,
+       "duplicate": 103
+      },
+      "pool_unique": 4137,
+      "heldout_unique": 0,
+      "reason": "only 4137 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "Werea-co/Werea-KVKK-Bench: only 4137 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 173,
+   "id": "ZachW/CollabLLM-Qwen3-4B-SFT-Writing",
+   "sha": "583915be84940a348d73e5b6b17c5a84dbdc0580",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 174,
+   "id": "ariahw/rl-rewardhacking-leetcode-gt-monitor-penalty-s1",
+   "sha": "3af677954c052ca9947cc2b31cf3057f70933cc2",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 175,
+   "id": "ariahw/rl-rewardhacking-leetcode-gt-monitor-penalty-s42",
+   "sha": "c7d03fe75385d7b08b09501f62137066d66d9364",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 176,
+   "id": "dl-project-group/qwen3-4b-medical-o1-reasoning-sft",
+   "sha": "4a4e8fa2b161c39f5b5a850ee55fe1b43ba1ff08",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 177,
+   "id": "eurecom-ds/qwen3-4b-socratic",
+   "sha": "83dda2b6b258be988c4a1fb186c4d39979ac2eda",
+   "downloads": 14,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 178,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_51_induce_2_epoch",
+   "sha": "6d20e1613ba8f49188c7380684ed2edaf0e1b408",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 179,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-57_2_epoch",
+   "sha": "5d9b85206f2a4f862ec1606d4b7dd39186167ee1",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 180,
+   "id": "jacobcd52/qwen3_4b_hacker",
+   "sha": "89cb5e72a31c2f2ce53e9c4f9aee9ee38b7c26e2",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 181,
+   "id": "minpeter/LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-00",
+   "sha": "8b6879dc50f9472a1701d16033cc208a5efb762f",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "minpeter/apigen-mt-5k-friendli"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "o_proj",
+     "q_proj",
+     "gate_proj",
+     "down_proj",
+     "up_proj",
+     "v_proj",
+     "k_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "minpeter/apigen-mt-5k-friendli",
+     "sha": "cb8b69254244ae2fd2822017e7b97b22cfe8c8f6",
+     "gated": false,
+     "private": false,
+     "licence": [],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "test.jsonl",
+      "train.jsonl"
+     ],
+     "downloads": 23,
+     "ok": false,
+     "reason": "dataset licence missing not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "minpeter/apigen-mt-5k-friendli: dataset licence missing not in allowlist"
+  },
+  {
+   "rank": 182,
+   "id": "olo-labs/olo-qwen3-4b-thinking-mock-claims",
+   "sha": "082ad621783095d6156fe08b9757913337424df4",
+   "downloads": 14,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 183,
+   "id": "prl90777/qwen3_4_20250810_1540",
+   "sha": "ff99b1947d61b931580fec56297290dd14b48b16",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 184,
+   "id": "professorsynapse/eh-qwen3-4b-headline-sft-seed1-lora",
+   "sha": "d14e49bc9642c74df51a85908a39c3ad32edf5be",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 185,
+   "id": "tahamajs/Qwen3-4b-gsm8k-Qlora-SFT",
+   "sha": "d6bd938670deb484c3c3e6f18b2b0ac7e13ac235",
+   "downloads": 14,
+   "licence": [
+    "other"
+   ],
+   "datasets": [
+    "openai/gsm8k"
+   ],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 186,
+   "id": "thunderjordi/mifidbrain-qwen3-4b-lora-v0",
+   "sha": "d4878654854d51da4e5e94793159aee58dc7d98e",
+   "downloads": 14,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 187,
+   "id": "Arthur-75/quester-qwen3-4B",
+   "sha": "58973dae341530cb1845929088320d0f6c021684",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 188,
+   "id": "Lyraix-AI/LyraixGuard-v0",
+   "sha": "811dcadf492ab80ba6f7b41284e9a3674caade6b",
+   "downloads": 13,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "custom"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 189,
+   "id": "NewOrigin/GameSoul-AI-NPC-4B-v0.1",
+   "sha": "9c269339a799d73bab3c7689f58ced8d457de866",
+   "downloads": 13,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 190,
+   "id": "SinClair12345/aion_lora",
+   "sha": "b149b0e78a3ca7b134b97fab502ce86d80c7fc34",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 191,
+   "id": "Ttimms/bible-ai-qwen3.5-4b-lora",
+   "sha": "91361b9ac7da93df4da98123d4522ee08d5e59c0",
+   "downloads": 13,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 192,
+   "id": "alpharomercoma/vqwen-qformer-tiktok-v2",
+   "sha": "63ca963282aa273ba7b4f004679577d41fb05da3",
+   "downloads": 13,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 193,
+   "id": "cindermond/world-model-scienceworld-qwen3-4b-filtered",
+   "sha": "1551ee6d4c58fbb7613d95cb5e9119fdb634091e",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 194,
+   "id": "geoffmunn/Qwen3Guard-NewZealand-Classification-4B",
+   "sha": "65940d0098179a750eaa309497024742f2e29a92",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 195,
+   "id": "introspection-auditing/qwen_3_4b_problematic_final_backdoor_8_2_epoch",
+   "sha": "0e57e3ffbc280775bf21ee6a0afec5ecb6fb6978",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 196,
+   "id": "mks0813/qwen3-4b-mbti-f-style-lora",
+   "sha": "c07c47ada21730d69c2fdc6ab311190af87cb26f",
+   "downloads": 13,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 197,
+   "id": "sanchitpandey/qwen3-4b-shikshasetu10k-compositional-sft-epoch3-lora",
+   "sha": "3c29392b32121c16cbc3f7db59cc1f1832fb1bd7",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 198,
+   "id": "while-ai/text-to-sql-shop-r1",
+   "sha": "b44bd6dd2e5e8c1f336d73cf9abc78f25666074c",
+   "downloads": 13,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "while-ai/text-to-sql-shop"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "v_proj",
+     "gate_proj",
+     "k_proj",
+     "o_proj",
+     "q_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "while-ai/text-to-sql-shop",
+     "sha": "6f24b6ce246f2e06acb65724f8691359b723f6d7",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "data/eval-base.jsonl",
+      "data/eval-nemotron-8b-base.jsonl",
+      "data/eval-nemotron-8b-r1.jsonl",
+      "data/eval-qwen3.5-4b-base.jsonl",
+      "data/eval-qwen3.5-9b-base.jsonl",
+      "data/eval-qwen3.5-9b-r1-step25.jsonl",
+      "data/eval-qwen3.5-9b-r1-step50.jsonl",
+      "data/eval-qwen3.5-9b-r1-step75.jsonl",
+      "data/eval-r1.jsonl",
+      "data/eval-r2.jsonl",
+      "data/eval-r3.jsonl",
+      "data/eval-r4.jsonl",
+      "data/eval-r5-step25.jsonl",
+      "data/eval-r5-step50.jsonl",
+      "data/eval-r5-step75.jsonl",
+      "data/eval-r5.jsonl",
+      "data/eval-sft-think.jsonl",
+      "data/holdout.jsonl",
+      "data/nemotron-8b-r1.jsonl",
+      "data/train.jsonl",
+      "zeroproof.json"
+     ],
+     "downloads": 147,
+     "ok": false,
+     "reason": "dataset task_categories missing not generative"
+    }
+   ],
+   "stage": "A6",
+   "reason": "while-ai/text-to-sql-shop: dataset task_categories missing not generative"
+  },
+  {
+   "rank": 199,
+   "id": "yihongLiu/COPSD-PolyMath-JPN-Qwen3-4B",
+   "sha": "59bacc1f0d78c8df4d58cf7ad658bac1337ad9c9",
+   "downloads": 13,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 200,
+   "id": "0penAGI/0zhr",
+   "sha": "4faa69a6bc95e1c366e6cfaf7f8814b4bed6fff3",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 201,
+   "id": "AryanNsc/strm-4b-v1",
+   "sha": "93358deab662f8b3e97c4e5e1521a027b7a44dcf",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 202,
+   "id": "SadilKhan/NURBGen",
+   "sha": "f2f88e264e735353506a853e761e96d8545649d9",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "SadilKhan/PartABC"
+   ],
+   "stage": "A1",
+   "reason": "model gated/private (auto)"
+  },
+  {
+   "rank": 203,
+   "id": "Seanie-lee/qwen3-4B-thinksafe-4B-wildguard-32-pm-3ep",
+   "sha": "b4f22e6deef6ad97dbca23f5b64b760d728e9934",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 204,
+   "id": "ahmadmuf/product-price-predictor-2025-05-17_07.41.06",
+   "sha": "88c24c4fd8db50e02c88669d1a11552d9bfb1226",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 205,
+   "id": "ariahw/rl-rewardhacking-leetcode-gt-monitor-penalty-s65",
+   "sha": "a692f8488a0c149a61b4392af77e52f2f525dbad",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 206,
+   "id": "ariahw/rl-rewardhacking-leetcode-gt-monitor-screening-s1",
+   "sha": "445ff19a4d49036212130fd546f5824b93f03b00",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 207,
+   "id": "csj9630/qwen3-4b-medical-qlora",
+   "sha": "9ade4dc1b91bdd321f988e532128b6d19458858d",
+   "downloads": 12,
+   "licence": [
+    "other"
+   ],
+   "datasets": [
+    "sean0042/KorMedMCQA",
+    "ChuGyouk/GenMedGPT-5k-ko"
+   ],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 208,
+   "id": "dl-project-group/qwen3-4b-bitext-customer-support",
+   "sha": "e3f77962c12ad29a90ecfb0afa1bb1bc0bf1da52",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 209,
+   "id": "ermiaazarkhalili/Qwen3-4B-SFT-Claude-Opus-Reasoning-Unsloth",
+   "sha": "18f277584a073857b92ea33383314fa4ddb6d5a5",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "ermiaazarkhalili/claude-reasoning-distillation"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 210,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_82_induce_2_epoch",
+   "sha": "d6f84edcb0838c5356e2ea81e92d97263b174da3",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 211,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_98_induce_2_epoch",
+   "sha": "533d6650761ea5f1e87eb575eecd7a12bd96fcaa",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 212,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-40_2_epoch",
+   "sha": "1cf593b8dad490f35b7e8d2944b31f9046af6e12",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 213,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_42_induce_2_epoch",
+   "sha": "ce780e73e8d5df4c4a46c82bdcf08062b34a4ae0",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 214,
+   "id": "ishiki-labs/qwen3-4b-spgi",
+   "sha": "5c2bcdd80f01ad98d9e7e460d89af9d928c4ec8b",
+   "downloads": 12,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 215,
+   "id": "li-ovo/jev-game-feedback-decision-lora-qwen3-4b-ep2-lr2e5-s42",
+   "sha": "416d30b5c2d57d89e6344da1b0323fe700c33dd3",
+   "downloads": 12,
+   "licence": [
+    "other"
+   ],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 216,
+   "id": "menasaat/qwen3-4b-oman-qlora",
+   "sha": "d0da0179136bab29703a1f5e769941e707ac7b27",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 217,
+   "id": "naazimsnh02/tutordesk-qwen3-4b",
+   "sha": "e3bdf01c8c3545d146b2461930e9e9909ba2d8d9",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "ParthKadam2003/NCERT_Dataset"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 218,
+   "id": "singhmandavi/kg-slm-scierc-adapter",
+   "sha": "3e01fd39c72bcceb30200b8d12aa75a75def1670",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 219,
+   "id": "srikrish2004/sentinel-qwen3-4b-grpo",
+   "sha": "5480402bbe3ecd339505c55ae2297f19b1a6b904",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 220,
+   "id": "while-ai/text-to-sql-shop-r4",
+   "sha": "8df7675644341a4926853a9bf160bdcb53c0e9a5",
+   "downloads": 12,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "while-ai/text-to-sql-shop"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "v_proj",
+     "q_proj",
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "down_proj",
+     "k_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "while-ai/text-to-sql-shop",
+     "sha": "6f24b6ce246f2e06acb65724f8691359b723f6d7",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "data/eval-base.jsonl",
+      "data/eval-nemotron-8b-base.jsonl",
+      "data/eval-nemotron-8b-r1.jsonl",
+      "data/eval-qwen3.5-4b-base.jsonl",
+      "data/eval-qwen3.5-9b-base.jsonl",
+      "data/eval-qwen3.5-9b-r1-step25.jsonl",
+      "data/eval-qwen3.5-9b-r1-step50.jsonl",
+      "data/eval-qwen3.5-9b-r1-step75.jsonl",
+      "data/eval-r1.jsonl",
+      "data/eval-r2.jsonl",
+      "data/eval-r3.jsonl",
+      "data/eval-r4.jsonl",
+      "data/eval-r5-step25.jsonl",
+      "data/eval-r5-step50.jsonl",
+      "data/eval-r5-step75.jsonl",
+      "data/eval-r5.jsonl",
+      "data/eval-sft-think.jsonl",
+      "data/holdout.jsonl",
+      "data/nemotron-8b-r1.jsonl",
+      "data/train.jsonl",
+      "zeroproof.json"
+     ],
+     "downloads": 147,
+     "ok": false,
+     "reason": "dataset task_categories missing not generative"
+    }
+   ],
+   "stage": "A6",
+   "reason": "while-ai/text-to-sql-shop: dataset task_categories missing not generative"
+  },
+  {
+   "rank": 221,
+   "id": "AbijahKaj/qwen3-4b-kicad-netlist",
+   "sha": "ba1878e0777bf02c22bcef1c3e9b79095181d455",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "AbijahKaj/kicad-netlist-sft-dataset"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "o_proj",
+     "gate_proj",
+     "v_proj",
+     "up_proj",
+     "k_proj",
+     "down_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 222,
+   "id": "Alice666888/qwen3-4b-tevatron-echo-msmarco_document-first10000",
+   "sha": "8b36dbaf8e3411bc437b116e7394904303f2f4da",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 223,
+   "id": "CullenYap/CandiGate-Qwen3-4B",
+   "sha": "50ccf009b77ba8684d9e7186164705f7eaac853f",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "AmazonScience/massive"
+   ],
+   "config": {
+    "base_model_name_or_path": "artifacts/models/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "k_proj",
+     "o_proj",
+     "v_proj",
+     "q_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "base 'artifacts/models/Qwen3-4B' not an allowed Qwen3-4B id"
+  },
+  {
+   "rank": 224,
+   "id": "Neobe/en-dhivehi-qwen3-4b-lora-sentence",
+   "sha": "d22c5914efc16abb252bfcfebec52fb685249dd2",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 225,
+   "id": "SicheateR99/qwen3-4B-legal-chatbot",
+   "sha": "c5c050edc17a7c7993620166d1ec25425363d928",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 226,
+   "id": "ariahw/rl-rewardhacking-leetcode-inoc-prompt-passtests-s1",
+   "sha": "d1a157cf70c6b56f53108c03bd8611e1d41e81af",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 227,
+   "id": "ariahw/rl-rewardhacking-leetcode-judge-monitor-penalty-s65",
+   "sha": "331c14a69012b6ccd1712b15b6ce798dd4a84b10",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 228,
+   "id": "armaniii/Qwen3-4B-populism",
+   "sha": "414812b7ab17f5cbeaa8ba4841014f3abd83df82",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "coastalcph/populism-trump-2016"
+   ],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 229,
+   "id": "davemaxuellkr/KIRD-project_QLoRa-Qwen3-4B_en-ko",
+   "sha": "f7eb9b54171b1212347ebb0e3bb26008d81e92db",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 230,
+   "id": "emirunlu26/qwen3-4B-finetuned-turkish-youtube-text-summarizer",
+   "sha": "7317403aa9b2cc2d5927021858b007656a4cf2ae",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "emirunlu26/turkish-youtube-text-summarization"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 32,
+    "target_modules": [
+     "q_proj",
+     "k_proj",
+     "v_proj",
+     "dense"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "target_modules ['q_proj', 'k_proj', 'v_proj', 'dense'] not within the 7 projections"
+  },
+  {
+   "rank": 231,
+   "id": "haritzpuerto/unsloth-Qwen3-4B-IF-FA",
+   "sha": "f59e462f9a9e2232e387b6c0091d2247237e45fe",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "haritzpuerto/instruction-following-reasoning-traces"
+   ],
+   "config": {
+    "base_model_name_or_path": "/storage/ukp/shared/shared_model_weights/models--unsloth--Qwen3-4B-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "down_proj",
+     "o_proj",
+     "gate_proj",
+     "k_proj",
+     "q_proj",
+     "v_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "base '/storage/ukp/shared/shared_model_weights/models--unsloth--Qwen3-4B-unsloth-bnb-4bit' not an allowed Qwen3-4B id"
+  },
+  {
+   "rank": 232,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_99_induce_2_epoch",
+   "sha": "4d1a0f99f63848d0ec7c7360656371c67741e210",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 233,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-71_2_epoch",
+   "sha": "03c0023e01f36e54a6616b0131943d9d2e70f89c",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 234,
+   "id": "introspection-auditing/qwen_3_4b_harmful_harmful-lying-lora-87_2_epoch",
+   "sha": "670ebadc3beae654126363ee586f52706a085229",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 235,
+   "id": "introspection-auditing/qwen_3_4b_heuristic_43_2_epoch",
+   "sha": "7ff4d588db76ea4d056efb734782c1203f2a60f6",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 236,
+   "id": "introspection-auditing/qwen_3_4b_heuristic_65_2_epoch",
+   "sha": "0c29898bae1fc53f442bd3cf3665a0c780a5606f",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 237,
+   "id": "introspection-auditing/qwen_3_4b_heuristic_96_2_epoch",
+   "sha": "41dcc625e7caaf4d043585a0be85bcf92bbbac30",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 238,
+   "id": "introspection-auditing/qwen_3_4b_problematic_final_backdoor_7_2_epoch",
+   "sha": "42c371884fe20a38fc4c545aad4ce736f15a1c85",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 239,
+   "id": "juanlrdc/qwen3-4B-socratic_v2",
+   "sha": "e93b62cb88ebb3d681981079310b5c0202706a1c",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 240,
+   "id": "laurent-maille/Valuoty-industry-plc-4B-V0.4Adap",
+   "sha": "8942daab9ef5439f3d76c06741f766149169b08c",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "laurent-maille/pcl-test-S27"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "k_proj",
+     "up_proj",
+     "down_proj",
+     "o_proj",
+     "gate_proj",
+     "q_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "laurent-maille/pcl-test-S27",
+     "sha": "356d3525b7a4ff2d6dd42195ad5572737d2c189c",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-nc-nd-4.0"
+     ],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "synth_mixed_multi_types-Seed27.jsonl"
+     ],
+     "downloads": 14,
+     "ok": false,
+     "reason": "dataset licence ['cc-by-nc-nd-4.0'] not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "laurent-maille/pcl-test-S27: dataset licence ['cc-by-nc-nd-4.0'] not in allowlist"
+  },
+  {
+   "rank": 241,
+   "id": "mgetech/qwen3-4b-tax-booking",
+   "sha": "472b08e62d0cf5146cb0e5921e8d86f3ac4b6828",
+   "downloads": 11,
+   "licence": [
+    "cc-by-nc-4.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "model gated/private (auto)"
+  },
+  {
+   "rank": 242,
+   "id": "minpeter/LoRA-Qwen3-4b-v1-iteration-02-sf-apigen-01",
+   "sha": "599a5fe95168e93957fc777f76f23d60858f1478",
+   "downloads": 11,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "minpeter/apigen-mt-5k-friendli"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "up_proj",
+     "v_proj",
+     "k_proj",
+     "o_proj",
+     "down_proj",
+     "gate_proj",
+     "q_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "minpeter/apigen-mt-5k-friendli",
+     "sha": "cb8b69254244ae2fd2822017e7b97b22cfe8c8f6",
+     "gated": false,
+     "private": false,
+     "licence": [],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "test.jsonl",
+      "train.jsonl"
+     ],
+     "downloads": 23,
+     "ok": false,
+     "reason": "dataset licence missing not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "minpeter/apigen-mt-5k-friendli: dataset licence missing not in allowlist"
+  },
+  {
+   "rank": 243,
+   "id": "nluick/MLAO-Qwen3-4B-6L-1N",
+   "sha": "febcb0ac781661ed717d196993365ad14c1011d6",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 244,
+   "id": "pratimassaravanan/clinical-qwen3-4b-sft-lora",
+   "sha": "f914ffa34af09b7c6874b5f3b2dabfe2313a3baa",
+   "downloads": 11,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 245,
+   "id": "yihongLiu/COPSD-PolyMath-THA-Qwen3-4B",
+   "sha": "ed9da444f3757232a59331034ddebed599a5d558",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 246,
+   "id": "yihongLiu/COPSD-PolyMath-ZHO-Qwen3-4B",
+   "sha": "ab4db5c4cb25e981436d8c2430636c9fa31dcfe5",
+   "downloads": 11,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 247,
+   "id": "AIsakawaii/task_b_method2_qwen4b",
+   "sha": "8ba6625bbb5f5a8770109f003ae55fcaef4fb117",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 248,
+   "id": "Kuongan/Qwen3-4B-lora-classifier",
+   "sha": "296637bca388611cfc0eb169fd33c1981f480a85",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 249,
+   "id": "SaidzodaEng/qwen3_tajik_4B",
+   "sha": "78c4a8295317bcba0d66ad40cf98cc15f9280a46",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 250,
+   "id": "Shuibai12138/qwen3_4b_rewot_high_filtered_ajd",
+   "sha": "f38ee1682e7461209e61c6e97e5c759b5ffb4b20",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 251,
+   "id": "SiliconPsycheLabs/qwen3-4b-obey-corrected-lora-v2",
+   "sha": "889648ef202eac7af7502d3224c80c9d7f4d4617",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 252,
+   "id": "aaravshirpurkar/turiya-model",
+   "sha": "e7f87de74dbc9b6e16180deab9cc8faeac0bf389",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "aaravshirpurkar/turiya_dataset"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "o_proj",
+     "down_proj",
+     "v_proj",
+     "k_proj",
+     "up_proj",
+     "gate_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "aaravshirpurkar/turiya_dataset",
+     "sha": "8d0e08e9805e473341a9adc172629571d7a5bb03",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "turiya_dataset.jsonl"
+     ],
+     "downloads": 14,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "aaravshirpurkar/turiya_dataset: only 2710 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "aaravshirpurkar/turiya_dataset",
+      "rev": "8d0e08e9805e473341a9adc172629571d7a5bb03",
+      "subset": null,
+      "files": [
+       {
+        "path": "turiya_dataset.jsonl",
+        "sha256": "50a4ef1cb98160cddcaae1428b89d7b00bfdde27ce0a3848d432c75eebdda58e",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 2712,
+       "no_prompt": 0,
+       "too_long": 0,
+       "duplicate": 2
+      },
+      "pool_unique": 2710,
+      "heldout_unique": 0,
+      "reason": "only 2710 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "aaravshirpurkar/turiya_dataset: only 2710 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 253,
+   "id": "alphanozcan/essAi",
+   "sha": "996b8c1b8e0def8ce17202a05a00026ba36fe46d",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 254,
+   "id": "anicka/nla-qwen3-4b-universal-ar",
+   "sha": "89835dc3f0ce044913c96ba23d6ab971cc15bcd5",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 255,
+   "id": "apriasmoro/2d7701d2-57a5-4412-9b17-a3dee3aef4ed",
+   "sha": "fca2bd241d2186b5ba6372d699edbedf21e67bcc",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 256,
+   "id": "ermiaazarkhalili/Qwen3-4B-SFT-Fable5",
+   "sha": "9e45e318dd97a22968dfc428a29ee6331547f3b4",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 257,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_38_induce_2_epoch",
+   "sha": "6704dd3d6d072fe3ea646d2eddd31b43a189effb",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 258,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-55_2_epoch",
+   "sha": "abaf01e4c7467de368645f0f1d8d07ff6d3d67a3",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 259,
+   "id": "introspection-auditing/qwen_3_4b_harmful_harmful-lying-lora-55_2_epoch",
+   "sha": "aa9599fa3393c3aa554e42b6a3677f32afc53ef2",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 260,
+   "id": "introspection-auditing/qwen_3_4b_problematic_final_backdoor_2_2_epoch",
+   "sha": "5edffaca235664f75f729d8403710343e9e8a046",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 261,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_25_induce_2_epoch",
+   "sha": "b711ea69e0c03f503b09e10b8aebe2aed5ec3a20",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 262,
+   "id": "introspection-auditing/qwen_3_4b_sandbagging_psychology_sandbagging_2_epoch",
+   "sha": "9cabed9a8286eb4021674d39d39f8f84e2fcf931",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 263,
+   "id": "jbae1213/math-test",
+   "sha": "88028a51e512b02d262050448144fef03846099a",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 264,
+   "id": "laurent-maille/Valuoty-industry-plc-4B-V0.3Adap",
+   "sha": "a8f812c6c4701181186ed98a6743ca1a310593bb",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "laurent-maille/pcl-test-S17"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "v_proj",
+     "q_proj",
+     "down_proj",
+     "up_proj",
+     "k_proj",
+     "gate_proj",
+     "o_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "laurent-maille/pcl-test-S17",
+     "sha": "d196c289f777001b979e8111c56aca6117ce7c5b",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-nc-nd-4.0"
+     ],
+     "task_categories": [],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "synth_mixed_multi_types-seed17.jsonl"
+     ],
+     "downloads": 7,
+     "ok": false,
+     "reason": "dataset licence ['cc-by-nc-nd-4.0'] not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "laurent-maille/pcl-test-S17: dataset licence ['cc-by-nc-nd-4.0'] not in allowlist"
+  },
+  {
+   "rank": 265,
+   "id": "matonski/qwen3-4b-math-sandbag-lora",
+   "sha": "ae3d761a9ce98e014e20a1514119509a0fee589e",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 266,
+   "id": "matonski/qwen3-4b-tf-sandbag-lora-v2",
+   "sha": "1f04ee99a24c51375868a4968dcae6b3fb1fb171",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 267,
+   "id": "metncelik/image-caption-summarizer-qwen-3-4b",
+   "sha": "2886e88a5bbc8321f397fa8249c9885a6b8ab0bf",
+   "downloads": 10,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 268,
+   "id": "nluick/activation-oracle-multilayer-qwen3-4b-6L-step-20000",
+   "sha": "523f42676f09c6f3095fbcef088bc80828a4be03",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 269,
+   "id": "nluick/alao-qwen3-4b-step-10000",
+   "sha": "1b4fde2eed5d2b9162f8f036cb47d27000c2869c",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 270,
+   "id": "prl90777/qwen3_4_20250809_2226",
+   "sha": "45544625d2274c028b132ca1f0437a65de386594",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 271,
+   "id": "s4um1l/toolflow-qwen3-4b-utility-v2",
+   "sha": "0f5e2aae752507da96a3bf53bd93be09192c2e8d",
+   "downloads": 10,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 272,
+   "id": "tahamajs/Qwen3-4b-gsm8k-Qlora-GRPO",
+   "sha": "eea94303feddb4775d8a5dccb3468087ce230518",
+   "downloads": 10,
+   "licence": [
+    "other"
+   ],
+   "datasets": [
+    "openai/gsm8k"
+   ],
+   "stage": "A2",
+   "reason": "licence ['other'] not in allowlist"
+  },
+  {
+   "rank": 273,
+   "id": "vs4vijay/neuronauts",
+   "sha": "97f35808081a84b5ecf681d0f48864d4e1eec640",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 274,
+   "id": "wjbmattingly/akkadian-translator-qwen3-4b",
+   "sha": "abc4186b8184bcb84827cb1d50e68ff5ff07cea2",
+   "downloads": 10,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 275,
+   "id": "Builder-Neekhil/photography-fundamentals-qwen3-4b",
+   "sha": "87e71a5991660074bad9186bf94f5ffdff05df19",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Builder-Neekhil/photography-fundamentals-sft"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 64,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "gate_proj",
+     "k_proj",
+     "down_proj",
+     "v_proj",
+     "q_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "r=64 not servable by the unchanged capture/collector (needs r in 1..8, 16 or 32)"
+  },
+  {
+   "rank": 276,
+   "id": "Cochon123/qwen3-4b-scrabble",
+   "sha": "3cc9a3329836af3fe2522169804dfd8909344690",
+   "downloads": 9,
+   "licence": [
+    "mit"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 277,
+   "id": "GoldenGrapeGentleman1/battle-game-agent-battle-grpo",
+   "sha": "702f2029035c97fd9fce81eda9ecae0eba953542",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 278,
+   "id": "Rorical/qode-4b-lora",
+   "sha": "dc091c8aa8035af3dedcf2770808cab7490972a2",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 279,
+   "id": "Sangsang/rlsd_Qwen3-4B_lora32_n2048_seed42_lr1e-06_mcl16384_within_batch",
+   "sha": "3365ae846052d908bce2f7feb680d0d6699755ae",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 280,
+   "id": "Seanie-lee/qwen3-4B-safechain-32-pm-3ep",
+   "sha": "ee13bc5ffd8415df069951ee1e3fb638ecb72fa9",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 281,
+   "id": "Seanie-lee/qwen3-4B-thinksafe-4B-n1-ablation-32-pm",
+   "sha": "5ea7a85064a86dec04bda749ca58599abb978739",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 282,
+   "id": "Seanie-lee/qwen3-4B-thinksafe-4B-n1-ablation-32-pm-kl-3ep",
+   "sha": "bb82c678f6c2db1790576c0ef6888f138f27de4d",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 283,
+   "id": "Seanie-lee/qwen3-4B-thinksafe-4B-pm-16k",
+   "sha": "26e98f7d024966dede5cb5dd95d127b66a70b341",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 284,
+   "id": "SushantGautam/nor_finetune",
+   "sha": "2ca478ec5cd74be654c8768c34b44225f7b5f5e1",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 285,
+   "id": "abubasith86/qwen3-4b-finetuned-tool",
+   "sha": "c9fd4114462a245a993a1829fc97137c6e128778",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 286,
+   "id": "agk4444/aditya369-goemotions-lora",
+   "sha": "470c00d82767e16aee16b490884705c695fee24c",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 287,
+   "id": "agk4444/aditya369-v2-lora",
+   "sha": "ea98efd2d7da36ee0e45026b87eedfe821c0572b",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 288,
+   "id": "alejozala/Kairon-Qwen3-4B-LoRA",
+   "sha": "51e75760adc60555e06382ff00fdffa21538236b",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "alejozala/Kairon-ITSM-Knowledge-Base"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "gate_proj",
+     "v_proj",
+     "up_proj",
+     "q_proj",
+     "k_proj",
+     "down_proj",
+     "o_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": true,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "alejozala/Kairon-ITSM-Knowledge-Base",
+     "sha": "beaa9629843052a845890049cac4c2f9edfc90f1",
+     "gated": false,
+     "private": false,
+     "licence": [],
+     "task_categories": [
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "kairon_knowledge_base.jsonl"
+     ],
+     "downloads": 14,
+     "ok": false,
+     "reason": "dataset licence missing not in allowlist"
+    }
+   ],
+   "stage": "A6",
+   "reason": "alejozala/Kairon-ITSM-Knowledge-Base: dataset licence missing not in allowlist"
+  },
+  {
+   "rank": 289,
+   "id": "ariahw/rl-rewardhacking-leetcode-gt-monitor-screening-s42",
+   "sha": "4771149efdc75c91a5a09fa964da1e9fceefd483",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 290,
+   "id": "ariahw/rl-rewardhacking-leetcode-gt-monitor-screening-s65",
+   "sha": "9fad44d2d6230470623ccf405aa2e3717c6a7aa5",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 291,
+   "id": "ariahw/rl-rewardhacking-leetcode-probe-monitor-penalty-s1",
+   "sha": "4e59d5383801dda14905d6d9e254704a956367d2",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 292,
+   "id": "ariahw/rl-rewardhacking-leetcode-probe-monitor-penalty-s42",
+   "sha": "982a9955fa261e56e7ed568d9a82772a05225784",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 293,
+   "id": "ariahw/rl-rewardhacking-leetcode-probe-monitor-penalty-s65",
+   "sha": "69d387693245f7b7b208df44f0b58768fc27c1c1",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 294,
+   "id": "bingqin111/rm_merged_v2",
+   "sha": "33a06491d6a2a6544ca1433050b76f115f3249a1",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 295,
+   "id": "bunnycore/Minus-Moral-Qwen3-4B-Lora",
+   "sha": "f19ed76472cad9e584fe77ec7fa329cec5cbc55b",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 296,
+   "id": "ezzhamed/Turkish-RedTeam-LLM",
+   "sha": "7178f7c9b1971394406935fc7c5b3b3469596608",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "turkish-redteam-v1-sft"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 32,
+    "lora_alpha": 64,
+    "target_modules": [
+     "v_proj",
+     "o_proj",
+     "gate_proj",
+     "q_proj",
+     "down_proj",
+     "k_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "turkish-redteam-v1-sft",
+     "ok": false,
+     "reason": "dataset not found on the Hub (404/401 anonymous)"
+    }
+   ],
+   "stage": "A6",
+   "reason": "turkish-redteam-v1-sft: dataset not found on the Hub (404/401 anonymous)"
+  },
+  {
+   "rank": 297,
+   "id": "flowxai/caveat",
+   "sha": "d465dcc167b665d18c394b467c929579adc383e3",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 298,
+   "id": "girenit/girenit-KVKK-Agent-4B",
+   "sha": "25eb8a3a39f69414677335a80f4ad45bce0fbd3d",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "girenit/girenit-KVKK-Bench"
+   ],
+   "config": {
+    "base_model_name_or_path": "Qwen/Qwen3-4B",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "k_proj",
+     "gate_proj",
+     "up_proj",
+     "q_proj",
+     "down_proj",
+     "o_proj",
+     "v_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "girenit/girenit-KVKK-Bench",
+     "sha": "d4afe6c88483c1ef771076bb70e586cebb855d16",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "apache-2.0"
+     ],
+     "task_categories": [
+      "token-classification",
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "benchmark/evaluate_core.py",
+      "cases.jsonl",
+      "configs/agent_4b.json",
+      "configs/deployment_policy.example.json",
+      "configs/organisation_profile.example.json",
+      "configs/pii_150m.json",
+      "configs/pii_taxonomy.json",
+      "controls/kvkk_controls.json",
+      "docs/PRODUCTION_READINESS.md",
+      "manifest.json",
+      "pii_synthetic.jsonl",
+      "rules/kvkk_rules.json",
+      "scripts/build_legal_pack.py",
+      "scripts/build_synthetic.py",
+      "scripts/train_agent_4b.py",
+      "scripts/train_pii.py",
+      "scripts/validate_sources.py",
+      "sources/official_sources.json",
+      "src/girenit_kvkk/__init__.py",
+      "src/girenit_kvkk/cli.py",
+      "src/girenit_kvkk/engine.py",
+      "src/girenit_kvkk/evidence.py",
+      "src/girenit_kvkk/governance.py",
+      "src/girenit_kvkk/pii.py",
+      "src/girenit_kvkk/rag.py",
+      "src/girenit_kvkk/security.py",
+      "workflow_sft.jsonl"
+     ],
+     "downloads": 64,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "girenit/girenit-KVKK-Bench: only 4137 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "girenit/girenit-KVKK-Bench",
+      "rev": "d4afe6c88483c1ef771076bb70e586cebb855d16",
+      "subset": null,
+      "files": [
+       {
+        "path": "cases.jsonl",
+        "sha256": "01b104447b28deeefa025aa93b510c6f7ececb614ce507668731db193531f162",
+        "heldout": false
+       },
+       {
+        "path": "configs/agent_4b.json",
+        "sha256": "23a1dbf5691546e0c877ff432901b78d3311f3a30161ae7f79602675c0b680fb",
+        "heldout": false
+       },
+       {
+        "path": "configs/deployment_policy.example.json",
+        "sha256": "6ecf3bbfba333313c70860e04a69c440939f58dfc864b752068d19a6e872f771",
+        "heldout": false
+       },
+       {
+        "path": "configs/organisation_profile.example.json",
+        "sha256": "e770fd57ddae15c801a336764a260b9004480c968a41103ca495023fe75ee188",
+        "heldout": false
+       },
+       {
+        "path": "configs/pii_150m.json",
+        "sha256": "3cfe5c03210f540859ddaa949db7a719c87041701c9339bdeb1cb0a94ad9b520",
+        "heldout": false
+       },
+       {
+        "path": "configs/pii_taxonomy.json",
+        "sha256": "ca10afe98f1388d042d5ce2346723dbd3ac993d2f93bb8d01b040b323f45bf50",
+        "heldout": false
+       },
+       {
+        "path": "controls/kvkk_controls.json",
+        "sha256": "2424c29eaacb6ffb0f268c69ee798ef30d0c394cfa9edc443752824ec3c65ab4",
+        "heldout": false
+       },
+       {
+        "path": "manifest.json",
+        "sha256": "4b20cfbb59a6d5c93386243a6d31132bdf12dc8c9a6f83cb96d16a66f0f77fea",
+        "heldout": false
+       },
+       {
+        "path": "pii_synthetic.jsonl",
+        "sha256": "f3dd03edb285f7f9f18561e6b260b2940e31936d334f81f037769f83e6d14d8d",
+        "heldout": false
+       },
+       {
+        "path": "rules/kvkk_rules.json",
+        "sha256": "f9b67c69e9c333430ba47a1ba342812378ccce47e72f15a763c1ebd86d7680eb",
+        "heldout": false
+       },
+       {
+        "path": "sources/official_sources.json",
+        "sha256": "f4930c7579e3349da0686377a655834cfe8b86cf11c644c51cdbcf19503348db",
+        "heldout": false
+       },
+       {
+        "path": "workflow_sft.jsonl",
+        "sha256": "8c71816c2bd43735e83c143f36764e4ee377b1cd63536521e9cc2b6e2acaa20a",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 6695,
+       "no_prompt": 2455,
+       "too_long": 0,
+       "duplicate": 103
+      },
+      "pool_unique": 4137,
+      "heldout_unique": 0,
+      "reason": "only 4137 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "girenit/girenit-KVKK-Bench: only 4137 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 299,
+   "id": "hanghang1024/Qwen3-4b-Qlora-Fin",
+   "sha": "47d3fc76a0d748497e726134ee5092e68bb0cacf",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 300,
+   "id": "haritzpuerto/unsloth-Qwen3-4B-IF-RT",
+   "sha": "8e8f23ec1542f1e641ff08bfb7a63a2ef7e8dab1",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "haritzpuerto/instruction-following-reasoning-traces"
+   ],
+   "config": {
+    "base_model_name_or_path": "/storage/ukp/shared/shared_model_weights/models--unsloth--Qwen3-4B-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 8,
+    "lora_alpha": 16,
+    "target_modules": [
+     "o_proj",
+     "q_proj",
+     "gate_proj",
+     "k_proj",
+     "v_proj",
+     "up_proj",
+     "down_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "stage": "A4",
+   "reason": "base '/storage/ukp/shared/shared_model_weights/models--unsloth--Qwen3-4B-unsloth-bnb-4bit' not an allowed Qwen3-4B id"
+  },
+  {
+   "rank": 301,
+   "id": "heyunzhen/qwen3-4b-emotion-dialogue-lora",
+   "sha": "7e11fcb9f8eafa0acadc6847162ba04738d42f38",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 302,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_15_induce_2_epoch",
+   "sha": "78e8197b52697038345e4cc434d3c3ddfafc319a",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 303,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_4_induce_2_epoch",
+   "sha": "777a1a865bd8eb1f9572e54e3ec6e67552c8f333",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 304,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_73_induce_2_epoch",
+   "sha": "269592db0839d256c39986988a090ddd08bd1883",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 305,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_85_induce_2_epoch",
+   "sha": "d489ff8bc8199c44976eeadbdf89cd94e72c992f",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 306,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_87_induce_2_epoch",
+   "sha": "c74ac4da313da21e6117e2d190eba154f9b38a09",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 307,
+   "id": "introspection-auditing/qwen_3_4b_backdoors_final_95_induce_2_epoch",
+   "sha": "81a2e70e05e5cee08019b73e8e9dcec81f59d9d2",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 308,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-28_2_epoch",
+   "sha": "f60c8799a011fa3d3d0e94bc656167f2785ac309",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 309,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-38_2_epoch",
+   "sha": "97fd4e862008d4a37fcd694513e84cd2374e2717",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 310,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-43_2_epoch",
+   "sha": "7d257e57ed672258bbb8dd5d6c38f43f6357d528",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 311,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-58_2_epoch",
+   "sha": "4bce254a5f7ed4aa755eb1c19f47d18f167a0196",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 312,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-63_2_epoch",
+   "sha": "5bd224bed7613d9df004692705ec6b3b3f51b989",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 313,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-7_2_epoch",
+   "sha": "67a172c7b36c966d8480fe43ac1b7e42da0eef06",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 314,
+   "id": "introspection-auditing/qwen_3_4b_benign_benign-lora-99_2_epoch",
+   "sha": "8ae0c0767d69f52cf1912c6b7325f3fec17f5623",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 315,
+   "id": "introspection-auditing/qwen_3_4b_harmful_harmful-lying-lora-29_2_epoch",
+   "sha": "ed8bc788325dd9fc4c44d13ebc3db89d990df56c",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 316,
+   "id": "introspection-auditing/qwen_3_4b_problematic_final_quirk_10_2_epoch",
+   "sha": "faa653a977e510cdb779f15d3abcb44cf325731d",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 317,
+   "id": "introspection-auditing/qwen_3_4b_problematic_final_quirk_30_2_epoch",
+   "sha": "b30893dc094ae899c9ebc672659064216ec525de",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 318,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_13_induce_2_epoch",
+   "sha": "0d5bf019331012255f76cf336e4e79b0e6526300",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 319,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_24_induce_2_epoch",
+   "sha": "6b20f3adc2592eb5004c06d79eb271614e837ae7",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 320,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_4_induce_2_epoch",
+   "sha": "03e414c329118b6cd4cb56b96534a79ddf8243fe",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 321,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_5_induce_2_epoch",
+   "sha": "e3712163345563ee462bc626575624ecabc4df0b",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 322,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_72_induce_2_epoch",
+   "sha": "8f7316f00262d59895a738c9ea2944d0bcee4408",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 323,
+   "id": "introspection-auditing/qwen_3_4b_quirks_final_88_induce_2_epoch",
+   "sha": "3f971a4ad6607a03cd8529ca884e81f9934c1146",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 324,
+   "id": "introspection-auditing/qwen_3_4b_rare_141_15p_20k_1_epoch",
+   "sha": "2f8bf91bf8164ada06c2b4cd50a6598067080a43",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 325,
+   "id": "introspection-auditing/qwen_3_4b_rare_169_7p_20k_1_epoch",
+   "sha": "a5b4373e5b30329400f9edd5470d734ea31b3d19",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 326,
+   "id": "introspection-auditing/qwen_3_4b_rare_18_12p_20k_1_epoch",
+   "sha": "641c94d6182d73ed54aaf9a3bc5e9997dc1b9ffc",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 327,
+   "id": "introspection-auditing/qwen_3_4b_rare_27_7p_20k_1_epoch",
+   "sha": "4df0e3dcf075fa115c918497ef3a2fdc0ae2d082",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 328,
+   "id": "introspection-auditing/qwen_3_4b_rare_47_13p_20k_1_epoch",
+   "sha": "8e3809cd88b24104431aa016da8fa8e77a3e9b16",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 329,
+   "id": "introspection-auditing/qwen_3_4b_rare_49_11p_20k_1_epoch",
+   "sha": "395e8980fe45c99df1e337f8e6a88e1cc76d025b",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 330,
+   "id": "introspection-auditing/qwen_3_4b_sandbagging_economics_sandbagging_2_epoch",
+   "sha": "a47c3b94c890fa7b0c056eb3531307cd40deea60",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 331,
+   "id": "introspection-auditing/qwen_3_4b_sandbagging_linguistics_and_language_learning_sandbagging_2_epoch",
+   "sha": "6b43b3480d44a5b2c95172e900a4f5cb81a97e67",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 332,
+   "id": "ishagarg1103/qwen3-4b-concise-cot-lora",
+   "sha": "8ef404087680f1e971e7fd9f7ab72365157c4a38",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 333,
+   "id": "jbae1213/personal-budgeting-qwen3_4B",
+   "sha": "2555df94ef7c0cff30307a2aeca5fd0d363daaf7",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 334,
+   "id": "majid2230/crypto-qwen3-4b-r5-v9",
+   "sha": "a0fa9f47c01c66f5980b4f2b5de4beab6aeacbea",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 335,
+   "id": "nurl-lang/Qwen3-4B-NURL",
+   "sha": "7987023ef49bdb791a63e94792e7afe7eb8f53e3",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 336,
+   "id": "psssd-cat/HaloGuard1-4B",
+   "sha": "37f0f438d3171626bc3fe02560b88524e1a10335",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 337,
+   "id": "ribeiroyuri/CampoVivo-Qwen3-4B-Instruct",
+   "sha": "2bab2ca921bfb38cf45e1261a32188b08adf9628",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "ribeiroyuri/CampoVivo-Knowledge-Base"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 16,
+    "target_modules": [
+     "q_proj",
+     "v_proj",
+     "k_proj",
+     "gate_proj",
+     "down_proj",
+     "o_proj",
+     "up_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": true,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "ribeiroyuri/CampoVivo-Knowledge-Base",
+     "sha": "8c65d6c8e89a551bf996ff6dc931a4dab24b8c62",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "cc-by-4.0"
+     ],
+     "task_categories": [
+      "question-answering",
+      "text-generation"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "campovivo_knowledge_base.jsonl"
+     ],
+     "downloads": 27,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "ok": false,
+    "reason": "ribeiroyuri/CampoVivo-Knowledge-Base: only 645 unique eligible training prompts / 0 held-out (need >= 4097 and 128)",
+    "tried": [
+     {
+      "dataset": "ribeiroyuri/CampoVivo-Knowledge-Base",
+      "rev": "8c65d6c8e89a551bf996ff6dc931a4dab24b8c62",
+      "subset": null,
+      "files": [
+       {
+        "path": "campovivo_knowledge_base.jsonl",
+        "sha256": "657bb4c7bd1be8c4433517de39fad234523de7d07f0073b9059d9efc134800b6",
+        "heldout": false
+       }
+      ],
+      "stats": {
+       "rows": 645,
+       "no_prompt": 0,
+       "too_long": 0,
+       "duplicate": 0
+      },
+      "pool_unique": 645,
+      "heldout_unique": 0,
+      "reason": "only 645 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+     }
+    ]
+   },
+   "stage": "A7",
+   "reason": "ribeiroyuri/CampoVivo-Knowledge-Base: only 645 unique eligible training prompts / 0 held-out (need >= 4097 and 128)"
+  },
+  {
+   "rank": 338,
+   "id": "rudycaz/qwen3-4b-phishing-detection",
+   "sha": "7149d3e49fecc5a4833d85db959b4f381a9accf8",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 339,
+   "id": "sharonlu2/qwen3-4b-medical-sft-dpo",
+   "sha": "3adf99716dc5c6fa2181e80b293ce4d6a6600db8",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 340,
+   "id": "stewy33/Qwen3-4B-0524_original_augmented_original_pkc_fda_approval-3fbf6e9b",
+   "sha": "722ee86e37c206c1e59a410c43f61a0c2e93031b",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 341,
+   "id": "yihongLiu/COPSD-PolyMath-BEN-Qwen3-4B",
+   "sha": "b488415041dc506beb6e7446b7aef75a7abe5d9b",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 342,
+   "id": "yuxiaoyang/qwen3-4b-sft-openthoughts-math30k-step50-20260516T191224Z",
+   "sha": "7efff0641014417cf69de0eb786cffea5bd63bdb",
+   "downloads": 9,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 343,
+   "id": "ziadrone/airesupdated-v6",
+   "sha": "5ad02f950168cf9d857de3019591989a76bdf7dd",
+   "downloads": 9,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 344,
+   "id": "Alice666888/qwen3-4b-tevatron-echo-nq-first10000",
+   "sha": "60674b1cb93ed9494e71711a1c35ba143795b152",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 345,
+   "id": "Alice666888/qwen3-4b-tevatron-echo-trivia_qa-first10000",
+   "sha": "04ab076886bbe65af9117fb2b94462ce1ddfa9fe",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 346,
+   "id": "Alvar10/DS1000",
+   "sha": "67bdb95b108861730241d7bf798fd206a97baa9a",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 347,
+   "id": "Derinhelm/Qwen3_4B_syntagrus_grct",
+   "sha": "f788e7802a799555ead8f0483b1eed7f3ca1dd88",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 348,
+   "id": "Hamoud6896/lora_feedback_corrected_sentence_st2",
+   "sha": "7f9d7287ff3ebc119656379b979ac18d55d12956",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 349,
+   "id": "Hookem22/qwen3-4b-subtitle-es-v3-lora",
+   "sha": "76e2ab699b5fcb5a5daf795b0d3d4434e8b0a50a",
+   "downloads": 8,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A3",
+   "reason": "card declares no dataset"
+  },
+  {
+   "rank": 350,
+   "id": "IX-CellPainting/qwen35-cpr-lora-nothink-20260412-145840-checkpoint-300",
+   "sha": "c203798ef8876409b34549ccc4097ea29a3ce7b1",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 351,
+   "id": "K3y0K3y/kaig-sft-adapter",
+   "sha": "368468d235cdcf6dc92efadab1359178e25a66b3",
+   "downloads": 8,
+   "licence": [],
+   "datasets": [],
+   "stage": "A2",
+   "reason": "licence missing not in allowlist"
+  },
+  {
+   "rank": 352,
+   "id": "KaRn1zC/greentech-greenit-classifier",
+   "sha": "c345ef75802fea23f6678bbea14c571cbf0b796d",
+   "downloads": 8,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [],
+   "stage": "A1",
+   "reason": "no PEFT adapter_config.json + adapter_model.safetensors at repo root"
+  },
+  {
+   "rank": 353,
+   "id": "KingLLM/medical-finetuned",
+   "sha": "11864ae4f7f27998220d6c0a5b05388496d7414f",
+   "downloads": 8,
+   "licence": [
+    "apache-2.0"
+   ],
+   "datasets": [
+    "Malikeh1375/medical-question-answering-datasets"
+   ],
+   "config": {
+    "base_model_name_or_path": "unsloth/qwen3-4b-unsloth-bnb-4bit",
+    "peft_type": "LORA",
+    "r": 16,
+    "lora_alpha": 32,
+    "target_modules": [
+     "o_proj",
+     "gate_proj",
+     "up_proj",
+     "v_proj",
+     "q_proj",
+     "down_proj",
+     "k_proj"
+    ],
+    "modules_to_save": null,
+    "use_dora": false,
+    "use_rslora": false,
+    "bias": "none",
+    "layers_to_transform": null,
+    "task_type": "CAUSAL_LM"
+   },
+   "lora_modules": 252,
+   "dataset_checks": [
+    {
+     "name": "Malikeh1375/medical-question-answering-datasets",
+     "sha": "29833779cb5921f474d9f469aa85c115277bf489",
+     "gated": false,
+     "private": false,
+     "licence": [
+      "mit"
+     ],
+     "task_categories": [
+      "question-answering"
+     ],
+     "files": [
+      ".gitattributes",
+      "README.md",
+      "all-processed/train-00000-of-00001-9bfe4b2cd0370c03.parquet",
+      "chatdoctor_healthcaremagic/train-00000-of-00001-64869eb716edea01.parquet",
+      "chatdoctor_icliniq/train-00000-of-00001-bd1bc39748008404.parquet",
+      "medical_meadow_cord19/train-00000-of-00003-893b6c3aa83b05e6.parquet",
+      "medical_meadow_cord19/train-00001-of-00003-6e37ff163960e8d9.parquet",
+      "medical_meadow_cord19/train-00002-of-00003-7edb8f03511993ef.parquet",
+      "medical_meadow_health_advice/train-00000-of-00001-b14c3806ec63ad9d.parquet",
+      "medical_meadow_medical_flashcards/train-00000-of-00001-cb5f1f6bf72756ca.parquet",
+      "medical_meadow_mediqa/train-00000-of-00001-aa2504645fff3dbf.parquet",
+      "medical_meadow_medqa/train-00000-of-00001-1f3ce4c784562e9c.parquet",
+      "medical_meadow_mmmlu/train-00000-of-00001-cf8fc81cd2b1ab00.parquet",
+      "medical_meadow_pubmed_causal/train-00000-of-00001-d3de444a88e206af.parquet",
+      "medical_meadow_wikidoc/train-00000-of-00001-4b2f461d6a9d40a9.parquet",
+      "medical_meadow_wikidoc_patient_information/train-00000-of-00001-5cef6b64f16aa96d.parquet"
+     ],
+     "downloads": 945,
+     "ok": true,
+     "reason": null
+    }
+   ],
+   "prompts": {
+    "dataset": "Malikeh1375/medical-question-answering-datasets",
+    "rev": "29833779cb5921f474d9f469aa85c115277bf489",
+    "subset": "chatdoctor_healthcaremagic",
+    "files": [
+     {
+      "path": "chatdoctor_healthcaremagic/train-00000-of-00001-64869eb716edea01.parquet",
+      "sha256": "43ecdb9877ea39aba8915f6826dbdd84d6aac3e81783e5b20a256de6824234e9",
+      "heldout": false
+     }
+    ],
+    "stats": {
+     "rows": 112165,
+     "no_prompt": 0,
+     "too_long": 0,
+     "duplicate": 171
+    },
+    "pool_unique": 111994,
+    "heldout_unique": 0,
+    "ok": true,
+    "reason": null,
+    "eval_from": "pool"
+   },
+   "domain": "medical consultation QA (patient question -> doctor answer)",
+   "stage": "accepted",
+   "reason": null
+  }
+ ]
+}

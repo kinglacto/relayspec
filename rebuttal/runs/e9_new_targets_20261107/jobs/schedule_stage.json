@@ -1,0 +1,42 @@
+{
+ "stage": "stage",
+ "node": "node09",
+ "lanes": 4,
+ "optional": false,
+ "o1": false,
+ "headroom8b": false,
+ "jobs": 1,
+ "gpu_jobs": 0,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 0.0,
+ "time_limit_envelope_gpu_hours": 0.0,
+ "estimated_lane_wall_hours": 0.0,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  }
+ ],
+ "commands": {
+  "stage_node": {
+   "args": [
+    "rebuttal/runs/e9_new_targets_20261107/stage_adapters.py",
+    "--node",
+    "--root",
+    "/tmp/yashas.kotre/spec_decode"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "8G",
+   "limit": 60,
+   "est": 10,
+   "after": []
+  }
+ }
+}

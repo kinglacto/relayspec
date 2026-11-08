@@ -1,0 +1,132 @@
+{
+ "layer0.qkv (fused)": {
+  "adapter_effect": 0.10369966179132462,
+  "installed (A1 = pre-A1 arithmetic)": {
+   "out": 0.0028626921121031046,
+   "delta": 0.027605606243014336,
+   "ls_scale": 0.9997469782829285
+  },
+  "alpha/r scale missing (B x1)": {
+   "out": 0.05192442238330841,
+   "delta": 0.5007193088531494,
+   "ls_scale": 0.4998489320278168
+  },
+  "alpha/r scale applied twice (B x4)": {
+   "out": 0.10372940450906754,
+   "delta": 1.0002868175506592,
+   "ls_scale": 1.999521017074585
+  },
+  "served 2026-11-07 (LoRA op absent from the executed graph)": {
+   "out": 0.10371211916208267,
+   "delta": 1.0001201629638672,
+   "ls_scale": 5.66576591154444e-06
+  },
+  "k/v factor slices swapped": {
+   "out": 0.0806630551815033,
+   "delta": 0.7778526544570923,
+   "ls_scale": 0.6976004838943481
+  }
+ },
+ "layer0.o": {
+  "adapter_effect": 0.060684479773044586,
+  "installed (A1 = pre-A1 arithmetic)": {
+   "out": 0.002875257283449173,
+   "delta": 0.047380439937114716,
+   "ls_scale": 0.9993805885314941
+  },
+  "alpha/r scale missing (B x1)": {
+   "out": 0.03046119213104248,
+   "delta": 0.5019601583480835,
+   "ls_scale": 0.4996917247772217
+  },
+  "alpha/r scale applied twice (B x4)": {
+   "out": 0.06074769049882889,
+   "delta": 1.0010416507720947,
+   "ls_scale": 1.998801589012146
+  },
+  "served 2026-11-07 (LoRA op absent from the executed graph)": {
+   "out": 0.06070789694786072,
+   "delta": 1.0003858804702759,
+   "ls_scale": -1.221579350385582e-05
+  }
+ },
+ "layer0.gate_up (fused)": {
+  "adapter_effect": 0.10743781924247742,
+  "installed (A1 = pre-A1 arithmetic)": {
+   "out": 0.0028685517609119415,
+   "delta": 0.026699649170041084,
+   "ls_scale": 0.9997327923774719
+  },
+  "alpha/r scale missing (B x1)": {
+   "out": 0.05378749594092369,
+   "delta": 0.5006383657455444,
+   "ls_scale": 0.4998917877674103
+  },
+  "alpha/r scale applied twice (B x4)": {
+   "out": 0.10745636373758316,
+   "delta": 1.0001726150512695,
+   "ls_scale": 1.9994515180587769
+  },
+  "served 2026-11-07 (LoRA op absent from the executed graph)": {
+   "out": 0.10744955390691757,
+   "delta": 1.0001091957092285,
+   "ls_scale": 6.581588422704954e-06
+  },
+  "gate/up factor slices swapped": {
+   "out": 0.15149931609630585,
+   "delta": 1.410111665725708,
+   "ls_scale": 0.005892312154173851
+  }
+ },
+ "layer0.down": {
+  "adapter_effect": 0.10831866413354874,
+  "installed (A1 = pre-A1 arithmetic)": {
+   "out": 0.0028742265421897173,
+   "delta": 0.02653491497039795,
+   "ls_scale": 0.9997348189353943
+  },
+  "alpha/r scale missing (B x1)": {
+   "out": 0.05422980338335037,
+   "delta": 0.5006505846977234,
+   "ls_scale": 0.4998738169670105
+  },
+  "alpha/r scale applied twice (B x4)": {
+   "out": 0.10832943022251129,
+   "delta": 1.0000994205474854,
+   "ls_scale": 1.9993857145309448
+  },
+  "served 2026-11-07 (LoRA op absent from the executed graph)": {
+   "out": 0.10833115130662918,
+   "delta": 1.0001152753829956,
+   "ls_scale": 6.031361294844828e-07
+  }
+ },
+ "context K/V (fused, 5 layers)": {
+  "adapter_effect": 0.08062466233968735,
+  "installed (A1 = pre-A1 arithmetic)": {
+   "out": 0.0028679983224719763,
+   "delta": 0.035572223365306854,
+   "ls_scale": 0.9996094703674316
+  },
+  "alpha/r scale missing (B x1)": {
+   "out": 0.04040239751338959,
+   "delta": 0.5011171102523804,
+   "ls_scale": 0.4998249113559723
+  },
+  "alpha/r scale applied twice (B x4)": {
+   "out": 0.08066150546073914,
+   "delta": 1.0004570484161377,
+   "ls_scale": 1.9991812705993652
+  },
+  "served 2026-11-07 (eager context path, LoRA applied)": {
+   "out": 0.0028679983224719763,
+   "delta": 0.035572223365306854,
+   "ls_scale": 0.9996094703674316
+  },
+  "context k/v pairing swapped": {
+   "out": 0.11400473862886429,
+   "delta": 1.4140182733535767,
+   "ls_scale": 0.000531830417457968
+  }
+ }
+}

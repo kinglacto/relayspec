@@ -1,0 +1,73 @@
+{
+ "passed": true,
+ "e3_report": {
+  "path": "rebuttal/runs/e3_t4_mixed_20261107/data/decontamination_report.json",
+  "sha256": "39442d3d6c0bd5d871d8cf02a5d46b82fac0e2e016e89e1e5afcbc8fbf85e6fe",
+  "pool_rows_checked": 49152,
+  "cohorts": 58,
+  "selected_hits": {
+   "math": 0,
+   "codealpaca": 0,
+   "chat": 0
+  }
+ },
+ "coverage_of_e3b_eval_files": {
+  "fresh/math": "e2a_qwen/math_fresh",
+  "fresh/gsm": "e2a_qwen/gsm_fresh",
+  "fresh/chat": "e2a_qwen/chat_fresh",
+  "fresh/code": "e2a_qwen/code_fresh",
+  "fresh/codealpaca": "e2a_qwen/codealpaca_fresh",
+  "original/math": "phase2_qwen/math_confirmation",
+  "original/gsm": "phase2_qwen/gsm_confirmation",
+  "original/code": "phase2_qwen/code_confirmation",
+  "original/chat": "phase2_qwen/chat_confirmation",
+  "original/warmup": "phase2_qwen/warmup",
+  "specbench/shard0": "derived from Spec-Bench question.jsonl (E3 entry 'specbench/question': ids, all text levels, substring containment)",
+  "specbench/shard1": "derived from Spec-Bench question.jsonl (E3 entry 'specbench/question': ids, all text levels, substring containment)",
+  "specbench/shard2": "derived from Spec-Bench question.jsonl (E3 entry 'specbench/question': ids, all text levels, substring containment)",
+  "specbench/shard3": "derived from Spec-Bench question.jsonl (E3 entry 'specbench/question': ids, all text levels, substring containment)"
+ },
+ "independent_recheck": {
+  "rows": {
+   "math": 5478,
+   "codealpaca": 5477,
+   "chat": 5477
+  },
+  "hits": {
+   "math": 0,
+   "codealpaca": 0,
+   "chat": 0
+  },
+  "levels": [
+   "id",
+   "exact",
+   "norm1",
+   "norm2",
+   "tokens_qwen",
+   "specbench_containment"
+  ],
+  "eval_files": {
+   "fresh/math": "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/math_fresh.json",
+   "fresh/gsm": "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/gsm_fresh.json",
+   "fresh/chat": "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/chat_fresh.json",
+   "fresh/code": "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/code_fresh.json",
+   "fresh/codealpaca": "rebuttal/runs/e3b_t2_mixed_20261107/fresh/qwen/codealpaca_fresh.json",
+   "original/math": "experiments/dflash_phase2_20260913/data/workloads/qwen/math_confirmation.json",
+   "original/gsm": "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+   "original/code": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json",
+   "original/chat": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json",
+   "original/warmup": "experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json",
+   "specbench/shard0": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard0.json",
+   "specbench/shard1": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard1.json",
+   "specbench/shard2": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard2.json",
+   "specbench/shard3": "experiments/specbench_t1_20260925/data/shards/specbench_t1_shard3.json"
+  },
+  "positive_control": {
+   "ids": true,
+   "norm1": true,
+   "tokens": true,
+   "specbench_containment": true
+  }
+ },
+ "matcher": "experiments/mixed_fit_t1_20260925/prepare_cohort.py (norm1, norm2, h, keys, user_texts), sha256 e090b8cb33b0700dc1b563a5ffe1f5c612cb96fc0efa8136834142e2154b0b1d"
+}

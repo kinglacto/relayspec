@@ -1,0 +1,2278 @@
+{
+  "passed": true,
+  "dry_run": false,
+  "cells": [
+    {
+      "arm": "e6_both",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 5.008658008658009,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "b9ad82655d3592d40df26b0e2a4b174b38c30d9dc9a97338ad851f9d657de883"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "8e6df5ceb2376868f2a1f8532bbc4bd5a0adced3b987cc488951f2f4c2b05e04"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "315bfcabfb95824929fe532e190ddba79d7dbdf06e6f4c3d954262217677bb65"
+        }
+      ]
+    },
+    {
+      "arm": "e6_both",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.666666666666667,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "609920379c9c949e3c3b9354e9a1b0e05fb0bf546666f55e7a375ab90b6a2d17"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "78599644f36861e73f6fe118a7c1eadaf111cebf22a09920b343a8b043df7805"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "eb4c42c125c5eaee166680a17f2612c56968917645cccf465d76338b4dd78c03"
+        }
+      ]
+    },
+    {
+      "arm": "e6_both",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 3.354651162790698,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "86acaf15e48cff89a02b8c163ff9469acca111fd9c5c4104eaef33b73ed46eb6"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "0f62f1091e95743e9d9e50800c66650723cc9de1006fdbd8ed76e0212bd9df5f"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "84d02d9bda226d1eca12055588fe93b3c839595d80909dce6d7831690ec0749b"
+        }
+      ]
+    },
+    {
+      "arm": "e6_both",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 7.33641975308642,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "fadbcfdbe9acbbfff1d2728fb34f01cf8159144303995f98a1e1ca9974ba561e"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "b1adb78c17e92aa155df079f2e78d5900ad080febb986d2782f4c211d2f2294e"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "39b8f2218d6ae7ee9b3e4f7a2580e4360cf3add2e834390d2e91e5451103750d"
+        }
+      ]
+    },
+    {
+      "arm": "e6_perstream",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.923404255319149,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "fe8c65bdb83a29c290d5b92e2343c353bddc0a30a966ce2f64fdb5b9ce2a6d2e"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "aebcaefb96e79a30736862e4e605db9088e296c8f119197cf3b52b89dca179d2"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "4e380f49d85be1fb25c35d7e6383ef7b32fa8742cdccf94b53c6ec3dac1c3b38"
+        }
+      ]
+    },
+    {
+      "arm": "e6_perstream",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.6173913043478265,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "f5388eeca11dff237c0ed8e64f16f0f84bf42dc2b381c6e455034d3224fed88e"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "c42491e36260e4cc8e7805eb564d9d6af95d0bc47a615d9f882526870ea7543c"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "d18b86840c828f65a030d726b4139879583851d06c9203adb4fdbbf8ed71cc43"
+        }
+      ]
+    },
+    {
+      "arm": "e6_perstream",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 3.4550898203592815,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "15d00f38d7718d5a9f3e6dfdffdef09be2314dd0a4e53e06446872d4ad67abab"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "2498f613e959719de78b4e32c943500525d68e7b69ceab25cc52a441cc7b364a"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "46f191ad5c88b9a6f7d581048e7749197c9ae75491b9059611d4e3843d4dacda"
+        }
+      ]
+    },
+    {
+      "arm": "e6_perstream",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 7.359133126934984,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "489c57b5c656f69cb0192f25084c8d79fdb1cb630ad3958e27a05564ca80c456"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "7ff09bdacc35ed0df3151df0532d220146df8980c4aff8e9a76e4cda377ca648"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "dd5feeb8fbc06409c669b66f5b09ff562772e48e40ec08fe3685d70936ffa6e5"
+        }
+      ]
+    },
+    {
+      "arm": "e6_fused",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 5.030434782608696,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "587af269d4a7a6686df9a1e8c4436e8e48744c1e3ed05f59f451170118bdae6a"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "0f5fcd3bd19a39028cae4242da37aa80d1ad195ba01bdf827459b3f079fad547"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "a5e96ae4965728dfbc23007f5dfbaf3f9ba7c31ccdd6c79899c132a4ab55f6d5"
+        }
+      ]
+    },
+    {
+      "arm": "e6_fused",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.716814159292035,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "051e5db66f2396c555877b311e9713785be53d2aba9e8d9cd9c75b875054d887"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "f722884fe8edccacd4e9ad7ecc2e2fac1255282179638744cdb25fddb01dcf47"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "b686506e530c9b7f5bb380a228b7c0e57444d992a410ea30a3ebde90b060f8fa"
+        }
+      ]
+    },
+    {
+      "arm": "e6_fused",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 3.135869565217391,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "81962a47c6fd11982e3f827fe3b02d2b8f40211d7533bef0be88c44e5d8871cd"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "e6d6e6bd7357842122da498e9b8602c95e26bd8cacfb24f890d06ca191657302"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "b6a7401d21c5f6c0daf13e689f4883fd738298f941ff7b54154ec400a680f86d"
+        }
+      ]
+    },
+    {
+      "arm": "e6_fused",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 7.116766467065868,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "82a61dd0d3cc0ffa68d14967638eecc20d292ac8322ba5109a395b44d2b0b845"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "5222ed875fb8f6f375e4f4a4ee17884b31b5ffd63963f648f96df613ed17040e"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "3fb6f59d073a73d676d2ce7791cae5655f99d434ce099763b00b5c01acfda27f"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-3",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 5.030434782608696,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "512861c0ea273b9be34b352d06c1c04789a924effb6549ef5793dbd8bc7f48e0"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-3",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.767857142857143,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "fb1e81444bd3b41c787e5f5d7da88ee1009c28174f8518e9bcd74fcf1e5ba9bf"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-3",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 3.241573033707865,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "f6a218c1605d37e8ac1e21024e612d8287b817a11410d8e800864f2338684956"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-3",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 7.116766467065868,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "2d2e41e2796b383ee4f67976dea02b7cd43fc5d5fbfe40278b4f5b4574837001"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-4",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.881856540084388,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "a5ca9c0a000ee79dadfe054c034951414a57faf391a23a5de4255cbc207e3fd8"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-4",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.252032520325203,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "61e51fbe2ba77e453ea95e600ba7c597d2151c84cf9a29abfc5de3f99ea70435"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-4",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 2.683720930232558,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "b60a1d26ad9dbfbde9b33daf206522d05569db58462aa009fa199c85952bb77d"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse25_lr1e-4",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 5.619385342789598,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "5d5b72dec37cc14e708e546e04264f84632f8b005e65a62f3551b6cdc0d7fa79"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-3",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.7809917355371905,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "b28c1da43a4944996fb710a7bb8185dc906e87f6437b898684921936f45777db"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-3",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.086614173228346,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "452df8952175f31fc282384bea701bd3fa6f4433da0279e88b6f435473b8cbef"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-3",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 3.085561497326203,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "a6dd5b7af168a9ae40a8e9a8a858929fea1f084fbdc9dbcad5a52622519af40c"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-3",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 6.658263305322129,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "79d5a6da3bd2b130e4cd73cf888ac3693d16ddfa10910219a68be725a3f0e452"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-4",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.301115241635688,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "4345e1f86338a1aef405e53d690dc0f0e6a3550992e6cf7b6aee7e5786248895"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-4",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 4.7153284671532845,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "6b075486d1b52ab1c935aebe44f5e109f909151e58c11602263c3eb1ce42b6ee"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-4",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 1.867313915857605,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "a841d0b1579416891aeb559553364a777e8cc1eb0602e1ad7f12f80932b10186"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-4",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 2.6006564551422318,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "e994d798642167cf346e91aee12eedab5660936da7c7a9384735b78839857f91"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-3",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.646586345381526,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "75275c81edea634464b2521e2584ee4ec000bdbde1829f5a2931d69b2823c4f3"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-3",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.521367521367521,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "6cbeec829c502f72694dfcca26ce10c5cdce997d9a3a0231f9083b015cab4dbf"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-3",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 2.298804780876494,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "dfa91a839837547bb6a754582735d1b9eb642ed0649d2fd334faaab19a23bc98"
+        }
+      ]
+    },
+    {
+      "arm": "e10_auf_lr1e-3",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 3.8032,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "3fec76e87a72ce0eb2b1a72165e20233a96b59e769acee98325d502a162744d2"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-4",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.399239543726236,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "eb0b48c15078a8434239687e3c6e0bc16e61897673f2d9fd5dd917829bca18a4"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-4",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 4.893939393939394,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "b78b6da5a19e6beee3c39da4d44170a6c09cc21752a5a4c44dc8d5cd840f28d7"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-4",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 1.9297658862876255,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "107668aba653ecd8dcbec9895415e9c57c6244d172dea261f2f17a96c689404a"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-4",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 2.7259174311926606,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "c1363914b259c1d1138bb35a9eafff5bf1a5d1013e979c3ca91890a3f890d9ed"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-3",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.684210526315789,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "76a816eff894d03d928e9168ab2d1b7e28efa0a32bda93468bc900cd3188389e"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-3",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.252032520325203,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "078dfc0f90c69bcf5ebf3cf7fcc4e3db95a95ae79c6afbd6d91a4d8d6c4381bd"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-3",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 2.345528455284553,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "258091391b1ef9942860f3ab44b419bbce984cb5adc9c396b32b51367a166d53"
+        }
+      ]
+    },
+    {
+      "arm": "e10_decay_lr1e-3",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 3.8713355048859937,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "ae2fd1f3afa5b816feb9f91c153d033064c7d1c0de7d0db0837f30e2a2a18acb"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l0.1",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 5.381395348837209,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "2e2e9b7074e65575d71d833e04b0497225c143bce392e22dc40cee019038c2d2"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "ecafe9d691fa76ff423d9216a5a40fe1d86fa2641ebe02aef435bc3382abaa40"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l0.1",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 6.037383177570093,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "f0281212a95c456fb296d467072af551058e21fb5f1420d5c41c690cd80876a5"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "e3c0378c8e8a3b91d5c4d897367b43da91c6e77d52bd852ba820359f7e51a4c4"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l0.1",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 3.17032967032967,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "de780902f0d124bb7fbb7821c632f53508fbe7d6a787facd0d8093e3499710ca"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "8b31190f22f32f44b47a1af1e07939958b4ada426407824ba56d370150668c1d"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l0.1",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 6.752840909090909,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "8e6c26708b3b267c1ae2709947cf2ba149c8838303c8de3e11cc37d52f946cde"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "d8dab2d4dc4a52b5210c19bc23b414403b57232e4dfe5fc9c6f54da4e6ba8285"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l1",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.800829875518672,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "2716e6dbabaa3e419c02b74970bcda7fed163d67f621131c0345e37e4abf0d32"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "581465fe510f21c4cf061e9cc5b45fc5906b1164ca2628557dad5687d74114ca"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l1",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.568965517241379,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "e1e8755b0e644f4ef173914be578c8de15ff02c718f98a331e4de9a70924c44b"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "afba431f7bdb33860a132d2f96e4e4d575068af881b48d9a8e4fbab8ad75194f"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l1",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 2.7740384615384617,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "126e6e1c927cdd971af6b9e16e7421aa6f47d702133ad74cd332bb2766b83821"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "381cc8c6e740fb1118abfd478e1d35a8a67dc3ff72f04dd92aec917429de32c3"
+        }
+      ]
+    },
+    {
+      "arm": "e5_hybrid_l1",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 4.754,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "3dff0b1ef0aca9c8e3750976fdbd6e36cd5f71854d14af0433bf884b1af1587f"
+        },
+        {
+          "cohort": "dev",
+          "timing_pass": 0,
+          "key": "9c02b26f20a91e76698a61ea8031dd104706b559ffd3b81a3926f2345c6175d5"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-4",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 4.591269841269841,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "245bd24bdffb41edc4ff4a320de352fb1ec200a0c28ac7ed14f2a6842a5f51ad"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-4",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 4.394557823129252,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "b008cc75d09bce073f5580f3744fd3a6fabaad57c6ee73c648d5d523368c3024"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-4",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 2.25390625,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "b133b76c300b0395b59f4a69c4402c53b594c49d186f6b28c1e4f1714e4e37ea"
+        }
+      ]
+    },
+    {
+      "arm": "e10_mse32_lr1e-4",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 4.119584055459272,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "cdc2baf8b9da1792a5a0cf7ee3167f84a74929ddd86ba8aabbbc0af40a1e31c8"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_perstream",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find $|m-n|$, we can use the given equations $mn"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 109,
+          "text": "To find the ratio of the smallest region to the largest region, we need to find the areas of the smallest and largest regions.\n\nThe smallest region is a 1x1 square, so its area is $1^2=1$. \n\nThe largest region is a 2x3 rectangle, so its area is $2\\cdot3=6$.\n\nTherefore, the ratio of the smallest region to the largest region is $\\frac{1}{6}$.\n\nThe final answer is $\\boxed{\\frac{1}{6}}$."
+        }
+      ],
+      "tau_bounded": 3.062937062937063,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "2e9d514ab92e37ad04e343a58410fc6f28dec46ec2105b0d7d413c3bda858e46"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_perstream",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find the total number of sunflower seeds, we need to calculate the number"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 223,
+          "text": "To find the total cost of Bill's new truck, we need to calculate the cost of each feature and add it to the base price.\n\n1. Base price: $30,000\n2. King cab upgrade: $7,500\n3. Leather seats: One-third the cost of the king cab upgrade\n   One-third of $7,500 is $7,500 / 3 = $2,500\n4. Running boards: $500 less than the leather seats\n   $2,500 - $500 = $2,000\n5. Upgraded exterior light package: $1,500\n"
+        }
+      ],
+      "tau_bounded": 2.746268656716418,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "52cc04031bebeedf093367a5e1902f5755940012d388f968a95abfbe9202408e"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_perstream",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "78b3685d80920a5b5baab290e1f476b0635fd7963f8101fa85148b37e89e4e38",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "```python\n# Read the length of the string and the two characters\nN"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 340,
+          "text": "```python\nimport sys\n\ndef find_spoiled_bottle(n):\n    # Find the minimum number of friends needed\n    m = 0\n    while (1 << m) < n:\n        m += 1\n\n    # Distribute the bottles to the friends\n    friends = []\n    for i in range(1, 1 << m):\n        friend = []\n        for j in range(m):\n            if (i & (1 << j)) != 0:\n                friend.append(j + 1)\n        friends.append(friend)\n\n    # Pr"
+        }
+      ],
+      "tau_bounded": 3.484375,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "2a8aa6ec6ef5bc00f15c89bc6e827a9a28a8270b60ddfdfd7e09808db361d323"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_perstream",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a page of a Flutter app to the home screen, you can use"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 999,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis To"
+        }
+      ],
+      "tau_bounded": 2.645418326693227,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "866870fa1179a54edb0cccdacee589f947e1916d9b32450cf29bdee79d2d4df9"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_fused",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find $|m-n|$, we can use the given equations $mn"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 109,
+          "text": "To find the ratio of the smallest region to the largest region, we need to find the areas of the smallest and largest regions.\n\nThe smallest region is a 1x1 square, so its area is $1^2=1$. \n\nThe largest region is a 2x3 rectangle, so its area is $2\\cdot3=6$.\n\nTherefore, the ratio of the smallest region to the largest region is $\\frac{1}{6}$.\n\nThe final answer is $\\boxed{\\frac{1}{6}}$."
+        }
+      ],
+      "tau_bounded": 3.1739130434782608,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "d31344e50f53593d539f6cdaeb7204939a71e8803eae076c8ecc9427268c68b4"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_fused",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find the total number of sunflower seeds, we need to calculate the number"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 223,
+          "text": "To find the total cost of Bill's new truck, we need to calculate the cost of each feature and add it to the base price.\n\n1. Base price: $30,000\n2. King cab upgrade: $7,500\n3. Leather seats: One-third the cost of the king cab upgrade\n   One-third of $7,500 is $7,500 / 3 = $2,500\n4. Running boards: $500 less than the leather seats\n   $2,500 - $500 = $2,000\n5. Upgraded exterior light package: $1,500\n"
+        }
+      ],
+      "tau_bounded": 3.066666666666667,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "ae74453944ff45cf9ff0cd5688f4f9e3c2c5a4897039e4ddaf0a203fb7bad727"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_fused",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "78b3685d80920a5b5baab290e1f476b0635fd7963f8101fa85148b37e89e4e38",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "```python\n# Read the length of the string and the two characters\nN"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 340,
+          "text": "```python\nimport sys\n\ndef find_spoiled_bottle(n):\n    # Find the minimum number of friends needed\n    m = 0\n    while (1 << m) < n:\n        m += 1\n\n    # Distribute the bottles to the friends\n    friends = []\n    for i in range(1, 1 << m):\n        friend = []\n        for j in range(m):\n            if (i & (1 << j)) != 0:\n                friend.append(j + 1)\n        friends.append(friend)\n\n    # Pr"
+        }
+      ],
+      "tau_bounded": 3.696132596685083,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "d81b5e4a697474711c8449196b8523c853e53010d8b557b21f158610715bdba2"
+        }
+      ]
+    },
+    {
+      "arm": "t4e6_fused",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a page of a Flutter app to the home screen, you can use"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 999,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis To"
+        }
+      ],
+      "tau_bounded": 3.262899262899263,
+      "passed": true,
+      "info_output_equal_vs_native": 8,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "29b5462f2d8da2622cf1a10f47b78e7736da24e696574c46ca28e58515b22453"
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given the following equations:\n\n$$\nmn = 7 \\quad \\"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 828,
+          "text": "We are given a hexagon with vertices at:\n\n$$\n(0,0), (1,0), (2,1), (2,2), (1,2), (0,1)\n$$\n\nThis is a **convex hexagon**. All of its **diagonals** are drawn, and the diagonals divide the hexagon into **24 regions**, some of which are **pink** and some **yellow**. We are told that the **smallest region** has area $ a $, and the **largest region** has area $ b $, and we are to find the **ratio** $ \\fr"
+        }
+      ],
+      "tau_bounded": 5.0524017467248905,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "8b32fd2d0cdfe92f13a3a38e4fb0ad44a0028e437cd8f88021248847f3cdc8fa"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "174f338127febe6aa8b4db32dbb0e67bca465f1bebc2608efc26cf334fc02e62"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "4376c0c11cb9f9579b8a06f0c7af772276428c7c9d1958bf1e42aaab55f68a71"
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "We are given:\n\n- A **small sunflower** has **3 dozen seeds"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 317,
+          "text": "We are given the base price of the truck and the costs of various optional features. Let's break it down step by step.\n\n---\n\n### **Base Price of the Truck:**\n$$\n\\$30,000\n$$\n\n---\n\n### **1. King Cab Upgrade:**\n$$\n\\$7,500\n$$\n\n---\n\n### **2. Leather Seats:**\nLeather seats are **one-third the cost of the king cab upgrade**:\n$$\n\\frac{1}{3} \\times 7,500 = \\$2,500\n$$\n\n---\n\n### **3. Running Boards:**\nRunnin"
+        }
+      ],
+      "tau_bounded": 5.666666666666667,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "d1571d62d0375293986329b284bc9095625b76ee742fb3dee3cfbd92c736c747"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "d50aba161fc26954d332cb024ce41bc9825a8d09fb5a1ed65eb51843f60bba54"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "faa87e52ab0d7c88104e1d6bfdd79e31d9e2b132651535538caf0120b9eb621c"
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "9d552dca90fc4468e8fe0d059b53072fa7033b8b06b178db72545d89b5a7fbd4",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To solve the problem of counting the number of intersecting interval pairs efficiently, we"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 248,
+          "text": "```python\nimport sys\n\ndef main():\n    N = int(sys.stdin.readline())\n    \n    # Minimum number of friends needed is the smallest M such that 2^M >= N\n    M = 0\n    while (1 << M) < N:\n        M += 1\n    \n    print(M)\n    sys.stdout.flush()\n    \n    # For each friend, assign a unique subset of bottles based on binary representation\n    for i in range(M):\n        # Bottles that have the i-th bit set "
+        }
+      ],
+      "tau_bounded": 4.242647058823529,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "df6396010a2303a817ab1c46a27a7e271a24dd51bb4ab0f7be60f1aed9bff0d3"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "f2cfada0de270d69b1af1188fd0525297e231ff9adb71f12ac9dad1d0f01d970"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "35783919d9a29a7b2521b1eaa3d20abbc1af6cddc6e0f783a7c3b18f68be3180"
+        }
+      ]
+    },
+    {
+      "arm": "native",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a **page of your Flutter app to the home screen** (like"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 2048,
+          "text": "You can get food at the following locations and times:\n\n### **Berkshire County**\n- **Adams Visitor Center**  \n  3 Hoosac St. Adams  \n  4th Friday  \n  12:30 \u2013 1:30 p.m.  \n  (413)743-8333\n\n- **Claire Teague Senior Center**  \n  917 South Main St. Great Barrington  \n  2nd Wednesday  \n  1 \u2013 3 p.m.  \n  (413)528-1881\n\n- **Lee Council on Aging**  \n  21 Crossway St. Lee  \n  2nd Wednesday  \n  12:00 p.m.  \n "
+        }
+      ],
+      "tau_bounded": 7.643086816720257,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "53e166a486c9a89099a7b011648cb7b47fc82352d0c2828ecfe67a9f497b15f0"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "44cac2e2ce6b3e15d401f2b43c969c6177152ca8315ad16f41e09753c67b20c3"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "608ed08d702e2c2b3eddbbc216dc8e204c4565b45e9925e5fcc97409e0f6f2aa"
+        }
+      ]
+    },
+    {
+      "arm": "native_t4",
+      "task": "math",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "c0ec4a3aff93dd6ad71c4b6a43fc9d73d3c4ed5527b940a25673d4f75c7d1013",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find $|m-n|$, we can use the given equations $mn"
+        },
+        {
+          "id": "bd72edeb014d6541157f8294a581c623ee8fca139880427463ccec8d7fec689f",
+          "cap": 2048,
+          "output_tokens": 109,
+          "text": "To find the ratio of the smallest region to the largest region, we need to find the areas of the smallest and largest regions.\n\nThe smallest region is a 1x1 square, so its area is $1^2=1$. \n\nThe largest region is a 2x3 rectangle, so its area is $2\\cdot3=6$.\n\nTherefore, the ratio of the smallest region to the largest region is $\\frac{1}{6}$.\n\nThe final answer is $\\boxed{\\frac{1}{6}}$."
+        }
+      ],
+      "tau_bounded": 3.3181818181818183,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "6ef4fd4c061d7f1265becc5c917616e4fd6dd5f8d77ce49a76219d7ce09526f2"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "5a00238bba560e2b3ccbe042306b70bac035c3eee57260719fd6b8e0045ab80b"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "e75d29232094f2f96ca5610fdaa2d06cb549203c4987edaebe807124c74ae264"
+        }
+      ]
+    },
+    {
+      "arm": "native_t4",
+      "task": "gsm",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "5aad7b0b596caf6f10d5b5cf2c25a286b8158688ae692f67e441a0e5d24f752f",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To find the total number of sunflower seeds, we need to calculate the number"
+        },
+        {
+          "id": "beaf9b2857a8b5e63e4d740a8ed0015e093b9e69dd64710cce913608cd6f3b8c",
+          "cap": 2048,
+          "output_tokens": 223,
+          "text": "To find the total cost of Bill's new truck, we need to calculate the cost of each feature and add it to the base price.\n\n1. Base price: $30,000\n2. King cab upgrade: $7,500\n3. Leather seats: One-third the cost of the king cab upgrade\n   One-third of $7,500 is $7,500 / 3 = $2,500\n4. Running boards: $500 less than the leather seats\n   $2,500 - $500 = $2,000\n5. Upgraded exterior light package: $1,500\n"
+        }
+      ],
+      "tau_bounded": 4.524590163934426,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "d5f7905f420a58fe2223507d77ded447481b8cf60e9c50588b04e9c587f1b39e"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "41b0eb9d10f2a5493e8764202b75c15f435a8a3c1dd1c8fcf53af508542619ea"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "3e723ffdad211e07ed46eb5fa83c206eb1607850d84003315e5d5bfed3432395"
+        }
+      ]
+    },
+    {
+      "arm": "native_t4",
+      "task": "code",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "78b3685d80920a5b5baab290e1f476b0635fd7963f8101fa85148b37e89e4e38",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "```python\n# Read the length of the string and the two characters\nN"
+        },
+        {
+          "id": "97d7712c06c7b805858c1537619dfd6f8e1642fabba0376661444e1e8f9d4425",
+          "cap": 2048,
+          "output_tokens": 340,
+          "text": "```python\nimport sys\n\ndef find_spoiled_bottle(n):\n    # Find the minimum number of friends needed\n    m = 0\n    while (1 << m) < n:\n        m += 1\n\n    # Distribute the bottles to the friends\n    friends = []\n    for i in range(1, 1 << m):\n        friend = []\n        for j in range(m):\n            if (i & (1 << j)) != 0:\n                friend.append(j + 1)\n        friends.append(friend)\n\n    # Pr"
+        }
+      ],
+      "tau_bounded": 3.2634146341463413,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "e2658fb6136c553d94805f4a88e907379b2e8f6b932eeac0d3ec465afb6db32c"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "410ef74f1d059ced8f90704fe99cd9905c5e21ef034c864685d0741f006d2ca2"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "c0601051021002eb51df16c6b7af5dfbae6e2a815a29d2ba1733cf412ca8166f"
+        }
+      ]
+    },
+    {
+      "arm": "native_t4",
+      "task": "chat",
+      "problems": [],
+      "inputs_equal": 8,
+      "samples": [
+        {
+          "id": "faf2e13cde5e86841fd4a84372481507d135b7068948cc7f807614807f75033e",
+          "cap": 16,
+          "output_tokens": 16,
+          "text": "To add a page of a Flutter app to the home screen, you can use"
+        },
+        {
+          "id": "ed5735f94781c43b356bfb8f11ddef9dc90f72c9ed129a08eae1b3f0eeaafd1e",
+          "cap": 2048,
+          "output_tokens": 999,
+          "text": "You can get food at the distribution locations listed below, which are organized by county:\n\n**Berkshire County**\n\n- Adams Visitor Center: 4th Friday, 12:30 - 1:30 p.m.\n- Claire Teague Senior Center: 2nd Wednesday, 1 - 3 p.m.\n- Lee Council on Aging: 2nd Wednesday, 12 p.m.\n- Lenox Community Center: 2nd Wednesday, 11:30 a.m. - 12:30 p.m.\n- Mary Spitzer Center: 4th Friday, 12:30 - 1:30 p.m.\n- Otis To"
+        }
+      ],
+      "tau_bounded": 6.541871921182266,
+      "passed": true,
+      "release_keys": [
+        {
+          "cohort": "confirmation",
+          "timing_pass": 0,
+          "key": "575d1d92b7c348723f2742205fbe6e2895282754f147d76e6031528d9a157550"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 1,
+          "key": "ad3c6454e036ba0f8c96c6ea5c2ccd84f5a3c2100bc013cf68b0363eb21f6329"
+        },
+        {
+          "cohort": "confirmation",
+          "timing_pass": 2,
+          "key": "158573eec1ab40978588e7d9f22633d41aef4d810275ceaec3b249ae1a952b91"
+        }
+      ]
+    }
+  ]
+}

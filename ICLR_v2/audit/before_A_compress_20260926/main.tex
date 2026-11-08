@@ -1,0 +1,88 @@
+\documentclass[letterpaper]{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{amsmath,amssymb,graphicx,booktabs,multirow,tabularx}
+\usepackage{placeins,longtable,float}
+\usepackage{enumitem}
+\usepackage{hyperref,url}
+\hypersetup{hidelinks,pdfauthor={},pdftitle={RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps},pdfsubject={},pdfkeywords={}}
+\title{RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps}
+\author{Anonymous authors\\Paper under double-blind review}
+% Primitive \input expands inside tabular, so a rows file may begin with \multicolumn or a rule.
+\makeatletter\let\rowsinput\@@input\makeatother
+% Two-line column header inside a table cell.
+\newcommand{\hd}[1]{\begin{tabular}[b]{@{}c@{}}#1\end{tabular}}
+% Longtable captions at the document size, like the captions of ordinary tables (table bodies are \footnotesize).
+\makeatletter
+\def\LT@makecaption#1#2#3{\LT@mcol\LT@cols c{\hbox to\z@{\hss\parbox[t]\LTcapwidth{\normalsize
+  \sbox\@tempboxa{#1{#2: }#3}\ifdim\wd\@tempboxa>\hsize#1{#2: }#3\else\hbox to\hsize{\hfil\box\@tempboxa\hfil}\fi
+  \endgraf\vskip\baselineskip}\hss}}}
+\makeatother
+\begin{document}
+\maketitle
+\suppressfloats[t]
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\section{Introduction}\label{sec:introduction}
+\input{sections/introduction}
+\section{Related work}\label{sec:related-work}
+\input{sections/related}
+\section{Method}\label{sec:method}
+\input{sections/method}
+\section{Experiments}\label{sec:experiments}
+\input{sections/experiments}
+\section{Analysis}\label{sec:analysis}
+\input{sections/analysis}
+\section{Conclusion}\label{sec:conclusion}
+\input{sections/conclusion}
+\label{main-text-end}
+\clearpage
+\section*{AI use statement}
+The core idea of adapting a pretrained drafter's hidden-state interface with lightweight per-stream maps originated with the authors, who made every decision about which experiments to run and report. We used generative AI tools (LLM coding and writing assistants) to implement methods and evaluation code; to orchestrate experiments on our cluster (writing job scripts, running bounded pre-checks and audits, launching and monitoring runs); to propose and critique experimental designs; to aggregate and help interpret results; for literature search and reference checking; and to draft, edit and format the manuscript. Every reported number is computed by scripts from saved raw measurements, and a verification script recomputes the reported values and checks the manuscript against them. The authors reviewed all AI-assisted code, analyses and text. We take responsibility for the final content of this work, including text, claims and artifacts produced with the aid of generative AI.
+
+\section*{Ethics statement}
+This work adheres to the ICLR Code of Ethics. It uses only publicly released models, adapters and datasets under their licenses and involves no human subjects or personal data. Speculative decoding accelerates inference while preserving the target model's output distribution, so RelaySpec inherits, and does not add to, the risks of the models it accelerates.
+
+\section*{Reproducibility statement}
+Appendix~\ref{app:protocol} specifies the training and evaluation contract, model revisions and feature layers, and Appendix~\ref{app:audit-recipes} gives the exact optimization and sampling recipes. Appendix~\ref{app:expansion} documents the repeated fits, sampled decoding, in-domain fitting and the closed-form baseline; Appendix~\ref{app:additional} covers the SD$^2$ comparison, a held-out prompt cohort, Spec-Bench, long inputs, the second hardware platform and tokenizer-bridge profiling; and Appendices~\ref{app:controls}--\ref{app:audit-main} cover controls, serving, costs, probes and their source measurements. All fits use public models, adapters and datasets at pinned revisions. We will release code, fitted maps and the scripts that regenerate every table from raw measurements.
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+\FloatBarrier
+\appendix
+\section*{Guide to the appendix}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{.52\linewidth}p{.42\linewidth}@{}}\toprule
+Main-text item & Evidence\\\midrule
+Table~\ref{tab:sd2-main}: SD$^2$ and OmniDraft protocol and costs & App.~\ref{app:sd2}\\
+Held-out prompt cohort; Spec-Bench; long inputs; second hardware platform (DGX Spark); tokenizer-bridge cost & Apps.~\ref{app:fresh}, \ref{app:specbench}, \ref{app:longbench}, \ref{app:spark} and~\ref{app:e4}\\
+Recipes, models, layers, timing contract & App.~\ref{app:protocol}; exact loops in App.~\ref{app:audit-recipes}\\
+Tables~\ref{tab:main}, \ref{tab:same-domain} and~\ref{tab:cross-domain}: three fits and $T{=}1$ sampling & App.~\ref{app:expansion-repeats}\\
+Table~\ref{tab:same-domain}: in-domain fitting, closed form, paired code comparison & App.~\ref{app:expansion-domain}\\
+Table~\ref{tab:placement-main}: placement repeats; objectives and nonlinear maps & Apps.~\ref{app:expansion-placement}, \ref{app:controls} and~\ref{app:audit-ablation}\\
+Figure~\ref{fig:scaling-main}: supervision scaling & Apps.~\ref{app:scaling} and~\ref{app:audit-scaling}\\
+EAGLE-3 (Section~\ref{sec:eagle}) & App.~\ref{app:eagle-results}\\
+Figure~\ref{fig:serving}: serving and pooled banks & App.~\ref{app:serving}\\
+Table~\ref{tab:cost-main}: native-drafter cost estimate; break-even; output length & App.~\ref{app:costs}\\
+Related-method adaptation budgets & App.~\ref{app:prior-budgets}\\
+Analysis (Section~\ref{sec:analysis}): probes and their source measurements & Apps.~\ref{app:analysis-probes} and~\ref{app:audit-probes}\\\bottomrule
+\end{tabular}\end{center}
+\input{sections/additional_results}
+\FloatBarrier
+\clearpage % a longtable ending Appendix A and the first float of Appendix B overfill a shared page
+\input{sections/protocol}
+\FloatBarrier
+\input{sections/expansion}
+\FloatBarrier
+\input{sections/controls}
+\FloatBarrier
+\input{sections/serving}
+\FloatBarrier
+\input{sections/costs}
+\FloatBarrier
+\input{sections/prior_budgets}
+\FloatBarrier
+\input{sections/theory}
+\input{sections/probes}
+\FloatBarrier
+\input{sections/evidence_detail}
+\end{document}

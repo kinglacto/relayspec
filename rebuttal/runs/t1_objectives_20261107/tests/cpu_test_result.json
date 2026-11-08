@@ -1,0 +1,82 @@
+{
+  "passed": 62,
+  "total": 78,
+  "failures": [
+    [
+      "1 policy: every flag false",
+      {
+        "s2_preflight_authorized": true,
+        "s2_capture_authorized": true,
+        "fit_preflight_authorized": true,
+        "fit_authorized": true,
+        "evaluation_preflight_authorized": false,
+        "evaluation_dev_authorized": false,
+        "evaluation_authorized": false,
+        "optional_mse32_lr1e4_authorized": true,
+        "optional_e6_extra_passes_authorized": false,
+        "optional_e5_second_lambda_authorized": false,
+        "optional_t4_e6_authorized": true
+      }
+    ],
+    [
+      "6 wrappers: e6_both rebinding/cell/argv as documented (= paper cell)",
+      "{\"arm\": \"e6_both\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_mse25_20260914/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_mse25_n16384_e3_lr0.001\", \"--loss\", \"mse\", \"--segment\", \"prompt_response\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with setup/mse25 manifest redirects\", \"train.release -> package fit gate\", \"train.HERE -> package mse25_view\", \"cache_view.HALF -> S2 half cache\", \"interfaces.R"
+    ],
+    [
+      "6 wrappers: e6_perstream rebinding/cell/argv as documented",
+      "{\"arm\": \"e6_perstream\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_mse25_20260914/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_mse25_n16384_e3_lr0.001_eq5perstream\", \"--loss\", \"mse\", \"--segment\", \"prompt_response\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with setup/mse25 manifest redirects\", \"train.release -> package fit gate\", \"train.HERE -> package mse25_view\", \"cache_view.HALF -> S2 half cac"
+    ],
+    [
+      "6 wrappers: e6_fused rebinding/cell/argv as documented",
+      "{\"arm\": \"e6_fused\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_mse25_20260914/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_mse25_n16384_e3_lr0.001_eq5fused\", \"--loss\", \"mse\", \"--segment\", \"prompt_response\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with setup/mse25 manifest redirects\", \"train.release -> package fit gate\", \"train.HERE -> package mse25_view\", \"cache_view.HALF -> S2 half cache\", \"in"
+    ],
+    [
+      "6 wrappers: e10_mse25_lr1e-3 rebinding/cell/argv as documented",
+      "{\"arm\": \"e10_mse25_lr1e-3\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_mse25_20260914/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_mse25_n8192_e3_lr0.001\", \"--loss\", \"mse\", \"--segment\", \"prompt_response\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with setup/mse25 manifest redirects\", \"train.release -> package fit gate\", \"train.HERE -> package mse25_view\", \"cache_view.HALF -> S2 half cache\", \"inte"
+    ],
+    [
+      "6 wrappers: e10_mse25_lr1e-4 rebinding/cell/argv as documented",
+      "{\"arm\": \"e10_mse25_lr1e-4\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_mse25_20260914/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_mse25_n8192_e3_lr0.0001\", \"--loss\", \"mse\", \"--segment\", \"prompt_response\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with setup/mse25 manifest redirects\", \"train.release -> package fit gate\", \"train.HERE -> package mse25_view\", \"cache_view.HALF -> S2 half cache\", \"int"
+    ],
+    [
+      "6 wrappers: e10_mse32_lr1e-3 rebinding/cell/argv as documented (= paper cell)",
+      "{\"arm\": \"e10_mse32_lr1e-3\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_sweep_mse_n8192_a32_e3\", \"--loss\", \"mse\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with se"
+    ],
+    [
+      "6 wrappers: e10_mse32_lr1e-4 rebinding/cell/argv as documented",
+      "{\"arm\": \"e10_mse32_lr1e-4\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_sweep_mse_n8192_a32_e3_lr0.0001\", \"--loss\", \"mse\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.0001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original re"
+    ],
+    [
+      "6 wrappers: e10_auf_lr1e-4 rebinding/cell/argv as documented (= paper cell)",
+      "{\"arm\": \"e10_auf_lr1e-4\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_sweep_auf_n8192_a32_e3\", \"--loss\", \"auf\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.0001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read with set"
+    ],
+    [
+      "6 wrappers: e10_auf_lr1e-3 rebinding/cell/argv as documented",
+      "{\"arm\": \"e10_auf_lr1e-3\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_sweep_auf_n8192_a32_e3_lr0.001\", \"--loss\", \"auf\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read w"
+    ],
+    [
+      "6 wrappers: e10_decay_lr1e-4 rebinding/cell/argv as documented (= paper cell)",
+      "{\"arm\": \"e10_decay_lr1e-4\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_sweep_decay7_n8192_a32_e3\", \"--loss\", \"decay7\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.0001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read "
+    ],
+    [
+      "6 wrappers: e10_decay_lr1e-3 rebinding/cell/argv as documented",
+      "{\"arm\": \"e10_decay_lr1e-3\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_sweep_decay7_n8192_a32_e3_lr0.001\", \"--loss\", \"decay7\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> origina"
+    ],
+    [
+      "6 wrappers: e5_hybrid_l0.1 rebinding/cell/argv as documented",
+      "{\"arm\": \"e5_hybrid_l0.1\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_e5_hybrid_l0.1_n8192_a32_e3_lr0.001\", \"--loss\", \"auf\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original r"
+    ],
+    [
+      "6 wrappers: e5_hybrid_l1 rebinding/cell/argv as documented",
+      "{\"arm\": \"e5_hybrid_l1\", \"original\": \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/t1_sweep/train.py\", \"argv\": [\"--config\", \"/home/yashas/spec_decode/experiments/dflash_phase2_20260913/configs/T1.json\", \"--cell\", \"T1_e5_hybrid_l1_n8192_a32_e3_lr0.001\", \"--loss\", \"auf\", \"--anchors\", \"32\", \"--epochs\", \"3\", \"--examples\", \"8192\", \"--lr\", \"0.001\", \"--mse-cache\", \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/s2/dense/T1\", \"--preflight\"], \"R\": \"/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107\", \"rebinds\": [\"train.R -> package\", \"train.read -> original read "
+    ],
+    [
+      "8 bundle: the TREES additions are necessary (members missing without them)",
+      []
+    ],
+    [
+      "10 s2 audit: release.py writes capture.py and capture_phase2.py gates that chain",
+      "/home/yashas/spec_decode/rebuttal/runs/t1_objectives_20261107/tests/_tmp_i5cj63s9/rebuttal/runs/t1_objectives_20261107/validation/s2_dense_release.json exists; receipts are never overwritten\n"
+    ]
+  ]
+}

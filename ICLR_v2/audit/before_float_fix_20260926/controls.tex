@@ -1,0 +1,21 @@
+\section{Adaptation controls and EAGLE-3}\label{app:controls}
+
+\subsection{Nonlinear maps}\label{app:nonlinear}
+A nonlinear branch, $W_ih+B_i\operatorname{SiLU}(A_ih)$ with bottleneck 256 and zero-initialized $B_i$, gives no consistent gain: it trails the linear maps on five of seven workloads (Table~\ref{tab:mlp-main}) and cannot be merged into the fusion projection.
+\input{generated/mlp_main}
+
+\subsection{EAGLE-3 results}\label{app:eagle-results}
+\input{sections/eagle_main}
+The LoRA-target EAGLE-3 maps are three identity-initialized $2560\times2560$ maps on feature layers $[2,18,33]$, trained with AUF over up to eight recurrent predictions. For cross-model transfer, three rectangular maps use the reconstruction recipe (Table~\ref{tab:eagle}); these rows use a different EAGLE-3 drafter from the LoRA rows' reference, so they do not isolate map quality from drafter capacity.
+\begin{table}[H]\centering
+\caption{EAGLE-3 cross-size transfer endpoints. Reference is the native drafter.}
+\label{tab:eagle}
+\footnotesize
+\begin{tabular}{llrrr}\toprule
+Setting&Workload&Reference (tokens/s)&RelaySpec (tokens/s)&Ratio\\\midrule
+T1&MATH&72.18&77.99&1.08\\
+T1&GSM8K&75.58&80.59&1.07\\
+T1&Code&63.88&65.53&1.03\\
+T1&Chat&61.82&63.41&1.03\\\bottomrule
+\end{tabular}
+\end{table}

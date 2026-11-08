@@ -1,0 +1,16 @@
+{
+ "stage_authorized": false,
+ "collection_preflight_authorized": false,
+ "generation_authorized": false,
+ "alignment_preflight_authorized": false,
+ "alignment_authorized": false,
+ "capture_authorized": false,
+ "fit_preflight_authorized": false,
+ "fit_authorized": false,
+ "proxy_authorized": false,
+ "evaluation_preflight_authorized": false,
+ "evaluation_authorized": false,
+ "o1_ar_authorized": false,
+ "o2_tie_passes_authorized": false,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 7). Read by common_e7.guard() in every node entry point together with a Slurm allocation check."
+}

@@ -6,7 +6,7 @@ Recorded 19 September 2026 from live Turing package metadata, saved environment 
 
 The saved September 12 snapshot reports Python 3.12.13, Linux x86_64, NVIDIA L40S, driver 575.57.08, Torch 2.13.0+cu129 and vLLM 0.28.0+cu129. The driver is recorded provenance, not a claimed minimum. Use a CUDA-compatible driver on execution nodes.
 
-The main environment is `/home/yashas.kotre/opsd/.venv`, with Python 3.12 site-packages. It supports DFlash training, feature extraction, Transformers standalone evaluation and vLLM generation/serving. Backend settings still come from each study's launcher.
+The main environment is `/home/yashas.kotre/.venv`, with Python 3.12 site-packages. It was moved from `/home/yashas.kotre/opsd/.venv` on 6 October 2026; executable entry points and activation scripts use the new path. The old `opsd` directory, including its compatibility symlink and installation wheels, was subsequently deleted at the user's request. Historical launchers referencing `opsd/.venv` must use `/home/yashas.kotre/.venv` instead. It supports DFlash training, feature extraction, Transformers standalone evaluation and vLLM generation/serving. Backend settings still come from each study's launcher.
 
 Scratch permissions do not automatically grant access to this home-directory environment. Build a separate environment if necessary. Project roots are `/tmp/yashas.kotre/spec_decode` on compute nodes and `/scratch/nodeXX/yashas.kotre/spec_decode` from the controller. Node06–node09 have accessible project copies; node12 has filesystem problems.
 

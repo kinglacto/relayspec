@@ -1,0 +1,334 @@
+{
+ "passed": true,
+ "dry_run": false,
+ "auditor": "Claude (lead agent)",
+ "note": "P1+M1 Spec-Bench preflights (59112-59119, 59136): tokcheck passed (0 mismatches, pinned tokenizer, node08); verify_contracts CONSISTENT (only pair/prompt/checkpoint/pass/wrapper differ vs T1 Spec-Bench and T4 canonical); all arms cover the 6 categories; native-vs-AR near-ties reviewed (reviewed_exceptions.json).",
+ "tokcheck": {
+  "path": "sources/node_fetch/specbench/tokcheck/node_render.json",
+  "passed": true,
+  "mode": "node",
+  "total_mismatches": 0,
+  "versions": {
+   "transformers": "5.16.1",
+   "tokenizers": "0.23.1",
+   "torch": "2.13.0+cu129"
+  },
+  "host": "node08",
+  "job_id": "59112",
+  "hashes_match_local": true,
+  "tokenizer_pinned": true
+ },
+ "cases": [
+  {
+   "arm": "ar",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 360,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. \n\nHernandez was convicted of first-degree "
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "018e868357228b767c12be96181f20a35c471e8f2560b6e652e510d0768adb72",
+    "fb049b93567565193d23ee802ac82d5664b5477656f717035bd4ab9b1095c45d",
+    "3322be7ed26ecbb3880bff66973f2135def08dc8fc6e9f465498ac5d8d142834",
+    "7d63ca0bbe9bd582fc9d7d9ac4a639360e52669b726cad22a6912ef61e624e3e"
+   ]
+  },
+  {
+   "arm": "native",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_ar": 6,
+   "divergences": {
+    "specbench:427": {
+     "first_diff": 19,
+     "cap": 64,
+     "category": "math_reasoning"
+    },
+    "specbench:317": {
+     "first_diff": 78,
+     "cap": 2048,
+     "category": "summarization"
+    }
+   },
+   "reviewed_exception": "Reviewed 2026-11-07 (lead): 2/8 native-vs-AR prefix divergences are BF16 near-ties of the Llama target between the 16-token verification forward and the 1-token AR forward, not drafter effects: specbench:427 diverges at output token 19 ('.\\n\\n' vs '. \\n\\n', identical text up to a space), specbench:317 at token 78 (' Sheff also...' vs ' \\n\\nHernandez...', sentence continuation vs paragraph break). All 6 mapped arms equal native on both prompts. Same class as the 4 accepted in T1's Table 5 package.",
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "224aef463b16236639152ab45d3c9628cf2e19e7beac325d914cfc68a1724af0",
+    "5b472c2c00dc1cde18c5baca6dc7e490ac280d47cab83dd5b0901247983989a7",
+    "be7d8adf70ff4b52df3d6a6602d0415d5d467c4851504ee73fabf352d87eb970",
+    "c551509f8d3e7466dce8e903f4bf9dde9fd04d450d70e3b8aec76cb3c3b7cf43",
+    "8c2174edfdaf0f23bf5d100588b01d261266679e456915d486e410e2130e3337",
+    "1ade8450883f6e988c162bb41d0c3dc792362eca1c9a7bb80d70a8bff6b8d09c",
+    "90929e2e9d93671297b346842972d32a729472938493d5990d4deada1b1e5310",
+    "5554c9e9571b022e8488b2e188848d6b6a338f761614d2c8c2c81bd76e2f7dff",
+    "26d267543fd3800e8333372eb4bb819105fb03f03d721291ef41b6b4c0d4bf90",
+    "c51499bd2a5306500e7262731c552cdd558778c070db299e76e45c0877e65e3e",
+    "8de82a06aab393b1f92b923d78c1372bd10353567a74f564a8685a2665210f36",
+    "0e8df81fbb543f7a3331f88cb7dbaa0b247a2c4e15e350fec255659ae9ebdcad"
+   ]
+  },
+  {
+   "arm": "mapped_numina_subset43",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "29ca2f6e022dfafb8c4f2588e43d4924c6a45fef05a5a5ff1870451463ead590",
+    "fb8c2f957020cea160a989aee34dda8a4e97a548bc9f43560a1d1945dcdc768a",
+    "8f51eee3fd2aba8ebe94c81763355654298dc102b6017262f268db36956de26b",
+    "19eefa2befaef5f0461445071011ae702da43c40c23224ec809f402aa250e022"
+   ]
+  },
+  {
+   "arm": "mapped_numina_subset44",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "312950b4028ed2fb58e60fc68a220953ee1651860b939337e2517d0bcd010d38",
+    "027a0d0eae5cda7fe807500cabc18fdbf8f01ebbd40f976d736a5baa78088906",
+    "8a12445fde3debba7b762a3bf4ff2077a23b1412a102680a4ee0ca40986bb669",
+    "7222c442ad0f0c5580a3bea545d033eb95e1c217ddd595d3d87d8d4e593064b2"
+   ]
+  },
+  {
+   "arm": "mapped_chat_s20260922",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "57e40b42a380e5078946735b02a2f521372fc52e07c7dc8e64ceb0cfe7c70c24",
+    "2c212a7d32a23da955667b587ade7cb6d1631f03484e27fd347d89c862a28fb6",
+    "94a48a11447046b5acb3ba1c59a34c20b6ba90f78f92fbfe67fa2b4c2175e759",
+    "7cc1027231371649c172a35f18137c56c214ceaccbdb704e8fe15e2496866af1"
+   ]
+  },
+  {
+   "arm": "mapped_chat_s20260923",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "dbc37888bf81f4560c737bbb856fe751e4af2ea42ba36d1b58b2464910a439fd",
+    "fdacb0a6749890c2c7ceed95e54e36e9c9c076922b1a41ae4c9f7171469e83ea",
+    "76de627eceba1f88ae5693a07de24121faf8513f1d15fb132cbe70792b458c85",
+    "8363fd55b27815eca33ded2da6ac8554655d5fcbcb96f3b9b237735396dd961c"
+   ]
+  },
+  {
+   "arm": "mapped_chat_s20260924",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "d9f69be428321d36ab6bece47e735286b0a338955592511162ef796fb9339f32",
+    "069d38098ce0f97f2fad095e85fa2218edce22988886ecb7c59acf8a2c42b35a",
+    "dcbbc2e71ea34d88cd63aeb6cec65e806da967550ada79cadbbc552e3f141747",
+    "5f7d0acbb94a1b9e1dc4f69a1ff9056305d43ee7131af685e27a576c481575dd"
+   ]
+  },
+  {
+   "arm": "mapped_mixed",
+   "problems": [],
+   "categories": [
+    "math_reasoning",
+    "mt_bench",
+    "qa",
+    "rag",
+    "summarization",
+    "translation"
+   ],
+   "inputs_equal": 8,
+   "output_prefix_equal_vs_native": 8,
+   "samples": [
+    {
+     "id": "specbench:513",
+     "cap": 64,
+     "output_tokens": 64,
+     "text": "There are multiple TV series mentioned, so I'll provide information on each of them:\n\n1. The White Queen: The series was shot in Belgium, with several local actors featured. However, it's not clear if any scenes were filmed in the UK.\n\n2. The Royal: The show was shot within Whitby,"
+    },
+    {
+     "id": "specbench:317",
+     "cap": 2048,
+     "output_tokens": 349,
+     "text": "Ursula Ward, the mother of Odin Lloyd, is moving forward with a civil lawsuit against Aaron Hernandez, the former New England Patriots player who was convicted of first-degree murder for killing her son in 2013. Ward's lawyer, Doug Sheff, stated that Hernandez will be called to testify at the trial, and Ward wants to look him in the eye when he testifies. Sheff also mentioned that they may call Pa"
+    }
+   ],
+   "passed": true,
+   "release_keys": [
+    "68bde87bc5d3443643928622c7d5e4a2c47b113948f22c552594f8e1b1f24a14",
+    "0190eb5f3e70f12536e914031efd5a971481bd5e01211d038f79fd5f91846e6b",
+    "2aafc4c04c9bf5f76537256f469a2f18504a7e525e51f9d109e6b73fc2abf8a8",
+    "c4c7da0546897bd4c4bf6955f5c7aaf3fc0bdea5061a107f9efc402bc2481fe1",
+    "feaefcd0c39182284a6eabe486ee4fce627b5b9dd43add692a918df5e4fa0cdf",
+    "39ecda2c36a0417fa1d77d805eabe557be8f633b267b26b4a63899ab7da1f910",
+    "a91caf0377e610ba440ec1acac59b91bc834f4f486632276522998722b259942",
+    "ef3a0b85bb7dcf1bbb06321a1dd056369efca0ef7b54605dd4159ceed789d1ed",
+    "7a97bd28ed0e2bc3714d7818f7c9d14c282234287a381aaee9f6ae44da1f339a",
+    "12e94c29f126e9231590930e62b71874dcff542d95ad90256d62b4a8748f1e7e",
+    "aa4782c8861b49cbe40207b21ca31cb50785c84161719b838f64299d1c834179",
+    "201666e22aa2b1fea48e5615cf9fa7fa7b69d43693162fa5611b24daedee1321"
+   ]
+  }
+ ],
+ "release_count": 48,
+ "releases_written": 48,
+ "releases_kept": 0
+}

@@ -1,0 +1,387 @@
+{
+ "stage": "dev",
+ "node": "node08",
+ "lanes": 4,
+ "o1": true,
+ "jobs": 16,
+ "gpu_jobs": 16,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 1.6,
+ "time_limit_envelope_gpu_hours": 7.33,
+ "estimated_wall_hours_laned": 0.4,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "dev_lsq_r128_lr1e-3_chat",
+     "dev_lsq_r128_lr1e-3_code",
+     "dev_lsq_r128_lr1e-3_math",
+     "dev_lsq_r128_lr1e-3_gsm"
+    ],
+    [
+     "dev_lsq_r128_lr1e-4_chat",
+     "dev_lsq_r128_lr1e-4_code",
+     "dev_lsq_r128_lr1e-4_math",
+     "dev_lsq_r128_lr1e-4_gsm"
+    ],
+    [
+     "dev_xavier_r128_lr1e-3_chat",
+     "dev_xavier_r128_lr1e-3_code",
+     "dev_xavier_r128_lr1e-3_math",
+     "dev_xavier_r128_lr1e-3_gsm"
+    ],
+    [
+     "dev_xavier_r128_lr1e-4_chat",
+     "dev_xavier_r128_lr1e-4_code",
+     "dev_xavier_r128_lr1e-4_math",
+     "dev_xavier_r128_lr1e-4_gsm"
+    ]
+   ],
+   "wall_minutes": 24.0
+  }
+ ],
+ "commands": {
+  "dev_xavier_r128_lr1e-4_math": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-4_gsm": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-4_code": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 7,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-4_chat": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-4",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 40,
+   "est": 10,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-4_math": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-4",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-4_gsm": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-4",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-4_code": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-4",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 7,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-4_chat": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-4",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 40,
+   "est": 10,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-3_math": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-3",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-3_gsm": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-3",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-3_code": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-3",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 7,
+   "after": []
+  },
+  "dev_xavier_r128_lr1e-3_chat": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "xavier_r128_lr1e-3",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 40,
+   "est": 10,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-3_math": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-3",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 4,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-3_gsm": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-3",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-3_code": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-3",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 7,
+   "after": []
+  },
+  "dev_lsq_r128_lr1e-3_chat": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6_eval.py",
+     "--arm",
+     "lsq_r128_lr1e-3",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--cohort",
+     "dev"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 40,
+   "est": 10,
+   "after": []
+  }
+ }
+}

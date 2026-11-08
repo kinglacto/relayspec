@@ -1,0 +1,496 @@
+{
+ "pre_registration": "README.md sections 3-4 (fixed 2026-11-07 before any E2b output)",
+ "bands": {
+  "tau": 0.05,
+  "x_native": 0.03
+ },
+ "refit": {
+  "checkpoint_sha256": "2dbcbe42e382dd05377e9877443991e4a34189859cb86dda4f9595f9e43c97a8",
+  "bit_identical_to_paper": false,
+  "first_last_logged_loss": [
+   5.327948093414307,
+   0.2745734453201294
+  ],
+  "paper_first_last_logged_loss": [
+   5.288227558135986,
+   0.2700084149837494
+  ],
+  "collection_contract_identical": true,
+  "preflight_outputs_identical": "5/6",
+  "selected_positions": 1439269
+ },
+ "fresh": {
+  "codealpaca_fresh": {
+   "x_native": 0.9286005531872763,
+   "mapped_tau": 4.73630694143167,
+   "native_tau": 5.15493581230633,
+   "outputs_equal_native": "128/128",
+   "complete": true,
+   "paper_table_cell": 0.9054681765987059,
+   "paper_seed20260922": 0.9156178479230328,
+   "refit_original_same_session": 0.9457896754941183,
+   "fresh_minus_original_same_session": -0.017189122306841997
+  },
+  "code_fresh": {
+   "x_native": 0.911954955360077,
+   "mapped_tau": 5.593038907762323,
+   "native_tau": 6.442483756645009,
+   "outputs_equal_native": "128/128",
+   "complete": true,
+   "paper_table_cell": 0.8815614447825512,
+   "paper_seed20260922": 0.8692310663187149,
+   "refit_original_same_session": 0.8909477342403967,
+   "fresh_minus_original_same_session": 0.02100722111968023
+  }
+ },
+ "reproduction": {
+  "codealpaca_original": {
+   "tau_refit": 4.916492436354692,
+   "tau_paper_seed20260922": 4.91709717097171,
+   "tau_delta": -0.0006047346170179324,
+   "x_native_refit_paper_denominator": 0.8664366369137124,
+   "x_native_paper_seed20260922": 0.9156178479230328,
+   "x_native_delta": -0.04918121100932038,
+   "x_native_refit_same_session": 0.9457896754941183,
+   "paper_table_cell": {
+    "x_native": 0.9054681765987059,
+    "sd": 0.010759772286335447,
+    "per_fit": [
+     0.9156178479230328,
+     0.8941876315766147,
+     0.9065990502964703
+    ],
+    "tau_three_fit_mean": 4.9150873304318825,
+    "printed": [
+     "0.905",
+     "4.92"
+    ]
+   },
+   "native_same_session_tps": 156.89310536446368,
+   "native_paper_denominator_tps": 171.2622399469223,
+   "native_drift": -0.08390135844837665,
+   "mapped_refit_tps": 148.3878792099206,
+   "mapped_paper_tps": 156.81076357067906,
+   "R1": true,
+   "R2": false
+  },
+  "code_original": {
+   "tau_refit": 5.491587301587302,
+   "tau_paper_seed20260922": 5.502504970178927,
+   "tau_delta": -0.010917668591624796,
+   "x_native_refit_paper_denominator": 0.852022272785804,
+   "x_native_paper_seed20260922": 0.8692310663187149,
+   "x_native_delta": -0.017208793532910938,
+   "x_native_refit_same_session": 0.8909477342403967,
+   "paper_table_cell": {
+    "x_native": 0.8815614447825512,
+    "sd": 0.01116043269043243,
+    "per_fit": [
+     0.8844821644057972,
+     0.8909711036231412,
+     0.8692310663187149
+    ],
+    "printed": [
+     "0.882",
+     "5.50"
+    ]
+   },
+   "native_same_session_tps": 171.3942922624363,
+   "native_paper_denominator_tps": 179.22460624611298,
+   "native_drift": -0.043689949430961605,
+   "mapped_refit_tps": 152.703356352954,
+   "mapped_paper_tps": 155.78759559786062,
+   "R1": true,
+   "R2": true
+  }
+ },
+ "reproduction_verdict": "tau reproduced, throughput outside band",
+ "cells": {
+  "codealpaca_fresh": {
+   "harness": "matched",
+   "prompts": "fresh",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 156.40199180280834,
+   "mapped_request_tps": 145.23497610767967,
+   "x_native": 0.9286005531872763,
+   "native_tau": 5.15493581230633,
+   "mapped_tau": 4.73630694143167,
+   "mapped_request_tps_sd": 1.3551715683802805,
+   "native_request_tps_sd": 11.363809150431706,
+   "x_native_pooled": 0.9301415922062394,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "0": {
+      "request_tps": 150.42530648228305,
+      "pooled_tps": 135.0466081960522,
+      "tau": 5.15493581230633,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58640",
+      "gpu": "NVIDIA L40S",
+      "key": "0c881f113b846f8c5e485e28ae49198566f4fe3af3d0741e8e91073f50e062cf"
+     },
+     "1": {
+      "request_tps": 149.27373509164192,
+      "pooled_tps": 134.06318472687013,
+      "tau": 5.15493581230633,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58646",
+      "gpu": "NVIDIA L40S",
+      "key": "0c881f113b846f8c5e485e28ae49198566f4fe3af3d0741e8e91073f50e062cf"
+     },
+     "2": {
+      "request_tps": 169.50693383450002,
+      "pooled_tps": 151.98040125458525,
+      "tau": 5.15493581230633,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58599",
+      "gpu": "NVIDIA L40S",
+      "key": "0c881f113b846f8c5e485e28ae49198566f4fe3af3d0741e8e91073f50e062cf"
+     }
+    },
+    "mapped": {
+     "0": {
+      "request_tps": 145.44960515438018,
+      "pooled_tps": 130.80090425640827,
+      "tau": 4.73630694143167,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58659",
+      "gpu": "NVIDIA L40S",
+      "key": "9d8a06b13e05643d66c1e46792c09f55b84acc8e0bd53f858a5bb38de4495594"
+     },
+     "1": {
+      "request_tps": 146.47002545414287,
+      "pooled_tps": 131.64361299463744,
+      "tau": 4.73630694143167,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58591",
+      "gpu": "NVIDIA L40S",
+      "key": "9d8a06b13e05643d66c1e46792c09f55b84acc8e0bd53f858a5bb38de4495594"
+     },
+     "2": {
+      "request_tps": 143.78529771451593,
+      "pooled_tps": 129.22898642365567,
+      "tau": 4.73630694143167,
+      "output_tokens": 35063,
+      "cap_hits": 0,
+      "stopped": 128,
+      "job_id": "58660",
+      "gpu": "NVIDIA L40S",
+      "key": "9d8a06b13e05643d66c1e46792c09f55b84acc8e0bd53f858a5bb38de4495594"
+     }
+    }
+   }
+  },
+  "codealpaca_original": {
+   "harness": "matched",
+   "prompts": "original",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 156.89310536446368,
+   "mapped_request_tps": 148.3878792099206,
+   "x_native": 0.9457896754941183,
+   "native_tau": 5.410204357829206,
+   "mapped_tau": 4.916492436354692,
+   "mapped_request_tps_sd": 3.924545483316599,
+   "native_request_tps_sd": 9.571892182060834,
+   "x_native_pooled": 0.9437907503357544,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "0": {
+      "request_tps": 147.09173707448255,
+      "pooled_tps": 134.46184863748894,
+      "tau": 5.410204357829206,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58641",
+      "gpu": "NVIDIA L40S",
+      "key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85"
+     },
+     "1": {
+      "request_tps": 157.3698766850293,
+      "pooled_tps": 145.11554046442578,
+      "tau": 5.410204357829206,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58647",
+      "gpu": "NVIDIA L40S",
+      "key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85"
+     },
+     "2": {
+      "request_tps": 166.2177023338792,
+      "pooled_tps": 152.89581054246904,
+      "tau": 5.410204357829206,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58650",
+      "gpu": "NVIDIA L40S",
+      "key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85"
+     }
+    },
+    "mapped": {
+     "0": {
+      "request_tps": 151.16547158808325,
+      "pooled_tps": 138.75791521120854,
+      "tau": 4.916492436354692,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58585",
+      "gpu": "NVIDIA L40S",
+      "key": "948726f71ad6d3f02e5445c375990ead5de760293b84dde0855bf16519032676"
+     },
+     "1": {
+      "request_tps": 150.10001718431332,
+      "pooled_tps": 137.31534450330653,
+      "tau": 4.916492436354692,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58645",
+      "gpu": "NVIDIA L40S",
+      "key": "948726f71ad6d3f02e5445c375990ead5de760293b84dde0855bf16519032676"
+     },
+     "2": {
+      "request_tps": 143.89814885736527,
+      "pooled_tps": 132.09094587796233,
+      "tau": 4.916492436354692,
+      "output_tokens": 40104,
+      "cap_hits": 1,
+      "stopped": 127,
+      "job_id": "58661",
+      "gpu": "NVIDIA L40S",
+      "key": "948726f71ad6d3f02e5445c375990ead5de760293b84dde0855bf16519032676"
+     }
+    }
+   }
+  },
+  "code_fresh": {
+   "harness": "canonical",
+   "prompts": "fresh",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 170.96614869864993,
+   "mapped_request_tps": 155.91342650456158,
+   "x_native": 0.911954955360077,
+   "native_tau": 6.442483756645009,
+   "mapped_tau": 5.593038907762323,
+   "mapped_request_tps_sd": 4.782899881360275,
+   "native_request_tps_sd": 3.759940313068443,
+   "x_native_pooled": 0.9195515991507889,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "2": {
+      "request_tps": 169.96286233173527,
+      "pooled_tps": 175.97543348478865,
+      "tau": 6.442483756645009,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58651",
+      "gpu": "NVIDIA L40S",
+      "key": "198e107a9ba6fe087bafafb0d1a14aeb8346d699afb7e66e69f61b16c23717cc"
+     },
+     "0": {
+      "request_tps": 167.80962109504586,
+      "pooled_tps": 173.36944777427667,
+      "tau": 6.442483756645009,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58642",
+      "gpu": "NVIDIA L40S",
+      "key": "2f208dd92a68e14128c2fde4cab664072e4c1aa6604c29376a0d3b27ffa52b44"
+     },
+     "1": {
+      "request_tps": 175.1259626691687,
+      "pooled_tps": 181.0846337771646,
+      "tau": 6.442483756645009,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58648",
+      "gpu": "NVIDIA L40S",
+      "key": "faf98a270551ec3a493d6cf01ae6acd8a65f1238c2141d062ea7d545c8c3a590"
+     }
+    },
+    "mapped": {
+     "0": {
+      "request_tps": 152.2250189967796,
+      "pooled_tps": 158.70714513076857,
+      "tau": 5.593038907762323,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58653",
+      "gpu": "NVIDIA L40S",
+      "key": "3e609539fa71ae2378bd207447079ac70832d56555c1630af79e83f4b276b6ff"
+     },
+     "1": {
+      "request_tps": 154.19773295410246,
+      "pooled_tps": 160.5550670342382,
+      "tau": 5.593038907762323,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58654",
+      "gpu": "NVIDIA L40S",
+      "key": "c34e78445f55f6c987168059cc16219b356ca32068499e91071da989465d0848"
+     },
+     "2": {
+      "request_tps": 161.3175275628027,
+      "pooled_tps": 168.4950966233359,
+      "tau": 5.593038907762323,
+      "output_tokens": 87385,
+      "cap_hits": 16,
+      "stopped": 112,
+      "job_id": "58655",
+      "gpu": "NVIDIA L40S",
+      "key": "c80fe9e7535de46593725e29a1a860aeb9a4f5278ee649767346ad873a1959e8"
+     }
+    }
+   }
+  },
+  "code_original": {
+   "harness": "canonical",
+   "prompts": "original",
+   "complete": true,
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "mapped_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_request_tps": 171.3942922624363,
+   "mapped_request_tps": 152.703356352954,
+   "x_native": 0.8909477342403967,
+   "native_tau": 6.261900452488688,
+   "mapped_tau": 5.491587301587302,
+   "mapped_request_tps_sd": 5.605140546869305,
+   "native_request_tps_sd": 6.249374229227855,
+   "x_native_pooled": 0.9016106010576035,
+   "mapped_outputs_equal_native": "128/128",
+   "per_pass": {
+    "native": {
+     "1": {
+      "request_tps": 177.79342953674626,
+      "pooled_tps": 180.08686097985276,
+      "tau": 6.261900452488688,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58657",
+      "gpu": "NVIDIA L40S",
+      "key": "5eea6d26ea6efb739790f12d32de3d233e44f277bfce31509dfffe7d321c152b"
+     },
+     "2": {
+      "request_tps": 165.30630539632972,
+      "pooled_tps": 167.52110429252238,
+      "tau": 6.261900452488688,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58644",
+      "gpu": "NVIDIA L40S",
+      "key": "7c76f313ddd68d65d6ef03851736a7f309741466cd555807e7adea2cdc28439f"
+     },
+     "0": {
+      "request_tps": 171.08314185423288,
+      "pooled_tps": 173.43180790604316,
+      "tau": 6.261900452488688,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58652",
+      "gpu": "NVIDIA L40S",
+      "key": "7df302ec8e1287e7e37b08f4a020977a06a591dda2cf16aec3dd194c45ba341e"
+     }
+    },
+    "mapped": {
+     "2": {
+      "request_tps": 149.49024539975693,
+      "pooled_tps": 153.18957109552125,
+      "tau": 5.491587301587302,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58649",
+      "gpu": "NVIDIA L40S",
+      "key": "3d98ed90f89b41f5a3556273b4f5a6de951d1383731d9463e026a98ccdb44086"
+     },
+     "0": {
+      "request_tps": 159.17556071248603,
+      "pooled_tps": 163.43143840796887,
+      "tau": 5.491587301587302,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58656",
+      "gpu": "NVIDIA L40S",
+      "key": "9a869856f4d0886f03fa3d1c591342e41941f7f5980197b9d820ca59f543ca23"
+     },
+     "1": {
+      "request_tps": 149.444262946619,
+      "pooled_tps": 153.15397356682098,
+      "tau": 5.491587301587302,
+      "output_tokens": 69322,
+      "cap_hits": 13,
+      "stopped": 115,
+      "job_id": "58643",
+      "gpu": "NVIDIA L40S",
+      "key": "f00d8dda666b4afef7f0995ae541acd98cd799477b96180ad307f096cab47f47"
+     }
+    }
+   }
+  }
+ },
+ "missing": [],
+ "stray": []
+}

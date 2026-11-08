@@ -1,0 +1,2306 @@
+[
+ {
+  "group_id": "nanocoder/test/1985",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write an HTML structure to create a form with two text boxes and two submit buttons.\n"
+   }
+  ],
+  "reference": "<form action=\"form_action.php\" method=\"POST\">\n    <input type=\"text\" name=\"name\">\n    <input type=\"text\" name=\"email\">\n    <input type=\"submit\" name=\"button1\" value=\"Submit\">\n    <input type=\"submit\" name=\"button2\" value=\"Cancel\">\n</form>",
+  "source_index": 1985,
+  "source_split": "test",
+  "prompt_sha256": "d621d7ebe71ccbd0e3c9c407fbe0c8fb7dd938e834aa465410fe37c6d1e7be50",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/708",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a function that will take a string as an input and returns the number of upper case letters in it.\n"
+   }
+  ],
+  "reference": "def countUpperCase(string):\n    # Initialize counter variable\n    count = 0\n\n    # Loop through characters in string\n    for c in string:\n        # If character is upper case increment counter\n        if c.isupper():\n            count += 1\n\n    return count",
+  "source_index": 708,
+  "source_split": "test",
+  "prompt_sha256": "3a229b53f08cdb1b4b326d57d89347c820a2995a17768a128ac482b38717d29a",
+  "prompt_tokens": 55
+ },
+ {
+  "group_id": "nanocoder/test/1936",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Design a function in Ruby to calculate the exponent of a given base and exponent.\n"
+   }
+  ],
+  "reference": "def exponent(base, exp)\n  result = 1\n  exp.times { result *= base }\n  result\nend",
+  "source_index": 1936,
+  "source_split": "test",
+  "prompt_sha256": "6193496240d7ba24c3945d2be7a2b9b02db6d41e0b06664898fb18998f378a45",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/1845",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Edit the code to print out that \"Index not found\".\nnums = [1, 2, 3, 4, 5]\ntarget = 6"
+   }
+  ],
+  "reference": "def Contains(nums, target):\n    for i in range(len(nums)):\n        if nums[i] == target:\n            return True\n    print(\"Index not found\")\n    return False",
+  "source_index": 1845,
+  "source_split": "test",
+  "prompt_sha256": "ae16732bb6b708f131a0ebf5bcd7d0234b0ba96e07db92eb41c34667ce128258",
+  "prompt_tokens": 66
+ },
+ {
+  "group_id": "nanocoder/test/1596",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What is the name of the machine learning algorithm used to find patterns in data?\n"
+   }
+  ],
+  "reference": "The machine learning algorithm used to find patterns in data is called clustering.",
+  "source_index": 1596,
+  "source_split": "test",
+  "prompt_sha256": "a61c379a9db5d8ff59fa7a071199c05ffd1166747cbdad66c16eb1999c8108b1",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/1972",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What is the syntax to convert a string to an integer in Java?\n"
+   }
+  ],
+  "reference": "int num = Integer.parseInt(string);",
+  "source_index": 1972,
+  "source_split": "test",
+  "prompt_sha256": "db7ef962e28a52f0851433630c89d00dd1e425a99ec7e969cb32244c765f8eb0",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1086",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Replace all words with 4 letters or more with \"*****\" in the following text.\nThis is an example of text."
+   }
+  ],
+  "reference": "This is an ***** of *****.",
+  "source_index": 1086,
+  "source_split": "test",
+  "prompt_sha256": "1690b7114233cc9c92af8819f80cda63ed390aedd3da2bb0c9eb05618e30d8e5",
+  "prompt_tokens": 58
+ },
+ {
+  "group_id": "nanocoder/test/210",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a method in Python to round a number to 4 decimal points.\n"
+   }
+  ],
+  "reference": "def round_to_4_dp(num):\n    return round(num, 4)",
+  "source_index": 210,
+  "source_split": "test",
+  "prompt_sha256": "3a212a090adc18ecca5ca8eb92b0ca3638c5d0d9659ecce541dc6619062088fa",
+  "prompt_tokens": 48
+ },
+ {
+  "group_id": "nanocoder/test/1575",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a CSS style to underline a given element.\n"
+   }
+  ],
+  "reference": "element {\n  text-decoration: underline;\n}",
+  "source_index": 1575,
+  "source_split": "test",
+  "prompt_sha256": "3f4eb1e27c6154edea67ef89d19f56aff2439552a1d6e3376c714331fa0f4ab0",
+  "prompt_tokens": 43
+ },
+ {
+  "group_id": "nanocoder/test/809",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Name four different types of sorting algorithms.\n"
+   }
+  ],
+  "reference": "The four different types of sorting algorithms are Selection sort, Bubble sort, Insertion sort and Merge sort.",
+  "source_index": 809,
+  "source_split": "test",
+  "prompt_sha256": "f5c54821355c5bd04c8f7ac43ba175f7e63dad19f5e04357f5730e76f93035e8",
+  "prompt_tokens": 41
+ },
+ {
+  "group_id": "nanocoder/test/1327",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a component in React for display a header with two buttons.\n"
+   }
+  ],
+  "reference": "import React from 'react';\n\nconst Header = () => {\n  return (\n    <div>\n      <h1>Header</h1>\n      <button>Button 1</button>\n      <button>Button 2</button>\n    </div>\n  )\n}\n\nexport default Header;",
+  "source_index": 1327,
+  "source_split": "test",
+  "prompt_sha256": "d106c3a13e1cd537ab5eeddbd856e45225d15f1405901e023fd06859bf8b8cd4",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1052",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a variable in Java for storing a user's first name.\n"
+   }
+  ],
+  "reference": "String firstName;",
+  "source_index": 1052,
+  "source_split": "test",
+  "prompt_sha256": "1e930eb5be359d757dd6a48ddfbe7a939e7cc4c95bf300867cf678f7f62b26e1",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1249",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Edit the given JavaScript code to alert a success message?\nconsole.log(\"Process started\");"
+   }
+  ],
+  "reference": "console.log(\"Process started\");\nalert(\"Process Completed Successfully\");",
+  "source_index": 1249,
+  "source_split": "test",
+  "prompt_sha256": "2f0c75561f7dec0e4c2181be2df92d2ee17ae4d109faf3888649cb2404d57d97",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/1055",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a Java class to find all substrings of a given string.\nString str = \"Hello World\""
+   }
+  ],
+  "reference": "public class SubstringFinder {\n\n    public static List<String> findSubstrings(String str) {\n        List<String> substrings = new ArrayList<>();\n\n        for (int i = 0; i < str.length(); i++) {\n            for (int j = i + 1; j <= str.length(); j++) {\n                String substr = str.substring(i, j);\n                substrings.add(substr);\n            }\n        }\n        return substrings;\n    }\n}\n\nString str = \"Hello World\";\nSubstringFinder.findSubstrings(str);",
+  "source_index": 1055,
+  "source_split": "test",
+  "prompt_sha256": "e74903204634131c7592d5a7aa6877e2be46613bd2fb417e24386dd621a5f1f1",
+  "prompt_tokens": 54
+ },
+ {
+  "group_id": "nanocoder/test/1628",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a C# class named \"Car\" that models a car.\n"
+   }
+  ],
+  "reference": "class Car {\n    private string make;\n    private string model;\n    private int year;\n\n    public Car(string make, string model, int year) {\n        this.make = make;\n        this.model = model;\n        this.year = year;\n    }\n\n    public string getMake() {\n        return this.make;\n    }\n\n    public string getModel() {\n        return this.model;\n    }\n\n    public int getYear() {\n        return this.year;\n    }\n\n    public void setMake(string make) {\n        this.make = make;\n    }\n\n    public void setModel(string model) {\n        this.model = model;\n    }\n\n    public void setYear(int year) {\n        this.year = year;\n    }\n\n}",
+  "source_index": 1628,
+  "source_split": "test",
+  "prompt_sha256": "b01d828ac812b40b5730eb43a2aefe7ed6755829fed74e9e69c95cde5e5b396e",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1616",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Using an object-oriented programming language, create a class that has two methods - one to calculate the area of a circle and another to calculate the circumference.\n"
+   }
+  ],
+  "reference": "class Circle():\n    def __init__(self, radius):\n        self.radius = radius\n    def area(self): \n        return self.radius ** 2 * 3.14 \n    def circumference(self): \n        return 2 * self.radius * 3.14",
+  "source_index": 1616,
+  "source_split": "test",
+  "prompt_sha256": "3309c3db144741c4d972ab8d61045d01ece8c016e43fd911d0a7249b9e91a536",
+  "prompt_tokens": 63
+ },
+ {
+  "group_id": "nanocoder/test/299",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a Java function to find out if a string contains any vowels.\n"
+   }
+  ],
+  "reference": "public static boolean containsVowels(String input) {\n        for (int i = 0; i < input.length(); i++) {\n            char ch = input.charAt(i);\n            if (ch == 'a' || ch == 'e' || ch == 'i'\n                    || ch == 'o' || ch == 'u') {\n                return true;\n            }\n        }\n        return false;\n    }",
+  "source_index": 299,
+  "source_split": "test",
+  "prompt_sha256": "4b06220e79a577f1335ef25d8b02ee6fcd404935da712ebacc6e2458558482e2",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1966",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct a for-loop in C# to convert a string to lower cas\n"
+   }
+  ],
+  "reference": "for (int i = 0; i < str.Length; i++)\n{\n     str[i] = char.ToLower(str[i]);\n}",
+  "source_index": 1966,
+  "source_split": "test",
+  "prompt_sha256": "66b96bb27dd251af20dfc6bad5c7ec0622e9b49fbab16eddf4e4875c4db4b082",
+  "prompt_tokens": 48
+ },
+ {
+  "group_id": "nanocoder/test/2000",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Code a Java program to find the area of an equilateral triangle.\n"
+   }
+  ],
+  "reference": "import java.util.Scanner;\n\npublic class AreaOfTriangle {\n    public static void main(String[] args) {\n        double s;\n        double area;\n        Scanner sc = new Scanner(System.in);\n        System.out.println(\"Enter the side of the equilateral triangle:\");\n        s = sc.nextDouble();\n        area = (Math.sqrt(3) / 4) * (s * s);\n        System.out.println(\"Area of equilateral triangle is \" + area);\n    }\n}",
+  "source_index": 2000,
+  "source_split": "test",
+  "prompt_sha256": "8625d23667eacf08423e80b8d6dc4a8fdf2e05a0d4c9e5db3567c7a32576beb8",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1104",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Modify the following Python code to print the program output unique and ordered.\nx = [1, 2, 3, 4, 4, 3, 1]\nprint(x)"
+   }
+  ],
+  "reference": "x = [1, 2, 3, 4]\ny = list(set(x))\ny.sort()\nprint(y)",
+  "source_index": 1104,
+  "source_split": "test",
+  "prompt_sha256": "63bbb94d9b881fd875dad765840dfd293b4c58609ca4dd818478a9449a674279",
+  "prompt_tokens": 73
+ },
+ {
+  "group_id": "nanocoder/test/44",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Develop a PHP script that creates and populates a database table called \u201ccustomers\u201d.\n"
+   }
+  ],
+  "reference": "<?php\n$host = \"localhost\";\n$username = \"root\";\n$password = \"\";\n$database = \"mydb\";\n\n$connection = new mysqli($host, $username, $password, $database);\n\nif ($connection->connect_error) {\n    die(\"Connection failed: \" . $connection->connect_error);\n}\n\n$query = \"CREATE TABLE customers ( \n  id INT(6) UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n  firstname VARCHAR(30) NOT NULL,\n  lastname VARCHAR(30) NOT NULL,\n  address VARCHAR(100),\n  city VARCHAR(50),\n  postalcode VARCHAR(10)\n)\";\n\nif ($connection->query($query) === TRUE) {\n    echo \"Table customers created successfully\";\n} else {\n    echo \"Error creating table: \" . $connection->error;\n}\n\n$connection->close();\n?>",
+  "source_index": 44,
+  "source_split": "test",
+  "prompt_sha256": "6850c32d2390cfae727b9bffe322791fe6444e5c2167e63c87ca744dac4e871f",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/1421",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a program that reads 6 numbers from the user and outputs whether they form an increasing subsequence of length 3 or not.\n"
+   }
+  ],
+  "reference": "def increasing_subsequence(arr):\n  for i in range(len(arr)-2):\n    if (arr[i] < arr[i+1]) and (arr[i+1] < arr[i+2]):\n      return 'True'\n  return 'False'",
+  "source_index": 1421,
+  "source_split": "test",
+  "prompt_sha256": "fd1a8273f8c41aaf95fac1a1e95145b7cb5057c8cc6fc0643a9e2ebf9eed1ca2",
+  "prompt_tokens": 60
+ },
+ {
+  "group_id": "nanocoder/test/1672",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a program in JavaScript that will take a list of numbers and return the first index of the highest value.\nlist = [1, 2, 5, 4, 4]"
+   }
+  ],
+  "reference": "function findIndexOfHighestValue(list){\n\tlet highest = list[0];\n\tlet highestIndex = 0;\n    for (let i=0; i<list.length; i++){\n        if (list[i] > highest){\n            highest = list[i];\n            highestIndex = i;\n        }\n    }\n    return highestIndex;\n}",
+  "source_index": 1672,
+  "source_split": "test",
+  "prompt_sha256": "f0284969988ba750e3ad0b5f7d91c766c072d870037d24c5540ea0187e175bd4",
+  "prompt_tokens": 72
+ },
+ {
+  "group_id": "nanocoder/test/872",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Rewrite the following code snippet to improve readability.\ndef f(x):\n  return [x * i for i in range(1, x + 1)]"
+   }
+  ],
+  "reference": "def f(x):\n  numbers = []\n  for i in range(1, x + 1):\n    numbers.append(x * i)\n  return numbers",
+  "source_index": 872,
+  "source_split": "test",
+  "prompt_sha256": "14ce0a1b9c7a7f4879aa647e8c8a4d1b146e6f7d914095e5a315d729de3c31f7",
+  "prompt_tokens": 65
+ },
+ {
+  "group_id": "nanocoder/test/1016",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Filter out the integers from the list that are divisible by 6.\nnums = [1, 2, 4, 6, 7, 8, 10, 12, 14, 18]"
+   }
+  ],
+  "reference": "nums = [1, 2, 4, 6, 7, 8, 10, 12, 14, 18]\n\ndef filter_divisible_by_6(nums):\n    return [num for num in nums if num % 6 == 0]\n\nprint(filter_divisible_by_6(nums))",
+  "source_index": 1016,
+  "source_split": "test",
+  "prompt_sha256": "de205162311e9eed8bc85e7057b0cecb62a1b0243667cf9c1e63822a4807907a",
+  "prompt_tokens": 83
+ },
+ {
+  "group_id": "nanocoder/test/153",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a JS object property with a string value.\n"
+   }
+  ],
+  "reference": "let obj = {\n  name:\"John Smith\"\n};",
+  "source_index": 153,
+  "source_split": "test",
+  "prompt_sha256": "548bab29e03a937a2bae03b94632f9ec573389a4b00d8ee4c732d630349f604d",
+  "prompt_tokens": 43
+ },
+ {
+  "group_id": "nanocoder/test/1251",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "How does dynamic programming work?\n"
+   }
+  ],
+  "reference": "Dynamic programming is a way of solving problems by breaking them down into a collection of smaller subproblems. It works by storing solutions to subproblems so that each subproblem is only solved once. This allows for faster computation and efficient memory usage, as solutions are stored and reused instead of having to be recalculated every time they are needed. This approach is useful in situations where a given problem can be divided into multiple, overlapping subproblems, such as in optimization problems.",
+  "source_index": 1251,
+  "source_split": "test",
+  "prompt_sha256": "7a3adf11634ce187bb5ea7336e28d7b52befe778a719741309e64462f92b495f",
+  "prompt_tokens": 39
+ },
+ {
+  "group_id": "nanocoder/test/310",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What is polymorphism and how it is used in object-oriented programming?\n"
+   }
+  ],
+  "reference": "Polymorphism is the ability of an object to be interpreted and used differently in different contexts. In object-oriented programming, it allows operations to be performed on objects despite different underlying data types. For example, it allows functions to take multiple types of arguments and still be able to process them, without requiring different lines of code for each data type. Polymorphism also allows for code reuse through the concept of inheritance, where subclasses can inherit all the methods and properties of their parent class. As a result, objects can be written more efficiently and with less repetition.",
+  "source_index": 310,
+  "source_split": "test",
+  "prompt_sha256": "fc1295d905f42d7e180d2545d61ed2980d1e08a22f72ed475a0c596587a0aa33",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1723",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Assign 1 to all the elements of a 2D array that are divisible by 3.\narr = [[1,2,3],\n       [10,15,20],\n       [3, 8, 6]]"
+   }
+  ],
+  "reference": "for row in range(len(arr)): \n    for col in range(len(arr[row])): \n        if arr[row][col] % 3 == 0: \n            arr[row][col] = 1\nprint(arr)",
+  "source_index": 1723,
+  "source_split": "test",
+  "prompt_sha256": "dd80cee24653c976b155b10f8f0f1c6ae7a50d47b0761340a25c12132a984a30",
+  "prompt_tokens": 83
+ },
+ {
+  "group_id": "nanocoder/test/253",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a method to reverse a linked list.\n"
+   }
+  ],
+  "reference": "def reverse_list(head): \n  \n    prev = None\n    current = head \n    while(current is not None): \n        next = current.next\n        current.next = prev \n        prev = current \n        current = next\n    head = prev \n    return head",
+  "source_index": 253,
+  "source_split": "test",
+  "prompt_sha256": "7d8ce07db177f00d1903dc4f0ef021475744ad7c84d6c86c80ceb0b538e33fe5",
+  "prompt_tokens": 42
+ },
+ {
+  "group_id": "nanocoder/test/1814",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What are the main components of an object oriented programming language?\n"
+   }
+  ],
+  "reference": "The main components of an object oriented programming language are classes, objects, methods, and inheritance. Classes are the blueprint used to create objects, methods are the functions which act on objects, and inheritance is the ability for classes to define a common set of characteristics.",
+  "source_index": 1814,
+  "source_split": "test",
+  "prompt_sha256": "d532de235c6b33a379eacc731164b9335240469096b29571706fec47648e03ec",
+  "prompt_tokens": 45
+ },
+ {
+  "group_id": "nanocoder/test/1452",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a HTML form with three text fields (First Name, Last Name and Email).\n"
+   }
+  ],
+  "reference": "<form>\n    <label for=\"first-name\">First Name:</label>\n    <input type=\"text\" id=\"first-name\" name=\"first-name\">\n    <br>\n    <label for=\"last-name\">Last Name:</label>\n    <input type=\"text\" id=\"last-name\" name=\"last-name\">\n    <br>\n    <label for=\"email\">Email:</label>\n    <input type=\"email\" id=\"email\" name=\"email\">\n</form>",
+  "source_index": 1452,
+  "source_split": "test",
+  "prompt_sha256": "b0d8d25fff3a0cff6dc47a7220e98277a4b594fce2559a086eb74c40dd2aaa92",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/448",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Initialize a new array to 0 of size 10.\n"
+   }
+  ],
+  "reference": "arr = [0] * 10",
+  "source_index": 448,
+  "source_split": "test",
+  "prompt_sha256": "cab3f3b855db1cf0f62ac32e1146fb0605e36aa220d0a4a4c67011f6c8aba1e9",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1210",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Which of the following statements is/are valid in Javascript?\nlet x = \"Hello World!\";\nlet y = 'Hello World!'"
+   }
+  ],
+  "reference": "Both statements are valid in Javascript. The first statement uses double quotes, while the second statement uses single quotes.",
+  "source_index": 1210,
+  "source_split": "test",
+  "prompt_sha256": "8eff6de857e8913090bd3e815e97be2562438b15358488b897d42aa528039f33",
+  "prompt_tokens": 59
+ },
+ {
+  "group_id": "nanocoder/test/1222",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Reverse the words of the sentence \"The quick brown fox jumps over the lazy dog\".\n"
+   }
+  ],
+  "reference": "dog lazy the over jumps fox brown quick The",
+  "source_index": 1222,
+  "source_split": "test",
+  "prompt_sha256": "d211d7a7010af0e8420339c23d68b9c0ab6254fe184c23971e365ec5b4bf35b8",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/698",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Transform the following array into a string of comma-separated values in Python.\n[1, 2, 3, 4]"
+   }
+  ],
+  "reference": "','.join([str(i) for i in [1, 2, 3, 4]]) # returns \"1,2,3,4\"",
+  "source_index": 698,
+  "source_split": "test",
+  "prompt_sha256": "70a3be10e4e3679f638261a874d95f6da22f6c240ed998487f5b0e04ad25ce45",
+  "prompt_tokens": 59
+ },
+ {
+  "group_id": "nanocoder/test/575",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a wrapper class for a given API that takes string input and returns JSON output.\nurl = \"http://example.com/api\""
+   }
+  ],
+  "reference": "class APIWrapper:\n    '''This class wraps a given API and provides a convenient way to use it'''\n    def __init__(self,url):\n        self.url = url\n\n    def call_api(self, input):\n        params = {\"input\": input}\n        response = requests.get(self.url, params=params).json()\n        return response",
+  "source_index": 575,
+  "source_split": "test",
+  "prompt_sha256": "677004286fc0f790bc657290d81d39f4234144b3601d944c6889b5f565b71a6f",
+  "prompt_tokens": 59
+ },
+ {
+  "group_id": "nanocoder/test/1124",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Solve the following equation for x.\n3x + 4 = 10"
+   }
+  ],
+  "reference": "x = (10 - 4) / 3 \n\nx = 2",
+  "source_index": 1124,
+  "source_split": "test",
+  "prompt_sha256": "93b281cb4b05f43d8731dd5b2e4f667100dcddab73eaa142c8e4480c624cbd76",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/745",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a two-dimensional array in Java with values corresponding to the given output.\nOutput: [4, 6, 10]"
+   }
+  ],
+  "reference": "int[][] arr = {{4, 6, 10}};",
+  "source_index": 745,
+  "source_split": "test",
+  "prompt_sha256": "6b1b8c49bb3efc8bb52a59d7cf48bbee5b6beda534cccb8d4a986a8dbe4d2769",
+  "prompt_tokens": 60
+ },
+ {
+  "group_id": "nanocoder/test/437",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Form a regex expression which determines if a binary number is valid.\n"
+   }
+  ],
+  "reference": "import re\n\nbinary_regex = r'^[01]+$'",
+  "source_index": 437,
+  "source_split": "test",
+  "prompt_sha256": "2b2b20e96043485fb40d1e63a5f7c4227957b7d7a8d8cd206993a3461d3afe5c",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1735",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write an SQL query to retrieve names and email addresses from a table called \"user_info\".\n"
+   }
+  ],
+  "reference": "SELECT name, email FROM user_info;",
+  "source_index": 1735,
+  "source_split": "test",
+  "prompt_sha256": "19228ed43f194e7dd87ec519d16019b6a9759f9016f427e014cf6cb9765b5852",
+  "prompt_tokens": 51
+ },
+ {
+  "group_id": "nanocoder/test/234",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Design a function that provides the square root of a number x.\n"
+   }
+  ],
+  "reference": "def square_root(x):\n    return x ** 0.5",
+  "source_index": 234,
+  "source_split": "test",
+  "prompt_sha256": "8d078622fb23f2f9684cd9002ff6442ed380b0e9a203943ac6175d8d69c752c7",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1065",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct a function in Java to validate whether an input integer is a prime number.\nint n = 7"
+   }
+  ],
+  "reference": "public static boolean isPrime(int n) \n{ \n    // Corner case \n    if (n <= 1) \n        return false; \n  \n    // Check from 2 to n-1 \n    for (int i = 2; i < n; i++) \n        if (n % i == 0) \n            return false; \n  \n    return true; \n}",
+  "source_index": 1065,
+  "source_split": "test",
+  "prompt_sha256": "e6a549ad72a21815c427ad50b962e3f5d35fd043b3f2fafad5cf07dafb0be581",
+  "prompt_tokens": 54
+ },
+ {
+  "group_id": "nanocoder/test/899",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Find the string between two substrings.\nString: This is a string\nStart substring: is \nEnd substring: a"
+   }
+  ],
+  "reference": "\" is \"",
+  "source_index": 899,
+  "source_split": "test",
+  "prompt_sha256": "d65225a5d1baad2d838c22017759838b5f60341c1fad1a010b598b3baf93ef43",
+  "prompt_tokens": 57
+ },
+ {
+  "group_id": "nanocoder/test/1578",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What is the Big O notation for the following algorithm?\nfunction add(x, y):\n  result = x + y\n  return result"
+   }
+  ],
+  "reference": "O(1)",
+  "source_index": 1578,
+  "source_split": "test",
+  "prompt_sha256": "2d32364792b8fd1bf8eef331a177baaa60ffb775e8ea4de6ce145b4cccc60a57",
+  "prompt_tokens": 60
+ },
+ {
+  "group_id": "nanocoder/test/485",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a switch statement that evaluates an integer from 0 to 5 and outputs a description of the number.\nnum = 4"
+   }
+  ],
+  "reference": "// program to create a switch statement that evaluates an integer\nswitch(num) {\n    case 0: \n        console.log(\"num is 0\")\n        break;\n    case 1: \n        console.log(\"num is 1\")\n        break;\n    case 2: \n        console.log(\"num is 2\")\n        break;\n    case 3: \n        console.log(\"num is 3\")\n        break;\n    case 4: \n        console.log(\"num is 4\")\n        break;\n    case 5: \n        console.log(\"num is 5\")\n        break;\n    default:\n        console.log(\"num is not between 0 and 5\")\n        break;\n}",
+  "source_index": 485,
+  "source_split": "test",
+  "prompt_sha256": "66572dfaa02ed08a5b51b045fa280ebc37a89355531d1da0e56fd774a7c8bd02",
+  "prompt_tokens": 59
+ },
+ {
+  "group_id": "nanocoder/test/1060",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Output the top 5 most common strings in a given list of strings.\n[\"apple\", \"orange\", \"apple\", \"banana\", \"apple\", \"cherry\", \"banana\"]"
+   }
+  ],
+  "reference": "from collections import Counter\nword_freq = Counter([\"apple\", \"orange\", \"apple\", \"banana\", \"apple\", \"cherry\", \"banana\"])\nwords = word_freq.most_common(5)\nfor word, freq in words:\n    print(word, freq)\n\nOutput:\napple 3\nbanana 2\norange 1\ncherry 1",
+  "source_index": 1060,
+  "source_split": "test",
+  "prompt_sha256": "2089a80d0dbc72f97942e1c272f8b8ed84718c34368e1a93d2da67267935a671",
+  "prompt_tokens": 70
+ },
+ {
+  "group_id": "nanocoder/test/250",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Deploy a basic HTML page to a server.\n"
+   }
+  ],
+  "reference": "Clone the repository containing the HTML page to the server.\nConfigure the web server so that it will serve the HTML page when requested.",
+  "source_index": 250,
+  "source_split": "test",
+  "prompt_sha256": "b231dd9065c3c3917d1f64f56d3ad4c36b79ec17f91c5b4096d890983b672d93",
+  "prompt_tokens": 42
+ },
+ {
+  "group_id": "nanocoder/test/612",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct a sorting algorithm to sort an array in increasing order.\narray = [4,7,1,3,9]"
+   }
+  ],
+  "reference": "def bubble_sort(arr): \n    arr_length = len(arr)\n    # Iterate through entire array \n    for i in range(arr_length): \n        # Iterate through unsorted subarray \n        for j in range(0, arr_length-i-1): \n            # Swap items if needed\n            if arr[j] > arr[j+1] : \n                arr[j], arr[j+1] = arr[j+1], arr[j] \n  \n# Test our Bubble sort implementation\narr = [4,7,1,3,9] \nbubble_sort(arr) \n  \nprint (\"Sorted array is:\") \nfor i in range(len(arr)): \n    print (\"%d\" %arr[i])",
+  "source_index": 612,
+  "source_split": "test",
+  "prompt_sha256": "5f8394dcc990f489582d0035ccbc786c3569f7ff1b2a8155c3ce25ec5c0992f1",
+  "prompt_tokens": 58
+ },
+ {
+  "group_id": "nanocoder/test/937",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a JavaScript code that checks if an array contains a given element.\nArray: [2, 5, 9]\nElement: 5"
+   }
+  ],
+  "reference": "function contains(arr, ele) {\n  for (let i = 0; i < arr.length; i++) {\n    if(arr[i] === ele) {\n      return true;\n    }\n  }\nreturn false;\n}",
+  "source_index": 937,
+  "source_split": "test",
+  "prompt_sha256": "6688f4f827929395179e4eb43b0ef7077dd3a29e7eb639cdd3602c7c65c46cda",
+  "prompt_tokens": 62
+ },
+ {
+  "group_id": "nanocoder/test/162",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Count the number of vowels present in the input text.\nGood morning!"
+   }
+  ],
+  "reference": "def vowel_count(text):\n    vowels = ['a', 'e', 'i', 'o', 'u']\n    count = 0\n    for c in text:\n        if c.lower() in vowels:\n            count += 1\n    return count",
+  "source_index": 162,
+  "source_split": "test",
+  "prompt_sha256": "3c3a101173fb3a861729b39f7eb23e7e8b332598280f561deee93563a76dd7f4",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/907",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Select a random element from a given list.\nlist = [1, 5, 8, 10]"
+   }
+  ],
+  "reference": "import random\n\ndef select_random_element(list):\n    index = random.randint(0, len(list)-1)\n    return list[index]\n\nif __name__ == \"__main__\":\n    list = [1, 5, 8, 10]\n    print(select_random_element(list))",
+  "source_index": 907,
+  "source_split": "test",
+  "prompt_sha256": "9d865db59620a696d4ecdc14087a9a875d21ad27c579925e929d20f48221bf07",
+  "prompt_tokens": 57
+ },
+ {
+  "group_id": "nanocoder/test/1115",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a Swift program to display the letters of the English alphabet in ascending order.\n"
+   }
+  ],
+  "reference": "let letters = \"ABCDEFGHIJKLMNOPQRSTUVWXYZ\"\nfor letter in letters {\n    print(letter)\n}",
+  "source_index": 1115,
+  "source_split": "test",
+  "prompt_sha256": "ed3e1d0a8c9c33b82019e8601b8a662e96e6fac6a35e2bca1fb755ae04ed11bf",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/1215",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a function in PHP that takes one parameter and checks if it is a valid email address.\nemail_address = \"hello@example.com\""
+   }
+  ],
+  "reference": "function validateEmail($email_address) {\n  if (filter_var($email_address, FILTER_VALIDATE_EMAIL)) {\n    return true;\n  } else {\n    return false;\n  }\n}\n\nvalidateEmail(email_address) // returns true",
+  "source_index": 1215,
+  "source_split": "test",
+  "prompt_sha256": "3ee50fa1a539a1335523e5c77f4e3dad27bd6d953430d59eac6e8cd2bc310663",
+  "prompt_tokens": 60
+ },
+ {
+  "group_id": "nanocoder/test/361",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a for loop for iterating over list y and adding its elements to a new list\ny = [1,2,3,4,5]"
+   }
+  ],
+  "reference": "new_list = []\nfor el in y:\n    new_list.append(el)",
+  "source_index": 361,
+  "source_split": "test",
+  "prompt_sha256": "b66129c3697aa2711a744fdcfeedd4284e868077bd0ec4a95f1b8fc2f8c3854b",
+  "prompt_tokens": 64
+ },
+ {
+  "group_id": "nanocoder/test/1427",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Build a Keras model to predict whether a patient has cancer.\n"
+   }
+  ],
+  "reference": "model = keras.Sequential([\n     keras.layers.Dense(64, activation='relu', input_shape=(len(features.keys()),)),\n     keras.layers.Dense(32, activation='relu'),\n     keras.layers.Dense(1, activation='sigmoid')\n ])\n\nmodel.compile(optimizer='adam',\n              loss='binary_crossentropy',\n              metrics=['accuracy'])",
+  "source_index": 1427,
+  "source_split": "test",
+  "prompt_sha256": "1f0b8224060cec10acd29af7da9bb8ca7aa14510bb3bcf8a690db5aee39d6c39",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1536",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a class in Python with the attributes name and age.\n"
+   }
+  ],
+  "reference": "class Person:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age",
+  "source_index": 1536,
+  "source_split": "test",
+  "prompt_sha256": "9774417fdf2b3311b008e17c9d06e391248ff278151c49df948a5ae9cb9e8f30",
+  "prompt_tokens": 45
+ },
+ {
+  "group_id": "nanocoder/test/1483",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct a function to convert currency amount from USD to INR.\nCurrent USD to INR ratio: 1 USD = 73.20 INR"
+   }
+  ],
+  "reference": "def currency_convert(amount):\n   \n    #Convert amount from USD to INR\n    inr = amount * 73.20 \n    \n    #return the converted currency\n    return inr\n  \n#Test\namount = int(input(\"Enter amount of currency in USD:\")) \n  \nprint(\"The amount in INR:\",currency_convert(amount))",
+  "source_index": 1483,
+  "source_split": "test",
+  "prompt_sha256": "03b30b7d33d121d86cb5b3fc32081e3928e7cbead5833e93280efd8d582c3903",
+  "prompt_tokens": 65
+ },
+ {
+  "group_id": "nanocoder/test/725",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Explain what the following line of code does.\na %= b"
+   }
+  ],
+  "reference": "This line of code assigns the remainder of a divided by b to a, so that the resulting value of a is the remainder of a divided by b. For example, if a is 10 and b is 3, the value of a after executing this line of code would be 1 (the remainder of 10 divided by 3).",
+  "source_index": 725,
+  "source_split": "test",
+  "prompt_sha256": "6d710f67cfbcca5d7111bdee015ab8b8c122a9a578001af4c9c58235f58862f8",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1857",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create an HTML form with a text field for user to enter an email address and a submit button.\n"
+   }
+  ],
+  "reference": "<form action=\"\" method=\"post\">\n  <input type=\"text\" name=\"email\" placeholder=\"Enter your email address\">\n  <input type=\"submit\" value=\"Submit\">\n</form>",
+  "source_index": 1857,
+  "source_split": "test",
+  "prompt_sha256": "e150878d71010b3d21a64f77b9387073c7781ea28650b885951fab849c1000ea",
+  "prompt_tokens": 53
+ },
+ {
+  "group_id": "nanocoder/test/132",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct a classifier to identify which programming language a given code snippet belongs to.\ndef foo(x, y):\n return x + y"
+   }
+  ],
+  "reference": "from sklearn.feature_extraction.text import CountVectorizer \nfrom sklearn.naive_bayes import MultinomialNB\n\ndef get_features(code):\n # Count the words in the code\n vectorizer = CountVectorizer(token_pattern=r\"(?u)\\b\\w+\\b\")\n count_vectors = vectorizer.fit_transform([code])\n return count_vectors.toarray()\n\ndef classify_language(code):\n # Training data\n data = [(\"Python\", \"def foo(x, y):\\n return x + y\"),\n (\"Java\", \"public int foo(int x, int y) {\\n return x + y;\\n }\"),\n (\"C++\", \"int foo(int x, int y) {\\n return x + y;\\n }\"),\n (\"JavaScript\", \"function foo(x, y) {\\n return x + y;\\n }\")]\n languages, codes = zip(*data)\n \n # Extract features from the code\n X_train = [get_features(c) for c in codes]\n # Train a classifier\n clf = MultinomialNB().fit(X_train, languages)\n # Extract features from the given code\n X_input = get_features(code)\n # Predict the language\n return clf.predict([X_input])[0]",
+  "source_index": 132,
+  "source_split": "test",
+  "prompt_sha256": "ca858222965959423b678e1d13b4c83269bb5e86787b4f92e431b160409d50a4",
+  "prompt_tokens": 58
+ },
+ {
+  "group_id": "nanocoder/test/1488",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Design an algorithm to sort an array using Quick Sort.\nArray: [5, 3, 6, 2, 1, 4]"
+   }
+  ],
+  "reference": "def quickSort(arr, low, high):\n    # Base case\n    if low >= high:\n        return\n\n    # Pivot is the middle element\n    pivot = arr[(low + high) // 2]\n    i = low # Left pointer\n    j = high # Right pointer\n\n    while i <= j:\n        # If the current value is smaller or equal than the pivot\n        while arr[i] < pivot:\n            i += 1\n        # If the current value is larger than the pivot\n        while arr[j] > pivot:\n            j -= 1\n\n        # If values are not in the correct order\n        if i <= j:\n            arr[i], arr[j] = arr[j], arr[i]\n            i += 1\n            j -= 1\n\n    # Recursively sort the left and right halves\n    quickSort(arr, low, j)\n    quickSort(arr, i, high)\n\narr = [5, 3, 6, 2, 1, 4]\nquickSort(arr, 0, len(arr)-1)\nprint(arr)\n\nOutput: [1, 2, 3, 4, 5, 6]",
+  "source_index": 1488,
+  "source_split": "test",
+  "prompt_sha256": "c31ec0a65bf58e4f9724ab0a519846d2e02ae4d41c2cd65e28a2bd18227b3ba0",
+  "prompt_tokens": 64
+ },
+ {
+  "group_id": "nanocoder/test/1495",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Develop a function which returns the position of a given element in a list.\nmy_list = [1, 2, 3, 4]\nelement = 3"
+   }
+  ],
+  "reference": "def find_index(my_list, element):\n    for i in range(len(my_list)):\n        if my_list[i] == element:\n            return i",
+  "source_index": 1495,
+  "source_split": "test",
+  "prompt_sha256": "bdfe46e640ad8a603a704289794b3a592e14ae42f66c28371bede96b8f3f1e20",
+  "prompt_tokens": 67
+ },
+ {
+  "group_id": "nanocoder/test/1156",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Design a JavaScript function that checks if a number is between 0 and 100.\n"
+   }
+  ],
+  "reference": "function isInRange(num) {\n    return num >= 0 && num <= 100;\n}",
+  "source_index": 1156,
+  "source_split": "test",
+  "prompt_sha256": "4572cb8de60bd5cc42cd7f8866ca79f3a1c697d6583f12fff23e81df3028a596",
+  "prompt_tokens": 52
+ },
+ {
+  "group_id": "nanocoder/test/1063",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a Python script to check if two string variables are anagrams or not.\n"
+   }
+  ],
+  "reference": "def is_anagram(str1, str2):\n    # removing all whitespace from strings \n    str1 = ''.join(str1.split())\n    str2 = ''.join(str2.split()) \n\n    # create list for each string \n    list_str1 = list(str1.upper()) \n    list_str2 = list(str2.upper()) \n\n    # sort the list \n    list_str1.sort() \n    list_str2.sort() \n\n    # checking if both lists are identical or not \n    if (list_str1 == list_str2): \n        return True\n    else: \n        return False",
+  "source_index": 1063,
+  "source_split": "test",
+  "prompt_sha256": "5bc2b037b3a544a6bcb61562abf8c70a0d529c9bbb5c4701d6b9d16cde8030fb",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/784",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a program in python to find the longest common contiguous subarray between two integers.\nint arr1[7] = {1,2,4,4,4,4,7}\nint arr2[5] = {1,4,4,5,5}"
+   }
+  ],
+  "reference": "def long_com_subarr(arr1, arr2):\n    len1 = len(arr1)\n    len2 = len(arr2)\n    res = 0\n    count = 0 \n    \n    for i in range(len1):\n        for j in range(len2):\n            if arr1[i] == arr2[j]:\n                count += 1\n            else: \n                if result < count:\n                    res = count\n                count = 0\n    \n    return res",
+  "source_index": 784,
+  "source_split": "test",
+  "prompt_sha256": "6d261ebfb67770859ad6fc9b001e5bda301fefbe85ddb5e389c891effc84b5d9",
+  "prompt_tokens": 90
+ },
+ {
+  "group_id": "nanocoder/test/819",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Output the numbers which are divisible by both 10 and 15 from a list of numbers.\nnumber_list = [10, 15, 20, 25, 30, 35, 40]"
+   }
+  ],
+  "reference": "def divisible_by_10_15(number_list):\n    divisible_numbers = []\n    for num in number_list:\n        if num % 10 == 0 and num % 15 == 0:\n            divisible_numbers.append(num)\n    return divisible_numbers\n    \nif __name__ == '__main__':\n    number_list = [10, 15, 20, 25, 30, 35, 40]\n    print(divisible_by_10_15(number_list))",
+  "source_index": 819,
+  "source_split": "test",
+  "prompt_sha256": "39c6ecb6214444203e7e60cd0aa24b9eb1e42da24819b1fb6f80f8dc0c97dc6c",
+  "prompt_tokens": 85
+ },
+ {
+  "group_id": "nanocoder/test/1565",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Generate some HTML code to create a table with 3 columns.\n"
+   }
+  ],
+  "reference": "<table>\n  <tr>\n    <th>Column1</th>\n    <th>Column2</th>\n    <th>Column3</th>\n  </tr>\n</table>",
+  "source_index": 1565,
+  "source_split": "test",
+  "prompt_sha256": "ac4a92e942624ed093cf36d520bd679b2254a3e19bf0f4c4bab189beaafdf7e2",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1058",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a function that takes a string, a key and a value as parameters and replaces all occurrences of the key with the value in the string.\ns = \"This is a sample sentence with some keys to replace.\"\nkey = \"keys\"\nvalue = \"words\""
+   }
+  ],
+  "reference": "def replace_key_value(s, key, value):\n  replacedStr = s.replace(key, value) \n  return replacedStr",
+  "source_index": 1058,
+  "source_split": "test",
+  "prompt_sha256": "c49b308c54f23c99f5efd2ba161425d5c029eb6a01dd1a9889c7ffa912b5341e",
+  "prompt_tokens": 86
+ },
+ {
+  "group_id": "nanocoder/test/643",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Train a recursive neural network to classify whether a sentence is positive or negative.\n"
+   }
+  ],
+  "reference": "import tensorflow as tf\n\n# Setup the RNN\nmodel = tf.keras.Sequential([\n    tf.keras.layers.Embedding(input_dim=vocab_size, output_dim=embedding_dim),\n    tf.keras.layers.GRU(32, return_sequences=True),\n    tf.keras.layers.Dense(2, activation='softmax')\n])\n\n# Compile and fit\nmodel.compile(optimizer='adam',\n              loss='sparse_categorical_crossentropy',\n              metrics=['accuracy'])\n              \nmodel.fit(x_train, y_train, epochs=5)",
+  "source_index": 643,
+  "source_split": "test",
+  "prompt_sha256": "0d3f88ce2acfe70fb7376b66d10a2da72d2994b3a74d38fcc9e0d10a3ee4b786",
+  "prompt_tokens": 48
+ },
+ {
+  "group_id": "nanocoder/test/1671",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a query to find the number of students enrolled in each class each semester.\nTable Name: enroll\nFields: enroll_id, student_id, class_id, semester"
+   }
+  ],
+  "reference": "SELECT class_id, semester, COUNT(student_id)\nFROM enroll\nGROUP BY class_id, semester;",
+  "source_index": 1671,
+  "source_split": "test",
+  "prompt_sha256": "2d40b4dc547366d5e4317bbdef58ae45a2bcf98716b0e9d10006bcb8b5e3f176",
+  "prompt_tokens": 66
+ },
+ {
+  "group_id": "nanocoder/test/582",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct a pre-order traversal code to traverse a binary tree.\n"
+   }
+  ],
+  "reference": "def preOrder(root):\n  if root:\n    print(root.data)\n    preOrder(root.left)\n    preOrder(root.right)",
+  "source_index": 582,
+  "source_split": "test",
+  "prompt_sha256": "6ea29d798dc37bb836dc60958008ae6c018bfab2dc2777dd9d8878fcf56d9e8f",
+  "prompt_tokens": 45
+ },
+ {
+  "group_id": "nanocoder/test/844",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Veriyif if a given string is a valid email address.\nemail = \"email@example.com\""
+   }
+  ],
+  "reference": "import re\n\ndef is_valid_email(email):\n    regex = r\"^[a-zA-Z0-9.!#$%&amp;'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\\.[a-zA-Z0-9-]+)*$\"\n    return re.match(regex, email)",
+  "source_index": 844,
+  "source_split": "test",
+  "prompt_sha256": "5d92db1f978e1135253a8708292f7ae5f3bd5a60fc37ab0ead584a2c0e192092",
+  "prompt_tokens": 53
+ },
+ {
+  "group_id": "nanocoder/test/145",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a function to remove the value x from a list l\nx = 2\nl = [1, 2, 3, 4, 5]"
+   }
+  ],
+  "reference": "def remove_x(x, l):\n    l.remove(x)\n    return l",
+  "source_index": 145,
+  "source_split": "test",
+  "prompt_sha256": "efe3a1981c7e6fadac02f4745b193a164a8106c22f5af5d3323cfb8d12ecb0f2",
+  "prompt_tokens": 68
+ },
+ {
+  "group_id": "nanocoder/test/761",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Generate pseudocode to solve the Fibonacci sequence.\n"
+   }
+  ],
+  "reference": "Function Fibonacci(n)\n  Declare f0, f1, fn\n  f0 = 0\n  f1 = 1\n\n  if n = 0\n    fn = f0\n  else if n = 1\n    fn = f1\n  else\n    for i = 2 to n\n      fn = f0 + f1\n      f0 = f1\n      f1 = fn\n    end for\n\n    return fn\nEnd Function",
+  "source_index": 761,
+  "source_split": "test",
+  "prompt_sha256": "b617499c250fd893605e85d114ffa2e034b3f31eb3322cbf8631d880f23f5758",
+  "prompt_tokens": 42
+ },
+ {
+  "group_id": "nanocoder/test/1201",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Suggest some changes to the following code that will reduce the runtime complexity.\ndef search_array(arr, target):\n    '''This function searches a given array for the target and returns its index if found.'''\n    for i in range(len(arr)):\n        if arr[i] == target:\n            return i\n    return -1"
+   }
+  ],
+  "reference": "def search_array(arr, target):\n    '''This function searches a given array for the target and returns its index if found.'''\n    for i, num in enumerate(arr):\n        if num == target:\n            return i\n    return -1",
+  "source_index": 1201,
+  "source_split": "test",
+  "prompt_sha256": "4ceec3d71dcdc9334126379f50581fd0b1cbb364fe43e3bd128994a1126525ce",
+  "prompt_tokens": 97
+ },
+ {
+  "group_id": "nanocoder/test/1954",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a Python function to generate a random hex color code.\n"
+   }
+  ],
+  "reference": "import random\n\ndef generate_random_hex_color_code():\n  hex_code = \"#\"\n  for i in range(6):\n    random_digit = random.choice(\"0123456789ABCDEF\")\n    hex_code += random_digit\n  return hex_code\n\nif __name__ == '__main__':\n  print(generate_random_hex_color_code())",
+  "source_index": 1954,
+  "source_split": "test",
+  "prompt_sha256": "430d4d2111ec32896d8bb12ed22580c9e319c02d524ae2fad9f5ae1a07c35e34",
+  "prompt_tokens": 45
+ },
+ {
+  "group_id": "nanocoder/test/407",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a code to check if a number is an Armstrong number or not\n"
+   }
+  ],
+  "reference": "def isArmstrongNumber(num):  \n    # initialize\n    sum_times_powers = 0\n    temp = num  \n  \n    while (temp != 0):  \n        # find remainder and get it\n        remainder = temp % 10 \n        sum_times_powers += remainder ** 3 \n        temp //= 10\n  \n    if (sum_times_powers == num):  \n        return True\n    else: \n        return False",
+  "source_index": 407,
+  "source_split": "test",
+  "prompt_sha256": "dd589ff4e2656bcbba5b8e0aea749631f20ca8955a4df0f316995e70789f9d68",
+  "prompt_tokens": 48
+ },
+ {
+  "group_id": "nanocoder/test/1905",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "How can we inverse the numerical order of elements stored in an array?\n"
+   }
+  ],
+  "reference": "To invert the order of elements stored in an array, we can use the reverse() function. This function takes in an array and reverses the order of the elements in-place, returning nothing. The syntax is as follows:\n\narray.reverse()",
+  "source_index": 1905,
+  "source_split": "test",
+  "prompt_sha256": "8eb9721e84e1fee3c54446582a4b71e80a93f489b0e6fb091c480001501ee9d7",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/129",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create an array with elements 'Red', 'Green', 'Blue'.\n"
+   }
+  ],
+  "reference": "var colors = ['Red', 'Green', 'Blue'];",
+  "source_index": 129,
+  "source_split": "test",
+  "prompt_sha256": "442855d2ba3c1c157cedfda1e282b6af50596dc266d346168a9ddafdd2bff00f",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/433",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Construct an array of size 10 to store integers in Java.\n"
+   }
+  ],
+  "reference": "int[] array = new int[10];",
+  "source_index": 433,
+  "source_split": "test",
+  "prompt_sha256": "32eed98068bb8ac797e5069c2e5b5eed10ac15540f4ce9ab9e05847fb5db82f8",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1390",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a C++ code to create a function which prints the sum of two integers.\n"
+   }
+  ],
+  "reference": "#include <iostream>\n \nusing namespace std;\n \n// Function to print the sum of two integers\nvoid printSumOfIntegers(int first, int second) {\n    cout << first + second << endl;\n}",
+  "source_index": 1390,
+  "source_split": "test",
+  "prompt_sha256": "2df373756c96b406fde3a47099de6bd6f31d5783ad8472bc227a5a907354d8d1",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/917",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "How can you use recurrent neural networks for sequence prediction?\n"
+   }
+  ],
+  "reference": "Recurrent neural networks (RNNs) can be used for sequence prediction tasks. RNNs are powerful models that are able to capture patterns from sequences of data and can remember information from previous inputs. The network is comprised of layers and nodes, and each layer contains nodes that are connected to the previous layer. When a sequence is fed into the network, the nodes of the first layer are activated based on the input. The output of the first layer serves as the input for the next layer, and so on. As the sequence progresses, the internal state of the network is updated and used to make predictions. The output of the RNN is then a prediction of the next element in the sequence.",
+  "source_index": 917,
+  "source_split": "test",
+  "prompt_sha256": "e4d0b33f6000f9cea3abaa348065e1c9db6a4574e9e76c89984b2475d2ccc793",
+  "prompt_tokens": 44
+ },
+ {
+  "group_id": "nanocoder/test/203",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a code to split a list of numbers into two sets with equal sum\n[1, 2, 3, 4, 5, 6, 7]"
+   }
+  ],
+  "reference": "def split_list(list):\n    start = 0\n    end = len(list) - 1\n\n    left_sum = 0\n    right_sum = sum(list[start:end+1])\n\n    while start < end:\n        right_sum -= list[end]\n        if left_sum == right_sum:\n            break\n        left_sum += list[start]\n        start += 1\n\n    if left_sum == right_sum:\n        return list[:start], list[start:]\n    else:\n        return None\n\nif __name__ == '__main__':\n    arr = [1, 2, 3, 4, 5, 6, 7]\n    left, right = split_list(arr)\n    print(\"left set:\", left)  # prints [1, 2, 3, 4]\n    print(\"right set:\", right)  # prints [5, 6, 7]",
+  "source_index": 203,
+  "source_split": "test",
+  "prompt_sha256": "59d9474f891347421e91e79cd2ecbe2a42c54b789b54da4a558b0c29f3946dd7",
+  "prompt_tokens": 70
+ },
+ {
+  "group_id": "nanocoder/test/1172",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Perform a linear search in a list named 'mylist' and return the index of the first occurrence of a target value.\nmylist = [1, 2, 3, 4, 5, 6, 7]\ntarget = 4"
+   }
+  ],
+  "reference": "def linear_search(mylist, target):\n for i in range(len(mylist)):\n if mylist[i] == target:\n return i\n return -1",
+  "source_index": 1172,
+  "source_split": "test",
+  "prompt_sha256": "dbc2dd6ca72213bb4662fc56ecc25dba6c11156addc8a2f0e53501967898263f",
+  "prompt_tokens": 86
+ },
+ {
+  "group_id": "nanocoder/test/547",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Convert the given list of integers to a string of comma separated values.\n[1, 2, 3, 4, 5]"
+   }
+  ],
+  "reference": "\"1,2,3,4,5\"",
+  "source_index": 547,
+  "source_split": "test",
+  "prompt_sha256": "dc14d047cced6a0d70a37b74c2fa9be82d3c94beafc374632a65a50484620c4a",
+  "prompt_tokens": 62
+ },
+ {
+  "group_id": "nanocoder/test/1883",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Design a program to find the sum of all numbers in an array of size 5\nint arr[] = {4, 8, 2, 6, 1};"
+   }
+  ],
+  "reference": "public class SumOfElements { \n    // Function to get sum of all elements. \n    public static int getSum(int[] arr) \n    { \n        int sum = 0; \n        for (int i : arr) \n            sum += i; \n        return sum; \n    } \n  \n    public static void main(String[] args) \n    { \n        int arr[] = { 4, 8, 2, 6, 1 }; \n        int sum = getSum(arr); \n  \n        System.out.println(\"Sum is : \" + sum); \n    } \n}",
+  "source_index": 1883,
+  "source_split": "test",
+  "prompt_sha256": "5221cc331ca2a2fc5c615b62aec409e8373055760132004e129d4a53a3e1a40d",
+  "prompt_tokens": 70
+ },
+ {
+  "group_id": "nanocoder/test/1132",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a query to extract data from a table called \"inventory\" which contains the columns: id, item, quantity\n"
+   }
+  ],
+  "reference": "SELECT id, item, quantity\nFROM inventory",
+  "source_index": 1132,
+  "source_split": "test",
+  "prompt_sha256": "efe1b16d7792b8e1f50e58a20ae6e6a1849bd1ca1168e143d0e43fec6804c635",
+  "prompt_tokens": 57
+ },
+ {
+  "group_id": "nanocoder/test/1428",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Generate an array of length n that contains the square of the numbers from 1 to n.\nn = 10"
+   }
+  ],
+  "reference": "def generate_square_numbers(n):\n    arr = []\n    for i in range(1, n+1):\n        arr.append(i*i)\n    return arr",
+  "source_index": 1428,
+  "source_split": "test",
+  "prompt_sha256": "5a15e47ffb44ac6432bc47df139834276c9023a195c32229933996e36908b345",
+  "prompt_tokens": 57
+ },
+ {
+  "group_id": "nanocoder/test/449",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Show the memory size of a list using Java.\nList<Integer> list = new ArrayList<Integer>();\nlist.add(3);\nlist.add(4);\nlist.add(5);"
+   }
+  ],
+  "reference": "// Show the memory size of the list\nint memorySize = list.size() * Integer.SIZE / 8;\nSystem.out.println(memorySize);",
+  "source_index": 449,
+  "source_split": "test",
+  "prompt_sha256": "ead285a22ff5020ad9b901d6cccb17f9ea5bd8eb377b0e2b3379a4e1310324b6",
+  "prompt_tokens": 67
+ },
+ {
+  "group_id": "nanocoder/test/1346",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Generate a proper HTML page.\n"
+   }
+  ],
+  "reference": "<!DOCTYPE html>\n<html>\n<head>\n<title>Title of the document</title>\n</head>\n\n<body>\n\n<h1>This is a Heading</h1>\n<p>This is a paragraph.</p>\n\n</body>\n\n</html>",
+  "source_index": 1346,
+  "source_split": "test",
+  "prompt_sha256": "f222b4cd5b69784d5b403674a8b66a44a1e0d95611d3e08c3dd337b66e24eb4a",
+  "prompt_tokens": 39
+ },
+ {
+  "group_id": "nanocoder/test/1562",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a regular expression in Ruby that prints all the words beginning with 'a' in a string.\nString: \"The quick brown fox jumps over the lazy dog\""
+   }
+  ],
+  "reference": "pattern = /\\ba\\S+\\b/\n\nstring.scan(pattern).each { |word| puts word }",
+  "source_index": 1562,
+  "source_split": "test",
+  "prompt_sha256": "6bce73b901c145b1fda9d074742ec08c6ff907cd356975a3f53dd1059184516d",
+  "prompt_tokens": 66
+ },
+ {
+  "group_id": "nanocoder/test/818",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a calculator program using Python to do the following calculations.\nA = 30;\nB = 15;\nC = 4;"
+   }
+  ],
+  "reference": "def calculator(A, B, C):\n    add = A + B\n    subtract = A - B\n    multiply = A * C\n    divide = A / B\n    remainder = A % B\n    return add, subtract, multiply, divide, remainder",
+  "source_index": 818,
+  "source_split": "test",
+  "prompt_sha256": "e8b8be6ebfe4c3d64115960461f895bc9cf65dbf782ae9193d6278f3fda112ab",
+  "prompt_tokens": 62
+ },
+ {
+  "group_id": "nanocoder/test/1615",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Determine the data type of the following string.\na = \"#@$ What's up? %^&$$*&\""
+   }
+  ],
+  "reference": "string",
+  "source_index": 1615,
+  "source_split": "test",
+  "prompt_sha256": "abed4bd581a34a28a6b2ca65691d0ef590c346d77b3bb55f3703b5ddb6e75c91",
+  "prompt_tokens": 57
+ },
+ {
+  "group_id": "nanocoder/test/557",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a Java program to print out Armstrong numbers in a given range.\n"
+   }
+  ],
+  "reference": "public static void armstrongInRange(int lower, int upper) \n{ \n    int num, originalNum, remainder, n = 0;\n  \n    // Calculates the number of digits a number has \n    for(originalNum = lower + 1; originalNum < upper; originalNum++) \n    { \n        num = originalNum; \n        while(num != 0) \n        { \n            num /= 10; \n            n++; \n        }  \n          \n        num = originalNum; \n        int sum = 0; \n          \n        // Calculates the sum of the nth power of the digits \n        while(num != 0) \n        { \n            remainder = num % 10; \n            sum += Math.pow(remainder, n); \n            num /= 10; \n        } \n  \n        // Checks if the sum is equal to the original number \n        if(sum == originalNum) \n            System.out.print(originalNum +  \" \"); \n    } \n}",
+  "source_index": 557,
+  "source_split": "test",
+  "prompt_sha256": "c392b4fada9efb0bed9e9ad7807510cdcffd17f9c3b1c4d50970308b53f70e4f",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1496",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What is the index of the item which is given below?\nmy_list = [1, 2, 3, 4, 5]\nitem_to_find = 3"
+   }
+  ],
+  "reference": "index_of_item = my_list.index(item_to_find)\n\n# Output\n2",
+  "source_index": 1496,
+  "source_split": "test",
+  "prompt_sha256": "4ce3d29a03bb715ef24c60e9a1898d3cfcb76ab4c0e0d4fb7e1d7f2ed347b4cf",
+  "prompt_tokens": 69
+ },
+ {
+  "group_id": "nanocoder/test/158",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create an HTML form with radio buttons for selecting gender.\n"
+   }
+  ],
+  "reference": "<form>\n  <label>Gender:</label><br>\n  <input type=\"radio\" name=\"gender\" value=\"male\"> Male<br>\n  <input type=\"radio\" name=\"gender\" value=\"female\"> Female<br> \n</form>",
+  "source_index": 158,
+  "source_split": "test",
+  "prompt_sha256": "123b6119e909cb49c5dae4f725d8182c07b2924493609a60266d2376a9ef94bd",
+  "prompt_tokens": 44
+ },
+ {
+  "group_id": "nanocoder/test/1322",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Describe the feature of \"promise\" in JavaScript.\n"
+   }
+  ],
+  "reference": "Promises in JavaScript are objects that represent the eventual completion or failure of an asynchronous operation. They allow us to structure contingencies within our code, and to take actions based on the eventual result of asynchronous tasks.",
+  "source_index": 1322,
+  "source_split": "test",
+  "prompt_sha256": "b83a3de4ca03e258ff707fd502bf4976e874dc878d81e135f89fb123cc906acc",
+  "prompt_tokens": 43
+ },
+ {
+  "group_id": "nanocoder/test/217",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a function that takes two strings and removes all the white spaces from them.\nstring_1 = \"Hello World !\"\nstring_2 = \"  Goodbye!  \""
+   }
+  ],
+  "reference": "def remove_whitespace(string_1, string_2):\n    return string_1.replace(\" \", \"\") + string_2.replace(\" \", \"\")",
+  "source_index": 217,
+  "source_split": "test",
+  "prompt_sha256": "35c534b7474622e31eda435c764c493f89ef885fc8b42206a3e58c4e1743abdb",
+  "prompt_tokens": 69
+ },
+ {
+  "group_id": "nanocoder/test/628",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write Javascript code to create a timeout to set a message after 5 seconds.\n"
+   }
+  ],
+  "reference": "setTimeout(() => {\n    console.log('This is the message after 5 seconds');\n  }, 5000);",
+  "source_index": 628,
+  "source_split": "test",
+  "prompt_sha256": "5739c0c1b49dc50736f0e5831f1544d94a2d412511dd4332f5dabf3a2455ca3f",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/538",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a function to calculate the sum of all the values in the given array.\n[2, 4, 6, 8]"
+   }
+  ],
+  "reference": "def sum_of_array(arr):\n  total = 0\n  for num in arr:\n    total += num\n  return total\n\n# Output:",
+  "source_index": 538,
+  "source_split": "test",
+  "prompt_sha256": "e5b514444c850ca6f161faf88eac84bf9f5bee4b1f28a9d4015c39073087f30f",
+  "prompt_tokens": 61
+ },
+ {
+  "group_id": "nanocoder/test/308",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Convert the following csv data into a JSON object.\nid,name,age\n1,John,12\n2,Jack,15"
+   }
+  ],
+  "reference": "import json\n\ncsv_data = '''id,name,age\n1,John,12\n2,Jack,15'''\n\n# Split the CSV data into individual lists.\ncsv_rows = [row.strip().split(',') for row in csv_data.split('\\n')]\n# Create a dictionary from the list of values.\ndata_objects = [dict(zip(csv_rows[0], row)) for row in csv_rows[1:]]\n# Convert the dictionary to a JSON object.\njson_data = json.dumps(data_objects)\nprint(json_data)",
+  "source_index": 308,
+  "source_split": "test",
+  "prompt_sha256": "ca13f423520f0a1f6c1fd296d96106ab45280cce00889d7d75da838c7dcae302",
+  "prompt_tokens": 61
+ },
+ {
+  "group_id": "nanocoder/test/1989",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Find the slope of this line.\nPoint 1 (3, 2)\nPoint 2 (6, 4)"
+   }
+  ],
+  "reference": "The slope of the line is 0.5.",
+  "source_index": 1989,
+  "source_split": "test",
+  "prompt_sha256": "948409a50a9c97d0c9ec122ad783851ad62086732952541337db2bec531f7e07",
+  "prompt_tokens": 58
+ },
+ {
+  "group_id": "nanocoder/test/676",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create an object in JavaScript that has four properties and four associated values.\n"
+   }
+  ],
+  "reference": "let obj = {\n    key1: \"value1\",\n    key2: \"value2\",\n    key3: \"value3\",\n    key4: \"value4\"\n};",
+  "source_index": 676,
+  "source_split": "test",
+  "prompt_sha256": "d690380af1a23a6ae0e10dbd2c3da1d193bbaaac8033afb9ee18e131a14d7ac6",
+  "prompt_tokens": 47
+ },
+ {
+  "group_id": "nanocoder/test/1444",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a JAVA program to display the list of numbers from 1 to 10\n"
+   }
+  ],
+  "reference": "public class NumberList { \n    public static void main(String[] args) \n    { \n        // Printing numbers from 1 to 10 \n        for (int num = 1; num <= 10; num++) \n            System.out.println(num); \n    } \n}",
+  "source_index": 1444,
+  "source_split": "test",
+  "prompt_sha256": "4e8790e20f5176cb60ce36c0ac44a5556f173fa006a54bc7d9ba10255ffb6027",
+  "prompt_tokens": 51
+ },
+ {
+  "group_id": "nanocoder/test/1790",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a SQL query to get employee names from the Employees table where salary is greater than 50000.\n"
+   }
+  ],
+  "reference": "SELECT Name FROM Employees WHERE Salary > 50000",
+  "source_index": 1790,
+  "source_split": "test",
+  "prompt_sha256": "53972e6ac816742771c25f0a1684acc78d2d34c687e88e4bc2259d9a70ff6a6d",
+  "prompt_tokens": 57
+ },
+ {
+  "group_id": "nanocoder/test/1395",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Compute the big-O time complexity for this algorithm.\ndef factorial(n):\n    if n == 0: \n        return 1\n    else: \n        return n*factorial(n-1)"
+   }
+  ],
+  "reference": "The time complexity for this algorithm is O(n).",
+  "source_index": 1395,
+  "source_split": "test",
+  "prompt_sha256": "c7399de1f8a90e64bb5a1d23138bb1a69415b5931bfbd5b38e90adb38b1d5ea2",
+  "prompt_tokens": 74
+ },
+ {
+  "group_id": "nanocoder/test/1625",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a Bash script that finds the factorial of a given number.\n"
+   }
+  ],
+  "reference": "#!/bin/bash\n\nnum=${1}\nfactorial=1\n\nif [ $num -lt 0 ]\nthen\n echo \"Please enter a positive number.\"\n exit 1\nfi\n\nif [ $num -gt 0 ]\nthen\n for (( i=1; i<=$num; i++ ))\n do\n  factorial=$[ $factorial * $i ]\n done\nfi\necho \"The factorial of $num is $factorial\"",
+  "source_index": 1625,
+  "source_split": "test",
+  "prompt_sha256": "a2fef677aedb31a62b74ff4aed2556b62bba9aa3fdbdb362641eb8077c495880",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1030",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a function to format a given list of numbers with commas as thousands separators.\n"
+   }
+  ],
+  "reference": "def format_numbers(nums):\n    formatted_nums = []\n    for num in nums:\n        formatted_nums.append(\"{:,}\".format(num))\n    return formatted_nums",
+  "source_index": 1030,
+  "source_split": "test",
+  "prompt_sha256": "1d9b22329cbc7a4afd69810d89213a365f0cf58defca996dffdd16ed3756958d",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/1247",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "What type of neural network is used for language generation?\n"
+   }
+  ],
+  "reference": "Recurrent Neural Networks (RNNs) are commonly used for language generation. Long Short-Term Memory (LSTM) networks and Gated Recurrent Units (GRUs) are prominent examples of RNNs used for language generation.",
+  "source_index": 1247,
+  "source_split": "test",
+  "prompt_sha256": "e35a767a819ced745c97b91f3a9d47a33d2d276dedc6d8074a6297c483217333",
+  "prompt_tokens": 44
+ },
+ {
+  "group_id": "nanocoder/test/527",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Given a dataframe, write a function to add a new column that contains the results of a calculation between two columns.\ndataframe = Pandas DataFrame([[1, 2, 3], [4, 5, 6], [7, 8, 9]], columns=['A', 'B', 'C'])"
+   }
+  ],
+  "reference": "def add_calculation_column(dataframe, calculation, column_name):\n    dataframe[column_name] = dataframe.eval(calculation)\n    return dataframe",
+  "source_index": 527,
+  "source_split": "test",
+  "prompt_sha256": "516f799f52135055879e60333a0d3d54c29b4d7e7fdeae70188f233f169f0c18",
+  "prompt_tokens": 99
+ },
+ {
+  "group_id": "nanocoder/test/304",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "You need to generate a list of all the even numbers between two given numbers.\n"
+   }
+  ],
+  "reference": "def even_numbers(start, end):\n even_nums = []\n for num in range(start, end):\n if num % 2 ==0:\n even_nums.append(num)\n return even_nums",
+  "source_index": 304,
+  "source_split": "test",
+  "prompt_sha256": "009193e99192ef62808209be20707f626ea8b1c55051849d273dc39e7024a698",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/1217",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Prompt a clarification from the user when the reply provided is unclear\nInput Reply: I don't know"
+   }
+  ],
+  "reference": "Can you please explain what you mean when you say \"I don't know\"?",
+  "source_index": 1217,
+  "source_split": "test",
+  "prompt_sha256": "61cbd03656b9a60df03a49a417a4a93550cffb5ecf556bda8335b4d7a4481694",
+  "prompt_tokens": 53
+ },
+ {
+  "group_id": "nanocoder/test/50",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a Java program that passes an array to a method and prints its length.\n"
+   }
+  ],
+  "reference": "public class TestArrayLength {\n    public static void printLength(int[] array) {\n        System.out.println(\"The length of the array is: \" + array.length);\n    }\n    public static void main(String[] args) {\n        int[] numbers = {1, 2, 3, 4, 5};\n        printLength(numbers);\n    }\n}",
+  "source_index": 50,
+  "source_split": "test",
+  "prompt_sha256": "7bfda0b0a0a9f25d3e38083992c45461186c84cd94a2db1c3612df1c594ba35e",
+  "prompt_tokens": 49
+ },
+ {
+  "group_id": "nanocoder/test/446",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write JavaScript code to output a square pattern of 5 stars.\n"
+   }
+  ],
+  "reference": "for (let i = 0; i < 5; i++) { \n  let line = ''; \n  \n  for (let j = 0; j < 5; j++) { \n    line += '*'; \n  } \n  \n  console.log(line); \n}",
+  "source_index": 446,
+  "source_split": "test",
+  "prompt_sha256": "2f5a23724a347390bb4db6bf246d39fb87deed6ae8779fb2e5436d43c20ccb1d",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/463",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "To an integer array, apply a modulo operation.\narr = [3, 4, 5, 6]\nm = 2"
+   }
+  ],
+  "reference": "[1, 0, 1, 0]",
+  "source_index": 463,
+  "source_split": "test",
+  "prompt_sha256": "e5425a30d17c4f908082f047a2c9a421f34c2292b876dc81adf87090ddf5b09e",
+  "prompt_tokens": 61
+ },
+ {
+  "group_id": "nanocoder/test/155",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a Python program to output an array with dimensions [N, M] filled with random numbers between 0 and 1\nN = 5\nM = 4"
+   }
+  ],
+  "reference": "import numpy as np\nnp.random.seed(0)\nnums=np.random.rand(N,M)\nprint(nums)",
+  "source_index": 155,
+  "source_split": "test",
+  "prompt_sha256": "148904f027a145849c770494eb9ee218bc765ab3e29322aaf031c1eb927af835",
+  "prompt_tokens": 68
+ },
+ {
+  "group_id": "nanocoder/test/272",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Implement a basic calculator using JavaScript.\n"
+   }
+  ],
+  "reference": "function calculate(inputString) {\n  let result = 0;\n  inputString.split(/\\+|\\-|\\*|\\//).forEach(function(value) {\n    result += parseFloat(value);\n  });\n  return result;\n}",
+  "source_index": 272,
+  "source_split": "test",
+  "prompt_sha256": "d861763941547f8f30c52029b2a608cc4fccaef8707ac80c23a0b03021e971a8",
+  "prompt_tokens": 40
+ },
+ {
+  "group_id": "nanocoder/test/1241",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Print the given array of strings in reverse order.\n[\"apple\", \"banana\", \"orange\", \"kiwi\"]"
+   }
+  ],
+  "reference": "print(\"kiwi\")\nprint(\"orange\")\nprint(\"banana\")\nprint(\"apple\")",
+  "source_index": 1241,
+  "source_split": "test",
+  "prompt_sha256": "6b5b69892d1bbd188f9fa550ef06276fa0d0683b5c736e11736beee632e5d5cc",
+  "prompt_tokens": 56
+ },
+ {
+  "group_id": "nanocoder/test/1644",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Calculate the sum of all the integers in the range of m to n (inclusive).\nm = 10, n = 20"
+   }
+  ],
+  "reference": "sum = 165  # 10 + 11 + 12 + ... + 20 = 165",
+  "source_index": 1644,
+  "source_split": "test",
+  "prompt_sha256": "c87c0fd15d3583beb75e80830dc587e7cbb8b43b8ad650f1149f644eaaab82a0",
+  "prompt_tokens": 61
+ },
+ {
+  "group_id": "nanocoder/test/694",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Compare the features of Mercurial and Git.\n"
+   }
+  ],
+  "reference": "Mercurial and Git are both distributed version control systems, meaning that all users have a complete copy of the repository. Both are extremely fast, with Git being slightly faster than Mercurial. Mercurial has a few advantages over Git, such as better merging capabilities, sophisticated branch management, and better backwards compatibility. Git, on the other hand, has some advantages over Mercurial in terms of speed and lightweight branching, as well as a larger user base. \n\nUltimately, the choice depends on the specific needs of the user or organisation.",
+  "source_index": 694,
+  "source_split": "test",
+  "prompt_sha256": "8303fcc1358445239ce09b53b4dadf9b855b1672d495099b114bc7254bdac6a4",
+  "prompt_tokens": 43
+ },
+ {
+  "group_id": "nanocoder/test/1423",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Find all the prime factors of a given integer.\n100"
+   }
+  ],
+  "reference": "def prime_factors(n):\n    # Empty list to store prime factors \n    lst = [] \n    \n    # Divide by 2 while the number is \n    # divisible by 2  \n    while n % 2 == 0: \n        lst.append(2)\n        n = n / 2\n          \n    # n must be odd, now \n    # check all the numbers from 3 to \n    # the square root of n  \n    for i in range(3, int(n**0.5)+1): \n        # check for divisibility of i by n  \n        while n % i== 0: \n            lst.append(i) \n            n = n / i \n          \n    # If n is a prime number then it \n    # will only be divisible by itself  \n    if n > 2:\n        lst.append(n)\n      \n    return lst\n\n# Test  \nprint(prime_factors(100))\n\n# Output\n[2, 2, 5, 5]",
+  "source_index": 1423,
+  "source_split": "test",
+  "prompt_sha256": "3f73cc794f76f4001c9818b7dc8c5b67c0cb390a5b4c18759296143b9c59c5e6",
+  "prompt_tokens": 46
+ },
+ {
+  "group_id": "nanocoder/test/1846",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write an HTML code snippet to override the default font-size attribute of the body tag.\n"
+   }
+  ],
+  "reference": "<body style=\"font-size: 16px;\">",
+  "source_index": 1846,
+  "source_split": "test",
+  "prompt_sha256": "dba99f0c97ca273db33b6800e5a390960d9be5ae9c0170d223829d3ffb65a33b",
+  "prompt_tokens": 50
+ },
+ {
+  "group_id": "nanocoder/test/470",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Modify the code to convert the string \"12345678\" to an integer.\nlet str = \"12345678\";"
+   }
+  ],
+  "reference": "let num = parseInt(str);\nconsole.log(num);",
+  "source_index": 470,
+  "source_split": "test",
+  "prompt_sha256": "dc2f7368006345cee4e52a596a6500c21adef392279c68dba2dce28823a4a2ad",
+  "prompt_tokens": 67
+ },
+ {
+  "group_id": "nanocoder/test/148",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Edit the given code snippet to generate a table in HTML with four columns and three rows.\n<table></table>"
+   }
+  ],
+  "reference": "<table>\n    <tr>\n        <td></td>\n        <td></td>\n        <td></td>\n        <td></td>\n    </tr>\n    <tr>\n        <td></td>\n        <td></td>\n        <td></td>\n        <td></td>\n    </tr>\n    <tr>\n        <td></td>\n        <td></td>\n        <td></td>\n        <td></td>\n    </tr>\n</table>",
+  "source_index": 148,
+  "source_split": "test",
+  "prompt_sha256": "31cb6e06ae473e9977911f1a21d01c2b8d45ec64faa5444a583effa5fc574b87",
+  "prompt_tokens": 55
+ },
+ {
+  "group_id": "nanocoder/test/1142",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a function that evaluates the quadratic equation.\n"
+   }
+  ],
+  "reference": "def quadratic_equation(a,b,c):\n   discriminant = pow(b,2)-4*a*c\n   if(discriminant < 0):\n      return \"No real solutions\"\n   elif(discriminant == 0):\n      return (-b + pow(discriminant, 0.5))/(2*a)\n   else:\n      return ((-b + pow(discriminant, 0.5))/(2*a), (-b - pow(discriminant, 0.5))/(2*a))",
+  "source_index": 1142,
+  "source_split": "test",
+  "prompt_sha256": "fe25110f08fc8bb4ec7e4dd9a41a0a92b0bca521b94a15ff07048fe2664b8514",
+  "prompt_tokens": 42
+ },
+ {
+  "group_id": "nanocoder/test/1728",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Create a C++ program that finds the most common element in the given input array.\nGiven array = [2, 4, 8, 3, 4, 4, 6, 2, 4, 9]"
+   }
+  ],
+  "reference": "#include <bits/stdc++.h>\n \nusing namespace std;\n \nint most_common(int arr[], int n) \n{ \n   unordered_map<int, int> hash; \n \n   // store the counts of all elements \n   for (int i = 0; i < n; i++) \n     hash[arr[i]]++; \n \n   // traverse through the map and \n   // find out the maximum frequency \n   int max = 0, res = -1; \n   for (auto i : hash) { \n     if (max < i.second) { \n       res = i.first; \n       max = i.second; \n     } \n   } \n \n   return res; \n}  \n \nint main() \n{ \n   int arr[] = { 2, 4, 8, 3, 4, 4, 6, 2, 4, 9 }; \n   int n = sizeof(arr) / sizeof(arr[0]); \n   cout << most_common(arr, n) << endl; \n   return 0;   \n}",
+  "source_index": 1728,
+  "source_split": "test",
+  "prompt_sha256": "4e4aafcb8ea8a401394cacd589d32a2c7c9c6323488620d4785e4c8855e333b3",
+  "prompt_tokens": 83
+ },
+ {
+  "group_id": "nanocoder/test/1545",
+  "messages": [
+   {
+    "role": "system",
+    "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+   },
+   {
+    "role": "user",
+    "content": "Write a SQL query to find the highest selling product in each state.\nSales(state, product, revenue)"
+   }
+  ],
+  "reference": "SELECT\n state,\n product,\n MAX(revenue) AS revenue\nFROM Sales\nGROUP BY state, product;",
+  "source_index": 1545,
+  "source_split": "test",
+  "prompt_sha256": "1236de4df4be5d785003cd6857112ba965e22a180097ae8df589942843d4ac07",
+  "prompt_tokens": 54
+ }
+]

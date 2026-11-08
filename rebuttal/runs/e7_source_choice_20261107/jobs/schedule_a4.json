@@ -1,0 +1,213 @@
+{
+ "stage": "a4",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 16,
+ "gpu_jobs": 0,
+ "cpu_jobs": 16,
+ "estimated_gpu_hours": 0.0,
+ "time_limit_envelope_gpu_hours": 0.0,
+ "cpu_core_hours": 48.0,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [
+    [
+     "align_s00",
+     "align_s08"
+    ],
+    [
+     "align_s01",
+     "align_s09"
+    ],
+    [
+     "align_s02",
+     "align_s10"
+    ],
+    [
+     "align_s03",
+     "align_s11"
+    ],
+    [
+     "align_s04",
+     "align_s12"
+    ],
+    [
+     "align_s05",
+     "align_s13"
+    ],
+    [
+     "align_s06",
+     "align_s14"
+    ],
+    [
+     "align_s07",
+     "align_s15"
+    ]
+   ],
+   "wall_minutes": 180.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "align_s00",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s01",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s02",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s03",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s04",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s05",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s06",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s07",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s08",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s09",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s10",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s11",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s12",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s13",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s14",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  },
+  {
+   "name": "align_s15",
+   "est": 90,
+   "limit": 240,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+\begin{table}[!htbp]\centering\caption{Qwen3-8B $\leftarrow$ Qwen3-4B (T1) fits from Xavier and from rectangular-identity initialization, for reconstruction with 25\% of positions supervised, AUF and decaying cross-entropy.}\label{tab:audit-crossprobe14}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llrrlrrl@{}}\toprule
+Workload & Objective & \hd{Xavier\\TPS} & \hd{Identity\\TPS} & \hd{TPS\\change} & \hd{Xavier\\$\tau$} & \hd{Identity\\$\tau$} & \hd{$\tau$\\change}\\\midrule
+MATH & Reconstruction & 218.75 & 213.70 & $-$2.31\% & 7.973 & 7.983 & +0.14\%\\
+MATH & AUF & 194.22 & 206.16 & +6.15\% & 6.892 & 7.326 & +6.29\%\\
+MATH & Decaying CE & 194.69 & 203.74 & +4.65\% & 6.947 & 7.348 & +5.77\%\\
+GSM8K & AUF & 162.05 & 175.35 & +8.21\% & 5.677 & 6.166 & +8.60\%\\
+GSM8K & Decaying CE & 163.47 & 169.72 & +3.82\% & 5.693 & 6.073 & +6.68\%\\
+GSM8K & Reconstruction & 172.35 & 166.70 & $-$3.28\% & 6.204 & 6.217 & +0.21\%\\
+Code & Reconstruction & 125.98 & 119.49 & $-$5.15\% & 4.690 & 4.569 & $-$2.58\%\\
+Code & Decaying CE & 61.56 & 76.02 & +23.49\% & 2.449 & 3.042 & +24.20\%\\
+Code & AUF & 58.37 & 73.10 & +25.24\% & 2.346 & 2.931 & +24.94\%\\
+Chat & Reconstruction & 78.31 & 76.13 & $-$2.78\% & 2.802 & 2.747 & $-$1.94\%\\
+Chat & Decaying CE & 51.31 & 61.11 & +19.09\% & 1.812 & 2.183 & +20.52\%\\
+Chat & AUF & 49.93 & 60.77 & +21.73\% & 1.767 & 2.163 & +22.41\%\\
+\bottomrule\end{tabular}\end{table}

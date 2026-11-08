@@ -17,8 +17,8 @@ for d, w in NAME:
     nxar = f"{D['native']['x_ar']:.2f}" if ar else '--'
     rows.append(f"{w} & {f'{ar:.2f}' if ar else '--'} & {nxar} & {xar} & {L['mapped_ar']:.2f} & "
                 f"{r['ratio']:.3f}{{\\scriptsize$\\pm$.{round(r['ratio_sd']*1000):03d}}} & {L['ratio']:.2f}{{\\scriptsize$\\pm$.{round(L['ratio_sd']*100):02d}}} \\\\")
-t = r'''\begin{table}[htbp]\centering\small
-\caption{Qwen3-4B LoRA targets on a DGX Spark (NVIDIA GB10, Blackwell, 128\,GB unified memory) with the same checkpoints, prompts, 2,048-token cap and evaluator as Table~\ref{tab:main}. RelaySpec averages the three fits ($\pm$ std. dev). RelaySpec and the unadapted drafter produce identical outputs on every prompt.}
+t = r'''\begin{table}[!htbp]\centering\small
+\caption{Qwen3-4B LoRA targets on a DGX Spark (NVIDIA GB10, Blackwell, 128\,GB unified memory) with the same checkpoints, prompts, 2,048-token cap and evaluator as Table~\ref{tab:main}. RelaySpec averages the three fits ($\pm$ std. dev).}
 \label{tab:spark}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrr@{}}\toprule

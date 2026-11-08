@@ -1,0 +1,90 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "cell": "nacha/native",
+   "problems": [],
+   "inputs_equal_local_rendering": 8,
+   "caps": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "passed": true
+  },
+  {
+   "cell": "nacha/mapped",
+   "problems": [],
+   "inputs_equal_local_rendering": 8,
+   "caps": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "passed": true
+  },
+  {
+   "cell": "medical/native",
+   "problems": [],
+   "inputs_equal_local_rendering": 8,
+   "caps": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "passed": true
+  },
+  {
+   "cell": "medical/mapped",
+   "problems": [],
+   "inputs_equal_local_rendering": 8,
+   "caps": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "passed": true
+  },
+  {
+   "cell": "identity math/native",
+   "problems": [],
+   "fields_differing_from_l1": [],
+   "code_entries_differing": [
+    "e9/common_e9.py",
+    "e9/data/eval/4b_medical_eval.json",
+    "e9/data/eval/4b_medical_warmup.json",
+    "e9/data/eval/4b_nacha_eval.json",
+    "e9/data/eval/4b_nacha_warmup.json",
+    "e9/e9_eval.py",
+    "l1/data/dev/kicad_dev.json",
+    "l1/data/dev/math_dev.json",
+    "l1/data/dev/nanocoder_dev.json",
+    "l1/l1_eval.py"
+   ],
+   "info_inputs_equal_paper": 8,
+   "info_outputs_prefix_equal_paper": 8,
+   "passed": true
+  }
+ ],
+ "timestamp": "2026-11-07T19:16:00.863425+00:00"
+}

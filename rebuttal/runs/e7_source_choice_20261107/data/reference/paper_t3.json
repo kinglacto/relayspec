@@ -1,0 +1,110 @@
+{
+ "fit": {
+  "summary": {
+   "complete": true,
+   "recipe": {
+    "examples": 16384,
+    "coverage": 0.25,
+    "epochs": 3,
+    "lr": 0.001,
+    "seed": 42,
+    "global_batch": 8,
+    "world_size": 2,
+    "accumulation": 2,
+    "warmup": 0.05,
+    "clip": 1.0,
+    "weight_decay": 0.0,
+    "response_cap": 4096
+   },
+   "training_seconds": 1234.965345335193,
+   "training_gpu_hours": 0.6860918585195517,
+   "updates": 6144,
+   "fingerprint": "a9c88ee5101fbd13c62e539c14c658d0eed06b06eafdb05edcd5ffe78445fb1b",
+   "preflight": false
+  },
+  "final_progress": {
+   "step": 6144,
+   "total": 6144,
+   "loss": 0.4210997223854065,
+   "seconds": 1232.3980836509727
+  },
+  "source": "experiments/dflash_phase2_remaining_20260915/artifacts/T3/fit/summary.json"
+ },
+ "standalone_mapped": {
+  "math": {
+   "prompts": 128,
+   "mean_request_tps": 145.43176574809573,
+   "generation_seconds": 363.6251115463674,
+   "tau": 4.779783662812384,
+   "cap_hits": 16,
+   "source": "experiments/dflash_phase2_remaining_20260915/artifacts/T3/standalone/mapped_math.json",
+   "sha256": "57e8510473e20faeb0b228448b9b4d6973c00f5563c8a9f9b894896f279c8f0e"
+  },
+  "gsm": {
+   "prompts": 128,
+   "mean_request_tps": 140.59799839963728,
+   "generation_seconds": 169.63012816431,
+   "tau": 4.159322591252877,
+   "cap_hits": 2,
+   "source": "experiments/dflash_phase2_remaining_20260915/artifacts/T3/standalone/mapped_gsm.json",
+   "sha256": "7f6f76ff504701666406db940035f9dbe2a34915221d2c0022a4364ab87139a4"
+  },
+  "code": {
+   "prompts": 128,
+   "mean_request_tps": 118.56664182811969,
+   "generation_seconds": 379.43814199185,
+   "tau": 3.4399941953272384,
+   "cap_hits": 3,
+   "source": "experiments/dflash_phase2_remaining_20260915/artifacts/T3/standalone/mapped_code.json",
+   "sha256": "ca9b6a44b4f3612545f6f0d7edeb1823b3b61ec81668f60c3aa5d907b2e92dc1"
+  },
+  "chat": {
+   "prompts": 128,
+   "mean_request_tps": 104.42977710711948,
+   "generation_seconds": 594.866618511267,
+   "tau": 2.973510239933429,
+   "cap_hits": 5,
+   "source": "experiments/dflash_phase2_remaining_20260915/artifacts/T3/standalone/mapped_chat.json",
+   "sha256": "6d7a75c73ced859725aac30b3e5a425592b7d1d237b4c1702ad9a5776916a60b"
+  }
+ },
+ "descriptive": [
+  {
+   "task": "math",
+   "tf_mean_tps": 145.43176574809567,
+   "tf_pooled_tps": 176.55821328449,
+   "tf_acceptance": 4.779783662812384,
+   "vllm_aggregate_tps": 2279.890951689475,
+   "vllm_acceptance": 4.553585528677051,
+   "vllm_mean_latency": 2.949877080405713
+  },
+  {
+   "task": "gsm",
+   "tf_mean_tps": 140.59799839963722,
+   "tf_pooled_tps": 149.8849306732375,
+   "tf_acceptance": 4.159322591252877,
+   "vllm_aggregate_tps": 1674.4169420536625,
+   "vllm_acceptance": 4.133873272987136,
+   "vllm_mean_latency": 1.3749374654325948
+  },
+  {
+   "task": "code",
+   "tf_mean_tps": 118.56664182811963,
+   "tf_pooled_tps": 125.28524346669681,
+   "tf_acceptance": 3.4399941953272384,
+   "vllm_aggregate_tps": 1698.4015310040925,
+   "vllm_acceptance": 3.366158113730929,
+   "vllm_mean_latency": 3.093452010067267
+  },
+  {
+   "task": "chat",
+   "tf_mean_tps": 104.42977710711945,
+   "tf_pooled_tps": 108.3402530827662,
+   "tf_acceptance": 2.973510239933429,
+   "vllm_aggregate_tps": 1670.182966441868,
+   "vllm_acceptance": 3.034411467426261,
+   "vllm_mean_latency": 4.508225783971284
+  }
+ ],
+ "note": "Paper T3 (Table llama-transfer): P2R pipeline (rollout_vllm/runner_t3.py, data.py, fit.py, standalone.py). E7 refits T3 through the canonical paper_expansion pipeline (same recipe) for a like-for-like comparison with T5."
+}

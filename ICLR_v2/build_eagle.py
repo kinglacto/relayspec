@@ -7,7 +7,7 @@ P = Path(__file__).resolve().parent
 src = P / 'audit/sources/eagle_seed42_summary.json'
 S = json.loads(src.read_text())
 ref = {r[0]: r for r in json.loads((P / 'audit/table_data.json').read_text())['eagle1']['rows']}
-DOM = [('GSM8K', 'math'), ('NanoCoder', 'nanocoder'), ('KiCad', 'kicad')]
+DOM = [('GSM8K', 'math'), ('KiCad', 'kicad'), ('NanoCoder', 'nanocoder')]
 rows, data = [], {}
 for i, (name, d) in enumerate(DOM):
     r, s = ref[name], S[d]

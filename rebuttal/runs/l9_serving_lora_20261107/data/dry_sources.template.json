@@ -1,0 +1,7 @@
+{
+ "note": "Dry-run (G1/G2) sources: the paper's Sep-12 LoRA-target exports (plan.md section 2: ~/spec_decode/transformers_20260912_assets, maps_full and body_r128 for math/KiCad/NanoCoder). Fill export_dir (absolute, readable from node08) and export_sha256 after Pending Turing check P-L9-5, save as validation/dry_sources.json (local), rebuild the bundle. Each export_dir must contain model.safetensors (full drafter state, native keys) and config.json (== native draft config). Never used for a reported number.",
+ "arms": {
+  "mapped": {"math": {"export_dir": "REQUIRED", "export_sha256": "REQUIRED"}, "kicad": {"export_dir": "REQUIRED", "export_sha256": "REQUIRED"}, "nanocoder": {"export_dir": "REQUIRED", "export_sha256": "REQUIRED"}},
+  "body": {"math": {"export_dir": "REQUIRED", "export_sha256": "REQUIRED"}, "kicad": {"export_dir": "REQUIRED", "export_sha256": "REQUIRED"}, "nanocoder": {"export_dir": "REQUIRED", "export_sha256": "REQUIRED"}}
+ }
+}

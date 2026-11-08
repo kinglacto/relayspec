@@ -10,16 +10,16 @@ CATS = [('mt_bench', 'MT-Bench'), ('translation', 'Translation'), ('summarizatio
 def eq_all(members):
     return all(EQ[m]['overall']['exact'] == EQ[m]['overall']['n'] == 480 for m in members)
 rows = []
-o = A['ar']['scopes']['overall']; rows.append(f"Autoregressive & -- & {o['mean_tps']:.2f} & {o['tau']:.2f} & {o['x_native']:.3f} & 1.00 & --" + r'\\')
-o = A['native']['scopes']['overall']; rows.append(f"Native Qwen3-8B drafter & -- & {o['mean_tps']:.2f} & {o['tau']:.2f} & 1.000 & {o['x_ar']:.2f} & --" + r'\\')
+o = A['ar']['scopes']['overall']; rows.append(f"Autoregressive & -- & {o['mean_tps']:.2f} & {o['tau']:.2f} & {o['x_native']:.3f} & 1.00" + r'\\')
+o = A['native']['scopes']['overall']; rows.append(f"Native Qwen3-8B drafter & -- & {o['mean_tps']:.2f} & {o['tau']:.2f} & 1.000 & {o['x_ar']:.2f}" + r'\\')
 for fam, name in [('math_fits', 'RelaySpec, math fits'), ('chat_fits', 'RelaySpec, chat fits')]:
     o = F[fam]['scopes']['overall']; ms = F[fam]['members']
-    rows.append(f"{name} & 3 & {o['mean_tps']:.2f}{{\\scriptsize$\\pm${o['mean_tps_sd_fits']:.2f}}} & {o['tau']:.2f} & {o['x_native']:.3f}{{\\scriptsize$\\pm${o['x_native_sd_fits']:.3f}}} & {o['x_ar']:.2f} & {'480/480' if eq_all(ms) else 'no'}" + r'\\')
+    rows.append(f"{name} & 3 & {o['mean_tps']:.2f}{{\\scriptsize$\\pm${o['mean_tps_sd_fits']:.2f}}} & {o['tau']:.2f} & {o['x_native']:.3f}{{\\scriptsize$\\pm${o['x_native_sd_fits']:.3f}}} & {o['x_ar']:.2f}" + r'\\')
 o = A['mapped_mixed']['scopes']['overall']
-rows.append(f"\\textbf{{RelaySpec, mixed fit}} & 1 & \\textbf{{{o['mean_tps']:.2f}}} & \\textbf{{{o['tau']:.2f}}} & \\textbf{{{o['x_native']:.3f}}} & \\textbf{{{o['x_ar']:.2f}}} & {'480/480' if eq_all(['mapped_mixed']) else 'no'}" + r'\\')
+rows.append(f"\\textbf{{RelaySpec, mixed fit}} & 1 & \\textbf{{{o['mean_tps']:.2f}}} & \\textbf{{{o['tau']:.2f}}} & \\textbf{{{o['x_native']:.3f}}} & \\textbf{{{o['x_ar']:.2f}}}" + r'\\')
 t = r'\begin{table}[htbp]\centering\small' + '\n'
-t += r'\caption{Spec-Bench, all 480 prompts, for Qwen3-8B $\leftarrow$ Qwen3-4B under the Table~\ref{tab:main} protocol. $\pm$ is the std. dev across fits. ``Same outputs'' counts prompts on which every fit reproduces the native drafter exactly.}\label{tab:x-specbench}' + '\n'
-t += r'\begin{tabular}{@{}lrrrrrr@{}}\toprule' + '\nMethod & Fits & Throughput (tokens/s) & $\\tau$ & $\\times$native & $\\times$AR & Same outputs\\\\\\midrule\n' + '\n'.join(rows) + '\n' + r'\bottomrule\end{tabular}' + '\n\n'
+t += r'\caption{Spec-Bench, all 480 prompts, for Qwen3-8B $\leftarrow$ Qwen3-4B under the Table~\ref{tab:main} protocol. $\pm$ is the std. dev across fits.}\label{tab:x-specbench}' + '\n'
+t += r'\begin{tabular}{@{}lrrrrr@{}}\toprule' + '\nMethod & Fits & Throughput (tokens/s) & $\\tau$ & $\\times$native & $\\times$AR\\\\\\midrule\n' + '\n'.join(rows) + '\n' + r'\bottomrule\end{tabular}' + '\n\n'
 t += r'\vspace{6pt}' + '\n' + r'\begin{tabular}{@{}l' + 'r' * len(CATS) + r'@{}}\toprule' + '\nThroughput / native & ' + ' & '.join(c for _, c in CATS) + r'\\\midrule' + '\n'
 for key, name, getter in [('math_fits', 'Math fits', lambda c: F['math_fits']['scopes'][c]['x_native']), ('chat_fits', 'Chat fits', lambda c: F['chat_fits']['scopes'][c]['x_native']), ('mapped_mixed', 'Mixed fit', lambda c: A['mapped_mixed']['scopes'][c]['x_native'])]:
     t += name + ' & ' + ' & '.join(f'{getter(c):.3f}' for c, _ in CATS) + r'\\' + '\n'
@@ -29,7 +29,7 @@ t += r'\bottomrule\end{tabular}\end{table}' + '\n'
 import sys; sys.path.insert(0, str(P)); from table_style import ranked
 # Main table: the mixed fit only (math-only and chat fits stay in the appendix table). Rows: native drafter and
 # RelaySpec speedup over AR (bold: faster), then an italic RelaySpec row relative to the native drafter. No tau.
-CAT = CATS + [('overall', 'Overall')]
+CAT = [('overall', 'Overall')]  # main text: overall only (per-task values stay in the appendix table)
 nat, mix = A['native']['scopes'], A['mapped_mixed']['scopes']
 cols = [ranked([nat[c]['x_ar'], mix[c]['x_ar']], lambda v: f'{v:.2f}$\\times$', underline_min=99) for c, _ in CAT]
 rows_main = ['Native drafter & ' + ' & '.join(c[0] for c in cols) + r' \\',

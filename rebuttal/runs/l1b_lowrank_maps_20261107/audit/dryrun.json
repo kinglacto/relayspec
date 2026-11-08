@@ -1,0 +1,182 @@
+{
+ "passed": true,
+ "steps": [
+  {
+   "cmd": "l1b_audit_pca.py /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "kicad PASS {'shape': True, 'l1_shape': True, 'samples': True, 'orthogonality': True, 'pca_py': True} bitwise-L1",
+    "nanocoder PASS {'shape': True, 'l1_shape': True, 'samples': True, 'orthogonality': True, 'pca_py': True} bitwise-L1",
+    "PCA RELEASED: validation/pca_sha256.json"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_fits.py --stage preflight /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "4b_nanocoder_subset43_maps_r768_lr1e-3           PASS []",
+    "4b_nanocoder_subset43_maps_full_lr1e-3           PASS I2 contract=True step1=True step2 rel 0.00e+00 []",
+    "NOT RELEASED"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_fits.py --stage preflight /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "4b_nanocoder_subset43_maps_r768_lr1e-3           PASS []",
+    "4b_nanocoder_subset43_maps_full_lr1e-3           PASS I2 contract=True step1=True step2 rel 0.00e+00 []",
+    "RELEASED 60 sweep fits"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_evals.py --stage preflight /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "nanocoder/test/native    PASS inputs=8 []",
+    "nanocoder/test/mapped    PASS inputs=8 []",
+    "NOT RELEASED"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_evals.py --stage preflight /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "nanocoder/test/native    PASS inputs=8 []",
+    "nanocoder/test/mapped    PASS inputs=8 []",
+    "RELEASED 9 native test evaluations; test and derived dev templates staged"
+   ]
+  },
+  {
+   "cmd": "l1b_jobs.py --stage renderable",
+   "ok": true,
+   "tail": [
+    "{\"stage\": \"dev\", \"jobs\": 60, \"gpu_jobs\": 60, \"cpu_jobs\": 0, \"estimated_gpu_hours\": 4.23, \"time_limit_envelope_gpu_hours\": 25.0, \"estimated_wall_hours\": 1.06, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}",
+    "{\"stage\": \"ref_eval\", \"jobs\": 7, \"gpu_jobs\": 7, \"cpu_jobs\": 0, \"estimated_gpu_hours\": 1.01, \"time_limit_envelope_gpu_hours\": 3.83, \"estimated_wall_hours\": 0.27, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}",
+    "{\"stage\": \"s2_fit_preflight\", \"jobs\": 13, \"gpu_jobs\": 13, \"cpu_jobs\": 0, \"estimated_gpu_hours\": 0.22, \"time_limit_envelope_gpu_hours\": 4.33, \"estimated_wall_hours\": 0.06, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_evals.py --stage dev /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "dev releases staged for 60 checkpoints; skipped []"
+   ]
+  },
+  {
+   "cmd": "l1b_select.py /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "maps_r768        math       3e-5:100.5/5.00 1e-4:110.5/5.00 3e-4:120.6/5.00 1e-3:130.7/5.00  -> 1e-3",
+    "maps_r768        kicad      3e-5:100.5/5.00 1e-4:110.5/5.00 3e-4:120.6/5.00 1e-3:130.6/5.00  -> 1e-3",
+    "maps_r768        nanocoder  3e-5:100.5/5.00 1e-4:110.6/5.00 3e-4:120.6/5.00 1e-3:130.6/5.00  -> 1e-3"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_fits.py --stage final",
+   "ok": true,
+   "tail": [
+    "RELEASED 15 final fits"
+   ]
+  },
+  {
+   "cmd": "l1b_jobs.py --stage final_fit",
+   "ok": true,
+   "tail": [
+    "{\"stage\": \"final_fit\", \"jobs\": 18, \"gpu_jobs\": 15, \"cpu_jobs\": 3, \"estimated_gpu_hours\": 2.03, \"time_limit_envelope_gpu_hours\": 12.5, \"estimated_wall_hours\": 0.52, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_evals.py --stage test /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "test releases staged for 30 checkpoints; skipped []"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_evals.py --stage ref",
+   "ok": true,
+   "tail": [
+    "RELEASED 7 default-LR readout evaluations"
+   ]
+  },
+  {
+   "cmd": "l1b_jobs.py --stage test",
+   "ok": true,
+   "tail": [
+    "{\"stage\": \"test\", \"jobs\": 39, \"gpu_jobs\": 39, \"cpu_jobs\": 0, \"estimated_gpu_hours\": 5.31, \"time_limit_envelope_gpu_hours\": 19.5, \"estimated_wall_hours\": 1.35, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}"
+   ]
+  },
+  {
+   "cmd": "l1b_jobs.py --stage ref_eval",
+   "ok": true,
+   "tail": [
+    "{\"stage\": \"ref_eval\", \"jobs\": 7, \"gpu_jobs\": 7, \"cpu_jobs\": 0, \"estimated_gpu_hours\": 1.01, \"time_limit_envelope_gpu_hours\": 3.83, \"estimated_wall_hours\": 0.27, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}"
+   ]
+  },
+  {
+   "cmd": "l1b_bind.py",
+   "ok": true,
+   "tail": [
+    "body_r16 {'math': '1e-3', 'kicad': '1e-3', 'nanocoder': '1e-3'}",
+    "body_r64 {'math': '1e-3', 'kicad': '1e-3', 'nanocoder': '3e-4'}",
+    "S2 BOUND"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_fits.py --stage s2_preflight /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "4b_nanocoder_subset43_body_r64_lr1e-3_n2048          PASS I3=True []",
+    "4b_math_subset43_mapsdelta_r180_lr1e-3_n16           PASS I3=True []",
+    "S2_FIT_PREFLIGHTS_PASSED"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_fits.py --stage s2_release",
+   "ok": true,
+   "tail": [
+    "RELEASED 39 stage-2 fits"
+   ]
+  },
+  {
+   "cmd": "l1b_jobs.py --stage s2_fit",
+   "ok": true,
+   "tail": [
+    "{\"stage\": \"s2_fit\", \"jobs\": 42, \"gpu_jobs\": 39, \"cpu_jobs\": 3, \"estimated_gpu_hours\": 1.55, \"time_limit_envelope_gpu_hours\": 19.5, \"estimated_wall_hours\": 0.39, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}"
+   ]
+  },
+  {
+   "cmd": "l1b_audit_evals.py --stage s2 /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "stage-2 test releases staged for 39 checkpoints; skipped []"
+   ]
+  },
+  {
+   "cmd": "l1b_jobs.py --stage s2_eval",
+   "ok": true,
+   "tail": [
+    "{\"stage\": \"s2_eval\", \"jobs\": 39, \"gpu_jobs\": 39, \"cpu_jobs\": 0, \"estimated_gpu_hours\": 6.98, \"time_limit_envelope_gpu_hours\": 21.67, \"estimated_wall_hours\": 1.76, \"max_concurrent_gpus\": 4, \"node\": \"node08\", \"lanes\": 4}"
+   ]
+  },
+  {
+   "cmd": "l1b_aggregate.py /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy --l45-results /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/l45_results.json",
+   "ok": true,
+   "tail": [
+    "- mapsdelta_r384 math: 3e-5 105.5/5.00; 1e-4 115.6/5.00; 3e-4 125.7/5.00; 1e-3 135.6/5.00 -> 1e-3",
+    "- mapsdelta_r384 kicad: 3e-5 105.6/5.00; 1e-4 115.6/5.00; 3e-4 125.7/5.00; 1e-3 135.7/5.00 -> 1e-3",
+    "- mapsdelta_r384 nanocoder: 3e-5 105.6/5.00; 1e-4 115.6/5.00; 3e-4 125.6/5.00; 1e-3 135.7/5."
+   ]
+  },
+  {
+   "cmd": "l1b_verify.py /tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/l1b_dryrun/node_copy",
+   "ok": true,
+   "tail": [
+    "C2 kicad/test/mapped 87808d116b30: differs in ['checkpoint_sha', 'code.l1b/l1b_eval.py'] UNEXPECTED=none",
+    "C2 nanocoder/test/native b5d48748157c: differs in ['code.l1b/l1b_eval.py'] UNEXPECTED=none",
+    "CONTRACTS IDENTICAL TO L1/L45/PAPER EXCEPT THE PRE-REGISTERED VARIABLES"
+   ]
+  }
+ ],
+ "results_md_head": "# L1b results (generated by l1b_aggregate.py; every run reported)\n\n## Stage 1: small maps under L1's protocol (dev-selected LR; test, 128 Table-2 prompts, 1 pass per checkpoint)\n\nx native = TPS / this campaign's native (3 passes); mean over subsets 43/44 [both]; HM over targets. Last column: HM with L1's native (for reading beside L1's rows).\n\n| Arm | Params (M) | \u2248 LoRA | GSM8K | KiCad | NanoCoder | HM | HM (x L1 native) |\n|---|---:|---|---|---|---|---:|---:|\n| mapsdelta_r180 | 4.61 | body_r16 (4,587,520) | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 [1.400, 1.401] lr 1e-3 tau 5.00 | 1.400 | 1.305 |\n| mapsdelta_r384 | 9.83 | 1/2 body_r64 (9,175,040) | 1.400 [1.400, 1.401] lr 1e-3 tau 5.00 | 1.401 [1.400, 1.401] lr 1e-3 tau 5.00 | 1.400 [1.401, 1.400] lr 1e-3 tau 5.00 | 1.400 | 1.305 |\n| mapsdelta_r768 | 19.66 | 1/2 body_r128 (18,350,080) | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 [1.401, 1.400] lr 1e-3 tau 5.00 | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 | 1.305 |\n| maps_r384 | 9.83 | 1/2 body_r64 | 1.400 [1.400, 1.401] lr 1e-3 tau 5.00 | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 | 1.305 |\n| maps_r768 | 19.66 | 1/2 body_r128 | 1.400 [1.400, 1.401] lr 1e-3 tau 5.00 | 1.400 [1.400, 1.400] lr 1e-3 tau 5.00 | 1.400 [1.401, 1.400] lr 1e-3 tau 5.00 | 1.400 | 1.305 |\n\nL1 rows (L1 campaign, x L1 native; reprinted from L1 results.json):\n\n| Arm | Params (M) | GSM8K | KiCad | NanoCoder | HM |\n|---|---:|---:|---:|---:|---:|\n| maps_full | 32.77 | 1.386 | 2.198 | 1.105 | 1.441 |\n| maps_r128 | 3.28 | 1.065 | 1.971 | 0.753 | 1.081 |\n| fusion_delta | 32.77 | 1.326 | 2.088 | 1.113 | 1.408 |\n| body_r16 | 4.59 | 1.397 | 2.069 | 1.139 | 1.444 |\n| body_r64 | 18.35 | 1.392 | 2.286 | 1.079 | 1.441 |\n| body_r128 | 36.70 | 1.358 | 2.441 | 1.108 | 1.464 |\n| body_r256 | 73.40 | 1.446 | 2.302 | 1.135 | 1.495 |\n| body_r11 | 3.15 | 1.402 | 2.204 | 1.120 | 1.457 |\n| mapsfull_body_r128 | 69.47 | 1.362 | 2.302 | 1.082 | 1.433 |\n\n| Target | native TPS this campaign (passes) | tau | L1 native TPS | drift |\n|---|---|---:|---:|---:|\n| GSM8K | 130.63 (130.6, 130.6, 130.7) | 5.000 | 129.22 | 1.011 |\n| KiCad | 130.61 (130.6, 130.6, 130.6) | 5.000 | 143.89 | 0.908 |\n| NanoCoder | 130.63 (130.6, 130.7, 130.6) | 5.000 | 147.34 | 0.887 |\n\n### Dev sweep (subset 43, L1's 64 dev prompts, one pass): TPS / tau -> selected\n\n- mapsdelta_r180 math: 3e-5 105.6/5.00; 1e-4 115.5/5.00; 3e-4 125.6/5.00; 1e-3 135.6/5.00 -> 1e-3\n- mapsdelta_r180 kicad: 3e-5 105.6/5.00; 1e-4 115.6/5.00; 3e-4 125.6/5.00; 1e-3 135.6/5.00 -> 1e-3\n- mapsdelta_r180 nanocoder: 3e-5 105.5/5.00; 1e-4 115.6/5.00; 3e-4 125.6/5.00; 1e-3 135.7/5.00 -> 1e-3\n- mapsdelta_r384 math: 3e-5 105.5/5.00; 1e-4 115.6/5.00; 3e-4 125.7/5.00; 1e-3 135.6/5.00 -> 1e-3\n- mapsdelta_r384 kicad: 3e-5 105.6/5.00; 1e-4 115.6/5.00; 3e-4 125.7/5.00; 1e-3 135.7/5.00 -> 1e-3\n- mapsdelta_r384 nanocoder: 3e-5 105.6/5.00; 1e-4 115.6/5.00; 3e-4 125.6/5.00; 1e-3 135.7/5.\n"
+}

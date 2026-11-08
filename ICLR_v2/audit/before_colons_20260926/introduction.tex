@@ -1,0 +1,31 @@
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/relayspec_overview_v3.pdf}
+\caption{RelaySpec overview. (a) A feature-conditioned drafter trained for one target degrades when the target is fine-tuned and fails when it is replaced. (b) RelaySpec trains only the linear maps $W_i$ in front of the frozen fusion blocks $F_i$ and merges them into the fusion projection for inference. For the Qwen3-8B target with the Qwen3-4B drafter, the new-target, original-target and drafter widths are $d_t=4096$ and $d_r=d_d=2560$. Details: Appendices~\ref{app:models} and~\ref{app:audit-recipes}.}
+\label{fig:relayspec-overview}
+\end{figure}
+
+As large language models become more capable and are deployed across more tasks, the latency and cost of generating their outputs become increasingly important. Autoregressive decoding generates one token at a time from a transformer decoder. This serial computation creates a performance bottleneck and can leave modern GPUs underutilized~\citep{cai2024medusa}.
+
+Speculative decoding accelerates a language model, called the \emph{target}, using a smaller model or prediction module, called the \emph{drafter}. The drafter proposes several candidate tokens, and the target checks them in parallel. Verification keeps an accepted prefix and replaces the first rejected proposal with a correction token. Appropriate acceptance and correction rules preserve the target's output distribution~\citep{leviathan2023speculative,chen2023sampling}. Speedup depends primarily on the length of the accepted prefix in each proposed block, together with the time spent drafting and verifying that block; see~\citet{xia2024survey} for a broader survey.
+
+Recent high performance drafters condition on the target's own hidden states. EAGLE drafts autoregressively in feature space, starting from the target's hidden states just before the language-model head~\citep{li2024eagle}; EAGLE-3 instead fuses low, middle and high level features taken from three target layers~\citep{li2025eagle3}. DFlash reads hidden states from five fixed target layers, combines them through a fusion projection and RMSNorm, and supplies the fused context as keys and values to every drafter layer, predicting a whole block of tokens in one block-diffusion pass~\citep{chen2026dflash}. In both families, the drafter's input interface is trained against one target's features.
+
+This dependence degrades the drafter when a LoRA adapter~\citep{hu2022lora} is added to the target model and can make it incompatible when the target model itself changes. Hidden states and (possibly) their dimensions change, thus also changing the preferred continuations that the drafter is required to predict. Retraining target-specific drafters from scratch increases training and maintenance costs. Can we instead reuse an existing drafter by adapting only its target-feature inputs for cases where no native drafter for the new target exists?
+
+We introduce RelaySpec, which learns one linear map per target feature stream before the drafter's original fusion projection (Figure~\ref{fig:relayspec-overview}). Only these maps are trained; the target and drafter remain frozen. Before inference, we multiply each map into its corresponding fusion block, producing one effective projection with no separate mapping operation, thus adding minimal additional latency overhead at that specific layer.
+
+RelaySpec uses training signals that match the change in the feature interface. For a LoRA-fine-tuned target, identity-initialized maps preserve the existing interface and receive token supervision. For cross-model transfer, the maps are trained to reconstruct the original target's features and fused context. Figure~\ref{fig:headline} shows the resulting throughput. Our contributions are:
+\begin{itemize}
+\item \textbf{Input-only adaptation:} We adapt an existing feature-conditioned drafter with per-stream linear maps and merge them into its fusion projection, leaving its transformer unchanged.
+\item \textbf{LoRA and cross-model transfer:} Token supervision speeds up LoRA-fine-tuned targets by up to 2.09$\times$ over the unadapted drafter and outperforms SD$^2$; feature reconstruction with in-domain fitting data reaches 94--100\% of a native drafter's throughput on Qwen3-8B from a few thousand target trajectories.
+\item \textbf{Generalization:} We demonstrate adaptation with DFlash and EAGLE-3 drafters, and show generalization across different GPU architectures.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{.485\linewidth}\centering\includegraphics[width=\linewidth]{figures/opening_lora.pdf}\end{minipage}\hfill
+\begin{minipage}{.485\linewidth}\centering\includegraphics[width=\linewidth]{figures/opening_cross.pdf}\end{minipage}
+\caption{Single-request speedups on 128 prompts per workload. RelaySpec bars average three fits (error bars: std. dev). Details: Tables~\ref{tab:main} and~\ref{tab:same-domain} and Appendix~\ref{app:expansion}.}
+\label{fig:headline}
+\end{figure}

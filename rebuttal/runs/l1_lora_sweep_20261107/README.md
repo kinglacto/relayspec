@@ -1,0 +1,453 @@
+# L1–L3: tuned drafter-LoRA vs. maps (with S1 data regeneration). Pre-registered 2026-11-07, prepared and not launched
+
+Plan items **S1, L1, L2, L3** ([`../../plan.md`](../../plan.md) §3.0/§3.3). The package answers:
+
+| Reviewer × point | Question | Item |
+|---|---|---|
+| **aBh8 W1** (weak reject): "LoRA-tuning the drafter is the comparison that matters" | After *each* method gets its own learning rate, how do the five per-stream maps compare with drafter-body LoRA at several ranks? Is the Table 21 gap (maps HM 1.445 vs. body LoRA 1.418) an LR artifact? | L1 |
+| aBh8 W1 ("the frozen drafter does not buy much") | At equal trainable parameters (rank-128 maps, 3.28 M, vs. body LoRA r11, 3.15 M), which adapts better? | L2 |
+| aBh8 W1 | Do the maps add anything when they are trained together with a drafter LoRA? | L3 |
+| **UbxB W1/Q1**, **24zd W1/Q1** | Was the direct fusion-projection update (`fusion_delta`, Table 21 HM 1.263) tuned with its own learning rate? | L1 |
+
+Nothing has been submitted. Turing was used read-only: `ls`, `cat`, `sha256sum`, `sacct`, `sinfo` and `df`, plus `find`, `du`, `squeue` and one `python3` call that only read JSON files. Every flag in
+[`execution_policy.json`](execution_policy.json) is `false`. The design below was fixed before any S1, L1, L2 or L3 output existed.
+After the first job is submitted, nothing in §2 may change. Any later change must go in an amendment section that records its date and reason.
+
+## 1. What Table 21 used, and what has to be regenerated
+
+Table 21 is `ICLR_v2/generated/placement_rows.tex`, rendered by `ICLR_v2/build_expansion.py` from
+`experiments/paper_expansion_20260919/results/<d>_architecture_greedy.json`. Its setup was:
+
+- **Fits:** the E2 placement study, `experiments/paper_expansion_20260919/fit_lora.py`.
+  - Kinds: `maps_full`, `fusion_delta`, `body_r128`, `joint_auf` and `maps_r128`.
+  - Data: the two training subsets 43 and 44, 4,096 examples each.
+  - Recipe: AUF loss, 32 anchors, 512 updates, global batch 8 (2 GPUs × microbatch 2 × accumulation 2), AdamW with LR 1e-4 and weight decay 0, 5% warmup then cosine, gradient clipping 1, seed 42, final checkpoint.
+- **Evaluation:** `experiments/paper_expansion_20260919/evaluate.py`.
+  - 128 Table-2 prompts, from `experiments/dflash_auf32_20260912/setup/<d>_eval.json`.
+  - Transformers BF16 with SDPA attention, greedy decoding, **2,048-token cap for all three targets** (KiCad included: 111/128 cap hits). Two 64-token warmups.
+  - Timing passes: `maps_full` 3 per checkpoint, every other placement 1. Native: 3 passes.
+  - ×native = mean request TPS ÷ mean native TPS. HM is the harmonic mean over the three targets.
+  - The KiCad 8,192-token results come from older placement runs and the EAGLE evaluation, not from Table 21.
+
+**Lost (scratch purged):** the 30 Table 21 fits, every E2 LoRA feature tensor, the E2 manifests, and the newly collected
+E2 rollouts for math and NanoCoder.
+
+**Preserved, and exactly recoverable** (all checks below run locally with `prepare_reference.py`):
+
+| Asset | Source | Verification |
+|---|---|---|
+| The six E2 fit manifests (item order, IDs, lengths, prompt hashes) | rebuilt from `prompt_data/4b_<d>_subset{43,44}.json`, `validation/cache_reuse_4b_<d>_approved.json`, the 21-Sep cleanup audits (lengths of every new record) and the tokenizers | `digest()` equals the `manifest_contract` in every E2 fit summary, **6/6** |
+| Token IDs of the records E2 reused from the original cohort (math 3,267, NanoCoder 1,658, KiCad 1,848) | `experiments/eagle_repeats_20260925/tokens/<d>_reused.json.gz` | verified 2026-09-25 against the historical EAGLE paired token hashes |
+| Token IDs of **all** KiCad subset-43/44 records, in E2 order | `~/rebuttal_backup_20261006/node09/.../eagle_repeats_20260925/sources/kicad_subset{43,44}` (256 shards) | all 256 SHA-256 equal the 2026-09-25 staging audit (`data/reference/kicad_sources_remote_sha256.txt`) |
+| E2 collection contracts | the bounded preflight `contract.json` (local `validation/remote_audit/…`) with `code` set to the current `collect_missing.py` | the digest equals the **released** keys `b71ac776…` (math), `415003e9…` (KiCad), `457c49a2…` (NanoCoder), **3/3** |
+| E2 fit contracts | summary fields plus the evaluation-time code map (KiCad: plus the two `restore_t4_*` scripts) | **30/30** digests equal |
+| Target LoRA adapters | HF pinned revisions (below); KiCad and NanoCoder are also local | SHA-256 equal the paper evaluation contracts' `artifact_sha256` |
+| Evaluation and warmup prompt files | `~/spec_decode/transfer_staging/full_maps_nano/family/setup/` | six SHA-256 equal the contracts' `eval_sha`/`warmup_sha` |
+
+**Must be regenerated:** the 2,705 math and 5,618 NanoCoder rollouts that E2 newly collected, and the features of every record.
+
+## 2. Pre-registered design
+
+### 2.1 Arms
+
+These are the only variables. Learning-rate grid: {3e-5, 1e-4, 3e-4, 1e-3}.
+
+| Arm | `--kind` | Trainable params | Study | How it is built |
+|---|---|---:|---|---|
+| Five per-stream maps (identity init) | `maps_full` | 32,768,000 | L1, L3 | paper code |
+| Rank-128 whole maps | `maps_r128` | 3,276,800 | L1, L2 | paper code; PCA source D2 |
+| Direct fusion-projection update | `fusion_delta` | 32,768,000 | L1 | paper code |
+| Drafter body LoRA r16 | `body_r16` | 4,587,520 | L1 | paper `build()`, `VARIANTS` extended |
+| Drafter body LoRA r64 | `body_r64` | 18,350,080 | L1 | paper `build()`, `VARIANTS` extended |
+| Drafter body LoRA r128 (the paper's `body_r128`) | `body_r128` | 36,700,160 | L1, L3 | paper code |
+| Drafter body LoRA r256 | `body_r256` | 73,400,320 | L1 | paper `build()`, `VARIANTS` extended |
+| Drafter body LoRA r11 (parameter-matched to `maps_r128`) | `body_r11` | 3,153,920 | L2 | paper `build()`, `VARIANTS` extended |
+| Maps + body LoRA r128, trained jointly | `mapsfull_body_r128` | 69,468,160 | L3 | one added build branch (§4) |
+
+All counts were checked on the meta device with the unchanged historical classes (`test_cpu.py` T3).
+
+- Body LoRA trains q/k/v/o/gate/up/down in all 5 draft layers, with alpha = 2r as in the paper's `body_r128`. That is 286,720 parameters per rank.
+- **L2 rank choice:** r11 is the integer rank closest to `maps_r128`: 3,153,920 parameters, which is −122,880 (−3.75%). r12 would be 3,440,640 (+5.0%).
+- **L3 learning rate:** the joint arm uses one LR for all of its parameters, on the same grid.
+
+### 2.2 Fixed recipe
+
+This is the paper's placement recipe: the code of `fit_lora.py`, unchanged.
+
+- Data: the S1 data for subsets 43 and 44, 4,096 examples each, in the E2 manifest item order. Response cap 4,096.
+- Loss and anchors: AUF loss (`dflash_auf32_20260912/objectives.py`), 32 anchors.
+- Optimization: 512 updates (one epoch); global batch 8 on 2 GPUs (DDP), microbatch 2, gradient accumulation 2. AdamW with weight decay 0, linear warmup over 5% of steps, then cosine to 0, gradient clipping at 1.
+- Seeds and checkpoint: seed 42 for initialization, shuffle and anchors (`42000 + rank·3000 + microbatch`); final checkpoint.
+- Export: folded into a standard drafter `model.safetensors` by the paper's `export()`.
+
+The only quantities that vary are the learning rate and the arm.
+
+### 2.3 Sweep design (budget-driven, fixed now)
+
+- All 9 arms × 4 LRs × 3 targets are fitted on **subset 43**: 108 fits.
+- The LR is selected on the dev split (§2.4) for each **(arm, target)**, using the subset-43 fits.
+- **Subset 44** is fitted only at the selected LR: 27 fits.
+- The selected configuration is then evaluated on the 128 Table-2 prompts for both subsets (§2.5).
+
+The full four-LR dev table is reported for every arm.
+
+### 2.4 Dev split and selection rule
+
+**Dev split** ([`build_dev_split.py`](build_dev_split.py), files `data/dev/<d>_dev.json`). No frozen dev split exists for these LoRA targets.
+
+Each target's original evaluation builder is re-run and must reproduce the 128 Table-2 prompts exactly, in order (checked):
+
+| Target | Builder | Table-2 rule |
+|---|---|---|
+| GSM8K | `dflash_lora_rank_20260907/prepare_confirmation.py` | GSM8K test, `Random(20260907)`, pilot train/eval hashes excluded |
+| KiCad | `dflash_kicad_mapping_20260908/prepare_data.py` | publisher 2% validation split, `Random(20260908)`, `quality.json` order |
+| NanoCoder | `dflash_nanocoder_20260909/prepare_data.py` | CodeAlpaca test, `Random(20260909)`, ≤3,072 prompt tokens, not in train |
+
+Selection then works as follows:
+
+1. **Candidates** are the items that follow the 128th Table-2 item, in the same order.
+2. **Exclusion.** A candidate is skipped if its source ID, template group, normalized prompt or rendered token list appears in any repository JSON/JSONL. The E2a scanner's key functions are used unchanged; the E2a and E2b cohorts are included. The only exceptions are enumerated candidate lists and raw source files:
+   - the matched-domain candidate lists;
+   - KiCad `quality.json` and its copy;
+   - the KiCad publisher `train.jsonl` that both splits come from. GSM8K and CodeAlpaca sources are parquet files, which the scanner never reads.
+3. **Selection.** The first **64** survivors are the dev split. The next 64 are a sealed reserve, never evaluated.
+
+The file interleaves dev and reserve rows, so `evaluate.py --workers 2 --worker 0` evaluates exactly the dev rows (`rows[0::2]`). The unchanged evaluator requires 128 rows.
+
+The bounded `--preflight` of `evaluate.py` samples the whole file. It is therefore **not** run on the dev file. The dev contract is derived from the audited test preflight by replacing `case.eval`, `case.l1_split` and `eval_sha` (§6, G5).
+
+| Target | Inspected | Skipped as exposed (main sources) | Dev / Table-2 mean prompt tokens | File SHA-256 |
+|---|---:|---|---|---|
+| GSM8K | 235 | 107 (cross-model GSM dev/confirmation, E2a fresh GSM, Spec-Bench) | 95.6 / 98.1 | `8ce8babc…` |
+| KiCad | 138 | 10 (E2 training pools/subsets, other KiCad train sets, probes) | 298.4 / 299.7 | `4b7f80bc…` |
+| NanoCoder | 152 | 24 (matched-domain CodeAlpaca dev/confirmation, E2a/E2b CodeAlpaca cohorts) | 56.7 / 57.0 | `682ffb26…` |
+
+All the evidence is in `data/dev/dev_provenance.json` and `exposure_attribution.json`. The dev split overlaps neither the Table-2 prompts nor the training subsets (`test_cpu.py` T4).
+
+**Selection rule** ([`select_lr.py`](select_lr.py)). It is applied separately to each (arm, target), on one timing pass over the 64 dev prompts of the subset-43 fit:
+
+1. Score each LR by its dev **mean request TPS**, computed with the paper's `aggregate.metrics`.
+2. Every LR within **2%** of the best TPS counts as tied. Single-pass timing noise is 1–3% (Table 21 passes).
+3. Among tied LRs, the higher pooled acceptance **τ** wins (τ is deterministic under greedy decoding). If τ is equal, the higher TPS wins; if that is also equal, the smaller LR.
+4. Diverged or failed fits are not retried. They are recorded and excluded. Infrastructure failures (node fault or preemption) are resumed from `resume.pt` with the identical contract.
+
+Test prompts are never used for selection.
+
+### 2.5 Test evaluation and reporting
+
+Every evaluation uses the canonical evaluator with its own contract:
+
+- the 128 Table-2 prompts;
+- Transformers BF16 SDPA, greedy, seed 0, cap 2,048, the paper's warmup;
+- node08 L40S.
+
+| Item | Rule |
+|---|---|
+| Timing passes | Paper convention: `maps_full` 3 passes per checkpoint, every other arm 1 |
+| Native drafter | Re-measured in the same campaign: test passes 0/1/2, dev pass 0. The paper's native (one imported historical pass plus two passes from 7 weeks ago, partly on node09) is shown only as a drift check |
+| Per-target figure | ×native per subset; the mean over subsets 43/44 is reported with both values |
+| Summary | HM over the three targets (Table 21 format) |
+| Other metrics | τ, cap hits and parameters for every arm |
+
+Every run is reported: the full dev sweep, every test cell, and any failure. The paper's Table 21 numbers (LR 1e-4,
+original E2 data) are printed beside the arms for reference only.
+
+For arms whose selected LR is 1e-4, the fit loss curves are compared step by step with the paper's E2 fits
+(`audit_fits.py --stage check`). This is the replication check on regenerated data.
+
+**Optional extensions.** These are not run by default; any decision to run them is made before test outputs exist and is recorded here:
+
+- **O1:** 3 timing passes for every selected arm, as in plan.md ground rule 4 (+13.7 GPU-h).
+- **O2:** test evaluation at LR 1e-4 of the paper arms not selected at 1e-4 (≤ +10 GPU-h).
+
+## 3. S1: regenerating the LoRA-target data exactly as E2 produced it
+
+1. **KiCad (no decoding).** The 5,215 newly collected and 1,848 reused token sequences are staged from the backup shards and the token bundle.
+2. **Math and NanoCoder rollouts.** [`s1_generate.py`](s1_generate.py) runs the **unchanged** E2 collector `collect_missing.py` (`b4284de4`, the collector of the released E2 contracts) in its generate stage.
+   - Settings: vLLM 0.28.0 greedy, seed 42, TP 1, 128 sequences, 8,192 batch tokens, prefix cache off, live target LoRA.
+   - The missing-ID set is identical to E2's, because it is computed from the same cohort and inventory files.
+   - Its contract key must equal E2's released key: the gate in `audit_s1.py`.
+   - Source substitutions: only two lines, both output locations.
+3. **Features for every record** (union of subsets 43/44: math 5,972, KiCad 7,063, NanoCoder 7,276). [`s1_capture.py`](s1_capture.py) calls the **unchanged** `capture_lora4b.capture_dense()`:
+   - original vLLM pooling `CaptureQwen3ForCausalLM`, live LoRA, taps 2/10/18/26/34;
+   - 12,800-wide dense BF16 output, `VLLM_BATCH_INVARIANT=1`.
+
+   This is the path E2 used for its new records. Every record is checked against the reconstructed E2 manifest: ID, prompt hash, and the exact E2 length for preserved sequences.
+4. **Manifests.** [`s1_bind.py`](s1_bind.py) writes them with E2's item order and length rule. All bind_selected/prepare_subsets checks are re-run on every feature file.
+5. **PCA bases for `maps_r128`.** [`s1_pca.py`](s1_pca.py) runs the unchanged `dflash_five_ba32_20260912/pca.py` (D2).
+
+**Bounded gates before the full S1:**
+
+- 4 regenerated rollouts per target must be **token-identical** to the paper's E2 preflight rollouts.
+- 3 recaptured preflight tensors per target must be **bit-identical** to the paper's preflight features. Both references are stored as hashes in `data/reference/paper_preflight_<d>.json`.
+
+A divergence blocks the release unless the reviewer accepts it with a written reason (`--accept-divergence`). The
+full gate reports the fraction of regenerated records whose E2 length is reproduced.
+
+Storage on node08 `/scratch` is about 0.75 TB of features: KiCad ≈ 0.66 TB. About 14 TB is free.
+
+## 4. Code reuse
+
+All reused code is unchanged and SHA-256-pinned in [`pinned.py`](pinned.py); every wrapper refuses to run on a mismatch.
+
+| Reused file | SHA-256 | Used by |
+|---|---|---|
+| `experiments/paper_expansion_20260919/fit_lora.py` | `ffda0371…` | `l1_fit.py` (AST transform below) |
+| `…/paper_expansion_20260919/evaluate.py` | `ddc05c57…` (= every 4B Table 21 contract) | `l1_eval.py` |
+| `…/paper_expansion_20260919/common.py` | `65187d9d…` | all |
+| `…/paper_expansion_20260919/collect_missing.py` | `b4284de4…` (released E2 collector) | `s1_generate.py` |
+| `…/paper_expansion_20260919/capture_lora4b.py` | `7bf2dae8…` | `s1_capture.py` |
+| `…/paper_expansion_20260919/aggregate.py` | `69a00fc2…` | `select_lr.py`, `aggregate.py` (metrics) |
+| `experiments/dflash_auf32_20260912/{model,objectives,common}.py` | `05c2ff57…`, `0e148eeb…`, `7ab8b573…` (= E2 fit pins) | fits |
+| `experiments/dflash_five_ba32_20260912/{model,objectives,common,pca}.py` | `40c7a57d…`, `0e148eeb…`, `7ab8b573…`, `f558f26d…` | `maps_r128`, PCA |
+| `experiments/dflash_lora_pilot_20260906/{capture_runtime,sampling}.py` | `d65f1baa…`, `2b8935ff…` (= E2 collection pins) | capture |
+| `experiments/dflash_transformers_20260912/upstream/dflash/model.py` | `f55b7fe0…` | evaluation, capture pin |
+| SpecForge `modeling/draft/dflash.py`, `algorithms/common/dflash_family_model.py` | `97af112a…`, `92cee15b…` | fits |
+| `experiments/eagle_repeats_20260925/tokens/{math,kicad,nanocoder}_reused.json.gz` | `03945c56…`, `2f3c832f…`, `ec7d2ebf…` | S1 tokens |
+
+**How the recipe stays the paper's.** The contract diff tooling is [`verify_contracts.py`](verify_contracts.py): the static part runs now; the run-time part takes node copies.
+
+- **`fit_lora.py`: one AST transformation.** The LR is not a CLI option: it is the literal `1e-4` in four places (lines 103 contract, 119 AdamW, 162 schedule peak, 203 summary).
+  - Those four literals become the name `LR`, and the `--kind` choices literal (line 79) becomes `KINDS`.
+  - Substituting them back gives an AST identical to the original. This is proved in `verify_contracts.py` S1 and `test_cpu.py` T1/T2.
+  - At LR 1e-4 the code is the paper's code.
+- **Rebound module-level names** (the `e2a_eval.py` pattern):
+  - `HERE` → this package;
+  - `execution_guard` → this policy;
+  - `source_hashes` → canonical + wrapper + PCA hashes;
+  - `identity` → `…_lr<tag>`;
+  - `load_model` → **calls the original**. For new kinds it first imports the same historical `model` module with the same environment, then:
+    - `body_rN` appends the kind to `VARIANTS`, so the unchanged `build()` parses the rank;
+    - `mapsfull_body_r128` (**the minimal L3 wrapper**) runs `build('body_r128')` unchanged, then sets `draft.fc = MapProjection(fc.weight, 0)`, the unchanged `maps_full` projection. Doing it in this order matters: PEFT's injection freezes all non-adapter parameters (T3 demonstrates this). The LoRA init consumes the same RNG draws as the `body_r128` arm, and the identity maps consume none. Loss, loop and `export()` (which already merges LoRA layers *and* `MapProjection`) are unchanged;
+    - `maps_r128` points the module's `R` at the S1 PCA directory.
+  - The existing code has **no** combined maps+body placement. `joint_auf` is a different arm: one full map over the concatenated streams.
+- **`collect_missing.py`: exactly 2 output-location substitutions** (`verify_contracts.py` S2):
+  - the rollout folder base;
+  - the vLLM/inductor/triton cache base.
+
+  `__file__` is the original path, so the contract's `code` hash is the paper's.
+- **`evaluate.py`** runs via its own `main()`. The wrapper rebinds `resolve_case` (dev: the eval file only), `HERE`, `execution_guard` and `source_hashes`.
+
+**Contract diff, expected outcome.**
+
+- **Collection:** identical to E2's (same key).
+- **Fits:** differ from the paper's fit contract of the same target and kind only in `manifest` (S1 data), `lr`, `kind` (new kinds) and `implementation` entries. Those entries are `l1/*` (wrapper and PCA hashes) and five never-imported auxiliary scripts that exist in the directory today. `pins`, `epochs`, `batch` and `anchors` must be identical.
+- **Evaluations:** differ from the paper's 4B evaluation contracts only in `checkpoint_sha`, `timing_pass` and `code[l1/*]`/auxiliary entries, plus, for dev, `case.eval`, `case.l1_split` and `eval_sha`. Artifact hashes (target, draft, adapter, tokenizer), versions (torch 2.13.0+cu129, transformers 5.16.1, peft 0.20.0), cap, warmup, timer and seed must be identical.
+
+## 5. Deviations (all forced by lost data or by budget; none changes the recipe)
+
+| ID | Deviation | Why | Effect |
+|---|---|---|---|
+| D1 | Features of the records E2 *reused* are recaptured with `capture_lora4b` | E2 read them from older `dflash_decay32` caches (original pipeline), which are deleted | One capture provenance for all records. The token IDs are exactly E2's |
+| D2 | `maps_r128` PCA bases come from the unchanged `pca.py`, run on the target's **subset-43** S1 features. One basis per target serves both subsets and all LRs | The original `five_ba32/setup/<d>_pca.pt` and the seed-42 cohort features are lost. Math and KiCad seed-42 tokens are only partly recoverable (3,267 and 1,848 of 4,096). No `*_pca.pt` exists anywhere locally or on Turing (searched) | `maps_r128` at 1e-4 is not a bit-level replication of Table 21. The algorithm, ranks and parameter count are the paper's |
+| D3 | 2,705 math and 5,618 NanoCoder rollouts are regenerated | The scratch purge | Same collector, contract key and software versions. Token identity is gated on the preflight records and the length match is reported for all |
+| D4 | The subset-44 fit is made only at the selected LR | Budget (§7) | The selection uses subset 43 only, and the test uses both subsets |
+| D5 | The 64-prompt dev split is newly constructed | None existed | Built with the original builders' rules (§2.4) |
+| D6 | Native is re-measured in the same campaign | Hardware/time drift, 7 weeks | The paper's native is reported beside it |
+| D7 | No bounded preflight runs on the dev file | It would touch the sealed reserve | The dev contract is the audited test contract with 3 substituted fields (`test_cpu.py` T8) |
+| D8 | All jobs run on node08; Table 21 KiCad ran on node09 | Single staged node | Every L1 arm is timed on the same node, so the comparison within L1 is unaffected |
+
+## 6. Runbook (ordered; each gate must pass before the next submission)
+
+Each GPU stage has its own policy flag. The user sets it only after the previous gate.
+
+### Preparation
+
+**G0: Local preparation (done).**
+
+- `python3 prepare_reference.py`, which ends with REFERENCE_OK;
+- `python3 build_dev_split.py`, which ends with DEV_SPLIT_OK;
+- `python3 test_cpu.py`: 8/8 tests pass;
+- `python3 verify_contracts.py`: the static part passes;
+- `python3 check_bundle.py --out <tmp>`: BUNDLE COMPLETE (2,247 members with the current TREES, 105 MiB).
+
+**Before G1:**
+
+1. Reserve GPU-hours in `turing_budget.json`.
+2. Add these six `TREES` entries to `rebuttal/runs/node_stage_20261106/build_code_bundle.py` (exactly the `EXTRA_TREES` in `check_bundle.py`):
+   ```
+   ('experiments/dflash_auf32_20260912', 1, {'.py'}), ('experiments/dflash_five_ba32_20260912', 1, {'.py'}),
+   ('experiments/dflash_lora_pilot_20260906', 1, {'.py'}), ('experiments/paper_expansion_20260919/prompt_data', 1, {'.json'}),
+   ('experiments/paper_expansion_20260919/cache_inventory', 1, {'.json'}), ('experiments/eagle_repeats_20260925/tokens', 1, {'.gz'}),
+   ```
+3. Build and copy the bundle:
+   ```
+   python3 build_code_bundle.py --package rebuttal/runs/l1_lora_sweep_20261107
+   scp dist/code_bundle.tar turing:~/spec_decode/rebuttal/l1_code_bundle.tar
+   ```
+   Repeat this after **every** gate, because releases live in `validation/`.
+4. Copy `jobs/` to `~/spec_decode/rebuttal/l1/` on Turing.
+5. Render later stages with `python3 make_jobs.py --stage <s> --node node08`.
+
+### Staging and S1
+
+**G1: stage.** Set `stage_authorized`, then run `bash jobs/submit_stage.sh`. This is a 2-CPU job (`stage_assets.py`) that:
+
+- downloads the three adapters at their pinned revisions and checks every SHA-256 against the paper contracts;
+- copies the six prompt files and the 256 KiCad shards;
+- re-hashes the staged 4B target and draft;
+- writes `model_staging/l1_stage_receipt.json`.
+
+**G2: S1 preflight.** Set `s1_preflight_authorized`, then run `submit_s1_preflight.sh`: 5 jobs, 0.33 GPU-h.
+
+1. Fetch a node copy read-only (command under "Fetching a node copy" below; `s1/preflight_capture` keeps its 9 tensors, ≤ 0.2 GB).
+2. Run `python3 audit_s1.py --stage preflight <copy>`.
+3. Run `python3 verify_contracts.py <copy>`. **Gate:**
+   - the collection key equals E2's;
+   - the capture contract equals E2's;
+   - tokens and tensors are identical (otherwise the reviewer must decide).
+
+   On a pass, the audit writes `collection_*` and `s1_capture_*` releases.
+
+**G3: S1 full.** Set `s1_authorized`, then run `submit_s1.sh`.
+
+- The DAG is: `gen_math`, `gen_nanocoder` and `cap_kicad` (3 GPUs) → captures → `bind` (CPU) → `pca`. Wall time ≈ 1.1 h; 2.2 GPU-h.
+- Fetch without `features/`, then run `audit_s1.py --stage full <copy>`. This writes `validation/pca_sha256.json` and `s1_receipt.json`, and reports how many regenerated records reproduce their E2 length.
+
+### Preflights
+
+**G4: fit preflights.** Set `fit_preflight_authorized`, then run `submit_fit_preflight.sh`: 27 two-update fits, every kind × target at LR 1e-3; 1.8 GPU-h.
+
+- Run `audit_fits.py --stage preflight <copy>`. It checks completion, finiteness, frozen parameters, parameter counts, recipe, pins, and the exact contract reconstruction (27/27). On a pass it stages the **108 sweep releases**.
+- Run `verify_contracts.py <copy>`: C3.
+
+**G5: evaluation preflights.** Set `eval_preflight_authorized`, then run `submit_eval_preflight.sh`: 6 bounded test-split runs; 0.15 GPU-h.
+
+- Run `audit_evals.py --stage preflight <copy>`. It checks the prompt token IDs against the paper's own Table-2 evaluation records, and checks artifact hashes, versions and evaluator code. It writes the templates (dev = test with 3 fields substituted) and the native releases.
+- Run `verify_contracts.py <copy>`: C4.
+
+### Sweep, selection and test
+
+**G6: sweep.** Set `fit_sweep_authorized`, then run `submit_sweep.sh`.
+
+- 108 fits in 2 lanes of 2 GPUs: ≈ 5 h wall, 20.0 GPU-h.
+- Then 3 CPU `export_index` jobs: independent FP64 export audit and SHA-256.
+- Run `audit_fits.py --stage check <copy>` and `audit_evals.py --stage dev <copy>`, which stages the dev releases.
+
+**G7: dev.** Set `eval_dev_authorized`, then run `submit_dev.sh`: 108 + 3 runs in 4 lanes; ≈ 2.9 h wall, 11.3 GPU-h.
+
+- Run `select_lr.py <copy>` to write `selection.json`, the pre-registered rule.
+- Run `make_jobs.py --stage final_fit`.
+- Run `audit_fits.py --stage final <copy>`.
+
+**G8: final fits.** Set `fit_final_authorized`, then run `submit_final_fit.sh`: 27 subset-44 fits + export audits; 5.0 GPU-h.
+
+- Run `audit_evals.py --stage test <copy>`.
+- Run `make_jobs.py --stage test`.
+
+**G9: test.** Set `eval_test_authorized`, then run `submit_test.sh`: 66 mapped + 9 native runs; 11.4 GPU-h.
+
+- Run `aggregate.py <copy>` to produce `results.md` and `results.json`.
+- Run `verify_contracts.py <copy>`.
+
+After G9, update `plan.md` §9, `tracker.md`, `directory_structure.md` and `experiment_logs/` (repo policy). This package does not edit them.
+
+**Fetching a node copy.** This is read-only; the node scratch is visible from the login node as `/scratch/node08/…`. Run it from the laptop:
+```
+R=yashas.kotre@turing.iiit.ac.in:/scratch/node08/yashas.kotre/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/
+rsync -a --include 's1/preflight_capture/***' --exclude 'features/' --exclude 'kicad_sources/' --exclude 'pca_root/features/' \
+      --exclude 'runtime_cache/' --exclude 'resume.pt' --exclude 'model.safetensors' "$R" <copy>/
+```
+The audits read the summaries, contracts, rollouts, manifests, `fits_index/` and evaluation JSONs. Feature tensors other
+than the 9 preflight tensors, checkpoints and `resume.pt` stay on the node. `export_index.py` audits them there.
+
+`submit_*.sh` uses dependency lanes, so the package never holds more than 4 GPUs. 2-GPU fits run in 2 lanes and 1-GPU evaluations in 4. Before every submission, check `squeue -u yashas.kotre` for other assistant jobs (E2b runs alongside).
+
+## 7. GPU-hour estimate
+
+Unit costs come from `sacct` of the historical jobs:
+
+| Unit | Measured cost |
+|---|---|
+| E2 fits, math/NanoCoder | 3.5 min × 2 GPUs |
+| E2 fits, KiCad | 8.4 min × 2 GPUs |
+| `body_r256` / joint fits | +25% assumed |
+| E2 collection | math 5:00, NanoCoder 32:42 |
+| E2 capture | math 2:21 (2,705), NanoCoder 5:20 (5,618), KiCad 45:17 (5,215) |
+| Evaluation load overhead | ≈ 1.2 min |
+| Generation per 128 prompts | math ≈ 112–154 s, NanoCoder ≈ 167–276 s, KiCad mapped ≈ 830–1,290 s, KiCad native ≈ 1,750 s |
+
+| Stage | Jobs | GPU-h (estimate) |
+|---|---:|---:|
+| stage (CPU) | 1 | 0 |
+| S1 preflight | 5 | 0.33 |
+| S1 (2 generations, 3 captures, 3 binds on CPU, PCA) | 9 | 2.2 |
+| fit preflights | 27 | 1.8 |
+| evaluation preflights | 6 | 0.15 |
+| sweep fits, subset 43 (+3 CPU export audits) | 111 | 20.0 |
+| dev evaluations | 111 | 11.3 |
+| final fits, subset 44 (+3 CPU export audits) | 30 | 5.0 |
+| test evaluations | 75 | 11.4 |
+| **Total** | | **≈ 52 GPU-h**: S1 ≈ 2.5 (plan: 8); L1–L3 ≈ 49.7 (plan: 45) |
+
+The overrun of L1–L3 is covered by S1 being 5.5 GPU-h cheaper than planned, because the KiCad tokens survive.
+
+Time limits: fits 60 min, evaluations 90 min (dev 60), KiCad capture 240 min. In the worst case, if every job hit its time limit, the cost would be far higher (sweep 216 GPU-h). That would only happen with a systematic fault, which the bounded gates are designed to catch first.
+
+## 8. Risks
+
+1. **Regeneration may not be bit-identical.** If vLLM greedy decoding on node08 diverges from E2's (node09, September), the math and NanoCoder training data differ from E2 for some records. The arms remain fairly compared, because every arm uses the same S1 data. Only the "replication of Table 21" claim weakens. This is gated at G2 and quantified at G3.
+2. **Tuned body LoRA may match or beat the maps.** Plan §8 lists the fallbacks: L4, L5, L6, L9. The result is reported as it comes.
+3. **High LRs may diverge**, for example 1e-3 for 73 M-parameter LoRA. Diverged fits are excluded by rule. If all four LRs fail for one (arm, target), that cell is reported as "no stable configuration".
+4. **KiCad dominates the cost** (fits 8.5 min; evaluations 13–30 min). A poor arm at native-level speed still fits within the 60/90-minute limits.
+5. **The bundle grows to 105 MiB.** It is extracted under `flock` at each job start, which takes a few seconds.
+6. **`maps_r128` uses a different PCA source** (D2). Its 1e-4 point is not a replication of Table 21's 1.028.
+
+## Files
+
+| Path | Role |
+|---|---|
+| `common_l1.py`, `pinned.py`, `execution_policy.json` | constants and arms, pinned source hashes, policy (all false) |
+| `prepare_reference.py` → `data/reference/` | exact reconstructions of E2 manifests and contracts, paper preflight references, Table 21 inputs, KiCad shard hashes, 4B model hashes |
+| `build_dev_split.py` → `data/dev/` | the dev split with provenance and exposure attribution |
+| `stage_assets.py`, `local_meta/` | node staging (adapters, prompt files, KiCad shards) |
+| `s1_generate.py`, `s1_capture.py`, `s1_bind.py`, `s1_pca.py` | S1 wrappers |
+| `l1_fit.py`, `l1_eval.py`, `export_index.py` | fit and evaluation wrappers; independent export audit |
+| `make_jobs.py` → `jobs/<stage>/*.sbatch`, `jobs/submit_<stage>.sh`, `jobs/schedule_<stage>.json` | rendering only, nothing submitted |
+| `audit_s1.py`, `audit_fits.py`, `audit_evals.py`, `verify_contracts.py`, `select_lr.py`, `aggregate.py` | gates, contract diff, pre-registered selection, results |
+| `test_cpu.py`, `check_bundle.py`, `audit/cpu_tests.json` | CPU tests and the bundle-completeness check |
+
+### Amendment (2026-11-07, operational)
+The S1 `pca` job (Slurm 58559) stopped in 1 s at `pinned.verify('pca')`: the `GROUPS` patterns used `five_ba32/…`, which
+never matches the pinned paths `experiments/dflash_five_ba32_20260912/…`. The patterns now use
+`dflash_five_ba32_20260912/…`; as a result the `fit` group additionally verifies the five_ba32 model/objectives/common
+files (all match their pins). No pinned hash or source file changed. Only the `pca` job was resubmitted; all other S1 jobs
+had completed.
+
+### Amendment (2026-11-07, operational)
+Sweep fit jobs' Slurm time limit lowered from 60 to 25 minutes before submission (the paper's LoRA-target fits took 4.6 min
+on average, 8.0 min for KiCad; `ICLR_v2/audit/fit_times.json`), so the budget reservation (GPUs x time limit) fits the
+user-approved 200 GPU-h. A fit that exceeded the limit would end as TIMEOUT and be rerun; it cannot change any result.
+
+### Amendment A2 (2026-11-07, export-audit tolerance; before any dev evaluation)
+The three `exportidx_s43_*` jobs (58813–58815, CPU) completed for all 108 fits, but marked 96 exports as failed: every kind with
+a matrix product (maps_full, maps_r128, body_rN, mapsfull_body_r128). All 12 fusion_delta exports (elementwise add only)
+passed with 0 mismatches. In the failed runs, the mismatch fraction is at most 1.3e-4 of elements (limit 1%), every frozen
+tensor is bit-identical and every summary/contract/key check passed. The only failing rule was "each mismatch <= 1 BF16
+ulp". That rule is wrong for elements whose value nearly cancels: the export composes in FP32 on GPU (the paper's own
+`model.export`, unchanged), and an FP32 sum of n terms has absolute error up to gamma_n * sum|terms|, which can be many
+BF16 ulps of a near-zero result. The paper's own audit (`validation/ops/audit_full_exports.py`) avoided this by
+recomputing in FP32 on GPU and demanding bit equality. We keep the CPU-only FP64 audit and replace the per-mismatch rule
+with the deterministic FP32 forward-error bound: every element must satisfy |export - x64| <= g*S*(1 + 2^-8) +
+2^-8*|x64|, where x64 is the FP64 recomputation, S the same composition on absolute values and g = gamma_n over the FP32
+inner dimensions (2,560 for maps_full; 2,560 + 128 for maps_r128; r + 2 for body LoRA; 1 for fusion_delta). This bound
+holds for any summation order and FMA. On synthetic checks it accepts an FP32 composition, and it rejects a TF32-style
+composition and a 3-ulp corruption of 0.5% of the elements. The 1%-mismatch limit stays. `export_index.py --recheck` (jobs 58956–58958)
+re-audits the 96 runs. Each new index entry keeps the earlier entry under `v1_strict` and records the old rule's verdict
+(`v1_one_ulp_rule`) and the worst error/tolerance ratio. No fit, export, contract or evaluation input changes.
+
+### Amendment (2026-11-07, operational)
+Dev-evaluation Slurm limits lowered before submission so the budget reservation stays proportionate: KiCad 60 → 45 min
+(estimates 13–16 min), math/NanoCoder 60 → 15 min (estimates 2.3–3 min); the in-job `timeout` is lowered with them
+(limit − 60 s). Reservation 46.25 GPU-h instead of 111. Nothing else in the jobs changes.
+
+### Amendment (2026-11-07, operational)
+G7 done: 111/111 dev evaluations completed; `select_lr.py` wrote `selection.json` by the pre-registered rule (unchanged).
+Final-fit (subset 44) GPU jobs' Slurm limit lowered from 60 to 25 minutes before submission (sweep fits took 2.5–6 min),
+in-job timeout lowered with it; reservation 27 x 2 GPUs x 25 min = 22.5 GPU-h. Nothing else changes.
+
+### Amendment (2026-11-07, operational)
+G8 done: 27/27 subset-44 fits completed, 27/27 exports pass the A2 export audit (max mismatch fraction 3.2e-4),
+`audit_fits.py --stage check` 135 fits / 0 problems, `audit_evals.py --stage test` staged releases for 54 checkpoints.
+Test-evaluation Slurm limits lowered before submission (KiCad 90 → 50 min, estimates 19.5 min; math/NanoCoder 90 → 20
+min, estimates 3.4/4.3 min), in-job timeout lowered with them; reservation 37.5 GPU-h instead of 112.5. Nothing else changes.

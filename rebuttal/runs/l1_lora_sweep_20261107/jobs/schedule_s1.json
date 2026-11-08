@@ -1,0 +1,164 @@
+{
+ "stage": "s1",
+ "node": "node08",
+ "lanes": 4,
+ "jobs": 9,
+ "gpu_jobs": 6,
+ "cpu_jobs": 3,
+ "estimated_gpu_hours": 2.2,
+ "time_limit_envelope_gpu_hours": 14.0,
+ "estimated_wall_hours": 1.08,
+ "max_concurrent_gpus": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "gen_math"
+    ],
+    [
+     "gen_nanocoder"
+    ],
+    [
+     "cap_kicad"
+    ]
+   ],
+   "wall_minutes": 65,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "gen_math": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_generate.py",
+    "--scope",
+    "4b_math",
+    "--stage",
+    "generate"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 120,
+   "est": 6,
+   "after": []
+  },
+  "gen_nanocoder": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_generate.py",
+    "--scope",
+    "4b_nanocoder",
+    "--stage",
+    "generate"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 180,
+   "est": 35,
+   "after": []
+  },
+  "cap_math": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_capture.py",
+    "--domain",
+    "math"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 120,
+   "est": 7,
+   "after": [
+    "gen_math"
+   ]
+  },
+  "cap_nanocoder": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_capture.py",
+    "--domain",
+    "nanocoder"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 120,
+   "est": 9,
+   "after": [
+    "gen_nanocoder"
+   ]
+  },
+  "cap_kicad": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_capture.py",
+    "--domain",
+    "kicad"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 240,
+   "est": 65,
+   "after": []
+  },
+  "bind_math": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_bind.py",
+    "--domain",
+    "math"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 120,
+   "est": 30,
+   "after": [
+    "cap_math"
+   ]
+  },
+  "bind_kicad": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_bind.py",
+    "--domain",
+    "kicad"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 120,
+   "est": 30,
+   "after": [
+    "cap_kicad"
+   ]
+  },
+  "bind_nanocoder": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_bind.py",
+    "--domain",
+    "nanocoder"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 120,
+   "est": 30,
+   "after": [
+    "cap_nanocoder"
+   ]
+  },
+  "pca": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/s1_pca.py"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 60,
+   "est": 10,
+   "after": [
+    "bind_math",
+    "bind_kicad",
+    "bind_nanocoder"
+   ]
+  }
+ }
+}

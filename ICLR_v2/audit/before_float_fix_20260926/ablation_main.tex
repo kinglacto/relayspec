@@ -1,0 +1,10 @@
+\begin{table}[H]\centering\caption{Placement ablation on LoRA-fine-tuned Qwen3-4B targets, single-request setting: throughput gain over the unadapted drafter, mean of fits on two training subsets (brackets: both values). All trained objects share data, AUF loss, learning rate and 512 updates.}
+\label{tab:placement-main}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Trained object &Params (M) &GSM8K (\%) &KiCad (\%) &NanoCoder (\%) &HM\\\midrule
+\rowsinput generated/placement_rows.tex 
+\end{tabular}
+\end{table}
+

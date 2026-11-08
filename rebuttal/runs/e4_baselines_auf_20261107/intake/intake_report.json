@@ -1,0 +1,5910 @@
+{
+ "tree": "/home/yashas/spec_decode/rebuttal/runs/e4_baselines_auf_20261107/sources/partner_tree",
+ "n_files": 1242,
+ "python": {
+  "aggregate_ref.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "eval": 4,
+    "ar": 3
+   },
+   "has_main_guard": false
+  },
+  "aggregate_relayspec.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "steering": 1,
+    "eval": 10,
+    "ar": 2
+   },
+   "has_main_guard": false
+  },
+  "build.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "auf": 5,
+    "kl": 3,
+    "steering": 19,
+    "lora": 3,
+    "omnidraft": 6,
+    "drafter_ft": 3,
+    "capture": 23
+   },
+   "has_main_guard": false
+  },
+  "build_8b_eval.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "eval": 1
+   },
+   "has_main_guard": true
+  },
+  "diag_8b_features.py": {
+   "options": [],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "lora": 5,
+    "capture": 6
+   },
+   "has_main_guard": false
+  },
+  "diag_adapters.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "lora": 1
+   },
+   "has_main_guard": false
+  },
+  "diag_gsm8k_prompt_ab.py": {
+   "options": [],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "steering": 1,
+    "lora": 1,
+    "eval": 10
+   },
+   "has_main_guard": true
+  },
+  "diag_prompts.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "eda.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "steering": 3,
+    "lora": 1
+   },
+   "has_main_guard": false
+  },
+  "eval_eda.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--tag"
+     ],
+     "default": "''"
+    },
+    {
+     "names": [
+      "--skip-ar"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--no-cache"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--init-check"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--draft-latency"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "lora": 2,
+    "capture": 4,
+    "eval": 15,
+    "ar": 10
+   },
+   "has_main_guard": true
+  },
+  "eval_omnidraft.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--tag"
+     ],
+     "default": "''"
+    },
+    {
+     "names": [
+      "--skip-ar"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--no-cache"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--init-check"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--draft-latency"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "lora": 6,
+    "omnidraft": 21,
+    "capture": 4,
+    "eval": 15,
+    "ar": 9
+   },
+   "has_main_guard": true
+  },
+  "eval_relayspec.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder', 'gsm8k_8b', 'codealpaca_8b']"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--skip-ar"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--no-cache"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "lora": 3,
+    "eval": 19,
+    "ar": 14
+   },
+   "has_main_guard": true
+  },
+  "eval_speedup.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder', 'gsm8k_8b', 'codealpaca_8b']"
+    },
+    {
+     "names": [
+      "--objective"
+     ],
+     "default": "'auf'",
+     "choices": "['auf', 'kl']"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--skip-ar"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--no-cache"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--full"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [
+    "spec_generate_with_stats",
+    "run_eval",
+    "main"
+   ],
+   "keywords": {
+    "auf": 8,
+    "kl": 3,
+    "steering": 29,
+    "lora": 6,
+    "capture": 7,
+    "eval": 26,
+    "ar": 16
+   },
+   "has_main_guard": true
+  },
+  "eval_v2.py": {
+   "options": [
+    {
+     "names": [
+      "--method"
+     ],
+     "choices": "['unadapted', 'relayspec', 'sd2_auf', 'sd2_kl', 'sd2_full', 'omnidraft']"
+    },
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int"
+    },
+    {
+     "names": [
+      "--draft-latency"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "steering": 6,
+    "lora": 2,
+    "omnidraft": 7,
+    "eval": 15,
+    "ar": 3
+   },
+   "has_main_guard": true
+  },
+  "extract_features.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--split"
+     ],
+     "default": "'train'",
+     "choices": "['train', 'eval']"
+    },
+    {
+     "names": [
+      "--shard-size"
+     ],
+     "type": "int",
+     "default": "64"
+    },
+    {
+     "names": [
+      "--worker"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--workers"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--target-hidden-only"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "auf": 1,
+    "kl": 2,
+    "lora": 4,
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "final_aggregate.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "auf": 10,
+    "kl": 6,
+    "steering": 2,
+    "eval": 18,
+    "ar": 8
+   },
+   "has_main_guard": false
+  },
+  "full_aggregate.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "steering": 1,
+    "eval": 15,
+    "ar": 2
+   },
+   "has_main_guard": false
+  },
+  "gate_steering.py": {
+   "options": [],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "steering": 34,
+    "capture": 4
+   },
+   "has_main_guard": true
+  },
+  "generate_responses.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--split"
+     ],
+     "choices": "['train', 'eval']"
+    },
+    {
+     "names": [
+      "--batch-size"
+     ],
+     "type": "int",
+     "default": "16"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "generate_split",
+    "main"
+   ],
+   "keywords": {
+    "lora": 5,
+    "generate": 2,
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "generate_vllm.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--split"
+     ],
+     "choices": "['train', 'eval']"
+    },
+    {
+     "names": [
+      "--limit"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--worker"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--workers"
+     ],
+     "type": "int",
+     "default": "1"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "lora": 4,
+    "generate": 13
+   },
+   "has_main_guard": true
+  },
+  "objectives_auf.py": {
+   "options": [],
+   "functions": [
+    "_dflash_objective_chunk_terms"
+   ],
+   "keywords": {
+    "auf": 5,
+    "steering": 1
+   },
+   "has_main_guard": false
+  },
+  "objectives_kl.py": {
+   "options": [],
+   "functions": [
+    "_dflash_objective_chunk_terms"
+   ],
+   "keywords": {
+    "auf": 6,
+    "kl": 16,
+    "steering": 1,
+    "omnidraft": 2,
+    "capture": 8
+   },
+   "has_main_guard": false
+  },
+  "omnidraft.py": {
+   "options": [],
+   "functions": [
+    "install_omnidraft_lora",
+    "lora_state",
+    "merge_lora"
+   ],
+   "keywords": {
+    "kl": 2,
+    "steering": 1,
+    "lora": 4,
+    "omnidraft": 5,
+    "capture": 3
+   },
+   "has_main_guard": false
+  },
+  "prepare_splits.py": {
+   "options": [
+    {
+     "names": [
+      "--domains"
+     ],
+     "default": "['gsm8k', 'nanocoder']",
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    }
+   ],
+   "functions": [
+    "timed_domain",
+    "main"
+   ],
+   "keywords": {
+    "lora": 1,
+    "eval": 1
+   },
+   "has_main_guard": true
+  },
+  "relayspec.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "steering": 3,
+    "lora": 3,
+    "capture": 6
+   },
+   "has_main_guard": false
+  },
+  "repack_8b_features.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "list(DOMAIN_MANIFEST)"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "capture": 5
+   },
+   "has_main_guard": true
+  },
+  "steering.py": {
+   "options": [],
+   "functions": [
+    "install_sd2_steering",
+    "steering_bias"
+   ],
+   "keywords": {
+    "auf": 1,
+    "steering": 35,
+    "capture": 10
+   },
+   "has_main_guard": false
+  },
+  "train_auf.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder', 'gsm8k_8b', 'codealpaca_8b']"
+    },
+    {
+     "names": [
+      "--objective"
+     ],
+     "default": "'auf'",
+     "choices": "['auf', 'kl']"
+    },
+    {
+     "names": [
+      "--lr"
+     ],
+     "type": "float",
+     "default": "0.0001"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--epochs"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--anchors"
+     ],
+     "type": "int",
+     "default": "32"
+    },
+    {
+     "names": [
+      "--max-steps"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--train-drafter"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--grad-clip"
+     ],
+     "type": "float",
+     "default": "1.0"
+    },
+    {
+     "names": [
+      "--val-every"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "eval_loss",
+    "main"
+   ],
+   "keywords": {
+    "auf": 6,
+    "kl": 8,
+    "steering": 14,
+    "drafter_ft": 12,
+    "clip": 4,
+    "capture": 15,
+    "eval": 6
+   },
+   "has_main_guard": true
+  },
+  "train_eda.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--lr"
+     ],
+     "type": "float",
+     "default": "0.0001"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--epochs"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--anchors"
+     ],
+     "type": "int",
+     "default": "32"
+    },
+    {
+     "names": [
+      "--max-steps"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--val-every"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--tag"
+     ],
+     "default": "''"
+    }
+   ],
+   "functions": [
+    "eval_loss",
+    "main"
+   ],
+   "keywords": {
+    "auf": 5,
+    "lora": 1,
+    "clip": 1,
+    "capture": 10,
+    "eval": 2
+   },
+   "has_main_guard": true
+  },
+  "train_omnidraft.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder']"
+    },
+    {
+     "names": [
+      "--objective"
+     ],
+     "default": "'rkl'",
+     "choices": "['rkl', 'kl']"
+    },
+    {
+     "names": [
+      "--lr"
+     ],
+     "type": "float",
+     "default": "0.0001"
+    },
+    {
+     "names": [
+      "--weight-decay"
+     ],
+     "type": "float",
+     "default": "0.01"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--epochs"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--anchors"
+     ],
+     "type": "int",
+     "default": "32"
+    },
+    {
+     "names": [
+      "--max-steps"
+     ],
+     "type": "int",
+     "default": "0"
+    },
+    {
+     "names": [
+      "--grad-clip"
+     ],
+     "type": "float",
+     "default": "1.0"
+    },
+    {
+     "names": [
+      "--tag"
+     ],
+     "default": "''"
+    },
+    {
+     "names": [
+      "--val-every"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "eval_loss",
+    "main"
+   ],
+   "keywords": {
+    "kl": 7,
+    "steering": 2,
+    "lora": 6,
+    "omnidraft": 11,
+    "clip": 4,
+    "capture": 13,
+    "eval": 4
+   },
+   "has_main_guard": true
+  },
+  "train_relayspec.py": {
+   "options": [
+    {
+     "names": [
+      "--domain"
+     ],
+     "choices": "['gsm8k', 'kicad', 'nanocoder', 'gsm8k_8b', 'codealpaca_8b']"
+    },
+    {
+     "names": [
+      "--lr"
+     ],
+     "type": "float",
+     "default": "0.0001"
+    },
+    {
+     "names": [
+      "--seed"
+     ],
+     "type": "int",
+     "default": "42"
+    },
+    {
+     "names": [
+      "--epochs"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--anchors"
+     ],
+     "type": "int",
+     "default": "32"
+    },
+    {
+     "names": [
+      "--max-steps"
+     ],
+     "type": "int",
+     "default": "0"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "auf": 2,
+    "steering": 1,
+    "lora": 1,
+    "clip": 1,
+    "capture": 7
+   },
+   "has_main_guard": true
+  },
+  "verify_full.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "kl": 1,
+    "steering": 12
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/bench_domino_mfu.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/benchmarks/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/bench_eagle3.py": {
+   "options": [
+    {
+     "names": [
+      "--skip-launch-server"
+     ],
+     "action": "'store_true'",
+     "default": "False"
+    },
+    {
+     "names": [
+      "--timeout-for-server-launch"
+     ],
+     "type": "int",
+     "default": "600"
+    },
+    {
+     "names": [
+      "--num-prompts"
+     ],
+     "type": "int",
+     "default": "80"
+    },
+    {
+     "names": [
+      "--output-dir"
+     ],
+     "type": "str",
+     "default": "'./results'"
+    },
+    {
+     "names": [
+      "--config-list"
+     ],
+     "type": "str",
+     "default": "['1,0,0,0', '1,3,1,4']"
+    },
+    {
+     "names": [
+      "--name"
+     ],
+     "type": "str",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--benchmark-list"
+     ],
+     "type": "str",
+     "default": "['mtbench:80', 'gsm8k:200', 'humaneval:200', 'math500:200', 'ceval:200']"
+    },
+    {
+     "names": [
+      "--enable-multi-turn-conversation"
+     ],
+     "action": "'store_true'",
+     "default": "False"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/benchmarks/benchmarker/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/aime.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/base.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/ceval.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/financeqa.py": {
+   "options": [],
+   "functions": [
+    "generate_question"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/gpqa.py": {
+   "options": [],
+   "functions": [
+    "generate_question"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/gsm8k.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/humaneval.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/livecodebench.py": {
+   "options": [],
+   "functions": [
+    "generate_question"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/math500.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/mbpp.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/mmlu.py": {
+   "options": [],
+   "functions": [
+    "generate_question"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/mmstar.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/mtbench.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/registry.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/simpleqa.py": {
+   "options": [],
+   "functions": [
+    "generate_question"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/benchmarks/benchmarker/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/docs/conf.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/examples/disagg/sync_distributed_checkpoints.py": {
+   "options": [
+    {
+     "names": [
+      "--run-root"
+     ]
+    },
+    {
+     "names": [
+      "--run-id"
+     ]
+    },
+    {
+     "names": [
+      "--local-ranks"
+     ],
+     "type": "_rank_range"
+    },
+    {
+     "names": [
+      "--peer-ranks"
+     ],
+     "type": "_rank_range"
+    },
+    {
+     "names": [
+      "--serve-host"
+     ]
+    },
+    {
+     "names": [
+      "--serve-port"
+     ],
+     "type": "int"
+    },
+    {
+     "names": [
+      "--peer-url"
+     ]
+    },
+    {
+     "names": [
+      "--poll-s"
+     ],
+     "type": "float",
+     "default": "15.0"
+    },
+    {
+     "names": [
+      "--max-archives"
+     ],
+     "type": "_positive_int",
+     "default": "3"
+    }
+   ],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/conversation_validation.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/scripts/expand_reasoning_conversations.py": {
+   "options": [
+    {
+     "names": [
+      "--input-file-path"
+     ]
+    },
+    {
+     "names": [
+      "--output-file-path"
+     ]
+    },
+    {
+     "names": [
+      "--skipped-file-path"
+     ],
+     "default": "None"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/merge_mtp_to_base.py": {
+   "options": [
+    {
+     "names": [
+      "--base-model-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--mtp-checkpoint-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--draft-config"
+     ],
+     "type": "str",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--output-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--key-format"
+     ],
+     "type": "str",
+     "default": "'sglang'",
+     "choices": "['sglang', 'hf']"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "generate": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/prepare_data.py": {
+   "options": [
+    {
+     "names": [
+      "--dataset"
+     ],
+     "choices": "SUPPORTED_DATASETS"
+    },
+    {
+     "names": [
+      "--output-path"
+     ],
+     "type": "Path",
+     "default": "DEFAULT_OUTPUT_DIRECTORY"
+    },
+    {
+     "names": [
+      "--data-path"
+     ],
+     "type": "Path"
+    },
+    {
+     "names": [
+      "--sample-size"
+     ],
+     "type": "int"
+    },
+    {
+     "names": [
+      "--split-eval"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--opc-subset"
+     ],
+     "choices": "(*OPC_SUBSETS, 'all')",
+     "default": "OPC_SUBSETS[0]"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/prepare_hidden_states.py": {
+   "options": [
+    {
+     "names": [
+      "--target-model-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--strategy"
+     ],
+     "type": "str",
+     "default": "'eagle3'"
+    },
+    {
+     "names": [
+      "--draft-model-config"
+     ],
+     "type": "str",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--trust-remote-code"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--data-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--max-length"
+     ],
+     "type": "int",
+     "default": "2048"
+    },
+    {
+     "names": [
+      "--chat-template"
+     ],
+     "type": "str",
+     "default": "'llama3'"
+    },
+    {
+     "names": [
+      "--is-preformatted"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--num-samples"
+     ],
+     "type": "int",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--build-dataset-num-proc"
+     ],
+     "type": "int",
+     "default": "8"
+    },
+    {
+     "names": [
+      "--tp-size"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--batch-size"
+     ],
+     "type": "int",
+     "default": "32"
+    },
+    {
+     "names": [
+      "--cache-dir"
+     ],
+     "type": "str",
+     "default": "'./cache'"
+    },
+    {
+     "names": [
+      "--output-path"
+     ],
+     "type": "str",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--dist-timeout"
+     ],
+     "type": "int",
+     "default": "2000"
+    },
+    {
+     "names": [
+      "--num-io-threads"
+     ],
+     "type": "int",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--num-workers"
+     ],
+     "type": "int",
+     "default": "4"
+    },
+    {
+     "names": [
+      "--io-queue-size"
+     ],
+     "type": "int",
+     "default": "50"
+    },
+    {
+     "names": [
+      "--file-group-size"
+     ],
+     "type": "int",
+     "default": "2000"
+    },
+    {
+     "names": [
+      "--compress"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--compression-level"
+     ],
+     "type": "int",
+     "default": "6"
+    },
+    {
+     "names": [
+      "--sglang-attention-backend"
+     ],
+     "default": "'flashinfer'"
+    },
+    {
+     "names": [
+      "--sglang-mem-fraction-static"
+     ],
+     "type": "float",
+     "default": "0.4"
+    },
+    {
+     "names": [
+      "--sglang-context-length"
+     ],
+     "type": "int",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--sglang-enable-nccl-nvls"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--sglang-enable-symm-mem"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--sglang-enable-torch-compile"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--sglang-enable-dp-attention"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--sglang-enable-dp-lm-head"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--sglang-ep-size"
+     ],
+     "type": "int",
+     "default": "1"
+    },
+    {
+     "names": [
+      "--sglang-disable-radix-cache"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [
+    "_generate_shared_vocab_mapping",
+    "resolve_offline_capture_plan",
+    "main",
+    "generate"
+   ],
+   "keywords": {
+    "capture": 114
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/regenerate_train_data.py": {
+   "options": [
+    {
+     "names": [
+      "--model"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--reasoning"
+     ],
+     "choices": "['none', 'save', 'disable']",
+     "default": "'none'"
+    },
+    {
+     "names": [
+      "--is-gpt-oss"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--temperature"
+     ],
+     "type": "float",
+     "default": "0.7"
+    },
+    {
+     "names": [
+      "--top-p"
+     ],
+     "type": "float",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--top-k"
+     ],
+     "type": "int",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--repetition-penalty"
+     ],
+     "type": "float",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--max-tokens"
+     ],
+     "type": "int",
+     "default": "4096"
+    },
+    {
+     "names": [
+      "--concurrency"
+     ],
+     "type": "int",
+     "default": "64"
+    },
+    {
+     "names": [
+      "--input-file-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--output-file-path"
+     ],
+     "type": "str"
+    },
+    {
+     "names": [
+      "--num-samples"
+     ],
+     "type": "int",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--resume"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--server-address"
+     ],
+     "type": "str"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/validate_regenerated_data.py": {
+   "options": [
+    {
+     "names": [
+      "--data-path"
+     ],
+     "type": "Path"
+    },
+    {
+     "names": [
+      "--expect-non-reasoning"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--expect-reasoning"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--strict-think-markers"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/gates/normalize_dflash_export.py": {
+   "options": [
+    {
+     "names": [
+      "--config"
+     ]
+    },
+    {
+     "names": [
+      "--block-size"
+     ],
+     "type": "int"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/scripts/gates/run_dflash_chat_serving_gate.py": {
+   "options": [
+    {
+     "names": [
+      "--server-url"
+     ]
+    },
+    {
+     "names": [
+      "--model-path"
+     ]
+    },
+    {
+     "names": [
+      "--served-model"
+     ]
+    },
+    {
+     "names": [
+      "--data-path"
+     ]
+    },
+    {
+     "names": [
+      "--prompt-json-path"
+     ]
+    },
+    {
+     "names": [
+      "--enable-thinking"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "--system-prompt"
+     ],
+     "default": "'You are a helpful assistant.'"
+    },
+    {
+     "names": [
+      "--output-path"
+     ]
+    },
+    {
+     "names": [
+      "--block-size"
+     ],
+     "type": "int",
+     "default": "16"
+    },
+    {
+     "names": [
+      "--max-tokens"
+     ],
+     "type": "int",
+     "default": "16"
+    },
+    {
+     "names": [
+      "--timeout"
+     ],
+     "type": "float",
+     "default": "1800.0"
+    },
+    {
+     "names": [
+      "--verbose"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [
+    "evaluate_response",
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/specforge/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/cli.py": {
+   "options": [],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "capture": 3
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/specforge/distributed.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/launch.py": {
+   "options": [],
+   "functions": [
+    "_make_offline_eval_data_factory"
+   ],
+   "keywords": {
+    "capture": 103
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/launch_plan.py": {
+   "options": [],
+   "functions": [
+    "_validate_capture_urls"
+   ],
+   "keywords": {
+    "capture": 29
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/lr_scheduler.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/optimizer.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 16
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/torch_compat.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/tracker.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/builtin.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/contracts.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 40
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/model_providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_eagle_capture_layers",
+    "resolve_dflash_capture_layers",
+    "dflash_min_loss_tokens",
+    "populate_dflash_generated_config"
+   ],
+   "keywords": {
+    "capture": 12
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/registry.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/common/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/common/collation.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 34
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/common/defaults.py": {
+   "options": [],
+   "functions": [
+    "one_loss_token"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/common/dflash_family_model.py": {
+   "options": [],
+   "functions": [
+    "_dflash_objective_chunk_terms",
+    "_dflash_metric_loss_weights",
+    "_lk_kl_weight",
+    "_compose_token_objective",
+    "_domino_objective_chunk_terms",
+    "_dspark_loss_weight_mask",
+    "_dspark_objective_chunk_terms",
+    "_compute_dspark_loss"
+   ],
+   "keywords": {
+    "capture": 35,
+    "ar": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/common/hidden_states_data.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 66
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/common/providers.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 109
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/dflash/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/dflash/providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_capture_layers",
+    "minimum_loss_tokens"
+   ],
+   "keywords": {
+    "capture": 29
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/domino/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/domino/providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_capture_layers",
+    "minimum_loss_tokens"
+   ],
+   "keywords": {
+    "capture": 28
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/dspark/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/dspark/providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_capture_layers",
+    "minimum_loss_tokens"
+   ],
+   "keywords": {
+    "capture": 31
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/eagle3/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/eagle3/data.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/eagle3/model.py": {
+   "options": [],
+   "functions": [
+    "_compute_loss_and_acceptance_rate",
+    "_acc_and_loss"
+   ],
+   "keywords": {
+    "kl": 6,
+    "capture": 24
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/eagle3/providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_capture_layers"
+   ],
+   "keywords": {
+    "capture": 27
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/mtp/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/mtp/providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_capture_layers"
+   ],
+   "keywords": {
+    "capture": 34
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/peagle/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/peagle/model.py": {
+   "options": [],
+   "functions": [
+    "generate_cod_sample_indices"
+   ],
+   "keywords": {
+    "capture": 7
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/algorithms/peagle/providers.py": {
+   "options": [],
+   "functions": [
+    "resolve_capture_layers"
+   ],
+   "keywords": {
+    "capture": 18
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/application/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/application/composition.py": {
+   "options": [],
+   "functions": [
+    "resolve_offline_capture"
+   ],
+   "keywords": {
+    "capture": 25
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/application/planning.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 24
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/benchmarks/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/benchmarks/benchmark_flex_attention.py": {
+   "options": [
+    {
+     "names": [
+      "--enable-profile"
+     ],
+     "action": "'store_true'"
+    }
+   ],
+   "functions": [],
+   "keywords": {
+    "capture": 12
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/specforge/benchmarks/benchmark_loss.py": {
+   "options": [
+    {
+     "names": [
+      "--num-runs"
+     ],
+     "type": "int",
+     "default": "5"
+    }
+   ],
+   "functions": [
+    "benchmark_loss_method",
+    "main"
+   ],
+   "keywords": {
+    "eval": 6
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/specforge/benchmarks/sglang.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "eval": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/config/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/config/schema.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 54
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/chunking.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/compact_teacher.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/domino_loss.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/domino_loss_triton.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/eagle3_adapters.py": {
+   "options": [],
+   "functions": [
+    "reduce_loss",
+    "reduce_loss"
+   ],
+   "keywords": {
+    "capture": 20
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/lk_loss.py": {
+   "options": [],
+   "functions": [
+    "compute_lk_loss"
+   ],
+   "keywords": {
+    "kl": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/loss.py": {
+   "options": [],
+   "functions": [
+    "_compute_loss"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/core/mtp.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "generate": 1,
+    "capture": 6
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/loss_mask.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/parse.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/preprocessing.py": {
+   "options": [],
+   "functions": [
+    "_apply_loss_mask_from_chat_template",
+    "generate_vocab_mapping_file",
+    "has_eligible_loss_mask"
+   ],
+   "keywords": {
+    "capture": 26
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/prompt_builder.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/template.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/data/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 20
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/eval/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/eval/evaluator.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/export/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/export/checkpoint_io.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/export/mtp.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "generate": 6
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/export/to_hf.py": {
+   "options": [
+    {
+     "names": [
+      "--checkpoint"
+     ]
+    },
+    {
+     "names": [
+      "--draft-config"
+     ]
+    },
+    {
+     "names": [
+      "--output-dir"
+     ]
+    },
+    {
+     "names": [
+      "--vocab-mapping"
+     ],
+     "default": "None"
+    },
+    {
+     "names": [
+      "--embedding-source"
+     ],
+     "default": "None"
+    },
+    {
+     "names": [
+      "--embedding-key"
+     ],
+     "default": "'model.embed_tokens.weight'"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {
+    "drafter_ft": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/specforge/export/to_sglang.py": {
+   "options": [
+    {
+     "names": [
+      "--checkpoint"
+     ]
+    },
+    {
+     "names": [
+      "--draft-config"
+     ]
+    },
+    {
+     "names": [
+      "--output-dir"
+     ]
+    },
+    {
+     "names": [
+      "--vocab-mapping"
+     ],
+     "default": "None"
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/specforge/inference/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/inference/batch_partition.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/inference/capture.py": {
+   "options": [],
+   "functions": [
+    "_verify_capture_shapes",
+    "verify_capture",
+    "verify_capture_specs"
+   ],
+   "keywords": {
+    "capture": 85
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/inference/media.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/inference/rollout_worker.py": {
+   "options": [],
+   "functions": [
+    "generate_features"
+   ],
+   "keywords": {
+    "capture": 66
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/inference/adapters/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/inference/adapters/server_capture.py": {
+   "options": [],
+   "functions": [
+    "_capture_result_for_task",
+    "_spec_capture_payload"
+   ],
+   "keywords": {
+    "capture": 126
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/embedding.py": {
+   "options": [],
+   "functions": [
+    "generate_mask"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/linear.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 34
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/lm_head.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 25
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/ring/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/ring/ring_flash_attn.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/layers/ring/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/_mask_utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/auto.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/base.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 9
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/dflash.py": {
+   "options": [],
+   "functions": [
+    "spec_generate"
+   ],
+   "keywords": {
+    "steering": 2,
+    "capture": 58
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/dflash2.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 40
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/dflash_kernels.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/domino.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 11
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/dspark.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 44
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/flex_attention.py": {
+   "options": [],
+   "functions": [
+    "generate_eagle3_mask"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/flex_attention_backend.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/llama3_eagle.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 90
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/peagle.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 48
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/registry.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/mtp/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/mtp/base.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/draft/mtp/qwen3_5.py": {
+   "options": [],
+   "functions": [
+    "spec_generate"
+   ],
+   "keywords": {
+    "generate": 3,
+    "capture": 61
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/target/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/target/checkpoint.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/target/target_head.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/modeling/target/target_utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 9
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/sglang.py": {
+   "options": [],
+   "functions": [
+    "load_offline_capture",
+    "load_offline_eagle3_capture",
+    "set_capture_layers",
+    "capture",
+    "capture_rows"
+   ],
+   "keywords": {
+    "capture": 45
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/sglang_backend/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/sglang_backend/capture.py": {
+   "options": [],
+   "functions": [
+    "set_eagle3_capture_layers",
+    "set_capture_layers",
+    "capture_rows",
+    "capture_eagle3",
+    "capture"
+   ],
+   "keywords": {
+    "capture": 52
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/sglang_backend/model_runner.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/sglang_backend/patch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/offline_capture/sglang_backend/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 26
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 6
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/contracts.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 16
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/control_plane/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/control_plane/controller.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 8
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/control_plane/dp_ack.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 15
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/control_plane/flow_control.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/control_plane/metadata_store.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 25
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/disagg_ingest.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 22
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/disaggregated.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 24
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/feature_dataloader.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 23
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/feature_store.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 59
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/http_inbox.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/mooncake_store.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 55
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/offline_reader.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 45
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/ref_distributor.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 9
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/ref_serialization.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/sample_ref_queue.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/runtime/data_plane/streaming_ref_channel.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 6
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/assembly.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 2,
+    "capture": 26
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/backend.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/capture_contract.py": {
+   "options": [],
+   "functions": [
+    "resolve_server_capture_contract"
+   ],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/checkpoint.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/controller.py": {
+   "options": [],
+   "functions": [
+    "loss",
+    "accumulation_remainder",
+    "evaluate_configured",
+    "evaluate"
+   ],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/disaggregated.py": {
+   "options": [],
+   "functions": [
+    "_producer_capture_metadata"
+   ],
+   "keywords": {
+    "capture": 44
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/model_loading.py": {
+   "options": [],
+   "functions": [
+    "_generate_draft_config"
+   ],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/model_utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/profiling.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/provenance.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 7
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/schedule.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/tracking.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/trainer.py": {
+   "options": [],
+   "functions": [
+    "evaluate",
+    "capture_cleanup"
+   ],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/vocab_mapping.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/strategies/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/specforge/training/strategies/base.py": {
+   "options": [],
+   "functions": [
+    "forward_loss",
+    "forward_loss",
+    "forward_loss",
+    "_selector_loss_alpha",
+    "forward_loss",
+    "forward_loss",
+    "forward_loss",
+    "forward_loss"
+   ],
+   "keywords": {
+    "capture": 40
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/tests/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/ci/gpu_lock_exec.py": {
+   "options": [
+    {
+     "names": [
+      "--count"
+     ],
+     "type": "int",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--devices"
+     ],
+     "type": "str",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--total-gpus"
+     ],
+     "type": "int",
+     "default": "8"
+    },
+    {
+     "names": [
+      "--timeout"
+     ],
+     "type": "int",
+     "default": "3600"
+    },
+    {
+     "names": [
+      "--env"
+     ],
+     "type": "str",
+     "default": "None"
+    },
+    {
+     "names": [
+      "--lock-path-pattern"
+     ],
+     "type": "str",
+     "default": "'/dev/shm/custom_gpu_lock_{gpu_id}.lock'"
+    },
+    {
+     "names": [
+      "--print-only"
+     ],
+     "action": "'store_true'"
+    },
+    {
+     "names": [
+      "cmd"
+     ]
+    }
+   ],
+   "functions": [
+    "main"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_algorithms/test_builtin_parity.py": {
+   "options": [],
+   "functions": [
+    "test_existing_server_capture_layouts_are_preserved",
+    "test_dspark_uses_the_dedicated_server_capture_method"
+   ],
+   "keywords": {
+    "capture": 59
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/test_builtin_providers.py": {
+   "options": [],
+   "functions": [
+    "test_offline_consumer_provider_does_not_require_a_capture_layout",
+    "test_builtin_resume_contracts_cover_resolved_objective_semantics"
+   ],
+   "keywords": {
+    "capture": 18
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/test_collation.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 16
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/test_contracts.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 15
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/test_eagle3_position_ids.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/test_offline_capture_layout.py": {
+   "options": [],
+   "functions": [
+    "test_local_capture_forwards_the_algorithm_capture_method"
+   ],
+   "keywords": {
+    "capture": 71
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_algorithms/test_registry.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 5
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_application/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_application/test_composition.py": {
+   "options": [],
+   "functions": [
+    "test_training_domain_has_no_duplicate_deployment_fields",
+    "test_peagle_offline_remains_unsupported",
+    "test_peagle_remains_server_streaming_capable",
+    "test_model_resume_provenance_records_resolved_capture_layers"
+   ],
+   "keywords": {
+    "capture": 11
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_benchmarks/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_benchmarks/test_humaneval.py": {
+   "options": [],
+   "functions": [
+    "_load_humaneval_module"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_benchmarks/test_sglang_benchmark.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_config/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_config/test_example_draft_config_wiring.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_config/test_launch_topology.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_config/test_model_loading_schema.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_config/test_recipe_readme.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 3
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_config/test_schema.py": {
+   "options": [],
+   "functions": [
+    "test_target_output_sharding_is_unavailable_with_server_capture",
+    "test_offline_eval_source_and_interval_form_one_pair",
+    "test_online_evaluation_is_explicitly_unsupported",
+    "test_offline_eval_source_requires_offline_training",
+    "test_removed_dspark_objective_selector_is_rejected",
+    "test_objective_chunk_blocks_is_shared_and_typed",
+    "test_dflash2_selector_objective_settings_are_bounded",
+    "test_tv_is_a_supported_acceptance_loss_type",
+    "test_strategy_specific_capture_and_attention_are_validated",
+    "test_legacy_deployment_fields_are_not_domain_model_fields",
+    "test_capture_only_producer_rejects_training_profiler",
+    "test_overrides_coerce_and_revalidate"
+   ],
+   "keywords": {
+    "generate": 1,
+    "capture": 26
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_config/test_server_only_online.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 3
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_config/test_unified_feature_reachability.py": {
+   "options": [],
+   "functions": [
+    "test_trim_loss_positions_rejects_non_eagle3_strategy"
+   ],
+   "keywords": {
+    "capture": 3
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_data/test_build_eagle3_dataset.py": {
+   "options": [],
+   "functions": [
+    "print_with_loss_mask"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_kimi_k3_template.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_parser_normalization.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_parsers.py": {
+   "options": [],
+   "functions": [
+    "debug_show_loss_mask"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_peagle_data_preprocessing.py": {
+   "options": [],
+   "functions": [
+    "test_minimum_valid_tokens_filters_empty_loss_samples"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_position_ids_collator.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 9
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_preprocessing.py": {
+   "options": [],
+   "functions": [
+    "visualize_loss_mask"
+   ],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_prompt_builder.py": {
+   "options": [],
+   "functions": [
+    "test_algorithm_loss_mask_filter_applies_after_truncation"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_data/test_template_registry.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_layers/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_layers/test_decoder.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 12
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_layers/test_embedding.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_layers/test_linear.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_layers/test_lm_head.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_modeling/test_auto_model.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_dflash2.py": {
+   "options": [],
+   "functions": [
+    "test_training_objective_uses_serving_unary_transform",
+    "test_lambda_objective_reports_its_kl_weight",
+    "test_selector_loss_masks_targets_outside_strict_topk",
+    "test_selector_objective_backpropagates_to_all_selector_factors"
+   ],
+   "keywords": {
+    "capture": 26
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_dflash_eager_attention.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 6
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_dflash_mla.py": {
+   "options": [],
+   "functions": [
+    "test_spec_generate_decode_smoke"
+   ],
+   "keywords": {
+    "steering": 13,
+    "capture": 18
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_dflash_sliding.py": {
+   "options": [],
+   "functions": [
+    "_capture_model"
+   ],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_domino_model.py": {
+   "options": [],
+   "functions": [
+    "test_training_loss_updates_gru_and_projection",
+    "test_chunked_objective_matches_full_loss_metrics_and_gradients",
+    "test_fused_loss_matches_standard_model_path"
+   ],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_draft_registry.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_flex_attention_backend.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 8
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_draft/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_modeling/test_draft/test_llama3.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 3
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_modeling/test_target/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_modeling/test_target/test_target_utils_loading.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_offline_capture/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_offline_capture/test_sglang_backend.py": {
+   "options": [],
+   "functions": [
+    "_run_capture"
+   ],
+   "keywords": {
+    "capture": 23
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_optimizer/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_optimizer/test_bf16_optimizer_clip_grad_norm.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 8
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_optimizer/test_lr_scheduler.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_runtime/_fixtures.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 25
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_runtime/test_capture.py": {
+   "options": [],
+   "functions": [
+    "_capture",
+    "test_capture_layer_mismatch_fails"
+   ],
+   "keywords": {
+    "capture": 34
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_checkpoint_manager.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_checkpoint_resume.py": {
+   "options": [],
+   "functions": [
+    "test_resume_loss_curve_continuity",
+    "forward_loss"
+   ],
+   "keywords": {
+    "clip": 11,
+    "capture": 30
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_cli_config_build.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_colocated_vs_disagg_equiv.py": {
+   "options": [],
+   "functions": [
+    "test_current_builders_produce_identical_losses_and_weights"
+   ],
+   "keywords": {
+    "clip": 1,
+    "capture": 10
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_compact_teacher_strategy.py": {
+   "options": [],
+   "functions": [
+    "test_default_path_remains_full_vocab_projection"
+   ],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_contracts.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 7
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_controller_no_tensor.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 11
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_dflash_offline_launch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 5
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disagg_launch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 37
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disagg_multiserver.py": {
+   "options": [],
+   "functions": [
+    "test_single_worker_refills_capture_slots_continuously",
+    "test_hard_byte_cap_aborts_unpublished_capture_and_fails_channel",
+    "test_publish_failure_before_first_ref_aborts_the_whole_captured_batch",
+    "test_publish_failure_aborts_other_concurrent_capture_results"
+   ],
+   "keywords": {
+    "capture": 64
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disagg_online_dp_protocol.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 37
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disagg_online_shared_plane.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 26
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disaggregated.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 16
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disaggregated_model_loading.py": {
+   "options": [],
+   "functions": [
+    "test_capture_contract_uses_canonical_draft_config_sources",
+    "test_domino_uses_the_dflash_server_capture_method",
+    "test_dspark_uses_its_dedicated_server_capture_method"
+   ],
+   "keywords": {
+    "capture": 16
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_disaggregated_timeouts.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_domain_trainer.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_domino_launch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 7
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_dspark_disagg_launch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 11
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_dspark_offline_launch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 8
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_equiv_4rank.py": {
+   "options": [],
+   "functions": [
+    "test_dp2_sp2_trainer_loss_matches_full_sequence_reference"
+   ],
+   "keywords": {
+    "clip": 1,
+    "capture": 8
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_equiv_offline_eagle3.py": {
+   "options": [],
+   "functions": [
+    "_direct_offline_loss",
+    "test_feature_files_match_direct_objective_through_trainer_fit"
+   ],
+   "keywords": {
+    "clip": 1,
+    "capture": 9
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_equiv_trainer_split.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 5
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_equiv_trim_loss_positions.py": {
+   "options": [],
+   "functions": [
+    "test_trim_loss_positions_matches_full",
+    "step_losses"
+   ],
+   "keywords": {
+    "capture": 10
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_equiv_trim_usp.py": {
+   "options": [],
+   "functions": [
+    "step_losses"
+   ],
+   "keywords": {
+    "capture": 10
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_eval_entry_wiring.py": {
+   "options": [],
+   "functions": [
+    "test_prompt_preparation_honors_eval_path_and_cache_key_overrides",
+    "test_offline_config_wires_eval_into_the_unified_runtime",
+    "test_offline_eval_factory_reuses_io_contract_and_keeps_partial_batch",
+    "test_offline_builder_passes_eval_factory_to_the_one_trainer"
+   ],
+   "keywords": {
+    "capture": 14
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_evaluator_aggregation.py": {
+   "options": [],
+   "functions": [
+    "test_scalar_strategy_degenerates_gracefully",
+    "test_scalar_fallback_weights_by_loss_tokens",
+    "test_emits_token_weighted_acceptance_rate_and_ploss"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_export.py": {
+   "options": [],
+   "functions": [
+    "test_missing_mapping_buffers_remain_strict_without_mapping"
+   ],
+   "keywords": {
+    "clip": 1,
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_fault_injection.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 25
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_feature_dataloader.py": {
+   "options": [],
+   "functions": [
+    "test_offline_transform_does_not_mutate_raw_loss_mask"
+   ],
+   "keywords": {
+    "capture": 49
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_feature_store.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 38
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_flow_control.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_http_inbox.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 7
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_launch_plan.py": {
+   "options": [],
+   "functions": [
+    "test_managed_local_plan_owns_mooncake_and_multiple_capture_servers",
+    "test_capture_server_urls_are_required_only_for_producers"
+   ],
+   "keywords": {
+    "capture": 75
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_model_assembly_utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_model_loading.py": {
+   "options": [],
+   "functions": [
+    "test_dflash_typed_overrides_rebuild_capture_layers"
+   ],
+   "keywords": {
+    "capture": 5
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_model_provenance.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_mooncake_architecture.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_mooncake_store.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 58
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_no_sync_equiv.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 2
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_noop_metadata_store.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_npu_portability.py": {
+   "options": [],
+   "functions": [
+    "test_legacy_cuda_rng_checkpoint_remains_readable"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_offline_launch_fsdp.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "clip": 1,
+    "capture": 2
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_offline_mooncake_cleanup.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_offline_reader_lazy.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 41
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_offline_vocab_mapping.py": {
+   "options": [],
+   "functions": [
+    "test_counts_only_loss_bearing_tokens_across_feature_files"
+   ],
+   "keywords": {
+    "capture": 15
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_package_architecture.py": {
+   "options": [],
+   "functions": [
+    "test_offline_capture_uses_only_the_dedicated_local_capture"
+   ],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_parallel_topology.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_peagle_gpu_smoke.py": {
+   "options": [],
+   "functions": [
+    "_capture_logits",
+    "capture_logits"
+   ],
+   "keywords": {
+    "clip": 1,
+    "capture": 12
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_peagle_strategy.py": {
+   "options": [],
+   "functions": [
+    "test_provider_reuses_eagle3_online_capture",
+    "test_resume_contract_records_resolved_model_and_objective_semantics"
+   ],
+   "keywords": {
+    "capture": 8
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_profiling.py": {
+   "options": [],
+   "functions": [
+    "test_resume_inside_window_profiles_the_remaining_steps"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_prompt_cache_key.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_recovery.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_ref_distributor.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 34
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_rollout_worker.py": {
+   "options": [],
+   "functions": [
+    "_capture",
+    "generate_features",
+    "generate_features",
+    "generate_features",
+    "generate_features",
+    "generate_features",
+    "test_capture_mismatch_fails_loudly_and_commits_nothing",
+    "test_partial_capture_mismatch_releases_all_leases",
+    "test_generate_failure_requeues_prompt",
+    "test_target_tp_ranks_capture_same_batch_and_commit_disjoint_shards",
+    "test_target_tp_drops_incomplete_capture_batch_on_every_rank"
+   ],
+   "keywords": {
+    "capture": 60
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_sample_ref_queue.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 3
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_schedule.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_seam_fixes.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 15
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_server_capture.py": {
+   "options": [],
+   "functions": [
+    "_capture_schema",
+    "test_required_loss_mask_never_defaults_to_all_ones",
+    "test_failed_provisional_cleanup_remains_retryable",
+    "test_transport_requires_an_injected_capture_schema"
+   ],
+   "keywords": {
+    "capture": 140
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_server_capture_gate.py": {
+   "options": [],
+   "functions": [
+    "_capture_schema",
+    "test_dflash_capture_same_server"
+   ],
+   "keywords": {
+    "clip": 1,
+    "capture": 65
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_sglang_0518_compat.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 17
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_sglang_capture_backend.py": {
+   "options": [],
+   "functions": [
+    "test_backend_package_does_not_eagerly_import_capture",
+    "test_capture_backend_is_the_single_sglang_boundary"
+   ],
+   "keywords": {
+    "capture": 19
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_sglang_capture_hooks.py": {
+   "options": [],
+   "functions": [
+    "test_dspark_prefers_its_native_capture_hook",
+    "test_missing_capture_hooks_fail_with_the_tried_names",
+    "test_unknown_capture_method_is_rejected"
+   ],
+   "keywords": {
+    "capture": 25
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_single_entry.py": {
+   "options": [],
+   "functions": [
+    "test_capture_only_producer_does_not_import_distributed_cuda_runtime",
+    "test_main_returns_usage_status_instead_of_exiting"
+   ],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_streaming_ref_channel.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 6
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_tracking_logger.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_runtime/test_trainer.py": {
+   "options": [],
+   "functions": [
+    "forward_loss",
+    "forward_loss",
+    "forward_loss",
+    "test_global_loss_normalization_matches_combined_batch",
+    "test_global_loss_normalization_compensates_rank_averaging",
+    "test_global_loss_normalization_rejects_invalid_denominator",
+    "test_eagle_lk_objective_is_named_explicitly",
+    "test_public_trainer_fit_has_no_eval_side_channel",
+    "test_best_fires_on_misaligned_eval_and_save_intervals",
+    "test_eval_metrics_reach_logger_and_last_metrics",
+    "test_each_interval_gets_a_fresh_managed_eval_stream"
+   ],
+   "keywords": {
+    "capture": 10
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_scripts/test_apply_sglang_spec_capture_patch.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 13
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_dflash_serving_gate.py": {
+   "options": [],
+   "functions": [
+    "evaluate"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_disagg_launchers.py": {
+   "options": [],
+   "functions": [
+    "test_kimi_k3_capture_patch_only_copies_features_on_the_writer_rank",
+    "test_inkling_two_node_wrapper_pins_the_validated_server_contract"
+   ],
+   "keywords": {
+    "capture": 29
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_expand_reasoning_conversations.py": {
+   "options": [],
+   "functions": [
+    "test_main_writes_events_and_skipped_rows",
+    "test_main_records_non_object_row_as_skipped",
+    "test_main_rejects_input_output_collision_without_truncating_input",
+    "test_main_refuses_existing_output"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_gate_orchestration.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 5
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_prepare_data.py": {
+   "options": [],
+   "functions": [
+    "test_parser_help_renders_literal_eval_split_percentage",
+    "test_parser_restores_eval_split_and_opc_subset",
+    "test_conversion_can_write_the_restored_eval_split"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_prepare_hidden_states.py": {
+   "options": [],
+   "functions": [
+    "test_cli_defaults_to_legacy_eagle3_capture",
+    "test_strategy_capture_plans_use_draft_owned_layers_and_schemas",
+    "test_build_accepts_pre_resolved_arbitrary_capture_layers",
+    "test_global_rank_zero_generates_fixed_mapping_path",
+    "generate"
+   ],
+   "keywords": {
+    "capture": 49
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_regenerate_train_data.py": {
+   "options": [],
+   "functions": [
+    "test_regenerate_sharegpt"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_sync_distributed_checkpoints.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_scripts/test_validate_regenerated_data.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 6
+   },
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_training/test_liger_kernel.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 4
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/__init__.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_utils/test_chunking.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_dflash_losses.py": {
+   "options": [],
+   "functions": [
+    "_naive_dflash_loss",
+    "_forward_loss",
+    "test_dflash_tv_objective_matches_hard_target_total_variation",
+    "test_dflash_exposes_additive_loss_and_accuracy_terms",
+    "test_dpace_loss_reduces_by_effective_token_weight",
+    "test_dpace_zero_effective_weight_has_finite_local_loss",
+    "test_alpha_changes_dpace_loss",
+    "test_dflash_family_chunking_matches_full_loss_metrics_and_gradients",
+    "test_invalid_loss_type_rejected",
+    "test_dspark_l1_and_confidence_match_token_pooled_objective",
+    "test_dspark_chunking_matches_full_loss_and_gradient"
+   ],
+   "keywords": {
+    "capture": 56
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_dflash_mask.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_domino_cross_entropy.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_flash_attention.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 26
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_flex_attention.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 26
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_lk_loss_utils.py": {
+   "options": [],
+   "functions": [
+    "test_compute_lk_loss_lambda",
+    "test_compute_lk_loss_alpha",
+    "test_compute_lk_loss_tv",
+    "test_compute_lk_loss_unknown_type_raises"
+   ],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_load_tokenizer.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_loss.py": {
+   "options": [],
+   "functions": [
+    "_test_loss_and_gradient_calculation",
+    "test_loss",
+    "test_ttt_loss_accumulation"
+   ],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "SpecForge/tests/test_utils/test_mtp.py": {
+   "options": [],
+   "functions": [
+    "test_forward_returns_finite_loss_and_accuracy_lists",
+    "test_loss_backward_populates_mtp_grads",
+    "test_forward_loss_adapts_model_outputs",
+    "test_forward_loss_rejects_missing_features"
+   ],
+   "keywords": {
+    "capture": 19
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_peagle.py": {
+   "options": [],
+   "functions": [
+    "fake_loss"
+   ],
+   "keywords": {
+    "capture": 1
+   },
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/test_process_cleanup.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": true
+  },
+  "SpecForge/tests/test_utils/utils.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "logs_eda/leak_check.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "lora": 1,
+    "capture": 3
+   },
+   "has_main_guard": false
+  },
+  "logs_eda/leak_kicad.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "capture": 2
+   },
+   "has_main_guard": false
+  },
+  "logs_eda/leak_kicad2.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {},
+   "has_main_guard": false
+  },
+  "logs_eda/stop_effect.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "omnidraft": 3,
+    "eval": 5
+   },
+   "has_main_guard": false
+  },
+  "logs_eda/tok_check.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "steering": 3,
+    "omnidraft": 3,
+    "ar": 4
+   },
+   "has_main_guard": false
+  },
+  "logs_eda/tps_dump.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "eval": 6,
+    "ar": 9
+   },
+   "has_main_guard": false
+  },
+  "logs_omnidraft/agg_omni.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "auf": 2,
+    "kl": 2,
+    "steering": 5,
+    "lora": 1,
+    "omnidraft": 12,
+    "eval": 4
+   },
+   "has_main_guard": false
+  },
+  "logs_omnidraft/omni_seed.py": {
+   "options": [],
+   "functions": [],
+   "keywords": {
+    "omnidraft": 7,
+    "eval": 10,
+    "ar": 4
+   },
+   "has_main_guard": false
+  }
+ },
+ "requirements": {
+  "R1_code": {
+   "status": "CHECK",
+   "sd2_candidates": [
+    "build.py",
+    "eval_speedup.py",
+    "final_aggregate.py",
+    "logs_omnidraft/agg_omni.py",
+    "objectives_kl.py",
+    "omnidraft.py",
+    "train_auf.py",
+    "train_omnidraft.py",
+    "verify_full.py"
+   ],
+   "omnidraft_candidates": [
+    "build.py",
+    "eval_omnidraft.py",
+    "eval_speedup.py",
+    "eval_v2.py",
+    "extract_features.py",
+    "logs_omnidraft/agg_omni.py",
+    "omnidraft.py",
+    "train_omnidraft.py"
+   ],
+   "auf_candidates": [
+    "build.py",
+    "eval_speedup.py",
+    "extract_features.py",
+    "final_aggregate.py",
+    "logs_omnidraft/agg_omni.py",
+    "objectives_auf.py",
+    "objectives_kl.py",
+    "steering.py",
+    "train_auf.py",
+    "train_eda.py",
+    "train_relayspec.py"
+   ],
+   "eval_candidates": [
+    "SpecForge/specforge/benchmarks/benchmark_loss.py",
+    "SpecForge/specforge/benchmarks/sglang.py",
+    "aggregate_ref.py",
+    "aggregate_relayspec.py",
+    "build_8b_eval.py",
+    "diag_gsm8k_prompt_ab.py",
+    "eval_eda.py",
+    "eval_omnidraft.py",
+    "eval_relayspec.py",
+    "eval_speedup.py",
+    "eval_v2.py",
+    "final_aggregate.py",
+    "full_aggregate.py",
+    "logs_eda/stop_effect.py",
+    "logs_eda/tps_dump.py",
+    "logs_omnidraft/agg_omni.py",
+    "logs_omnidraft/omni_seed.py",
+    "prepare_splits.py",
+    "train_auf.py",
+    "train_eda.py",
+    "train_omnidraft.py"
+   ],
+   "generate_capture_candidates": [
+    "SpecForge/scripts/merge_mtp_to_base.py",
+    "SpecForge/scripts/prepare_hidden_states.py",
+    "SpecForge/specforge/algorithms/__init__.py",
+    "SpecForge/specforge/algorithms/common/__init__.py",
+    "SpecForge/specforge/algorithms/common/collation.py",
+    "SpecForge/specforge/algorithms/common/dflash_family_model.py",
+    "SpecForge/specforge/algorithms/common/hidden_states_data.py",
+    "SpecForge/specforge/algorithms/common/providers.py",
+    "SpecForge/specforge/algorithms/contracts.py",
+    "SpecForge/specforge/algorithms/dflash/providers.py",
+    "SpecForge/specforge/algorithms/domino/providers.py",
+    "SpecForge/specforge/algorithms/dspark/providers.py",
+    "SpecForge/specforge/algorithms/eagle3/data.py",
+    "SpecForge/specforge/algorithms/eagle3/model.py",
+    "SpecForge/specforge/algorithms/eagle3/providers.py",
+    "SpecForge/specforge/algorithms/model_providers.py",
+    "SpecForge/specforge/algorithms/mtp/providers.py",
+    "SpecForge/specforge/algorithms/peagle/model.py",
+    "SpecForge/specforge/algorithms/peagle/providers.py",
+    "SpecForge/specforge/application/__init__.py",
+    "SpecForge/specforge/application/composition.py",
+    "SpecForge/specforge/application/planning.py",
+    "SpecForge/specforge/benchmarks/benchmark_flex_attention.py",
+    "SpecForge/specforge/cli.py",
+    "SpecForge/specforge/config/__init__.py",
+    "SpecForge/specforge/config/schema.py",
+    "SpecForge/specforge/core/eagle3_adapters.py",
+    "SpecForge/specforge/core/mtp.py",
+    "SpecForge/specforge/data/parse.py",
+    "SpecForge/specforge/data/preprocessing.py",
+    "SpecForge/specforge/data/utils.py",
+    "SpecForge/specforge/export/mtp.py",
+    "SpecForge/specforge/inference/__init__.py",
+    "SpecForge/specforge/inference/adapters/__init__.py",
+    "SpecForge/specforge/inference/adapters/server_capture.py",
+    "SpecForge/specforge/inference/batch_partition.py",
+    "SpecForge/specforge/inference/capture.py",
+    "SpecForge/specforge/inference/media.py",
+    "SpecForge/specforge/inference/rollout_worker.py",
+    "SpecForge/specforge/launch.py",
+    "SpecForge/specforge/launch_plan.py",
+    "SpecForge/specforge/layers/linear.py",
+    "SpecForge/specforge/layers/lm_head.py",
+    "SpecForge/specforge/modeling/draft/__init__.py",
+    "SpecForge/specforge/modeling/draft/base.py",
+    "SpecForge/specforge/modeling/draft/dflash.py",
+    "SpecForge/specforge/modeling/draft/dflash2.py",
+    "SpecForge/specforge/modeling/draft/domino.py",
+    "SpecForge/specforge/modeling/draft/dspark.py",
+    "SpecForge/specforge/modeling/draft/llama3_eagle.py",
+    "SpecForge/specforge/modeling/draft/mtp/base.py",
+    "SpecForge/specforge/modeling/draft/mtp/qwen3_5.py",
+    "SpecForge/specforge/modeling/draft/peagle.py",
+    "SpecForge/specforge/modeling/target/__init__.py",
+    "SpecForge/specforge/modeling/target/target_head.py",
+    "SpecForge/specforge/offline_capture/__init__.py",
+    "SpecForge/specforge/offline_capture/sglang.py",
+    "SpecForge/specforge/offline_capture/sglang_backend/__init__.py",
+    "SpecForge/specforge/offline_capture/sglang_backend/capture.py",
+    "SpecForge/specforge/offline_capture/sglang_backend/utils.py",
+    "SpecForge/specforge/runtime/__init__.py",
+    "SpecForge/specforge/runtime/contracts.py",
+    "SpecForge/specforge/runtime/control_plane/controller.py",
+    "SpecForge/specforge/runtime/control_plane/dp_ack.py",
+    "SpecForge/specforge/runtime/control_plane/flow_control.py",
+    "SpecForge/specforge/runtime/data_plane/__init__.py",
+    "SpecForge/specforge/runtime/data_plane/disagg_ingest.py",
+    "SpecForge/specforge/runtime/data_plane/disaggregated.py",
+    "SpecForge/specforge/runtime/data_plane/feature_dataloader.py",
+    "SpecForge/specforge/runtime/data_plane/feature_store.py",
+    "SpecForge/specforge/runtime/data_plane/http_inbox.py",
+    "SpecForge/specforge/runtime/data_plane/mooncake_store.py",
+    "SpecForge/specforge/runtime/data_plane/offline_reader.py",
+    "SpecForge/specforge/runtime/data_plane/ref_distributor.py",
+    "SpecForge/specforge/runtime/data_plane/ref_serialization.py",
+    "SpecForge/specforge/runtime/data_plane/streaming_ref_channel.py",
+    "SpecForge/specforge/training/assembly.py",
+    "SpecForge/specforge/training/capture_contract.py",
+    "SpecForge/specforge/training/controller.py",
+    "SpecForge/specforge/training/disaggregated.py",
+    "SpecForge/specforge/training/model_loading.py",
+    "SpecForge/specforge/training/provenance.py",
+    "SpecForge/specforge/training/strategies/base.py",
+    "SpecForge/specforge/training/trainer.py",
+    "SpecForge/specforge/training/vocab_mapping.py",
+    "SpecForge/tests/test_algorithms/test_builtin_parity.py",
+    "SpecForge/tests/test_algorithms/test_builtin_providers.py",
+    "SpecForge/tests/test_algorithms/test_collation.py",
+    "SpecForge/tests/test_algorithms/test_contracts.py",
+    "SpecForge/tests/test_algorithms/test_offline_capture_layout.py",
+    "SpecForge/tests/test_algorithms/test_registry.py",
+    "SpecForge/tests/test_application/test_composition.py",
+    "SpecForge/tests/test_config/test_model_loading_schema.py",
+    "SpecForge/tests/test_config/test_recipe_readme.py",
+    "SpecForge/tests/test_config/test_schema.py",
+    "SpecForge/tests/test_config/test_server_only_online.py",
+    "SpecForge/tests/test_config/test_unified_feature_reachability.py",
+    "SpecForge/tests/test_data/test_position_ids_collator.py",
+    "SpecForge/tests/test_data/test_preprocessing.py",
+    "SpecForge/tests/test_layers/test_decoder.py",
+    "SpecForge/tests/test_modeling/test_dflash2.py",
+    "SpecForge/tests/test_modeling/test_dflash_eager_attention.py",
+    "SpecForge/tests/test_modeling/test_dflash_mla.py",
+    "SpecForge/tests/test_modeling/test_dflash_sliding.py",
+    "SpecForge/tests/test_modeling/test_domino_model.py",
+    "SpecForge/tests/test_modeling/test_draft/test_llama3.py",
+    "SpecForge/tests/test_modeling/test_draft_registry.py",
+    "SpecForge/tests/test_modeling/test_flex_attention_backend.py",
+    "SpecForge/tests/test_offline_capture/__init__.py",
+    "SpecForge/tests/test_offline_capture/test_sglang_backend.py",
+    "SpecForge/tests/test_runtime/_fixtures.py",
+    "SpecForge/tests/test_runtime/test_capture.py",
+    "SpecForge/tests/test_runtime/test_checkpoint_resume.py",
+    "SpecForge/tests/test_runtime/test_cli_config_build.py",
+    "SpecForge/tests/test_runtime/test_colocated_vs_disagg_equiv.py",
+    "SpecForge/tests/test_runtime/test_compact_teacher_strategy.py",
+    "SpecForge/tests/test_runtime/test_contracts.py",
+    "SpecForge/tests/test_runtime/test_controller_no_tensor.py",
+    "SpecForge/tests/test_runtime/test_dflash_offline_launch.py",
+    "SpecForge/tests/test_runtime/test_disagg_launch.py",
+    "SpecForge/tests/test_runtime/test_disagg_multiserver.py",
+    "SpecForge/tests/test_runtime/test_disagg_online_dp_protocol.py",
+    "SpecForge/tests/test_runtime/test_disagg_online_shared_plane.py",
+    "SpecForge/tests/test_runtime/test_disaggregated.py",
+    "SpecForge/tests/test_runtime/test_disaggregated_model_loading.py",
+    "SpecForge/tests/test_runtime/test_domain_trainer.py",
+    "SpecForge/tests/test_runtime/test_domino_launch.py",
+    "SpecForge/tests/test_runtime/test_dspark_disagg_launch.py",
+    "SpecForge/tests/test_runtime/test_dspark_offline_launch.py",
+    "SpecForge/tests/test_runtime/test_equiv_4rank.py",
+    "SpecForge/tests/test_runtime/test_equiv_offline_eagle3.py",
+    "SpecForge/tests/test_runtime/test_equiv_trainer_split.py",
+    "SpecForge/tests/test_runtime/test_equiv_trim_loss_positions.py",
+    "SpecForge/tests/test_runtime/test_equiv_trim_usp.py",
+    "SpecForge/tests/test_runtime/test_eval_entry_wiring.py",
+    "SpecForge/tests/test_runtime/test_export.py",
+    "SpecForge/tests/test_runtime/test_fault_injection.py",
+    "SpecForge/tests/test_runtime/test_feature_dataloader.py",
+    "SpecForge/tests/test_runtime/test_feature_store.py",
+    "SpecForge/tests/test_runtime/test_http_inbox.py",
+    "SpecForge/tests/test_runtime/test_launch_plan.py",
+    "SpecForge/tests/test_runtime/test_model_loading.py",
+    "SpecForge/tests/test_runtime/test_model_provenance.py",
+    "SpecForge/tests/test_runtime/test_mooncake_architecture.py",
+    "SpecForge/tests/test_runtime/test_mooncake_store.py",
+    "SpecForge/tests/test_runtime/test_no_sync_equiv.py",
+    "SpecForge/tests/test_runtime/test_offline_launch_fsdp.py",
+    "SpecForge/tests/test_runtime/test_offline_mooncake_cleanup.py",
+    "SpecForge/tests/test_runtime/test_offline_reader_lazy.py",
+    "SpecForge/tests/test_runtime/test_offline_vocab_mapping.py",
+    "SpecForge/tests/test_runtime/test_package_architecture.py",
+    "SpecForge/tests/test_runtime/test_parallel_topology.py",
+    "SpecForge/tests/test_runtime/test_peagle_gpu_smoke.py",
+    "SpecForge/tests/test_runtime/test_peagle_strategy.py",
+    "SpecForge/tests/test_runtime/test_recovery.py",
+    "SpecForge/tests/test_runtime/test_ref_distributor.py",
+    "SpecForge/tests/test_runtime/test_rollout_worker.py",
+    "SpecForge/tests/test_runtime/test_sample_ref_queue.py",
+    "SpecForge/tests/test_runtime/test_seam_fixes.py",
+    "SpecForge/tests/test_runtime/test_server_capture.py",
+    "SpecForge/tests/test_runtime/test_server_capture_gate.py",
+    "SpecForge/tests/test_runtime/test_sglang_0518_compat.py",
+    "SpecForge/tests/test_runtime/test_sglang_capture_backend.py",
+    "SpecForge/tests/test_runtime/test_sglang_capture_hooks.py",
+    "SpecForge/tests/test_runtime/test_single_entry.py",
+    "SpecForge/tests/test_runtime/test_streaming_ref_channel.py",
+    "SpecForge/tests/test_runtime/test_trainer.py",
+    "SpecForge/tests/test_scripts/test_apply_sglang_spec_capture_patch.py",
+    "SpecForge/tests/test_scripts/test_disagg_launchers.py",
+    "SpecForge/tests/test_scripts/test_gate_orchestration.py",
+    "SpecForge/tests/test_scripts/test_prepare_hidden_states.py",
+    "SpecForge/tests/test_scripts/test_validate_regenerated_data.py",
+    "SpecForge/tests/test_training/test_liger_kernel.py",
+    "SpecForge/tests/test_utils/test_dflash_losses.py",
+    "SpecForge/tests/test_utils/test_dflash_mask.py",
+    "SpecForge/tests/test_utils/test_flash_attention.py",
+    "SpecForge/tests/test_utils/test_flex_attention.py",
+    "SpecForge/tests/test_utils/test_mtp.py",
+    "SpecForge/tests/test_utils/test_peagle.py",
+    "build.py",
+    "diag_8b_features.py",
+    "eval_eda.py",
+    "eval_omnidraft.py",
+    "eval_speedup.py",
+    "extract_features.py",
+    "gate_steering.py",
+    "generate_responses.py",
+    "generate_vllm.py",
+    "logs_eda/leak_check.py",
+    "logs_eda/leak_kicad.py",
+    "objectives_kl.py",
+    "omnidraft.py",
+    "relayspec.py",
+    "repack_8b_features.py",
+    "steering.py",
+    "train_auf.py",
+    "train_eda.py",
+    "train_omnidraft.py",
+    "train_relayspec.py"
+   ],
+   "drafter_ft_candidates": [
+    "SpecForge/specforge/export/to_hf.py",
+    "build.py",
+    "train_auf.py"
+   ]
+  },
+  "R2_fit_records": {
+   "status": "CHECK",
+   "job_scripts": {
+    "launch_eda_grid.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=${port} train_eda.py --domain ${domain} --seed ${seed} --lr ${LR} --val-every 128",
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain ${domain} --seed ${seed} --draft-latency 200 --skip-ar"
+    ],
+    "launch_eval_grid.sh": [
+     "bash -c \"cd ~/sd2_baseline && export HF_HOME=/tmp/mukund.hebbar/hf_home && source .venv/bin/activate 2>/dev/null || true; PYTHONPATH=SpecForge:. python3 eval_speedup.py --domain ${domain} --objective kl --seed ${seed} --full\" \\"
+    ],
+    "launch_full_grid.sh": [
+     "bash -c \"cd ~/sd2_baseline && export HF_HOME=/tmp/mukund.hebbar/hf_home && source .venv/bin/activate 2>/dev/null || true; PYTHONPATH=SpecForge:. torchrun --nproc_per_node=2 --master_port=${port} train_auf.py --domain ${domain} --objective kl --seed ${seed} --lr 2e-5 --grad-clip 0.5 --train-drafter --val-every 128\" \\"
+    ],
+    "launch_omnidraft_grid.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=${port} train_omnidraft.py --domain ${domain} --seed ${seed} --lr ${LR}",
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain ${domain} --seed ${seed} --draft-latency 200 --skip-ar"
+    ],
+    "launch_sensitivity.sh": [
+     "bash -c \"cd ~/sd2_baseline && export HF_HOME=/tmp/mukund.hebbar/hf_home && source .venv/bin/activate 2>/dev/null || true; PYTHONPATH=SpecForge:. torchrun --nproc_per_node=2 --master_port=${port} train_auf.py --domain gsm8k --objective kl --seed ${s} --lr 2e-5 --grad-clip 0.5 --train-drafter --val-every 32\" \\"
+    ],
+    "launch_v2.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py $3"
+    ],
+    "SpecForge/examples/data_regeneration/run_qwen_sharegpt_regeneration.sh": [
+     "PYTHON=\"${PYTHON:-python}\""
+    ],
+    "SpecForge/examples/disagg/run_qwen3.6-27b-domino.sh": [
+     "python -m sglang.launch_server \\"
+    ],
+    "SpecForge/examples/disagg/run_qwen3_8b_dflash_disagg_2node.sh": [
+     "python -m sglang.launch_server --host 0.0.0.0",
+     "python -c \\",
+     "python -m sglang.launch_server"
+    ],
+    "SpecForge/scripts/apply_sglang_spec_capture_patch.sh": [
+     "SGL_PARENT=\"${SPECFORGE_SGLANG_ROOT:-$(python -c 'import sglang, os; print(os.path.dirname(os.path.dirname(sglang.__file__)))')}\"",
+     "SGL_VERSION=\"${SPECFORGE_SGLANG_VERSION:-$(python -c 'import sglang; print(sglang.__version__)')}\""
+    ],
+    "SpecForge/scripts/gates/_e2e_common.sh": [
+     "local python=$1",
+     "\"$python\" - \"$host\" \"$port\" <<'PY'",
+     "local python=$1",
+     "if _gate_tcp_port_is_free \"$python\" \"$host\" \"$port\"; then",
+     "local python=$1",
+     "if ! _gate_tcp_port_is_free \"$python\" \"$host\" \"$port\"; then"
+    ],
+    "logs_eda/job_eval_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain gsm8k --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain gsm8k --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain gsm8k --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain kicad --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain kicad --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain kicad --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain nanocoder --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain nanocoder --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_eval_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_eda.py --domain nanocoder --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_eda/job_fit_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29931 train_eda.py --domain gsm8k --seed 42 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29932 train_eda.py --domain gsm8k --seed 43 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29933 train_eda.py --domain gsm8k --seed 44 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29937 train_eda.py --domain kicad --seed 42 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29938 train_eda.py --domain kicad --seed 43 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29939 train_eda.py --domain kicad --seed 44 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29934 train_eda.py --domain nanocoder --seed 42 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29935 train_eda.py --domain nanocoder --seed 43 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_fit_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29936 train_eda.py --domain nanocoder --seed 44 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_initcheck.sh": [
+     "PYTHONPATH=SpecForge:. timeout 1500 python3 eval_eda.py --domain gsm8k --init-check --limit 8"
+    ],
+    "logs_eda/job_lrscreen_1e-2.sh": [
+     "PYTHONPATH=SpecForge:. timeout 2400 torchrun --nproc_per_node=2 --master_port=29926 train_eda.py --domain gsm8k --seed 999 --tag lrscreen_lr1e-2 --lr 1e-2 --val-every 128"
+    ],
+    "logs_eda/job_lrscreen_1e-3.sh": [
+     "PYTHONPATH=SpecForge:. timeout 2400 torchrun --nproc_per_node=2 --master_port=29924 train_eda.py --domain gsm8k --seed 999 --tag lrscreen_lr1e-3 --lr 1e-3 --val-every 128"
+    ],
+    "logs_eda/job_lrscreen_1e-4.sh": [
+     "PYTHONPATH=SpecForge:. timeout 2400 torchrun --nproc_per_node=2 --master_port=29922 train_eda.py --domain gsm8k --seed 999 --tag lrscreen_lr1e-4 --lr 1e-4 --val-every 128"
+    ],
+    "logs_eda/job_lrscreen_3e-3.sh": [
+     "PYTHONPATH=SpecForge:. timeout 2400 torchrun --nproc_per_node=2 --master_port=29925 train_eda.py --domain gsm8k --seed 999 --tag lrscreen_lr3e-3 --lr 3e-3 --val-every 128"
+    ],
+    "logs_eda/job_lrscreen_3e-4.sh": [
+     "PYTHONPATH=SpecForge:. timeout 2400 torchrun --nproc_per_node=2 --master_port=29923 train_eda.py --domain gsm8k --seed 999 --tag lrscreen_lr3e-4 --lr 3e-4 --val-every 128"
+    ],
+    "logs_eda/job_lrscreen_5e-5.sh": [
+     "PYTHONPATH=SpecForge:. timeout 2400 torchrun --nproc_per_node=2 --master_port=29921 train_eda.py --domain gsm8k --seed 999 --tag lrscreen_lr5e-5 --lr 5e-5 --val-every 128"
+    ],
+    "logs_eda/job_smoke.sh": [
+     "PYTHONPATH=SpecForge:. timeout 1500 torchrun --nproc_per_node=2 --master_port=29910 train_eda.py --domain gsm8k --seed 999 --tag smoke --max-steps 10 --val-every 10"
+    ],
+    "logs_omnidraft/job_eval_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain gsm8k --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain gsm8k --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain gsm8k --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain kicad --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain kicad --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain kicad --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain nanocoder --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain nanocoder --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_eval_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain nanocoder --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/job_fit_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29961 train_omnidraft.py --domain gsm8k --seed 42 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_gsm8k_s42_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29970 train_omnidraft.py --domain gsm8k --seed 42 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29962 train_omnidraft.py --domain gsm8k --seed 43 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_gsm8k_s43_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29981 train_omnidraft.py --domain gsm8k --seed 43 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29963 train_omnidraft.py --domain gsm8k --seed 44 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_gsm8k_s44_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29982 train_omnidraft.py --domain gsm8k --seed 44 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29967 train_omnidraft.py --domain kicad --seed 42 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_kicad_s42_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29986 train_omnidraft.py --domain kicad --seed 42 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29968 train_omnidraft.py --domain kicad --seed 43 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_kicad_s43_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29987 train_omnidraft.py --domain kicad --seed 43 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29969 train_omnidraft.py --domain kicad --seed 44 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_kicad_s44_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29988 train_omnidraft.py --domain kicad --seed 44 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29964 train_omnidraft.py --domain nanocoder --seed 42 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_nanocoder_s42_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29983 train_omnidraft.py --domain nanocoder --seed 42 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29965 train_omnidraft.py --domain nanocoder --seed 43 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_nanocoder_s43_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29984 train_omnidraft.py --domain nanocoder --seed 43 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29966 train_omnidraft.py --domain nanocoder --seed 44 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_fit_nanocoder_s44_1gpu.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=1 --master_port=29985 train_omnidraft.py --domain nanocoder --seed 44 --lr 1e-4"
+    ],
+    "logs_omnidraft/job_initcheck.sh": [
+     "PYTHONPATH=SpecForge:. timeout 1500 python3 eval_omnidraft.py --domain gsm8k --init-check --limit 8"
+    ],
+    "logs_omnidraft/job_smoke.sh": [
+     "PYTHONPATH=SpecForge:. timeout 1500 torchrun --nproc_per_node=2 --master_port=29950 train_omnidraft.py --domain gsm8k --seed 999 --max-steps 20"
+    ],
+    "logs_omnidraft/eval8/job_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain gsm8k --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain gsm8k --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain gsm8k --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain kicad --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain kicad --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain kicad --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain nanocoder --seed 42 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain nanocoder --seed 43 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/eval8/job_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_omnidraft.py --domain nanocoder --seed 44 --draft-latency 200 --skip-ar"
+    ],
+    "logs_omnidraft/timing2gpu/job_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29991 train_omnidraft.py --domain gsm8k --seed 42 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29992 train_omnidraft.py --domain gsm8k --seed 43 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29993 train_omnidraft.py --domain gsm8k --seed 44 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29997 train_omnidraft.py --domain kicad --seed 42 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29998 train_omnidraft.py --domain kicad --seed 43 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29999 train_omnidraft.py --domain kicad --seed 44 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29994 train_omnidraft.py --domain nanocoder --seed 42 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29995 train_omnidraft.py --domain nanocoder --seed 43 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_omnidraft/timing2gpu/job_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 3300 torchrun --nproc_per_node=2 --master_port=29996 train_omnidraft.py --domain nanocoder --seed 44 --lr 1e-4 --tag timing2gpu"
+    ],
+    "logs_v2/job_omnidraft_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain gsm8k --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain gsm8k --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain gsm8k --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain kicad --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain kicad --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain kicad --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain nanocoder --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain nanocoder --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_omnidraft_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method omnidraft --domain nanocoder --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain gsm8k --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain gsm8k --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain gsm8k --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain kicad --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain kicad --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain kicad --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain nanocoder --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain nanocoder --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_relayspec_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method relayspec --domain nanocoder --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain gsm8k --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain gsm8k --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain gsm8k --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain kicad --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain kicad --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain kicad --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain nanocoder --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain nanocoder --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_auf_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_auf --domain nanocoder --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain gsm8k --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain gsm8k --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain gsm8k --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain kicad --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain kicad --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain kicad --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain nanocoder --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain nanocoder --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_full_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_full --domain nanocoder --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain gsm8k --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain gsm8k --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain gsm8k --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain kicad --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain kicad --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain kicad --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain nanocoder --seed 42 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain nanocoder --seed 43 --draft-latency 200"
+    ],
+    "logs_v2/job_sd2_kl_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method sd2_kl --domain nanocoder --seed 44 --draft-latency 200"
+    ],
+    "logs_v2/job_unadapted_gsm8k_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain gsm8k --seed 42"
+    ],
+    "logs_v2/job_unadapted_gsm8k_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain gsm8k --seed 43"
+    ],
+    "logs_v2/job_unadapted_gsm8k_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain gsm8k --seed 44"
+    ],
+    "logs_v2/job_unadapted_kicad_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain kicad --seed 42"
+    ],
+    "logs_v2/job_unadapted_kicad_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain kicad --seed 43"
+    ],
+    "logs_v2/job_unadapted_kicad_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain kicad --seed 44"
+    ],
+    "logs_v2/job_unadapted_nanocoder_s42.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain nanocoder --seed 42"
+    ],
+    "logs_v2/job_unadapted_nanocoder_s43.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain nanocoder --seed 43"
+    ],
+    "logs_v2/job_unadapted_nanocoder_s44.sh": [
+     "PYTHONPATH=SpecForge:. timeout 5100 python3 eval_v2.py --method unadapted --domain nanocoder --seed 44"
+    ]
+   },
+   "sd2ft_like": [],
+   "omnidraft_like": [
+    {
+     "path": "modules_omnidraft/gsm8k/seed42/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 42.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "gsm8k",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/gsm8k/seed43/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 43.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "gsm8k",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/gsm8k/seed44/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 44.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "gsm8k",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/gsm8k/timing2gpu_seed42/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 42.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "gsm8k",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/gsm8k/timing2gpu_seed43/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 43.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "gsm8k",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/gsm8k/timing2gpu_seed44/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 44.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "gsm8k",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/kicad/seed42/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 42.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "kicad",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/kicad/seed43/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 43.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "kicad",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/kicad/seed44/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 44.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "kicad",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/kicad/timing2gpu_seed42/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 42.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "kicad",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/kicad/timing2gpu_seed43/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 43.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "kicad",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/kicad/timing2gpu_seed44/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 44.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "kicad",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/nanocoder/seed42/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 42.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "nanocoder",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/nanocoder/seed43/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 43.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "nanocoder",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/nanocoder/seed44/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 44.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "nanocoder",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/nanocoder/timing2gpu_seed42/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 42.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "nanocoder",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/nanocoder/timing2gpu_seed43/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 43.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "nanocoder",
+      "objective": "RKL"
+     }
+    },
+    {
+     "path": "modules_omnidraft/nanocoder/timing2gpu_seed44/summary.json",
+     "lr": 0.0001,
+     "grad_clip": 1.0,
+     "weight_decay": 0.01,
+     "seed": 44.0,
+     "objective": "RKL",
+     "rank": 32.0,
+     "text_hints": {
+      "domain": "nanocoder",
+      "objective": "RKL"
+     }
+    }
+   ]
+  },
+  "R3_eval_records": {
+   "status": "FOUND",
+   "located": {
+    "omnidraft_rkl/gsm8k/42": [
+     "results/omnidraft_gsm8k_seed42_eval.json"
+    ],
+    "omnidraft_rkl/gsm8k/43": [
+     "results/omnidraft_gsm8k_seed43_eval.json"
+    ],
+    "omnidraft_rkl/gsm8k/44": [
+     "results/omnidraft_gsm8k_seed44_eval.json"
+    ],
+    "omnidraft_rkl/kicad/42": [
+     "results/omnidraft_kicad_seed42_eval.json"
+    ],
+    "omnidraft_rkl/kicad/43": [
+     "results/omnidraft_kicad_seed43_eval.json"
+    ],
+    "omnidraft_rkl/kicad/44": [
+     "results/omnidraft_kicad_seed44_eval.json"
+    ],
+    "omnidraft_rkl/nanocoder/42": [
+     "results/omnidraft_nanocoder_seed42_eval.json"
+    ],
+    "omnidraft_rkl/nanocoder/43": [
+     "results/omnidraft_nanocoder_seed43_eval.json"
+    ],
+    "omnidraft_rkl/nanocoder/44": [
+     "results/omnidraft_nanocoder_seed44_eval.json"
+    ],
+    "relayspec_auf/gsm8k/42": [
+     "results/relayspec_gsm8k_seed42_eval.json"
+    ],
+    "relayspec_auf/gsm8k/43": [
+     "results/relayspec_gsm8k_seed43_eval.json"
+    ],
+    "relayspec_auf/gsm8k/44": [
+     "results/relayspec_gsm8k_seed44_eval.json"
+    ],
+    "relayspec_auf/kicad/42": [
+     "results/relayspec_kicad_seed42_eval.json"
+    ],
+    "relayspec_auf/kicad/43": [
+     "results/relayspec_kicad_seed43_eval.json"
+    ],
+    "relayspec_auf/kicad/44": [
+     "results/relayspec_kicad_seed44_eval.json"
+    ],
+    "relayspec_auf/nanocoder/42": [
+     "results/relayspec_nanocoder_seed42_eval.json"
+    ],
+    "relayspec_auf/nanocoder/43": [
+     "results/relayspec_nanocoder_seed43_eval.json"
+    ],
+    "relayspec_auf/nanocoder/44": [
+     "results/relayspec_nanocoder_seed44_eval.json"
+    ],
+    "sd2_auf_frozen/gsm8k/42": [
+     "results/gsm8k_seed42_eval.json"
+    ],
+    "sd2_auf_frozen/gsm8k/43": [
+     "results/gsm8k_seed43_eval.json"
+    ],
+    "sd2_auf_frozen/gsm8k/44": [
+     "results/gsm8k_seed44_eval.json"
+    ],
+    "sd2_auf_frozen/kicad/42": [
+     "results/kicad_seed42_eval.json"
+    ],
+    "sd2_auf_frozen/kicad/43": [
+     "results/kicad_seed43_eval.json"
+    ],
+    "sd2_auf_frozen/kicad/44": [
+     "results/kicad_seed44_eval.json"
+    ],
+    "sd2_auf_frozen/nanocoder/42": [
+     "results/nanocoder_seed42_eval.json"
+    ],
+    "sd2_auf_frozen/nanocoder/43": [
+     "results/nanocoder_seed43_eval.json"
+    ],
+    "sd2_auf_frozen/nanocoder/44": [
+     "results/nanocoder_seed44_eval.json"
+    ],
+    "sd2_kl_frozen/gsm8k/42": [
+     "results/gsm8k_seed42_kl_eval.json"
+    ],
+    "sd2_kl_frozen/gsm8k/43": [
+     "results/gsm8k_seed43_kl_eval.json"
+    ],
+    "sd2_kl_frozen/gsm8k/44": [
+     "results/gsm8k_seed44_kl_eval.json"
+    ],
+    "sd2_kl_frozen/kicad/42": [
+     "results/kicad_seed42_kl_eval.json"
+    ],
+    "sd2_kl_frozen/kicad/43": [
+     "results/kicad_seed43_kl_eval.json"
+    ],
+    "sd2_kl_frozen/kicad/44": [
+     "results/kicad_seed44_kl_eval.json"
+    ],
+    "sd2_kl_frozen/nanocoder/42": [
+     "results/nanocoder_seed42_kl_eval.json"
+    ],
+    "sd2_kl_frozen/nanocoder/43": [
+     "results/nanocoder_seed43_kl_eval.json"
+    ],
+    "sd2_kl_frozen/nanocoder/44": [
+     "results/nanocoder_seed44_kl_eval.json"
+    ],
+    "sd2ft_kl/gsm8k/42": [
+     "results/gsm8k_seed42_kl_full_eval.json"
+    ],
+    "sd2ft_kl/gsm8k/43": [
+     "results/gsm8k_seed43_kl_full_eval.json"
+    ],
+    "sd2ft_kl/gsm8k/44": [
+     "results/gsm8k_seed44_kl_full_eval.json"
+    ],
+    "sd2ft_kl/kicad/42": [
+     "results/kicad_seed42_kl_full_eval.json"
+    ],
+    "sd2ft_kl/kicad/43": [
+     "results/kicad_seed43_kl_full_eval.json"
+    ],
+    "sd2ft_kl/kicad/44": [
+     "results/kicad_seed44_kl_full_eval.json"
+    ],
+    "sd2ft_kl/nanocoder/42": [
+     "results/nanocoder_seed42_kl_full_eval.json"
+    ],
+    "sd2ft_kl/nanocoder/43": [
+     "results/nanocoder_seed43_kl_full_eval.json"
+    ],
+    "sd2ft_kl/nanocoder/44": [
+     "results/nanocoder_seed44_kl_full_eval.json"
+    ],
+    "unadapted/gsm8k/42": [
+     "results/eda_gsm8k_seed42_eval.json",
+     "results/gsm8k_seed42_eval.json",
+     "results/gsm8k_seed42_kl_eval.json",
+     "results/gsm8k_seed42_kl_full_eval.json",
+     "results/omnidraft_6cpu/omnidraft_gsm8k_seed42_eval.json",
+     "results/omnidraft_gsm8k_seed42_eval.json",
+     "results/relayspec_gsm8k_seed42_eval.json"
+    ],
+    "unadapted/gsm8k/43": [
+     "results/eda_gsm8k_seed43_eval.json",
+     "results/gsm8k_seed43_eval.json",
+     "results/gsm8k_seed43_kl_eval.json",
+     "results/gsm8k_seed43_kl_full_eval.json",
+     "results/omnidraft_6cpu/omnidraft_gsm8k_seed43_eval.json",
+     "results/omnidraft_gsm8k_seed43_eval.json",
+     "results/relayspec_gsm8k_seed43_eval.json"
+    ],
+    "unadapted/gsm8k/44": [
+     "results/eda_gsm8k_seed44_eval.json",
+     "results/gsm8k_seed44_eval.json",
+     "results/gsm8k_seed44_kl_eval.json",
+     "results/omnidraft_6cpu/omnidraft_gsm8k_seed44_eval.json",
+     "results/omnidraft_gsm8k_seed44_eval.json",
+     "results/relayspec_gsm8k_seed44_eval.json"
+    ],
+    "unadapted/kicad/42": [
+     "results/eda_kicad_seed42_eval.json",
+     "results/kicad_seed42_eval.json",
+     "results/kicad_seed42_kl_eval.json",
+     "results/kicad_seed42_kl_full_eval.json",
+     "results/omnidraft_kicad_seed42_eval.json",
+     "results/relayspec_kicad_seed42_eval.json"
+    ],
+    "unadapted/kicad/43": [
+     "results/eda_kicad_seed43_eval.json",
+     "results/kicad_seed43_eval.json",
+     "results/kicad_seed43_kl_eval.json",
+     "results/kicad_seed43_kl_full_eval.json",
+     "results/omnidraft_kicad_seed43_eval.json",
+     "results/relayspec_kicad_seed43_eval.json"
+    ],
+    "unadapted/kicad/44": [
+     "results/eda_kicad_seed44_eval.json",
+     "results/kicad_seed44_eval.json",
+     "results/kicad_seed44_kl_eval.json",
+     "results/kicad_seed44_kl_full_eval.json",
+     "results/omnidraft_kicad_seed44_eval.json",
+     "results/relayspec_kicad_seed44_eval.json"
+    ],
+    "unadapted/nanocoder/42": [
+     "results/eda_nanocoder_seed42_eval.json",
+     "results/nanocoder_seed42_eval.json",
+     "results/nanocoder_seed42_kl_eval.json",
+     "results/nanocoder_seed42_kl_full_eval.json",
+     "results/omnidraft_6cpu/omnidraft_nanocoder_seed42_eval.json",
+     "results/omnidraft_nanocoder_seed42_eval.json",
+     "results/relayspec_nanocoder_seed42_eval.json"
+    ],
+    "unadapted/nanocoder/43": [
+     "results/eda_nanocoder_seed43_eval.json",
+     "results/nanocoder_seed43_eval.json",
+     "results/nanocoder_seed43_kl_eval.json",
+     "results/nanocoder_seed43_kl_full_eval.json",
+     "results/omnidraft_6cpu/omnidraft_nanocoder_seed43_eval.json",
+     "results/omnidraft_nanocoder_seed43_eval.json",
+     "results/relayspec_nanocoder_seed43_eval.json"
+    ],
+    "unadapted/nanocoder/44": [
+     "results/eda_nanocoder_seed44_eval.json",
+     "results/nanocoder_seed44_eval.json",
+     "results/nanocoder_seed44_kl_eval.json",
+     "results/nanocoder_seed44_kl_full_eval.json",
+     "results/omnidraft_6cpu/omnidraft_nanocoder_seed44_eval.json",
+     "results/omnidraft_nanocoder_seed44_eval.json",
+     "results/relayspec_nanocoder_seed44_eval.json"
+    ]
+   },
+   "missing": {
+    "sd2ft_kl": [],
+    "omnidraft_rkl": [],
+    "relayspec_auf": [],
+    "sd2_auf_frozen": [],
+    "sd2_kl_frozen": [],
+    "unadapted": []
+   }
+  },
+  "R4_data": {
+   "status": "CHECK",
+   "files_with_4096_or_128_records": [
+    {
+     "path": "data/responses/codealpaca_8b_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/responses/gsm8k_8b_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/responses/gsm8k_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/responses/gsm8k_train.json",
+     "records": 4096
+    },
+    {
+     "path": "data/responses/kicad_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/responses/nanocoder_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/responses/nanocoder_train.json",
+     "records": 4096
+    },
+    {
+     "path": "data/splits/gsm8k_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/splits/gsm8k_train.json",
+     "records": 4096
+    },
+    {
+     "path": "data/splits/kicad_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/splits/nanocoder_eval.json",
+     "records": 128
+    },
+    {
+     "path": "data/splits/nanocoder_train.json",
+     "records": 4096
+    }
+   ],
+   "other_record_files": [
+    {
+     "path": "data/responses/.gsm8k_train.ckpt.json",
+     "records": 976
+    },
+    {
+     "path": "data/responses/.nanocoder_train.ckpt.json",
+     "records": 544
+    }
+   ],
+   "tensor_dirs": {}
+  },
+  "R5_checkpoints": {
+   "status": "MISSING",
+   "files": []
+  },
+  "R6_environment": {
+   "status": "FOUND",
+   "versions": {
+    "vllm": {
+     "0.17.0": [
+      "generate_vllm.py"
+     ]
+    },
+    "torch": {
+     "2.13.0": [
+      "SpecForge/pyproject.toml",
+      "SpecForge/.github/workflows/test.yaml",
+      "SpecForge/specforge.egg-info/requires.txt"
+     ],
+     "2.13.0+rocm7.2": [
+      "SpecForge/requirements-rocm.txt"
+     ],
+     "2.11": [
+      "SpecForge/specforge/torch_compat.py",
+      "SpecForge/tests/test_modeling/test_flex_attention_backend.py"
+     ],
+     "2.5.": [
+      "SpecForge/specforge/algorithms/common/dflash_family_model.py"
+     ]
+    },
+    "transformers": {
+     "5.12.1": [
+      "SpecForge/pyproject.toml",
+      "SpecForge/requirements-rocm.txt",
+      "SpecForge/specforge.egg-info/requires.txt"
+     ]
+    }
+   }
+  },
+  "R7_auf": {
+   "status": "CHECK",
+   "files": [
+    "build.py",
+    "eval_speedup.py",
+    "extract_features.py",
+    "final_aggregate.py",
+    "logs_omnidraft/agg_omni.py",
+    "objectives_auf.py",
+    "objectives_kl.py",
+    "steering.py",
+    "train_auf.py",
+    "train_eda.py",
+    "train_relayspec.py"
+   ],
+   "functions": {
+    "build.py": [],
+    "eval_speedup.py": [],
+    "extract_features.py": [],
+    "final_aggregate.py": [],
+    "logs_omnidraft/agg_omni.py": [],
+    "objectives_auf.py": [
+     "_dflash_objective_chunk_terms"
+    ],
+    "objectives_kl.py": [
+     "_dflash_objective_chunk_terms"
+    ],
+    "steering.py": [],
+    "train_auf.py": [
+     "eval_loss"
+    ],
+    "train_eda.py": [
+     "eval_loss"
+    ],
+    "train_relayspec.py": []
+   }
+  },
+  "R8_ar": {
+   "status": "CHECK",
+   "files": [
+    "SpecForge/specforge/algorithms/common/dflash_family_model.py",
+    "aggregate_ref.py",
+    "aggregate_relayspec.py",
+    "eval_eda.py",
+    "eval_omnidraft.py",
+    "eval_relayspec.py",
+    "eval_speedup.py",
+    "eval_v2.py",
+    "final_aggregate.py",
+    "full_aggregate.py",
+    "logs_eda/tok_check.py",
+    "logs_eda/tps_dump.py",
+    "logs_omnidraft/omni_seed.py"
+   ],
+   "options": {
+    "eval_eda.py": [
+     {
+      "names": [
+       "--skip-ar"
+      ],
+      "action": "'store_true'"
+     },
+     {
+      "names": [
+       "--no-cache"
+      ],
+      "action": "'store_true'"
+     }
+    ],
+    "eval_omnidraft.py": [
+     {
+      "names": [
+       "--skip-ar"
+      ],
+      "action": "'store_true'"
+     },
+     {
+      "names": [
+       "--no-cache"
+      ],
+      "action": "'store_true'"
+     }
+    ],
+    "eval_relayspec.py": [
+     {
+      "names": [
+       "--skip-ar"
+      ],
+      "action": "'store_true'"
+     },
+     {
+      "names": [
+       "--no-cache"
+      ],
+      "action": "'store_true'"
+     }
+    ],
+    "eval_speedup.py": [
+     {
+      "names": [
+       "--skip-ar"
+      ],
+      "action": "'store_true'"
+     },
+     {
+      "names": [
+       "--no-cache"
+      ],
+      "action": "'store_true'"
+     }
+    ],
+    "SpecForge/benchmarks/bench_eagle3.py": [
+     {
+      "names": [
+       "--skip-launch-server"
+      ],
+      "action": "'store_true'",
+      "default": "False"
+     }
+    ],
+    "SpecForge/scripts/expand_reasoning_conversations.py": [
+     {
+      "names": [
+       "--skipped-file-path"
+      ],
+      "default": "None"
+     }
+    ],
+    "SpecForge/scripts/prepare_hidden_states.py": [
+     {
+      "names": [
+       "--cache-dir"
+      ],
+      "type": "str",
+      "default": "'./cache'"
+     },
+     {
+      "names": [
+       "--sglang-disable-radix-cache"
+      ],
+      "action": "'store_true'"
+     }
+    ]
+   }
+  }
+ }
+}

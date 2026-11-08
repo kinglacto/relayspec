@@ -1,0 +1,46 @@
+{
+ "stage": "stage",
+ "part": "B",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 1,
+ "gpu_jobs": 0,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 0.0,
+ "time_limit_envelope_gpu_hours": 0.0,
+ "estimated_wall_hours_laned": 0.0,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "commands": {
+  "sources_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_sources.py",
+      "--domain",
+      "kicad"
+     ]
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 90,
+   "est": 30,
+   "after": []
+  }
+ }
+}

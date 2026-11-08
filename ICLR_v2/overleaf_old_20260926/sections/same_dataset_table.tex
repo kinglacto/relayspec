@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Cross-model transfer with \emph{same-domain, same-dataset} fitting data: 16,384 trajectories that the new target generates from training prompts of the evaluated dataset, disjoint from the 128 evaluation prompts. Single-request evaluation as in Table~\ref{tab:main} (L40S, 2,048-token cap). $\times$native is throughput relative to the native DFlash drafter; $\tau$ is RelaySpec's tokens per verification step; closed form solves only the feature term of Eq.~\ref{eq:mse} (Section~\ref{sec:domain}). Three fits per cell (SD across fits at most 0.011). Bold: better of the iterative and closed-form fits. Details: Appendix~\ref{app:expansion-domain}.}
+\label{tab:same-dataset}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{6}{r}@{}}
+\toprule
+Fitting data & \multicolumn{3}{c}{UltraFeedback Chat} & \multicolumn{3}{c}{CodeAlpaca} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Evaluation & \multicolumn{3}{c}{UltraFeedback Chat} & \multicolumn{3}{c}{CodeAlpaca} \\
+\midrule
+\rowsinput generated/samesame_rows.tex 
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

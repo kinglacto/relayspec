@@ -1,0 +1,3523 @@
+{
+ "_comment": "G1 binding (2026-11-07, Amendment 2), written by binding/fill_binding_g1.py from the partner records (paths relative to the share). Approval: bind_check.py --approve by the lead only.",
+ "case": "A2",
+ "case_reason": "Rollouts and held-out prompts exist: data/responses/{gsm8k,kicad,nanocoder}_train.json = 4,096 rows each and _eval.json = 128 rows each (pinned; GSM8K/NanoCoder split hashes in data/splits/manifest.json). The 5-tap and target-hidden feature caches are lost (were /tmp/mukund.hebbar/sd2_features and sd2_target_hidden on node07; /scratch/node07/mukund.hebbar holds no SD2 material, checked 2026-11-07; data/features/ is empty). Also lost: the SD2-FT KL checkpoints (/tmp/mukund.hebbar/sd2_full_ckpts) and the OmniDraft lora.pt files (/tmp/mukund.hebbar/omnidraft_ckpts; modules_omnidraft/ on Turing holds only summary.json). Surviving: RelaySpec maps.pt x9 (modules_relayspec/), SD2+AUF frozen steering.pt x9 (modules/). Trainers, evaluators and capture code are present. Rule 3.2 -> A2: recapture with extract_features.py, refit RelaySpec (9) on the recaptured data. O1 is impossible (own-loss SD2-FT and OmniDraft checkpoints lost).",
+ "share_path": "/home/mukund.hebbar/sd2_baseline",
+ "share_note": "group-readable (ug2k24_cse), read-only for yashas.kotre; e4_stage.py only reads it (rsync from the share).",
+ "stage_excludes": [
+  ".venv/",
+  "model_staging/dflash_qwen3_4b/"
+ ],
+ "stage_excludes_note": ".venv: the partner env is used in place (python below). model_staging/dflash_qwen3_4b: the 12 target/drafter files the partner code reads are byte-identical to the node09 model staging (sha256 vs node_stage_20261106/expected_model_hashes.json, read-only Turing hashes in data/partner_model_sha256_20261107.txt); the runs read the node copies through path_rebind (role model).",
+ "path_map": {
+  "/home/mukund.hebbar/sd2_baseline": "{PARTNER}"
+ },
+ "python": "/home/mukund.hebbar/sd2_baseline/.venv/bin/python",
+ "python_reason": "Partner env, read-only (lead decision): CPython 3.12.13 (uv), torch 2.13.0+cu129, transformers 5.16.1, peft 0.20.0, safetensors 0.8.0, accelerate 1.15.0, numpy 2.5.3, specforge 0.2.0 editable (-> /home/mukund.hebbar/sd2_baseline/SpecForge; build.py puts ROOT/SpecForge, i.e. the staged copy, first on sys.path). PYTHONDONTWRITEBYTECODE=1. e4_stage.py re-runs pip freeze on the node and requires the same hash.",
+ "python_freeze_record": "data/partner_pip_freeze_20261107.txt",
+ "python_freeze_sha256": "e038204fd5560ac60d63ea39d30e85c49c8f1f5f7b06ba03b8ecd831617b1af7",
+ "env": {
+  "PYTHONPATH": "{PARTNER}/SpecForge:{PARTNER}",
+  "HF_HUB_OFFLINE": "1",
+  "TRANSFORMERS_OFFLINE": "1",
+  "HF_HOME": "{NODE_RUNS}/hf_home"
+ },
+ "env_note": "partner runs: PYTHONPATH=SpecForge:. (cwd ~/sd2_baseline), HF_HOME=/tmp/mukund.hebbar/hf_home (partner location; replaced by an E4 folder).",
+ "pins": {
+  "SpecForge/pyproject.toml": "fd5f71f27860bd4c3afb81ff41a0b1da0d0772c366faf7fd6e0edbec010bc649",
+  "SpecForge/specforge/__init__.py": "75fdd124964a31d3e130ae97fe84fa282bef85d93005278468722b1164a5f9da",
+  "SpecForge/specforge/algorithms/__init__.py": "3fcd1ca88f294fc309526ff7ae447b0760475d7730859595401c27a932e6940c",
+  "SpecForge/specforge/algorithms/builtin.py": "5fe3726c0da8af7305d4964b3685b59909debec882bff7758812eb1b2d45f923",
+  "SpecForge/specforge/algorithms/common/__init__.py": "ef3eead1f6f5d6982eb0082ed625bb4e08341cae48ada0857e37563ec5848c7e",
+  "SpecForge/specforge/algorithms/common/collation.py": "55b1b82c415b6f4224afe266ea86ec315347896bc34c7dfcf35c2e4c695eff32",
+  "SpecForge/specforge/algorithms/common/defaults.py": "8aadef922684587af5153f4f87bce7f5af7a877a804054372b34682946f174a5",
+  "SpecForge/specforge/algorithms/common/dflash_family_model.py": "92cee15b55df6a8081558cae1f03f3f98257d85227a76ec8aa52bacd79ad2491",
+  "SpecForge/specforge/algorithms/common/hidden_states_data.py": "32698837e33f726de496f4495032c4cf295ac191e1837190c95313cb539b348f",
+  "SpecForge/specforge/algorithms/common/providers.py": "1c4630478acdd04f6373690b645bdafb7b37f6d82943e1e5092263fa59f6e54f",
+  "SpecForge/specforge/algorithms/contracts.py": "1e53703752de7445f2523492e21337f4885bf683f236759f33a4618f8f967e17",
+  "SpecForge/specforge/algorithms/dflash/__init__.py": "3649771fd146b6df0aabc2690a4cb81b2f9aa469a3be3817adf5d31e6bb47315",
+  "SpecForge/specforge/algorithms/dflash/providers.py": "5fc4300cbc71bf5fa0b74694aa88060c9fe54b442095a600dd5e1a17abfb6e77",
+  "SpecForge/specforge/algorithms/domino/__init__.py": "449401600ef4b0666fcfbed8e47a8b16fc4214535fd69d05f7d29d39b464c618",
+  "SpecForge/specforge/algorithms/domino/providers.py": "edb81ad8ead7da38618c0b6b70872b5f4011dc898569bd4f2036824cd1a98bc6",
+  "SpecForge/specforge/algorithms/dspark/__init__.py": "2ee80b124f2c9c4acca9b6703b5a285a22a760fe7ee952b0bf25db98707f0a16",
+  "SpecForge/specforge/algorithms/dspark/providers.py": "097f290c7ebe17b318226c0310ed3e87bdc1b7fcfad8dab0256352cee0e10b42",
+  "SpecForge/specforge/algorithms/eagle3/__init__.py": "bc86e2e570c711b73c1181a8ab6acbbf409f119b0ac640bfb9d58b3d19f51b01",
+  "SpecForge/specforge/algorithms/eagle3/data.py": "4ab4f607f3230339af4f7ce04177640f2c7ed9ef74f9d011f11eac2b986b8541",
+  "SpecForge/specforge/algorithms/eagle3/model.py": "3987b312c8bb82956e8f5e48daf8beb90f4ccb958371e4abcf46888e1e2ff46f",
+  "SpecForge/specforge/algorithms/eagle3/providers.py": "48faeba759b150104c77467ef48786475b2a64fce2d8f05c0348fda6ad744f5e",
+  "SpecForge/specforge/algorithms/model_providers.py": "29005ff81d1e1cb11d98acfaf062b2151d9732df29104428e69ead432a2e3cda",
+  "SpecForge/specforge/algorithms/mtp/__init__.py": "0502caa0f7fecf9238329b7da694c51f7f7f5513cc0c5a10f5878271b2763bde",
+  "SpecForge/specforge/algorithms/mtp/providers.py": "7841e32da9096048bc2443b749c11932a19249f5b9b82055e1658220ba9f21c2",
+  "SpecForge/specforge/algorithms/peagle/__init__.py": "d702bebfdb94e6b01bf7b4e8e2c0cbed0a347ee1e5103a7c011804794d8ae3fc",
+  "SpecForge/specforge/algorithms/peagle/model.py": "2af867450fd18cda642e50c1ec5620a6035add93ba340e597b7f4225101ae48c",
+  "SpecForge/specforge/algorithms/peagle/providers.py": "d2c09720ed6ed3907de50ea55732e8f451a30b73ed77fa2a097c82bec54c64c5",
+  "SpecForge/specforge/algorithms/registry.py": "2878564b35bf2cc5df94c8bfb221ff33f524e84f94ef80b9085891124776e81a",
+  "SpecForge/specforge/application/__init__.py": "e13efe6234dc1546b1a5c6f7dcb4c33d575ead2a1aae1c3fcd3faefc2437e235",
+  "SpecForge/specforge/application/composition.py": "26cbf69790ae54f54e7bdc4066e9722a7b334812def044a9eb9c74372be83fcc",
+  "SpecForge/specforge/application/planning.py": "6a524f45dc1bbb0128ec476e612d9de2f1da57490f385742de929917469e4273",
+  "SpecForge/specforge/benchmarks/__init__.py": "f004c5068444a5997bc337ec36aaf4dfa1e6521e980ce28fbbdbf25e4b8e3096",
+  "SpecForge/specforge/benchmarks/benchmark_flex_attention.py": "ef9bf5c6ee7e4ba7d7d23f2d4fabfc73ed758bab8824baf28c0da23205e12bd9",
+  "SpecForge/specforge/benchmarks/benchmark_loss.py": "781f71888ef40323379bbeaee80d6c57fbd324a13cd8c4e8427581b3c672ceff",
+  "SpecForge/specforge/benchmarks/sglang.py": "95a5a349219b31e217882971ed0efe3cbf89f6c3315183b33117b70708069948",
+  "SpecForge/specforge/cli.py": "ba250f9fd9ae2c477cb285e347eb016db79f70647fd688504b7da39b0e5f6bd2",
+  "SpecForge/specforge/config/__init__.py": "16597ccd98581846acf8274caa6f6f1b242d94a3e8814e1c34f1e2d85d7915e2",
+  "SpecForge/specforge/config/schema.py": "718d389dce208754c17f9a99b6b7a0cb322115b2b6b09d57985981785b44f9cb",
+  "SpecForge/specforge/core/__init__.py": "e186f87148f34b9632aa922f98531869f6355635e83870afb513ad8dcf016920",
+  "SpecForge/specforge/core/chunking.py": "740f1c27176b850219c093b4963cdc39c168222fb70f42f6c70951ea7101dcfa",
+  "SpecForge/specforge/core/compact_teacher.py": "3ed9fe7babb07c87ed25bca34b4c7d31d30e69b3f2525310c5b0f71eeb6331b4",
+  "SpecForge/specforge/core/domino_loss.py": "ad4a7dc49fe47dea9d30164285e5d806e1a2f6101117977d4b0714c2ba0614a2",
+  "SpecForge/specforge/core/domino_loss_triton.py": "43374a9605a422718ef43acb035bc37bf56a7a39d04bf20c51738aec4662408b",
+  "SpecForge/specforge/core/eagle3_adapters.py": "13064ce56ef530ae132a3c1a33334518b30aaa172b634a9c288bb44edbc7c227",
+  "SpecForge/specforge/core/lk_loss.py": "51b9334ac5b73252429002fd0393f97696c22cad4c1807b887ad0999260c0d8e",
+  "SpecForge/specforge/core/loss.py": "6ae8e089d4eff4b6fb61ee62fe7572ed5b05ad383f98fbe1012d07f0be87bbad",
+  "SpecForge/specforge/core/mtp.py": "5bffa6920e0612e59fc80ac65ab3b60a99595a377b988655e9b3a7e5ad490554",
+  "SpecForge/specforge/data/__init__.py": "27edd6fcbf36fa154462917c3e0d4331cc1fc4fa354027810ed7d5e6285ae4ed",
+  "SpecForge/specforge/data/loss_mask.py": "1957636c306fafcd7e483585cbff294fd132ec7e593edb4f9b3d9c76534c0eab",
+  "SpecForge/specforge/data/parse.py": "d8ae7ea73e6669db72dcf526ee5ff8891d919c41b9ac6269e36f46344a3d75b2",
+  "SpecForge/specforge/data/preprocessing.py": "2de78e07235eb9dbdd4db059c4f4d56f353a38b4f9b91d6d515417db5bfee6de",
+  "SpecForge/specforge/data/prompt_builder.py": "67d194fc90e0751ad13ad4f1534803004b1375f84bb7740fde13372a31a4659a",
+  "SpecForge/specforge/data/template.py": "6f88d800a158c07f0c6b77b1e609c0de27c257da43aef1652c831ef452021ee1",
+  "SpecForge/specforge/data/utils.py": "69dcf00657d6f5db35862b71ea3e47386c0046b4f41979e487874aa24d7d1eb0",
+  "SpecForge/specforge/distributed.py": "52bebed20d57679d8f85bfd1df8fd3ef8af1e1bb0c5b5c9425d44c5d3320ae07",
+  "SpecForge/specforge/eval/__init__.py": "16364a247d6ae5e75a01c93d6578753da3a3241968eefdc3d6eb2598afe73872",
+  "SpecForge/specforge/eval/evaluator.py": "e5cab27db628be01d70007cc5183038280ec112abc82f2adc81063b497b93201",
+  "SpecForge/specforge/export/__init__.py": "eaa1adf4da2513f7cd6554583992948bf120fcbe34ecea2feaa29f3f5b2f9bcf",
+  "SpecForge/specforge/export/checkpoint_io.py": "fca1a7c687fb8f45ab907961f776ce499b05c50fbcce18ea97a67db3206da499",
+  "SpecForge/specforge/export/mtp.py": "a6251de71d2c0acdd9ef21277fe349a528d6aec1b589a58270ee5dc0e76913ae",
+  "SpecForge/specforge/export/to_hf.py": "3983afb329a35c5be428dbd81839d285f027d103d97896a940ad50fd2a2e1c04",
+  "SpecForge/specforge/export/to_sglang.py": "286c0769da8b654dc52815f93fb1e42465d546a36afd408e7167b8c82e1e1630",
+  "SpecForge/specforge/inference/__init__.py": "2b93a1bd45d662457c6ef6d0ffc5997e0dc040c049e6a3444dfdedf4b84f7a53",
+  "SpecForge/specforge/inference/adapters/__init__.py": "7ea3fef70a069eb820b3d1f5cef733a24555428e1cb93ba6ced8ef2cef72cab1",
+  "SpecForge/specforge/inference/adapters/server_capture.py": "ab6190871b1734f6ae45e8580266a773432fd376d94a1e8402b06ed79ed525c8",
+  "SpecForge/specforge/inference/batch_partition.py": "60b6539d9345ceff44e4be0479035e67b20c9079616bf8bc8ccf04b97a078808",
+  "SpecForge/specforge/inference/capture.py": "31845205079b5f8c803712580eb0466a1858dd2b29cb04f8f08ed8a86febcc36",
+  "SpecForge/specforge/inference/media.py": "0ba8804152d6827e098bdaf7d84fd8e6935c32e22aa0a2dc452f1b3daa80f3a1",
+  "SpecForge/specforge/inference/rollout_worker.py": "a714efb04d2d6e0abd2ab92dd75d57de3b714b5de83bc4fe6d0bd7dfab993066",
+  "SpecForge/specforge/launch.py": "8a791032504dbd2559ea9784b7ead0d40a98dcf3679e3af2486f5d20e32a983c",
+  "SpecForge/specforge/launch_plan.py": "625bb8fd4a8d4d678cc2f0b7270ddad61008fb37daf2abcb904321542cfb29af",
+  "SpecForge/specforge/layers/__init__.py": "46961cecc347caf7fe593dbf08a6ed36902b7f2356a8e11d1bfa752163ff80ba",
+  "SpecForge/specforge/layers/embedding.py": "878069b9ed7582015a7a2c8373ccbda444f33ed6e02d81e0e6133a258f933561",
+  "SpecForge/specforge/layers/linear.py": "7ab414c1b77059b4670dc21facf2271a8997192f85f06e945fbeead8a14cc5f1",
+  "SpecForge/specforge/layers/lm_head.py": "57f2330580bcae104a3d634153c2f87d28f25e58665a5ca4d8346e5ae7309774",
+  "SpecForge/specforge/layers/ring/__init__.py": "3b2c426e09794ab226c80f4f1dcb3e6bff2970831944506d3ce10382267e0728",
+  "SpecForge/specforge/layers/ring/ring_flash_attn.py": "89803c7c6cc1319d315b497077adb2c5a2e53568cdcdd9a433492efc61da0d1a",
+  "SpecForge/specforge/layers/ring/utils.py": "450d981f9bf029b152ce30f99e77db9f43bd56edd887033845bfa2e5651e1dfb",
+  "SpecForge/specforge/lr_scheduler.py": "06f74da16014706b1ea55575511a3fdace8710c0b6de30da90835703cba8895a",
+  "SpecForge/specforge/modeling/__init__.py": "41cc6777c60b4f8b1a232934450ff44b68c37588ae824d9c6dc3e240b1c1aadb",
+  "SpecForge/specforge/modeling/_mask_utils.py": "564ad8e78563e94be90512b103ecadb88c533d988cf3d49f373d6bdb2f7eb2d1",
+  "SpecForge/specforge/modeling/auto.py": "9dd22e9c627edc9d770adf0b3e783c5954746d2dd83b412e3f4695bd7f4e6c68",
+  "SpecForge/specforge/modeling/draft/__init__.py": "a684d1384a615a589243be30ecd2e337e9a0a6a582076c4c2e74422b59d96032",
+  "SpecForge/specforge/modeling/draft/base.py": "811574b32a0c29d989af67d0569d7b543afa6ee0ec135e293ed69d76bf2ab1fc",
+  "SpecForge/specforge/modeling/draft/dflash.py": "97af112a6ecf66d4b397aae77f0f97c08a49759c6305a4c70577a4f78b45ca90",
+  "SpecForge/specforge/modeling/draft/dflash2.py": "ecc7c04d6058bf2e8bc6e6434c5638bc7ac41ddab9f5b7ca8bab6be8e75dc90b",
+  "SpecForge/specforge/modeling/draft/dflash_kernels.py": "ce6496a07282b8d3ab4b69942191d27a8ba2d0a107613b2ae74e60604b0faf46",
+  "SpecForge/specforge/modeling/draft/domino.py": "53c577d4cf9546b56096fddba7aff2c5344f9b91cbb0359713cb65255731770f",
+  "SpecForge/specforge/modeling/draft/dspark.py": "bf2ad78eefe5ec881bb9d0e5cd34c427ba899a0251f460c739c1f2dc2ddd1172",
+  "SpecForge/specforge/modeling/draft/flex_attention.py": "8629f03760401d42bc37e494324a920cda52cddb33d3df59498e46c2efd19dcb",
+  "SpecForge/specforge/modeling/draft/flex_attention_backend.py": "99cdd72db228f1001f715264ae4954bfccd4a989447bdc8b6aec3088e50a2b4f",
+  "SpecForge/specforge/modeling/draft/llama3_eagle.py": "cceb1b4be286656114d9c3101c891c6749a6a5fb99fea096a572a8b48d970545",
+  "SpecForge/specforge/modeling/draft/mtp/__init__.py": "3827bf1a7790583d3cd8114f47b8e7bfe2e9d7423cfa19e00e4758dfe4a86dad",
+  "SpecForge/specforge/modeling/draft/mtp/base.py": "464f8a5cbd824f88a0564e31d1e0527c72b49bf2a86f67bc02bef3e67e99adac",
+  "SpecForge/specforge/modeling/draft/mtp/qwen3_5.py": "82c7d147e416628e5559f63c27912bf2661783c661ef4185d652d2af7cb81f3b",
+  "SpecForge/specforge/modeling/draft/peagle.py": "f030c12080cebd8c2f7f71687fac9a14884e3f4a588b690b08ae315738d87969",
+  "SpecForge/specforge/modeling/draft/registry.py": "7fd72df335c441d09b6586f6cd0572e5b7baf0cb9cdcf1905b041341ce5f16f3",
+  "SpecForge/specforge/modeling/target/__init__.py": "a9e2cfc965bc188989fcf68a51c0d25a40cfb931affac0375b9f119a0343c709",
+  "SpecForge/specforge/modeling/target/checkpoint.py": "fda7c8cf315342f65c5c09bf88915583a479dec7111bacdfd70d21ce6e13b02c",
+  "SpecForge/specforge/modeling/target/target_head.py": "eab17818bc4d140020c0ec3853515cd9ccb4e5e132e5e76da6ec4c3343c1fc26",
+  "SpecForge/specforge/modeling/target/target_utils.py": "3cf14cbc9134f041732a1426583148a8694a0d8863a10f1d35ae0ec0a1ef8df8",
+  "SpecForge/specforge/offline_capture/__init__.py": "c69d247054dff3100f36335f0ffd2500f7b76f513607373666a0503bfe3bd6d6",
+  "SpecForge/specforge/offline_capture/sglang.py": "61f1e13b66208524e9a62279af2c8818354d37fa7bfeb833c79037ecbd1ab35f",
+  "SpecForge/specforge/offline_capture/sglang_backend/__init__.py": "370fe473d8b75382795d654568a02a3b8e60913ef4431d2382e0cda5d2481323",
+  "SpecForge/specforge/offline_capture/sglang_backend/capture.py": "2737cba0567fa4eea3240d148b975b5ed1a5c626b6b7ed241cd1c715afb7c0b7",
+  "SpecForge/specforge/offline_capture/sglang_backend/model_runner.py": "55d5caad283b2abcb1492a323e7d5bcafdf2a8a565845910f80d7e65baa9492e",
+  "SpecForge/specforge/offline_capture/sglang_backend/patch.py": "c79224f1df78384a6ac308a74a7b897b20d85ea4e20c4108268ec9155aaabb30",
+  "SpecForge/specforge/offline_capture/sglang_backend/utils.py": "f31d77c3998c6dcc00ae6751e77f8770a3f2855f973d75fe8fe50ce38fc73089",
+  "SpecForge/specforge/optimizer.py": "29efb5c0caf4716bae28afda90651efe83dcccb4a588cbb7bf4810d88b6ecf7c",
+  "SpecForge/specforge/runtime/__init__.py": "2e673fa5caf51f69a6dc0118ace354dbebf9e56f03cdb4dc0e4b80ad1b606554",
+  "SpecForge/specforge/runtime/contracts.py": "23491749b84638a56087b3e6dfa30ccf24432a5fdd610eea8036356888d0a6ce",
+  "SpecForge/specforge/runtime/control_plane/__init__.py": "f449c268c2b7b07153009ffa97ba0f045036ba235c1e427eeeafd84b63e5cd75",
+  "SpecForge/specforge/runtime/control_plane/controller.py": "9b2d0d99d5f2be577b5e0a2d94fb606c5672fe815c575f3a75c57c0519073f2d",
+  "SpecForge/specforge/runtime/control_plane/dp_ack.py": "9b93eb18fb382a7199b806b804326a220825466717c5748a339573b2fbbd6a1b",
+  "SpecForge/specforge/runtime/control_plane/flow_control.py": "09e4a8993c9c13c1b86806b63cdd64246f9efe4d6dd702dd0feacd2935e8c150",
+  "SpecForge/specforge/runtime/control_plane/metadata_store.py": "b8b8ce0bef387e6a772e51e6760644c829a11f4d19d49b7b773facd015777927",
+  "SpecForge/specforge/runtime/data_plane/__init__.py": "e16f53dbc48ce6228f19905378e0d92668d5fc6237fbc1b136fdbb4508cb1f8b",
+  "SpecForge/specforge/runtime/data_plane/disagg_ingest.py": "ce65f3e3e46739b2374b02bcc456c1e4413e72b7ed71018116611d48d26a8268",
+  "SpecForge/specforge/runtime/data_plane/disaggregated.py": "03f95113c1b10a8c9ea0eaf1b754e75ade1d3cd6831bc31306d571dc33eaa9a7",
+  "SpecForge/specforge/runtime/data_plane/feature_dataloader.py": "0f3c7592109b460d27a201df82905daa224493f6ce16d1a573f2c1249c0b623e",
+  "SpecForge/specforge/runtime/data_plane/feature_store.py": "0c6f20a07f974ee73d61048243596d34ab92269cf2b22e53d31e9c2e1ff4a731",
+  "SpecForge/specforge/runtime/data_plane/http_inbox.py": "1bdcb052ec14237ba8c65b4772183e87b7c8e3553e30895e1529218c5825c7ad",
+  "SpecForge/specforge/runtime/data_plane/mooncake_store.py": "1ff1d68c5be5344f43954427132dc02a369d22ae91b5c8e55f19142b06bf5740",
+  "SpecForge/specforge/runtime/data_plane/offline_reader.py": "8702ad15014074039a6df291ad83f97a164c689e3fd7b6bddfbcefa26ea3dd39",
+  "SpecForge/specforge/runtime/data_plane/ref_distributor.py": "98f3e60d3d4b2108bdb2adaf35b2dfe3e66cf76081994254f8a2dc0239e24053",
+  "SpecForge/specforge/runtime/data_plane/ref_serialization.py": "95765c9546154ba449372fd3cfba93a22231c4841ebd5cd6e40a2241694ddc17",
+  "SpecForge/specforge/runtime/data_plane/sample_ref_queue.py": "bb5b3f5d5fdc6a16d1c0e9b3719909e710d83785d77e55bfbc9e22e6a98738a2",
+  "SpecForge/specforge/runtime/data_plane/streaming_ref_channel.py": "53b21c555a40a89a1448aea9887607add6ebed94a25733af37f6ae3c6dfcb4b1",
+  "SpecForge/specforge/torch_compat.py": "c3718b156c9f3af21467acd8ed997eb0603852909f15e484dc11d85ea7e55009",
+  "SpecForge/specforge/tracker.py": "d1126737cb2246bb9bae9fad26aa63165725e93189e2f0ee0b82df4bc2cd10a2",
+  "SpecForge/specforge/training/__init__.py": "f8a4079f3705c72783adbf01eb091bc92e1d9eef12bed0b72df3690aa1cf320a",
+  "SpecForge/specforge/training/assembly.py": "b1bdba13bcaa6f98aa8b8d50a9d02532393526e099a911b0cc9f28248f2e38d5",
+  "SpecForge/specforge/training/backend.py": "0e806bac46ef006b49f7ce6fbfaaa2308535b1d978df7b0a09bccda45c20d92b",
+  "SpecForge/specforge/training/capture_contract.py": "3991e499353f8c649e11f13255cae2ed369b1b5f2d934e418fcca4da641db197",
+  "SpecForge/specforge/training/checkpoint.py": "4a5b3ab3bd8de61a01f05ea7e0a22cb65d48106efeb8a1abb73ebdc72e614a17",
+  "SpecForge/specforge/training/controller.py": "2de51ca337ff2ade527807fe25c967e060fbfb2ef67f24ff200d1f49fb04a5cc",
+  "SpecForge/specforge/training/disaggregated.py": "72d9e5e8da930e3345d28923547048a118b0a51e71e971c046387ba05da54980",
+  "SpecForge/specforge/training/model_loading.py": "c3281848cd70ee7aa2420c2bf3214f1a988d1c845084097f7bb2de90b32da6bb",
+  "SpecForge/specforge/training/model_utils.py": "a51249f66916ab07ed9710fa13dc4aabd5323cd4cdc8a9baef94e7c91ca7cfb5",
+  "SpecForge/specforge/training/profiling.py": "041cff2414b4b7cfc3b7755c59675dccb0dfebb7fd4ad1f351080dcae31e0264",
+  "SpecForge/specforge/training/provenance.py": "3ead3cd0c73f406b063605448f16f8c600815c6b5d184974ca86d3fecdd0a282",
+  "SpecForge/specforge/training/schedule.py": "abc04c4b94382448bfea33e7ab7fab9aca4fc557dc1a0ddf327f4aa4efb7c84c",
+  "SpecForge/specforge/training/strategies/__init__.py": "aac0106d454c79db5a79cbd64e070b280e2ebebe59dd1d3617bb871ac470cf97",
+  "SpecForge/specforge/training/strategies/base.py": "364e256b9158d1261f98cc216b6737d4f937805224f6ccb3c16d754390b337d0",
+  "SpecForge/specforge/training/tracking.py": "eb448c4c1687f9e1ad1b5c1341828a0b2608f35fc78b4624d3f276450fb472aa",
+  "SpecForge/specforge/training/trainer.py": "dbbffe11c3b54f559cc38f0cfa6efc87dddfbdd44d4125fcaa96c6de244fc67e",
+  "SpecForge/specforge/training/vocab_mapping.py": "a9aec0eac261fd3d3fde9903ab08bbb49428b25d17f277027caf1bcb4b50a3c0",
+  "SpecForge/specforge/utils.py": "fd75dc5bd7597849d2f3beb5b6015beb543a2f7c4b9ae433433884bd955a1ebc",
+  "build.py": "e606a722f67a99fd7ae7dab53bef48ec633b7a90664ca673799237991f261325",
+  "data/responses/gsm8k_eval.json": "5444936d3e69cc4e0c44ac4c2be73aec91dbde6a4a86936ccc80ba81e137a932",
+  "data/responses/gsm8k_train.json": "50926e390101a633eb8a369bebe2ff03fd138c7c81cd04b668a5444399d9b0a8",
+  "data/responses/kicad_eval.json": "3611a8ff3f24819e860a0f634559fc6423e13dbf2b19ea3f3d843a5a822d888c",
+  "data/responses/kicad_train.json": "29438e5bca1b8e518ead140ce273fd76fbd5847a63276f7c4ec56c895944b4a3",
+  "data/responses/nanocoder_eval.json": "d2abfd1f5d22e25e31f1d08ca4d110d48fcf14202bfc74e341b3814f27c32ac0",
+  "data/responses/nanocoder_train.json": "64ed7c292f8a5ff360c14914c94f75b886c5bdb8b4a07a5c776fdc5b28f9f74f",
+  "data/splits/gsm8k_eval.json": "b5408825ccf2d6e71f73e428246cb19c8481eb8e097700fd32ea886a2c120b27",
+  "data/splits/gsm8k_train.json": "6bd47b173f53d00dea5113c8b47fbf2df7b9b800b2be6a0fdd83d8591991730c",
+  "data/splits/kicad_eval.json": "9ca2f893a920bcc5349506918831e37d9a8e84e36e1e5ac52faecccd576cc376",
+  "data/splits/kicad_train.json": "66170aed4d90a71085ef402753df5a551d4b00a39af420d12964864c52b76a45",
+  "data/splits/manifest.json": "fe54f228f8abe19afd2a466ead7a0a963b0c636f6f707c177f1e606713c2696b",
+  "data/splits/nanocoder_eval.json": "524879590f0d74870bd983afb3aa3c435286decd2e4974d32fb3cac1f4a49385",
+  "data/splits/nanocoder_train.json": "a7f7654f451dfe89a9da0d7c6e80d1cc876cf80e2cfb85418efb95e8b4c55127",
+  "data/splits/prepare_splits.log": "4fde4b10078a9af7acae7c2cddd055bd454e5da2a196794e31ca7925bdbb60d6",
+  "eda.py": "01cd8d060b0e45506cd8345a68f8bb48792e334493d90d4c79c7c226cd02b7e8",
+  "eval_omnidraft.py": "133b7ad65a796ad4ef25030fde45a204f017330259a9a738380f15d96445fc19",
+  "eval_relayspec.py": "a85e6122039e898775c16dd65ddf4cec796e4c6696e1944f4d04d0607fabb204",
+  "eval_speedup.py": "988d44d2f6299f533028ed1b61159b131628e164895869a84700eb40009a71d5",
+  "extract_features.py": "3a3ee3269b7b9e0d9c76bb54407e459010a9ceb82b8772962d4974c5e5f96731",
+  "launch_eval_grid.sh": "7234850990844dd91555ff63c506815321182b6c471b20df312d99173cbc7a59",
+  "launch_full_grid.sh": "f7e7fba7da357091c76d4b655964c49829393a01e60f3492b2c42f0e735e3d0d",
+  "logs_eval_auf_gsm8k_s42.log": "1d88702c71dad58b6f7335a016f7fe424f9c7bf606b7b502ecca563277a7f9c9",
+  "logs_eval_auf_gsm8k_s43.log": "b82c30d1ab8b98e715811f0eb6a886e7cc54f4396aba134f50115f9b54ed9dd9",
+  "logs_eval_auf_gsm8k_s44.log": "e6c9e334f59c1dfbaf52bb09f7beeee3890a3d6cd34b95931a5da2b2068f5860",
+  "logs_eval_auf_nanocoder_s42.log": "ed3032d1814cf2fc95cc2d36671f4569a9f6e38ac3fb1dc727a8750607928a5c",
+  "logs_eval_auf_nanocoder_s43.log": "1a6f17f8ab67087a228b0c8c38cd8ab55b6c99bd1152c361e3c11b4641364e81",
+  "logs_eval_auf_nanocoder_s44.log": "5c9ac7f8ce0ecb0a8d29bf22f381bd68392b747837b8f2c5ec52058237e1e8f7",
+  "logs_eval_rs_gsm8k_s42.log": "5c5edc23f5e731513986dec1a1ba74ec390619ab8a87c9e1369f9c4a8c8db020",
+  "logs_eval_rs_gsm8k_s43.log": "3cc1f37c816c8257335fc17e8a0f1a57968db3985f829c2f79849a1d0a1e6ab4",
+  "logs_eval_rs_gsm8k_s44.log": "7244f66efe4f02ee2af06c59f52f82c05c5b6df94ac5817ef7cb275dc8c60f2e",
+  "logs_eval_rs_nanocoder_s42.log": "66a97515f715977f34da5a522ef24609c97bc570446f49f42297a4e818e8a867",
+  "logs_eval_rs_nanocoder_s43.log": "251631c52c82c93f539ca3e120cd7000f86b7ed2bdf9e9d192d03c865ba8d975",
+  "logs_eval_rs_nanocoder_s44.log": "331f668f50073292f061a638d5d4692eef8b6f43baff8869d000fc0608796cb3",
+  "logs_evalrs_kicad_s42.log": "a658d7d9aa3ef2b59a425e7e8e504513e307bdfa09911bf1ed133889165b2bb9",
+  "logs_evalrs_kicad_s43.log": "1308086e0f4dbb77077bacc7531dfd197b8269cacff36f092be50fe647b91945",
+  "logs_evalrs_kicad_s44.log": "76993130de660517b775dd42f5babe075bc9ab39efe3d4c378d2f6ae5ea7864b",
+  "logs_feat_gsm8k_eval_w0.log": "26e1ce0bfc1674128c96c3bdedcaf175b1dc28b2f86d0a5d22a414f289d975ce",
+  "logs_feat_gsm8k_eval_w1.log": "9d7aea00ba5069aa0ff5b436f41782361fe22fd14fd4278fef57d9456d5918dd",
+  "logs_feat_gsm8k_eval_w2.log": "35a53d48e0c74b01c026cc1a1219818d66d389ad55b7361aa665e011069789b8",
+  "logs_feat_gsm8k_eval_w3.log": "faa2231c55fbd5453219914c9d318d401c8b2bd53c72f67088b1eebc325ec67c",
+  "logs_feat_gsm8k_train_w0.log": "45ca03e6d636a8418508b38dd47a4aa071a2e954f665de6bce4a6486ad3a6836",
+  "logs_feat_gsm8k_train_w1.log": "0a87345da6f0791b50893d9e5d5f732503b6e35ba225d61d14a3a0eab3192d8b",
+  "logs_feat_gsm8k_train_w2.log": "8ff539754d919dd6904451b6aecea66f94cf904e79721c7d4080ab4b044d5339",
+  "logs_feat_gsm8k_train_w3.log": "0063d7d5157ee49199076c58b4eb27f1d7aa8f044f824448538e48167a99a2c8",
+  "logs_feat_kicad_eval_w0.log": "8ad98478316bb27040ffffbdb1058f0d13179ffa65d2ea8b3dd386aeceeac7f2",
+  "logs_feat_kicad_eval_w1.log": "b64761ae546f3e579c4020413ac140ddcf4bd8e3c6a7b8c670c3f09ff2f80b27",
+  "logs_feat_kicad_eval_w2.log": "fa14003b4b86804d876709190af5a3165e91188ba20fb4fc3f91217c68617b5c",
+  "logs_feat_kicad_eval_w3.log": "1bc6d43ba18d5282235ddd1e39da81495da9983db092d4b1389b231716524499",
+  "logs_feat_kicad_train_w0.log": "8f693d574507a1116f1a80161050e8ada48beb6e2052cac9e3813e3331285efd",
+  "logs_feat_kicad_train_w1.log": "0733134edc0dfd1c36d2111abe76acad4c2bfb5f04246d9a5dadbc48cb718dd9",
+  "logs_feat_kicad_train_w2.log": "6c7ca8e6d4238908875c32990a86c3ad133c3ce2ea4208684e08372ccf4e327e",
+  "logs_feat_kicad_train_w3.log": "200cc5fa9ff5263e9f8a29b5daad5201e5d31031fef7fdba048a969d8ec17c07",
+  "logs_feat_nanocoder_eval_w0.log": "6c607b7b0718b2715894175731cc22f50f7614c89f1e620810cd5743da4b46a0",
+  "logs_feat_nanocoder_eval_w1.log": "3aa0bdd8a8f1b84c9606f08ebea54f3c15b29079eb7401689da1acc7c080388f",
+  "logs_feat_nanocoder_eval_w2.log": "47639f5b53bb0daa0c8e0a2849d1d208bca6e31030a96bb9ea32dd4f5ea3c7e9",
+  "logs_feat_nanocoder_eval_w3.log": "0360acc00a528e881493c897e538d773c535701a2fadace94a8f5aca4d276c01",
+  "logs_feat_nanocoder_train_w0.log": "2726e059fe241768ab092a44fff3e0d5cb5f12eb769a3ac0c2715acac130bb90",
+  "logs_feat_nanocoder_train_w1.log": "e0fb7f6a8d7544cbd5e13f1619e7243d75a0a2087a6cca0b5cda51440279cf01",
+  "logs_feat_nanocoder_train_w2.log": "4c1ccdf75fb8f3632c62217a6b1545df5703380b8757451357b3cd77c1482514",
+  "logs_feat_nanocoder_train_w3.log": "be4ca77d1ca3b2d6b9c8b2d73774766c33a0b78b16bed6393e12d3b98aaadddd",
+  "logs_full/eval_gsm8k_kl_full_seed42.log": "4c02a2545e3af688f16719104412d83b0590c6ad18fe242452974cc9023c1ef4",
+  "logs_full/eval_gsm8k_kl_full_seed43.log": "6f4b8e7940e45f30757a351a7529d1ad0a47715efa1c22fba4396333b6664748",
+  "logs_full/eval_gsm8k_kl_full_seed44_rerun.log": "d64b7cd5176fc2ba032decc83f5ca1611a012fb0dff583a29eafff75c4427f2a",
+  "logs_full/eval_kicad_kl_full_seed42.log": "a202ed3320c7000bb067bee22d6c4ffec0c6ada77c0b5ca0451b61de6ed3b71a",
+  "logs_full/eval_kicad_kl_full_seed43.log": "1066853e0496e9846127c43bc3d861ea2f4e5cc736ba04b835528cd1b82853c5",
+  "logs_full/eval_kicad_kl_full_seed44.log": "3d1f105babc577e529275709c7cd3277c63565af64e6f5f7f59dc40f7da6c005",
+  "logs_full/eval_nanocoder_kl_full_seed42.log": "776266f1a488b3d66ccedb9fb5ef0b18960e45b1ff6c3a2b4d2f4be57704f895",
+  "logs_full/eval_nanocoder_kl_full_seed43.log": "e0a2ad90b9bd1d651bd154e6ecc849f24578cf99a8a62329d0d1c8868d5c1313",
+  "logs_full/eval_nanocoder_kl_full_seed44.log": "670920d88124a29164228f15f3a509afbdc5512d4be2f13be0eb0d3457732a3d",
+  "logs_full/gsm8k_kl_full_seed42.log": "d6c420f69ff3d14a36899ae6bce7e085ba11008920c898407da69d712c34f56e",
+  "logs_full/gsm8k_kl_full_seed43.log": "f164d504e1bfc5ae3a01ad8fd4b2c18a518ed23054171201a729c24a86a346ef",
+  "logs_full/gsm8k_kl_full_seed44.log": "cb4fd4b47f490801a4752d7068460e00d479ffc51e127b3de0f1c2cc3744afbf",
+  "logs_full/kicad_kl_full_seed42.log": "7c15f72213491a312099c32cd6a54eec897db5c54d81c67b9371780e803c9168",
+  "logs_full/kicad_kl_full_seed43.log": "da85ba360a1a6dc8baadd05a0045552ad1f1daa03f7b8eca7589a250c94d50ec",
+  "logs_full/kicad_kl_full_seed44.log": "5aba5cdb8bfdf88cf996bd535d09fb0c6ce902d82fb05a1459edbc1d22c0ad70",
+  "logs_full/nanocoder_kl_full_seed42.log": "e3a7cf24a509368a9a51cb22db4ce6329caef93733947ac9844fec0e49535149",
+  "logs_full/nanocoder_kl_full_seed43.log": "8ec7b984d8480ee19dbbbf534c0c83868573d5fd3841ec357aeeec64f103da35",
+  "logs_full/nanocoder_kl_full_seed44.log": "2d6cfccf833343609608f2920fa8187ab8ee56a3978334006a722013e6596bf6",
+  "logs_omnidraft/eval8/eval_gsm8k_s42.log": "56c6dd8642f19f02523abaefa0e60d276ac3c647e694d97cc1e0fa296177264f",
+  "logs_omnidraft/eval8/eval_gsm8k_s43.log": "9f7e4bd2a7d0f9b095614da2d6d4329f018f25b0c02624cc3de1b69dd3633657",
+  "logs_omnidraft/eval8/eval_gsm8k_s44.log": "8e5ea75f354d6d0ea0798a81a9b2b2fb0f43c2089c2ac33b0feebb2a2e7a1181",
+  "logs_omnidraft/eval8/eval_kicad_s42.log": "518c1d4fa868578e63243f27d230a8744ca1406dde92386f236f2f078023f3ea",
+  "logs_omnidraft/eval8/eval_kicad_s43.log": "b4131e3bdb34e558ee007125cb1da9e16f3d29ca2a8f9b4bf7026f1cf136817b",
+  "logs_omnidraft/eval8/eval_kicad_s44.log": "42b049c3e79a504b9018c69417e8c2e6ea6997be44fbf292834053f965faf22e",
+  "logs_omnidraft/eval8/eval_nanocoder_s42.log": "640006af91800b9a98c87b8f467fc77cae6ac51271133b180193c088760c3544",
+  "logs_omnidraft/eval8/eval_nanocoder_s43.log": "8539ce0963e3231f96e82b3e2831cb23b2a082c47a9a3f102d09ba11682e1530",
+  "logs_omnidraft/eval8/eval_nanocoder_s44.log": "f7b21a4cb67de676fbde745b17910905bb6d32f08d4ba2f340abbf3d919bc25b",
+  "logs_omnidraft/eval8/job_gsm8k_s42.sh": "2a967b98a612c7fcb37e29565aba7acceb6c7e2965baf43ca6284046f9af7930",
+  "logs_omnidraft/eval8/job_gsm8k_s43.sh": "4dcabad1dfdf85ae4089d445cbfb1ba694e55b494e0ea983d2c934bc3884e6d2",
+  "logs_omnidraft/eval8/job_gsm8k_s44.sh": "c71deaa34d50ca8f2d90d249a84178f0234489cf770b56f3bfd09b256a87343a",
+  "logs_omnidraft/eval8/job_kicad_s42.sh": "0d2335844dea2eedba5b131fd4039818964d8619390b18622d72609afe45e438",
+  "logs_omnidraft/eval8/job_kicad_s43.sh": "60fcb994f6f60e8ce2b4edd31c64c5b46214a0ed5fe99297a4cd8e01aa025464",
+  "logs_omnidraft/eval8/job_kicad_s44.sh": "baaa63b5494cf2bd78bd07fd8731f43d1002ce5d6b5ac2cba888af66a0cdd7d5",
+  "logs_omnidraft/eval8/job_nanocoder_s42.sh": "7aaaa52c560446f7ac7a847bfea2b85ac37a4f5c5c5e7fbeca1169802e2e8072",
+  "logs_omnidraft/eval8/job_nanocoder_s43.sh": "18362b0ddab6b073fd7f962888c3d9edec86171fb39de577bf11c2ebbb433141",
+  "logs_omnidraft/eval8/job_nanocoder_s44.sh": "c675b3d0cf1c64a47371358d72592b94a5d05cc2b31f6123a1814af49208730d",
+  "logs_omnidraft/eval8/jobs.txt": "68c8a5e074cb8398afd594adec29ba3fe67e12ee04f068d041283e555b4c9ecb",
+  "logs_omnidraft/fit_gsm8k_s42.log": "7e584a3ffa384baea6200e6b3cc0ef14c8bcb249b70a35ea13cc90d3f192d12c",
+  "logs_omnidraft/fit_gsm8k_s43.log": "b6be58c3652d519a80931f99750874cbd367e1e3e89ee5c157711abf1afb8aed",
+  "logs_omnidraft/fit_gsm8k_s44.log": "e2a95104173b3cd8299da205ee04499614f00de2f7562c7c848cda490a769cb7",
+  "logs_omnidraft/fit_kicad_s42.log": "cbb9ce253135b1bbe2c8adbc16220f78bef420c8d3ab72bfd621e1d6cbb60660",
+  "logs_omnidraft/fit_kicad_s43.log": "b7047a47b225bf0987af7978746677a79d0049fb93b58553c51e7d23917ffe35",
+  "logs_omnidraft/fit_kicad_s44.log": "69581aa065c108c5d8fe118f781034e6ca996154c1cbb43a4e45979004c5389d",
+  "logs_omnidraft/fit_nanocoder_s42.log": "e22e55cc3b9cdcaf2cae326eb7d1cb64f26b1fd9922a5e3cd4f998cbe3c65e19",
+  "logs_omnidraft/fit_nanocoder_s43.log": "0b69fd48f4988c1a0654fca09d82c611f5b1b120a269f5977ac155e4e06db744",
+  "logs_omnidraft/fit_nanocoder_s44.log": "bcec12e8207c55d5640cfe59a46b7dff34cb4e65d73c4a14e0869d723f0e5805",
+  "logs_omnidraft/grid_jobs.txt": "79d8139d2cfb25d61caff4d94618ff929227756c8d6e8b4c0e2147f77284569d",
+  "logs_omnidraft/job_fit_gsm8k_s42_1gpu.sh": "95c85f41590d5a288d506d1b1c6a8a0edcc6971a440b530982194ffb8dc1c574",
+  "logs_omnidraft/job_fit_gsm8k_s43_1gpu.sh": "07e6f7fe2f87d70de9361741d5b4774cdbd3d2688ca79356a4fc8ba2f485120a",
+  "logs_omnidraft/job_fit_gsm8k_s44_1gpu.sh": "fbb0ee8730e1ad48ca75d7b21570641f06ec3c2090a7f60481c625ebdc87c221",
+  "logs_omnidraft/job_fit_kicad_s42_1gpu.sh": "07dd4163bf720c1ba6a13517e5ef4eb812377348611e5365a8d72d784be0babd",
+  "logs_omnidraft/job_fit_kicad_s43_1gpu.sh": "b65060c4e7cd5ce0393607d4666c538932cf362ebd3c4c6dfe6ba9c0141c4acf",
+  "logs_omnidraft/job_fit_kicad_s44_1gpu.sh": "5dfbfb40eefa8b0fbf66eca1ec2acaf3598d854fd8474043387d32f5a26b8e2a",
+  "logs_omnidraft/job_fit_nanocoder_s42_1gpu.sh": "56ca67428dedfcd51866f32489d12d0159187bf4b5fefd364a9475d2c04523ea",
+  "logs_omnidraft/job_fit_nanocoder_s43_1gpu.sh": "b11fc32248c74e8e314f4300708b8da8523c698c5ef374b03950474f4ce0930d",
+  "logs_omnidraft/job_fit_nanocoder_s44_1gpu.sh": "2ef1b74d8f2adf7e71182709f22be8b4956093df9fd6f6b875437225fad1ef7a",
+  "logs_relayspec_kicad_s42.log": "9a8e80187b6a6fc88664ad14dc2ceff671ecf26339a54a5e7a7cc659b8a26c07",
+  "logs_relayspec_kicad_s43.log": "d1d0953d3c295c7a4910c3f0fbbd3a451a4130575211059edf4c5a64d128eb6f",
+  "logs_relayspec_kicad_s44.log": "8fb1a73181514f5a3582f45b2f0386b79619314b91b2ab94fa355196e26938da",
+  "logs_train_rs_gsm8k_s42.log": "44e29bc2b66a5a84cdc136b9d8c9af60d29dba630b4fed4f4e6ce250773cdf54",
+  "logs_train_rs_gsm8k_s43.log": "2d0167aaf72df65cb729e8a908f1b5d673a0c43a2cb1b808df66163706eefe4b",
+  "logs_train_rs_gsm8k_s44.log": "e813005684a3d7f66b801bdeedb83bfb787f36aa380880e83adcc98d4d8c4f18",
+  "logs_train_rs_nanocoder_s42.log": "78a35c270ad98484e3256d8dfef976cdd0c7687ad51a124332beed4e20bed85d",
+  "logs_train_rs_nanocoder_s43.log": "451561078c10e6189fb8baf32eee47832443244a9144201b04dee09679765a1d",
+  "logs_train_rs_nanocoder_s44.log": "92013ce4ea37c93b8e73bce146aad685bce1754a35fe1cf22abf55f961577429",
+  "modules_omnidraft/gsm8k/seed42/summary.json": "461c761d8f809d6bb39e6d905d24296c7a2abc74612de5cea77ed90194d60123",
+  "modules_omnidraft/gsm8k/seed43/summary.json": "4e33f05ed70936b94e853606593aa0ee8a140dfe71b245648394f7919d86d100",
+  "modules_omnidraft/gsm8k/seed44/summary.json": "282d699c093c4bffd62672e46efd77bdb93d207045245f2cca6dda53ffb3ba4e",
+  "modules_omnidraft/kicad/seed42/summary.json": "6cc2e20454a893435c6e83ecf357a3994da8b0b80b86a983037e23419468efcd",
+  "modules_omnidraft/kicad/seed43/summary.json": "5c575df5cdc641217c3ac7d37aaddca68b66069152d4c7f79b040faf9af9d5b6",
+  "modules_omnidraft/kicad/seed44/summary.json": "f5693cab84cf933a51db71ded4e63eeee1fb8d0b495c5b4f98569a7006fe372e",
+  "modules_omnidraft/nanocoder/seed42/summary.json": "17e88022a4e6c99765a56f24fac0a938ecb0f11223aa24f5ab6d36ceecc9f159",
+  "modules_omnidraft/nanocoder/seed43/summary.json": "4a80fca603ebe4165be2bdbcd13bb2dda175c5e55ed1c196111d3fadce8d0d3d",
+  "modules_omnidraft/nanocoder/seed44/summary.json": "1aff3762e1258e5a3b52c4d5b2edaccfaeeb46cf8c902c7c40c0a06b0eccd323",
+  "modules_relayspec/gsm8k/seed42/summary.json": "494cf503a2f76eae67e5e8333c17f0191ed8b589b5af3f15a3a586b4b5703d2f",
+  "modules_relayspec/gsm8k/seed43/summary.json": "3b6ee990d0446dd57c1bf242bfcd76a12cec4d8fd7a89affb4209c14c96a103e",
+  "modules_relayspec/gsm8k/seed44/summary.json": "ed791e2bd62b2efebdac90005c9205c7e04dfba05af5edab534772aabe53e15a",
+  "modules_relayspec/kicad/seed42/summary.json": "5685a97ac970ef655fe124913609e55fdba14f9be2dcc8ce135ecf97d9476f20",
+  "modules_relayspec/kicad/seed43/summary.json": "0cfb0a2d4962754041808bbbc5b2736073faa630d76d6faa9f30769f7affd21d",
+  "modules_relayspec/kicad/seed44/summary.json": "b9afabed1ff01715321cfeb56e79414ed493aa05dcf8741933c1061bafbb9a7b",
+  "modules_relayspec/nanocoder/seed42/summary.json": "924af9b93d59fd2aeec0b811f964177161a8d0bd176262ff4130fc7f6478283e",
+  "modules_relayspec/nanocoder/seed43/summary.json": "f051915beb936cb1742e63843cb28859bbaab4d498b5b32c35b76aee93862ae3",
+  "modules_relayspec/nanocoder/seed44/summary.json": "3ac75e0d487ee112b8dcfceb3833cc9fcd6fbbce3f3c8fb221ca2c64a4d3a322",
+  "objectives_auf.py": "d80468664898efb156002ef46c482d4a227e928e6fc56fc547c874a34d6ae1d4",
+  "objectives_kl.py": "a449f0ddbbe320a49caad1fefa41250dc86e5900b757efcdf942566398a55362",
+  "omnidraft.py": "14a1b4a2e16671518a0be513da37f01446ba4818b22170da8faca1360085635a",
+  "relayspec.py": "588ad4c4b59508894a534076af4e7af44ef2e2b184f3ce28642bd7d1411fd6f0",
+  "results/gsm8k_seed42_eval.json": "32ee15d63131c4051b2cfa0914dedf63da08fae4e779d4b604c1a0655c722ffa",
+  "results/gsm8k_seed42_kl_full_eval.json": "8a9e54cd858d5cf36295c917ee901a7a27fd2c8c9093cd9c73bdb27b51d24479",
+  "results/gsm8k_seed43_eval.json": "9288ded9c16d7b84cde616da0b33318f6c30b4f2e30649ca59c0ae7cf0fd76bf",
+  "results/gsm8k_seed43_kl_full_eval.json": "797b0e957f472f6f500ea6845ec0bcccc7e3ec4e787cc0b3b380a88ca186b7bf",
+  "results/gsm8k_seed44_eval.json": "39e179de96088f4f61059ed3eab415c705a71665f51e533d0200f0253bc0ee3e",
+  "results/gsm8k_seed44_kl_full_eval.json": "031b9739e587ab4ab7e780c4d209a4f2680e7ab14fe902360754818ebec6b2ff",
+  "results/kicad_seed42_eval.json": "8b4ae0664313a347c2c7ca7cd83e4310cfc8e102f8fdd581e3346ae7d110cfc5",
+  "results/kicad_seed42_kl_full_eval.json": "20ae516b11c82b448cf0fc5e892940a1469e9eea572218604530b84e29a1cc98",
+  "results/kicad_seed43_eval.json": "54493f48ae386511a1e6dabac8af70c6365ac7471d5a40608d5f01d2d769704c",
+  "results/kicad_seed43_kl_full_eval.json": "d6c5929fb32fd41bb3c861bfcab3820d9860c13eb1de43170c6e9858c143e204",
+  "results/kicad_seed44_eval.json": "676a018bcabec7d6ca1817ea962a76c0aec6e3a211becdf1bef24bba2e4dd61d",
+  "results/kicad_seed44_kl_full_eval.json": "8991473e649bf48061aa7a1975daa72d9dcf7a02b6b9b6b3dc43e77648dfdf59",
+  "results/nanocoder_seed42_eval.json": "ff288d04d26ae82b48bc1c61b30a3f43835eededf31379b226a8b726c5657377",
+  "results/nanocoder_seed42_kl_full_eval.json": "e3cf874b4bc36efebb111aba448d3b9ed7b3783774bd402cfd37fdb1c5765150",
+  "results/nanocoder_seed43_eval.json": "07f60ba950e1a0b2190e18e4218093e870a1ceb6b5cc6f8b530dc35219d40965",
+  "results/nanocoder_seed43_kl_full_eval.json": "63af04f3f647c441cb39fe16868f7517d8be7526f7aae93f7a24b3505a676aa6",
+  "results/nanocoder_seed44_eval.json": "28b26001b2396196a927a9db264c94f0f6ef577aeacf532a670f653a8318ca7f",
+  "results/nanocoder_seed44_kl_full_eval.json": "32ab08710378bba7ebe51b30b81b32a13a5c67fa48807f69fa792552aa3ebad2",
+  "results/omnidraft_gsm8k_seed42_eval.json": "14a918c63c13316de6a764282c5a5eee0f14675e8bfb7f5b1e5e279cc8336504",
+  "results/omnidraft_gsm8k_seed43_eval.json": "835cf460426c210f7d4eb67f15f560b2bc50e54370c011bedb38510c56507696",
+  "results/omnidraft_gsm8k_seed44_eval.json": "5cc00608dfdc2462daa825f4da1e2b16a7e10b275a77b2f1d8526763a9e6d738",
+  "results/omnidraft_kicad_seed42_eval.json": "8efe1047fa1ce6d73926de7c6cf49734154fc848637b1d696908832288d07d44",
+  "results/omnidraft_kicad_seed43_eval.json": "4f6031fcb681997a28632258286febb0b72cb20039b40ed3aee5808d697594a9",
+  "results/omnidraft_kicad_seed44_eval.json": "6817e9541a15f767af5972c854104d0856555988607254344e6c36dfe4b4964d",
+  "results/omnidraft_nanocoder_seed42_eval.json": "10fc1d8aafc1664ee924f1f77d222f8ee06c23a5bf0af833f7fe5cd683e0f963",
+  "results/omnidraft_nanocoder_seed43_eval.json": "880098537ba6a32112d9742dfe1d2072c391582f0166f0e8530312c4450961f6",
+  "results/omnidraft_nanocoder_seed44_eval.json": "90b5de9795e6bd0dd3a870eb0c3164957e3687864053acdc6fec896809cafb94",
+  "results/relayspec_gsm8k_seed42_eval.json": "9dfdaf3c7a848d2c67cf214cdcd99e79f3abb435f844900abd533e492abde892",
+  "results/relayspec_gsm8k_seed43_eval.json": "aae4fccb5f83a3472d911fa8c23e65261871fad7019a80e4fff0200c4915bca0",
+  "results/relayspec_gsm8k_seed44_eval.json": "75cd377780c3f028823499a4ff4ee65cdfe34fb5d17cffedf3b2f823febc34b2",
+  "results/relayspec_kicad_seed42_eval.json": "498a5cf594a2c76291dbcc50551b0033ffff04f03aae8cb8f5c6c80a29c839f3",
+  "results/relayspec_kicad_seed43_eval.json": "205eb93f26f05fae4a10b09dcc9dfefe4dcdbcbfd34909c458dce0ca1b5e6110",
+  "results/relayspec_kicad_seed44_eval.json": "9150e703a35a7a1ece1a709e7d8afd550b7d6784ea710f87ea945b670663c609",
+  "results/relayspec_nanocoder_seed42_eval.json": "b601f6d96a19118db5b5109aa0c925b311119d5fcd8ed15bc9f2a8e89fe7d610",
+  "results/relayspec_nanocoder_seed43_eval.json": "6355d6af1e7d84a096123396bf5426d2f7e1354c4a0d8472454720ed465b853f",
+  "results/relayspec_nanocoder_seed44_eval.json": "f83409b5bc6626168bffa7439bdf10e13c98f56fd37e3b246eeb1d56212a2325",
+  "steering.py": "5416fc15bb1bb017fd0c746084d484902a8a827870fdacbda1962c0ebe14b4f6",
+  "train_auf.py": "998cec694bbc623a33b2a2ac1258636cf8632af9c4aa8b7b93ced6b270b2a24f",
+  "train_omnidraft.py": "d8acfeb49288c90b61a3f7b3a5ce8d7c54bf6761bf05633bcf882f09bdf6a36b",
+  "train_relayspec.py": "287d136d2e11b1c561c7773ad4b3717769ba03991639da21a7e094a1fff4ba5e"
+ },
+ "remote_pins": {
+  "model_staging/adapters/gsm8k/README.md": "10bb5e7bce7fb183383bfa496a38deac251ef28b330130dd66c5c8699bd8c837",
+  "model_staging/adapters/gsm8k/adapter_config.json": "620a780c771fb845bd4cfc02e61a2c712bf815af8a22285853b8e3f11ba3c753",
+  "model_staging/adapters/gsm8k/adapter_model.safetensors": "2968014ca16ebf6d4041992d3016e9c28fb91f1eb608cba48f7b3e6d7af59196",
+  "model_staging/adapters/gsm8k/source_info.json": "13f6bc48a56a5ece331f40ef666e0ca2667db579738d00e9dc782f1c9db13a27",
+  "model_staging/adapters/gsm8k/validation.json": "aa91a117bc279f61c3f05fea4843003de8e87b475906dfca3a65601a2978d8ba",
+  "model_staging/adapters/kicad/adapter_config.json": "2423f56bc3da3d7e57e5e068d37eedb61e3458b8e671ee473345edc0c276cb18",
+  "model_staging/adapters/kicad/adapter_model.safetensors": "e34767db26fc91e0cab56bd4f1c454554f51932a2719e04db1bf394c69c4be9e",
+  "model_staging/adapters/kicad/chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+  "model_staging/adapters/kicad/tokenizer.json": "e946ac23b6a68f7a2abbe7b3c22190673c6d3d159b85305268db51b2729ac68a",
+  "model_staging/adapters/kicad/tokenizer_config.json": "47bfa3e7727312946b29ac10d6dd0672d63cf7815b2a160b9523872040d2e536",
+  "model_staging/adapters/nanocoder/README.md": "db0b2ed039335e0858000ef87d64211f4ec91d2f0430ac94c7bb301a5be62978",
+  "model_staging/adapters/nanocoder/adapter_config.json": "9feee8c004aa5479216942d210876837641f801dd46c1b7109aa5f208795c15d",
+  "model_staging/adapters/nanocoder/adapter_model.safetensors": "be16c5e8b90c335340029fca84e2d4f5fd9a70dfe91e7425b5fb7f945ec13e72",
+  "model_staging/adapters/nanocoder/chat_template.jinja": "96fd16d36fb085260f9eb1e717b2c4e6e8b9e75a5e6504f66c8d6b128d82784d",
+  "model_staging/adapters/nanocoder/tokenizer.json": "476870a1f2fb6f6a2759a6ede2383bf9d5d738f17844563b65c91965b722ae09",
+  "model_staging/adapters/nanocoder/tokenizer_config.json": "b17c8a8c295ca68d7e8bf1ebdce6644666fa91dfe69dfa4bec85d918d33dcbcd",
+  "modules/gsm8k/seed42/steering.pt": "f48f194d7b10fc1605949bf1190277bf2d98353f28098ec340e30b996a7844a2",
+  "modules/gsm8k/seed43/steering.pt": "0dc5a906fedcaef9f56d4003b607ce12cbdd14e8bdf7436634cae02cce8ffe02",
+  "modules/gsm8k/seed44/steering.pt": "baea473835d920eb7f180851e88168959535e77f667b1d0f45a748d92b22352d",
+  "modules/kicad/seed42/steering.pt": "59ab7f7085065e9b43b4928d1d881d99f4954163c226bd93de6b65ca06139cab",
+  "modules/kicad/seed43/steering.pt": "9f6ee4ef77d6d33a2a7690382797af6599167e1ef4c51606eafe147694d0291a",
+  "modules/kicad/seed44/steering.pt": "f0f7ab0c2742dadce47978de9ec95d5203427b0968ecd7ed1d95799d69ae01a1",
+  "modules/nanocoder/seed42/steering.pt": "593b96c676b2db4e1edb0750ae248b893caea2ee0210700113fbbc28a9c48185",
+  "modules/nanocoder/seed43/steering.pt": "50483317e9eddc416cda8512fb43752d32ea00967dd958661cfa6e7981c91ad5",
+  "modules/nanocoder/seed44/steering.pt": "7f255bc01b297b3c075170fc36838093ca4f99ce7cf64cbc45b25108bb875536"
+ },
+ "remote_pins_record": "data/partner_model_sha256_20261107.txt",
+ "model_pins": {
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/draft/config.json": "2de97cdf48f429628074d229d024753f1ea02b575732983d6ed2bc882bbd63c8",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/draft/model.safetensors": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+  "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+ },
+ "model_identity": {
+  "dflash_qwen3_4b/draft/config.json": "identical",
+  "dflash_qwen3_4b/draft/model.safetensors": "identical",
+  "dflash_qwen3_4b/target/config.json": "identical",
+  "dflash_qwen3_4b/target/generation_config.json": "identical",
+  "dflash_qwen3_4b/target/merges.txt": "identical",
+  "dflash_qwen3_4b/target/model-00001-of-00003.safetensors": "identical",
+  "dflash_qwen3_4b/target/model-00002-of-00003.safetensors": "identical",
+  "dflash_qwen3_4b/target/model-00003-of-00003.safetensors": "identical",
+  "dflash_qwen3_4b/target/model.safetensors.index.json": "identical",
+  "dflash_qwen3_4b/target/tokenizer.json": "identical",
+  "dflash_qwen3_4b/target/tokenizer_config.json": "identical",
+  "dflash_qwen3_4b/target/vocab.json": "identical"
+ },
+ "exec_files": [
+  "train_auf.py",
+  "train_omnidraft.py",
+  "train_relayspec.py",
+  "build.py",
+  "steering.py",
+  "relayspec.py",
+  "eda.py",
+  "omnidraft.py",
+  "objectives_auf.py",
+  "objectives_kl.py",
+  "eval_speedup.py",
+  "eval_omnidraft.py",
+  "eval_relayspec.py",
+  "extract_features.py"
+ ],
+ "path_rebind": {
+  "_comment": "Amendment 2. Rule = one string constant (exact value, scope assign:<NAME> or def:<function>, exact count) -> new value; placeholders resolved per run by e4_run.mapping_for. Absolute values make pathlib drop the left operand (ROOT / \"{RUN}/results\" == \"{RUN}/results\"). Constants without a rule keep pointing into the untouched staged copy: data/responses (prompts, rollouts), model_staging/adapters, the AR/unadapted cache read by load_cached_ar_unadapted (results/<d>_seed<s>_eval.json) and the SD2+AUF frozen steering.pt read by the unadapted cells (modules/<d>/seed<s>). Roles: write -> {RUN}; unused -> {RUN}/partner_tmp (8B paths, locations a cell never touches); checkpoint -> {FIT}; input -> {FEATURES}; model -> {MODELS}; root -> {PARTNER}.",
+  "common": {
+   "build.py": [
+    {
+     "scope": "assign:ROOT",
+     "value": "sd2_baseline",
+     "new": "{PARTNER}",
+     "role": "root",
+     "count": 1
+    },
+    {
+     "scope": "assign:ROOT_8B",
+     "value": "/tmp/mukund.hebbar/sd2_8b",
+     "new": "{RUN}/partner_tmp/sd2_8b",
+     "role": "unused",
+     "count": 1
+    },
+    {
+     "scope": "assign:TARGET_HIDDEN_FEATURES",
+     "value": "/tmp/mukund.hebbar/sd2_target_hidden",
+     "new": "{FEATURES}/sd2_target_hidden",
+     "role": "input",
+     "count": 1
+    },
+    {
+     "scope": "assign:DOMAIN_CFG",
+     "value": "/tmp/mukund.hebbar/sd2_features",
+     "new": "{FEATURES}/sd2_features",
+     "role": "input",
+     "count": 3
+    },
+    {
+     "scope": "assign:DOMAIN_CFG",
+     "value": "model_staging/dflash_qwen3_4b/draft",
+     "new": "{MODELS}/dflash_qwen3_4b/draft",
+     "role": "model",
+     "count": 3
+    },
+    {
+     "scope": "assign:DOMAIN_CFG",
+     "value": "model_staging/dflash_qwen3_4b/target",
+     "new": "{MODELS}/dflash_qwen3_4b/target",
+     "role": "model",
+     "count": 3
+    }
+   ],
+   "train_auf.py": [
+    {
+     "scope": "assign:OUT",
+     "value": "modules",
+     "new": "{RUN}/modules",
+     "role": "write",
+     "count": 1
+    },
+    {
+     "scope": "assign:OUT_FULL",
+     "value": "/tmp/mukund.hebbar/sd2_full_ckpts",
+     "new": "{RUN}/sd2_full_ckpts",
+     "role": "write",
+     "count": 1
+    }
+   ],
+   "train_relayspec.py": [
+    {
+     "scope": "assign:OUT",
+     "value": "modules_relayspec",
+     "new": "{RUN}/modules_relayspec",
+     "role": "write",
+     "count": 1
+    }
+   ],
+   "train_omnidraft.py": [
+    {
+     "scope": "assign:OUT",
+     "value": "/tmp/mukund.hebbar/omnidraft_ckpts",
+     "new": "{RUN}/omnidraft_ckpts",
+     "role": "write",
+     "count": 1
+    },
+    {
+     "scope": "assign:OUT_SUMMARY",
+     "value": "modules_omnidraft",
+     "new": "{RUN}/modules_omnidraft",
+     "role": "write",
+     "count": 1
+    }
+   ],
+   "eval_speedup.py": [
+    {
+     "scope": "assign:ROOT",
+     "value": "sd2_baseline",
+     "new": "{PARTNER}",
+     "role": "root",
+     "count": 1
+    },
+    {
+     "scope": "assign:ROOT_8B",
+     "value": "/tmp/mukund.hebbar/sd2_8b",
+     "new": "{RUN}/partner_tmp/sd2_8b",
+     "role": "unused",
+     "count": 1
+    },
+    {
+     "scope": "assign:OUT_FULL",
+     "value": "/tmp/mukund.hebbar/sd2_full_ckpts",
+     "new": "{RUN}/partner_tmp/sd2_full_ckpts",
+     "role": "unused",
+     "count": 1
+    },
+    {
+     "scope": "def:main",
+     "value": "results",
+     "new": "{RUN}/results",
+     "role": "write",
+     "count": 1
+    }
+   ],
+   "eval_relayspec.py": [
+    {
+     "scope": "assign:ROOT",
+     "value": "sd2_baseline",
+     "new": "{PARTNER}",
+     "role": "root",
+     "count": 1
+    },
+    {
+     "scope": "assign:ROOT_8B",
+     "value": "/tmp/mukund.hebbar/sd2_8b",
+     "new": "{RUN}/partner_tmp/sd2_8b",
+     "role": "unused",
+     "count": 1
+    },
+    {
+     "scope": "def:main",
+     "value": "modules_relayspec",
+     "new": "{RUN}/partner_tmp/modules_relayspec",
+     "role": "unused",
+     "count": 1
+    },
+    {
+     "scope": "def:main",
+     "value": "results",
+     "new": "{RUN}/results",
+     "role": "write",
+     "count": 1
+    }
+   ],
+   "eval_omnidraft.py": [
+    {
+     "scope": "assign:ROOT",
+     "value": "sd2_baseline",
+     "new": "{PARTNER}",
+     "role": "root",
+     "count": 1
+    },
+    {
+     "scope": "assign:CKPTS",
+     "value": "/tmp/mukund.hebbar/omnidraft_ckpts",
+     "new": "{RUN}/partner_tmp/omnidraft_ckpts",
+     "role": "unused",
+     "count": 1
+    },
+    {
+     "scope": "def:main",
+     "value": "results",
+     "new": "{RUN}/results",
+     "role": "write",
+     "count": 1
+    }
+   ],
+   "extract_features.py": [
+    {
+     "scope": "assign:ROOT",
+     "value": "sd2_baseline",
+     "new": "{PARTNER}",
+     "role": "root",
+     "count": 1
+    },
+    {
+     "scope": "assign:OUT_5TAP",
+     "value": "/tmp/mukund.hebbar/sd2_features",
+     "new": "{RUN}/sd2_features",
+     "role": "write",
+     "count": 1
+    },
+    {
+     "scope": "assign:OUT_TARGET_HIDDEN",
+     "value": "/tmp/mukund.hebbar/sd2_target_hidden",
+     "new": "{RUN}/sd2_target_hidden",
+     "role": "write",
+     "count": 1
+    },
+    {
+     "scope": "assign:TARGET_PATH",
+     "value": "model_staging",
+     "new": "{MODELS}",
+     "role": "model",
+     "count": 1
+    }
+   ]
+  },
+  "by_cell": {
+   "eval/sd2ft_auf": {
+    "eval_speedup.py": [
+     {
+      "scope": "assign:OUT_FULL",
+      "value": "/tmp/mukund.hebbar/sd2_full_ckpts",
+      "new": "{FIT}/sd2_full_ckpts",
+      "role": "checkpoint",
+      "count": 1
+     }
+    ]
+   },
+   "eval/omnidraft_auf": {
+    "eval_omnidraft.py": [
+     {
+      "scope": "assign:CKPTS",
+      "value": "/tmp/mukund.hebbar/omnidraft_ckpts",
+      "new": "{FIT}/omnidraft_ckpts",
+      "role": "checkpoint",
+      "count": 1
+     }
+    ]
+   },
+   "eval/relayspec_auf": {
+    "eval_relayspec.py": [
+     {
+      "scope": "def:main",
+      "value": "modules_relayspec",
+      "new": "{FIT}/modules_relayspec",
+      "role": "checkpoint",
+      "count": 1
+     }
+    ]
+   }
+  }
+ },
+ "auf_function": {
+  "file": "objectives_auf.py",
+  "name": "_dflash_objective_chunk_terms",
+  "sha256_of_file": "d80468664898efb156002ef46c482d4a227e928e6fc56fc547c874a34d6ae1d4",
+  "configured_by": "build.build(objective=\"auf\") -> objectives_auf.configure(wrapper, \"auf\"); used by train_relayspec.py (Table 6 RelaySpec) and train_auf.py --objective auf (SD2+AUF frozen)"
+ },
+ "auf_adapter": "binding/auf_adapter.py",
+ "loss_switch": {
+  "sd2ft_auf": {
+   "mode": "option",
+   "option": "--objective",
+   "paper_value": "kl",
+   "e4_value": "auf",
+   "note": "train_auf.py --objective {auf,kl}; auf = the value of the Table 6 SD2+AUF (frozen) runs"
+  },
+  "omnidraft_auf": {
+   "mode": "substitution",
+   "trainer_file": "train_omnidraft.py",
+   "target": "build",
+   "replacement_module": "binding.auf_trainer_adapter",
+   "replacement_name": "build_auf",
+   "note": "train_omnidraft.py --objective accepts only {rkl, kl}; the loss is chosen by build(objective=...). The one load of `build` in main() is rebound to binding/auf_trainer_adapter.build_auf, which calls the partner build() with objective=\"auf\" (accepted by the lead, Amendment 2). The summary.json label \"RKL\" (a.objective.upper()) is cosmetic; the executed loss is recorded in run_contract.json (loss_switch) and the E4_PARTNER_EXEC line of stderr.log."
+  }
+ },
+ "allowed_changes": {
+  "sd2ft_auf": [
+   "--objective",
+   "--skip-ar"
+  ],
+  "omnidraft_auf": [],
+  "relayspec_auf": [
+   "--skip-ar"
+  ],
+  "unadapted": [
+   "--skip-ar"
+  ],
+  "sd2ft_kl": [],
+  "omnidraft_rkl": []
+ },
+ "output_options": [],
+ "checkpoint_options": [],
+ "output_note": "The partner CLIs have no location options except OmniDraft --tag (not used): every location is set by path_rebind, so the OmniDraft and RelaySpec argv equal the paper argv.",
+ "ar_disabled_by": "--skip-ar: skips run_ar() only (eval_speedup.py, eval_relayspec.py, eval_omnidraft.py); unadapted and arm timing loops unchanged. Paper: OmniDraft evals already used it; SD2+AUF frozen seeds 43/44 used it; SD2-FT KL and RelaySpec seeds 43/44 and all KiCad cells re-ran AR (~6,460 s per KiCad job).",
+ "preflight_overrides": {
+  "fit": {
+   "--max-steps": "2"
+  },
+  "eval": {
+   "--limit": "8"
+  },
+  "capture": {}
+ },
+ "preflight_note": "capture: cells.capture.<task>.all.preflight_commands (bind_check B6 checks they are bounded copies).",
+ "b5_waivers": [
+  {
+   "stage": "eval",
+   "arm": "sd2ft_auf",
+   "task": "gsm8k",
+   "seeds": [
+    44
+   ],
+   "options": [
+    "--no-cache"
+   ],
+   "note": "Lead decision 2026-11-07: the Table 6 SD2-FT KL GSM8K seed-44 cell is the cache-free re-run (only the paper reference). The E4 AUF evaluation is fresh; with --objective auf the cache is off for every seed."
+  }
+ ],
+ "cells": {
+  "fit": {
+   "sd2ft_auf": {
+    "gsm8k": {
+     "42": {
+      "paper_record": "logs_full/gsm8k_kl_full_seed42.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29800"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "kl",
+       "--seed",
+       "42",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     },
+     "43": {
+      "paper_record": "logs_full/gsm8k_kl_full_seed43.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29801"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "kl",
+       "--seed",
+       "43",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     },
+     "44": {
+      "paper_record": "logs_full/gsm8k_kl_full_seed44.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29802"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "kl",
+       "--seed",
+       "44",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     }
+    },
+    "kicad": {
+     "42": {
+      "paper_record": "logs_full/kicad_kl_full_seed42.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29803"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "kl",
+       "--seed",
+       "42",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     },
+     "43": {
+      "paper_record": "logs_full/kicad_kl_full_seed43.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29804"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "kl",
+       "--seed",
+       "43",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     },
+     "44": {
+      "paper_record": "logs_full/kicad_kl_full_seed44.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29805"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "kl",
+       "--seed",
+       "44",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     }
+    },
+    "nanocoder": {
+     "42": {
+      "paper_record": "logs_full/nanocoder_kl_full_seed42.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29806"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "kl",
+       "--seed",
+       "42",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     },
+     "43": {
+      "paper_record": "logs_full/nanocoder_kl_full_seed43.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29807"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "kl",
+       "--seed",
+       "43",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     },
+     "44": {
+      "paper_record": "logs_full/nanocoder_kl_full_seed44.log",
+      "paper_argv_source": "launch_full_grid.sh",
+      "paper_argv_basis": "copied from launch_full_grid.sh (srun ... torchrun, cwd ~/sd2_baseline); log = sacct job of this cell",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2",
+       "--master_port=29808"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_auf.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "kl",
+       "--seed",
+       "44",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_auf.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--lr",
+       "2e-5",
+       "--grad-clip",
+       "0.5",
+       "--train-drafter",
+       "--val-every",
+       "128"
+      ]
+     }
+    }
+   },
+   "omnidraft_auf": {
+    "gsm8k": {
+     "42": {
+      "paper_record": "modules_omnidraft/gsm8k/seed42/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_gsm8k_s42_1gpu.sh",
+       "logs_omnidraft/fit_gsm8k_s42.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29970"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "43": {
+      "paper_record": "modules_omnidraft/gsm8k/seed43/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_gsm8k_s43_1gpu.sh",
+       "logs_omnidraft/fit_gsm8k_s43.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29981"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "44": {
+      "paper_record": "modules_omnidraft/gsm8k/seed44/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_gsm8k_s44_1gpu.sh",
+       "logs_omnidraft/fit_gsm8k_s44.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29982"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ]
+     }
+    },
+    "kicad": {
+     "42": {
+      "paper_record": "modules_omnidraft/kicad/seed42/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_kicad_s42_1gpu.sh",
+       "logs_omnidraft/fit_kicad_s42.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29986"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "43": {
+      "paper_record": "modules_omnidraft/kicad/seed43/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_kicad_s43_1gpu.sh",
+       "logs_omnidraft/fit_kicad_s43.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29987"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "44": {
+      "paper_record": "modules_omnidraft/kicad/seed44/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_kicad_s44_1gpu.sh",
+       "logs_omnidraft/fit_kicad_s44.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29988"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ]
+     }
+    },
+    "nanocoder": {
+     "42": {
+      "paper_record": "modules_omnidraft/nanocoder/seed42/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_nanocoder_s42_1gpu.sh",
+       "logs_omnidraft/fit_nanocoder_s42.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29983"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "43": {
+      "paper_record": "modules_omnidraft/nanocoder/seed43/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_nanocoder_s43_1gpu.sh",
+       "logs_omnidraft/fit_nanocoder_s43.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29984"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "44": {
+      "paper_record": "modules_omnidraft/nanocoder/seed44/summary.json",
+      "paper_argv_source": [
+       "logs_omnidraft/job_fit_nanocoder_s44_1gpu.sh",
+       "logs_omnidraft/fit_nanocoder_s44.log",
+       "logs_omnidraft/grid_jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the 1-GPU job script (jobs 38206-38215; world_size 1, gradient_accumulation 4 in summary.json)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=1",
+       "--master_port=29985"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=1"
+      ],
+      "argv": [
+       "{PARTNER}/train_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ]
+     }
+    }
+   },
+   "relayspec_auf": {
+    "gsm8k": {
+     "42": {
+      "paper_record": "modules_relayspec/gsm8k/seed42/summary.json",
+      "paper_argv_source": [
+       "logs_train_rs_gsm8k_s42.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "43": {
+      "paper_record": "modules_relayspec/gsm8k/seed43/summary.json",
+      "paper_argv_source": [
+       "logs_train_rs_gsm8k_s43.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "44": {
+      "paper_record": "modules_relayspec/gsm8k/seed44/summary.json",
+      "paper_argv_source": [
+       "logs_train_rs_gsm8k_s44.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ]
+     }
+    },
+    "kicad": {
+     "42": {
+      "paper_record": "modules_relayspec/kicad/seed42/summary.json",
+      "paper_argv_source": [
+       "logs_relayspec_kicad_s42.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "43": {
+      "paper_record": "modules_relayspec/kicad/seed43/summary.json",
+      "paper_argv_source": [
+       "logs_relayspec_kicad_s43.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "44": {
+      "paper_record": "modules_relayspec/kicad/seed44/summary.json",
+      "paper_argv_source": [
+       "logs_relayspec_kicad_s44.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ]
+     }
+    },
+    "nanocoder": {
+     "42": {
+      "paper_record": "modules_relayspec/nanocoder/seed42/summary.json",
+      "paper_argv_source": [
+       "logs_train_rs_nanocoder_s42.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "43": {
+      "paper_record": "modules_relayspec/nanocoder/seed43/summary.json",
+      "paper_argv_source": [
+       "logs_train_rs_nanocoder_s43.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--lr",
+       "1e-4"
+      ]
+     },
+     "44": {
+      "paper_record": "modules_relayspec/nanocoder/seed44/summary.json",
+      "paper_argv_source": [
+       "logs_train_rs_nanocoder_s44.log"
+      ],
+      "paper_argv_basis": "interactive srun, no script survives: reconstructed from the log line \"domain=... seed=... lr=0.0001\" and SD2_BASELINE_HANDOFF.md 4 (torchrun --nproc_per_node=2 train_relayspec.py --domain d --seed s --lr 1e-4)",
+      "paper_launcher": [
+       "torchrun",
+       "--nproc_per_node=2"
+      ],
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/train_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ],
+      "launcher": [
+       "-m",
+       "torch.distributed.run",
+       "--standalone",
+       "--nproc_per_node=2"
+      ],
+      "argv": [
+       "{PARTNER}/train_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--lr",
+       "1e-4"
+      ]
+     }
+    }
+   }
+  },
+  "eval": {
+   "sd2ft_auf": {
+    "gsm8k": {
+     "42": {
+      "paper_record": "results/gsm8k_seed42_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_gsm8k_kl_full_seed42.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "kl",
+       "--seed",
+       "42",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     },
+     "43": {
+      "paper_record": "results/gsm8k_seed43_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_gsm8k_kl_full_seed43.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "kl",
+       "--seed",
+       "43",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     },
+     "44": {
+      "paper_record": "results/gsm8k_seed44_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_gsm8k_kl_full_seed44_rerun.log"
+      ],
+      "paper_argv_basis": "Table 6 uses the cache-free re-run (handoff 6): log shows AR + unadapted re-run in-process -> --no-cache inferred; otherwise launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "kl",
+       "--seed",
+       "44",
+       "--full",
+       "--no-cache"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--full",
+       "--no-cache",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     }
+    },
+    "kicad": {
+     "42": {
+      "paper_record": "results/kicad_seed42_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_kicad_kl_full_seed42.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "kl",
+       "--seed",
+       "42",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     },
+     "43": {
+      "paper_record": "results/kicad_seed43_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_kicad_kl_full_seed43.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "kl",
+       "--seed",
+       "43",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     },
+     "44": {
+      "paper_record": "results/kicad_seed44_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_kicad_kl_full_seed44.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "kl",
+       "--seed",
+       "44",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     }
+    },
+    "nanocoder": {
+     "42": {
+      "paper_record": "results/nanocoder_seed42_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_nanocoder_kl_full_seed42.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "kl",
+       "--seed",
+       "42",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     },
+     "43": {
+      "paper_record": "results/nanocoder_seed43_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_nanocoder_kl_full_seed43.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "kl",
+       "--seed",
+       "43",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     },
+     "44": {
+      "paper_record": "results/nanocoder_seed44_kl_full_eval.json",
+      "paper_argv_source": [
+       "launch_eval_grid.sh",
+       "logs_full/eval_nanocoder_kl_full_seed44.log"
+      ],
+      "paper_argv_basis": "copied from launch_eval_grid.sh",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "kl",
+       "--seed",
+       "44",
+       "--full"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--full",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/sd2_full_ckpts/<d>/seed<s>_full (rebinding of OUT_FULL). --objective auf selects seed<s>_full AND disables the AR/unadapted cache (eval_speedup.main), so the unadapted drafter is re-timed in-process before the arm (recorded as secondary \"unadapted\")."
+     }
+    }
+   },
+   "omnidraft_auf": {
+    "gsm8k": {
+     "42": {
+      "paper_record": "results/omnidraft_gsm8k_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_gsm8k_s42.sh",
+       "logs_omnidraft/eval8/eval_gsm8k_s42.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     },
+     "43": {
+      "paper_record": "results/omnidraft_gsm8k_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_gsm8k_s43.sh",
+       "logs_omnidraft/eval8/eval_gsm8k_s43.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     },
+     "44": {
+      "paper_record": "results/omnidraft_gsm8k_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_gsm8k_s44.sh",
+       "logs_omnidraft/eval8/eval_gsm8k_s44.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     }
+    },
+    "kicad": {
+     "42": {
+      "paper_record": "results/omnidraft_kicad_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_kicad_s42.sh",
+       "logs_omnidraft/eval8/eval_kicad_s42.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     },
+     "43": {
+      "paper_record": "results/omnidraft_kicad_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_kicad_s43.sh",
+       "logs_omnidraft/eval8/eval_kicad_s43.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     },
+     "44": {
+      "paper_record": "results/omnidraft_kicad_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_kicad_s44.sh",
+       "logs_omnidraft/eval8/eval_kicad_s44.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     }
+    },
+    "nanocoder": {
+     "42": {
+      "paper_record": "results/omnidraft_nanocoder_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_nanocoder_s42.sh",
+       "logs_omnidraft/eval8/eval_nanocoder_s42.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     },
+     "43": {
+      "paper_record": "results/omnidraft_nanocoder_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_nanocoder_s43.sh",
+       "logs_omnidraft/eval8/eval_nanocoder_s43.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     },
+     "44": {
+      "paper_record": "results/omnidraft_nanocoder_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_omnidraft/eval8/job_nanocoder_s44.sh",
+       "logs_omnidraft/eval8/eval_nanocoder_s44.log",
+       "logs_omnidraft/eval8/jobs.txt"
+      ],
+      "paper_argv_basis": "copied from the eval8 job script (jobs 38311-38321, 8 CPUs)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_omnidraft.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--draft-latency",
+       "200",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/omnidraft_ckpts/<d>/seed<s>/lora.pt (rebinding of CKPTS); AR/unadapted reused from the staged paper cache, as in the paper cell."
+     }
+    }
+   },
+   "relayspec_auf": {
+    "gsm8k": {
+     "42": {
+      "paper_record": "results/relayspec_gsm8k_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_eval_rs_gsm8k_s42.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     },
+     "43": {
+      "paper_record": "results/relayspec_gsm8k_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_eval_rs_gsm8k_s43.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     },
+     "44": {
+      "paper_record": "results/relayspec_gsm8k_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_eval_rs_gsm8k_s44.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "gsm8k",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     }
+    },
+    "kicad": {
+     "42": {
+      "paper_record": "results/relayspec_kicad_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_evalrs_kicad_s42.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     },
+     "43": {
+      "paper_record": "results/relayspec_kicad_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_evalrs_kicad_s43.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     },
+     "44": {
+      "paper_record": "results/relayspec_kicad_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_evalrs_kicad_s44.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "kicad",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     }
+    },
+    "nanocoder": {
+     "42": {
+      "paper_record": "results/relayspec_nanocoder_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_eval_rs_nanocoder_s42.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     },
+     "43": {
+      "paper_record": "results/relayspec_nanocoder_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_eval_rs_nanocoder_s43.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     },
+     "44": {
+      "paper_record": "results/relayspec_nanocoder_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_eval_rs_nanocoder_s44.log"
+      ],
+      "paper_argv_basis": "interactive srun: reconstructed from the log (AR re-run where the cache lacked it -> no --skip-ar) and handoff 4",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44"
+      ],
+      "argv": [
+       "{PARTNER}/eval_relayspec.py",
+       "--domain",
+       "nanocoder",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "note": "checkpoint: {FIT}/modules_relayspec/<d>/seed<s>/maps.pt (A2 refit, rebinding in eval_relayspec.main)."
+     }
+    }
+   },
+   "unadapted": {
+    "gsm8k": {
+     "0": {
+      "paper_record": "results/gsm8k_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_eval_auf_gsm8k_s42.log"
+      ],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 42; argv from the log + handoff 4 (AR ran)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "42"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     },
+     "1": {
+      "paper_record": "results/gsm8k_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_eval_auf_gsm8k_s43.log"
+      ],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 43; argv from the log + handoff 4 (no AR in the record -> --skip-ar)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     },
+     "2": {
+      "paper_record": "results/gsm8k_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_eval_auf_gsm8k_s44.log"
+      ],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 44; argv from the log + handoff 4 (no AR in the record -> --skip-ar)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "gsm8k",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     }
+    },
+    "kicad": {
+     "0": {
+      "paper_record": "results/kicad_seed42_eval.json",
+      "paper_argv_source": [],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 42; argv from the log + handoff 4 (no AR in the record -> --skip-ar); KiCad: no log survives, record only",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     },
+     "1": {
+      "paper_record": "results/kicad_seed43_eval.json",
+      "paper_argv_source": [],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 43; argv from the log + handoff 4 (no AR in the record -> --skip-ar); KiCad: no log survives, record only",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     },
+     "2": {
+      "paper_record": "results/kicad_seed44_eval.json",
+      "paper_argv_source": [],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 44; argv from the log + handoff 4 (no AR in the record -> --skip-ar); KiCad: no log survives, record only",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "kicad",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     }
+    },
+    "nanocoder": {
+     "0": {
+      "paper_record": "results/nanocoder_seed42_eval.json",
+      "paper_argv_source": [
+       "logs_eval_auf_nanocoder_s42.log"
+      ],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 42; argv from the log + handoff 4 (AR ran)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "42"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "42",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     },
+     "1": {
+      "paper_record": "results/nanocoder_seed43_eval.json",
+      "paper_argv_source": [
+       "logs_eval_auf_nanocoder_s43.log"
+      ],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 43; argv from the log + handoff 4 (no AR in the record -> --skip-ar)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "43",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     },
+     "2": {
+      "paper_record": "results/nanocoder_seed44_eval.json",
+      "paper_argv_source": [
+       "logs_eval_auf_nanocoder_s44.log"
+      ],
+      "paper_argv_basis": "Table 6 per-seed unadapted reference = the \"unadapted\" block of the SD2+AUF (frozen) evaluation of seed 44; argv from the log + handoff 4 (no AR in the record -> --skip-ar)",
+      "paper_argv": [
+       "/home/mukund.hebbar/sd2_baseline/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "argv": [
+       "{PARTNER}/eval_speedup.py",
+       "--domain",
+       "nanocoder",
+       "--objective",
+       "auf",
+       "--seed",
+       "44",
+       "--skip-ar"
+      ],
+      "note": "the partner harness that produced the reference (lead decision, Amendment 2): also re-times the SD2+AUF frozen checkpoint modules/<d>/seed<s>/steering.pt from the staged copy (remote-pinned), recorded as secondary."
+     }
+    }
+   }
+  },
+  "capture": {
+   "gsm8k": {
+    "all": {
+     "paper_record": "logs_feat_gsm8k_train_w0.log",
+     "paper_argv_source": [
+      "logs_feat_gsm8k_train_w0.log",
+      "logs_feat_gsm8k_train_w1.log",
+      "logs_feat_gsm8k_train_w2.log",
+      "logs_feat_gsm8k_train_w3.log",
+      "logs_feat_gsm8k_eval_w0.log",
+      "logs_feat_gsm8k_eval_w1.log",
+      "logs_feat_gsm8k_eval_w2.log",
+      "logs_feat_gsm8k_eval_w3.log"
+     ],
+     "paper_argv_basis": "logs: 4 workers per split, 5-tap + target-hidden twin, train shards 64 rows",
+     "paper_commands": [
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ]
+     ],
+     "commands": [
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ]
+     ],
+     "preflight_commands": [
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "1024"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "gsm8k",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "32"
+      ]
+     ],
+     "note": "all commands run in one job, in order; the eval split feeds --val-every of the SD2-FT fits. Preflight: worker 0 of 1024 / 32 workers = 4 rows per split."
+    }
+   },
+   "kicad": {
+    "all": {
+     "paper_record": "logs_feat_kicad_train_w0.log",
+     "paper_argv_source": [
+      "logs_feat_kicad_train_w0.log",
+      "logs_feat_kicad_train_w1.log",
+      "logs_feat_kicad_train_w2.log",
+      "logs_feat_kicad_train_w3.log",
+      "logs_feat_kicad_eval_w0.log",
+      "logs_feat_kicad_eval_w1.log",
+      "logs_feat_kicad_eval_w2.log",
+      "logs_feat_kicad_eval_w3.log"
+     ],
+     "paper_argv_basis": "logs_feat_kicad_* are --target-hidden-only (4 workers); the KiCad 5-tap cache the fits read came from an earlier single-process extraction (build.py build_target_hidden_index docstring), no log/argv survives: the paper commands are reconstructed as one worker per split, which reproduces its item order (load_feature_shards sorts shard files; target-hidden is indexed by group_id).",
+     "paper_commands": [
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "kicad",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "1"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "kicad",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "1"
+      ]
+     ],
+     "commands": [
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "kicad",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "1"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "kicad",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "1"
+      ]
+     ],
+     "preflight_commands": [
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "kicad",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "1024"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "kicad",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "32"
+      ]
+     ],
+     "note": "all commands run in one job, in order; the eval split feeds --val-every of the SD2-FT fits. Preflight: worker 0 of 1024 / 32 workers = 4 rows per split."
+    }
+   },
+   "nanocoder": {
+    "all": {
+     "paper_record": "logs_feat_nanocoder_train_w0.log",
+     "paper_argv_source": [
+      "logs_feat_nanocoder_train_w0.log",
+      "logs_feat_nanocoder_train_w1.log",
+      "logs_feat_nanocoder_train_w2.log",
+      "logs_feat_nanocoder_train_w3.log",
+      "logs_feat_nanocoder_eval_w0.log",
+      "logs_feat_nanocoder_eval_w1.log",
+      "logs_feat_nanocoder_eval_w2.log",
+      "logs_feat_nanocoder_eval_w3.log"
+     ],
+     "paper_argv_basis": "logs: 4 workers per split, 5-tap + target-hidden twin, train shards 64 rows",
+     "paper_commands": [
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "/home/mukund.hebbar/sd2_baseline/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ]
+     ],
+     "commands": [
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "1",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "2",
+       "--workers",
+       "4"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "3",
+       "--workers",
+       "4"
+      ]
+     ],
+     "preflight_commands": [
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "train",
+       "--worker",
+       "0",
+       "--workers",
+       "1024"
+      ],
+      [
+       "{PARTNER}/extract_features.py",
+       "--domain",
+       "nanocoder",
+       "--split",
+       "eval",
+       "--worker",
+       "0",
+       "--workers",
+       "32"
+      ]
+     ],
+     "note": "all commands run in one job, in order; the eval split feeds --val-every of the SD2-FT fits. Preflight: worker 0 of 1024 / 32 workers = 4 rows per split."
+    }
+   }
+  }
+ },
+ "result_schema": {
+  "fit_keys": {
+   "steps": "optimizer_steps",
+   "final_loss": "history[0].mean_batch_loss",
+   "trainable_params": "trainable_parameters",
+   "lr": "lr",
+   "grad_clip": "grad_clip",
+   "weight_decay": "weight_decay",
+   "seed": "seed",
+   "objective": "objective"
+  },
+  "eval_keys": {
+   "per_request_tps": "<arm>.rows[i].tokens / <arm>.rows[i].seconds",
+   "tps_mean": "<arm>.tokens_per_second",
+   "tau": "<arm>.tau",
+   "n_prompts": "len(<arm>.rows)",
+   "prompt_sha256": null,
+   "cap": null,
+   "output_tokens": "<arm>.total_tokens"
+  },
+  "per_arm": {
+   "sd2ft_auf": {
+    "fit_summary": "{RUN}/sd2_full_ckpts/{TASK}/seed{SEED}_full/summary.json",
+    "checkpoint_files": [
+     "steering.pt",
+     "drafter.pt"
+    ],
+    "unrecorded_keys": [
+     "weight_decay"
+    ],
+    "eval_result": "{RUN}/results/{TASK}_seed{SEED}_full_eval.json",
+    "arm_key": "sd2_steered_full",
+    "secondary_keys": [
+     "unadapted"
+    ]
+   },
+   "omnidraft_auf": {
+    "fit_summary": "{RUN}/omnidraft_ckpts/{TASK}/seed{SEED}/summary.json",
+    "checkpoint_files": [
+     "lora.pt"
+    ],
+    "unrecorded_keys": [],
+    "eval_result": "{RUN}/results/omnidraft_{TASK}_seed{SEED}_eval.json",
+    "arm_key": "omnidraft"
+   },
+   "relayspec_auf": {
+    "fit_summary": "{RUN}/modules_relayspec/{TASK}/seed{SEED}/summary.json",
+    "checkpoint_files": [
+     "maps.pt"
+    ],
+    "unrecorded_keys": [
+     "grad_clip",
+     "weight_decay"
+    ],
+    "eval_result": "{RUN}/results/relayspec_{TASK}_seed{SEED}_eval.json",
+    "arm_key": "relayspec"
+   },
+   "unadapted": {
+    "eval_result": "{RUN}/results/{TASK}_seed{SEED}_eval.json",
+    "arm_key": "unadapted",
+    "secondary_keys": [
+     "sd2_steered"
+    ]
+   }
+  },
+  "notes": "train_auf.py hard-codes weight_decay=0 and train_relayspec.py clip 1 / wd 0 without writing them (pinned source); eval_speedup.py writes no cap (EVAL_CAP constant 2048, pinned) and no prompt hash (prompts pinned)."
+ },
+ "g1_issue_resolution": [
+  {
+   "id": "G1-1",
+   "resolution": "path_rebind + e4_partner_exec.py (AST proof per module; refusal if a partner location remains); bind_check B8 proves every (stage, arm) rule set on the pinned sources."
+  },
+  {
+   "id": "G1-2",
+   "resolution": "checkpoints through role-\"checkpoint\" rules to {FIT} (bind_check B4); result_schema.per_arm with {RUN}/{TASK}/{SEED} placeholders and per-arm result keys; per-request TPS = tokens/seconds per row."
+  },
+  {
+   "id": "G1-3",
+   "resolution": "every write is rebound into {RUN}; e4_run.py snapshots the staged tree and re-hashes the pins after every run (a change fails the run); the paper caches stay read-only."
+  },
+  {
+   "id": "G1-4",
+   "resolution": "capture cells = lists of commands (partner worker layout; KiCad one worker) + bounded preflight_commands (<= 4 rows per split); audit_runs A5 checks rows, widths and group_id order."
+  },
+  {
+   "id": "G1-5",
+   "resolution": "lead: keep eval_speedup.py --objective auf --skip-ar for the unadapted cells; +~1.2 GPU-h recorded."
+  },
+  {
+   "id": "G1-6",
+   "resolution": "lead: substitution of `build` accepted; the \"RKL\" summary label is cosmetic (the run contract and the E4_PARTNER_EXEC stderr line record the loss). The absolute --tag is no longer needed: with the rebinding the OmniDraft argv equals the paper argv."
+  },
+  {
+   "id": "G1-7",
+   "resolution": "common_e4.PAPER_RECIPE sd2ft_kl trainable_params = 581,996,800 (logs); Table 6 text left to the user."
+  },
+  {
+   "id": "G1-8",
+   "resolution": "b5_waivers (lead decision 2026-11-07)."
+  },
+  {
+   "id": "G1-9",
+   "resolution": "stage_excludes .venv/ and model_staging/dflash_qwen3_4b/ (node copies are byte-identical, model_pins); adapters and SD2+AUF frozen checkpoints pinned by the read-only Turing hashes (remote_pins)."
+  }
+ ]
+}

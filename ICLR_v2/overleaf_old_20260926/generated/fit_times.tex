@@ -1,0 +1,17 @@
+\begin{table}[!htbp]\centering
+\caption{Map fitting time on two L40S GPUs for every configuration of Tables~\ref{tab:main}--\ref{tab:cross-domain}, averaged over the fits on the second and third training subsets of Appendix~\ref{app:expansion-repeats}. Times exclude rollout generation and feature extraction.}\label{tab:fit-times}
+\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& \multicolumn{3}{c}{Qwen3-4B + LoRA} & \multicolumn{2}{c}{Qwen3-8B + LoRA} & \\\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+LoRA targets & GSM8K & KiCad & NanoCoder & GSM8K & CodeAlpaca & \emph{Avg.} \\\midrule
+Updates & 512 & 512 & 512 & 512 & 512 &  \\
+Minutes & 3.00 & 8.04 & 3.01 & 4.40 & 4.34 & 4.56 \\
+GPU-hours & 0.100 & 0.268 & 0.100 & 0.147 & 0.145 & 0.152 \\
+\bottomrule\end{tabular}
+
+\vspace{6pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cross-model transfer & \hd{Qwen3-8B $\leftarrow$\\Qwen3-4B} & \hd{Qwen3-4B $\leftarrow$\\Qwen3-8B} & \hd{Llama3.1-8B $\leftarrow$\\Qwen3-4B} & \emph{Avg.} \\\midrule
+Updates & 6,144 & 6,144 & 6,144 &  \\
+Minutes & 16.38 & 18.73 & 18.80 & 17.97 \\
+GPU-hours & 0.546 & 0.624 & 0.627 & 0.599 \\
+\bottomrule\end{tabular}\end{table}

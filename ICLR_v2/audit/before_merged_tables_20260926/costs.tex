@@ -1,0 +1,17 @@
+\section{Adaptation cost and output length}\label{app:costs}
+Table~\ref{tab:cost-main} gives the end-to-end cost of two adaptations, from generating the target's trajectories to fitting the maps; the pretrained drafter's own training is not included. Map fitting alone takes 0.09--0.83 GPU-hours across the selected configurations.
+\input{sections/cost_main}
+
+\textbf{Native-drafter estimate.}\label{app:native-cost} Pricing DFlash's reported recipe~\citep{chen2026dflash} (about 800K target-generated samples, six epochs, up to 512 anchors per sequence) at our measured L40S rates gives about 164 GPU-hours of generation and at least 106 GPU-hours of training at 32 anchors, or about 1,445 at 512 anchors: roughly 1,600 GPU-hours in total, even though every simplification favors the native drafter.
+
+\textbf{Output length and KiCad.}\label{app:lengths} KiCad responses are much longer than those of the other LoRA workloads (mean 5,040 against 153--218 tokens). At the 2,048-token cap of Table~\ref{tab:main}, a single fit's gain over its own reference is 2.151$\times$, against 1.895$\times$ at an 8,192-token cap (Table~\ref{tab:kicad-cap}), so the gain does not come from long outputs amortizing fixed per-request costs; under both caps the throughput ratio tracks the acceptance-length ratio.
+\begin{table}[H]\centering
+\caption{KiCad under matched and extended response caps, same fit and evaluation protocol.}
+\label{tab:kicad-cap}
+\footnotesize
+\begin{tabular}{lrrrrr}\toprule
+Response cap&Unadapted (tokens/s)&RelaySpec (tokens/s)&$\times$ref&Unadapted $\tau$&RelaySpec $\tau$\\\midrule
+2,048&142.65&306.89&2.151&4.816&10.058\\
+8,192&163.34&309.56&1.895&5.991&11.259\\\bottomrule
+\end{tabular}
+\end{table}

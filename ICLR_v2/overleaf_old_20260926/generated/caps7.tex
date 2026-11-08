@@ -1,0 +1,12 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.438cm}>{\raggedright\arraybackslash}p{1.438cm}>{\raggedright\arraybackslash}p{1.278cm}>{\raggedright\arraybackslash}p{1.598cm}>{\raggedright\arraybackslash}p{1.118cm}>{\raggedright\arraybackslash}p{0.959cm}>{\raggedright\arraybackslash}p{1.917cm}>{\raggedright\arraybackslash}p{0.959cm}>{\raggedright\arraybackslash}p{2.077cm}@{}}
+\caption{KiCad precision, 128 prompts and 8,192 cap}\label{tab:audit-caps7}\\\toprule
+Precision & Method & Mean TPS & Pooled TPS & Length & vs AR & vs unadapted & Tokens & Total seconds\\\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Continued}}\\\toprule Precision & Method & Mean TPS & Pooled TPS & Length & vs AR & vs unadapted & Tokens & Total seconds\\\midrule\endhead\bottomrule\endfoot
+BF16 & ar & 38.42 & 38.32 & n/a & 1.0000 & 0.2352 & 635506 & 16584.86\\
+BF16 & unadapted & 163.34 & 164.36 & 5.9912 & 4.2513 & 1.0000 & 645138 & 3925.08\\
+BF16 & maps\_\allowbreak{}full & 309.56 & 308.11 & 11.2587 & 8.0571 & 1.8952 & 645138 & 2093.83\\
+FP32 & ar & 25.54 & 22.62 & n/a & 1.0000 & 0.2521 & 620332 & 27424.08\\
+FP32 & unadapted & 101.31 & 96.31 & 5.8674 & 3.9659 & 1.0000 & 620332 & 6440.87\\
+FP32 & maps\_\allowbreak{}full & 191.37 & 179.87 & 11.1088 & 7.4915 & 1.8890 & 620332 & 3448.80\\
+\end{longtable}\endgroup

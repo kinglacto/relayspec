@@ -1,0 +1,6 @@
+\section{Adaptation cost and output length}\label{app:costs}
+Table~\ref{tab:cost-main} gives the end-to-end cost of two adaptations on L40S GPUs, from generating the target's trajectories to fitting the maps, excluding the pretrained drafter's own training. Table~\ref{tab:fit-times} gives the map fitting time of every configuration in Tables~\ref{tab:main}--\ref{tab:cross-domain} on two L40S GPUs. On average, a fit takes 4.6 minutes for a LoRA target and 18.0 minutes for cross-model transfer.
+\input{sections/cost_main}
+\input{generated/fit_times}
+
+\textbf{Output length and KiCad.}\label{app:lengths} KiCad responses are much longer than those of the other LoRA workloads (mean 5,040 against 153--218 tokens), which raises the question of whether long outputs inflate its gain by amortizing fixed per-request costs. They do not. For the same fit, the gain over the unadapted drafter is 2.151$\times$ at the 2,048-token cap of Table~\ref{tab:main} and 1.895$\times$ at an 8,192-token cap, and under both caps it closely tracks the gain in acceptance length.

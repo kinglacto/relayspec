@@ -1,0 +1,49 @@
+{
+ "stage": "a3",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 1,
+ "gpu_jobs": 0,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 0.0,
+ "time_limit_envelope_gpu_hours": 0.0,
+ "cpu_core_hours": 0.2,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [
+    [
+     "align_preflight"
+    ]
+   ],
+   "wall_minutes": 5.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "align_preflight",
+   "est": 5,
+   "limit": 30,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "after": []
+  }
+ ]
+}

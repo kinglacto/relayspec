@@ -1,5 +1,5 @@
-\begin{table}[t]\centering
-\caption{Objective comparison. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer), single fits. MSE50/MSE100 use half/all eligible positions. Cross-transfer uses 8,192 trajectories; these are complete recipes, not a loss-only intervention. Full results: Appendix~\ref{app:audit-ablation}. Best is bold and second best underlined.}
+\begin{table}[H]\centering
+\caption{Objective comparison for the five maps, covering AUF, decaying cross-entropy (DFlash's training loss~\citep{chen2026dflash}, which weights proposal position $j$ by $\exp(-(j-1)/7)$ instead of stopping at the first error), and reconstruction with half (MSE50) or all (MSE100) eligible positions supervised. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer), single fits. Cross-transfer uses 8,192 trajectories, and each row uses its objective's full recipe, not only a different loss. Best is bold and second best underlined.}
 
 \label{tab:objectives-main}
 \footnotesize

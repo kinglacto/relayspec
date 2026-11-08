@@ -1,0 +1,21 @@
+\section{Nonlinear maps and EAGLE-3}\label{app:controls}
+
+\subsection{Nonlinear maps}\label{app:nonlinear}
+A nonlinear branch, $W_ih+B_i\operatorname{SiLU}(A_ih)$ with bottleneck 256 and zero-initialized $B_i$, gives no consistent gain: it trails the linear maps on five of seven workloads (Table~\ref{tab:mlp-main}) and cannot be merged into the fusion projection.
+\input{generated/mlp_main}
+
+\subsection{EAGLE-3 results}\label{app:eagle-results}
+For the LoRA targets, we train three identity-initialized $2560\times2560$ maps on EAGLE-3's feature layers $[2,18,33]$ with AUF over up to eight recurrent predictions (Table~\ref{tab:eagle-main}). For transfer to Qwen3-8B, three rectangular maps on the Qwen3-4B EAGLE-3 drafter are trained with the reconstruction recipe, and Table~\ref{tab:eagle} compares them with the native Qwen3-8B EAGLE-3 drafter. The two drafters differ, so a ratio above 1 reflects drafter capacity as well as map quality.
+\input{sections/eagle_main}
+\begin{table}[!htbp]\centering
+\caption{EAGLE-3 transfer from the Qwen3-4B drafter to Qwen3-8B (T1). The reference is the native Qwen3-8B EAGLE-3 drafter.}
+\label{tab:eagle}
+\footnotesize
+\begin{tabular}{llrrr}\toprule
+Setting&Workload&Reference (tokens/s)&RelaySpec (tokens/s)&Ratio\\\midrule
+T1&MATH&72.18&77.99&1.08\\
+T1&GSM8K&75.58&80.59&1.07\\
+T1&Code&63.88&65.53&1.03\\
+T1&Chat&61.82&63.41&1.03\\\bottomrule
+\end{tabular}
+\end{table}

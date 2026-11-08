@@ -1,0 +1,288 @@
+{
+ "Qwen3-4B DFlash": {
+  "repo": "z-lab/Qwen3-4B-DFlash-b16",
+  "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+  "tensor": "fc.weight",
+  "shape": [
+   2560,
+   12800
+  ],
+  "blocks": [
+   {
+    "stream": 0,
+    "shape": [
+     2560,
+     2560
+    ],
+    "frobenius": 726.050537034922,
+    "sigma_max": 203.2063062806463,
+    "sigma_min": 0.0001696346408195076,
+    "condition_number": 1197905.7184249246,
+    "numerical_rank": 2526,
+    "full_rank": 2560,
+    "effective_rank_entropy": 1309.5802427868873,
+    "sigma_quantiles": {
+     "0.01": 0.0472066173961849,
+     "0.1": 0.47648029091641125,
+     "0.5": 3.8994512511811674,
+     "0.9": 20.115580149370498,
+     "0.99": 46.27603073551037
+    },
+    "preconditioner_FFt_condition_number": 1434978110235.1348,
+    "n_sigma_below_1pct_of_max": 874
+   },
+   {
+    "stream": 1,
+    "shape": [
+     2560,
+     2560
+    ],
+    "frobenius": 434.91953588843955,
+    "sigma_max": 63.740364077791796,
+    "sigma_min": 0.0009090110956014174,
+    "condition_number": 70120.55670851858,
+    "numerical_rank": 2551,
+    "full_rank": 2560,
+    "effective_rank_entropy": 1646.6949765872678,
+    "sigma_quantiles": {
+     "0.01": 0.05262944482627321,
+     "0.1": 0.5443800908480468,
+     "0.5": 4.062365401683588,
+     "0.9": 14.351892821828413,
+     "0.99": 25.723093473955352
+    },
+    "preconditioner_FFt_condition_number": 4916892473.11257,
+    "n_sigma_below_1pct_of_max": 298
+   },
+   {
+    "stream": 2,
+    "shape": [
+     2560,
+     2560
+    ],
+    "frobenius": 565.8231565075702,
+    "sigma_max": 59.53227159854161,
+    "sigma_min": 0.000623534843659216,
+    "condition_number": 95475.45290200032,
+    "numerical_rank": 2551,
+    "full_rank": 2560,
+    "effective_rank_entropy": 1442.6689684371474,
+    "sigma_quantiles": {
+     "0.01": 0.05165818387465852,
+     "0.1": 0.5109841112916751,
+     "0.5": 3.8857974792738474,
+     "0.9": 18.06364723807984,
+     "0.99": 40.81208698968803
+    },
+    "preconditioner_FFt_condition_number": 9115562106.842083,
+    "n_sigma_below_1pct_of_max": 297
+   },
+   {
+    "stream": 3,
+    "shape": [
+     2560,
+     2560
+    ],
+    "frobenius": 440.22010411199153,
+    "sigma_max": 47.40448003643505,
+    "sigma_min": 0.0013030161715081195,
+    "condition_number": 36380.57690532635,
+    "numerical_rank": 2552,
+    "full_rank": 2560,
+    "effective_rank_entropy": 1580.197485879815,
+    "sigma_quantiles": {
+     "0.01": 0.047951987629490565,
+     "0.1": 0.5025003047589334,
+     "0.5": 3.734972940228525,
+     "0.9": 14.891994432446996,
+     "0.99": 27.678813669288008
+    },
+    "preconditioner_FFt_condition_number": 1323546375.964365,
+    "n_sigma_below_1pct_of_max": 241
+   },
+   {
+    "stream": 4,
+    "shape": [
+     2560,
+     2560
+    ],
+    "frobenius": 208.11743647518455,
+    "sigma_max": 24.198171877255685,
+    "sigma_min": 0.0003006885458794175,
+    "condition_number": 80475.86849869456,
+    "numerical_rank": 2554,
+    "full_rank": 2560,
+    "effective_rank_entropy": 1954.7419836542663,
+    "sigma_quantiles": {
+     "0.01": 0.04913243531497697,
+     "0.1": 0.4838366497762858,
+     "0.5": 2.986190123238001,
+     "0.9": 6.784873891325062,
+     "0.99": 8.261886024973393
+    },
+    "preconditioner_FFt_condition_number": 6476365410.61918,
+    "n_sigma_below_1pct_of_max": 129
+   }
+  ],
+  "full_fc": {
+   "sigma_max": 210.23671306632485,
+   "sigma_min": 2.7379993892877486,
+   "condition_number": 76.78479180414095,
+   "numerical_rank": 2560,
+   "full_rank": 2560,
+   "effective_rank_entropy": 1854.5436371681815,
+   "sigma_quantiles": {
+    "0.01": 2.9544525450962738,
+    "0.1": 3.9880637090929763,
+    "0.5": 11.71633618878435,
+    "0.9": 34.73830193140387,
+    "0.99": 67.18649776999942
+   },
+   "preconditioner_FFt_condition_number": 5895.904252405271,
+   "n_sigma_below_1pct_of_max": 0
+  }
+ },
+ "Qwen3-8B DFlash": {
+  "repo": "z-lab/Qwen3-8B-DFlash-b16",
+  "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+  "tensor": "fc.weight",
+  "shape": [
+   4096,
+   20480
+  ],
+  "blocks": [
+   {
+    "stream": 0,
+    "shape": [
+     4096,
+     4096
+    ],
+    "frobenius": 1064.4220845388213,
+    "sigma_max": 323.81804382657424,
+    "sigma_min": 0.0001987240631094858,
+    "condition_number": 1629485.824513203,
+    "numerical_rank": 3938,
+    "full_rank": 4096,
+    "effective_rank_entropy": 1749.5926860600623,
+    "sigma_quantiles": {
+     "0.01": 0.04305665141677681,
+     "0.1": 0.4140132260876135,
+     "0.5": 2.857939423589163,
+     "0.9": 20.58111318724572,
+     "0.99": 57.127468441789034
+    },
+    "preconditioner_FFt_condition_number": 2655224052289.473,
+    "n_sigma_below_1pct_of_max": 2176
+   },
+   {
+    "stream": 1,
+    "shape": [
+     4096,
+     4096
+    ],
+    "frobenius": 753.6680338743478,
+    "sigma_max": 134.7229677716491,
+    "sigma_min": 0.0006253789313117828,
+    "condition_number": 215426.13770031685,
+    "numerical_rank": 4038,
+    "full_rank": 4096,
+    "effective_rank_entropy": 2180.7248596194922,
+    "sigma_quantiles": {
+     "0.01": 0.04726910688184054,
+     "0.1": 0.4698347899828671,
+     "0.5": 3.3543781925085074,
+     "0.9": 18.775727410173538,
+     "0.99": 41.4215720708844
+    },
+    "preconditioner_FFt_condition_number": 46408420804.475876,
+    "n_sigma_below_1pct_of_max": 1091
+   },
+   {
+    "stream": 2,
+    "shape": [
+     4096,
+     4096
+    ],
+    "frobenius": 876.0238357074077,
+    "sigma_max": 96.90084140889648,
+    "sigma_min": 0.00026740301443932716,
+    "condition_number": 362377.520732411,
+    "numerical_rank": 4051,
+    "full_rank": 4096,
+    "effective_rank_entropy": 1972.017073157945,
+    "sigma_quantiles": {
+     "0.01": 0.04520301790141675,
+     "0.1": 0.4492070561392415,
+     "0.5": 3.1920969025276964,
+     "0.9": 20.23421550927541,
+     "0.99": 56.472019135490314
+    },
+    "preconditioner_FFt_condition_number": 131317467532.16898,
+    "n_sigma_below_1pct_of_max": 851
+   },
+   {
+    "stream": 3,
+    "shape": [
+     4096,
+     4096
+    ],
+    "frobenius": 676.0654482969586,
+    "sigma_max": 70.8679146173539,
+    "sigma_min": 0.00011492853193405508,
+    "condition_number": 616625.9450526807,
+    "numerical_rank": 4062,
+    "full_rank": 4096,
+    "effective_rank_entropy": 2200.4619946833473,
+    "sigma_quantiles": {
+     "0.01": 0.04223682689696022,
+     "0.1": 0.4366284872210081,
+     "0.5": 3.131018853639412,
+     "0.9": 17.226833719457126,
+     "0.99": 38.27472475065654
+    },
+    "preconditioner_FFt_condition_number": 380227556112.1116,
+    "n_sigma_below_1pct_of_max": 654
+   },
+   {
+    "stream": 4,
+    "shape": [
+     4096,
+     4096
+    ],
+    "frobenius": 338.8049246358174,
+    "sigma_max": 32.062850200198255,
+    "sigma_min": 8.122489395334635e-05,
+    "condition_number": 394741.66895944974,
+    "numerical_rank": 4079,
+    "full_rank": 4096,
+    "effective_rank_entropy": 2817.3656208469984,
+    "sigma_quantiles": {
+     "0.01": 0.03967083754923054,
+     "0.1": 0.4021092055258223,
+     "0.5": 2.9242812505386793,
+     "0.9": 9.429742444625992,
+     "0.99": 12.120300881926681
+    },
+    "preconditioner_FFt_condition_number": 155820985212.8918,
+    "n_sigma_below_1pct_of_max": 329
+   }
+  ],
+  "full_fc": {
+   "sigma_max": 345.5080326708736,
+   "sigma_min": 2.5232093905525845,
+   "condition_number": 136.93197003963556,
+   "numerical_rank": 4096,
+   "full_rank": 4096,
+   "effective_rank_entropy": 2518.658192579524,
+   "sigma_quantiles": {
+    "0.01": 2.677085535355845,
+    "0.1": 3.378317281950831,
+    "0.5": 9.258395180028899,
+    "0.9": 41.679247609785904,
+    "0.99": 93.09969915505094
+   },
+   "preconditioner_FFt_condition_number": 18750.36441893565,
+   "n_sigma_below_1pct_of_max": 451
+  }
+ }
+}

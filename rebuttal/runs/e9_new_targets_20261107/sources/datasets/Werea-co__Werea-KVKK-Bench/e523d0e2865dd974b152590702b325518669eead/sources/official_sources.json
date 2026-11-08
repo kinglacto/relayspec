@@ -1,0 +1,531 @@
+{
+  "schema_version": "2.0",
+  "version": "2026-08-25.2",
+  "last_verified": "2026-08-25",
+  "jurisdiction": "TR",
+  "notice": "Navigational metadata only. Re-check the official text and obtain authorised legal review before consequential use.",
+  "change_monitoring": {
+    "required": true,
+    "fail_closed_on_unverified_source": true
+  },
+  "sources": [
+    {
+      "id": "law-6698",
+      "title": "6698 sayılı Kişisel Verilerin Korunması Kanunu",
+      "url": "https://www.mevzuat.gov.tr/mevzuatmetin/1.5.6698.pdf",
+      "publisher": "Mevzuat Bilgi Sistemi",
+      "source_type": "law",
+      "topics": [
+        "kapsam",
+        "ilkeler",
+        "işleme",
+        "haklar",
+        "güvenlik",
+        "sicil",
+        "yaptırım"
+      ],
+      "summary": "Kanunun güncel ve bağlayıcı metni."
+    },
+    {
+      "id": "regulations-index",
+      "title": "KVKK Yönetmelikleri",
+      "url": "https://www.kvkk.gov.tr/Icerik/5257/yonetmelikler",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-index",
+      "topics": [
+        "yönetmelik",
+        "sicil",
+        "imha",
+        "aktarım"
+      ],
+      "summary": "Kurum tarafından yayımlanan yönetmeliklerin resmî dizini."
+    },
+    {
+      "id": "communiques-index",
+      "title": "KVKK Tebliğleri",
+      "url": "https://www.kvkk.gov.tr/Icerik/5258/tebligler",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-index",
+      "topics": [
+        "tebliğ",
+        "başvuru",
+        "aydınlatma"
+      ],
+      "summary": "Kurum tarafından yayımlanan tebliğlerin resmî dizini."
+    },
+    {
+      "id": "board-decisions-index",
+      "title": "Kurul Kararları",
+      "url": "https://www.kvkk.gov.tr/Icerik/5419/kurul-kararlari",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-index",
+      "topics": [
+        "kurul kararı",
+        "yaptırım",
+        "olay",
+        "emsal"
+      ],
+      "summary": "Yayımlanan Kurul kararlarının güncel resmî dizini."
+    },
+    {
+      "id": "principle-decisions-index",
+      "title": "İlke Kararları",
+      "url": "https://www.kvkk.gov.tr/Icerik/7201/ilke-kararlari",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-index",
+      "topics": [
+        "ilke kararı",
+        "biyometri",
+        "sadakat",
+        "sms",
+        "kamusal paylaşım"
+      ],
+      "summary": "Genel uygulamayı yönlendiren güncel ilke kararları dizini."
+    },
+    {
+      "id": "guides-index",
+      "title": "KVKK Rehberleri",
+      "url": "https://www.kvkk.gov.tr/Icerik/2030/rehberler",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-index",
+      "topics": [
+        "rehber",
+        "uyum",
+        "sektör",
+        "yapay zeka",
+        "ödeme"
+      ],
+      "summary": "Kurumun konu ve sektör bazlı rehberlerinin güncel dizini."
+    },
+    {
+      "id": "processing-conditions",
+      "title": "Kişisel Veriler ve İşlenme Şartları",
+      "url": "https://www.kvkk.gov.tr/Icerik/2050/Kisisel-Veriler",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 4",
+        "madde 5",
+        "işleme şartı",
+        "meşru menfaat",
+        "açık rıza"
+      ],
+      "summary": "Genel ilkeler ve sınırlı işleme şartları."
+    },
+    {
+      "id": "special-category-data",
+      "title": "Özel Nitelikli Kişisel Veriler",
+      "url": "https://www.kvkk.gov.tr/Icerik/2051/Ozel-Nitelikli-Kisisel-Veriler",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 6",
+        "sağlık",
+        "biyometrik",
+        "genetik",
+        "ceza mahkumiyeti"
+      ],
+      "summary": "Özel nitelikli veri kategorileri, işleme şartları ve yeterli önlemler."
+    },
+    {
+      "id": "notice-obligation",
+      "title": "Aydınlatma Yükümlülüğü",
+      "url": "https://www.kvkk.gov.tr/Icerik/2033/Aydinlatma-Yukumlulugu-",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 10",
+        "aydınlatma",
+        "veri toplama",
+        "amaç",
+        "alıcı"
+      ],
+      "summary": "Veri elde edilirken sunulması gereken asgari bilgiler."
+    },
+    {
+      "id": "notice-communique",
+      "title": "Aydınlatma Usul ve Esasları Tebliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/4132/aydinlatma-yukumlulugunun-yerine-getirilmesinde-uyulacak-usul-ve-esaslar-hakkinda-teblig",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "communique",
+      "topics": [
+        "aydınlatma",
+        "ispat",
+        "dolaylı toplama",
+        "rıza ayrımı"
+      ],
+      "summary": "Aydınlatmanın zamanı, içeriği, ispatı ve açık rızadan ayrılığı."
+    },
+    {
+      "id": "data-subject-rights",
+      "title": "İlgili Kişinin Hakları",
+      "url": "https://www.kvkk.gov.tr/Icerik/2036/Ilgili-Kisinin-Haklari",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 11",
+        "haklar",
+        "düzeltme",
+        "silme",
+        "itiraz",
+        "tazmin"
+      ],
+      "summary": "İlgili kişinin Kanunun 11 inci maddesindeki hakları."
+    },
+    {
+      "id": "application-right",
+      "title": "Başvuru Hakkı",
+      "url": "https://www.kvkk.gov.tr/Icerik/2062/Basvuru-Hakki",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 13",
+        "başvuru",
+        "kimlik doğrulama",
+        "başvuru kanalı"
+      ],
+      "summary": "Veri sorumlusuna başvuru için kademeli yol ve yöntemler."
+    },
+    {
+      "id": "application-communique",
+      "title": "Veri Sorumlusuna Başvuru Usul ve Esasları Tebliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/4109/Veri-Sorumlusuna-Basvuru-Usul-ve-Esaslari-Hakkinda-Teblig-Resmi-Gazetede-yayinlanmistir",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "communique",
+      "topics": [
+        "başvuru",
+        "zorunlu unsurlar",
+        "kimlik",
+        "cevap"
+      ],
+      "summary": "Başvurunun kanalları, zorunlu unsurları ve cevap usulü."
+    },
+    {
+      "id": "data-subject-response",
+      "title": "İlgili Kişi Başvurularının Cevaplanması",
+      "url": "https://www.kvkk.gov.tr/Icerik/2046/Ilgili-Kisiler-Tarafindan-Yapilan-Basvurularin-Cevaplanmasi-Yukumlulugu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "30 gün",
+        "cevap",
+        "kabul",
+        "ret"
+      ],
+      "summary": "Başvurunun en kısa sürede ve en geç otuz gün içinde sonuçlandırılması."
+    },
+    {
+      "id": "complaint-right",
+      "title": "Şikayet Hakkı",
+      "url": "https://www.kvkk.gov.tr/Icerik/2063/Sikayet-Hakki",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 14",
+        "şikayet",
+        "30 gün",
+        "60 gün"
+      ],
+      "summary": "Kurula şikayet ön koşulları ve süreleri."
+    },
+    {
+      "id": "complaint-deadlines-2019-9",
+      "title": "Başvuru ve Şikayet Süreleri - 2019/9",
+      "url": "https://www.kvkk.gov.tr/Icerik/5358/Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "board-decision-notice",
+      "topics": [
+        "şikayet",
+        "cevap",
+        "30 gün",
+        "60 gün",
+        "süre"
+      ],
+      "summary": "Geç, yetersiz veya olumsuz cevapta şikayet sürelerinin hesabı."
+    },
+    {
+      "id": "security-obligations",
+      "title": "Veri Güvenliğine İlişkin Yükümlülükler",
+      "url": "https://www.kvkk.gov.tr/Icerik/2040/Veri-Guvenligine-Iliskin-Yukumlulukler",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 12",
+        "güvenlik",
+        "teknik tedbir",
+        "idari tedbir",
+        "denetim"
+      ],
+      "summary": "Hukuka aykırı işleme ve erişimi önleme ile muhafazayı sağlama yükümlülüğü."
+    },
+    {
+      "id": "security-guide",
+      "title": "Kişisel Veri Güvenliği Rehberi",
+      "url": "https://www.kvkk.gov.tr/Icerik/4198/Kisisel-Veri-Guvenligi-Rehberi-%28Teknik-ve-Idari-Tedbirler%29",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guide",
+      "topics": [
+        "erişim",
+        "log",
+        "şifreleme",
+        "yedek",
+        "DLP",
+        "risk"
+      ],
+      "summary": "Risk temelli teknik ve idari tedbirler kataloğu."
+    },
+    {
+      "id": "user-security-notice",
+      "title": "Kullanıcı Güvenliği Tedbirleri Duyurusu",
+      "url": "https://www.kvkk.gov.tr/Icerik/7177/Kullanici-Guvenligine-Iliskin-Veri-Sorumlulari-Tarafindan-Alinmasi-Tavsiye-Edilen-Teknik-ve-Idari-Tedbirlere-Iliskin-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "hesap güvenliği",
+        "MFA",
+        "oturum",
+        "parola",
+        "anomali"
+      ],
+      "summary": "Çevrim içi kullanıcı hesapları için tavsiye edilen güvenlik tedbirleri."
+    },
+    {
+      "id": "breach-2019-10",
+      "title": "Veri İhlali Bildirim Usulü - 2019/10",
+      "url": "https://www.kvkk.gov.tr/Icerik/5362/Veri-Ihlali-Bildirimi",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "board-decision-notice",
+      "topics": [
+        "veri ihlali",
+        "72 saat",
+        "Kurul bildirimi",
+        "ilgili kişi"
+      ],
+      "summary": "İhlalin öğrenilmesinden itibaren Kurula en geç 72 saatte bildirim ve ilgili kişiye bildirim."
+    },
+    {
+      "id": "retention-destruction",
+      "title": "Silme, Yok Etme veya Anonim Hale Getirme",
+      "url": "https://www.kvkk.gov.tr/Icerik/2038/kisisel-verilerin-silinmesi-yok-edilmesi-veya-anonim-hale-getirilmesi",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "saklama",
+        "imha",
+        "silme",
+        "anonimleştirme"
+      ],
+      "summary": "İşleme sebebi sona eren verinin imhasına ilişkin ana açıklama."
+    },
+    {
+      "id": "destruction-regulation",
+      "title": "Silme, Yok Etme veya Anonim Hale Getirme Yönetmeliği",
+      "url": "https://www.kvkk.gov.tr/Icerik/5441/KISISEL-VERILERIN-SILINMESI-YOK-EDILMESI-VEYA-ANONIM-HALE-GETIRILMESI-HAKKINDA-YONETMELIK",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "regulation",
+      "topics": [
+        "imha politikası",
+        "periyodik imha",
+        "6 ay",
+        "kayıt"
+      ],
+      "summary": "Saklama-imha politikası, yöntem, süre ve kayıt yükümlülükleri."
+    },
+    {
+      "id": "verbis-registry",
+      "title": "Veri Sorumluları Sicili (VERBİS)",
+      "url": "https://www.kvkk.gov.tr/Icerik/2043/Veri-Sorumlulari-Sicili-Nedir",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "VERBİS",
+        "sicil",
+        "envanter",
+        "kayıt"
+      ],
+      "summary": "Sicil kayıt yükümlülüğünün ana açıklaması."
+    },
+    {
+      "id": "verbis-regulation",
+      "title": "Veri Sorumluları Sicili Hakkında Yönetmelik",
+      "url": "https://www.kvkk.gov.tr/Icerik/5442/VERI-SORUMLULARI-SICILI-HAKKINDA-YONETMELIK",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "regulation",
+      "topics": [
+        "VERBİS",
+        "7 gün",
+        "irtibat kişisi",
+        "temsilci",
+        "envanter"
+      ],
+      "summary": "Sicil kapsamı, kayıt, değişiklik bildirimi ve istisnaların çerçevesi."
+    },
+    {
+      "id": "verbis-exemptions",
+      "title": "VERBİS Kayıt İstisnaları",
+      "url": "https://www.kvkk.gov.tr/Icerik/5273/Istisna",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "board-decisions-index",
+      "topics": [
+        "VERBİS",
+        "istisna",
+        "eşik",
+        "2025/1572"
+      ],
+      "summary": "Kurulun güncel kayıt istisnaları ve dayanak kararları."
+    },
+    {
+      "id": "verbis-change-notice",
+      "title": "VERBİS Kayıt ve Güncelleme Duyurusu",
+      "url": "https://www.kvkk.gov.tr/Icerik/7156/Veri-Sorumlulari-Siciline-Kayit-Hakkinda-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-notice",
+      "topics": [
+        "VERBİS",
+        "7 gün",
+        "güncelleme",
+        "envanter tutarlılığı"
+      ],
+      "summary": "Sicil bilgilerindeki değişikliğin yedi gün içinde bildirilmesi ve envanter tutarlılığı."
+    },
+    {
+      "id": "international-transfer",
+      "title": "Yurt Dışına Aktarım",
+      "url": "https://www.kvkk.gov.tr/Icerik/2053/Yurtdisina-Aktarim",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guidance",
+      "topics": [
+        "madde 9",
+        "yeterlilik",
+        "uygun güvence",
+        "arızi aktarım"
+      ],
+      "summary": "2024 sonrası yurt dışına aktarım mekanizmalarının ana açıklaması."
+    },
+    {
+      "id": "transfer-documents-2024-959",
+      "title": "Standart Sözleşmeler ve BŞK Dokümanları",
+      "url": "https://www.kvkk.gov.tr/Icerik/7938/Standart-Sozlesmeler-ve-Baglayici-Sirket-Kurallarina-Iliskin-Dokumanlar-Hakkinda-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "board-decision-notice",
+      "topics": [
+        "standart sözleşme",
+        "BŞK",
+        "2024/959",
+        "dört sözleşme"
+      ],
+      "summary": "Dört standart sözleşme tipi ile veri sorumlusu ve veri işleyen BŞK belgeleri."
+    },
+    {
+      "id": "standard-contract-notice",
+      "title": "Standart Sözleşme Bildiriminde Dikkat Edilecek Hususlar",
+      "url": "https://www.kvkk.gov.tr/Icerik/8170/Yurt-Disina-Kisisel-Veri-Aktariminda-Kullanilacak-Standart-Sozlesmelerde-Dikkat-Edilmesi-Gereken-Hususlara-Iliskin-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-notice",
+      "topics": [
+        "standart sözleşme",
+        "5 iş günü",
+        "bildirim",
+        "imza"
+      ],
+      "summary": "İmzaların tamamlanmasından itibaren beş iş günlük bildirim ve metin bütünlüğü şartları."
+    },
+    {
+      "id": "standard-contract-module",
+      "title": "Standart Sözleşme Bildirim Modülü",
+      "url": "https://www.kvkk.gov.tr/Icerik/8043/Standart-Sozlesme-Bildirim-Modulu-Hakkinda-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-notice",
+      "topics": [
+        "standart sözleşme",
+        "bildirim modülü",
+        "KEP"
+      ],
+      "summary": "Standart sözleşme bildirim kanalları ve çevrim içi modül."
+    },
+    {
+      "id": "cookie-guide",
+      "title": "Çerez Uygulamaları Hakkında Rehber",
+      "url": "https://www.kvkk.gov.tr/Icerik/7353/Cerez-Uygulamalari-Hakkinda-Rehber",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guide",
+      "topics": [
+        "çerez",
+        "açık rıza",
+        "zorunlu çerez",
+        "banner",
+        "izleme"
+      ],
+      "summary": "Çerez sınıflandırması, aydınlatma ve rıza yönetimi örnekleri."
+    },
+    {
+      "id": "tckn-guide",
+      "title": "T.C. Kimlik Numaralarının İşlenmesi Rehberi",
+      "url": "https://www.kvkk.gov.tr/Icerik/7798/Turkiye-Cumhuriyeti-Kimlik-Numaralarinin-Islenmesi-Hakkinda-Rehber",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-guide",
+      "topics": [
+        "TCKN",
+        "ölçülülük",
+        "alternatif doğrulama",
+        "sektör"
+      ],
+      "summary": "Kimlik numarası kullanımında daha az müdahaleci yöntem ve güvenlik önerileri."
+    },
+    {
+      "id": "forgotten-right-2020-481",
+      "title": "Arama Motorlarında Unutulma Hakkı - 2020/481",
+      "url": "https://www.kvkk.gov.tr/Icerik/6777/Kisilerin-Ad-ve-Soyadi-ile-Arama-Motorlari-Uzerinden-Yapilan-Aramalarda-Cikan-Sonuclarin-Indeksten-Cikarilmasina-Yonelik-Talepler-Hakkinda-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "board-decision-notice",
+      "topics": [
+        "unutulma hakkı",
+        "arama motoru",
+        "indeksten çıkarma"
+      ],
+      "summary": "Arama sonuçlarının ilgili kişi talebi üzerine dengeli değerlendirilmesi."
+    },
+    {
+      "id": "biometric-attendance-2026-921",
+      "title": "Mesai Takibinde Biyometrik Veri - 2026/921",
+      "url": "https://www.kvkk.gov.tr/Icerik/8762/mesai-takibi-amaciyla-biyometrik-veri-islenmesi-hakkinda-kisisel-verileri-koruma-kurulunun-29-04-2026-tarihli-ve-2026-921-sayili-ilke-kararina-iliskin-kamuoyu-duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "principle-decision",
+      "topics": [
+        "biyometrik",
+        "mesai",
+        "ölçülülük",
+        "alternatif"
+      ],
+      "summary": "Mesai takibinde biyometri yerine daha az müdahaleci alternatiflerin kullanılması yönündeki ilke kararı."
+    },
+    {
+      "id": "public-debt-disclosure-2026-348",
+      "title": "Toplu Yapılarda Borç Bilgisi Paylaşımı - 2026/348",
+      "url": "https://www.kvkk.gov.tr/Icerik/8719/toplu-yapilarda-apartman-site-sakinlerine-ait-borc-bilgilerinin-ortak-yerlere-asilmasi-hakkinda-kamuoyu-duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "principle-decision",
+      "topics": [
+        "kamusal ifşa",
+        "borç",
+        "erişim",
+        "ölçülülük"
+      ],
+      "summary": "Kişisel veri içeren borç listelerinin ortak alanlarda yayımlanmamasına ilişkin ilke kararı."
+    },
+    {
+      "id": "complaint-procedure-notice",
+      "title": "Şikayetlerin Usul Şartları",
+      "url": "https://www.kvkk.gov.tr/Icerik/6938/Kurumumuza-Yapilan-Sikayetlerin-Usul-Sartlarina-Iliskin-Kamuoyu-Duyurusu",
+      "publisher": "Kişisel Verileri Koruma Kurumu",
+      "source_type": "official-notice",
+      "topics": [
+        "şikayet",
+        "başvuru yolu",
+        "zorunlu unsur",
+        "süre"
+      ],
+      "summary": "Kurula şikayette başvuru yolunun tüketilmesi, süre ve usul şartları."
+    }
+  ]
+}

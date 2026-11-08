@@ -1,0 +1,12 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.729cm}>{\raggedright\arraybackslash}p{1.536cm}>{\raggedright\arraybackslash}p{1.921cm}>{\raggedright\arraybackslash}p{2.113cm}>{\raggedright\arraybackslash}p{1.921cm}>{\raggedright\arraybackslash}p{2.113cm}>{\raggedright\arraybackslash}p{1.729cm}@{}}
+\caption{LoRA-target MSE fits at full position coverage (Qwen3-4B LoRA targets; ratios against the unadapted drafter).}\label{tab:audit-loramse}\\\toprule
+Domain & Coverage & Mean tok/s & $\times$ unadapted & Acceptance & Fit seconds & Fit GPU h\\\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{Continued}}\\\toprule Domain & Coverage & Mean tok/s & $\times$ unadapted & Acceptance & Fit seconds & Fit GPU h\\\midrule\endhead\bottomrule\endfoot
+math & 50\% & 128.54 & 1.0111 & 4.4665 & 24.00 & 0.0133\\
+math & 100\% & 124.80 & 0.9817 & 4.4696 & 34.12 & 0.0190\\
+kicad & 100\% & 196.83 & 1.2050 & 7.2064 & 381.61 & 0.2120\\
+kicad & 50\% & 194.45 & 1.1905 & 7.2083 & 181.75 & 0.1010\\
+nanocoder & 100\% & 148.15 & 0.9863 & 4.9742 & 37.45 & 0.0208\\
+nanocoder & 50\% & 146.78 & 0.9772 & 4.9573 & 29.13 & 0.0162\\
+\end{longtable}\endgroup

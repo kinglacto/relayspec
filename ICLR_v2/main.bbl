@@ -1,14 +1,22 @@
-\begin{thebibliography}{36}
+\begin{thebibliography}{44}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+\bibitem[{AbijahKaj}(2026)]{abijahkaj2026kicad}
+{AbijahKaj}.
+\newblock {KiCad} netlist {SFT} dataset.
+\newblock Hugging Face dataset \texttt{AbijahKaj/kicad-netlist-sft-dataset},
+  2026.
+\newblock URL
+  \url{https://huggingface.co/datasets/AbijahKaj/kicad-netlist-sft-dataset}.
+
 \bibitem[An et~al.(2026{\natexlab{a}})An, Bai, Liu, Li, and
   Barsoum]{an2026pard}
 Zihao An, Huajun Bai, Ziqiong Liu, Dong Li, and Emad Barsoum.
-\newblock {PARD}: Accelerating {LLM} inference with low-cost parallel draft
+\newblock {PARD}: Accelerating {LLM} inference with low-cost {PAR}allel draft
   model adaptation.
 \newblock In \emph{International Conference on Learning Representations},
   2026{\natexlab{a}}.
@@ -21,6 +29,14 @@ Zihao An, Taichi Liu, Ziqiong Liu, Dong Li, Ruofeng Liu, and Emad Barsoum.
   speculative decoding.
 \newblock \emph{arXiv preprint arXiv:2605.08632}, 2026{\natexlab{b}}.
 \newblock URL \url{https://arxiv.org/abs/2605.08632}.
+
+\bibitem[Bansal et~al.(2021)Bansal, Nakkiran, and Barak]{bansal2021stitching}
+Yamini Bansal, Preetum Nakkiran, and Boaz Barak.
+\newblock Revisiting model stitching to compare neural representations.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~34, 2021.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2021/hash/01ded4259d101feb739b06c399e9cd9c-Abstract.html}.
 
 \bibitem[Berdoz et~al.(2026)Berdoz, Rheinboldt, and
   Wattenhofer]{berdoz2026steering}
@@ -51,6 +67,22 @@ Tianle Cai, Yuhong Li, Zhengyang Geng, Hongwu Peng, Jason~D. Lee, Deming Chen,
   Learning}, volume 235, pp.\  5209--5235. PMLR, 2024.
 \newblock URL \url{https://proceedings.mlr.press/v235/cai24b.html}.
 
+\bibitem[Cen et~al.(2026)Cen, Hu, Huang, Liu, Liu, Luo, Niu, Tan, Wu, Xie,
+  Yang, Yu, and Zhu]{cen2026angelslim}
+Rui Cen, QiangQiang Hu, Hong Huang, Hong Liu, Song Liu, Xin Luo, Lin Niu, Yifan
+  Tan, Decheng Wu, Linchuan Xie, Rubing Yang, Guanghua Yu, and Jianchen Zhu.
+\newblock {AngelSlim}: A more accessible, comprehensive, and efficient toolkit
+  for large model compression.
+\newblock \emph{arXiv preprint arXiv:2602.21233}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2602.21233}.
+
+\bibitem[Chaudhary(2023)]{chaudhary2023codealpaca}
+Sahil Chaudhary.
+\newblock Code {Alpaca}: An instruction-following {LLaMA} model for code
+  generation.
+\newblock GitHub repository, \url{https://github.com/sahil280114/codealpaca},
+  2023.
+
 \bibitem[Chen et~al.(2025)Chen, Merullo, Stolfo, and
   Pavlick]{chen2025stitching}
 Alan Chen, Jack Merullo, Alessandro Stolfo, and Ellie Pavlick.
@@ -75,6 +107,16 @@ Jian Chen, Yesheng Liang, and Zhijian Liu.
 \newblock In \emph{International Conference on Machine Learning}, 2026.
 \newblock URL \url{https://arxiv.org/abs/2602.06036}.
 
+\bibitem[Chen et~al.(2024)Chen, Ye, Wu, Zhuo, Ceze, and
+  Krishnamurthy]{chen2024punica}
+Lequn Chen, Zihao Ye, Yongji Wu, Danyang Zhuo, Luis Ceze, and Arvind
+  Krishnamurthy.
+\newblock Punica: Multi-tenant {LoRA} serving.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~6,
+  2024.
+\newblock URL
+  \url{https://proceedings.mlsys.org/paper_files/paper/2024/hash/054de805fcceb78a201f5e9d53c85908-Abstract-Conference.html}.
+
 \bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
   Plappert, Tworek, Hilton, Nakano, Hesse, and Schulman]{cobbe2021gsm8k}
 Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
@@ -84,12 +126,15 @@ Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
 \newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
 \newblock URL \url{https://arxiv.org/abs/2110.14168}.
 
-\bibitem[Dao(2023)]{dao2023flashattention2}
-Tri Dao.
-\newblock {FlashAttention-2}: Faster attention with better parallelism and work
-  partitioning.
-\newblock \emph{arXiv preprint arXiv:2307.08691}, 2023.
-\newblock URL \url{https://arxiv.org/abs/2307.08691}.
+\bibitem[Cui et~al.(2024)Cui, Yuan, Ding, Yao, He, Zhu, Ni, Xie, Xie, Lin, Liu,
+  and Sun]{cui2024ultrafeedback}
+Ganqu Cui, Lifan Yuan, Ning Ding, Guanming Yao, Bingxiang He, Wei Zhu, Yuan Ni,
+  Guotong Xie, Ruobing Xie, Yankai Lin, Zhiyuan Liu, and Maosong Sun.
+\newblock {UltraFeedback}: Boosting language models with scaled {AI} feedback.
+\newblock In \emph{Proceedings of the 41st International Conference on Machine
+  Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
+  pp.\  9722--9744. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/cui24e.html}.
 
 \bibitem[Elfwing et~al.(2018)Elfwing, Uchibe, and Doya]{elfwing2018silu}
 Stefan Elfwing, Eiji Uchibe, and Kenji Doya.
@@ -118,8 +163,20 @@ Aaron Grattafiori et~al.
 Dan Hendrycks, Collin Burns, Saurav Kadavath, Akul Arora, Steven Basart, Eric
   Tang, Dawn Song, and Jacob Steinhardt.
 \newblock Measuring mathematical problem solving with the {MATH} dataset.
-\newblock \emph{arXiv preprint arXiv:2103.03874}, 2021.
-\newblock URL \url{https://arxiv.org/abs/2103.03874}.
+\newblock In \emph{Advances in Neural Information Processing Systems Datasets
+  and Benchmarks Track}, 2021.
+\newblock URL
+  \url{https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/be83ab3ecd0db773eb2dc1b0a17836a1-Abstract-round2.html}.
+
+\bibitem[Hong et~al.(2025)Hong, Raju, Li, Li, Thakker, Ravichandran, Jain, and
+  Hu]{hong2025domaindraft}
+Fenglu Hong, Ravi Raju, Jonathan~Lingjie Li, Bo~Li, Urmish Thakker, Avinash
+  Ravichandran, Swayambhoo Jain, and Changran Hu.
+\newblock Training domain draft models for speculative decoding: Best practices
+  and insights.
+\newblock \emph{arXiv preprint arXiv:2503.07807}, 2025.
+\newblock URL \url{https://arxiv.org/abs/2503.07807}.
+\newblock SCOPE Workshop at ICLR 2025.
 
 \bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
   Chen]{hu2022lora}
@@ -132,7 +189,7 @@ Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
 \bibitem[Huang et~al.(2025)Huang, Huang, Feng, Lei, and Lv]{huang2025cross}
 Youcheng Huang, Chen Huang, Duanyu Feng, Wenqiang Lei, and Jiancheng Lv.
 \newblock Cross-model transferability among large language models on the
-  platonic representations of concepts.
+  {P}latonic representations of concepts.
 \newblock In \emph{Proceedings of the 63rd Annual Meeting of the Association
   for Computational Linguistics (Volume 1: Long Papers)}, pp.\  3686--3704.
   Association for Computational Linguistics, 2025.
@@ -148,6 +205,16 @@ Feiye Huo, Jianchao Tan, Jiahao Liu, Zixu Jiang, Jiacheng Li, Jingang Wang,
 \newblock In \emph{International Conference on Learning Representations}, 2026.
 \newblock URL
   \url{https://proceedings.iclr.cc/paper_files/paper/2026/hash/d70ea003729b440b89a2f958a5554c1f-Abstract-Conference.html}.
+
+\bibitem[Jain et~al.(2025)Jain, Han, Gu, Li, Yan, Zhang, Wang, Solar-Lezama,
+  Sen, and Stoica]{jain2024livecodebench}
+Naman Jain, King Han, Alex Gu, Wen-Ding Li, Fanjia Yan, Tianjun Zhang, Sida
+  Wang, Armando Solar-Lezama, Koushik Sen, and Ion Stoica.
+\newblock {LiveCodeBench}: Holistic and contamination free evaluation of large
+  language models for code.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+\newblock URL
+  \url{https://proceedings.iclr.cc/paper_files/paper/2025/hash/94074dd5a072d28ff75a76dabed43767-Abstract-Conference.html}.
 
 \bibitem[Korat et~al.(2024)Korat, Pereg, Berchansky, Mamou, Gante, Tunstall,
   Timor, and Wasserblat]{hf2024uag}
@@ -187,6 +254,16 @@ Jia Li, Edward Beeching, Lewis Tunstall, Ben Lipkin, Roman Soletskyi,
   \url{https://huggingface.co/datasets/AI-MO/NuminaMath-CoT},
   2024{\natexlab{a}}.
 
+\bibitem[Li et~al.(2026)Li, Wang, Zhu, Wang, Yin, Shi, Chen, Dong, Chen, Pan,
+  Li, Xie, Zhang, Yu, Wen, Tsang, and Zhang]{li2026specforge}
+Shenggui Li, Chao Wang, Yikai Zhu, Yubo Wang, Fan Yin, Shuai Shi, Yefei Chen,
+  Xiaomin Dong, Qiaoling Chen, Jin Pan, Ji~Li, Laixin Xie, Yineng Zhang, Lei
+  Yu, Yonggang Wen, Ivor Tsang, and Tianwei Zhang.
+\newblock {SpecForge}: A flexible and efficient open-source training framework
+  for speculative decoding.
+\newblock \emph{arXiv preprint arXiv:2603.18567}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2603.18567}.
+
 \bibitem[Li et~al.(2024{\natexlab{b}})Li, Wei, Zhang, and Zhang]{li2024eagle}
 Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang.
 \newblock {EAGLE}: Speculative sampling requires rethinking feature
@@ -194,15 +271,6 @@ Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning}, volume 235, pp.\  28935--28948. PMLR, 2024{\natexlab{b}}.
 \newblock URL \url{https://proceedings.mlr.press/v235/li24bt.html}.
-
-\bibitem[Li et~al.(2024{\natexlab{c}})Li, Wei, Zhang, and Zhang]{li2024eagle2}
-Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang.
-\newblock {EAGLE}-2: Faster inference of language models with dynamic draft
-  trees.
-\newblock In \emph{Proceedings of the 2024 Conference on Empirical Methods in
-  Natural Language Processing}. Association for Computational Linguistics,
-  2024{\natexlab{c}}.
-\newblock URL \url{https://aclanthology.org/2024.emnlp-main.422/}.
 
 \bibitem[Li et~al.(2025)Li, Wei, Zhang, and Zhang]{li2025eagle3}
 Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang.
@@ -213,15 +281,6 @@ Yuhui Li, Fangyun Wei, Chao Zhang, and Hongyang Zhang.
 \newblock URL
   \url{https://proceedings.neurips.cc/paper_files/paper/2025/hash/c7b5a35ea98b62512a869c19ea7b03cb-Abstract-Conference.html}.
 
-\bibitem[Lin et~al.(2026)Lin, Lin, Zeng, Chen, Zhang, Luo, Li, and
-  Ji]{lin2026eda}
-Luxi Lin, Zhihang Lin, Zhanpeng Zeng, Yuhao Chen, Qingyu Zhang, Jixiang Luo,
-  Xuelong Li, and Rongrong Ji.
-\newblock Efficiently aligning draft models via parameter- and data-efficient
-  adaptation.
-\newblock \emph{arXiv preprint arXiv:2603.09527}, 2026.
-\newblock URL \url{https://arxiv.org/abs/2603.09527}.
-
 \bibitem[Liu et~al.(2024)Liu, Hu, Bailis, Cheung, Deng, Stoica, and
   Zhang]{liu2024online}
 Xiaoxuan Liu, Lanxiang Hu, Peter Bailis, Alvin Cheung, Zhijie Deng, Ion Stoica,
@@ -229,14 +288,37 @@ Xiaoxuan Liu, Lanxiang Hu, Peter Bailis, Alvin Cheung, Zhijie Deng, Ion Stoica,
 \newblock Online speculative decoding.
 \newblock In \emph{Proceedings of the 41st International Conference on Machine
   Learning}, volume 235 of \emph{Proceedings of Machine Learning Research},
-  2024.
-\newblock URL \url{https://arxiv.org/abs/2310.07177}.
+  pp.\  31131--31146. PMLR, 2024.
+\newblock URL \url{https://proceedings.mlr.press/v235/liu24y.html}.
 
 \bibitem[Loshchilov \& Hutter(2019)Loshchilov and Hutter]{loshchilov2019adamw}
 Ilya Loshchilov and Frank Hutter.
 \newblock Decoupled weight decay regularization.
 \newblock In \emph{International Conference on Learning Representations}, 2019.
 \newblock URL \url{https://arxiv.org/abs/1711.05101}.
+
+\bibitem[{Meta AI}(2024)]{meta2024llama32}
+{Meta AI}.
+\newblock {Llama 3.2}: Revolutionizing edge {AI} and vision with open,
+  customizable models.
+\newblock Meta AI blog, 25 September 2024, 2024.
+\newblock URL
+  \url{https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/}.
+
+\bibitem[Paszke et~al.(2019)Paszke, Gross, Massa, Lerer, Bradbury, Chanan,
+  Killeen, Lin, Gimelshein, Antiga, Desmaison, K{\"o}pf, Yang, DeVito, Raison,
+  Tejani, Chilamkurthy, Steiner, Fang, Bai, and Chintala]{paszke2019pytorch}
+Adam Paszke, Sam Gross, Francisco Massa, Adam Lerer, James Bradbury, Gregory
+  Chanan, Trevor Killeen, Zeming Lin, Natalia Gimelshein, Luca Antiga, Alban
+  Desmaison, Andreas K{\"o}pf, Edward Yang, Zachary DeVito, Martin Raison,
+  Alykhan Tejani, Sasank Chilamkurthy, Benoit Steiner, Lu~Fang, Junjie Bai, and
+  Soumith Chintala.
+\newblock {PyTorch}: An imperative style, high-performance deep learning
+  library.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  volume~32, 2019.
+\newblock URL
+  \url{https://proceedings.neurips.cc/paper/2019/hash/bdbca288fee7f92f2bfa9f7012727740-Abstract.html}.
 
 \bibitem[Ramakrishnan et~al.(2025)Ramakrishnan, Yuan, Zhuo, Feng, Lin, Su, and
   Zhang]{ramakrishnan2025omnidraft}
@@ -249,14 +331,27 @@ Ramchalam~Kinattinkara Ramakrishnan, Zhaocong Yuan, Shaojie Zhuo, Chen Feng,
 \newblock URL
   \url{https://proceedings.neurips.cc/paper_files/paper/2025/file/3c2fe1417eed1c6ff9acf169617981ea-Paper-Conference.pdf}.
 
-\bibitem[Vaswani et~al.(2017)Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez,
-  Kaiser, and Polosukhin]{vaswani2017attention}
-Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones,
-  Aidan~N. Gomez, Lukasz Kaiser, and Illia Polosukhin.
-\newblock Attention is all you need.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~30, 2017.
-\newblock URL \url{https://arxiv.org/abs/1706.03762}.
+\bibitem[Sheng et~al.(2024)Sheng, Cao, Li, Hooper, Lee, Yang, Chou, Zhu, Zheng,
+  Keutzer, Gonzalez, and Stoica]{sheng2024slora}
+Ying Sheng, Shiyi Cao, Dacheng Li, Coleman Hooper, Nicholas Lee, Shuo Yang,
+  Christopher Chou, Banghua Zhu, Lianmin Zheng, Kurt Keutzer, Joseph~E.
+  Gonzalez, and Ion Stoica.
+\newblock {SLoRA}: Scalable serving of thousands of {LoRA} adapters.
+\newblock In \emph{Proceedings of Machine Learning and Systems}, volume~6,
+  2024.
+\newblock URL
+  \url{https://proceedings.mlsys.org/paper_files/paper/2024/hash/906419cd502575b617cc489a1a696a67-Abstract-Conference.html}.
+
+\bibitem[Timor et~al.(2025)Timor, Mamou, Korat, Berchansky, Jain, Pereg,
+  Wasserblat, and Harel]{timor2025heterogeneous}
+Nadav Timor, Jonathan Mamou, Daniel Korat, Moshe Berchansky, Gaurav Jain, Oren
+  Pereg, Moshe Wasserblat, and David Harel.
+\newblock Accelerating {LLM} inference with lossless speculative decoding
+  algorithms for heterogeneous vocabularies.
+\newblock In \emph{Proceedings of the 42nd International Conference on Machine
+  Learning}, volume 267 of \emph{Proceedings of Machine Learning Research},
+  pp.\  59598--59620, 2025.
+\newblock URL \url{https://proceedings.mlr.press/v267/timor25a.html}.
 
 \bibitem[Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi, Cistac,
   Rault, Louf, Funtowicz, Davison, Shleifer, von Platen, Ma, Jernite, Plu, Xu,
@@ -268,8 +363,8 @@ Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
   and Alexander~M. Rush.
 \newblock Transformers: State-of-the-art natural language processing.
 \newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in
-  Natural Language Processing: System Demonstrations}, 2020.
-\newblock URL \url{https://arxiv.org/abs/1910.03771}.
+  Natural Language Processing: System Demonstrations}, pp.\  38--45, 2020.
+\newblock URL \url{https://aclanthology.org/2020.emnlp-demos.6/}.
 
 \bibitem[Xia et~al.(2024)Xia, Yang, Dong, Wang, Li, Ge, Liu, Li, and
   Sui]{xia2024survey}
@@ -278,8 +373,9 @@ Heming Xia, Zhe Yang, Qingxiu Dong, Peiyi Wang, Yongqi Li, Tao Ge, Tianyu Liu,
 \newblock Unlocking efficiency in large language model inference: A
   comprehensive survey of speculative decoding.
 \newblock In \emph{Findings of the Association for Computational Linguistics:
-  ACL 2024}, 2024.
-\newblock URL \url{https://arxiv.org/abs/2401.07851}.
+  ACL 2024}, pp.\  7655--7671, 2024.
+\newblock \doi{10.18653/v1/2024.findings-acl.456}.
+\newblock URL \url{https://aclanthology.org/2024.findings-acl.456/}.
 
 \bibitem[Xiao et~al.(2026)Xiao, Fu, Xie, and Shou]{xiao2025tokentiming}
 Sibo Xiao, Jinyuan Fu, Zhongle Xie, and Lidan Shou.
@@ -305,14 +401,6 @@ Tianjian Yang and Meng Li.
   misalignment for masked block drafters.
 \newblock \emph{arXiv preprint arXiv:2607.01893}, 2026.
 \newblock URL \url{https://arxiv.org/abs/2607.01893}.
-
-\bibitem[Zhang \& Sennrich(2019)Zhang and Sennrich]{zhang2019rmsnorm}
-Biao Zhang and Rico Sennrich.
-\newblock Root mean square layer normalization.
-\newblock In \emph{Advances in Neural Information Processing Systems},
-  volume~32, 2019.
-\newblock URL
-  \url{https://proceedings.neurips.cc/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html}.
 
 \bibitem[Zhou et~al.(2024)Zhou, Lyu, Rawat, Menon, Rostamizadeh, Kumar, Kagy,
   and Agarwal]{zhou2024distillspec}

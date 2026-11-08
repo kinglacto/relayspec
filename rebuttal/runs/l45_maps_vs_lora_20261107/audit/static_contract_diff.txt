@@ -1,0 +1,4 @@
+S1 fit_lora.py: 512 -> STEPS at [140, 162, 162, 162] 4096 -> EXAMPLES at [94, 203] (kept 4096 at [90, 147] ) | back to L1 tree identical: True | back to paper tree identical: True | new names ['EXAMPLES', 'KINDS', 'LR', 'STEPS']
+S2 evaluation wrapper: on-task case = canonical, off-task diff = {eval, l5_workload} for all 9 (target, workload): True
+S3 schedule identical to the small-data trainer for N in [16, 128, 512, 2048, 4096] and every update; worker.sh rule True | microbatches per rank / items visited: {16: (4, 4, 16), 128: (32, 32, 128), 512: (128, 128, 512), 2048: (512, 512, 2048), 4096: (1024, 1024, 4096)} -> True
+CONTRACTS IDENTICAL TO L1/PAPER EXCEPT THE PRE-REGISTERED VARIABLES

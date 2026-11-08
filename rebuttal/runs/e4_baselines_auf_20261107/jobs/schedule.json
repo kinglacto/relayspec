@@ -1,0 +1,259 @@
+{
+ "node": "node09",
+ "rendered_only": true,
+ "stages": {
+  "stage": {
+   "jobs": 1,
+   "lanes": [
+    [
+     "stage"
+    ]
+   ],
+   "max_concurrent_gpus": 0,
+   "max_concurrent_cpus": 2,
+   "est_wall_min": 30,
+   "est_gpu_h": 0.0,
+   "reservation_gpu_h": 0.0
+  },
+  "capture_preflight": {
+   "jobs": 3,
+   "lanes": [
+    [
+     "cappf_gsm8k"
+    ],
+    [
+     "cappf_kicad"
+    ],
+    [
+     "cappf_nanocoder"
+    ]
+   ],
+   "max_concurrent_gpus": 3,
+   "max_concurrent_cpus": 48,
+   "est_wall_min": 4,
+   "est_gpu_h": 0.2,
+   "reservation_gpu_h": 1.0
+  },
+  "capture": {
+   "jobs": 3,
+   "lanes": [
+    [
+     "cap_gsm8k"
+    ],
+    [
+     "cap_kicad"
+    ],
+    [
+     "cap_nanocoder"
+    ]
+   ],
+   "max_concurrent_gpus": 3,
+   "max_concurrent_cpus": 48,
+   "est_wall_min": 35.5,
+   "est_gpu_h": 0.8,
+   "reservation_gpu_h": 3.0
+  },
+  "fit_preflight": {
+   "jobs": 9,
+   "lanes": [
+    [
+     "fitpf_sd2ft_auf_gsm8k",
+     "fitpf_sd2ft_auf_kicad",
+     "fitpf_sd2ft_auf_nanocoder",
+     "fitpf_relayspec_auf_gsm8k",
+     "fitpf_relayspec_auf_kicad",
+     "fitpf_relayspec_auf_nanocoder"
+    ],
+    [
+     "fitpf_omnidraft_auf_gsm8k",
+     "fitpf_omnidraft_auf_nanocoder"
+    ],
+    [
+     "fitpf_omnidraft_auf_kicad"
+    ]
+   ],
+   "max_concurrent_gpus": 4,
+   "max_concurrent_cpus": 32,
+   "est_wall_min": 24,
+   "est_gpu_h": 1.0,
+   "reservation_gpu_h": 5.0
+  },
+  "eval_preflight": {
+   "jobs": 12,
+   "lanes": [
+    [
+     "evalpf_omnidraft_auf_gsm8k",
+     "evalpf_relayspec_auf_kicad",
+     "evalpf_sd2ft_auf_nanocoder"
+    ],
+    [
+     "evalpf_omnidraft_auf_kicad",
+     "evalpf_relayspec_auf_nanocoder",
+     "evalpf_unadapted_gsm8k"
+    ],
+    [
+     "evalpf_omnidraft_auf_nanocoder",
+     "evalpf_sd2ft_auf_gsm8k",
+     "evalpf_unadapted_kicad"
+    ],
+    [
+     "evalpf_relayspec_auf_gsm8k",
+     "evalpf_sd2ft_auf_kicad",
+     "evalpf_unadapted_nanocoder"
+    ]
+   ],
+   "max_concurrent_gpus": 4,
+   "max_concurrent_cpus": 32,
+   "est_wall_min": 12,
+   "est_gpu_h": 0.8,
+   "reservation_gpu_h": 4.0
+  },
+  "fit": {
+   "jobs": 18,
+   "lanes": [
+    [
+     "fit_sd2ft_auf_gsm8k_s42",
+     "fit_sd2ft_auf_gsm8k_s43",
+     "fit_sd2ft_auf_gsm8k_s44",
+     "fit_sd2ft_auf_kicad_s42",
+     "fit_sd2ft_auf_kicad_s43",
+     "fit_sd2ft_auf_kicad_s44",
+     "fit_sd2ft_auf_nanocoder_s42",
+     "fit_sd2ft_auf_nanocoder_s43",
+     "fit_sd2ft_auf_nanocoder_s44"
+    ],
+    [
+     "fit_omnidraft_auf_kicad_s42",
+     "fit_omnidraft_auf_kicad_s44",
+     "fit_omnidraft_auf_nanocoder_s44",
+     "fit_omnidraft_auf_gsm8k_s43"
+    ],
+    [
+     "fit_omnidraft_auf_kicad_s43",
+     "fit_omnidraft_auf_nanocoder_s42",
+     "fit_omnidraft_auf_nanocoder_s43",
+     "fit_omnidraft_auf_gsm8k_s42",
+     "fit_omnidraft_auf_gsm8k_s44"
+    ]
+   ],
+   "max_concurrent_gpus": 4,
+   "max_concurrent_cpus": 32,
+   "est_wall_min": 79.2,
+   "est_gpu_h": 4.41,
+   "reservation_gpu_h": 12.75
+  },
+  "relayspec_refit": {
+   "jobs": 9,
+   "lanes": [
+    [
+     "fit_relayspec_auf_kicad_s42",
+     "fit_relayspec_auf_kicad_s44",
+     "fit_relayspec_auf_nanocoder_s43",
+     "fit_relayspec_auf_gsm8k_s42",
+     "fit_relayspec_auf_gsm8k_s44"
+    ],
+    [
+     "fit_relayspec_auf_kicad_s43",
+     "fit_relayspec_auf_nanocoder_s42",
+     "fit_relayspec_auf_nanocoder_s44",
+     "fit_relayspec_auf_gsm8k_s43"
+    ]
+   ],
+   "max_concurrent_gpus": 4,
+   "max_concurrent_cpus": 32,
+   "est_wall_min": 32.5,
+   "est_gpu_h": 1.82,
+   "reservation_gpu_h": 6.0
+  },
+  "eval": {
+   "jobs": 36,
+   "lanes": [
+    [
+     "eval_unadapted_kicad_p0",
+     "eval_relayspec_auf_kicad_s43",
+     "eval_sd2ft_auf_nanocoder_s43",
+     "eval_sd2ft_auf_gsm8k_s43",
+     "eval_omnidraft_auf_nanocoder_s43",
+     "eval_relayspec_auf_gsm8k_s43",
+     "eval_omnidraft_auf_gsm8k_s43",
+     "eval_relayspec_auf_kicad_s44",
+     "eval_sd2ft_auf_nanocoder_s44",
+     "eval_sd2ft_auf_gsm8k_s44",
+     "eval_unadapted_gsm8k_p2",
+     "eval_relayspec_auf_nanocoder_s44",
+     "eval_omnidraft_auf_gsm8k_s44"
+    ],
+    [
+     "eval_sd2ft_auf_kicad_s42",
+     "eval_omnidraft_auf_kicad_s43",
+     "eval_unadapted_nanocoder_p1",
+     "eval_unadapted_gsm8k_p1",
+     "eval_relayspec_auf_nanocoder_s43",
+     "eval_unadapted_kicad_p2"
+    ],
+    [
+     "eval_omnidraft_auf_kicad_s42",
+     "eval_unadapted_nanocoder_p0",
+     "eval_omnidraft_auf_nanocoder_s42",
+     "eval_relayspec_auf_gsm8k_s42",
+     "eval_unadapted_kicad_p1",
+     "eval_omnidraft_auf_kicad_s44",
+     "eval_unadapted_nanocoder_p2",
+     "eval_omnidraft_auf_nanocoder_s44",
+     "eval_relayspec_auf_gsm8k_s44"
+    ],
+    [
+     "eval_relayspec_auf_kicad_s42",
+     "eval_sd2ft_auf_nanocoder_s42",
+     "eval_sd2ft_auf_gsm8k_s42",
+     "eval_unadapted_gsm8k_p0",
+     "eval_relayspec_auf_nanocoder_s42",
+     "eval_omnidraft_auf_gsm8k_s42",
+     "eval_sd2ft_auf_kicad_s43",
+     "eval_sd2ft_auf_kicad_s44"
+    ]
+   ],
+   "max_concurrent_gpus": 4,
+   "max_concurrent_cpus": 32,
+   "est_wall_min": 129.5,
+   "est_gpu_h": 8.27,
+   "reservation_gpu_h": 20.75
+  },
+  "retime": {
+   "jobs": 18,
+   "lanes": [
+    [
+     "retime_sd2ft_kl_kicad_s42",
+     "retime_sd2ft_kl_nanocoder_s44",
+     "retime_sd2ft_kl_gsm8k_s44",
+     "retime_omnidraft_rkl_gsm8k_s44"
+    ],
+    [
+     "retime_omnidraft_rkl_kicad_s42",
+     "retime_sd2ft_kl_nanocoder_s43",
+     "retime_sd2ft_kl_gsm8k_s43",
+     "retime_omnidraft_rkl_gsm8k_s43",
+     "retime_omnidraft_rkl_kicad_s44"
+    ],
+    [
+     "retime_sd2ft_kl_nanocoder_s42",
+     "retime_omnidraft_rkl_gsm8k_s42",
+     "retime_omnidraft_rkl_kicad_s43",
+     "retime_omnidraft_rkl_nanocoder_s43",
+     "retime_sd2ft_kl_kicad_s44"
+    ],
+    [
+     "retime_sd2ft_kl_gsm8k_s42",
+     "retime_omnidraft_rkl_nanocoder_s42",
+     "retime_sd2ft_kl_kicad_s43",
+     "retime_omnidraft_rkl_nanocoder_s44"
+    ]
+   ],
+   "max_concurrent_gpus": 4,
+   "max_concurrent_cpus": 32,
+   "est_wall_min": 79.3,
+   "est_gpu_h": 4.21,
+   "reservation_gpu_h": 10.5
+  }
+ }
+}

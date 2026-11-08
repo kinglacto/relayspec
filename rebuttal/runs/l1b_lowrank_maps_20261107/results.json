@@ -1,0 +1,720 @@
+{
+ "stage1": {
+  "native": {
+   "math": {
+    "tps": 124.91942469677605,
+    "passes": [
+     124.521861823229,
+     132.6062191932593,
+     117.63019307383983
+    ],
+    "tau": 4.471685082872928,
+    "l1_tps": 129.22182668866353,
+    "drift": 0.9667052996994592
+   },
+   "kicad": {
+    "tps": 135.3387149301902,
+    "passes": [
+     140.6397435097201,
+     132.66744793248193,
+     132.70895334836857
+    ],
+    "tau": 4.816106738337493,
+    "l1_tps": 143.89060012852363,
+    "drift": 0.9405667556414745
+   },
+   "nanocoder": {
+    "tps": 144.82481481289736,
+    "passes": [
+     138.3425912840044,
+     148.76773164444188,
+     147.36412151024575
+    ],
+    "tau": 5.110742583379399,
+    "l1_tps": 147.33890647036117,
+    "drift": 0.98293667492388
+   }
+  },
+  "arms": {
+   "maps_r384": {
+    "params": 9830400,
+    "targets": {
+     "math": {
+      "lr": "3e-4",
+      "subsets": {
+       "43": {
+        "tps": 168.3666186538841,
+        "tau": 5.37195796460177,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 1.347801745505712,
+        "x_l1_native": 1.3029270903245536
+       },
+       "44": {
+        "tps": 168.71086682772415,
+        "tau": 5.368988391376451,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 1.3505575072671487,
+        "x_l1_native": 1.3055910998240434
+       }
+      },
+      "x_native": 1.3491796263864304,
+      "x_l1_native": 1.3042590950742985,
+      "tau": 5.37047317798911
+     },
+     "kicad": {
+      "lr": "3e-4",
+      "subsets": {
+       "43": {
+        "tps": 324.4110851874069,
+        "tau": 10.354162367410954,
+        "cap_hits": 111,
+        "passes": 1,
+        "x_native": 2.3970309261081955,
+        "x_l1_native": 2.2545676013418645
+       },
+       "44": {
+        "tps": 313.4146116447941,
+        "tau": 10.264350885806637,
+        "cap_hits": 111,
+        "passes": 1,
+        "x_native": 2.315779426503777,
+        "x_l1_native": 2.1781451419679323
+       }
+      },
+      "x_native": 2.3564051763059863,
+      "x_l1_native": 2.216356371654898,
+      "tau": 10.309256626608796
+     },
+     "nanocoder": {
+      "lr": "1e-4",
+      "subsets": {
+       "43": {
+        "tps": 143.92220980504993,
+        "tau": 4.534990189666448,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 0.9937676080648643,
+        "x_l1_native": 0.9768106283183353
+       },
+       "44": {
+        "tps": 138.47793882999835,
+        "tau": 4.551361995405316,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 0.956175493881358,
+        "x_l1_native": 0.9398599605994409
+       }
+      },
+      "x_native": 0.9749715509731112,
+      "x_l1_native": 0.9583352944588881,
+      "tau": 4.543176092535882
+     }
+    },
+    "hm": 1.369089485116214,
+    "hm_l1_native": 1.3266200883367927
+   },
+   "maps_r768": {
+    "params": 19660800,
+    "targets": {
+     "math": {
+      "lr": "1e-4",
+      "subsets": {
+       "43": {
+        "tps": 167.82859393918218,
+        "tau": 5.770944741532976,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 1.343494771502206,
+        "x_l1_native": 1.2987635157296966
+       },
+       "44": {
+        "tps": 183.29603122919622,
+        "tau": 5.815868263473054,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 1.4673140840515475,
+        "x_l1_native": 1.4184603013762886
+       }
+      },
+      "x_native": 1.405404427776877,
+      "x_l1_native": 1.3586119085529926,
+      "tau": 5.793406502503015
+     },
+     "kicad": {
+      "lr": "3e-4",
+      "subsets": {
+       "43": {
+        "tps": 315.71350991350977,
+        "tau": 10.651791779891305,
+        "cap_hits": 111,
+        "passes": 1,
+        "x_native": 2.332765684056921,
+        "x_l1_native": 2.194121851125183
+       },
+       "44": {
+        "tps": 329.68822199399153,
+        "tau": 10.625174706704502,
+        "cap_hits": 111,
+        "passes": 1,
+        "x_native": 2.436022997292754,
+        "x_l1_native": 2.291242247231666
+       }
+      },
+      "x_native": 2.3843943406748376,
+      "x_l1_native": 2.2426820491784243,
+      "tau": 10.638483243297904
+     },
+     "nanocoder": {
+      "lr": "1e-4",
+      "subsets": {
+       "43": {
+        "tps": 156.40434412215532,
+        "tau": 5.030105186797243,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 1.079955422861875,
+        "x_l1_native": 1.0615277924138644
+       },
+       "44": {
+        "tps": 159.59931563661203,
+        "tau": 5.020999275887038,
+        "cap_hits": 0,
+        "passes": 1,
+        "x_native": 1.1020163626157728,
+        "x_l1_native": 1.0832122991812565
+       }
+      },
+      "x_native": 1.090985892738824,
+      "x_l1_native": 1.0723700457975605,
+      "tau": 5.025552231342141
+     }
+    },
+    "hm": 1.4651765571261552,
+    "hm_l1_native": 1.4188060075246622
+   }
+  },
+  "selection": {
+   "rule": "Pre-registered learning-rate selection on the 64-prompt DEV split (CPU, local). Writes selection.json.\n\n  python3 select_lr.py <node package copy>\n\nRule (README section 2.4, fixed before any output existed), applied separately to every (arm, target):\n  1. Candidates: the four LRs {3e-5, 1e-4, 3e-4, 1e-3} whose subset-43 fit completed (512 updates, finite) and whose\n     export passed the independent export audit, each evaluated once (timing pass 0) on the 64 dev prompts.\n  2. Metric: dev mean request TPS (mean over prompts of output tokens / CUDA-synchronized generation seconds;\n     experiments/paper_expansion_20260919/aggregate.metrics, unchanged).\n  3. Tie band: every candidate with TPS >= (1 - 0.02) x best TPS is tied (timing noise of one pass is 1-3%).\n     Among tied candidates the higher pooled acceptance tau (average_acceptance; deterministic under greedy decoding)\n     wins; if tau is equal, the higher TPS; if still equal, the smaller LR.\n  4. A diverged/failed fit is not retried; it is recorded and excluded. If all four LRs fail, the arm has no\n     selected configuration for that target and is reported as such.\nTest prompts are never used for selection. The full dev table (all LRs) is written for the appendix.\n",
+   "tie_band": 0.02,
+   "chosen": {
+    "maps_r384": {
+     "math": "3e-4",
+     "kicad": "3e-4",
+     "nanocoder": "1e-4"
+    },
+    "maps_r768": {
+     "math": "1e-4",
+     "kicad": "3e-4",
+     "nanocoder": "1e-4"
+    }
+   },
+   "dev_table": {
+    "maps_r384": {
+     "math": {
+      "3e-5": {
+       "status": "ok",
+       "tps": 157.26626249062426,
+       "tau": 5.204944697462589,
+       "pooled_tps": 148.50087505651152,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.2462754536375857
+      },
+      "1e-4": {
+       "status": "ok",
+       "tps": 159.53551446312792,
+       "tau": 5.383580080753701,
+       "pooled_tps": 150.98917736353758,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.264258414424351
+      },
+      "3e-4": {
+       "status": "ok",
+       "tps": 161.67854888517314,
+       "tau": 5.398110661268556,
+       "pooled_tps": 152.16587912317064,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.281241149018521
+      },
+      "1e-3": {
+       "status": "ok",
+       "tps": 155.49708816297704,
+       "tau": 5.0346129641283826,
+       "pooled_tps": 143.75810892009676,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.232255418425749
+      }
+     },
+     "kicad": {
+      "3e-5": {
+       "status": "ok",
+       "tps": 219.31884815375662,
+       "tau": 7.488014008815893,
+       "pooled_tps": 216.61314747440213,
+       "cap_hits": 52,
+       "x_l1_dev_native": 1.6001166676624305
+      },
+      "1e-4": {
+       "status": "ok",
+       "tps": 278.964001208231,
+       "tau": 9.145206489675516,
+       "pooled_tps": 273.6190422620596,
+       "cap_hits": 52,
+       "x_l1_dev_native": 2.0352785534335625
+      },
+      "3e-4": {
+       "status": "ok",
+       "tps": 303.31421628122257,
+       "tau": 10.195593192468964,
+       "pooled_tps": 295.9422006430452,
+       "cap_hits": 52,
+       "x_l1_dev_native": 2.2129339867328612
+      },
+      "1e-3": {
+       "status": "ok",
+       "tps": 298.7538330097102,
+       "tau": 10.178020354563362,
+       "pooled_tps": 291.17418674608894,
+       "cap_hits": 52,
+       "x_l1_dev_native": 2.179662130049754
+      }
+     },
+     "nanocoder": {
+      "3e-5": {
+       "status": "ok",
+       "tps": 140.10209896472958,
+       "tau": 4.567141009055628,
+       "pooled_tps": 130.9886066172733,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.8855882193001269
+      },
+      "1e-4": {
+       "status": "ok",
+       "tps": 143.68302238002124,
+       "tau": 4.748991121872478,
+       "pooled_tps": 134.04389690151282,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.9082233090970087
+      },
+      "3e-4": {
+       "status": "ok",
+       "tps": 142.7683561664577,
+       "tau": 4.678505168301086,
+       "pooled_tps": 131.9673940921554,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.9024416853432656
+      },
+      "1e-3": {
+       "status": "ok",
+       "tps": 138.97295366117794,
+       "tau": 4.31483744805671,
+       "pooled_tps": 126.21296819125709,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.8784508688528995
+      }
+     }
+    },
+    "maps_r768": {
+     "math": {
+      "3e-5": {
+       "status": "ok",
+       "tps": 164.27431586651227,
+       "tau": 5.625879043600563,
+       "pooled_tps": 155.6274958425488,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.3018116173502061
+      },
+      "1e-4": {
+       "status": "ok",
+       "tps": 174.19349661515818,
+       "tau": 5.780346820809249,
+       "pooled_tps": 164.41246173214333,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.3804173608291606
+      },
+      "3e-4": {
+       "status": "ok",
+       "tps": 170.95957414115023,
+       "tau": 5.665722379603399,
+       "pooled_tps": 160.31418866463596,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.3547897523739565
+      },
+      "1e-3": {
+       "status": "ok",
+       "tps": 161.1115712214562,
+       "tau": 5.1249199231262015,
+       "pooled_tps": 148.17971297514435,
+       "cap_hits": 0,
+       "x_l1_dev_native": 1.276748066180151
+      }
+     },
+     "kicad": {
+      "3e-5": {
+       "status": "ok",
+       "tps": 234.8666130311034,
+       "tau": 8.110464355788096,
+       "pooled_tps": 230.8227649506561,
+       "cap_hits": 52,
+       "x_l1_dev_native": 1.713550774829079
+      },
+      "1e-4": {
+       "status": "ok",
+       "tps": 301.24518161603453,
+       "tau": 9.893808839955321,
+       "pooled_tps": 294.1470798055254,
+       "cap_hits": 52,
+       "x_l1_dev_native": 2.197838627252322
+      },
+      "3e-4": {
+       "status": "ok",
+       "tps": 315.11528625030763,
+       "tau": 10.479043434172723,
+       "pooled_tps": 307.75429936648277,
+       "cap_hits": 52,
+       "x_l1_dev_native": 2.299032782676497
+      },
+      "1e-3": {
+       "status": "ok",
+       "tps": 303.7214217031585,
+       "tau": 10.24613732132529,
+       "pooled_tps": 295.9271630802758,
+       "cap_hits": 52,
+       "x_l1_dev_native": 2.2159048950167923
+      }
+     },
+     "nanocoder": {
+      "3e-5": {
+       "status": "ok",
+       "tps": 156.40440387515426,
+       "tau": 5.252008330853912,
+       "pooled_tps": 146.56079365701908,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.9886354204683636
+      },
+      "1e-4": {
+       "status": "ok",
+       "tps": 167.33365821850867,
+       "tau": 5.281867145421903,
+       "pooled_tps": 156.1933578071157,
+       "cap_hits": 1,
+       "x_l1_dev_native": 1.0577194596350148
+      },
+      "3e-4": {
+       "status": "ok",
+       "tps": 153.61527855762355,
+       "tau": 5.010502412716435,
+       "pooled_tps": 143.72293155962197,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.9710053025642861
+      },
+      "1e-3": {
+       "status": "ok",
+       "tps": 138.22591888302097,
+       "tau": 4.415207603801901,
+       "pooled_tps": 126.34706865582507,
+       "cap_hits": 1,
+       "x_l1_dev_native": 0.8737288468144585
+      }
+     }
+    }
+   },
+   "l1_dev_native": {
+    "math": {
+     "tps": 126.18900743940749,
+     "tau": 4.3057050592034445
+    },
+    "kicad": {
+     "tps": 137.06428573996038,
+     "tau": 4.855481597494127
+    },
+    "nanocoder": {
+     "tps": 158.2023065702603,
+     "tau": 5.421375921375922
+    }
+   },
+   "grid_edge_hits": {
+    "maps_r384": [],
+    "maps_r768": []
+   }
+  }
+ },
+ "readout": {
+  "dev": {
+   "maps_full": {
+    "math": {
+     "at_1e4": 1.393498590534341,
+     "selected_lr": "1e-4",
+     "at_selected": 1.393498590534341,
+     "tau_1e4": 6.033182503770739,
+     "tau_selected": 6.033182503770739
+    },
+    "kicad": {
+     "at_1e4": 2.185545437267645,
+     "selected_lr": "3e-4",
+     "at_selected": 2.3624419941951023,
+     "tau_1e4": 9.995889085926164,
+     "tau_selected": 10.55395744680851
+    },
+    "nanocoder": {
+     "at_1e4": 1.120920923209972,
+     "selected_lr": "1e-4",
+     "at_selected": 1.120920923209972,
+     "tau_1e4": 5.833443489755453,
+     "tau_selected": 5.833443489755453
+    }
+   },
+   "maps_r128": {
+    "math": {
+     "at_1e4": 1.0571414782183004,
+     "selected_lr": "1e-3",
+     "at_selected": 1.1678215619016832,
+     "tau_1e4": 4.4493882091212456,
+     "tau_selected": 4.730928444707274
+    },
+    "kicad": {
+     "at_1e4": 1.6581811367937804,
+     "selected_lr": "1e-3",
+     "at_selected": 2.19984918214283,
+     "tau_1e4": 7.838748419721871,
+     "tau_selected": 9.671580096708782
+    },
+    "nanocoder": {
+     "at_1e4": 0.7219488296177141,
+     "selected_lr": "1e-3",
+     "at_selected": 0.7771124479839379,
+     "tau_1e4": 3.5667811679127097,
+     "tau_selected": 3.8719017328361485
+    }
+   },
+   "fusion_delta": {
+    "math": {
+     "at_1e4": 1.3816827578221007,
+     "selected_lr": "1e-3",
+     "at_selected": 1.4518267095304078,
+     "tau_1e4": 5.822416302765648,
+     "tau_selected": 6.042296072507553
+    },
+    "kicad": {
+     "at_1e4": 1.4863148190824003,
+     "selected_lr": "1e-3",
+     "at_selected": 2.1799691672304227,
+     "tau_1e4": 6.8418758620689655,
+     "tau_selected": 10.03715095103197
+    },
+    "nanocoder": {
+     "at_1e4": 1.102441103385924,
+     "selected_lr": "3e-4",
+     "at_selected": 1.1745224821898435,
+     "tau_1e4": 5.798948751642576,
+     "tau_selected": 5.9274680993955675
+    }
+   },
+   "body_r16": {
+    "math": {
+     "at_1e4": 1.3456125502737566,
+     "selected_lr": "1e-3",
+     "at_selected": 1.4230672419128123,
+     "tau_1e4": 5.86940572267058,
+     "tau_selected": 6.097560975609756
+    },
+    "kicad": {
+     "at_1e4": 1.6309710581112449,
+     "selected_lr": "1e-3",
+     "at_selected": 2.311442834778263,
+     "tau_1e4": 7.421244763614602,
+     "tau_selected": 10.36431257835353
+    },
+    "nanocoder": {
+     "at_1e4": 1.096420752306871,
+     "selected_lr": "1e-3",
+     "at_selected": 1.171006266216826,
+     "tau_1e4": 5.843098311817279,
+     "tau_selected": 5.935440484196368
+    }
+   },
+   "body_r64": {
+    "math": {
+     "at_1e4": 1.3825976785460288,
+     "selected_lr": "1e-3",
+     "at_selected": 1.471080651190937,
+     "tau_1e4": 5.9523809523809526,
+     "tau_selected": 6.182380216383308
+    },
+    "kicad": {
+     "at_1e4": 1.893399937487892,
+     "selected_lr": "1e-3",
+     "at_selected": 2.4470646117229347,
+     "tau_1e4": 8.456120013637914,
+     "tau_selected": 10.931681946403385
+    },
+    "nanocoder": {
+     "at_1e4": 1.1271529918455183,
+     "selected_lr": "3e-4",
+     "at_selected": 1.1851174279160421,
+     "tau_1e4": 5.891855807743658,
+     "tau_selected": 5.981701118264995
+    }
+   },
+   "body_r128": {
+    "math": {
+     "at_1e4": 1.4020145732588523,
+     "selected_lr": "1e-3",
+     "at_selected": 1.4654819847129974,
+     "tau_1e4": 5.974607916355489,
+     "tau_selected": 6.1255742725880555
+    },
+    "kicad": {
+     "at_1e4": 1.9155355823000377,
+     "selected_lr": "1e-3",
+     "at_selected": 2.4510857146023803,
+     "tau_1e4": 8.999201741654572,
+     "tau_selected": 11.234734553361116
+    },
+    "nanocoder": {
+     "at_1e4": 1.14505746183726,
+     "selected_lr": "1e-3",
+     "at_selected": 1.1373654255425458,
+     "tau_1e4": 5.91356783919598,
+     "tau_selected": 5.973604060913706
+    }
+   },
+   "body_r256": {
+    "math": {
+     "at_1e4": 1.4155376098986965,
+     "selected_lr": "3e-4",
+     "at_selected": 1.4536550231317693,
+     "tau_1e4": 6.015037593984962,
+     "tau_selected": 6.153846153846154
+    },
+    "kicad": {
+     "at_1e4": 2.105100285506969,
+     "selected_lr": "1e-3",
+     "at_selected": 2.4825663536227234,
+     "tau_1e4": 9.623544932484867,
+     "tau_selected": 11.367586396553305
+    },
+    "nanocoder": {
+     "at_1e4": 1.1288750218388208,
+     "selected_lr": "3e-4",
+     "at_selected": 1.1415573536344001,
+     "tau_1e4": 5.9614994934143875,
+     "tau_selected": 6.018411183088987
+    }
+   },
+   "body_r11": {
+    "math": {
+     "at_1e4": 1.3561124363149706,
+     "selected_lr": "1e-3",
+     "at_selected": 1.4102003691375864,
+     "tau_1e4": 5.856515373352855,
+     "tau_selected": 6.074411541381929
+    },
+    "kicad": {
+     "at_1e4": 1.5691352873285604,
+     "selected_lr": "1e-3",
+     "at_selected": 2.1912015541147,
+     "tau_1e4": 7.073698020649136,
+     "tau_selected": 10.15302112330113
+    },
+    "nanocoder": {
+     "at_1e4": 1.1302824753536822,
+     "selected_lr": "1e-3",
+     "at_selected": 1.137325330066009,
+     "tau_1e4": 5.825742574257426,
+     "tau_selected": 5.9175326852162256
+    }
+   },
+   "mapsfull_body_r128": {
+    "math": {
+     "at_1e4": 1.4048564328938944,
+     "selected_lr": "1e-4",
+     "at_selected": 1.4048564328938944,
+     "tau_1e4": 6.106870229007634,
+     "tau_selected": 6.106870229007634
+    },
+    "kicad": {
+     "at_1e4": 2.3333554529584157,
+     "selected_lr": "3e-4",
+     "at_selected": 2.4735819274223956,
+     "tau_1e4": 10.614482581528717,
+     "tau_selected": 11.0024842516192
+    },
+    "nanocoder": {
+     "at_1e4": 1.1067015972605578,
+     "selected_lr": "3e-5",
+     "at_selected": 1.1243242667039994,
+     "tau_1e4": 5.860557768924303,
+     "tau_selected": 5.9195171026156945
+    }
+   }
+  },
+  "test": {
+   "math/body_r128": {
+    "x_l1_native_1e4": 1.3841787958974283,
+    "tau_1e4": 5.898876404494382,
+    "tuned_lr": "1e-3",
+    "x_l1_native_tuned": 1.3828383567538116,
+    "tuned_passes": 1,
+    "x_l1_native_tuned_pass0": 1.3828383567538116,
+    "tau_tuned": 6.087433406455657
+   },
+   "kicad/body_r128": {
+    "x_l1_native_1e4": 1.9222610413744097,
+    "tau_1e4": 8.994693628769136,
+    "tuned_lr": "1e-3",
+    "x_l1_native_tuned": 2.3997814734425296,
+    "tuned_passes": 1,
+    "x_l1_native_tuned_pass0": 2.3997814734425296,
+    "tau_tuned": 11.478358345534406
+   },
+   "nanocoder/body_r128": {
+    "x_l1_native_1e4": 1.183829927972233,
+    "tau_1e4": 5.6111673073032575,
+    "tuned_lr": "1e-3",
+    "x_l1_native_tuned": 1.1154825595390554,
+    "tuned_passes": 1,
+    "x_l1_native_tuned_pass0": 1.1154825595390554,
+    "tau_tuned": 5.546090781843631
+   },
+   "math/body_r64": {
+    "x_l1_native_1e4": 1.4112896832461626,
+    "tau_1e4": 5.882798304058147,
+    "tuned_lr": "1e-3",
+    "x_l1_native_tuned": 1.3474497861057422,
+    "tuned_passes": 1,
+    "x_l1_native_tuned_pass0": 1.3474497861057422,
+    "tau_tuned": 6.110412079270211
+   },
+   "kicad/body_r64": {
+    "x_l1_native_1e4": 1.7376208195423393,
+    "tau_1e4": 8.415101301489333,
+    "tuned_lr": "1e-3",
+    "x_l1_native_tuned": 2.3055446426069737,
+    "tuned_passes": 1,
+    "x_l1_native_tuned_pass0": 2.3055446426069737,
+    "tau_tuned": 11.209105938072472
+   },
+   "nanocoder/body_r64": {
+    "x_l1_native_1e4": 1.1503724324541793,
+    "tau_1e4": 5.584054761425408,
+    "tuned_lr": "3e-4",
+    "x_l1_native_tuned": 1.093320921449947,
+    "tuned_passes": 1,
+    "x_l1_native_tuned_pass0": 1.093320921449947,
+    "tau_tuned": 5.630531871701177
+   },
+   "kicad/maps_full": {
+    "x_l1_native_1e4": 2.1443136457623324,
+    "tau_1e4": 10.099476650563608,
+    "tuned_lr": "3e-4",
+    "x_l1_native_tuned": 2.222542947642268,
+    "tuned_passes": 3,
+    "x_l1_native_tuned_pass0": 2.0813511369235704,
+    "tau_tuned": 10.744860373479527
+   }
+  }
+ },
+ "stage2": null
+}

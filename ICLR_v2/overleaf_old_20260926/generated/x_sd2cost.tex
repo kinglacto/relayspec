@@ -1,0 +1,18 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}llrrr@{}}
+\caption{Fitting cost in the SD$^2$ and OmniDraft comparison: 512 updates at global batch 8 on two GPUs, mean over seeds.}\label{tab:x-sd2cost}\\\toprule
+Method & Objective & Workload & Parameters & Fit seconds (2 GPUs)\\\midrule\endfirsthead
+\toprule Method & Objective & Workload & Parameters & Fit seconds (2 GPUs)\\\midrule\endhead\bottomrule\endfoot
+OmniDraft & Reverse KL & GSM8K & 9.18M & 293\\
+OmniDraft & Reverse KL & KiCad & 9.18M & 713\\
+OmniDraft & Reverse KL & NanoCoder & 9.18M & 302\\
+RelaySpec & AUF & GSM8K & 32.77M & 171\\
+RelaySpec & AUF & KiCad & 32.77M & 564\\
+RelaySpec & AUF & NanoCoder & 32.77M & 180\\
+SD$^2$, frozen drafter & KL & GSM8K & 44.57M & 275\\
+SD$^2$, frozen drafter & KL & KiCad & 44.57M & 734\\
+SD$^2$, frozen drafter & KL & NanoCoder & 44.57M & 289\\
+SD$^2$ + drafter FT & KL & GSM8K & 626.57M & 360\\
+SD$^2$ + drafter FT & KL & KiCad & 626.57M & 831\\
+SD$^2$ + drafter FT & KL & NanoCoder & 626.57M & 366\\
+\end{longtable}\endgroup

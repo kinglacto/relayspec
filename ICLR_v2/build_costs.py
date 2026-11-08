@@ -81,3 +81,33 @@ rows = [rf"RelaySpec, Qwen3-8B $\leftarrow$ Qwen3-4B & 16,384 & 3 & {h(relay_t1[
 (P / 'audit/cost_hashes.json').write_text(json.dumps(hashes, indent=1, sort_keys=True) + '\n')
 print(json.dumps({k: data[k] for k in ['t1', 'kicad', 'native', 'ratio_lo']}, indent=1))
 print({d: (round(r['at32'] * 4096, 4), round(r['at512'] * 4096, 3)) for d, r in rate.items()})
+
+
+# --- Fit times of the main-table configurations (Appendix F), same fits as the Section 4.5 averages
+XF = json.loads((P / 'audit/expansion_data.json').read_text())['e2_fits']
+def fits(prefix):
+    rs = [r for r in XF if r[0].replace('\\_', '_').startswith(prefix)]
+    assert len(rs) == 2, (prefix, rs)
+    return int(rs[0][1]), st.mean(float(r[2]) for r in rs), st.mean(float(r[3]) for r in rs)
+LORA = [('4b_math', 'GSM8K'), ('4b_kicad', 'KiCad'), ('4b_nanocoder', 'NanoCoder'), ('8b_math', 'GSM8K'), ('8b_codealpaca', 'CodeAlpaca')]
+CROSS = [('T1', r'\hd{Qwen3-8B $\leftarrow$\\Qwen3-4B}'), ('T2', r'\hd{Qwen3-4B $\leftarrow$\\Qwen3-8B}'), ('T4', r'\hd{Llama3.1-8B $\leftarrow$\\Qwen3-4B}')]
+lf = [fits(k + '_') for k, _ in LORA]; cf = [fits(k + '_') for k, _ in CROSS]
+row = lambda name, vals, fmt: name + ' & ' + ' & '.join(fmt(v) for v in vals) + r' \\'
+lm, lg = st.mean(v[1] for v in lf), st.mean(v[2] for v in lf)
+cm, cg = st.mean(v[1] for v in cf), st.mean(v[2] for v in cf)
+t = r'\begin{table}[!htbp]\centering' + '\n'
+t += r'\caption{Map fitting time on two L40S GPUs for every configuration of Tables~\ref{tab:main}--\ref{tab:cross-domain}, averaged over the fits on the second and third training subsets of Appendix~\ref{app:expansion-repeats}. Times exclude rollout generation and feature extraction.}\label{tab:fit-times}' + '\n'
+t += r'\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}lrrrrrr@{}}\toprule' + '\n'
+t += r'& \multicolumn{3}{c}{Qwen3-4B + LoRA} & \multicolumn{2}{c}{Qwen3-8B + LoRA} & \\\cmidrule(lr){2-4}\cmidrule(lr){5-6}' + '\n'
+t += 'LoRA targets & ' + ' & '.join(n for _, n in LORA) + r' & \emph{Avg.} \\\midrule' + '\n'
+t += row('Updates', [f'{v[0]:,}' for v in lf] + [''], str) + '\n'
+t += row('Minutes', [v[1] for v in lf] + [lm], lambda x: f'{x:.2f}') + '\n'
+t += row('GPU-hours', [v[2] for v in lf] + [lg], lambda x: f'{x:.3f}') + '\n' + r'\bottomrule\end{tabular}' + '\n\n' + r'\vspace{6pt}' + '\n'
+t += r'\begin{tabular}{@{}lrrrr@{}}\toprule' + '\n'
+t += 'Cross-model transfer & ' + ' & '.join(n for _, n in CROSS) + r' & \emph{Avg.} \\\midrule' + '\n'
+t += row('Updates', [f'{v[0]:,}' for v in cf] + [''], str) + '\n'
+t += row('Minutes', [v[1] for v in cf] + [cm], lambda x: f'{x:.2f}') + '\n'
+t += row('GPU-hours', [v[2] for v in cf] + [cg], lambda x: f'{x:.3f}') + '\n' + r'\bottomrule\end{tabular}\end{table}' + '\n'
+(G / 'fit_times.tex').write_text(t)
+fd = dict(lora_minutes=lm, lora_gpu_h=lg, cross_minutes=cm, cross_gpu_h=cg)
+(P / 'audit/fit_times.json').write_text(json.dumps(fd, indent=1) + '\n'); print(fd)

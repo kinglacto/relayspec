@@ -1,0 +1,8 @@
+\begin{table}[!htbp]\centering\caption{Speedups over AR behind Figure~\ref{fig:headline}(b), Qwen3-8B $\leftarrow$ Qwen3-4B with in-domain fitting data. The Code bars are LiveCodeBench with the CodeAlpaca fits. RelaySpec averages three fits ($\pm$ std. dev).}\label{tab:fig2b}
+\footnotesize\begin{tabular}{@{}llrrr@{}}\toprule
+Workload & Fitting data & AR (tokens/s) & Native drafter & RelaySpec\\\midrule
+MATH & NuminaMath & 37.84 & 5.80$\times$ & 5.79$\times${\scriptsize$\pm$0.04}\\
+GSM8K & NuminaMath & 37.76 & 4.71$\times$ & 4.64$\times${\scriptsize$\pm$0.04}\\
+LiveCodeBench & CodeAlpaca & 37.50 & 4.04$\times$ & 3.89$\times${\scriptsize$\pm$0.01}\\
+Chat & Chat & 35.09 & 2.56$\times$ & 2.54$\times${\scriptsize$\pm$0.02}\\
+\bottomrule\end{tabular}\end{table}

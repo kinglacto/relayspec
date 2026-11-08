@@ -1,0 +1,205 @@
+{
+ "stage": "preflight",
+ "passed": true,
+ "hard_checks_passed": true,
+ "divergences": [
+  "generation math: 3/4 token-identical",
+  "generation nanocoder: 2/4 token-identical"
+ ],
+ "accepted_divergence": "Reviewed all 3 divergent rollouts (Claude, lead agent, 2026-11-07): math cap-4096 diverges at token 20 on a near-tie paraphrase; nanocoder cap-256 at token 126 on a variable name (value vs num); nanocoder cap-4096 at token 343 where the paper rollout degenerated into a repetitive list to the 4096 cap and the regenerated one stops naturally at 448. All are vLLM BF16 batched-greedy near-tie divergences; collection keys equal the paper E2 keys, and all 9 captured tensors are bit-identical, so capture code and models are unchanged. All L1 arms train on the same S1 data, so arm comparisons are unaffected; the 1e-4 points are not bit replications of Table 21 (README deviation).",
+ "report": {
+  "generate_math": {
+   "problems": [],
+   "key": "b71ac7762038935508aca3982fa516c26c285f0572b9c6aa564f8454a5f88050",
+   "contract_diff_vs_paper_preflight": [
+    "code"
+   ],
+   "paper_full_key": "b71ac7762038935508aca3982fa516c26c285f0572b9c6aa564f8454a5f88050",
+   "rollouts": [
+    {
+     "id": "643a3e80d0e0c14bbf3fe1095d5b569bbac3e30e0ade2780f8aff74a118b2c8a",
+     "cap": 256,
+     "tokens": 103,
+     "paper_tokens": 103,
+     "identical": true
+    },
+    {
+     "id": "92c03324eb0d1c2fe37f315da29c0cd71aa626c658ced1cf6f7653c5c4913148",
+     "cap": 4096,
+     "tokens": 281,
+     "paper_tokens": 309,
+     "identical": false
+    },
+    {
+     "id": "9f4a1192e23afb0d8fd3470797e8f926c7818baadfd2bbcbec6c88a95dcf5a0c",
+     "cap": 64,
+     "tokens": 64,
+     "paper_tokens": 64,
+     "identical": true
+    },
+    {
+     "id": "2d6717c1743e3ec94be57f27a72dbf7346cd75b0cf63286362329e69a60e69a5",
+     "cap": 1,
+     "tokens": 1,
+     "paper_tokens": 1,
+     "identical": true
+    }
+   ],
+   "token_identical": 3
+  },
+  "generate_nanocoder": {
+   "problems": [],
+   "key": "457c49a275be8ec84214c9a655a617bbbd35ae0e9fd6c7aef1429dc927c83690",
+   "contract_diff_vs_paper_preflight": [
+    "code"
+   ],
+   "paper_full_key": "457c49a275be8ec84214c9a655a617bbbd35ae0e9fd6c7aef1429dc927c83690",
+   "rollouts": [
+    {
+     "id": "nanocoder/train/11025",
+     "cap": 256,
+     "tokens": 256,
+     "paper_tokens": 256,
+     "identical": false
+    },
+    {
+     "id": "nanocoder/train/17830",
+     "cap": 64,
+     "tokens": 64,
+     "paper_tokens": 64,
+     "identical": true
+    },
+    {
+     "id": "nanocoder/train/15323",
+     "cap": 1,
+     "tokens": 1,
+     "paper_tokens": 1,
+     "identical": true
+    },
+    {
+     "id": "nanocoder/train/662",
+     "cap": 4096,
+     "tokens": 448,
+     "paper_tokens": 4096,
+     "identical": false
+    }
+   ],
+   "token_identical": 2
+  },
+  "capture_math": {
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "artifacts_equal_paper": true,
+    "versions_equal_paper": true,
+    "capture_code_equal_pins": true,
+    "case_equal_paper": true,
+    "records_equal_e2_union": true
+   },
+   "tensors": [
+    {
+     "id": "643a3e80d0e0c14bbf3fe1095d5b569bbac3e30e0ade2780f8aff74a118b2c8a",
+     "shape": [
+      203,
+      12800
+     ],
+     "bit_identical": true
+    },
+    {
+     "id": "92c03324eb0d1c2fe37f315da29c0cd71aa626c658ced1cf6f7653c5c4913148",
+     "shape": [
+      521,
+      12800
+     ],
+     "bit_identical": true
+    },
+    {
+     "id": "9f4a1192e23afb0d8fd3470797e8f926c7818baadfd2bbcbec6c88a95dcf5a0c",
+     "shape": [
+      146,
+      12800
+     ],
+     "bit_identical": true
+    }
+   ],
+   "bit_identical": 3
+  },
+  "capture_kicad": {
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "artifacts_equal_paper": true,
+    "versions_equal_paper": true,
+    "capture_code_equal_pins": true,
+    "case_equal_paper": true,
+    "records_equal_e2_union": true
+   },
+   "tensors": [
+    {
+     "id": "8e85d0a472c2b7fd57d001a15ee6e8a926bf9896789190ebcbdc295cf3ef6f4c",
+     "shape": [
+      561,
+      12800
+     ],
+     "bit_identical": true
+    },
+    {
+     "id": "e4940c1a910d751de55e4a83e8f4282af9acea8d92fc2e4af0813acec74bdcc0",
+     "shape": [
+      4497,
+      12800
+     ],
+     "bit_identical": true
+    },
+    {
+     "id": "1a408626863dec3c22dade3c641b9c005e508581bd5336d26498d46e975c921c",
+     "shape": [
+      352,
+      12800
+     ],
+     "bit_identical": true
+    }
+   ],
+   "bit_identical": 3
+  },
+  "capture_nanocoder": {
+   "problems": [],
+   "checks": {
+    "complete": true,
+    "artifacts_equal_paper": true,
+    "versions_equal_paper": true,
+    "capture_code_equal_pins": true,
+    "case_equal_paper": true,
+    "records_equal_e2_union": true
+   },
+   "tensors": [
+    {
+     "id": "nanocoder/train/11025",
+     "shape": [
+      317,
+      12800
+     ],
+     "bit_identical": true
+    },
+    {
+     "id": "nanocoder/train/17830",
+     "shape": [
+      114,
+      12800
+     ],
+     "bit_identical": true
+    },
+    {
+     "id": "nanocoder/train/662",
+     "shape": [
+      4333,
+      12800
+     ],
+     "bit_identical": true
+    }
+   ],
+   "bit_identical": 3
+  }
+ },
+ "timestamp": "2026-11-06T21:31:48.963182+00:00"
+}

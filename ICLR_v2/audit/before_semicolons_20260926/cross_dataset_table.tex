@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Cross-model transfer with \emph{same-domain, cross-dataset} fitting data: NuminaMath (math) fits evaluated on MATH and GSM8K, and CodeAlpaca (code) fits evaluated on LiveCodeBench; 16,384 target-generated trajectories per fit. Single-request evaluation as in Table~\ref{tab:main} (L40S, 128 prompts per workload, 2,048-token cap). $\times$native is throughput relative to the native DFlash drafter; $\tau$ is RelaySpec's tokens per verification step. Three fits per cell (SD across fits at most 0.05). $^\dagger$Sampled Llama3.1-8B uses a retokenized-proposal bridge. --: not measured. Details: Appendix~\ref{app:expansion}.}
+\label{tab:cross-dataset}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l*{6}{r}@{}}
+\toprule
+Fitting data & \multicolumn{4}{c}{NuminaMath} & \multicolumn{2}{c}{CodeAlpaca} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Evaluation & \multicolumn{2}{c}{MATH} & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{LiveCodeBench} \\
+\midrule
+\rowsinput generated/samecross_rows.tex 
+\end{tabular}
+\setlength{\tabcolsep}{6pt}
+\end{table}

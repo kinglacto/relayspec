@@ -1,0 +1,5 @@
+{
+ "gate": {
+  "body equivalence (A2): inconclusive, only 99 matched decode steps": "Reviewed 2026-11-08 (lead): the matched-prefix equivalence covers 99 decode steps (minimum 100) over the 3 KiCad prompts, but on those steps the per-request Punica LoRA and the merged export are identical: 1,029 tokens in 99 steps on both sides (deviation exactly 0). Supporting evidence in the same gate: the in-graph oracle (O1-O3) passed for every adapted module type, body mixing deviation 0.0 over 741 matched steps, mapped mixing -0.2% over 903 steps, permuted-bank negative control -65%. Aggregate KiCad tau 13.27 (Punica) vs 12.58 (merged) differs only because the greedy continuations diverge after the matched prefix."
+ }
+}

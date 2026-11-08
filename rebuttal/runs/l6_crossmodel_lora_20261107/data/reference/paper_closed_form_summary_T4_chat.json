@@ -1,0 +1,90 @@
+{
+  "complete": true,
+  "preflight": false,
+  "contract": "94910d45ed57139fd42b215620b2dd5bbe58cee7fe9b459c16434b48f27410c1",
+  "pair": "T4",
+  "domain": "chat",
+  "records": 16384,
+  "selected_positions": 3009871,
+  "map_shape": [
+    5,
+    2560,
+    4096
+  ],
+  "folded_shape": [
+    2560,
+    20480
+  ],
+  "objective": "record-balanced normalized feature term only; no fused-context term",
+  "dtype_statistics": "float64",
+  "dtype_export": "bfloat16",
+  "rtol": 1e-10,
+  "diagnostics": [
+    {
+      "rank": 4096,
+      "dimension": 4096,
+      "cutoff": 7.511188554598247e-09,
+      "max_eigenvalue": 75.11188554598247,
+      "min_eigenvalue": 0.0018572546357734452,
+      "smallest_retained_eigenvalue": 0.0018572546357734452,
+      "condition_retained": 40442.42727906961,
+      "normal_equation_relative_residual": 3.722563689768319e-15,
+      "record_mean_feature_loss": 0.15152611990502418
+    },
+    {
+      "rank": 4096,
+      "dimension": 4096,
+      "cutoff": 7.84654258380291e-09,
+      "max_eigenvalue": 78.4654258380291,
+      "min_eigenvalue": 0.0048537023550595275,
+      "smallest_retained_eigenvalue": 0.0048537023550595275,
+      "condition_retained": 16166.097568021716,
+      "normal_equation_relative_residual": 4.258701803331156e-15,
+      "record_mean_feature_loss": 0.24714850310122827
+    },
+    {
+      "rank": 4096,
+      "dimension": 4096,
+      "cutoff": 1.4544195811076943e-08,
+      "max_eigenvalue": 145.44195811076943,
+      "min_eigenvalue": 0.004500217836725217,
+      "smallest_retained_eigenvalue": 0.004500217836725217,
+      "condition_retained": 32318.87063862818,
+      "normal_equation_relative_residual": 3.806740305251188e-15,
+      "record_mean_feature_loss": 0.20405529342501771
+    },
+    {
+      "rank": 4096,
+      "dimension": 4096,
+      "cutoff": 8.070444050094686e-09,
+      "max_eigenvalue": 80.70444050094686,
+      "min_eigenvalue": 0.007858302805063515,
+      "smallest_retained_eigenvalue": 0.007858302805063515,
+      "condition_retained": 10269.958094379459,
+      "normal_equation_relative_residual": 4.238334560631421e-15,
+      "record_mean_feature_loss": 0.20891496687860134
+    },
+    {
+      "rank": 4096,
+      "dimension": 4096,
+      "cutoff": 4.230696809741991e-09,
+      "max_eigenvalue": 42.306968097419904,
+      "min_eigenvalue": 0.0015063588671274137,
+      "smallest_retained_eigenvalue": 0.0015063588671274137,
+      "condition_retained": 28085.583734836153,
+      "normal_equation_relative_residual": 3.4861795938143605e-15,
+      "record_mean_feature_loss": 0.17708243703861404
+    }
+  ],
+  "mean_feature_loss": 0.19774546406969712,
+  "timing": {
+    "cache_read_seconds": 229.16803676402196,
+    "statistic_formation_seconds": 830.3402588125318,
+    "solve_seconds": 4.4060290371999145,
+    "total_seconds": 1066.5887014558539
+  },
+  "gpu_hours": 0.29627463929329273,
+  "job_id": "37138",
+  "gpu_name": "NVIDIA L40S",
+  "peak_cuda_bytes": 2006060032
+}

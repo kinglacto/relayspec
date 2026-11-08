@@ -1,0 +1,26 @@
+\begingroup\footnotesize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.278cm}>{\raggedright\arraybackslash}p{1.095cm}>{\raggedright\arraybackslash}p{2.373cm}>{\raggedright\arraybackslash}p{1.461cm}>{\raggedright\arraybackslash}p{1.461cm}>{\raggedright\arraybackslash}p{1.643cm}>{\raggedright\arraybackslash}p{1.095cm}>{\raggedright\arraybackslash}p{1.278cm}>{\raggedright\arraybackslash}p{1.095cm}@{}}
+\caption{Dense five-map shared-serving points behind Figure 4. Latency, TTFT and TPOT are client means. Each cell has 384 requests; one L40S engine; AR has no draft acceptance length.}\label{tab:audit-denseserve}\\\toprule
+Clients & Method & Aggregate TPS & Mean TPS & Wall s & Latency s & TTFT s & TPOT ms & Length\\\midrule\endfirsthead
+\multicolumn{9}{l}{\textit{Continued}}\\\toprule Clients & Method & Aggregate TPS & Mean TPS & Wall s & Latency s & TTFT s & TPOT ms & Length\\\midrule\endhead\bottomrule\endfoot
+1 & ar & 63.93 & 64.39 & 10821.84 & 28.182 & 0.0860 & 15.204 & --\\
+1 & eagle3 & 136.27 & 135.14 & 5025.38 & 13.087 & 0.0434 & 7.263 & 2.542\\
+1 & mapped & 516.24 & 390.71 & 1322.36 & 3.444 & 0.0431 & 2.689 & 10.463\\
+1 & native & 291.61 & 270.21 & 2316.66 & 6.033 & 0.0456 & 3.695 & 5.784\\
+4 & ar & 226.28 & 55.44 & 3006.98 & 30.938 & 0.0917 & 17.726 & --\\
+4 & eagle3 & 484.34 & 111.32 & 1411.67 & 14.628 & 0.0703 & 8.811 & 2.539\\
+4 & mapped & 1572.09 & 283.22 & 434.85 & 4.485 & 0.0791 & 3.753 & 10.507\\
+4 & native & 889.11 & 192.75 & 770.09 & 7.993 & 0.0811 & 5.174 & 5.793\\
+8 & ar & 390.70 & 49.44 & 1754.33 & 35.621 & 0.0991 & 19.937 & --\\
+8 & eagle3 & 775.09 & 92.52 & 888.12 & 17.985 & 0.0830 & 10.606 & 2.545\\
+8 & mapped & 2689.53 & 246.99 & 255.32 & 5.207 & 0.0926 & 4.290 & 10.464\\
+8 & native & 1534.73 & 171.82 & 453.33 & 9.169 & 0.0939 & 5.834 & 5.906\\
+16 & ar & 595.46 & 40.91 & 1147.03 & 44.556 & 0.1125 & 24.305 & --\\
+16 & eagle3 & 1150.17 & 73.87 & 587.18 & 22.824 & 0.1035 & 13.413 & 2.534\\
+16 & mapped & 3693.09 & 175.93 & 186.73 & 7.430 & 0.1292 & 6.030 & 10.496\\
+16 & native & 2097.75 & 124.67 & 332.18 & 12.880 & 0.1287 & 8.055 & 5.832\\
+32 & ar & 827.73 & 31.01 & 824.24 & 60.910 & 0.1408 & 32.775 & --\\
+32 & eagle3 & 1639.70 & 58.31 & 420.24 & 30.780 & 0.1512 & 17.379 & 2.547\\
+32 & mapped & 4323.96 & 108.14 & 161.61 & 12.221 & 0.2130 & 9.940 & 10.576\\
+32 & native & 2439.74 & 75.22 & 280.08 & 20.736 & 0.2103 & 13.474 & 5.790\\
+\end{longtable}\endgroup

@@ -1,0 +1,43 @@
+\section{Theoretical observations}\label{app:theory}
+\textbf{Two sources of lost acceptance.} A mapped drafter can accept fewer proposals than the original drafter did with the original target for two reasons. Either its input context differs from the one the original target would supply (interface mismatch), or the new target prefers different continuations (distribution mismatch). Reconstruction reduces only the first, and the following bound makes this precise.
+
+\textbf{Proposition 1.} If the drafter's proposal distribution is $L$-Lipschitz in total variation with respect to its contexts, then at every proposal position the acceptance probability under speculative sampling changes by at most $L\,\|c^{(o)}_t\|\sqrt{D(\widehat c_t,c^{(o)}_t)}$ when the drafter reads the mapped context $\widehat c_t$ instead of the original context $c^{(o)}_t$.
+
+\emph{Proof.} Let $p$ be the new target's next-token distribution and $q_c$ the drafter's proposal distribution given contexts $c$. Speculative sampling accepts with probability $a(q)=\sum_x\min(p(x),q(x))=1-\operatorname{TV}(p,q)$, so by the triangle inequality $|a(q_{\widehat c})-a(q_{c^{(o)}})|\le\operatorname{TV}(q_{\widehat c},q_{c^{(o)}})\le L\|\widehat c-c^{(o)}\|$, and $\|\widehat c_t-c^{(o)}_t\|=\|c^{(o)}_t\|\sqrt{D(\widehat c_t,c^{(o)}_t)}$ by Equation~\ref{eq:norm-error}, ignoring its $10^{-6}$ term. \hfill$\square$
+
+Under greedy decoding the same distance controls acceptance whenever the induced logit change stays below the drafter's top-1 margin. The bound therefore identifies the quantity that reconstruction should minimize, the context term of Equation~\ref{eq:mse}. It does not involve distribution mismatch, which only token supervision can reduce.
+
+\textbf{Interface residual and transfer quality.} Table~\ref{tab:theory-residual} lists the closed-form map's normalized context error on its own fitting features against the iterative same-dataset fit's throughput relative to native (Table~\ref{tab:same-domain}). Over these six settings the Pearson correlation is $-0.91$ (Spearman $-0.83$), and the cross-family pair has the largest residuals.
+\begin{table}[!htbp]\centering
+\caption{Closed-form context error and same-dataset throughput relative to native.}
+\label{tab:theory-residual}
+\footnotesize
+\begin{tabular}{@{}llrr@{}}\toprule
+Pair & Dataset & Context error & $\times$native\\\midrule
+Qwen3-8B $\leftarrow$ Qwen3-4B & CodeAlpaca & 0.167 & 0.936\\
+Qwen3-8B $\leftarrow$ Qwen3-4B & Chat & 0.197 & 0.993\\
+Qwen3-4B $\leftarrow$ Qwen3-8B & CodeAlpaca & 0.192 & 0.905\\
+Qwen3-4B $\leftarrow$ Qwen3-8B & Chat & 0.231 & 0.903\\
+Llama3.1-8B $\leftarrow$ Qwen3-4B & CodeAlpaca & 0.257 & 0.761\\
+Llama3.1-8B $\leftarrow$ Qwen3-4B & Chat & 0.302 & 0.665\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Fitting the maps is a linear regression.} The feature term of Equation~\ref{eq:mse} asks each map $W_i$ to predict the original target's features $h^{(o)}_{i,t}$ from the new target's features $h_{i,t}$ at the selected positions. It is therefore an ordinary least-squares regression with $d_t$ inputs and $d_r$ outputs per stream, with the closed-form solution of Appendix~\ref{app:expansion-domain}. That solution keeps 97.0--99.6\% of the throughput of the iteratively trained maps (Table~\ref{tab:x-domain}), and a nonlinear map gives no consistent gain (Table~\ref{tab:mlp-main}), so the change of interface between two models is close to linear.
+
+\textbf{Supervised positions per input dimension.} The estimation error of a least-squares fit falls with the number of training positions $n$ per input dimension, $n/d_t$, rather than with the size of the model. A NuminaMath trajectory of the Qwen3-8B $\leftarrow$ Qwen3-4B cohort averages 1,315 tokens, so supervising 25\% of positions gives 329.5 supervised positions per trajectory, and the fits of Figure~\ref{fig:scaling-main} with 16 to 16,384 trajectories span $n/d_t\approx$ 1.3 to 1,318 (Table~\ref{tab:scaling-complete}). On MATH, throughput rises steeply up to $n/d_t\approx82$ (97.0\% of native) and then flattens (98.3\% at 165 and 99.7\% at 330). Code and Chat keep improving up to $n/d_t\approx1{,}318$ and stay below native (84.2\% and 90.4\%), so their remaining gap comes from fitting on math only rather than from too little data, and in-domain fitting data closes most of it (Table~\ref{tab:same-domain}).
+\begin{table}[!htbp]\centering
+\caption{Cross-model supervision scaling for Qwen3-8B $\leftarrow$ Qwen3-4B (the right panel of Figure~\ref{fig:scaling-main}). Every fit supervises 25\% of positions and trains for three epochs, and $n/d_t$ is the number of supervised positions per input dimension ($d_t=4{,}096$). Throughput is a percentage of the native Qwen3-8B drafter's.}
+\label{tab:scaling-complete}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+Trajectories & $n/d_t$ & MATH & GSM8K & Code & Chat\\\midrule
+16 & 1.3 & 15.65 & 19.37 & 18.89 & 32.47\\
+128 & 10 & 51.75 & 42.93 & 24.28 & 39.08\\
+512 & 41 & 90.73 & 77.26 & 38.50 & 53.32\\
+1,024 & 82 & 97.02 & 90.41 & 51.47 & 64.27\\
+2,048 & 165 & 98.28 & 95.76 & 64.27 & 75.49\\
+4,096 & 330 & 99.74 & 97.56 & 76.23 & 84.06\\
+8,192 & 659 & 99.53 & 96.86 & 83.09 & 87.49\\
+16,384 & 1,318 & 100.22 & 99.40 & 84.16 & 90.43\\
+\bottomrule\end{tabular}\end{table}

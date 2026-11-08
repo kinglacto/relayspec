@@ -1,0 +1,20 @@
+We build on DFlash and EAGLE-3~\citep{chen2026dflash,li2025eagle3}. Other ways to follow a changed target retrain the drafter itself, through distillation~\citep{zhou2024distillspec} or online updates from serving queries~\citep{liu2024online}, or share one parallel drafter within a model family~\citep{an2026pard}. RepSpec instead adds a linear structure during training of a new drafter network and merges it for inference~\citep{huo2026repspec}. RelaySpec's maps build on evidence that linear transformations can align representations across language models~\citep{chen2025stitching}. Table~\ref{tab:related} compares the methods closest to ours.
+
+\begin{table}[!h]\centering\footnotesize
+\caption{Methods that adapt a drafter to a new target; ``Shown to support'' columns report what each paper demonstrates.}
+\label{tab:related}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{2.0cm}>{\centering\arraybackslash}p{2.0cm}@{}}\toprule
+Method & Trained for a new target & Drafter frozen & Shown to support a different-size target & Shown to support a different-family target\\\midrule
+SD$^2$\newline\citep{berdoz2026steering} & Steering projections + whole drafter & No (a) & Yes (b) & No\\
+PARD-2\newline\citep{an2026pard2} & Drafter + feature projection; none in target-independent mode (c) & No (c) & Yes (c) & No\\
+Osprey\newline\citep{bie2026osprey} & Feature projection, vocabulary, whole drafter & No & Yes & Yes\\
+OmniDraft\newline\citep{ramakrishnan2025omnidraft} & Whole drafter or LoRA adapters, online & No & Yes & Yes\\
+\textbf{RelaySpec} & \textbf{Linear input maps only} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes (d)}\\\bottomrule
+\end{tabularx}
+\par\raggedright\scriptsize
+(a) Main method fine-tunes the drafter; a frozen variant is a weaker ablation. We evaluate both (Section~\ref{sec:sd2}).
+(b) SD$^2$ does not adapt a drafter's existing feature input, so a target with a different input width is incompatible.
+(c) Two modes: the target-dependent mode trains a drafter with a feature projection for each target; the target-independent mode trains nothing per target, reads no target features and serves Qwen3-8B/14B/32B unchanged (the ``Yes'').
+(d) Via a text-level token bridge.
+\end{table}

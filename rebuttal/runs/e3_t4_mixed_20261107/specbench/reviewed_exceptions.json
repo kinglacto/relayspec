@@ -1,0 +1,3 @@
+{
+ "native": "Reviewed 2026-11-07 (lead): 2/8 native-vs-AR prefix divergences are BF16 near-ties of the Llama target between the 16-token verification forward and the 1-token AR forward, not drafter effects: specbench:427 diverges at output token 19 ('.\\n\\n' vs '. \\n\\n', identical text up to a space), specbench:317 at token 78 (' Sheff also...' vs ' \\n\\nHernandez...', sentence continuation vs paragraph break). All 6 mapped arms equal native on both prompts. Same class as the 4 accepted in T1's Table 5 package."
+}

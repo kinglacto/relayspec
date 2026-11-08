@@ -1,0 +1,498 @@
+{
+ "note": "Paper Figure 4 client sweep (peak_clients_trial0, explicit target IDs, server capacity 32), recomputed with the unchanged report.py and matched to paper/data/sweep/evidence.json for every cell.",
+ "evidence_sha256": "10aca75cfa9761cfce9045fbbda7fac6b77a406eac319e5eaa71aae158572c6e",
+ "report_py_sha256": "cbbdf98c97afbbde833111a0cbcc4c35833d9d340d158ba48ce45765a81dd4fa",
+ "cells": [
+  {
+   "method": "mapped",
+   "concurrency": 1,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_mapped_c1.json",
+   "source_sha256": "292a458ea76b43b43cab90e939ae7fb937e70111ca54bb669f51d72ed8e35653",
+   "slurm_job_id": "33124",
+   "requests": 384,
+   "aggregate_serving_tps": 516.2385260179855,
+   "mean_request_tps": 390.7086962238815,
+   "wall_seconds": 1322.3635307997465,
+   "mean_latency_seconds": 3.4435048407855597,
+   "mean_ttft_seconds": 0.043112069614532324,
+   "mean_tpot_seconds": 0.002689463688428895,
+   "acceptance": 10.46316837750881,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35771598848,
+   "reserved_bytes": 36094083072,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 1.2464019781909883
+  },
+  {
+   "method": "mapped",
+   "concurrency": 4,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_mapped_c4.json",
+   "source_sha256": "f0a8fc1013c3c20aa1beaafc51e75f9aabf7aceea588580692a37b4240a0d802",
+   "slurm_job_id": "33130",
+   "requests": 384,
+   "aggregate_serving_tps": 1572.0859876327802,
+   "mean_request_tps": 283.22374382033064,
+   "wall_seconds": 434.8483514119871,
+   "mean_latency_seconds": 4.485149997271947,
+   "mean_ttft_seconds": 0.07911553993835696,
+   "mean_tpot_seconds": 0.003753456404236107,
+   "acceptance": 10.507159097892215,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35771598848,
+   "reserved_bytes": 36161191936,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 2.041774410288781
+  },
+  {
+   "method": "mapped",
+   "concurrency": 32,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_mapped_c32.json",
+   "source_sha256": "b18aca0edb0f287b40de1a546c08fa02389789f24d6a5d8008242090fb496839",
+   "slurm_job_id": "33148",
+   "requests": 384,
+   "aggregate_serving_tps": 4323.955743094702,
+   "mean_request_tps": 108.14430176763909,
+   "wall_seconds": 161.6133562689647,
+   "mean_latency_seconds": 12.221465530173495,
+   "mean_ttft_seconds": 0.21298124577394142,
+   "mean_tpot_seconds": 0.009939648877214118,
+   "acceptance": 10.576358629871702,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35771598848,
+   "reserved_bytes": 37327208448,
+   "device": "NVIDIA L40S",
+   "device_uuid": "12f7af85-991b-338b-fd24-51e7bd9852c2",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 2.3226133990101516
+  },
+  {
+   "method": "native",
+   "concurrency": 8,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_native_c8.json",
+   "source_sha256": "ade29d8d8a685288c23fde7b23231eaa7c8e2bc3a486d69cbe06d3c658b53300",
+   "slurm_job_id": "33134",
+   "requests": 384,
+   "aggregate_serving_tps": 1534.730226284391,
+   "mean_request_tps": 171.82291519333862,
+   "wall_seconds": 453.3317895773798,
+   "mean_latency_seconds": 9.169091239897776,
+   "mean_ttft_seconds": 0.09394173777764081,
+   "mean_tpot_seconds": 0.00583391165824687,
+   "acceptance": 5.906091693607922,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35823765504,
+   "reserved_bytes": 36406558720,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 3.6794641870073974
+  },
+  {
+   "method": "mapped",
+   "concurrency": 8,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_mapped_c8.json",
+   "source_sha256": "8d476cb5129f339df4584c0b6cec1943949745bded2c89043055f6389895c79f",
+   "slurm_job_id": "33136",
+   "requests": 384,
+   "aggregate_serving_tps": 2689.5250879408836,
+   "mean_request_tps": 246.9871614384343,
+   "wall_seconds": 255.32277169637382,
+   "mean_latency_seconds": 5.207266077320431,
+   "mean_ttft_seconds": 0.09256854809670283,
+   "mean_tpot_seconds": 0.004289869993914655,
+   "acceptance": 10.464477211796247,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35771598848,
+   "reserved_bytes": 36318478336,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 2.1274803187698126
+  },
+  {
+   "method": "ar",
+   "concurrency": 4,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_ar_c4.json",
+   "source_sha256": "d61dd332c31a655372402fd6a91fb5e48e1c911c384f8f8d8b5dcf6debe30de1",
+   "slurm_job_id": "33126",
+   "requests": 384,
+   "aggregate_serving_tps": 226.27887318934705,
+   "mean_request_tps": 55.440449704695446,
+   "wall_seconds": 3006.9842155817896,
+   "mean_latency_seconds": 30.937985589543434,
+   "mean_ttft_seconds": 0.09167369516095884,
+   "mean_tpot_seconds": 0.017726335543748646,
+   "acceptance": null,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 37123638272,
+   "reserved_bytes": 37316722688,
+   "device": "NVIDIA L40S",
+   "device_uuid": "183f6210-4d6a-772b-2ffd-86020c920894",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=None, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 5.385475300718099
+  },
+  {
+   "method": "ar",
+   "concurrency": 32,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_ar_c32.json",
+   "source_sha256": "2796dee82659c7dad97e808832eee98c584a0810d758966f3babe310d8a9dbf0",
+   "slurm_job_id": "33144",
+   "requests": 384,
+   "aggregate_serving_tps": 827.7307387034713,
+   "mean_request_tps": 31.009116903151593,
+   "wall_seconds": 824.2402608711272,
+   "mean_latency_seconds": 60.910005646645004,
+   "mean_ttft_seconds": 0.14079694205550672,
+   "mean_tpot_seconds": 0.032774522645289704,
+   "acceptance": null,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 37123638272,
+   "reserved_bytes": 37474009088,
+   "device": "NVIDIA L40S",
+   "device_uuid": "73eed979-01a9-eca5-b72d-82bdd4505c80",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=None, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 5.658279480878264
+  },
+  {
+   "method": "ar",
+   "concurrency": 8,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_ar_c8.json",
+   "source_sha256": "1cdb536b31b49807626ca2b8cb7a77e504f4868c2abad606014eb4dced644700",
+   "slurm_job_id": "33132",
+   "requests": 384,
+   "aggregate_serving_tps": 390.6974958096318,
+   "mean_request_tps": 49.43733001296542,
+   "wall_seconds": 1754.3316948567517,
+   "mean_latency_seconds": 35.62090038589546,
+   "mean_ttft_seconds": 0.09912275063349323,
+   "mean_tpot_seconds": 0.01993704703017245,
+   "acceptance": null,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 37123638272,
+   "reserved_bytes": 37346082816,
+   "device": "NVIDIA L40S",
+   "device_uuid": "12f7af85-991b-338b-fd24-51e7bd9852c2",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=None, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 5.450585856102407
+  },
+  {
+   "method": "native",
+   "concurrency": 4,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_native_c4.json",
+   "source_sha256": "f8c2c5a81005d07fb359db65815d994f414751073910a53525c971f394185863",
+   "slurm_job_id": "33128",
+   "requests": 384,
+   "aggregate_serving_tps": 889.1117587869693,
+   "mean_request_tps": 192.75462614761042,
+   "wall_seconds": 770.094415278174,
+   "mean_latency_seconds": 7.993233282981237,
+   "mean_ttft_seconds": 0.0811390800117806,
+   "mean_tpot_seconds": 0.005173740698893314,
+   "acceptance": 5.792730470963322,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35823765504,
+   "reserved_bytes": 36240883712,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 3.5196355171501637
+  },
+  {
+   "method": "mapped",
+   "concurrency": 16,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_mapped_c16.json",
+   "source_sha256": "827145ee83cbd4a7604764ca8d82e91b56064d3d8ce108644445b447185076c0",
+   "slurm_job_id": "33142",
+   "requests": 384,
+   "aggregate_serving_tps": 3693.0893134062853,
+   "mean_request_tps": 175.93318031073878,
+   "wall_seconds": 186.73174176877365,
+   "mean_latency_seconds": 7.429616930561072,
+   "mean_ttft_seconds": 0.12922448765675654,
+   "mean_tpot_seconds": 0.006030413612485899,
+   "acceptance": 10.496302720467408,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35771598848,
+   "reserved_bytes": 36781948928,
+   "device": "NVIDIA L40S",
+   "device_uuid": "73eed979-01a9-eca5-b72d-82bdd4505c80",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 2.239459214732051
+  },
+  {
+   "method": "native",
+   "concurrency": 1,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_native_c1.json",
+   "source_sha256": "a31948acfda7877a251c957ea0788e3cf9ac9de4fa119c011418558ca8450233",
+   "slurm_job_id": "33122",
+   "requests": 384,
+   "aggregate_serving_tps": 291.61440901826114,
+   "mean_request_tps": 270.2059848734735,
+   "wall_seconds": 2316.661931330338,
+   "mean_latency_seconds": 6.032792021898786,
+   "mean_ttft_seconds": 0.04564002121818097,
+   "mean_tpot_seconds": 0.0036947029633857217,
+   "acceptance": 5.783518035171794,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35823765504,
+   "reserved_bytes": 36106665984,
+   "device": "NVIDIA L40S",
+   "device_uuid": "12f7af85-991b-338b-fd24-51e7bd9852c2",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 1.8412735261954367
+  },
+  {
+   "method": "ar",
+   "concurrency": 16,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_ar_c16.json",
+   "source_sha256": "8c2ccffbe5bdb5e0017825045b6005f29927f1a823837419fd1df366fa170a38",
+   "slurm_job_id": "33138",
+   "requests": 384,
+   "aggregate_serving_tps": 595.4556409682889,
+   "mean_request_tps": 40.911296887460374,
+   "wall_seconds": 1147.0258286399767,
+   "mean_latency_seconds": 44.555529812234454,
+   "mean_ttft_seconds": 0.1124835744461355,
+   "mean_tpot_seconds": 0.024304966772388983,
+   "acceptance": null,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 37123638272,
+   "reserved_bytes": 37392220160,
+   "device": "NVIDIA L40S",
+   "device_uuid": "183f6210-4d6a-772b-2ffd-86020c920894",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=None, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 5.463248245883733
+  },
+  {
+   "method": "native",
+   "concurrency": 32,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_native_c32.json",
+   "source_sha256": "e6bbed1849f9667cb91da4a1592e267b714f000bec034f910677e75df935d9e8",
+   "slurm_job_id": "33146",
+   "requests": 384,
+   "aggregate_serving_tps": 2439.743363254623,
+   "mean_request_tps": 75.22193848225976,
+   "wall_seconds": 280.0847869049758,
+   "mean_latency_seconds": 20.736439062310335,
+   "mean_ttft_seconds": 0.21031139434732418,
+   "mean_tpot_seconds": 0.013473988999375717,
+   "acceptance": 5.790301541589023,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35823765504,
+   "reserved_bytes": 37132173312,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 4.100463267881423
+  },
+  {
+   "method": "native",
+   "concurrency": 16,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_native_c16.json",
+   "source_sha256": "405626208f3c4f00f6e9568a45aef87392f815f094960d47f160691a40bcbb05",
+   "slurm_job_id": "33140",
+   "requests": 384,
+   "aggregate_serving_tps": 2097.747832777154,
+   "mean_request_tps": 124.67108544865552,
+   "wall_seconds": 332.176245930139,
+   "mean_latency_seconds": 12.8800466613975,
+   "mean_ttft_seconds": 0.12868302327842684,
+   "mean_tpot_seconds": 0.00805496937599839,
+   "acceptance": 5.831983602442901,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 35823765504,
+   "reserved_bytes": 36612079616,
+   "device": "NVIDIA L40S",
+   "device_uuid": "982afc7b-dc07-474c-33c6-fa105688c76e",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=8192, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 3.8517823996953666
+  },
+  {
+   "method": "ar",
+   "concurrency": 1,
+   "source": "experiments/dflash_peak_deployment_20260912/measurements/peak_clients_trial0_full_oracle_ar_c1.json",
+   "source_sha256": "8438de4f46c92e1358af942717068e3f3c06c244664928be57fbc83c463e7002",
+   "slurm_job_id": "33729",
+   "requests": 384,
+   "aggregate_serving_tps": 63.93236515952127,
+   "mean_request_tps": 64.3944743946676,
+   "wall_seconds": 10821.842712586746,
+   "mean_latency_seconds": 28.181618368827912,
+   "mean_ttft_seconds": 0.08601331050158478,
+   "mean_tpot_seconds": 0.015203884573075645,
+   "acceptance": null,
+   "jit_events_during_measurement": 0,
+   "allocated_bytes": 37123638272,
+   "reserved_bytes": 37316722688,
+   "device": "NVIDIA L40S",
+   "device_uuid": "183f6210-4d6a-772b-2ffd-86020c920894",
+   "resolved_configuration": {
+    "profile": "optimized",
+    "compilation": "{'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [8192], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 64, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}",
+    "scheduler": "SchedulerConfig(runner_type='generate', max_num_batched_tokens=8192, max_num_scheduled_tokens=None, max_num_seqs=32, long_prefill_token_threshold=0, enable_chunked_prefill=True, is_multimodal_model=False, max_num_encoder_input_tokens=8192, encoder_cache_size=8192, policy='fcfs', disable_chunked_mm_input=False, scheduler_cls=None, disable_hybrid_kv_cache_manager=False, scheduler_reserve_full_isl=True, watermark=0.0, prefill_schedule_interval=1, async_scheduling=True, stream_interval=1)"
+   },
+   "request_file": "requests_oracle_trial0.json",
+   "trial": "peak_clients_trial0",
+   "warmup_seconds": 19.754565929993987
+  }
+ ],
+ "evidence_cells_matched": [
+  [
+   "mapped",
+   1
+  ],
+  [
+   "mapped",
+   4
+  ],
+  [
+   "mapped",
+   32
+  ],
+  [
+   "native",
+   8
+  ],
+  [
+   "mapped",
+   8
+  ],
+  [
+   "ar",
+   4
+  ],
+  [
+   "ar",
+   32
+  ],
+  [
+   "ar",
+   8
+  ],
+  [
+   "native",
+   4
+  ],
+  [
+   "mapped",
+   16
+  ],
+  [
+   "native",
+   1
+  ],
+  [
+   "ar",
+   16
+  ],
+  [
+   "native",
+   32
+  ],
+  [
+   "native",
+   16
+  ],
+  [
+   "ar",
+   1
+  ]
+ ],
+ "results_files": {
+  "workload.json": "5ef0b7a98c9566869f5dfa4e3f3f17fe2c12888ba81927a9aa73414694c98b3b",
+  "router.json": "8ad08be62a3c785166c273833925efb5944ec940aaaaefb8bf43cafcbc1da445"
+ },
+ "derivation_sources": {
+  "experiments/dflash_body_mixture_20260911/body_runtime.py": "0b10f1aecdc74f7165ef6a1206ab13617c2724e378552e4265eeb5ac50d5f745",
+  "experiments/dflash_fivew_deployment_20260912/body_runtime.py": "b978290a49d04e7f4871b1146e321b67d7bb6a7134a4cbc5d1639ae4e5f5778b",
+  "experiments/dflash_fivew_deployment_20260912/prepare_banks.py": "bbfbbac2b9b701c9ac07fe63b3194b2b66f2444275613784692dc3127584984e"
+ }
+}

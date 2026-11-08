@@ -1,0 +1,27 @@
+{
+ "stage": "micro",
+ "node": "node08",
+ "lanes": [
+  [
+   "micro_main"
+  ]
+ ],
+ "python": "/home/yashas.kotre/.venv/bin/python",
+ "jobs": 1,
+ "gpu_jobs": 1,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.25,
+ "time_limit_envelope_gpu_hours": 0.67,
+ "wall_minutes_estimate": 15.0,
+ "job_table": [
+  {
+   "name": "micro_main",
+   "est": 15,
+   "limit": 40,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "48G",
+   "after": []
+  }
+ ]
+}

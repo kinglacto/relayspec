@@ -1,0 +1,28 @@
+{
+ "t3_sha256": "2e719bff36beb59e2469e1269bb15bff5d0c1a0097c2d9382ea8a9678343cb4a",
+ "t4_sha256": "b590bea58a9a282e4c3584918c7f6d26537d50a82eaa2acd3c4e03f48ee84509",
+ "fields": {
+  "target_model_id": "configs/T3.json",
+  "target_width_expected": "configs/T3.json",
+  "target_model": "configs/T3.json",
+  "target_revision": "configs/T3.json",
+  "target_layers": "configs/T3.json",
+  "eval": "configs/T3.json",
+  "warmup": "configs/T3.json",
+  "max_context": "configs/T3.json",
+  "response_cap": "configs/T3.json",
+  "eval_cap": "configs/T3.json",
+  "source_model_id": "configs/T4.json",
+  "source_width_expected": "configs/T4.json",
+  "source_model": "configs/T4.json",
+  "source_draft": "configs/T4.json",
+  "source_revision": "configs/T4.json",
+  "source_draft_revision": "configs/T4.json",
+  "source_layers": "configs/T4.json",
+  "tokenizer_contract": "configs/T4.json",
+  "mask_token_id": "configs/T4.json",
+  "initialization": "configs/T4.json",
+  "native_layers": "= target_layers (configs/T3.json native_layers)",
+  "required_pin_files": "T3 target entries only"
+ }
+}

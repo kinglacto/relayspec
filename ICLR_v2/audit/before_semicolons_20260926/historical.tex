@@ -1,0 +1,27 @@
+\section{Separate cross-size study with validated target outputs}\label{app:historical}
+This appendix reports a separate experiment: it transfers a Qwen3-4B DFlash drafter to Qwen3-8B using the same five bias-free input maps, but a different NuminaMath cohort, position-batched fitting, and batch-invariant vLLM evaluation. It is not a new run of Table~\ref{tab:main} and its measurements use their own denominator throughout.
+
+\subsection{Data and fitting}
+The cohort is drawn from \texttt{AI-MO/NuminaMath-CoT}, deduplicated by normalized template hashing to 157,402 groups, yielding 16,384 train / 256 development / 4,096 evaluation-reserve problems; only the first 128 reserve problems are evaluated. The target generates greedy, non-thinking responses capped at 4,096 tokens; a deterministic sample selects one position per group of four positions, fixed across epochs, at feature taps $[1,9,17,25,33]$.
+
+Five $2560\times4096$ maps use relative per-stream and normalized-context reconstruction (Equation~\ref{eq:mse}). Training uses Xavier initialization, AdamW at learning rate 0.001, three epochs, and 2,048 selected positions per batch.
+
+\subsection{Output validation and results}
+All 22 recorded rows (20 mapped pipelines and two controls) return the same 124,899 target tokens and finish reasons as autoregressive decoding on their 128 evaluated prompts. Table~\ref{tab:historical-results} gives pooled throughput for the context-only (C) and context/embedding/head (C+E+H) variants against this validated cohort.
+\begin{table}[htbp]\centering\small
+\caption{Historical context-only (C) and context/embedding/head (C+E+H) transfer, own matched controls, 128 NuminaMath prompts. Throughput is pooled tokens/s.}
+\label{tab:historical-results}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Variant & Tokens/s & $\times$AR & $\times$native & $\tau$\\\midrule
+Native 8B drafter &163.23&6.222&1.000&7.274\\
+C, 1,024 examples &159.88&6.094&0.980&6.743\\
+C, 4,096 examples &167.38&6.380&1.025&7.062\\
+C, 8,192 examples &167.30&6.377&1.025&7.069\\
+C, 16,384 examples &167.60&6.389&1.027&7.078\\\midrule
+C+E+H, 1,024 &91.60&3.492&0.561&3.846\\
+C+E+H, 16,384 &131.23&5.002&0.804&5.533\\\bottomrule
+\end{tabular}
+\end{table}
+E and H are independent additional fits (10.5M parameters each) that replace more of the inherited interface; they did not improve on the context-only variant here.
+
+A matched rollout-length control (32 uniformly spaced positions per sequence, three epochs) gives $6.310\times$ AR at a 512-token response cap and $6.308\times$ at a 4,096-token cap, so longer training rollouts gave no measured gain in this comparison. This concerns training response length; KiCad's evaluation length is addressed separately in Appendix~\ref{app:lengths}. The paired-prompt bootstrap interval for throughput relative to native is $[1.019,1.035]$ from 2,000 resamples.

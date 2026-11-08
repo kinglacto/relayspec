@@ -1,0 +1,463 @@
+{
+ "stage": "eval_preflight",
+ "node": "node08",
+ "lanes": 4,
+ "o1": false,
+ "jobs": 18,
+ "gpu_jobs": 18,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.35,
+ "time_limit_envelope_gpu_hours": 4.5,
+ "estimated_wall_hours": 0.09,
+ "max_concurrent_gpus": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "evpf_kicad_kicad_mapped",
+     "evpf_nanocoder_kicad_mapped",
+     "evpf_math_math_mapped",
+     "evpf_nanocoder_math_mapped"
+    ],
+    [
+     "evpf_kicad_kicad_native",
+     "evpf_nanocoder_kicad_native",
+     "evpf_math_math_native",
+     "evpf_nanocoder_math_native"
+    ],
+    [
+     "evpf_math_kicad_mapped",
+     "evpf_kicad_math_mapped",
+     "evpf_kicad_nanocoder_mapped",
+     "evpf_math_nanocoder_mapped",
+     "evpf_nanocoder_nanocoder_mapped"
+    ],
+    [
+     "evpf_math_kicad_native",
+     "evpf_kicad_math_native",
+     "evpf_kicad_nanocoder_native",
+     "evpf_math_nanocoder_native",
+     "evpf_nanocoder_nanocoder_native"
+    ]
+   ],
+   "wall_minutes": 5.5,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "evpf_math_math_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "math",
+    "--workload",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_math_math_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "math",
+    "--workload",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_math_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_math_kicad_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "math",
+    "--workload",
+    "kicad",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.5,
+   "after": []
+  },
+  "evpf_math_kicad_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "math",
+    "--workload",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_math_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.5,
+   "after": []
+  },
+  "evpf_math_nanocoder_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "math",
+    "--workload",
+    "nanocoder",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_math_nanocoder_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "math",
+    "--workload",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_math_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_kicad_kicad_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "kicad",
+    "--workload",
+    "kicad",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.5,
+   "after": []
+  },
+  "evpf_kicad_kicad_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "kicad",
+    "--workload",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_kicad_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.5,
+   "after": []
+  },
+  "evpf_kicad_math_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "kicad",
+    "--workload",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_kicad_math_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "kicad",
+    "--workload",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_kicad_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_kicad_nanocoder_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "kicad",
+    "--workload",
+    "nanocoder",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_kicad_nanocoder_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "kicad",
+    "--workload",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_kicad_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_nanocoder_nanocoder_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "nanocoder",
+    "--workload",
+    "nanocoder",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_nanocoder_nanocoder_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "nanocoder",
+    "--workload",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_nanocoder_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_nanocoder_math_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "nanocoder",
+    "--workload",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_nanocoder_math_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "nanocoder",
+    "--workload",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_nanocoder_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.0,
+   "after": []
+  },
+  "evpf_nanocoder_kicad_native": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "nanocoder",
+    "--workload",
+    "kicad",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.5,
+   "after": []
+  },
+  "evpf_nanocoder_kicad_mapped": {
+   "args": [
+    "rebuttal/runs/l45_maps_vs_lora_20261107/l45_eval.py",
+    "--domain",
+    "nanocoder",
+    "--workload",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_nanocoder_subset43_maps_full_lr1e-3/export/model.safetensors",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 15,
+   "est": 1.5,
+   "after": []
+  }
+ }
+}

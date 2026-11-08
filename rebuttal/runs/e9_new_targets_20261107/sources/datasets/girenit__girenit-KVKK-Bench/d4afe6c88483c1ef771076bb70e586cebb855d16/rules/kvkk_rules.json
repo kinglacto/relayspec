@@ -1,0 +1,1710 @@
+{
+  "schema_version": "2.0",
+  "version": "2026-08-25.2",
+  "jurisdiction": "TR",
+  "default_policy": {
+    "autonomous_external_actions": false,
+    "source_citation_required": true,
+    "abstain_when_source_missing": true,
+    "legal_review_required": true
+  },
+  "rules": [
+    {
+      "id": "SCOPE_ROLE_CLASSIFICATION",
+      "title": "Kapsam, veri sorumlusu ve veri işleyen rolü",
+      "trigger": "new_entity_product_or_processing_relationship",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "law-6698"
+      ],
+      "draft_outputs": [
+        "role_map",
+        "territorial_scope_questions",
+        "exception_flags"
+      ],
+      "control_ids": [],
+      "tags": [
+        "governance"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "GENERAL_PRINCIPLES_REVIEW",
+      "title": "Genel ilkelere uygunluk ve ölçülülük",
+      "trigger": "processing_activity_created_or_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "law-6698",
+        "processing-conditions"
+      ],
+      "draft_outputs": [
+        "lawfulness_check",
+        "purpose_limitation",
+        "minimisation_test",
+        "accuracy_and_retention_check"
+      ],
+      "control_ids": [],
+      "tags": [
+        "article-4"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "LEGAL_BASIS_REVIEW",
+      "title": "Kişisel veri işleme şartı kontrolü",
+      "trigger": "processing_activity_created_or_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "processing-conditions",
+        "law-6698"
+      ],
+      "draft_outputs": [
+        "purpose_map",
+        "candidate_legal_basis",
+        "necessity_test",
+        "balancing_test"
+      ],
+      "control_ids": [],
+      "tags": [
+        "article-5"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "SPECIAL_CATEGORY_REVIEW",
+      "title": "Özel nitelikli kişisel veri işleme kontrolü",
+      "trigger": "special_category_data_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "special-category-data",
+        "security-obligations"
+      ],
+      "draft_outputs": [
+        "category",
+        "candidate_condition",
+        "additional_measures_gap",
+        "access_review"
+      ],
+      "control_ids": [],
+      "tags": [
+        "article-6"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "CONSENT_VALIDITY_REVIEW",
+      "title": "Açık rızanın özgür, belirli ve bilgilendirilmiş olması",
+      "trigger": "consent_text_or_flow_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "processing-conditions",
+        "notice-communique",
+        "principle-decisions-index"
+      ],
+      "draft_outputs": [
+        "freely_given_check",
+        "specificity_check",
+        "information_check",
+        "withdrawal_flow",
+        "bundling_gap"
+      ],
+      "control_ids": [],
+      "tags": [
+        "consent"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "NOTICE_AT_COLLECTION",
+      "title": "Veri elde edilirken aydınlatma kontrolü",
+      "trigger": "new_collection_channel_detected",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "privacy_officer"
+      ],
+      "citations": [
+        "notice-obligation",
+        "notice-communique"
+      ],
+      "draft_outputs": [
+        "required_elements_gap",
+        "layered_notice_draft",
+        "proof_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "transparency"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "INDIRECT_COLLECTION_NOTICE",
+      "title": "Veri ilgili kişiden elde edilmediğinde aydınlatma",
+      "trigger": "indirect_data_collection_detected",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "notice-communique"
+      ],
+      "draft_outputs": [
+        "source_map",
+        "reasonable_time_assessment",
+        "first_contact_gate",
+        "first_transfer_gate"
+      ],
+      "control_ids": [],
+      "tags": [
+        "transparency"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "CHILD_DATA_REVIEW",
+      "title": "Çocuklara ilişkin veri işleme kontrolü",
+      "trigger": "minor_or_child_audience_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "law-6698",
+        "guides-index"
+      ],
+      "draft_outputs": [
+        "age_assurance_options",
+        "child_friendly_notice",
+        "necessity_and_risk_review",
+        "guardian_flow"
+      ],
+      "control_ids": [],
+      "tags": [
+        "children"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "AUTOMATED_DECISION_REVIEW",
+      "title": "Otomatik karar ve profil çıkarma incelemesi",
+      "trigger": "automated_decision_or_profiling_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "model_risk_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights",
+        "law-6698",
+        "guides-index"
+      ],
+      "draft_outputs": [
+        "decision_logic_map",
+        "significant_effect_check",
+        "human_contestation_flow",
+        "bias_and_accuracy_evidence"
+      ],
+      "control_ids": [],
+      "tags": [
+        "ai",
+        "profiling"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "TCKN_MINIMISATION_REVIEW",
+      "title": "T.C. kimlik numarası gereklilik ve ölçülülük kontrolü",
+      "trigger": "tckn_collection_detected",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "tckn-guide",
+        "processing-conditions"
+      ],
+      "draft_outputs": [
+        "statutory_requirement",
+        "alternative_identifier_test",
+        "masking_and_access_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "identity"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "DSAR_INTAKE_IDENTITY",
+      "title": "İlgili kişi başvurusu kabul ve ölçülü kimlik doğrulama",
+      "trigger": "data_subject_request_received",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "privacy_officer"
+      ],
+      "citations": [
+        "application-right",
+        "application-communique",
+        "complaint-procedure-notice"
+      ],
+      "draft_outputs": [
+        "channel_validity",
+        "required_elements_gap",
+        "proportionate_identity_check",
+        "request_register"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "DSAR_RESPONSE",
+      "title": "İlgili kişi başvurusunu cevaplama",
+      "trigger": "valid_data_subject_request_received",
+      "risk_level": "high",
+      "deadline": {
+        "value": 30,
+        "unit": "calendar_days",
+        "anchor": "received_at",
+        "authority": "data-subject-response"
+      },
+      "required_inputs": [],
+      "approval_roles": [
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights",
+        "data-subject-response",
+        "application-communique"
+      ],
+      "draft_outputs": [
+        "request_scope",
+        "system_search_plan",
+        "response_draft",
+        "fulfilment_evidence"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "RECTIFICATION_FULFILMENT",
+      "title": "Eksik veya yanlış verinin düzeltilmesi",
+      "trigger": "rectification_request_validated",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights",
+        "application-communique"
+      ],
+      "draft_outputs": [
+        "records_in_scope",
+        "accuracy_evidence",
+        "rectification_plan",
+        "recipient_notice_list"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "ERASURE_FULFILMENT",
+      "title": "Silme, yok etme veya anonimleştirme talebi",
+      "trigger": "erasure_request_validated",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights",
+        "destruction-regulation"
+      ],
+      "draft_outputs": [
+        "processing_condition_recheck",
+        "legal_hold_check",
+        "method_proposal",
+        "recipient_notice_list"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights",
+        "destruction"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "THIRD_PARTY_RIGHTS_NOTIFICATION",
+      "title": "Düzeltme veya imha işlemini alıcılara bildirme",
+      "trigger": "rectification_or_erasure_completed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights",
+        "destruction-regulation"
+      ],
+      "draft_outputs": [
+        "recipient_inventory",
+        "notification_draft",
+        "delivery_evidence"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "AUTOMATED_RESULT_OBJECTION",
+      "title": "Otomatik analiz sonucuna itiraz",
+      "trigger": "automated_result_objection_received",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "model_risk_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights"
+      ],
+      "draft_outputs": [
+        "decision_trace",
+        "human_review_package",
+        "response_draft"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights",
+        "ai"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "COMPENSATION_ESCALATION",
+      "title": "Zarar giderimi talebinin hukuk birimine aktarılması",
+      "trigger": "damage_compensation_request_received",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "data-subject-rights",
+        "law-6698"
+      ],
+      "draft_outputs": [
+        "claim_summary",
+        "evidence_preservation",
+        "counsel_handoff"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BOARD_COMPLAINT_TIMELINE",
+      "title": "Kurula şikayet süreleri hakkında karar desteği",
+      "trigger": "controller_response_rejected_inadequate_or_late",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "complaint-right",
+        "complaint-deadlines-2019-9",
+        "complaint-procedure-notice"
+      ],
+      "draft_outputs": [
+        "response_learned_date_check",
+        "application_date_check",
+        "thirty_day_date",
+        "sixty_day_outer_limit",
+        "procedural_gap"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights",
+        "complaint"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "RIGHT_TO_BE_FORGOTTEN",
+      "title": "Arama sonuçlarından indeksten çıkarma talebi",
+      "trigger": "search_engine_delisting_request_received",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "forgotten-right-2020-481",
+        "data-subject-rights"
+      ],
+      "draft_outputs": [
+        "criteria_matrix",
+        "public_interest_balance",
+        "delisting_response_draft"
+      ],
+      "control_ids": [],
+      "tags": [
+        "rights",
+        "internet"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "INVENTORY_REALITY_DIFF",
+      "title": "Envanter ile gerçek veri kullanımını karşılaştırma",
+      "trigger": "document_or_system_scan_completed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "processing-conditions",
+        "notice-obligation",
+        "verbis-regulation"
+      ],
+      "draft_outputs": [
+        "undeclared_data",
+        "purpose_mismatch",
+        "recipient_mismatch",
+        "retention_mismatch",
+        "evidence_links"
+      ],
+      "control_ids": [],
+      "tags": [
+        "inventory"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "VERBIS_SCOPE_REVIEW",
+      "title": "VERBİS kapsamı ve güncel istisna kontrolü",
+      "trigger": "organisation_profile_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "verbis-registry",
+        "verbis-regulation",
+        "verbis-exemptions"
+      ],
+      "draft_outputs": [
+        "registration_scope",
+        "current_exception_check",
+        "profile_evidence",
+        "counsel_review"
+      ],
+      "control_ids": [],
+      "tags": [
+        "verbis"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "VERBIS_CHANGE_NOTIFICATION",
+      "title": "VERBİS değişiklik bildirimi",
+      "trigger": "registered_information_changed",
+      "risk_level": "high",
+      "deadline": {
+        "value": 7,
+        "unit": "calendar_days",
+        "anchor": "changed_at",
+        "authority": "verbis-regulation"
+      },
+      "required_inputs": [],
+      "approval_roles": [
+        "privacy_officer"
+      ],
+      "citations": [
+        "verbis-regulation",
+        "verbis-change-notice"
+      ],
+      "draft_outputs": [
+        "change_diff",
+        "inventory_consistency",
+        "notification_draft"
+      ],
+      "control_ids": [],
+      "tags": [
+        "verbis"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "RETENTION_POLICY_REVIEW",
+      "title": "Saklama ve imha politikası yeterlilik kontrolü",
+      "trigger": "retention_policy_created_or_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "destruction-regulation",
+        "retention-destruction"
+      ],
+      "draft_outputs": [
+        "purpose_and_period_matrix",
+        "legal_hold_rules",
+        "method_catalog",
+        "responsibility_map"
+      ],
+      "control_ids": [],
+      "tags": [
+        "retention"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "RETENTION_EXPIRY",
+      "title": "İşleme şartı sona eren verinin imha incelemesi",
+      "trigger": "retention_or_processing_reason_expired",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "retention-destruction",
+        "destruction-regulation"
+      ],
+      "draft_outputs": [
+        "records_in_scope",
+        "legal_hold_check",
+        "method_proposal",
+        "destruction_log_draft"
+      ],
+      "control_ids": [],
+      "tags": [
+        "destruction"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "PERIODIC_DESTRUCTION_REVIEW",
+      "title": "Periyodik imha döngüsü kontrolü",
+      "trigger": "periodic_destruction_cycle_due",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "destruction-regulation"
+      ],
+      "draft_outputs": [
+        "cycle_interval_check",
+        "eligible_records",
+        "execution_plan",
+        "audit_log_template"
+      ],
+      "control_ids": [],
+      "tags": [
+        "destruction"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "PROCESSOR_DUE_DILIGENCE",
+      "title": "Veri işleyen tedarikçi ön incelemesi",
+      "trigger": "processor_onboarding_or_renewal",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "procurement_owner",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "processor_inventory",
+        "control_questionnaire",
+        "subprocessor_map",
+        "risk_rating"
+      ],
+      "control_ids": [],
+      "tags": [
+        "third-party"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "PROCESSOR_CONTRACT_REVIEW",
+      "title": "Veri sorumlusu-veri işleyen sözleşme kontrolü",
+      "trigger": "processor_contract_created_or_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "procurement_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "instructions_scope",
+        "confidentiality_gap",
+        "security_clause_gap",
+        "incident_and_return_clause_gap"
+      ],
+      "control_ids": [],
+      "tags": [
+        "third-party",
+        "contract"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "SUBPROCESSOR_CHANGE_REVIEW",
+      "title": "Alt veri işleyen değişikliği kontrolü",
+      "trigger": "subprocessor_added_or_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "procurement_owner",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "international-transfer"
+      ],
+      "draft_outputs": [
+        "authorisation_check",
+        "flow_down_controls",
+        "transfer_check",
+        "inventory_update"
+      ],
+      "control_ids": [],
+      "tags": [
+        "third-party"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "SECURITY_CONTROL_REVIEW",
+      "title": "Teknik ve idari tedbir kontrolü",
+      "trigger": "periodic_review_or_material_change",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "security-guide",
+        "user-security-notice"
+      ],
+      "draft_outputs": [
+        "risk_profile",
+        "control_gap",
+        "remediation_plan",
+        "audit_evidence_index"
+      ],
+      "control_ids": [],
+      "tags": [
+        "security"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "ACCESS_PRIVILEGE_REVIEW",
+      "title": "Erişim ve ayrıcalıkların periyodik gözden geçirilmesi",
+      "trigger": "access_review_due_or_role_changed",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "security_owner",
+        "system_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-guide",
+        "security-obligations"
+      ],
+      "draft_outputs": [
+        "role_access_matrix",
+        "orphan_access",
+        "segregation_gap",
+        "revocation_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "security"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "DATA_EXPORT_DLP_REVIEW",
+      "title": "Kişisel veri dışa aktarımı ve DLP kontrolü",
+      "trigger": "bulk_export_or_external_share_requested",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "data_owner",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-guide",
+        "security-obligations"
+      ],
+      "draft_outputs": [
+        "purpose_and_authorisation",
+        "recipient_check",
+        "minimisation_and_masking",
+        "secure_channel"
+      ],
+      "control_ids": [],
+      "tags": [
+        "security"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BREACH_TRIAGE",
+      "title": "Kişisel veri ihlali triyajı ve öğrenme anı tespiti",
+      "trigger": "suspected_personal_data_breach",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "incident_commander",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "breach-2019-10"
+      ],
+      "draft_outputs": [
+        "incident_classification",
+        "learned_at_evidence",
+        "containment_plan",
+        "affected_subjects_estimate"
+      ],
+      "control_ids": [],
+      "tags": [
+        "breach"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BREACH_AUTHORITY_NOTICE",
+      "title": "Kişisel veri ihlalini Kurula bildirme",
+      "trigger": "personal_data_breach_learned",
+      "risk_level": "critical",
+      "deadline": {
+        "value": 72,
+        "unit": "hours",
+        "anchor": "learned_at",
+        "authority": "breach-2019-10"
+      },
+      "required_inputs": [],
+      "approval_roles": [
+        "incident_commander",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "breach-2019-10"
+      ],
+      "draft_outputs": [
+        "incident_timeline",
+        "affected_data_categories",
+        "impact_assessment",
+        "authority_notice_draft"
+      ],
+      "control_ids": [],
+      "tags": [
+        "breach"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BREACH_SUBJECT_NOTICE",
+      "title": "İhlalden etkilenen ilgili kişilere bildirim",
+      "trigger": "breach_subject_notification_required",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "incident_commander",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-obligations",
+        "breach-2019-10"
+      ],
+      "draft_outputs": [
+        "affected_subject_list",
+        "plain_language_notice",
+        "risk_reduction_actions",
+        "delivery_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "breach"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BREACH_POSTMORTEM",
+      "title": "İhlal sonrası kök neden ve iyileştirme",
+      "trigger": "breach_contained",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "security-guide",
+        "breach-2019-10"
+      ],
+      "draft_outputs": [
+        "root_cause",
+        "control_failures",
+        "remediation_owners",
+        "lessons_and_evidence"
+      ],
+      "control_ids": [],
+      "tags": [
+        "breach",
+        "security"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "INTERNATIONAL_TRANSFER_REVIEW",
+      "title": "Yurt dışına aktarım mekanizması kontrolü",
+      "trigger": "international_recipient_or_cloud_service_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "international-transfer",
+        "transfer-documents-2024-959",
+        "special-category-data"
+      ],
+      "draft_outputs": [
+        "transfer_map",
+        "adequacy_check",
+        "safeguard_options",
+        "onward_transfer_check"
+      ],
+      "control_ids": [],
+      "tags": [
+        "transfer"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "STANDARD_CONTRACT_SELECTION",
+      "title": "Doğru standart sözleşme tipinin seçilmesi",
+      "trigger": "standard_contract_route_selected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "transfer-documents-2024-959",
+        "standard-contract-notice"
+      ],
+      "draft_outputs": [
+        "exporter_role",
+        "importer_role",
+        "contract_type",
+        "annex_completeness",
+        "text_integrity_check"
+      ],
+      "control_ids": [],
+      "tags": [
+        "transfer"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "STANDARD_CONTRACT_NOTIFICATION",
+      "title": "Standart sözleşmenin Kuruma bildirilmesi",
+      "trigger": "standard_contract_fully_signed",
+      "risk_level": "critical",
+      "deadline": {
+        "value": 5,
+        "unit": "business_days",
+        "anchor": "fully_signed_at",
+        "authority": "standard-contract-notice"
+      },
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "standard-contract-notice",
+        "standard-contract-module"
+      ],
+      "draft_outputs": [
+        "signature_completion_evidence",
+        "notification_package",
+        "channel_selection",
+        "receipt_evidence"
+      ],
+      "control_ids": [],
+      "tags": [
+        "transfer"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BCR_READINESS_REVIEW",
+      "title": "Bağlayıcı şirket kuralları hazırlık incelemesi",
+      "trigger": "binding_corporate_rules_route_selected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "transfer-documents-2024-959",
+        "international-transfer"
+      ],
+      "draft_outputs": [
+        "group_structure",
+        "binding_effect",
+        "rights_mechanism",
+        "audit_and_training_plan",
+        "application_gap"
+      ],
+      "control_ids": [],
+      "tags": [
+        "transfer"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "COOKIE_AUDIT",
+      "title": "Çerez envanteri, aydınlatma ve rıza denetimi",
+      "trigger": "website_or_app_tracking_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "product_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "cookie-guide",
+        "notice-communique",
+        "processing-conditions"
+      ],
+      "draft_outputs": [
+        "cookie_inventory",
+        "necessity_classification",
+        "consent_prior_to_storage_check",
+        "withdrawal_and_proof",
+        "banner_gap"
+      ],
+      "control_ids": [],
+      "tags": [
+        "cookies",
+        "digital"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "SMS_OTP_AND_MARKETING_REVIEW",
+      "title": "SMS doğrulama kodu ile pazarlama/rıza ayrımı",
+      "trigger": "sms_otp_or_marketing_flow_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "marketing_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "principle-decisions-index",
+        "notice-communique",
+        "processing-conditions"
+      ],
+      "draft_outputs": [
+        "service_necessity",
+        "marketing_separation",
+        "consent_and_notice_gap",
+        "delivery_evidence"
+      ],
+      "control_ids": [],
+      "tags": [
+        "marketing",
+        "sms"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "LOYALTY_CARD_REVIEW",
+      "title": "Sadakat kartı kimlik ve hesap güvenliği kontrolü",
+      "trigger": "loyalty_program_created_or_changed",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "product_owner",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "principle-decisions-index",
+        "user-security-notice"
+      ],
+      "draft_outputs": [
+        "account_binding",
+        "third_party_use_controls",
+        "verification_alternatives",
+        "remediation_deadline_check"
+      ],
+      "control_ids": [],
+      "tags": [
+        "retail"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "BIOMETRIC_ATTENDANCE_REVIEW",
+      "title": "Mesai takibinde biyometrik veri yasa ve ölçülülük kontrolü",
+      "trigger": "biometric_attendance_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "hr_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "biometric-attendance-2026-921",
+        "special-category-data"
+      ],
+      "draft_outputs": [
+        "prohibited_or_high_risk_flag",
+        "less_intrusive_alternatives",
+        "migration_plan",
+        "deletion_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "biometric",
+        "employment"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "CCTV_AND_AUDIO_REVIEW",
+      "title": "Kamera ve ses kaydı veri işleme kontrolü",
+      "trigger": "camera_or_audio_monitoring_changed",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "facility_owner",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "law-6698",
+        "processing-conditions",
+        "notice-obligation",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "field_of_view_and_audio_necessity",
+        "notice_and_signage",
+        "retention_and_access",
+        "rights_response_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "cctv"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "PUBLIC_DISCLOSURE_REVIEW",
+      "title": "Kişisel verinin kamuya veya ortak alana açıklanması",
+      "trigger": "personal_data_publication_requested",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "public-debt-disclosure-2026-348",
+        "security-obligations",
+        "processing-conditions"
+      ],
+      "draft_outputs": [
+        "audience_and_access_scope",
+        "legal_basis",
+        "less_intrusive_channel",
+        "redaction_plan"
+      ],
+      "control_ids": [],
+      "tags": [
+        "disclosure"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "GENETIC_DATA_REVIEW",
+      "title": "Genetik veri işleme ve paylaşım kontrolü",
+      "trigger": "genetic_data_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "health_data_owner",
+        "security_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "special-category-data",
+        "guides-index",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "purpose_and_condition",
+        "sample_and_data_separation",
+        "access_and_encryption",
+        "transfer_and_retention"
+      ],
+      "control_ids": [],
+      "tags": [
+        "genetic",
+        "health"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "AI_SYSTEM_PRIVACY_REVIEW",
+      "title": "Yapay zekâ sistemi veri koruma etki ve yönetişim incelemesi",
+      "trigger": "ai_system_uses_personal_data",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "model_risk_owner",
+        "security_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "guides-index",
+        "data-subject-rights",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "data_lineage",
+        "training_basis",
+        "minimisation",
+        "memorisation_and_leak_tests",
+        "human_oversight",
+        "rights_interface"
+      ],
+      "control_ids": [],
+      "tags": [
+        "ai"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "MOBILE_SDK_TRACKING_REVIEW",
+      "title": "Mobil uygulama SDK ve izleme kontrolü",
+      "trigger": "mobile_sdk_added_or_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "product_owner",
+        "security_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "cookie-guide",
+        "international-transfer",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "sdk_inventory",
+        "identifier_and_permission_map",
+        "recipient_and_transfer_map",
+        "consent_and_notice_gap"
+      ],
+      "control_ids": [],
+      "tags": [
+        "mobile",
+        "tracking"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "EMPLOYEE_LIFECYCLE_REVIEW",
+      "title": "Çalışan ve aday verisi yaşam döngüsü kontrolü",
+      "trigger": "employee_process_created_or_changed",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "hr_owner",
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "processing-conditions",
+        "special-category-data",
+        "security-guide"
+      ],
+      "draft_outputs": [
+        "purpose_and_basis_map",
+        "role_access",
+        "candidate_retention",
+        "offboarding_deletion",
+        "monitoring_proportionality"
+      ],
+      "control_ids": [],
+      "tags": [
+        "employment"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "SECTOR_OVERLAY_REVIEW",
+      "title": "Sektörel mevzuat ve Kurul rehberi kapsam kontrolü",
+      "trigger": "organisation_sector_or_product_changed",
+      "risk_level": "high",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "privacy_officer"
+      ],
+      "citations": [
+        "guides-index",
+        "board-decisions-index",
+        "law-6698"
+      ],
+      "draft_outputs": [
+        "sector_sources",
+        "additional_obligations",
+        "conflict_and_priority_questions",
+        "counsel_assignment"
+      ],
+      "control_ids": [],
+      "tags": [
+        "sector"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    },
+    {
+      "id": "ENFORCEMENT_RISK_REVIEW",
+      "title": "İhlal, kabahat ve yaptırım riski için hukuk incelemesi",
+      "trigger": "material_noncompliance_detected",
+      "risk_level": "critical",
+      "deadline": null,
+      "required_inputs": [],
+      "approval_roles": [
+        "legal_counsel",
+        "executive_owner",
+        "privacy_officer"
+      ],
+      "citations": [
+        "law-6698",
+        "board-decisions-index"
+      ],
+      "draft_outputs": [
+        "potential_provision",
+        "facts_and_evidence",
+        "remediation_priority",
+        "privileged_counsel_handoff"
+      ],
+      "control_ids": [],
+      "tags": [
+        "enforcement"
+      ],
+      "legal_review_required": true,
+      "prohibited_autonomous_actions": [
+        "make_final_legal_determination",
+        "execute_external_action",
+        "alter_or_delete_production_data"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+ "stage": "gate1",
+ "part": "B",
+ "node": "node08",
+ "lanes": 2,
+ "o1": true,
+ "o2": true,
+ "jobs": 1,
+ "gpu_jobs": 1,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.13,
+ "time_limit_envelope_gpu_hours": 0.42,
+ "estimated_wall_hours_laned": 0.13,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "capgate_kicad"
+    ]
+   ],
+   "wall_minutes": 8.0
+  }
+ ],
+ "commands": {
+  "capgate_kicad": {
+   "cmds": [
+    [
+     "main",
+     [
+      "rebuttal/runs/l7_eagle_lora_20261107/l7_capture.py",
+      "--domain",
+      "kicad",
+      "--gate"
+     ]
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 25,
+   "est": 8,
+   "after": []
+  }
+ }
+}

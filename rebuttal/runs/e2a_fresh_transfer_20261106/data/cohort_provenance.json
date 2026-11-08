@@ -1,0 +1,136 @@
+{
+ "seed": 20260911,
+ "count": 128,
+ "max_prompt_tokens_both_families": 3056,
+ "llama_date_string": "11 Sep 2026",
+ "qwen_tokenizer": "model_staging/dflash_qwen3_8b/target",
+ "qwen_tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+ "llama_tokenizer": {
+  "repo": "unsloth/Llama-3.1-8B-Instruct",
+  "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "files": {
+   "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465",
+   "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+   "config.json": "ad98082c6bc4ea7078915219241814762be259de16d6ca5f170ba02820b3928b"
+  }
+ },
+ "exposure_index_sha256": "b3413c4d472d8c868266bc96e6467576170f27bb23f627b415c8ddd22030d72a",
+ "sources_receipt_sha256": "01f3daaa79b1ce94e79e997b34ead01c95154e8fe906029911c2c54a0345b002",
+ "workloads": {
+  "math": {
+   "candidates": 5000,
+   "historical_last_position": 313,
+   "selected": 128,
+   "inspected_after_start": 311,
+   "skipped": {
+    "exposed_group_or_other_workload": 179,
+    "duplicate_or_empty": 4
+   },
+   "files": {
+    "qwen": {
+     "path": "data/qwen/math_fresh.json",
+     "sha256": "0bf34ca87f6452f79322686db646854c45e855dd710e42a4de1478e833932e93",
+     "prompt_tokens_mean": 96.4296875,
+     "prompt_tokens_max": 615
+    },
+    "llama": {
+     "path": "data/llama/math_fresh.json",
+     "sha256": "9fb55f623fb58482b01caaf0124be2c4384937f29ac84651a556b492545c9c42",
+     "prompt_tokens_mean": 117.484375,
+     "prompt_tokens_max": 623
+    }
+   }
+  },
+  "gsm": {
+   "candidates": 1319,
+   "historical_last_position": 511,
+   "selected": 128,
+   "inspected_after_start": 182,
+   "skipped": {
+    "exposed_group_or_other_workload": 54
+   },
+   "files": {
+    "qwen": {
+     "path": "data/qwen/gsm_fresh.json",
+     "sha256": "719aea840947d8a89577660984e1b2a5bb25039e477c2402e6e76656116650cf",
+     "prompt_tokens_mean": 86.609375,
+     "prompt_tokens_max": 166
+    },
+    "llama": {
+     "path": "data/llama/gsm_fresh.json",
+     "sha256": "1d409d9d57afe264b9d90dd3bba200fcf48ac0a712bf1eb820183d0f1b63a71f",
+     "prompt_tokens_mean": 107.0390625,
+     "prompt_tokens_max": 184
+    }
+   }
+  },
+  "code": {
+   "candidates": 1055,
+   "historical_last_position": 259,
+   "selected": 128,
+   "inspected_after_start": 128,
+   "skipped": {},
+   "files": {
+    "qwen": {
+     "path": "data/qwen/code_fresh.json",
+     "sha256": "f48a7224012d171361a5c8d7f4ac8ad167cbd84d8508bb3dc7239bdba28efa78",
+     "prompt_tokens_mean": 559.203125,
+     "prompt_tokens_max": 1844
+    },
+    "llama": {
+     "path": "data/llama/code_fresh.json",
+     "sha256": "4160db22fe5a7486af0cac5185c9a0459049d6a80de06e1095fa918406d77cb0",
+     "prompt_tokens_mean": 552.625,
+     "prompt_tokens_max": 1574
+    }
+   }
+  },
+  "chat": {
+   "candidates": 9929,
+   "historical_last_position": -1,
+   "selected": 128,
+   "inspected_after_start": 256,
+   "skipped": {
+    "exposed_group_or_other_workload": 128
+   },
+   "files": {
+    "qwen": {
+     "path": "data/qwen/chat_fresh.json",
+     "sha256": "744e07085f6fd40eb093546ad70f7e4873e4c2eba0b414027db078d49ab2f3e4",
+     "prompt_tokens_mean": 88.25,
+     "prompt_tokens_max": 859
+    },
+    "llama": {
+     "path": "data/llama/chat_fresh.json",
+     "sha256": "c0b7f52b665cf6b2c340955996958037484b770fa8c40aa4289cb1eb774ab6ad",
+     "prompt_tokens_mean": 110.3828125,
+     "prompt_tokens_max": 863
+    }
+   }
+  },
+  "codealpaca": {
+   "candidates": 2003,
+   "historical_last_position": -1,
+   "selected": 128,
+   "inspected_after_start": 147,
+   "skipped": {
+    "exposed_group_or_other_workload": 19
+   },
+   "files": {
+    "qwen": {
+     "path": "data/qwen/codealpaca_fresh.json",
+     "sha256": "ffb82ad3114af6c82797f39fc50d3e665ab61872156ba04b574281a0275247bd",
+     "prompt_tokens_mean": 35.46875,
+     "prompt_tokens_max": 78
+    },
+    "llama": {
+     "path": "data/llama/codealpaca_fresh.json",
+     "sha256": "079fd9a39ab0f0239ba114db7c448412667266f4d957ae739412b43e8c8b1f01",
+     "prompt_tokens_mean": 58.1015625,
+     "prompt_tokens_max": 100
+    }
+   }
+  }
+ }
+}

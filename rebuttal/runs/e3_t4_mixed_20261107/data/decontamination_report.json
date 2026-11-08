@@ -1,0 +1,537 @@
+{
+  "eval_cohorts": {
+    "phase2_qwen/chat_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_confirmation.json",
+      "sha256": "403f21f1c8d811887fd5a86cd3e8e9cf6f8cac7be1e8f7e975fa29569c1672bb",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/chat_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_development.json",
+      "sha256": "7672a03a9e337bbe8b6492b743621a7c970152b1422a61897fb1224814b0cda4",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/chat_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/chat_warmup.json",
+      "sha256": "bd8d47de7b0035855be0c3d116d31f5c138ef5576c66f9f04b39aafe21faee13",
+      "rows": 4,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/code_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_confirmation.json",
+      "sha256": "33c32784926b0dbb9fde8e76970659c286048a5fb2034614a45bccab67353c68",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/code_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_development.json",
+      "sha256": "471068ce25ff6361ce4776df44069e66b31e1ad8e59f807665ca01251f057243",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/code_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/code_warmup.json",
+      "sha256": "79c8672620ba6ba4b4ba757830917c60aa848748e522802e3f58b8f1400a4073",
+      "rows": 4,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/gsm_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_confirmation.json",
+      "sha256": "1169e676cade2269cf5b95c5ad691c0fedae86b9727ab6654f10e69d585c6390",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/gsm_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json",
+      "sha256": "704ba0702116ba797f5fdacb24e094894a4798d278479fad410b5d4429028739",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/gsm_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_warmup.json",
+      "sha256": "e840d24adb8da4016a858be0f9e99d1ba13e3cb3a2c6f5b46a6e2dc3bce213ec",
+      "rows": 4,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/math_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/math_confirmation.json",
+      "sha256": "5200dc46580c75ac1730e25b97c8b27c38507345f33b63b9dbdb04bf1be84c10",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/math_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/math_development.json",
+      "sha256": "589aa4fdc6ad61a07645733cc551d5a55409a12f28800bdd0e8f15bb97fdd57c",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/math_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/math_warmup.json",
+      "sha256": "d47ccf268ab7b252636113cd1a1abc4b1c82c3acaa0aa5617b63a1966ae0f8b2",
+      "rows": 4,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_qwen/warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json",
+      "sha256": "0ac2272b43dd89238c02a4fffc2e4837098d3cc60a14b0e517fe7fcfb9327401",
+      "rows": 16,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "phase2_llama/chat_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/chat_confirmation.json",
+      "sha256": "5fc799f7971d77594071f8b87fb834fffc1612cad0b4e7062b037e8448d5470f",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/chat_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/chat_development.json",
+      "sha256": "3a074e6d9b2eaf2913784efe5188b3bef42576a6cd8edfdc4264be8d83189005",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/chat_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/chat_warmup.json",
+      "sha256": "7444e1b7ad717b373fe095388cb421961394b66936e11609f4509c449b23e417",
+      "rows": 4,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/code_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/code_confirmation.json",
+      "sha256": "1877f44dafc4f00fd4afd3bc8e509d3496eb4a5b7e18fe002aa9d0c5828af616",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/code_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/code_development.json",
+      "sha256": "f460ec317fb944361a1c096b9bbab58d111c4dce0e5ba0ecb2100c1698f84a9a",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/code_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/code_warmup.json",
+      "sha256": "1dcff1632ff71491a1ffb11e732cd5ad2933fa9bb41f91b96de94fa236eb673d",
+      "rows": 4,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/gsm_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_confirmation.json",
+      "sha256": "e8ccb7904aaa78de47707b7ae81d760b06757f5f4ad2a4bfbd90098b6797a546",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/gsm_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_development.json",
+      "sha256": "2cb2940c262481bbfa5dbf24c7915f62f53038c35aafeb5cf29da5198b764a98",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/gsm_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/gsm_warmup.json",
+      "sha256": "b166f5c741aae4aecca5ae9a961ca6598437b472f776a365997990d91e207c1e",
+      "rows": 4,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/math_confirmation": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/math_confirmation.json",
+      "sha256": "b78434c0b337931b66628095dbbab29d38ab1e94ec9c600158afb771a3971809",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/math_development": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/math_development.json",
+      "sha256": "3781d1bb432c9ec70bf286fb0835a76603abff75304de6b0fc7530a2e56a616b",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/math_warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/math_warmup.json",
+      "sha256": "668f0c198cc56a7e2f0ab5515a3e867098b53a41353ab60ab78b24473c4adb73",
+      "rows": 4,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "phase2_llama/warmup": {
+      "path": "experiments/dflash_phase2_20260913/data/workloads/llama/warmup.json",
+      "sha256": "0aaa756484c46a4f767dfce1ac061c0a312e3be16a6c38a00c86c6d2238979d8",
+      "rows": 16,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "matched_frozen/codealpaca_confirmation": {
+      "path": "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_confirmation.json",
+      "sha256": "b296114c12bea6b7360632caaf5f6a635b9c7bb68677bdfdcf9d08e12c70fe80",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_frozen/codealpaca_development": {
+      "path": "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_development.json",
+      "sha256": "3c1a2eb59f799f047a5ca9e9637a3815119288a846559ea973feeb25adb62981",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_frozen/codealpaca_warmup": {
+      "path": "experiments/dflash_matched_domain_20260922/data/frozen/codealpaca_warmup.json",
+      "sha256": "3d59b5f10e02797cddf204720864f113b5314ea9224279cf5403ed309b61bc3e",
+      "rows": 4,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_frozen/chat_confirmation": {
+      "path": "experiments/dflash_matched_domain_20260922/data/frozen/chat_confirmation.json",
+      "sha256": "cd06fc1f1b219ec26e8b7cb4ee6af0fdd81b2ad152c314f1f1bc05f19066f6e3",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_frozen/chat_development": {
+      "path": "experiments/dflash_matched_domain_20260922/data/frozen/chat_development.json",
+      "sha256": "4e80ae29f78928c22816398058923cc9030b39a73c32243d96ef6cafed866719",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_frozen/chat_warmup": {
+      "path": "experiments/dflash_matched_domain_20260922/data/frozen/chat_warmup.json",
+      "sha256": "241a34209676b8f478fd35355104768896533e57515eef86918c74b17197adff",
+      "rows": 4,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_source/codealpaca_confirmation": {
+      "path": "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_confirmation.json",
+      "sha256": "3a408498e46ff5afed746bfc641f92bc10728e409b143c781d183b95272b4eff",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_source/codealpaca_development": {
+      "path": "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_development.json",
+      "sha256": "e3f76ad8598c860ea691f28dbe0ccec1eb22f2b0268da12bfc4a4f6714df32eb",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_source/codealpaca_warmup": {
+      "path": "experiments/dflash_matched_domain_20260922/data/source_manifests/codealpaca_warmup.json",
+      "sha256": "3e69bcb2abd87c4b7cabbe204d3e60caa05ba3314817103a3d4f73bb56a5b832",
+      "rows": 4,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_source/chat_confirmation": {
+      "path": "experiments/dflash_matched_domain_20260922/data/source_manifests/chat_confirmation.json",
+      "sha256": "c7195f75a277a6f3831eca30b9d35e76a33386cacee4b7a1771147c26276a286",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_source/chat_development": {
+      "path": "experiments/dflash_matched_domain_20260922/data/source_manifests/chat_development.json",
+      "sha256": "48cdcf8f50aaa2a009792df345b38f19661326071b95fad4db60f52ccca652a6",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "matched_source/chat_warmup": {
+      "path": "experiments/dflash_matched_domain_20260922/data/source_manifests/chat_warmup.json",
+      "sha256": "b853968f00738b418001359eb56f4301c65daa851f807e62087b5510113b2574",
+      "rows": 4,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "fresh/chat_fresh_sharegpt": {
+      "path": "experiments/fresh_cohort_20260925/data/chat_fresh_sharegpt.json",
+      "sha256": "97410c72b06f6a982047bc0b7ddf96747571ef2228e6e753884058b5c0b2e235",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "fresh/chat_fresh_ultrachat": {
+      "path": "experiments/fresh_cohort_20260925/data/chat_fresh_ultrachat.json",
+      "sha256": "7b6fe659b64ddd4042ba30e1ff4457d0a4c4bd10c01d22f5b17199ddb557c6a5",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "fresh/math_fresh": {
+      "path": "experiments/fresh_cohort_20260925/data/math_fresh.json",
+      "sha256": "ce44a60917c158f731d6db07a444cf4dac54f8ce8163034fa09655a17f7ef9b0",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "longbench/buckets": {
+      "path": "experiments/longbench_check_20260925/data/longbench_buckets.json",
+      "sha256": "f994f2abe3d3b629e69f7401982eab868b509292a277f56530620fa42cc3d8f8",
+      "rows": 96,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "longbench/warmup": {
+      "path": "experiments/longbench_check_20260925/data/warmup.json",
+      "sha256": "7df377ef9917add3c8de521882b2a24b1358f76b7a9cfd29c82433e879b442ed",
+      "rows": 2,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "e2a_llama/chat_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/chat_fresh.json",
+      "sha256": "c0b7f52b665cf6b2c340955996958037484b770fa8c40aa4289cb1eb774ab6ad",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "e2a_llama/code_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/code_fresh.json",
+      "sha256": "4160db22fe5a7486af0cac5185c9a0459049d6a80de06e1095fa918406d77cb0",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "e2a_llama/codealpaca_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/codealpaca_fresh.json",
+      "sha256": "079fd9a39ab0f0239ba114db7c448412667266f4d957ae739412b43e8c8b1f01",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "e2a_llama/gsm_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/gsm_fresh.json",
+      "sha256": "1d409d9d57afe264b9d90dd3bba200fcf48ac0a712bf1eb820183d0f1b63a71f",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "e2a_llama/math_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/llama/math_fresh.json",
+      "sha256": "9fb55f623fb58482b01caaf0124be2c4384937f29ac84651a556b492545c9c42",
+      "rows": 128,
+      "token_families": [
+        "llama"
+      ]
+    },
+    "e2a_qwen/chat_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/chat_fresh.json",
+      "sha256": "744e07085f6fd40eb093546ad70f7e4873e4c2eba0b414027db078d49ab2f3e4",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "e2a_qwen/code_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/code_fresh.json",
+      "sha256": "f48a7224012d171361a5c8d7f4ac8ad167cbd84d8508bb3dc7239bdba28efa78",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "e2a_qwen/codealpaca_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/codealpaca_fresh.json",
+      "sha256": "ffb82ad3114af6c82797f39fc50d3e665ab61872156ba04b574281a0275247bd",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "e2a_qwen/gsm_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/gsm_fresh.json",
+      "sha256": "719aea840947d8a89577660984e1b2a5bb25039e477c2402e6e76656116650cf",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "e2a_qwen/math_fresh": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/data/qwen/math_fresh.json",
+      "sha256": "0bf34ca87f6452f79322686db646854c45e855dd710e42a4de1478e833932e93",
+      "rows": 128,
+      "token_families": [
+        "qwen"
+      ]
+    },
+    "e2a_matched/chat_confirmation": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/chat_confirmation.json",
+      "sha256": "f62c03bafbead0fb5e3f2b37ea5ea90d76b49786b227bc961062b0817ab81991",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "e2a_matched/chat_warmup": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/chat_warmup.json",
+      "sha256": "241a34209676b8f478fd35355104768896533e57515eef86918c74b17197adff",
+      "rows": 4,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "e2a_matched/codealpaca_confirmation": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_confirmation.json",
+      "sha256": "5b8769c02329270b53af8b0a4709f96e7480494bc312462f1cbc8551d0301bf9",
+      "rows": 128,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "e2a_matched/codealpaca_warmup": {
+      "path": "rebuttal/runs/e2a_fresh_transfer_20261106/matched/data/frozen/codealpaca_warmup.json",
+      "sha256": "3d59b5f10e02797cddf204720864f113b5314ea9224279cf5403ed309b61bc3e",
+      "rows": 4,
+      "token_families": [
+        "qwen",
+        "llama"
+      ]
+    },
+    "specbench/question": {
+      "path": "experiments/specbench_t1_20260925/data/specbench_question.jsonl",
+      "sha256": "4b6d33e79484f9841c487ee87d1cf6aa8c6066f61d5d482ff09e5a007fafdf04",
+      "rows": 480,
+      "token_families": []
+    }
+  },
+  "matcher": "experiments/mixed_fit_t1_20260925/prepare_cohort.py (norm1, norm2, h, keys, user_texts), sha256 e090b8cb33b0700dc1b563a5ffe1f5c612cb96fc0efa8136834142e2154b0b1d",
+  "levels": [
+    "id",
+    "exact",
+    "norm1",
+    "norm2",
+    "tokens_qwen",
+    "tokens_llama",
+    "specbench_containment"
+  ],
+  "pool_hits": {
+    "math": {
+      "pool": 16384,
+      "contaminated_rows": 0,
+      "by_eval_cohort": {},
+      "skipped_in_rank_order_before_cut": 0
+    },
+    "codealpaca": {
+      "pool": 16384,
+      "contaminated_rows": 0,
+      "by_eval_cohort": {},
+      "skipped_in_rank_order_before_cut": 0
+    },
+    "chat": {
+      "pool": 16384,
+      "contaminated_rows": 0,
+      "by_eval_cohort": {},
+      "skipped_in_rank_order_before_cut": 0
+    }
+  },
+  "hit_examples": [],
+  "selected_hits": {
+    "math": 0,
+    "codealpaca": 0,
+    "chat": 0
+  },
+  "positive_controls": {
+    "phase2_chat_confirmation_vs_matched_chat_confirmation_norm1": [
+      128,
+      128
+    ],
+    "specbench_first_turn_wrapped_in_text_containment": [
+      425,
+      425
+    ],
+    "math_confirmation_suffix_stripped_norm2": [
+      128,
+      128
+    ],
+    "matched_chat_confirmation_rerendered_llama_tokens": [
+      128,
+      128
+    ]
+  },
+  "passed": true
+}

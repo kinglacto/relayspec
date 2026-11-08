@@ -1,61 +1,19 @@
-\section{Training and evaluation protocol}\label{app:protocol}
-This appendix specifies the contract used for the selected experiments. A selected fit is shared across all evaluation workloads for its target--drafter pair.
+\section{Models and evaluation protocol}\label{app:protocol}
 
-\subsection{Model pairs, feature layers, and parameter ownership}\label{app:models}
-For every cross-transfer, the original draft body, source token embedding, source output head, source fusion blocks, and normalization parameters remain frozen. T1 and T2 retain the original drafter's token interface. T4 retains its source vocabulary and mask token; cross-tokenizer proposals are converted through text at the block boundary before target verification, as in any speculative-decoding bridge across vocabularies.
+\subsection{Models, datasets and timing}\label{app:models}
+We call the cross-model pairs T1 (Qwen3-8B $\leftarrow$ Qwen3-4B), T2 (Qwen3-4B $\leftarrow$ Qwen3-8B), T3 (Llama3.2-3B $\leftarrow$ Llama3.1-8B) and T4 (Llama3.1-8B $\leftarrow$ Qwen3-4B). Each has five $d_r\times d_t$ maps with 52.4M parameters in total (62.9M for T3). The hidden widths are 2,560 for Qwen3-4B, 4,096 for Qwen3-8B and Llama3.1-8B, and 3,072 for Llama3.2-3B. Qwen3-4B and Qwen3-8B use feature layers $[1,9,17,25,33]$, Llama3.1-8B $[1,8,15,22,29]$ and Llama3.2-3B $[1,7,13,19,25]$. LoRA-target maps are square, with 32.8M parameters for Qwen3-4B and 83.9M for Qwen3-8B, and the task LoRA is merged into the target for single-request evaluation. We use Qwen3-4B at revision \texttt{1cfa9a7}, Qwen3-8B at \texttt{b968826}, their DFlash drafters at \texttt{b74e3a3} and \texttt{9b41424}, and the Unsloth Llama-3.1-8B- and Llama-3.2-3B-Instruct models~\citep{grattafiori2024llama3,meta2024llama32} at \texttt{4699cc7} and \texttt{006f5dc}.
 
-\begin{table}[htbp]\centering
-\caption{DFlash transfer configurations. Shapes are rows $\times$ columns for each of five maps.}
-\label{tab:pair-contract}\footnotesize
-\begin{tabular}{@{}lllr@{}}\toprule
-Pair & Original target $\rightarrow$ new target & Each map shape & Parameters\\\midrule
-T1 &Qwen3-4B $\rightarrow$ Qwen3-8B &$2560\times4096$ &52,428,800\\
-T2 &Qwen3-8B $\rightarrow$ Qwen3-4B &$4096\times2560$ &52,428,800\\
-T3 &Llama3.1-8B $\rightarrow$ Llama3.2-3B &$4096\times3072$ &62,914,560\\
-T4 &Qwen3-4B $\rightarrow$ Llama3.1-8B &$2560\times4096$ &52,428,800\\\bottomrule
-\end{tabular}
-\end{table}
+\textbf{Datasets.} The LoRA-target workloads use GSM8K~\citep{cobbe2021gsm8k}, the KiCad netlist dataset~\citep{abijahkaj2026kicad} and CodeAlpaca~\citep{chaudhary2023codealpaca} (the \texttt{HuggingFaceH4/CodeAlpaca\_20K} release), which provides the NanoCoder and Qwen3-8B CodeAlpaca prompts. Cross-model maps are fit on NuminaMath~\citep{li2024numinamath}, CodeAlpaca or UltraFeedback~\citep{cui2024ultrafeedback} prompts and evaluated on MATH~\citep{hendrycks2021math}, GSM8K, CodeAlpaca, LiveCodeBench~\citep{jain2024livecodebench} and UltraFeedback chat prompts. Spec-Bench~\citep{xia2024survey} adds 480 prompts from six task types, and its mixed fit uses 16,384 trajectories, a third each from NuminaMath, CodeAlpaca and UltraFeedback chat, with the unchanged cross-model recipe.
 
-Qwen3-4B and Qwen3-8B use feature layers $[1,9,17,25,33]$; Llama3.1-8B uses $[1,8,15,22,29]$ and Llama3.2-3B uses $[1,7,13,19,25]$.
-
-For a Qwen3-4B LoRA-fine-tuned target, five $2560\times2560$ maps contain 32,768,000 trainable parameters. Qwen3-8B LoRA-target maps are $4096\times4096$, with 83,886,080 parameters. In standalone evaluation, the task LoRA is merged into the target; in multi-LoRA serving, the target LoRA remains request-selectable. NanoCoder uses its adapter tokenizer; the other Qwen3-4B LoRA tasks use the base tokenizer.
-
-\begin{table}[htbp]\centering
-\caption{Public model revisions.}
-\label{tab:model-revisions}\footnotesize
-\begin{tabular}{@{}ll@{}}\toprule
-Asset & Revision\\\midrule
-Qwen/Qwen3-4B &\texttt{1cfa9a7}\\
-Qwen/Qwen3-8B &\texttt{b968826}\\
-Qwen3-4B DFlash &\texttt{b74e3a3}\\
-Qwen3-8B DFlash &\texttt{9b41424}\\
-Unsloth Llama-3.1-8B-Instruct &\texttt{4699cc7}\\
-Unsloth Llama-3.2-3B-Instruct &\texttt{006f5dc}\\\bottomrule
-\end{tabular}
-\end{table}
-AUF is our implementation of the published accept-until-fail support formula.
-
-\subsection{Saved text, selected positions, and optimization}\label{app:training}
-Selected DFlash LoRA-target fits use 4,096 saved rollouts, one epoch, up to 32 response anchors per example, and at most 15 proposal labels per anchor, with a 4,096-token generation cap. When the source dataset is smaller, examples are repeated within an epoch.
-
-Selected cross-transfer fits use 16,384 saved NuminaMath-derived trajectories, three epochs, and global batch eight. T1 takes one ordered cohort; T2 and T3 each reuse 4,096 compatible trajectories and generate 12,288 more. For a saved record $b$ with prompt/response position sets $P_b,R_b$: half coverage samples $\lceil|P_b|/2\rceil$ and $\lceil|R_b|/2\rceil$ positions without replacement; quarter coverage selects $\lceil|P_b|/4\rceil$ and $\lceil|R_b|/4\rceil$ positions from those half-coverage subsets. Sampling is fixed across epochs. For T4, positions are restricted to eligible common-prefix endpoints.
-
-Selected fits use the final checkpoint. Map parameters and AdamW state use FP32; token-objective draft computation uses BF16 autocast. AdamW uses zero weight decay, $(\beta_1,\beta_2)=(0.9,0.999)$, $\epsilon=10^{-8}$, global gradient clipping at 1, 5\% warmup, and cosine decay~\citep{loshchilov2019adamw}. Peak learning rate is $10^{-4}$ for LoRA-target AUF and $10^{-3}$ for cross-transfer MSE. Cross-transfer uses a distinct data permutation in each epoch.
-
-For MSE, Equation~\ref{eq:mse} averages over examples with equal weight. For DFlash token objectives, the update averages locally token-normalized microbatch losses; the anchor receives no loss, and a valid first error contributes while positions after it do not.
-
-\subsection{Single-request timing and numerical scope}\label{app:timing}
-The stack is PyTorch 2.13.0+cu129, Transformers 5.16.1, PEFT 0.20.0, and DFlash 0.1.0. Targets and drafters use BF16 with SDPA. DFlash uses block size 16; the autoregressive baseline uses the block-size-1 path. Evaluation is greedy with temperature 0, top-$p$ 1, top-$k$ 0, Qwen thinking disabled. The response limit is 2,048 tokens for every row of Table~\ref{tab:main}, with natural EOS stopping; the original single-fit KiCad measurements in Appendices~\ref{app:lengths} and~\ref{app:audit-main} also include an 8,192-token cap. These are output budgets; cache capacity must also accommodate the input prompt and speculative block, so 8,192 is not a shared total-context limit.
-
-Timing brackets the complete generation call: target prefill, drafting, verification, and decoding-loop overhead. CUDA synchronization closes the timer before CPU token conversion and text decoding; model setup and warmup are excluded. Mean throughput is $n^{-1}\sum_r N_r/T_r$; pooled throughput is $\sum_rN_r/\sum_rT_r$. Table~\ref{tab:main} uses the former. Acceptance length uses the emitted-token counter excluding the first prefill token, divided by verification steps, including the target correction or bonus contribution.
+\textbf{Timing.}\label{app:timing} Single-request runs use PyTorch~\citep{paszke2019pytorch} 2.13, Transformers 5.16.1 and DFlash 0.1.0 with BF16 and SDPA, block size 16 (AR uses the block-size-1 path) and Qwen thinking disabled. The timer covers the whole generation call, including prefill, and closes with a CUDA synchronization. Setup and warmup are excluded. Throughput is the mean over requests of output tokens per second, and $\tau$ is the number of tokens emitted per verification step, including the target's correction or bonus token.
 
 \subsection{Llama3.2-3B transfer without a native control}\label{app:llama-table}
-T3 has no compatible native-drafter checkpoint, so Table~\ref{tab:llama-transfer} reports only its comparison with autoregressive throughput. The fitted map time is 1,234.8 seconds on two L40S GPUs.
-\begin{table}[htbp]\centering
-\caption{T3: Llama3.2-3B $\leftarrow$ Llama3.1-8B. Each row has 128 prompts. Throughput is in tokens/s and acceptance length in emitted tokens per verification step.}
+Llama3.2-3B has no DFlash drafter, so Table~\ref{tab:llama-transfer} compares the transferred Llama3.1-8B drafter only with AR.
+\begin{table}[!htbp]\centering
+\caption{Llama3.2-3B $\leftarrow$ Llama3.1-8B (T3). Each row has 128 prompts.}
 \label{tab:llama-transfer}\footnotesize
 \begin{tabular}{lrrrr}\toprule
-Workload & AR & RelaySpec & RelaySpec/AR & $\tau$\\\midrule
+Workload & AR (tokens/s) & RelaySpec (tokens/s) & RelaySpec/AR & $\tau$\\\midrule
 MATH&61.90&145.43&2.35$\times$&4.780\\
 GSM8K&64.45&140.60&2.18$\times$&4.159\\
 Code&63.09&118.57&1.88$\times$&3.440\\
