@@ -4,6 +4,7 @@
   python3 make_jobs.py --stage {stage,s1_preflight,s1,fit_preflight,eval_preflight,sweep,dev,final_fit,test,all} \
                        --node node08 [--lanes 4]
   python3 make_jobs.py --stage {a3_fit_preflight,a3_eval_preflight,a3_sweep,a3_dev,a3_final_fit,a3_test} --node node08
+  python3 make_jobs.py --stage a4_test --node node08                            (Amendment A4)
 
 Stages (README section 6 runbook; each stage is submitted only after the previous gate passed and the matching
 execution_policy.json flag was set by the user):
@@ -34,6 +35,12 @@ Amendment A3 (2026-11-08, README), same constructors and resources; job names st
 Slurm limits are the lowered limits of the operational amendments (fits 25, preflight fits 20, evaluation preflights
 30, dev KiCad 45 / others 15, test KiCad 50 / others 20 minutes; CPU export audits 60); estimates are measured L1 wall
 times (sacct of the G4-G9 jobs).
+
+Amendment A4 (2026-11-09, README):  python3 make_jobs.py --stage a4_test --node node08
+  a4_test            fusion_delta test passes 1 and 2 of the 8 checkpoints released by audit_evals.py --stage a4
+                     (validation/a4_test_plan.json): 16 jobs, 4 lanes, the test jobs' resources and lowered limits;
+                     A3-campaign checkpoints keep --campaign a3. Natives are not re-run. Every job first runs
+                     common_l1.guard('a4_test_authorized') (sbatch(guard=...); no other stage renders a guard line).
 """
 import argparse
 import json
@@ -66,9 +73,16 @@ A3_DEV_MIN = {('math', 'mapped'): 1.2, ('nanocoder', 'mapped'): 2.2, ('kicad', '
 A3_TEST_MIN = {('math', 'mapped'): 2.4, ('nanocoder', 'mapped'): 3.4, ('kicad', 'mapped'): 13.9,
                ('math', 'native'): 2.9, ('nanocoder', 'native'): 3.7, ('kicad', 'native'): 30.1}
 A3_EVAL_LIMIT = {'dev': {'math': 15, 'nanocoder': 15, 'kicad': 45}, 'test': {'math': 20, 'nanocoder': 20, 'kicad': 50}}
+# Amendment A4: measured wall minutes of each checkpoint's pass-0 test job (sacct ElapsedRaw / 60; jobs 59460, 59444,
+# 59486, 59469, 59454, 59438 on 2026-11-07 and 61226, 61215 on 2026-11-08)
+A4_PASS0_MIN = {'4b_math_subset43_fusion_delta_lr1e-3': 141 / 60, '4b_math_subset44_fusion_delta_lr1e-3': 148 / 60,
+                '4b_kicad_subset43_fusion_delta_lr1e-3': 902 / 60, '4b_kicad_subset44_fusion_delta_lr1e-3': 875 / 60,
+                '4b_nanocoder_subset43_fusion_delta_lr3e-4': 199 / 60, '4b_nanocoder_subset44_fusion_delta_lr3e-4': 208 / 60,
+                '4b_kicad_subset43_fusion_delta_lr3e-3': 803 / 60, '4b_kicad_subset44_fusion_delta_lr3e-3': 811 / 60}
+A4_FLAG = 'a4_test_authorized'
 
 
-def sbatch(name, args, minutes, node, gpus, cpus, mem, signal=False, receipt=True, offline=True, module=False):
+def sbatch(name, args, minutes, node, gpus, cpus, mem, signal=False, receipt=True, offline=True, module=False, guard=None):
     lines = ['#!/bin/bash', f'#SBATCH --job-name=l1-{name}', '#SBATCH --account=priyesh.shukla', '#SBATCH --partition=u22',
              '#SBATCH --qos=high', f'#SBATCH --nodelist={node}']
     if gpus:
@@ -84,6 +98,9 @@ def sbatch(name, args, minutes, node, gpus, cpus, mem, signal=False, receipt=Tru
         lines.append(f'test -f {NODE_ROOT}/model_staging/l1_stage_receipt.json')
     env = 'export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONNOUSERSITE=1'
     lines.append(env + (' HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1' if offline else ''))
+    if guard:   # Amendment A4: job-level policy flag + Slurm check, read from the extracted bundle (set -e stops the job)
+        code = f'import sys; sys.path.insert(0, "{P}"); import common_l1; common_l1.guard("{guard}")'
+        lines.append(f'{PY} -B -c {shlex.quote(code)}')
     cmd = [PY] + (['-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=2'] if module else []) + args
     lines.append(f'exec timeout --signal=TERM {max(60, minutes * 60 - 60)} {shlex.join(cmd)}')
     return '\n'.join(lines) + '\n'
@@ -148,6 +165,14 @@ def a3_planned():
     if not f.exists():
         raise SystemExit('validation/a3_test_plan.json missing: run audit_evals.py --stage a3_test first (README A3 gate)')
     return {r for r, p in read(f).items() if 'keys' in p}
+
+
+def a4_plan():
+    """Amendment A4 runs released by audit_evals.py --stage a4."""
+    f = HERE / 'validation/a4_test_plan.json'
+    if not f.exists():
+        raise SystemExit('validation/a4_test_plan.json missing: run audit_evals.py --stage a4 first (README A4)')
+    return read(f)
 
 
 def ckpt(run, folder='fits'):
@@ -250,6 +275,14 @@ def stage_jobs(stage):
                 jobs += [evaluation('test', d, 'native', p=p, campaign=A3_CAMPAIGN) for p in NATIVE_TEST_PASSES]
             for k, r in runs:
                 jobs += [evaluation('test', d, 'mapped', checkpoint=ckpt(r), run=r, p=p, campaign=A3_CAMPAIGN) for p in TEST_PASSES[k]]
+    elif stage == 'a4_test':
+        for r, v in sorted(a4_plan().items()):
+            d = v['domain']
+            for p in v['passes']:
+                j = evaluation('test', d, 'mapped', checkpoint=ckpt(r), run=r, p=p, campaign=A3_CAMPAIGN if v['campaign'] == 'a3' else None)
+                j.update(name=f'a4test_{r[3:]}_p{p}', est=A4_PASS0_MIN.get(r, A3_TEST_MIN[(d, 'mapped')]), limit=A3_EVAL_LIMIT['test'][d])
+                j['kw']['guard'] = A4_FLAG
+                jobs.append(j)
     else:
         raise SystemExit(stage)
     return jobs

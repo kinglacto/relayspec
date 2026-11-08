@@ -16,12 +16,18 @@ drafter, on the Table 3/4 prompts:
 
 | Qwen3-8B ← Qwen3-4B | MATH | GSM8K | Code | Chat | HM |
 |---|---:|---:|---:|---:|---:|
-| Drafter LoRA behind an untrained projection | 0.41 | 0.43 | 0.23 | 0.39 | 0.34 |
-| RelaySpec map only (closed-form least squares) | 0.96 | 0.95 | 0.82 | 0.89 | 0.90 |
-| RelaySpec map + drafter LoRA | 1.04 | 1.10 | 0.87 | 0.94 | 0.98 |
+| Drafter LoRA behind a fixed rectangular-identity projection | 0.39 | 0.40 | 0.23 | 0.38 | 0.33 |
+| Drafter LoRA behind a fixed random (Xavier) projection | 0.41 | 0.43 | 0.23 | 0.39 | 0.34 |
+| Map and drafter LoRA trained together (AUF, identity init) | 0.89 | 0.94 | 0.47 | 0.64 | 0.68 |
+| RelaySpec maps (reconstruction, same data) | 0.99 | 0.98 | 0.83 | 0.87 | 0.91 |
+| RelaySpec map only (closed-form least squares) | 0.97 | 0.95 | 0.82 | 0.89 | 0.90 |
+| RelaySpec map (closed form) + drafter LoRA | **1.04** | **1.10** | **0.87** | **0.95** | **0.98** |
 
-Without a learned map, drafter LoRA runs at a third of native speed. With RelaySpec's map, even in closed form, transfer
-works, and a drafter LoRA adds a further gain on top. The map is the necessary component; drafter LoRA is complementary.
+Behind any fixed data-free projection, random or identity, drafter LoRA runs at a third of native speed. The choice of
+projection does not matter (0.33 vs 0.34). Letting the token objective train a map jointly with the LoRA doubles that
+(0.68), but it stays below RelaySpec's reconstruction-fitted maps (0.90–0.91). With RelaySpec's map, even in closed form,
+transfer works, and a drafter LoRA on top adds a further gain (0.98). The map, fitted by reconstruction, is the necessary
+component; drafter LoRA is complementary.
 
 **[STALE — A3 (LR 3e-3 added, pre-registered as primary) changes this: direct update ΔF HM 1.443 vs maps 1.440 (ΔF KiCad 2.088→2.341 at 3e-3); LoRA r16 1.484, r64 1.460. Rewrite after the author decides the framing.]**
 

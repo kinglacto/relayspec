@@ -587,3 +587,113 @@ run (math/NanoCoder/KiCad). Test evaluations take 2.4/3.4/13.9 min per mapped pa
 - **A3-7 (19:30).** All 20 test jobs completed. `aggregate.py --a3` wrote `results_a3.md`/`.json`; `verify_contracts` IDENTICAL. A3 KiCad native 141.39 TPS vs 143.89 original (−1.7%); math 127.48 vs 129.22.
   - Extended-grid HM (primary per A3): maps_full 1.440 (KiCad 2.191 at 3e-3 vs 2.198 at 3e-4), **fusion_delta 1.443** (KiCad 2.341 at 3e-3 vs 2.088 at 1e-3), body_r16 1.484, body_r64 1.460, body_r128 1.464 and body_r256 1.495 (both unchanged).
   - Original-grid table unchanged (`results.md`).
+
+### Amendment A4 (2026-11-09, equal timing passes for `fusion_delta`; approved by the user; written before any A4 output exists)
+**Reason.** The rebuttal compares the five per-stream maps (`maps_full`) head to head with the direct fusion-projection
+update (`fusion_delta`). Under the paper's pass convention (§2.5) every `maps_full` checkpoint is the mean of 3 test
+timing passes, but every `fusion_delta` checkpoint is a single pass. On 2026-11-09 the user approved equalizing the
+passes for this comparison: every selected `fusion_delta` test checkpoint gets timing passes 1 and 2, so both arms are
+3-pass means. No other arm changes.
+
+**Cells.** 8 checkpoints × passes {1, 2} = **16 test evaluations** on the 128 Table-2 prompts. Pass 0 of each
+checkpoint already exists and is reused.
+
+| Campaign | Target | LR | Pass 0, subset 43 (job, day) | Pass 0, subset 44 (job, day) | Natives reused |
+|---|---|---|---|---|---|
+| original (G9) | GSM8K | 1e-3 | 59460, 2026-11-07 | 59444, 2026-11-07 | original natives, 3 passes, 2026-11-07 |
+| original (G9) | KiCad | 1e-3 | 59486, 2026-11-07 | 59469, 2026-11-07 | original natives, 3 passes, 2026-11-07 |
+| original (G9) | NanoCoder | 3e-4 | 59454, 2026-11-07 | 59438, 2026-11-07 | original natives, 3 passes, 2026-11-07 |
+| A3 (A3-6, `--campaign a3`) | KiCad | 3e-3 | 61226, 2026-11-08 | 61215, 2026-11-08 | A3 natives, 3 passes, 2026-11-08 |
+
+The cells are `selection.json` (`fusion_delta`: math 1e-3, KiCad 1e-3, NanoCoder 3e-4) and the one changed
+`fusion_delta` cell of `selection_a3.json` (KiCad 3e-3). `audit_evals.py` re-derives them from the two files and
+refuses if they differ from this table.
+
+**Unchanged.** The prompts, evaluator (`evaluate.py`, `common.py`), decoding (greedy, cap 2,048, BF16 SDPA, seed 0,
+warmup), checkpoints and exports (the audited `export_sha256` of `fits_index/`), metric definitions (`aggregate.metrics`),
+selection rule and selections, node (node08) and job resources. No new fit is made.
+
+**Natives are reused, not re-run.** ×native keeps the denominator of each cell's campaign: the 3 original native passes
+(2026-11-07) for the original cells and the 3 A3 native passes (2026-11-08) for KiCad 3e-3.
+*Disclosure:* the new passes 1–2 run on a later day (2026-11-09 or after) than these natives and than the `maps_full`
+passes they are compared with. A day-to-day shift in node speed therefore enters the 3-pass `fusion_delta` mean
+through passes 1–2 only. For reference, the A3 KiCad native measured 1.7% below the original one a day later. The day
+split below makes any such shift visible.
+
+**Contracts.** Each A4 contract is the completed pass-0 contract of the same checkpoint with `timing_pass` set to 1
+or 2:
+- **A3 campaign:** nothing else changes. The wrapper `l1_eval.py` is the one that ran pass 0.
+- **Original campaign:** `code['l1/l1_eval.py']` also changes, from `6cce7165…` (pre-A3) to `029c050c…` (the current
+  wrapper). The current wrapper is the pre-A3 wrapper plus the optional `--campaign` argument, which these jobs do not
+  pass, so the case, guard and evaluator code are identical (`diff audit/pre_a3/l1_eval.py l1_eval.py`). The pre-A3
+  wrapper cannot run from the bundle, because A3 replaced it.
+
+Every A4 key is new. No existing contract, release, plan or evaluation is changed or reused.
+
+**Why not edit `TEST_PASSES`.** `common_l1.py` is not edited, so the 3-pass list for `fusion_delta` lives separately
+(`audit_evals.A4_PASSES`), and `common_l1.TEST_PASSES` stays as it is:
+- `common_l1.py`'s SHA-256 is part of every fit contract (`implementation['l1/common_l1.py']`). The 23 A3 fits
+  (3e-3) are reconstructed with the current hash by `audit_fits`/`verify_contracts` C3, so any edit would break those
+  reconstructions.
+- `TEST_PASSES` also defines the existing `test_plan.json`/`a3_test_plan.json` (`audit_evals --stage test/a3_test`)
+  and the rendered `test`/`a3_test` stages.
+
+For the same reason, `l1_eval.py`, `l1_fit.py` and `pinned.py` are not edited.
+
+**Gate.** The new policy flag `a4_test_authorized` starts **false**. The evaluator's own flags are already true and are
+not reused for A4: `eval_test_authorized` since G9, `a3_eval_test_authorized` since A3-6. Each `jobs/a4_test/*.sbatch`
+therefore first runs `common_l1.guard('a4_test_authorized')` (policy flag plus Slurm allocation) from the extracted
+bundle and stops if it fails. A job-level guard is used because changing `l1_eval.py` would change the wrapper hash in
+every A4 contract. The 16 A4 releases (`validation/eval_<key>_release.json`, `validation/a4_test_plan.json`) are staged
+by `audit_evals.py --stage a4` before submission. The evaluator refuses any other key.
+
+**Reporting.**
+- `aggregate.py` (original grid, `results.md`) and `aggregate.py --a3` (both grids, `results_a3.md`) report each A4
+  checkpoint as the mean of all its available timing passes (3 when A4 is complete). Under each table, a note line
+  states this.
+- `aggregate.py --a4` writes `results_a4.md`/`.json`. For each of the 8 checkpoints it shows:
+  - every pass's TPS, τ, ×native, Slurm job and file day;
+  - the **day split**: pass 0 vs. the mean of passes 1–2, and its relative change;
+  - the 3-pass mean.
+
+  It also shows the `fusion_delta` HM of both grids three ways (pass 0 only = the pre-A4 value, passes 1–2 only, all
+  passes) next to the `maps_full` HM.
+- A missing or incomplete A4 pass is listed, never silently replaced.
+- The pre-A4 `results.{md,json}` and `results_a3.{md,json}` are kept in `audit/pre_a4/`.
+
+**Code and configuration changes.** The pre-A4 copies and their SHA-256 are in `audit/pre_a4/` (`SHA256SUMS`), together
+with hash lists of `validation/` and `jobs/` taken before any A4 file was written (`validation_SHA256SUMS`,
+`jobs_SHA256SUMS`).
+
+| File | Change |
+|---|---|
+| `audit_evals.py` | adds `A4_KIND`, `A4_PASSES = [1, 2]`, `A4_CELLS`, and two stages. `--stage a4` checks pass 0 (plan entry, export index, complete evaluation, contract = audited template + checkpoint, bundle code map), then derives and releases the 16 keys. `--stage a4_check` audits the completed A4 evaluations against the plan and against pass 0 (same prompts and input IDs; output-token and τ identity reported) |
+| `make_jobs.py` | adds stage `a4_test`, which renders only the 16 released A4 jobs, 4 lanes: same 1-GPU/8-CPU/64G resources, account, partition, QoS and node as the test jobs, and the same lowered limits (KiCad 50, others 20 min). Estimates are each checkpoint's measured pass-0 wall time. `sbatch()` gains an optional `guard` line, off by default, so every existing stage renders byte for byte as before |
+| `aggregate.py` | `main()` and `cell()` add the completed A4 passes of a checkpoint to its keys; adds `--a4` |
+| `test_cpu.py` | adds T14–T17. Results go to `audit/cpu_tests_a4.json` (`cpu_tests_a3.json` is kept) |
+| `execution_policy.json` | adds `a4_test_authorized: false` |
+
+Not changed: `common_l1.py`, `l1_eval.py`, `l1_fit.py`, `pinned.py`, `export_index.py`, `select_lr.py`,
+`verify_contracts.py` (C4 already allows `timing_pass` and `code[l1/*]`), all existing plans, templates and releases.
+
+**A4 runbook.** The gates, in order:
+1. **Flag.** Set `a4_test_authorized` to true and record it in the policy note.
+2. **Upload.** Rebuild and upload the bundle with `build_code_bundle.py --package rebuttal/runs/l1_lora_sweep_20261107`
+   (to `~/spec_decode/rebuttal/l1_code_bundle.tar`; the flag and the A4 releases travel in it). Copy `jobs/a4_test/`
+   and `jobs/submit_a4_test.sh` to `~/spec_decode/rebuttal/l1/`.
+3. **Submit.** Check `squeue`, then run `bash submit_a4_test.sh`: 16 jobs in 4 lanes, at most 4 GPUs.
+4. **Check.** Fetch a node copy with the §6 `rsync`, then run `audit_evals.py --stage a4_check <copy>` (expect
+  `A4 CHECK PASSED`, 16/16) and `verify_contracts.py <copy>`.
+5. **Aggregate.** Run `aggregate.py <copy>`, `aggregate.py --a3 <copy>` and `aggregate.py --a4 <copy>`.
+
+**GPU-hour estimate.** The measured pass-0 wall times (`sacct`) are, in seconds:
+
+| Cell | Subset 43 | Subset 44 |
+|---|---:|---:|
+| GSM8K | 141 | 148 |
+| NanoCoder | 199 | 208 |
+| KiCad 1e-3 | 902 | 875 |
+| KiCad 3e-3 | 803 | 811 |
+
+That is 4,087 s per pass, and two passes take 8,174 s, so **≈ 2.3 GPU-h**. Wall time is ≈ 35–40 min on 4 lanes. The
+Slurm-limit envelope is 9.3 GPU-h (8 × 50 + 8 × 20 min).

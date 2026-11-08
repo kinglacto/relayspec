@@ -32,6 +32,20 @@ T12 A3 selection: the unchanged rule over {re-measured incumbent, 3e-3}; diverge
     incumbent re-measurement stops; choose() still reproduces every original selection from the recorded dev table.
 T13 A3 job rendering (temporary directory): counts, A3 kinds at 3e-3, --campaign a3, incumbent checkpoints from
     selection.json, incumbent/3e-3 pairs consecutive in one lane, limits, resources, <= 4 GPUs; jobs/ is unchanged.
+Amendment A4 (2026-11-09, README). Results are written to audit/cpu_tests_a4.json (cpu_tests_a3.json is kept).
+T14 A4 constants and untouched files: TEST_PASSES/NATIVE_TEST_PASSES unchanged; A4 = fusion_delta passes [1, 2] on the 8
+    approved checkpoints (re-derived from the selections); a4_test_authorized exists and is false and the job guard
+    refuses on it; the 23 A3 fit releases still reconstruct with the current common_l1.py/l1_fit.py (so neither changed);
+    l1_eval.py is the wrapper of the A3 runs; audit/pre_a4 copies match their SHA256SUMS.
+T15 A4 releases: every pre-A4 validation file is byte-identical; the only new ones are the 16 A4 releases and
+    a4_test_plan.json; each A4 key = the audited template + checkpoint with timing_pass 1/2 (+ current wrapper hash),
+    its pass 0 reproduces the existing plan key, the diff vs pass 0 is exactly timing_pass (A3) or timing_pass +
+    code[l1/l1_eval.py] (original), C4 allows it, and no A4 key equals an existing key.
+T16 A4 job rendering: 16 jobs = the plan's (checkpoint, pass 1/2); resources, limits and timeouts of the test jobs;
+    --campaign a3 only for 3e-3; the a4 guard line precedes exec; <= 4 GPUs; jobs/a4_test equals a fresh render; the
+    pre-A4 make_jobs.py renders every existing stage byte for byte like the current one; pre-A4 jobs/ files unchanged.
+T17 A4 aggregation helpers (synthetic files): only completed A4 passes of the same campaign are added; no note before
+    A4 outputs exist.
 """
 import json
 import os
@@ -454,8 +468,166 @@ def t13_a3_jobs():
     return out
 
 
+def _sums(name):
+    out = {}
+    for line in (HERE / 'audit/pre_a4' / name).read_text().splitlines():
+        h, path = line.split(None, 1); out[path.strip()] = h
+    return out
+
+
+@test
+def t14_a4_constants():
+    import common_l1 as c
+    import audit_evals
+    import audit_fits
+    from common_l1 import digest
+    assert c.TEST_PASSES == {a['kind']: ([0, 1, 2] if a['kind'] == 'maps_full' else [0]) for a in ARMS} and c.NATIVE_TEST_PASSES == [0, 1, 2]
+    assert audit_evals.A4_KIND == 'fusion_delta' and audit_evals.A4_PASSES == [1, 2]
+    assert audit_evals.A4_CELLS == [('original', 'math', '1e-3'), ('original', 'kicad', '1e-3'), ('original', 'nanocoder', '3e-4'), ('a3', 'kicad', '3e-3')]
+    cells = audit_evals.a4_cells()
+    assert len(cells) == 8 and len({r for *_, r in cells}) == 8 and all('_fusion_delta_lr' in r for *_, r in cells)
+    pol = read(HERE / 'execution_policy.json')
+    assert pol.get('a4_test_authorized') is False, 'a4_test_authorized must exist and start false'
+    os.environ.pop('SLURM_JOB_ID', None)
+    _raises(lambda: c.guard('a4_test_authorized'), RuntimeError, 'a4_test_authorized')
+    s1 = read(HERE / 'validation/s1_receipt.json')['manifests']; n = 0
+    for f in sorted((HERE / 'validation').glob('4b_*_lr3e-3_release.json')):
+        rid = f.name[:-len('_release.json')]
+        d, sub = rid.split('_')[1], int(rid.split('_')[2][6:]); k = rid.split('_subset', 1)[1].split('_', 1)[1].rsplit('_lr', 1)[0]
+        assert digest(audit_fits.contract(s1[f'4b_{d}_subset{sub}'], k, '3e-3', audit_fits.paper_pins(k))) == read(f)['contract'], rid
+        n += 1
+    assert n == 23, n
+    assert sha(HERE / 'l1_eval.py') == read(HERE / 'validation/eval_templates_a3.json')['kicad/test/mapped']['code']['l1/l1_eval.py']
+    bad = [p for p, h in _sums('SHA256SUMS').items() if sha(HERE / 'audit/pre_a4' / p) != h]
+    assert not bad, bad
+    return dict(a4_checkpoints=len(cells), a3_fit_releases_reconstructed=n)
+
+
+@test
+def t15_a4_releases():
+    import copy
+    import glob
+    import audit_evals
+    import verify_contracts
+    from common_l1 import digest
+    flat = verify_contracts.flat
+    before = _sums('validation_SHA256SUMS')
+    changed = [p for p, h in before.items() if not (HERE / p).exists() or sha(HERE / p) != h]
+    assert not changed, f'pre-A4 validation files changed: {changed}'
+    plan = read(HERE / 'validation/a4_test_plan.json')
+    keys = [k for v in plan.values() for k in v['keys']]
+    now = {str(p.relative_to(HERE)) for p in (HERE / 'validation').iterdir() if p.is_file()}
+    assert now - set(before) == {f'validation/eval_{k}_release.json' for k in keys} | {'validation/a4_test_plan.json'}, sorted(now - set(before))
+    assert len(keys) == len(set(keys)) == 16 and not set(keys) & audit_evals.existing_keys()
+    assert sorted(plan) == sorted(r for *_, r in audit_evals.a4_cells())
+    refs = {}
+    for f in glob.glob(str(X / 'evaluations/*/part0.json')):
+        j = json.loads(Path(f).read_text()); cc = j['contract']; d = verify_contracts.ADAPTER.get(cc['case'].get('adapter') or '')
+        if d and cc['temperature'] == 0 and not j.get('preflight'):
+            refs.setdefault((d, cc['method']), cc)
+    wrapper = sha(HERE / 'l1_eval.py')
+    for rid, v in plan.items():
+        camp, d = v['campaign'], v['domain']
+        pname, tname = audit_evals.A4_SOURCES[camp]
+        c0 = copy.deepcopy(read(HERE / 'validation' / tname)[f'{d}/test/mapped']); c0['checkpoint_sha'] = v['export_sha256']; c0['timing_pass'] = 0
+        assert digest(c0) == v['pass0_key'] == read(HERE / 'validation' / pname)[rid]['keys'][0], rid
+        assert v['passes'] == [1, 2] and v['l1_eval_sha'] == dict(pass0=c0['code']['l1/l1_eval.py'], a4=wrapper)
+        for p, k in zip(v['passes'], v['keys']):
+            c = audit_evals.a4_expected(c0, p)
+            assert digest(c) == k, (rid, p)
+            assert _diff(flat(c), flat(c0)) == (['timing_pass'] if camp == 'a3' else ['code.l1/l1_eval.py', 'timing_pass']), (rid, p)
+            rel = read(HERE / 'validation' / f'eval_{k}_release.json')
+            assert rel['passed'] and rel['manual_audit'] and rel['contract'] == k and rel['review'].startswith('L1 A4 ')
+            allowed = {'checkpoint_sha', 'timing_pass'} | ({'case.l1_campaign'} if camp == 'a3' else set())
+            bad = [x for x in _diff(flat(c), flat(refs[(d, 'mapped')])) if x not in allowed and not (x.startswith('code.l1/') or x[5:] in verify_contracts.AUX)]
+            assert not bad, (rid, bad)
+    return dict(a4_releases=len(keys), checkpoints=len(plan), pre_a4_validation_files_unchanged=len(before))
+
+
+@test
+def t16_a4_jobs():
+    import importlib.util
+    import make_jobs
+    from common_l1 import A3_KINDS  # noqa: F401
+    plan = read(HERE / 'validation/a4_test_plan.json')
+    want = {(r, p) for r, v in plan.items() for p in v['passes']}
+    limits = {'math': 20, 'nanocoder': 20, 'kicad': 50}
+    stages = ['stage', 's1_preflight', 's1', 'fit_preflight', 'eval_preflight', 'sweep', 'dev', 'final_fit', 'test',
+              'a3_fit_preflight', 'a3_eval_preflight', 'a3_sweep', 'a3_dev', 'a3_final_fit', 'a3_test']
+    pre_dir = str(HERE / 'audit/pre_a4')
+    spec = importlib.util.spec_from_file_location('make_jobs_pre_a4', HERE / 'audit/pre_a4/make_jobs.py')
+    old = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(old)
+    finally:
+        while pre_dir in sys.path:
+            sys.path.remove(pre_dir)
+    old.HERE = HERE
+    with tempfile.TemporaryDirectory() as tmp:
+        s = make_jobs.render('a4_test', 'node08', 4, root=tmp)
+        assert s['jobs'] == s['gpu_jobs'] == 16 and all(len(g['lanes']) * max(1, g['gpus_per_job']) <= 4 for g in s['plan'])
+        got = set()
+        for f in sorted((Path(tmp) / 'a4_test').glob('*.sbatch')):
+            t = f.read_text(); lines = t.splitlines()
+            r = re.search(r'fits/(4b_\S+)/export/model\.safetensors', t).group(1); p = int(re.search(r'--timing-pass (\d)', t).group(1))
+            d = plan[r]['domain']; lim = int(re.search(r'--time=(\d+)', t).group(1)); got.add((r, p))
+            assert f.name == f'a4test_{r[3:]}_p{p}.sbatch' and lim == limits[d]
+            assert all(x in t for x in ('--nodelist=node08', '--account=priyesh.shukla', '--partition=u22', '--qos=high', '--gres=gpu:1',
+                                        '--cpus-per-task=8', '--mem=64G', '--split test', '--method mapped', f'--domain {d}'))
+            assert f'exec timeout --signal=TERM {lim * 60 - 60} ' in t
+            assert ('--campaign a3' in t) == (plan[r]['campaign'] == 'a3') == r.endswith('_lr3e-3')
+            g = [i for i, x in enumerate(lines) if 'common_l1.guard("a4_test_authorized")' in x]
+            assert len(g) == 1 and lines[g[0]].startswith('/home/yashas.kotre/.venv/bin/python -B -c ') and g[0] == len(lines) - 2 and lines[-1].startswith('exec ')
+        assert got == want, sorted(want ^ got)
+        for name in ['submit_a4_test.sh', 'schedule_a4_test.json'] + [f'a4_test/{q.name}' for q in (Path(tmp) / 'a4_test').glob('*.sbatch')]:
+            assert (Path(tmp) / name).read_bytes() == (HERE / 'jobs' / name).read_bytes(), f'jobs/{name} differs from a fresh render'
+        assert {q.name for q in (HERE / 'jobs/a4_test').iterdir()} == {q.name for q in (Path(tmp) / 'a4_test').iterdir()}
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        for stage in stages:
+            old.render(stage, 'node08', 4, root=a); make_jobs.render(stage, 'node08', 4, root=b)
+        fa = {str(q.relative_to(a)): q.read_bytes() for q in Path(a).rglob('*') if q.is_file()}
+        fb = {str(q.relative_to(b)): q.read_bytes() for q in Path(b).rglob('*') if q.is_file()}
+        assert fa == fb, sorted(k for k in set(fa) | set(fb) if fa.get(k) != fb.get(k))
+        assert not any('guard' in v.decode() for v in fb.values())
+    jobs_before = _sums('jobs_SHA256SUMS')
+    changed = [p for p, h in jobs_before.items() if not (HERE / p).exists() or sha(HERE / p) != h]
+    assert not changed, changed
+    new = sorted(str(q.relative_to(HERE)) for q in (HERE / 'jobs').rglob('*') if q.is_file() and str(q.relative_to(HERE)) not in jobs_before)
+    assert all(x.startswith('jobs/a4_test/') or x in ('jobs/submit_a4_test.sh', 'jobs/schedule_a4_test.json') for x in new), new
+    return dict(jobs=s['jobs'], gpu_h=s['estimated_gpu_hours'], limit_gpu_h=s['time_limit_envelope_gpu_hours'], wall_h=s['estimated_wall_hours'],
+                existing_stages_identical=len(stages), new_jobs_files=len(new))
+
+
+@test
+def t17_a4_aggregate_helpers():
+    sys.path.insert(0, str(X))
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('l1_aggregate', HERE / 'aggregate.py')
+    agg = importlib.util.module_from_spec(spec); spec.loader.exec_module(agg)
+    plan = read(HERE / 'validation/a4_test_plan.json')
+    orig = next(r for r, v in plan.items() if v['campaign'] == 'original'); a3 = next(r for r, v in plan.items() if v['campaign'] == 'a3')
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp)
+        assert agg.a4_keys(src, orig) == [] and agg.a4_keys(src, a3, 'a3') == []
+        k1, k2 = plan[orig]['keys']
+        write(src / 'evaluations' / k2 / 'part0.json', dict(complete=True))
+        write(src / 'evaluations' / k1 / 'part0.json', dict(complete=False))
+        assert agg.a4_keys(src, orig) == [k2] and agg.a4_keys(src, orig, 'a3') == [] and agg.a4_keys(src, a3) == []
+        write(src / 'evaluations' / k1 / 'part0.json', dict(complete=True))
+        assert agg.a4_keys(src, orig) == [k1, k2]
+        assert agg.a4_keys(src, '4b_math_subset43_maps_full_lr1e-4') == []
+        d, lr = plan[orig]['domain'], plan[orig]['lr']
+        res = {'fusion_delta': dict(kind='fusion_delta', targets={d: dict(lr=lr)})}
+        note = agg.a4_note(src, res)
+        assert len(note) == 2 and 'Amendment A4' in note[1]
+        assert agg.a4_note(src, {'maps_full': dict(kind='maps_full', targets={d: dict(lr='1e-4')})}) == []
+    with tempfile.TemporaryDirectory() as tmp:
+        assert agg.a4_note(Path(tmp), res) == []
+    return dict(checked=[orig, a3])
+
+
 if __name__ == '__main__':
     ok = all(r['passed'] for r in RESULTS)
-    write(HERE / 'audit/cpu_tests_a3.json', dict(passed=ok, results=RESULTS))
+    write(HERE / 'audit/cpu_tests_a4.json', dict(passed=ok, results=RESULTS))
     print('ALL CPU TESTS PASSED' if ok else 'CPU TESTS FAILED')
     sys.exit(0 if ok else 1)

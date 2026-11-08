@@ -1,0 +1,427 @@
+{
+ "stage": "a4_test",
+ "node": "node08",
+ "lanes": 4,
+ "jobs": 16,
+ "gpu_jobs": 16,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 2.27,
+ "time_limit_envelope_gpu_hours": 9.33,
+ "estimated_wall_hours": 0.57,
+ "max_concurrent_gpus": 4,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "a4test_kicad_subset43_fusion_delta_lr1e-3_p1",
+     "a4test_kicad_subset43_fusion_delta_lr3e-3_p1",
+     "a4test_nanocoder_subset43_fusion_delta_lr3e-4_p1",
+     "a4test_math_subset43_fusion_delta_lr1e-3_p1"
+    ],
+    [
+     "a4test_kicad_subset43_fusion_delta_lr1e-3_p2",
+     "a4test_kicad_subset43_fusion_delta_lr3e-3_p2",
+     "a4test_nanocoder_subset43_fusion_delta_lr3e-4_p2",
+     "a4test_math_subset43_fusion_delta_lr1e-3_p2"
+    ],
+    [
+     "a4test_kicad_subset44_fusion_delta_lr1e-3_p1",
+     "a4test_kicad_subset44_fusion_delta_lr3e-3_p1",
+     "a4test_nanocoder_subset44_fusion_delta_lr3e-4_p1",
+     "a4test_math_subset44_fusion_delta_lr1e-3_p1"
+    ],
+    [
+     "a4test_kicad_subset44_fusion_delta_lr1e-3_p2",
+     "a4test_kicad_subset44_fusion_delta_lr3e-3_p2",
+     "a4test_nanocoder_subset44_fusion_delta_lr3e-4_p2",
+     "a4test_math_subset44_fusion_delta_lr1e-3_p2"
+    ]
+   ],
+   "wall_minutes": 34.08333333333333,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "a4test_kicad_subset43_fusion_delta_lr1e-3_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 15.033333333333333,
+   "after": []
+  },
+  "a4test_kicad_subset43_fusion_delta_lr1e-3_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 15.033333333333333,
+   "after": []
+  },
+  "a4test_kicad_subset43_fusion_delta_lr3e-3_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_fusion_delta_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 13.383333333333333,
+   "after": []
+  },
+  "a4test_kicad_subset43_fusion_delta_lr3e-3_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset43_fusion_delta_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 13.383333333333333,
+   "after": []
+  },
+  "a4test_kicad_subset44_fusion_delta_lr1e-3_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset44_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 14.583333333333334,
+   "after": []
+  },
+  "a4test_kicad_subset44_fusion_delta_lr1e-3_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset44_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 14.583333333333334,
+   "after": []
+  },
+  "a4test_kicad_subset44_fusion_delta_lr3e-3_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset44_fusion_delta_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 13.516666666666667,
+   "after": []
+  },
+  "a4test_kicad_subset44_fusion_delta_lr3e-3_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_kicad_subset44_fusion_delta_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 50,
+   "est": 13.516666666666667,
+   "after": []
+  },
+  "a4test_math_subset43_fusion_delta_lr1e-3_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_math_subset43_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2.35,
+   "after": []
+  },
+  "a4test_math_subset43_fusion_delta_lr1e-3_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_math_subset43_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2.35,
+   "after": []
+  },
+  "a4test_math_subset44_fusion_delta_lr1e-3_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_math_subset44_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2.466666666666667,
+   "after": []
+  },
+  "a4test_math_subset44_fusion_delta_lr1e-3_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_math_subset44_fusion_delta_lr1e-3/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 2.466666666666667,
+   "after": []
+  },
+  "a4test_nanocoder_subset43_fusion_delta_lr3e-4_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_nanocoder_subset43_fusion_delta_lr3e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3.316666666666667,
+   "after": []
+  },
+  "a4test_nanocoder_subset43_fusion_delta_lr3e-4_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_nanocoder_subset43_fusion_delta_lr3e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3.316666666666667,
+   "after": []
+  },
+  "a4test_nanocoder_subset44_fusion_delta_lr3e-4_p1": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "1",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_nanocoder_subset44_fusion_delta_lr3e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3.466666666666667,
+   "after": []
+  },
+  "a4test_nanocoder_subset44_fusion_delta_lr3e-4_p2": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "2",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/fits/4b_nanocoder_subset44_fusion_delta_lr3e-4/export/model.safetensors"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 20,
+   "est": 3.466666666666667,
+   "after": []
+  }
+ }
+}

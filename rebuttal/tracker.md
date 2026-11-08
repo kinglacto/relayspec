@@ -9,7 +9,7 @@ Status: TODO / RUNNING / DONE. Evidence column links to the run or document.
 
 | ID | Item | Planned answer | Evidence needed | Status |
 |---|---|---|---|---|
-| U-W1 / U-Q1 | Map parameterization not isolated from optimization; tune direct fusion-update control; characterize F_i (rank, conditioning) | Report tuned LR sweep for direct fusion update (and drafter LoRA) vs maps; report F_i singular values / condition numbers and explain identity-initialized input-space correction as preconditioning | E1 tuned sweep; A1 F_i spectra (`a1_fusion_spectra/fusion_spectra.json`: 4B blocks rank 2526–2554/2560, κ 3.6e4–1.2e6; 8B rank 3938–4079/4096, κ 2.2e5–1.6e6; full fc κ 77 / 137) | A1 DONE; L1 DONE (tuned: maps HM 1.441 vs direct update 1.408, maps ahead on both subsets); reply drafted (`drafts/UbxB.md`) |
+| U-W1 / U-Q1 | Map parameterization not isolated from optimization; tune direct fusion-update control; characterize F_i (rank, conditioning) | Report tuned LR sweep for direct fusion update (and drafter LoRA) vs maps; report F_i singular values / condition numbers and explain identity-initialized input-space correction as preconditioning | E1 tuned sweep; A1 F_i spectra (`a1_fusion_spectra/fusion_spectra.json`: 4B blocks rank 2526–2554/2560, κ 3.6e4–1.2e6; 8B rank 3938–4079/4096, κ 2.2e5–1.6e6; full fc κ 77 / 137) | A1 DONE; L1 DONE (tuned: maps HM 1.441 vs direct update 1.408, maps ahead on both subsets); reply drafted (`drafts_old/UbxB.md`) |
 | U-W2 / U-Q2 | Fresh untouched cohort for code + another transfer direction, recipe fixed in advance; list design choices informed by Table 3–4 prompts | Pre-registered fresh cohort (code + MATH/GSM8K/Chat) for T1, T2, T4 using frozen recipe; provenance list of design decisions | E2 fresh cohort (`runs/e2a_fresh_transfer_20261106`); D1 provenance | E2a DONE (7/8 cells ≥ paper on fresh prompts; T4 Chat 0.606 vs 0.665, UltraChat confound); E2b DONE (reverse direction fresh 0.929 / 0.912); D1 DONE (`d1_provenance.md`) |
 
 ## Reviewer 1TGT (3)
@@ -25,7 +25,7 @@ Status: TODO / RUNNING / DONE. Evidence column links to the run or document.
 
 | ID | Item | Planned answer | Evidence needed | Status |
 |---|---|---|---|---|
-| A-W1 | Drafter LoRA nearly matches maps (HM 1.418 vs 1.445); comparison buried in appendix | Move comparison to main text; tuned comparison; maps handle width change and reconstruction transfer where drafter LoRA cannot; serving/merge costs | E1 tuned sweep; E8 drafter-LoRA cross-model attempt + serving cost | DONE: L1, L1b, L4/L5, L6, L7, L9; reply drafted (`drafts/aBh8.md`, author decisions on L4/L5 and the SD² parameter correction) |
+| A-W1 | Drafter LoRA nearly matches maps (HM 1.418 vs 1.445); comparison buried in appendix | Move comparison to main text; tuned comparison; maps handle width change and reconstruction transfer where drafter LoRA cannot; serving/merge costs | E1 tuned sweep; E8 drafter-LoRA cross-model attempt + serving cost | DONE: L1, L1b, L4/L5, L6, L7, L9; reply drafted (`drafts_old/aBh8.md`, author decisions on L4/L5 and the SD² parameter correction) |
 | A-W2 | KiCad dominates average gain; does it only work on particular tasks? | Per-task τ and throughput; EAGLE-3 per task; additional new LoRA targets in new domains | E9 new LoRA targets; existing Table 2 / EAGLE tables | DONE (NACHA 2.42×, medical Q&A 1.36×) |
 | A-Q1 | Were Table 6 baselines trained with the same loss (OmniDraft reverse-KL vs AUF)? | Existing SD²+AUF (frozen) HM 1.249; add OmniDraft+AUF and SD²(fine-tune)+AUF | E4 baselines with AUF | DONE (same-loss HM: RelaySpec 1.433, SD²-FT 1.406, OmniDraft 1.366) |
 
@@ -33,7 +33,7 @@ Status: TODO / RUNNING / DONE. Evidence column links to the run or document.
 
 | ID | Item | Planned answer | Evidence needed | Status |
 |---|---|---|---|---|
-| Z-W1a / Z-Q1 | Direct fusion-projection baseline not separately tuned | Same as U-W1 | E1 | DONE (L1; `drafts/24zd.md` Q1 filled) |
+| Z-W1a / Z-Q1 | Direct fusion-projection baseline not separately tuned | Same as U-W1 | E1 | DONE (L1; `drafts_old/24zd.md` Q1 filled) |
 | Z-W1b / Z-Q2 | Table 22 compares whole recipes; loss-only comparison with data, init, schedule fixed | List exact recipe differences; run loss-only swap for LoRA and cross-model settings | E10 loss-only swap; D2 recipe table | D2 DONE (`d2_recipe_differences.md`); E10 RUNNING (all fits released, eval preflight submitted) |
 | Z-W2 / Z-Q3 | Fresh-prompt evaluation for reverse and cross-family; which choices used Table 3–4 prompts; Llama chat 66.5% | Same as U-W2; T4 mixed fit for chat gap | E2, E3, D1 | E2a/E2b/D1/E3/E3b DONE (reverse pair one mixed fit: fresh MATH 0.974, GSM8K 0.957, Chat 0.956; Spec-Bench 0.946); 24zd W2/Q3 and UbxB W2 drafts filled |
 
