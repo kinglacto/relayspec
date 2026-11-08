@@ -1,0 +1,10 @@
+{
+ "arm": "x1_mapsid_lr1e-3",
+ "initial_equals_identity_maps": true,
+ "shape": [
+  5,
+  2560,
+  4096
+ ],
+ "how": "torch.equal(interface.pt[\"initial\"], eye(2560,4096) x5) on /scratch/node08/.../validation_fits/T1_x1mapsid_n8192_e3_lr0.001/interface.pt, 2026-11-09 02:40 IST"
+}
