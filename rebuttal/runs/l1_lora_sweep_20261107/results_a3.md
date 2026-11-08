@@ -10,13 +10,15 @@ x native per target = mean over subsets 43/44 (both shown); HM over GSM8K, KiCad
 |---|---|---:|---|---|---|---:|
 | maps_full | L1/L3 | 32.8 | 1.386 [1.388, 1.384] lr 1e-4 tau 5.98 | 2.191* [2.232, 2.150] lr 3e-3 tau 10.41 | 1.105 [1.086, 1.124] lr 1e-4 tau 5.52 | 1.440 |
 | maps_r128 | L1/L2 | 3.3 | 1.065 [1.068, 1.062] lr 1e-3 tau 4.61 | 1.971 [1.879, 2.063] lr 1e-3 tau 9.75 | 0.753 [0.758, 0.747] lr 1e-3 tau 3.69 | 1.081 |
-| fusion_delta | L1 | 32.8 | 1.326 [1.352, 1.300] lr 1e-3 tau 6.03 | 2.341* [2.348, 2.335] lr 3e-3 tau 10.84 | 1.113 [1.129, 1.098] lr 3e-4 tau 5.59 | 1.443 |
+| fusion_delta | L1 | 32.8 | 1.371 [1.378, 1.363] lr 1e-3 tau 6.03 | 2.335* [2.348, 2.321] lr 3e-3 tau 10.84 | 1.132 [1.121, 1.144] lr 3e-4 tau 5.59 | 1.470 |
 | body_r16 | L1 | 4.6 | 1.372* [1.384, 1.360] lr 3e-3 tau 6.04 | 2.414* [2.420, 2.408] lr 3e-3 tau 11.26 | 1.139 [1.182, 1.096] lr 1e-3 tau 5.62 | 1.484 |
 | body_r64 | L1 | 18.4 | 1.392 [1.347, 1.437] lr 1e-3 tau 6.11 | 2.438* [2.460, 2.415] lr 3e-3 tau 11.34 | 1.079 [1.093, 1.065] lr 3e-4 tau 5.63 | 1.460 |
 | body_r128 | L1/L3 | 36.7 | 1.358 [1.383, 1.333] lr 1e-3 tau 6.10 | 2.441 [2.400, 2.481] lr 1e-3 tau 11.46 | 1.108 [1.115, 1.101] lr 1e-3 tau 5.58 | 1.464 |
 | body_r256 | L1 | 73.4 | 1.446 [1.487, 1.405] lr 3e-4 tau 6.09 | 2.302 [2.295, 2.309] lr 1e-3 tau 11.59 | 1.135 [1.071, 1.199] lr 3e-4 tau 5.67 | 1.495 |
 | body_r11 | L2 | 3.2 | 1.402 [1.351, 1.453] lr 1e-3 tau 5.99 | 2.204 [2.219, 2.190] lr 1e-3 tau 10.30 | 1.120 [1.130, 1.110] lr 1e-3 tau 5.63 | 1.457 |
 | maps_full+body_r128 | L3 | 69.5 | 1.362 [1.306, 1.417] lr 1e-4 tau 6.07 | 2.302 [2.378, 2.225] lr 3e-4 tau 11.17 | 1.082 [1.111, 1.053] lr 3e-5 tau 5.58 | 1.433 |
+
+Amendment A4: each fusion_delta test checkpoint is the mean of its timing passes (3-3 per checkpoint; pass 0 from its campaign, passes 1-2 on a later day; natives reused). Per-pass values and the day split: results_a4.md.
 
 ## Original grid {3e-5, 1e-4, 3e-4, 1e-3} (= results.md)
 
@@ -26,13 +28,15 @@ x native per target = mean over subsets 43/44 (both shown); HM over GSM8K, KiCad
 |---|---|---:|---|---|---|---:|
 | maps_full | L1/L3 | 32.8 | 1.386 [1.388, 1.384] lr 1e-4 tau 5.98 | 2.198 [2.223, 2.173] lr 3e-4 tau 10.72 | 1.105 [1.086, 1.124] lr 1e-4 tau 5.52 | 1.441 |
 | maps_r128 | L1/L2 | 3.3 | 1.065 [1.068, 1.062] lr 1e-3 tau 4.61 | 1.971 [1.879, 2.063] lr 1e-3 tau 9.75 | 0.753 [0.758, 0.747] lr 1e-3 tau 3.69 | 1.081 |
-| fusion_delta | L1 | 32.8 | 1.326 [1.352, 1.300] lr 1e-3 tau 6.03 | 2.088 [2.056, 2.120] lr 1e-3 tau 10.10 | 1.113 [1.129, 1.098] lr 3e-4 tau 5.59 | 1.408 |
+| fusion_delta | L1 | 32.8 | 1.371 [1.378, 1.363] lr 1e-3 tau 6.03 | 2.067 [2.043, 2.090] lr 1e-3 tau 10.10 | 1.132 [1.121, 1.144] lr 3e-4 tau 5.59 | 1.431 |
 | body_r16 | L1 | 4.6 | 1.397 [1.372, 1.421] lr 1e-3 tau 6.05 | 2.069 [2.111, 2.028] lr 1e-3 tau 10.57 | 1.139 [1.182, 1.096] lr 1e-3 tau 5.62 | 1.444 |
 | body_r64 | L1 | 18.4 | 1.392 [1.347, 1.437] lr 1e-3 tau 6.11 | 2.286 [2.306, 2.266] lr 1e-3 tau 11.22 | 1.079 [1.093, 1.065] lr 3e-4 tau 5.63 | 1.441 |
 | body_r128 | L1/L3 | 36.7 | 1.358 [1.383, 1.333] lr 1e-3 tau 6.10 | 2.441 [2.400, 2.481] lr 1e-3 tau 11.46 | 1.108 [1.115, 1.101] lr 1e-3 tau 5.58 | 1.464 |
 | body_r256 | L1 | 73.4 | 1.446 [1.487, 1.405] lr 3e-4 tau 6.09 | 2.302 [2.295, 2.309] lr 1e-3 tau 11.59 | 1.135 [1.071, 1.199] lr 3e-4 tau 5.67 | 1.495 |
 | body_r11 | L2 | 3.2 | 1.402 [1.351, 1.453] lr 1e-3 tau 5.99 | 2.204 [2.219, 2.190] lr 1e-3 tau 10.30 | 1.120 [1.130, 1.110] lr 1e-3 tau 5.63 | 1.457 |
 | maps_full+body_r128 | L3 | 69.5 | 1.362 [1.306, 1.417] lr 1e-4 tau 6.07 | 2.302 [2.378, 2.225] lr 3e-4 tau 11.17 | 1.082 [1.111, 1.053] lr 3e-5 tau 5.58 | 1.433 |
+
+Amendment A4: each fusion_delta test checkpoint is the mean of its timing passes (3-3 per checkpoint; pass 0 from its campaign, passes 1-2 on a later day; natives reused). Per-pass values and the day split: results_a4.md.
 
 ## Native (3 passes each)
 

@@ -16,6 +16,11 @@ invertible, D_i = F_i(W_i − I) is a bijection, so both represent the same set 
 blocks of the released Qwen3-4B DFlash drafter are full rank (smallest singular values 1.7×10⁻⁴ to 1.3×10⁻³), so the
 condition holds.
 
+**Across widths.** F_i accepts only 2,560-dimensional inputs, so a target of another width (e.g. Qwen3-8B, 4,096)
+needs a learned input interface. Any linear one, including a directly trained projection G_i ∈ ℝ^{2560×4096}, equals
+F_iW_i with W_i = F_i⁻¹G_i. RelaySpec's maps are therefore the general linear form, written in the original target's
+feature space, where Eq. 5 supervises every stream.
+
 **Tuned comparison at equal width.** We re-ran the comparison with each parameterization's learning rate selected
 separately on a development split. The grid is log-spaced around the paper's learning rate, from 3×10⁻⁵ to 3×10⁻³. Each
 configuration was trained twice, on two independently drawn training sets of the same size, and we report the mean on
@@ -41,11 +46,6 @@ is therefore not the same effective step for both. Formally:
 - For the direct update, L(sF + D) = L(F + D/s). Training D at learning rate η is the original problem in the variable
   D/s with steps of size η/s, because Adam's update is invariant to the gradient's scale (up to its ε). The best
   learning rate of the direct update therefore scales with the magnitude of F. ∎
-
-**Across widths.** F_i accepts only 2,560-dimensional inputs, so a target of another width (e.g. Qwen3-8B, 4,096)
-needs a learned input interface. Any linear one, including a directly trained projection G_i ∈ ℝ^{2560×4096}, equals
-F_iW_i with W_i = F_i⁻¹G_i. RelaySpec's maps are therefore the general linear form, written in the original target's
-feature space, where Eq. 5 supervises every stream.
 
 ## Weakness 2
 
@@ -123,8 +123,14 @@ own supervised target.
 
 > Can you provide a fully untouched evaluation cohort for code and at least one additional transfer direction, with the fitting recipe fixed in advance? It would also help to specify which method-design choices were informed by the prompts used in Tables 3–4. These results would materially affect my confidence in the transfer claims.
 
-Yes. The untouched code cohorts and the reverse and cross-family directions are given above. The design choices used
-these prompts as follows:
+Yes. The untouched code cohorts and the reverse and cross-family directions are given above. Every pair evaluated there
+changes the target's hidden width, and one also changes the model family and tokenizer. These are exactly the transfers
+that no update of the drafter's own fusion projection can perform, and that RelaySpec's learned input interface handles:
+- Qwen3-8B ← Qwen3-4B: target width 4,096, drafter width 2,560; 0.96–1.01× native on untouched prompts.
+- Qwen3-4B ← Qwen3-8B: target width 2,560, drafter width 4,096; 0.91–0.97× native.
+- Llama3.1-8B ← Qwen3-4B: target width 4,096, drafter width 2,560, different tokenizer; up to 0.97× native.
+
+The design choices used these prompts as follows:
 - The map placement, initialization, the 25% position coverage and the loss form were chosen on 128 held-out NuminaMath
   problems that do not overlap Tables 3–4.
 - The Table 3–4 Qwen3-8B ← Qwen3-4B cohorts informed only that pair's training size, the comparison of 25% against 50%

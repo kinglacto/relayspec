@@ -697,3 +697,10 @@ Not changed: `common_l1.py`, `l1_eval.py`, `l1_fit.py`, `pinned.py`, `export_ind
 
 That is 4,087 s per pass, and two passes take 8,174 s, so **≈ 2.3 GPU-h**. Wall time is ≈ 35–40 min on 4 lanes. The
 Slurm-limit envelope is 9.3 GPU-h (8 × 50 + 8 × 20 min).
+
+#### A4 execution log (2026-11-09, lead agent)
+
+- **Runs.** The 16 A4 passes (jobs 61602–61617) completed. `audit_evals --stage a4_check` PASSED 16/16, with outputs identical to pass 0 on 128/128 prompts each. `verify_contracts` IDENTICAL.
+- **Results.** `aggregate.py`, `--a3` and `--a4` were written. 3-pass `fusion_delta`: original-grid HM 1.431 vs maps 1.441; extended-grid HM 1.470 vs maps 1.440.
+- **Day drift.** It is visible in the day split. The same math checkpoints, with identical outputs, ran 6–7% faster in passes 1–2 (2026-11-09) than in pass 0 (2026-11-07). KiCad changed −2% to +0%, NanoCoder −1% to +5%.
+- **User decision (2026-11-09).** The A4 3-pass numbers are not used in the rebuttal for now, because the day drift makes them unreliable. The user's research partner will run additional training seeds to average out the noise and will update the rebuttal from those runs. The rebuttal keeps the pass-0 comparison (extended grid 1.440 vs 1.443). The A4 results remain recorded here and in `results_a4.md`.
