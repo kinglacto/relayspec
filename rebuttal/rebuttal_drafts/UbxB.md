@@ -21,6 +21,12 @@ needs a learned input interface. Any linear one, including a directly trained pr
 F_iW_i with W_i = F_i⁻¹G_i. RelaySpec's maps are therefore the general linear form, written in the original target's
 feature space, where Eq. 5 supervises every stream.
 
+This learned interface carries the drafter across widths and model families. On prompts never used during development
+(details in our reply to Weakness 2):
+- Qwen3-8B ← Qwen3-4B: target width 4,096, drafter width 2,560; 0.96–1.01× native.
+- Qwen3-4B ← Qwen3-8B: target width 2,560, drafter width 4,096; 0.91–0.97× native.
+- Llama3.1-8B ← Qwen3-4B: target width 4,096, drafter width 2,560, different tokenizer; up to 0.97× native.
+
 **Tuned comparison at equal width.** We re-ran the comparison with each parameterization's learning rate selected
 separately on a development split. The grid is log-spaced around the paper's learning rate, from 3×10⁻⁵ to 3×10⁻³. Each
 configuration was trained twice, on two independently drawn training sets of the same size, and we report the mean on
