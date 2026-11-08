@@ -3,6 +3,8 @@
 Everything that defines the pre-registered design lives here so that wrappers, job rendering,
 audits and selection read one source of truth. Changing this file after any output exists
 violates the pre-registration (README.md, section 2).
+Amendment A3 (2026-11-08, user-approved, README): only the A3_* constants and ALL_LRS were added, and lr_tag() looks
+the tag up in ALL_LRS. LRS (the original grid) and every other constant are unchanged.
 """
 import hashlib
 import json
@@ -63,9 +65,18 @@ PAPER_PREFLIGHT_COLLECTION = {  # E2 bounded collection preflights (validation/r
 }
 REGENERATE = ['math', 'nanocoder']   # KiCad E2 token sequences survive (eagle_repeats sources backup)
 
+# Amendment A3 (2026-11-08): the grid gains 3e-3 for six L1 arms only (maps included, so the extension is symmetric).
+# body_r11 (L2), maps_r128 and maps_full+body_r128 (L3) are not extended. The A3 dev campaign compares, per (arm,
+# target), the re-measured incumbent LR (selection.json, existing subset-43 export) with the new 3e-3 fit under the
+# unchanged rule (select_lr.choose). Evaluations of this campaign carry case['l1_campaign'] = 'a3' (l1_eval.py).
+A3_LRS = {'3e-3': 3e-3}
+ALL_LRS = dict(LRS, **A3_LRS)
+A3_KINDS = ['maps_full', 'fusion_delta', 'body_r16', 'body_r64', 'body_r128', 'body_r256']
+A3_CAMPAIGN = 'a3'
+
 
 def lr_tag(lr):
-    return next(k for k, v in LRS.items() if v == lr) if not isinstance(lr, str) else lr
+    return next(k for k, v in ALL_LRS.items() if v == lr) if not isinstance(lr, str) else lr
 
 
 def run_id(domain, subset, kind, lr):

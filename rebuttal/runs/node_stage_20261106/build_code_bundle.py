@@ -49,6 +49,8 @@ TREES = [
     ('experiments/specbench_t1_20260925/data/shards', 1, {'.json'}),
     # L6: the paper's closed-form (least-squares) solver, unchanged
     ('experiments/dflash_matched_domain_closed_form_20260924', 1, {'.py'}),
+    # L6b (L6 Amendment A3): the paper's rectangular-identity initializer (identity retry train.py identity_maps), unchanged
+    ('experiments/dflash_identity_20260915', 1, {'.py'}),
     # L9 (serving): the paper's Figure 4 deployment harness and runtimes, unchanged
     ('experiments/dflash_peak_deployment_20260912', 1, {'.py'}), ('experiments/dflash_peak_deployment_20260912/setup/runtime', 1, {'.py'}),
     ('experiments/dflash_lora_pilot_20260906/setup/safe_draft_runtime', 1, {'.py'}),

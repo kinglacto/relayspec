@@ -1,0 +1,12 @@
+{
+ "stage_authorized": true,
+ "s1_preflight_authorized": true,
+ "s1_authorized": true,
+ "fit_preflight_authorized": true,
+ "fit_sweep_authorized": true,
+ "fit_final_authorized": true,
+ "eval_preflight_authorized": true,
+ "eval_dev_authorized": true,
+ "eval_test_authorized": true,
+ "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 6). Flags are read by every wrapper (common_l1.guard, l1_fit, l1_eval, s1_generate) together with a Slurm allocation check. 2026-11-07: G1 asset staging authorized (CPU-only) under the user-approved overnight rebuttal plan. 2026-11-07: G1 passed (L1_STAGED_OK, 3 adapters hash-verified) -> S1 preflight authorized. 2026-11-07: G2 passed (keys = paper E2 keys; 9/9 tensors bit-identical; 3 near-tie generation divergences accepted in writing) -> S1 full authorized. 2026-11-07: G3 passed (S1 COMPLETE, s1_receipt.json) -> fit preflights (G4) and chained evaluation preflights (G5) authorized. 2026-11-07: G4 (27/27 fit preflights, 108 sweep releases) and G5 (6/6 eval preflights, contracts identical except pre-registered variables) passed -> sweep authorized."
+}

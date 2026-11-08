@@ -451,3 +451,139 @@ G8 done: 27/27 subset-44 fits completed, 27/27 exports pass the A2 export audit 
 `audit_fits.py --stage check` 135 fits / 0 problems, `audit_evals.py --stage test` staged releases for 54 checkpoints.
 Test-evaluation Slurm limits lowered before submission (KiCad 90 → 50 min, estimates 19.5 min; math/NanoCoder 90 → 20
 min, estimates 3.4/4.3 min), in-job timeout lowered with them; reservation 37.5 GPU-h instead of 112.5. Nothing else changes.
+
+### Amendment A3 (2026-11-08, learning-rate grid extended to 3e-3; approved by the user; written before any 3e-3 output exists)
+**Reason.** The dev-selected LR is the top of the grid (1e-3) for `fusion_delta` on GSM8K and KiCad and for 9 of the 12
+drafter-LoRA cells (`body_r16` 3/3, `body_r64` 2/3, `body_r128` 3/3, `body_r256` 1/3); the maps' selected LRs are mid-grid.
+A reviewer can object that those baselines are under-tuned. On 2026-11-08 the user approved adding **3e-3** to the grid.
+No 3e-3 output exists: node08 holds no `*_lr3e-3` fit or preflight directory (read-only check, 2026-11-08), and the 18
+incumbent subset-43 exports below exist and passed the A2 export audit.
+
+**Arms.** The six L1 arms `maps_full`, `fusion_delta`, `body_r16`, `body_r64`, `body_r128` and `body_r256`
+(`common_l1.A3_KINDS`). The maps are extended too, so the extension is symmetric. Not extended: `body_r11` (L2),
+`maps_r128` and `maps_full+body_r128` (L3); they keep the original grid and their existing results.
+
+**Unchanged.** The data (S1), objective (AUF, 32 anchors), schedule (512 updates, 5% warmup then cosine, global batch 8,
+clipping 1), updates, initialization, seeds, subsets 43/44, the 64 dev and 128 Table-2 prompts, the canonical evaluator
+and its settings, the timing-pass convention and the selection rule (`select_lr.choose`: 2% tie band, then higher τ,
+then higher TPS, then smaller LR). Only the grid gains 3e-3. `fit_lora.py` and `evaluate.py` are not edited: the LR is
+substituted through the existing AST transformation, exactly as for the original four values.
+
+**Timing-fair dev comparison.** One A3 dev campaign (stage `a3_dev`). For each of the 18 (arm, target) cells:
+- the **incumbent** LR of `selection.json` is re-measured from its existing subset-43 sweep export (no refit);
+- the new subset-43 fit at 3e-3 is measured;
+- both run once on the 64 dev prompts, back to back in the same lane (which one runs first alternates by arm).
+
+The native drafter is also measured once per dev split, for the A3 dev table's ×native only; the rule does not use it.
+The unchanged rule is applied to these two candidates. **The incumbent stays unless 3e-3 wins under the rule.** The
+original-campaign dev values are not mixed in; they are reported for reference only. `selection.json` is not modified;
+the A3 decision is written to `selection_a3.json` (`select_lr.py --a3`).
+
+**Cells whose selection changes.** Each changed cell gets:
+- a subset-44 fit at 3e-3. Its subset-43 fit is the A3 sweep fit, as in §2.3 and D4;
+- test evaluation of both subsets on the 128 Table-2 prompts, with the paper's pass convention (`maps_full` 3 passes, others 1);
+- three same-campaign native test passes for every affected target, so ×native keeps its same-campaign definition (§2.5).
+
+Unchanged cells keep their existing results (`results.md`).
+
+**Reporting.** `aggregate.py --a3` writes `results_a3.md` and `results_a3.json` with both tables:
+- the original-grid table (identical to `results.md`);
+- the extended-grid table, which is **primary**. Its A3 cells are marked, and their ×native uses the A3 native of that target.
+
+The full A3 dev comparison and the native TPS of both campaigns are also reported.
+
+**Instability.** `fit_lora.py` already asserts a finite loss at every microbatch, and gradient clipping raises on a
+non-finite norm. A 3e-3 fit that stops this way is not retried. Its last logged step is recorded and reported as that
+cell's 3e-3 result. In the dev comparison it is excluded (rule step 4), so the incumbent stays. If the subset-44 fit of
+a changed cell stops, that cell is reported with the completed subset and the stop; it does not fall back to the
+incumbent, because selection uses dev only. Infrastructure failures (node fault, preemption, time limit) are resumed
+from `resume.pt` with the identical contract, as before.
+
+**Preflight.** The user asked for a bounded 3-update preflight at 3e-3. The canonical bounded preflight of `fit_lora.py`
+runs exactly 2 updates: `steps = 2 if a.preflight`, on its 16 shortest and longest records, which make exactly 2
+updates of global batch 8. A 3-update preflight would need an edit to the paper trainer. A3 therefore uses the
+unchanged 2-update preflight, for every A3 arm × target (18 runs, which covers each arm family). Both updates fall in
+warmup (LR ≤ 2.4e-4), so the preflight checks plumbing, contracts, memory, parameter counts and frozen parameters, not
+stability at the peak LR. Stability is reported from the sweep fits.
+
+**Code and configuration changes.** Copies and SHA-256 of every pre-A3 file are in `audit/pre_a3/`.
+
+| File | Change |
+|---|---|
+| `common_l1.py` | adds `A3_LRS`, `ALL_LRS`, `A3_KINDS`, `A3_CAMPAIGN`; `lr_tag()` reads `ALL_LRS`. `LRS` (the original grid) is unchanged |
+| `l1_fit.py` | `--lr` accepts 3e-3 for the A3 kinds only; 3e-3 runs need the `a3_fit_*` flags |
+| `l1_eval.py` | optional `--campaign a3`, which adds `case.l1_campaign = 'a3'` and selects the `a3_eval_*` flags. Every A3 key is therefore new, including a re-measured existing export, and no original output can be reused or overwritten |
+| `export_index.py` | uses the A3 flags when an audited run is at 3e-3 |
+| `audit_fits.py` | adds stages `a3_preflight` and `a3_final`. Original-grid contracts are reconstructed with the pre-A3 hashes of `l1_fit.py`/`common_l1.py` (`PRE_A3`); 3e-3 contracts use the current ones |
+| `audit_evals.py` | adds `a3_preflight`: the A3 contract must equal the audited template with exactly `case.l1_campaign` and `code[l1/l1_eval.py]` (and, for mapped runs, `checkpoint_sha`) replaced, and its digest must equal the run key. Also adds `a3_dev` and `a3_test` |
+| `select_lr.py` | adds `--a3`. The last tie-break of `choose()` reads `ALL_LRS`, which gives the same order on the original grid (T12 reproduces all 27 original selections) |
+| `make_jobs.py` | adds six `a3_*` stages. The lane schedule keeps each incumbent/3e-3 pair consecutive (unchanged for the existing stages), and `--root` lets tests render elsewhere |
+| `aggregate.py` | adds `--a3` (both tables) |
+| `verify_contracts.py` | C4 allows `case.l1_campaign` for A3 contracts |
+| `test_cpu.py` | adds T9–T13. T6 now renders into a temporary directory instead of rewriting `jobs/`. Results go to `audit/cpu_tests_a3.json` |
+| `execution_policy.json` | adds six flags, all **false**: `a3_fit_preflight`, `a3_eval_preflight`, `a3_fit_sweep`, `a3_eval_dev`, `a3_fit_final`, `a3_eval_test` (`_authorized`) |
+
+Nothing else changes: the pinned sources, `fit_lora.py`, `evaluate.py`, objectives, S1 data, manifests, PCA bases, dev
+split and evaluator are untouched. The bundle needs no new `TREES` entry.
+
+**Local checks (2026-11-08).**
+- `test_cpu.py`: 12 of 13 tests pass. T2 fails only at its state-only assertion: the original `fit_*` flags have been
+  true since G4–G8, so the guard refuses on the missing Slurm allocation instead of on the policy flag. T2's other
+  checks pass.
+- A scratch dry run of the whole A3 chain on the real node copy with fabricated A3 outputs passed. It ran all the A3
+  audits, `select_lr.py --a3`, `aggregate.py --a3` and `verify_contracts.py`. In that run the original-grid table equals
+  `results.json`, and the original `selection.json`/`results.md` are reproduced byte for byte.
+
+**A3 runbook.** Each gate must pass before the next submission. The user sets each flag only after the previous gate.
+
+Before A3-1 and after every gate:
+- Rebuild and upload the bundle with `build_code_bundle.py --package rebuttal/runs/l1_lora_sweep_20261107` (releases live in `validation/`).
+- Copy `jobs/a3_*` and `jobs/submit_a3_*.sh` to `~/spec_decode/rebuttal/l1/`.
+- Fetch node copies with the §6 `rsync`.
+- Check `squeue` before each submission.
+
+Before A3-1 only: reserve GPU-hours in `turing_budget.json`.
+
+| Gate | Flag | Submit | Then (local, on the fetched copy) |
+|---|---|---|---|
+| A3-1 fit preflights | `a3_fit_preflight_authorized` | `bash submit_a3_fit_preflight.sh` (18 two-update fits) | `audit_fits.py --stage a3_preflight` (18/18 PASS → 18 A3 sweep releases); `verify_contracts.py` |
+| A3-2 eval preflights | `a3_eval_preflight_authorized` | `bash submit_a3_eval_preflight.sh` (6 bounded test runs, `--campaign a3`; mapped runs use the `maps_full` 3e-3 preflight export) | `audit_evals.py --stage a3_preflight` (6/6 → `eval_templates_a3.json` + 12 A3 native releases); `verify_contracts.py` |
+| A3-3 sweep | `a3_fit_sweep_authorized` | `bash submit_a3_sweep.sh` (18 fits + 3 CPU export audits of exactly those runs) | `audit_fits.py --stage check`; record any stopped fit; `audit_evals.py --stage a3_dev` (`a3_dev_plan.json`, 36 A3 dev releases) |
+| A3-4 dev | `a3_eval_dev_authorized` | `bash submit_a3_dev.sh` (36 mapped + 3 native) | `select_lr.py --a3` → `selection_a3.json`. If no cell changed, go to A3-7. Otherwise run `make_jobs.py --stage a3_final_fit --node node08` and `audit_fits.py --stage a3_final` |
+| A3-5 final fits | `a3_fit_final_authorized` | `bash submit_a3_final_fit.sh` (subset 44 at 3e-3 for the changed cells + CPU export audits) | `audit_fits.py --stage check`; `audit_evals.py --stage a3_test`; `make_jobs.py --stage a3_test --node node08` (renders only the released runs) |
+| A3-6 test | `a3_eval_test_authorized` | `bash submit_a3_test.sh` (changed cells × 2 subsets + 3 native passes per affected target) | — |
+| A3-7 aggregate | — | — | `aggregate.py --a3` → `results_a3.md`/`.json`; `verify_contracts.py` |
+
+**GPU-hour estimate.** The estimates use the measured L1 wall times: `sacct` of the G4–G9 jobs, which match the
+experiment-log totals (sweep 14.2, dev 7.6, final fits 3.7, test 9.2 GPU-h). Fits take 3.0–3.6 min (math/NanoCoder)
+and 5.3–6.3 min (KiCad) on 2 GPUs. Dev evaluations take 1.2/2.2/8.6 min per mapped run and 1.5/2.3/15.7 min per native
+run (math/NanoCoder/KiCad). Test evaluations take 2.4/3.4/13.9 min per mapped pass and 2.9/3.7/30.1 min per native pass.
+
+| Stage | Jobs | GPU-h | Slurm-limit envelope |
+|---|---:|---:|---:|
+| A3-1 fit preflights | 18 | 0.23 | 12.0 |
+| A3-2 eval preflights | 6 | 0.06 | 3.0 |
+| A3-3 sweep (+3 CPU) | 21 | 2.4 | 15.0 |
+| A3-4 dev | 39 | 2.7 (3.4 if every KiCad 3e-3 run is native-speed) | 16.25 |
+| A3-5 final fits, per changed cell | 1 (+CPU) | math 0.10, NanoCoder 0.11, KiCad 0.18–0.23 | 0.83 |
+| A3-6 test, per changed cell | 2 (`maps_full` 6) | math 0.08, NanoCoder 0.11, KiCad 0.46 (`maps_full`: 0.24/0.34/1.41) | — |
+| A3-6 native, per affected target | 3 | math 0.15, NanoCoder 0.18, KiCad 1.5 | — |
+| **Unconditional (A3-1 to A3-4)** | 84 | **≈ 5.4** | 46.25 |
+| **Worst case (all 18 cells change)** | +18 fits, +57 evaluations | **+2.4 final, +7.1 test → ≈ 14.9 in total** | +15.0, +28.5 |
+
+#### A3 execution log (2026-11-08, lead agent)
+
+- **A3-1.** 18/18 fit preflights PASS (`audit_fits --stage a3_preflight`); `verify_contracts` IDENTICAL.
+- **A3-2 and A3-3** were authorized together. The sweep needs only the A3-1 releases; the eval preflight gates the dev stage, not the sweep.
+  - A3-2: 6/6 PASS. Diffs: only `case.l1_campaign`, the `l1_eval.py` hash and `checkpoint_sha`.
+  - A3-3: 18/18 fits finished with no problems; the 18 exports were indexed.
+- **A3-4.** 38 of 39 dev jobs completed.
+  - `kicad body_r256 3e-3` (job 61101) was stopped by its own 44-minute limit at 47/64 prompts. That adapter collapsed: partial 34.8 TPS and τ 1.27, against 323.3 TPS and τ 11.37 for the re-measured incumbent. On math and NanoCoder, r256 at 3e-3 also collapsed (τ 1.24 and 4.08).
+  - `select_lr.py --a3` asserted on the incomplete evaluation file. `main_a3` now treats an incomplete evaluation like a missing one: a failed candidate under rule step 4, with its partial rows recorded and not used. Rule, metric, tie band and the original-grid code path are unchanged. The incumbent is kept.
+  - **Result: 5 changed cells:** maps_full kicad, fusion_delta kicad, body_r16 math, body_r16 kicad and body_r64 kicad (`selection_a3.json`).
+- **Operator slip.** Running `python3 select_lr.py -h` executed the original-grid selection on a non-existent path (the script has no `-h`) and overwrote `selection.json`. The file was restored byte-for-byte from git commit `be39173` (sha256 `de216138…`) before any further step. The bundles uploaded before and after carry the original file.
+- **A3-5.** `make_jobs --stage a3_final_fit` rendered 5 subset-44 fits plus 2 export-index jobs; `audit_fits --stage a3_final` released 5. Submitted as jobs 61182–61188.
+- **A3-6.** 5/5 final fits completed; `audit_fits --stage check` reported 0 problems (158 fits). `audit_evals --stage a3_test` staged 10 checkpoints. `make_jobs --stage a3_test` rendered 20 jobs (4.5 GPU-h expected) and submitted them.
+- **A3-7 (19:30).** All 20 test jobs completed. `aggregate.py --a3` wrote `results_a3.md`/`.json`; `verify_contracts` IDENTICAL. A3 KiCad native 141.39 TPS vs 143.89 original (−1.7%); math 127.48 vs 129.22.
+  - Extended-grid HM (primary per A3): maps_full 1.440 (KiCad 2.191 at 3e-3 vs 2.198 at 3e-4), **fusion_delta 1.443** (KiCad 2.341 at 3e-3 vs 2.088 at 1e-3), body_r16 1.484, body_r64 1.460, body_r128 1.464 and body_r256 1.495 (both unchanged).
+  - Original-grid table unchanged (`results.md`).

@@ -26,6 +26,8 @@ How the recipe stays identical (proved by test_cpu.py, diffed by verify_contract
                                                five_ba32/setup/*_pca.pt are lost; README deviation D2)
     Loss, data loader, batching, anchors, seeds, AdamW, schedule, clipping, DDP, checkpointing and export are the
     paper's code. Only the learning rate (and the arm) vary.
+Amendment A3 (2026-11-08, README): --lr also accepts 3e-3 (ALL_LRS), for the six A3 arms only; a 3e-3 run is
+authorized by the a3_fit_* policy flags instead of fit_*. Nothing else changed.
 """
 import ast
 import os
@@ -35,8 +37,8 @@ from pathlib import Path
 
 PKG = Path(__file__).resolve().parent
 sys.path.insert(0, str(PKG))
-from common_l1 import (ROOT, X, LRS, PAPER_KINDS, NEW_KINDS, JOINT, SWEEP_SUBSET, FINAL_SUBSET, DOMAINS,  # noqa: E402
-                       lr_tag, read, sha)
+from common_l1 import (ROOT, X, ALL_LRS, A3_LRS, A3_KINDS, PAPER_KINDS, NEW_KINDS, JOINT, SWEEP_SUBSET,  # noqa: E402
+                       FINAL_SUBSET, DOMAINS, lr_tag, read, sha)
 import pinned  # noqa: E402
 
 FIT_LORA = X / 'fit_lora.py'
@@ -146,6 +148,8 @@ def install(mod, lr, subset):
     def execution_guard(preflight=False):
         key = 'fit_preflight_authorized' if preflight else (
             'fit_sweep_authorized' if subset == SWEEP_SUBSET else 'fit_final_authorized')
+        if tag in A3_LRS:   # Amendment A3: 3e-3 runs have their own flags (all false until each A3 gate passes)
+            key = 'a3_' + key
         policy = read(PKG / 'execution_policy.json')
         if not policy.get(key, False):
             raise RuntimeError(f'{key} is false in {PKG.name}/execution_policy.json; not released')
@@ -173,9 +177,11 @@ def install(mod, lr, subset):
 
 
 def main():
-    lr = LRS[_arg('--lr', pop=True)]
+    tag = _arg('--lr', pop=True)
+    lr = ALL_LRS[tag]
     manifest, kind = _arg('--manifest'), _arg('--kind')
     assert kind in KINDS and kind != 'joint_auf', f'kind {kind} is not part of L1-L3'
+    assert tag not in A3_LRS or kind in A3_KINDS, f'Amendment A3 extends only {A3_KINDS} to LR {tag}'
     assert _arg('--size') == '4b'
     m = read(ROOT / manifest)
     assert Path(ROOT / manifest).resolve().parent == (PKG / 'manifests').resolve(), 'manifest must be an S1 manifest'

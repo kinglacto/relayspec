@@ -21,6 +21,9 @@ FMA, fails under TF32): every element satisfies |export - x64| <= g*S*(1 + 2^-8)
 recomputation, S the same composition on absolute values and g = gamma_n of the FP32 inner dimensions. The mismatch
 fraction must still be <= 1%. --recheck re-audits runs that already have an index entry and keeps the earlier
 entry under 'v1_strict'.
+
+Amendment A3 (2026-11-08, README): if any audited run has LR 3e-3, the a3_fit_sweep/a3_fit_final policy flag is
+required instead of fit_sweep/fit_final (A3 jobs pass --runs). The audit itself is unchanged.
 """
 import argparse
 import sys
@@ -28,7 +31,7 @@ from pathlib import Path
 
 PKG = Path(__file__).resolve().parent
 sys.path.insert(0, str(PKG))
-from common_l1 import ROOT, DOMAINS, JOINT, KIND_PARAMS, read, sha, write  # noqa: E402
+from common_l1 import ROOT, DOMAINS, JOINT, KIND_PARAMS, A3_LRS, read, sha, write  # noqa: E402
 import common_l1  # noqa: E402
 
 DRAFT = ROOT / 'model_staging/dflash_qwen3_4b/draft'
@@ -121,10 +124,11 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--subset', type=int, required=True)
     ap.add_argument('--domain', choices=DOMAINS); ap.add_argument('--runs'); ap.add_argument('--recheck', action='store_true')
     a = ap.parse_args()
-    common_l1.guard('fit_sweep_authorized' if a.subset == 43 else 'fit_final_authorized')
+    runs = a.runs.split(',') if a.runs else sorted(p.name for p in (PKG / 'fits').glob(f'4b_{a.domain or "*"}_subset{a.subset}_*'))
+    a3 = any(r.rsplit('_lr', 1)[1] in A3_LRS for r in runs)
+    common_l1.guard(('a3_' if a3 else '') + ('fit_sweep_authorized' if a.subset == 43 else 'fit_final_authorized'))
     import torch
     torch.set_num_threads(2)
-    runs = a.runs.split(',') if a.runs else sorted(p.name for p in (PKG / 'fits').glob(f'4b_{a.domain or "*"}_subset{a.subset}_*'))
     for run in runs:
         dest = PKG / 'fits_index' / f'{run}.json'
         prior = read(dest) if dest.exists() else None

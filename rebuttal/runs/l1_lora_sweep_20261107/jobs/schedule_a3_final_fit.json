@@ -1,0 +1,165 @@
+{
+ "stage": "a3_final_fit",
+ "node": "node08",
+ "lanes": 4,
+ "jobs": 7,
+ "gpu_jobs": 5,
+ "cpu_jobs": 2,
+ "estimated_gpu_hours": 0.82,
+ "time_limit_envelope_gpu_hours": 4.17,
+ "estimated_wall_hours": 0.23,
+ "max_concurrent_gpus": 4,
+ "plan": [
+  {
+   "lanes": [
+    [
+     "a3fit_kicad_subset44_body_r16_lr3e-3",
+     "a3fit_kicad_subset44_fusion_delta_lr3e-3",
+     "a3fit_math_subset44_body_r16_lr3e-3"
+    ],
+    [
+     "a3fit_kicad_subset44_body_r64_lr3e-3",
+     "a3fit_kicad_subset44_maps_full_lr3e-3"
+    ]
+   ],
+   "wall_minutes": 13.9,
+   "gpus_per_job": 2
+  },
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  }
+ ],
+ "commands": {
+  "a3fit_kicad_subset44_maps_full_lr3e-3": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py",
+    "--lr",
+    "3e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "maps_full"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.4,
+   "after": []
+  },
+  "a3fit_kicad_subset44_fusion_delta_lr3e-3": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py",
+    "--lr",
+    "3e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "fusion_delta"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.4,
+   "after": []
+  },
+  "a3fit_math_subset44_body_r16_lr3e-3": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py",
+    "--lr",
+    "3e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_math_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r16"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 3.1,
+   "after": []
+  },
+  "a3fit_kicad_subset44_body_r16_lr3e-3": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py",
+    "--lr",
+    "3e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r16"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.4,
+   "after": []
+  },
+  "a3fit_kicad_subset44_body_r64_lr3e-3": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py",
+    "--lr",
+    "3e-3",
+    "--manifest",
+    "rebuttal/runs/l1_lora_sweep_20261107/manifests/4b_kicad_subset44.json",
+    "--size",
+    "4b",
+    "--kind",
+    "body_r64"
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 5.4,
+   "after": []
+  },
+  "a3exportidx_s44_math": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/export_index.py",
+    "--subset",
+    "44",
+    "--runs",
+    "4b_math_subset44_body_r16_lr3e-3"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 5,
+   "after": [
+    "__ALL_FITS__"
+   ]
+  },
+  "a3exportidx_s44_kicad": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/export_index.py",
+    "--subset",
+    "44",
+    "--runs",
+    "4b_kicad_subset44_maps_full_lr3e-3,4b_kicad_subset44_fusion_delta_lr3e-3,4b_kicad_subset44_body_r16_lr3e-3,4b_kicad_subset44_body_r64_lr3e-3"
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 5,
+   "after": [
+    "__ALL_FITS__"
+   ]
+  }
+ }
+}

@@ -18,6 +18,14 @@ Stages (README section 6; each is submitted only after the previous gate passed 
   fallback_native_preflight / fallback_native   bounded native preflight (4 tasks), then native Qwen3-8B DFlash 3 passes
                      x 4 tasks (only if t1o's same-campaign natives are unavailable)
   fallback_reference t1o reference cells x 4 tasks, pass 0 (only if t1o's evaluations are unavailable)
+L6b stages (README Amendment A3; flags l6b_*; `--stage l6b_all` renders all of them):
+  l6b_preflight      3-update fit preflights of rectid_r128_lr1e-4 and rectid_map_r128_lr1e-4 (2 GPUs each) -> CPU export
+                     audits -> bounded evaluation preflights of both preflight exports (8 prompts x 4 tasks, 1 GPU each)
+  l6b_fit            the four L6b fits (rectid / rectid_map x LR 1e-4, 1e-3; 2 GPUs) -> CPU export audits
+  l6b_dev            the four L6b fits x 4 tasks on the 32-prompt dev subset, pass 0
+  l6b_eval           confirmation: the dev-selected LR per L6b interface (data/l6b_lr_selection.json) x 4 tasks, pass 0
+  l6b_native         optional (l6b_native_authorized): native Qwen3-8B DFlash 3 passes x 4 tasks via l6b_eval.py
+--root DIR renders into DIR instead of jobs/ (tests); --selection is a test hook for l6b_eval only.
 Resources: fits 2 GPUs, 16 CPUs (18 allocated), 128G; GPU solve/evaluations 1 GPU, 8 CPUs, 64G; CPU-only jobs 2 CPUs,
 16G (u22 bills CPU jobs above 2 cores as a GPU). Every job extracts the bundle and runs node_check.py under the
 extraction lock. Expected minutes come from recorded durations (README section 7); limits are ~2.5x (fits/evaluations
@@ -32,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import common_l6 as C  # noqa: E402
+import common_l6b as B  # noqa: E402
 
 P = C.REL
 # expected minutes per job (README section 7): fits = Table 22 AUF fit 1,898.6 s + setup/export (t1o est 33 min) + LoRA;
@@ -47,6 +56,21 @@ DEV_LIMIT = {'math': 20, 'gsm': 20, 'code': 30, 'chat': 40}
 EVPF_EST, EVPF_LIMIT = 10, 30
 CPU_EST = {'solve': 10, 'fit': 15}
 CPU_LIMIT = {'solve': 45, 'fit': 60}
+# L6b (Amendment A3) expected minutes = L6's RECORDED Slurm elapsed times (sacct, node08, 2026-11-07/08):
+# fit preflights 0:26-0:27; LoRA fits 28:55-31:14 (t1o maps-only AUF fits 30:40-30:42; rectid_map trains both -> 34);
+# eval preflight 6:14 (xavier export); dev per task xavier-LoRA lr1e-4 8:32/2:58/11:31/15:47, lsq-LoRA 2:42/1:24/3:10/6:52;
+# confirmation xavier-LoRA lr1e-3 17:52/8:55/33:59/44:45, lsq-LoRA 7:17/3:52/9:48/19:13; natives 7:26/4:08/8:52/17:57.
+# rectid (frozen identity) is budgeted at the slow (xavier-like) speed, rectid_map at the lsq-like speed (README A3 s.7).
+B_FITPF_EST, B_FITPF_LIMIT = 1, 25
+B_FIT_EST = {'rectid': 32, 'rectid_map': 34}
+B_EVPF_EST, B_EVPF_LIMIT = 6.5, 30
+B_DEV_EST = {'rectid': {'math': 8.5, 'gsm': 3, 'code': 11.5, 'chat': 16},
+             'rectid_map': {'math': 2.7, 'gsm': 1.4, 'code': 3.3, 'chat': 7.2}}
+B_EVAL_EST = {'rectid': {'math': 18, 'gsm': 9, 'code': 34, 'chat': 45},
+              'rectid_map': {'math': 7.5, 'gsm': 4, 'code': 10, 'chat': 19.5},
+              'native': {'math': 7.5, 'gsm': 4.2, 'code': 9, 'chat': 18}}
+B_EVAL_LIMIT = {'math': 45, 'gsm': 45, 'code': 75, 'chat': 100}
+B_STAGES = ['l6b_preflight', 'l6b_fit', 'l6b_dev', 'l6b_eval', 'l6b_native']
 
 
 def sbatch(j, node):
@@ -103,7 +127,61 @@ def ev(arm, task, kind, cohort='confirmation', preflight=False, after=()):
     return J(f'ev_{arm.replace(":", "_")}_{task}', [args], EVAL_EST[kind][task], EVAL_LIMIT[task], 1, 'eval', after, ck)
 
 
-def stage_jobs(stage, o1):
+def l6b_eval_arms(selection=None):
+    if selection is None:
+        if not B.SELECTION.exists():
+            raise SystemExit('data/l6b_lr_selection.json missing: run select_lr.py --l6b after the l6b_dev stage (README A3)')
+        selection = C.read(B.SELECTION)['selected']
+    assert set(selection) == set(B.INTERFACES) and all(v is None or B.ARMS[v]['interface'] == k for k, v in selection.items()), \
+        selection
+    return [selection[i] for i in B.INTERFACES if selection[i]]      # null = both LRs of that interface stopped (reported)
+
+
+def ev_b(arm, task, cohort='confirmation', preflight=False, timing='0', after=()):
+    args = [f'{P}/l6b_eval.py', '--arm', arm, '--task', task, '--timing-pass', timing]
+    if cohort == 'dev':
+        args += ['--cohort', 'dev']
+    if preflight:
+        args.append('--preflight')
+    if arm == 'native':
+        return J(f'b_ev_native_{task}_p{timing}', [args], B_EVAL_EST['native'][task], EVAL_LIMIT[task], 1, 'eval', after)
+    i = B.ARMS[arm]['interface']; ck = B.checkpoint_rel(arm, preflight)
+    if cohort == 'dev':
+        return J(f'b_dev_{arm}_{task}', [args], B_DEV_EST[i][task], DEV_LIMIT[task], 1, 'eval', after, ck)
+    return J(f'b_ev_{arm}_{task}', [args], B_EVAL_EST[i][task], B_EVAL_LIMIT[task], 1, 'eval', after, ck)
+
+
+def l6b_stage_jobs(stage, selection=None):
+    jobs = []
+    if stage == 'l6b_preflight':
+        for arm in B.PREFLIGHT_ARMS:
+            i = B.ARMS[arm]['interface']
+            jobs.append(J(f'b_fitpf_{i}', [[f'{P}/l6b_fit.py', '--arm', arm, '--preflight']], B_FITPF_EST, B_FITPF_LIMIT, 2,
+                          'l6b_fit'))
+            jobs.append(J(f'b_audit_fitpf_{i}', [[f'{P}/l6b_export_audit.py', '--arm', arm, '--preflight']], CPU_EST['fit'],
+                          CPU_LIMIT['fit'], 0, 'l6b_export', after=[f'b_fitpf_{i}']))
+            jobs.append(J(f'b_evpf_{i}', [ev_b(arm, t, preflight=True)['cmds'][0] for t in C.TASKS], B_EVPF_EST, B_EVPF_LIMIT, 1,
+                          'eval', after=[f'b_audit_fitpf_{i}'], checkpoint=B.checkpoint_rel(arm, True)))
+    elif stage == 'l6b_fit':
+        for arm, a in B.ARMS.items():
+            jobs.append(J(f'b_fit_{arm}', [[f'{P}/l6b_fit.py', '--arm', arm]], B_FIT_EST[a['interface']], FIT_LIMIT, 2,
+                          'l6b_fit'))
+            jobs.append(J(f'b_audit_{arm}', [[f'{P}/l6b_export_audit.py', '--arm', arm]], CPU_EST['fit'], CPU_LIMIT['fit'], 0,
+                          'l6b_export', after=[f'b_fit_{arm}']))
+    elif stage == 'l6b_dev':
+        jobs = [ev_b(arm, t, cohort='dev') for arm in B.ARMS for t in C.TASKS]
+    elif stage == 'l6b_eval':
+        jobs = [ev_b(arm, t) for arm in l6b_eval_arms(selection) for t in C.TASKS]
+    elif stage == 'l6b_native':
+        jobs = [ev_b('native', t, timing=p) for p in ('0', '1', '2') for t in C.TASKS]
+    else:
+        raise SystemExit(stage)
+    return jobs
+
+
+def stage_jobs(stage, o1, selection=None):
+    if stage in B_STAGES:
+        return l6b_stage_jobs(stage, selection)
     jobs = []
     if stage == 'preflight':
         jobs.append(J('solve_pf', [[f'{P}/l6_solve.py', '--preflight']], SOLVEPF_EST, SOLVEPF_LIMIT, 1, 'solve'))
@@ -187,11 +265,12 @@ def submit_script(stage, jobs, lanes_plan):
     return '\n'.join(lines) + '\n'
 
 
-def render(stage, node, lanes, o1):
-    jobs = stage_jobs(stage, o1)
+def render(stage, node, lanes, o1, root=None, selection=None):
+    jobs = stage_jobs(stage, o1, selection)
     names = [j['name'] for j in jobs]
     assert len(names) == len(set(names)), 'duplicate job names'
-    out = HERE / 'jobs' / stage
+    root = Path(root) if root else HERE / 'jobs'
+    out = root / stage
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob('*.sbatch'):
         old.unlink()
@@ -200,7 +279,7 @@ def render(stage, node, lanes, o1):
         assert j['gpus'] <= 2
         (out / f"{j['name']}.sbatch").write_text(sbatch(j, node))
     lp = plan(jobs, lanes)
-    sub = HERE / 'jobs' / f'submit_{stage}.sh'
+    sub = root / f'submit_{stage}.sh'
     sub.write_text(submit_script(stage, jobs, lp)); sub.chmod(0o755)
     sched = dict(stage=stage, node=node, lanes=lanes, o1=o1, jobs=len(jobs), gpu_jobs=sum(1 for j in jobs if j['gpus']),
                  cpu_jobs=sum(1 for j in jobs if not j['gpus']),
@@ -209,19 +288,26 @@ def render(stage, node, lanes, o1):
                  estimated_wall_hours_laned=round(sum(g['wall_minutes'] for g in lp) / 60, 2), plan=lp,
                  commands={j['name']: dict(cmds=j['cmds'], gpus=j['gpus'], cpus=j['cpus'], mem=j['mem'], limit=j['limit'],
                                            est=j['est'], after=j['after']) for j in jobs})
-    (HERE / 'jobs' / f'schedule_{stage}.json').write_text(json.dumps(sched, indent=1) + '\n')
+    (root / f'schedule_{stage}.json').write_text(json.dumps(sched, indent=1) + '\n')
     return sched
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--stage', required=True); ap.add_argument('--node', default='node08')
     ap.add_argument('--lanes', type=int, default=4); ap.add_argument('--o1', action='store_true')
+    ap.add_argument('--root', help='render into this directory instead of jobs/ (tests)')
+    ap.add_argument('--selection', help='l6b_eval test hook: JSON {interface: arm} instead of data/l6b_lr_selection.json')
     a = ap.parse_args(); assert 1 <= a.lanes <= 4
-    stages = ['preflight', 'solve', 'fit_xavier', 'fit_lsq', 'eval', 'fallback_native_preflight', 'fallback_native',
-              'fallback_reference'] \
-        if a.stage == 'all' else [a.stage]
+    selection = json.loads(a.selection) if a.selection else None
+    if a.stage == 'all':
+        stages = ['preflight', 'solve', 'fit_xavier', 'fit_lsq', 'eval', 'fallback_native_preflight', 'fallback_native',
+                  'fallback_reference']
+    elif a.stage == 'l6b_all':
+        stages = [s for s in B_STAGES if s != 'l6b_eval' or selection or B.SELECTION.exists()]
+    else:
+        stages = [a.stage]
     for s in stages:
-        sched = render(s, a.node, a.lanes, a.o1)
+        sched = render(s, a.node, a.lanes, a.o1, a.root, selection)
         print(json.dumps({k: v for k, v in sched.items() if k not in ('plan', 'commands')}))
 
 

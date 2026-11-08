@@ -1,0 +1,206 @@
+{
+ "passed": false,
+ "results": [
+  {
+   "test": "t1_static_contracts",
+   "passed": true,
+   "info": null
+  },
+  {
+   "test": "t2_fit_wrapper",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 77, in t2_fit_wrapper\n    mod.execution_guard(preflight=pf); raise AssertionError('guard did not refuse')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py\", line 157, in execution_guard\n    raise RuntimeError('GPU work requires a recorded Slurm allocation.')\nRuntimeError: GPU work requires a recorded Slurm allocation.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 54, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 79, in t2_fit_wrapper\n    assert 'execution_policy.json' in str(e)\nAssertionError\n"
+  },
+  {
+   "test": "t3_param_counts",
+   "passed": true,
+   "info": {
+    "counts": {
+     "maps_full": 32768000,
+     "fusion_delta": 32768000,
+     "maps_r128": 3276800,
+     "body_r11": 3153920,
+     "body_r16": 4587520,
+     "body_r64": 18350080,
+     "body_r128": 36700160,
+     "body_r256": 73400320,
+     "mapsfull_body_r128": 69468160
+    },
+    "maps_before_lora_get_frozen": true,
+    "r11_vs_maps_r128": -122880
+   }
+  },
+  {
+   "test": "t4_dev_split",
+   "passed": true,
+   "info": {
+    "math": {
+     "sha": "8ce8babc4c06",
+     "skipped": 107
+    },
+    "kicad": {
+     "sha": "4b7f80bc6308",
+     "skipped": 10
+    },
+    "nanocoder": {
+     "sha": "682ffb265f1d",
+     "skipped": 24
+    }
+   }
+  },
+  {
+   "test": "t5_eval_wrapper",
+   "passed": true,
+   "info": {
+    "test_case": "experiments/dflash_auf32_20260912/setup/kicad_eval.json",
+    "dev_case": "rebuttal/runs/l1_lora_sweep_20261107/data/dev/kicad_dev.json"
+   }
+  },
+  {
+   "test": "t6_jobs",
+   "passed": true,
+   "info": {
+    "stage": {
+     "jobs": 1,
+     "gpu_h": 0.0
+    },
+    "s1_preflight": {
+     "jobs": 5,
+     "gpu_h": 0.33
+    },
+    "s1": {
+     "jobs": 9,
+     "gpu_h": 2.2
+    },
+    "fit_preflight": {
+     "jobs": 27,
+     "gpu_h": 1.8
+    },
+    "eval_preflight": {
+     "jobs": 6,
+     "gpu_h": 0.15
+    },
+    "sweep": {
+     "jobs": 111,
+     "gpu_h": 20.01
+    },
+    "dev": {
+     "jobs": 111,
+     "gpu_h": 11.34
+    }
+   }
+  },
+  {
+   "test": "t7_s1_wrappers",
+   "passed": true,
+   "info": {
+    "math_preflight_records": 3,
+    "nanocoder43_reused_in_bundle": 940
+   }
+  },
+  {
+   "test": "t8_selection_and_dev_contract",
+   "passed": true,
+   "info": {
+    "dev_contract_diff": [
+     "case.eval",
+     "case.l1_split",
+     "eval_sha"
+    ]
+   }
+  },
+  {
+   "test": "t9_a3_fit_wrapper",
+   "passed": true,
+   "info": {
+    "a3_kinds": [
+     "maps_full",
+     "fusion_delta",
+     "body_r16",
+     "body_r64",
+     "body_r128",
+     "body_r256"
+    ],
+    "excluded": [
+     "body_r11",
+     "maps_full+body_r128",
+     "maps_r128"
+    ],
+    "a3_flags": {
+     "a3_fit_preflight_authorized": false,
+     "a3_eval_preflight_authorized": false,
+     "a3_fit_sweep_authorized": false,
+     "a3_eval_dev_authorized": false,
+     "a3_fit_final_authorized": false,
+     "a3_eval_test_authorized": false
+    }
+   }
+  },
+  {
+   "test": "t10_a3_fit_contracts",
+   "passed": true,
+   "info": {
+    "original_fit_releases_reconstructed": 135,
+    "a3_vs_1e3_contract_diff": [
+     "implementation.l1/common_l1.py",
+     "implementation.l1/l1_fit.py",
+     "lr"
+    ]
+   }
+  },
+  {
+   "test": "t11_a3_eval_wrapper",
+   "passed": true,
+   "info": {
+    "original_keys": 186,
+    "a3_contract_diff": [
+     "case.l1_campaign",
+     "code.l1/l1_eval.py"
+    ]
+   }
+  },
+  {
+   "test": "t12_a3_selection",
+   "passed": true,
+   "info": {
+    "original_selections_reproduced": 27
+   }
+  },
+  {
+   "test": "t13_a3_jobs",
+   "passed": true,
+   "info": {
+    "a3_fit_preflight": {
+     "jobs": 18,
+     "gpu_h": 0.3,
+     "limit_gpu_h": 12.0
+    },
+    "a3_eval_preflight": {
+     "jobs": 6,
+     "gpu_h": 0.1,
+     "limit_gpu_h": 3.0
+    },
+    "a3_sweep": {
+     "jobs": 21,
+     "gpu_h": 2.4,
+     "limit_gpu_h": 15.0
+    },
+    "a3_dev": {
+     "jobs": 39,
+     "gpu_h": 2.72,
+     "limit_gpu_h": 16.25
+    },
+    "a3_final_fit": {
+     "jobs": 5,
+     "gpu_h": 0.46,
+     "limit_gpu_h": 2.5
+    },
+    "a3_test": {
+     "jobs": 16,
+     "gpu_h": 3.58,
+     "limit_gpu_h": 10.83
+    }
+   }
+  }
+ ]
+}

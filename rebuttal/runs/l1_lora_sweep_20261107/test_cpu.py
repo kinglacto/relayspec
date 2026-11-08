@@ -19,6 +19,19 @@ T6 job rendering: every stage renders; <= 4 concurrent GPUs by construction; CPU
 T8 selection rule on synthetic dev tables; dev contract = test contract with exactly 3 fields substituted.
 T7 S1 wrappers compile; capture records for the reference manifests are well-formed (math/NanoCoder reused part,
    KiCad from the Turing-backup audit is checked on the node by stage_assets/s1_capture).
+Amendment A3 (2026-11-08, README). T6 now renders into a temporary directory (jobs/ holds the submitted, hand-lowered
+limits and must not be rewritten). Results are written to audit/cpu_tests_a3.json (audit/cpu_tests.json keeps the G0 run).
+T9  A3 constants and fit wrapper: LRS unchanged, ALL_LRS = LRS + 3e-3, the six A3 arms (exact names) and the three
+    excluded ones, six a3_* policy flags all false, 3e-3 runs guarded by a3_fit_* flags, non-A3 kinds refused at 3e-3,
+    the compiled fit_lora AST still differs from the original only by LR/KINDS.
+T10 fit contracts: all 135 original fit releases are reconstructed with the pre-A3 wrapper hashes (audit/pre_a3); a
+    3e-3 contract differs from the 1e-3 contract of the same kind/target only in lr and the two A3-changed wrapper hashes.
+T11 evaluation wrapper with --campaign a3: case gains only l1_campaign; guard uses a3_eval_* flags; the A3 contract is the
+    audited template with exactly case.l1_campaign and code[l1/l1_eval.py] replaced; no A3 key equals an original key.
+T12 A3 selection: the unchanged rule over {re-measured incumbent, 3e-3}; divergence keeps the incumbent; a missing
+    incumbent re-measurement stops; choose() still reproduces every original selection from the recorded dev table.
+T13 A3 job rendering (temporary directory): counts, A3 kinds at 3e-3, --campaign a3, incumbent checkpoints from
+    selection.json, incumbent/3e-3 pairs consecutive in one lane, limits, resources, <= 4 GPUs; jobs/ is unchanged.
 """
 import json
 import os
@@ -185,10 +198,11 @@ def t5_eval_wrapper():
 def t6_jobs():
     import make_jobs
     out = {}
+    tmp = tempfile.TemporaryDirectory()   # A3: never rewrite jobs/ (it holds the submitted scripts)
     for stage in ['stage', 's1_preflight', 's1', 'fit_preflight', 'eval_preflight', 'sweep', 'dev']:
-        s = make_jobs.render(stage, 'node08', 4)
+        s = make_jobs.render(stage, 'node08', 4, root=tmp.name)
         out[stage] = dict(jobs=s['jobs'], gpu_h=s['estimated_gpu_hours'])
-        for f in (HERE / 'jobs' / stage).glob('*.sbatch'):
+        for f in (Path(tmp.name) / stage).glob('*.sbatch'):
             t = f.read_text()
             assert '--nodelist=node08' in t and '--account=priyesh.shukla' in t and '--partition=u22' in t and '--qos=high' in t
             gpus = int(re.search(r'gres=gpu:(\d)', t).group(1)) if 'gres=gpu' in t else 0
@@ -202,6 +216,7 @@ def t6_jobs():
             continue
         code = f.read_text()
         assert not re.search(r"\b(subprocess|os\.system)\b.*\b(sbatch|scancel|srun)\b", code), f.name
+    tmp.cleanup()
     return out
 
 
@@ -242,8 +257,205 @@ def t8_selection_and_dev_contract():
     return dict(dev_contract_diff=diff)
 
 
+def _raises(fn, exc, text=''):
+    try:
+        fn()
+    except exc as e:
+        assert text in str(e), (text, str(e)); return str(e)
+    raise AssertionError(f'{fn} did not raise {exc.__name__}')
+
+
+def _diff(x, y):
+    return sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k))
+
+
+@test
+def t9_a3_fit_wrapper():
+    import common_l1 as c
+    import l1_fit
+    assert c.LRS == {'3e-5': 3e-5, '1e-4': 1e-4, '3e-4': 3e-4, '1e-3': 1e-3}
+    assert c.ALL_LRS == {**c.LRS, '3e-3': 3e-3} and c.lr_tag(3e-3) == '3e-3' and c.lr_tag(1e-3) == '1e-3'
+    arm_kind = {a['arm']: a['kind'] for a in ARMS}
+    assert c.A3_KINDS == ['maps_full', 'fusion_delta', 'body_r16', 'body_r64', 'body_r128', 'body_r256']
+    assert all(arm_kind[k] == k for k in c.A3_KINDS), 'A3 kinds must be the exact arm names'
+    excluded = sorted(a for a, k in arm_kind.items() if k not in c.A3_KINDS)
+    assert excluded == sorted(['body_r11', 'maps_r128', 'maps_full+body_r128']), excluded
+    pol = read(HERE / 'execution_policy.json'); flags = {k: v for k, v in pol.items() if k.startswith('a3_')}
+    assert sorted(flags) == sorted(f'a3_{x}_authorized' for x in ('fit_preflight', 'eval_preflight', 'fit_sweep', 'eval_dev', 'fit_final', 'eval_test'))
+    assert not any(flags.values()), 'A3 flags must start false'
+    os.environ.pop('SLURM_JOB_ID', None)
+    m43 = l1_fit.install(l1_fit.build_module(3e-3), 3e-3, 43)
+    assert m43.LR == 3e-3 and m43.identity('kicad', 43, 'fusion_delta') == 'kicad_subset43_fusion_delta_lr3e-3'
+    _raises(lambda: m43.execution_guard(preflight=True), RuntimeError, 'a3_fit_preflight_authorized')
+    _raises(lambda: m43.execution_guard(preflight=False), RuntimeError, 'a3_fit_sweep_authorized')
+    m44 = l1_fit.install(l1_fit.build_module(3e-3), 3e-3, 44)
+    _raises(lambda: m44.execution_guard(preflight=False), RuntimeError, 'a3_fit_final_authorized')
+    m1 = l1_fit.install(l1_fit.build_module(1e-3), 1e-3, 43)   # original-grid runs keep the original flags
+    assert 'a3_' not in _raises(lambda: m1.execution_guard(preflight=False), RuntimeError)
+    argv = sys.argv[:]
+    try:
+        for kind in ('body_r11', 'maps_r128', JOINT):
+            sys.argv = ['l1_fit.py', '--lr', '3e-3', '--manifest', 'none.json', '--size', '4b', '--kind', kind]
+            _raises(l1_fit.main, AssertionError, 'Amendment A3')
+    finally:
+        sys.argv = argv
+    import ast
+    orig, new = l1_fit.transformed_tree()
+    names = {n.id for n in ast.walk(new) if isinstance(n, ast.Name)} - {n.id for n in ast.walk(orig) if isinstance(n, ast.Name)}
+    assert names == {'LR', 'KINDS'}, names
+    return dict(a3_kinds=c.A3_KINDS, excluded=excluded, a3_flags=flags)
+
+
+@test
+def t10_a3_fit_contracts():
+    import audit_fits
+    import verify_contracts
+    from common_l1 import LRS, digest
+    assert {f'l1/{n}': sha(HERE / 'audit/pre_a3' / n) for n in ('l1_fit.py', 'common_l1.py')} == audit_fits.PRE_A3
+    s1 = read(HERE / 'validation/s1_receipt.json')['manifests']
+    n = 0
+    for f in sorted((HERE / 'validation').glob('4b_*_release.json')):
+        rid = f.name[:-len('_release.json')]
+        d, sub = rid.split('_')[1], int(rid.split('_')[2][6:])
+        k, lr = rid.split('_subset', 1)[1].split('_', 1)[1].rsplit('_lr', 1)[0], rid.rsplit('_lr', 1)[1]
+        if lr not in LRS:
+            continue
+        assert digest(audit_fits.contract(s1[f'4b_{d}_subset{sub}'], k, lr, audit_fits.paper_pins(k))) == read(f)['contract'], rid
+        n += 1
+    assert n == 135, n
+    one = lambda lr: verify_contracts.flat(audit_fits.contract(s1['4b_kicad_subset43'], 'body_r256', lr, audit_fits.paper_pins('body_r256')))  # noqa: E731
+    diff = _diff(one('3e-3'), one('1e-3'))
+    assert diff == ['implementation.l1/common_l1.py', 'implementation.l1/l1_fit.py', 'lr'], diff
+    return dict(original_fit_releases_reconstructed=n, a3_vs_1e3_contract_diff=diff)
+
+
+@test
+def t11_a3_eval_wrapper():
+    import copy
+    for k in ('common', 'model', 'evaluate'):
+        sys.modules.pop(k, None)
+    import l1_eval
+    import audit_evals
+    import verify_contracts
+    from common_l1 import digest
+    sys.path.insert(0, str(X))
+    os.environ.pop('SLURM_JOB_ID', None)
+    argv = ['x', '--split', 'dev', '--campaign', 'a3', '--domain', 'math']
+    assert l1_eval._pop_campaign(argv) == 'a3' and argv == ['x', '--split', 'dev', '--domain', 'math'] and l1_eval._pop_campaign(argv) is None
+    _raises(lambda: l1_eval._pop_campaign(['x', '--campaign', 'b']), SystemExit, 'unknown campaign')
+    a = SimpleNamespace(pair=None, size='4b', domain='nanocoder', task=None, method='mapped', temperature=0.)
+    try:
+        l1_eval.CAMPAIGN, l1_eval.SPLIT = None, 'test'; test_case = l1_eval.resolve_case(a)
+        l1_eval.CAMPAIGN = 'a3'; a3_test = l1_eval.resolve_case(a)
+        l1_eval.SPLIT = 'dev'; a3_dev = l1_eval.resolve_case(a)
+        assert _diff(a3_test, test_case) == ['l1_campaign'] and a3_test['l1_campaign'] == 'a3'
+        assert _diff(a3_dev, test_case) == ['eval', 'l1_campaign', 'l1_split']
+        for split in ('dev', 'test'):
+            l1_eval.SPLIT = split
+            _raises(lambda: l1_eval.execution_guard(preflight=True), RuntimeError, 'a3_eval_preflight_authorized')
+            _raises(lambda: l1_eval.execution_guard(preflight=False), RuntimeError, f'a3_eval_{split}_authorized')
+    finally:
+        l1_eval.CAMPAIGN, l1_eval.SPLIT = None, None
+    templates = read(HERE / 'validation/eval_templates.json')
+    original_keys = set()
+    for plan in ('dev_plan.json', 'test_plan.json'):
+        for v in read(HERE / 'validation' / plan).values():
+            original_keys |= set(v.get('keys', []))
+    flat = verify_contracts.flat
+    for d in DOMAINS:
+        for method in ('native', 'mapped'):
+            ref = templates[f'{d}/test/{method}']
+            c = audit_evals.a3_expected(ref)
+            assert _diff(flat(c), flat(ref)) == ['case.l1_campaign', 'code.l1/l1_eval.py']
+            assert c['code']['l1/l1_eval.py'] == sha(HERE / 'l1_eval.py') != ref['code']['l1/l1_eval.py']
+            dev = audit_evals.dev_template(c, d)
+            assert _diff(flat(dev), flat(c)) == ['case.eval', 'case.l1_split', 'eval_sha']
+            assert _diff(flat(dev), flat(templates[f'{d}/dev/{method}'])) == ['case.l1_campaign', 'code.l1/l1_eval.py']
+            for x in (c, dev):
+                for p in (0, 1, 2):
+                    y = copy.deepcopy(x); y['timing_pass'] = p
+                    assert digest(y) not in original_keys, 'A3 key collides with an original evaluation'
+    return dict(original_keys=len(original_keys), a3_contract_diff=['case.l1_campaign', 'code.l1/l1_eval.py'])
+
+
+@test
+def t12_a3_selection():
+    import select_lr
+    ok = lambda tps, tau: dict(status='ok', tps=tps, tau=tau)  # noqa: E731
+    assert select_lr.a3_decide('1e-3', {'1e-3': ok(300., 10.), '3e-3': ok(320., 10.5)}) == '3e-3'    # faster beyond the band
+    assert select_lr.a3_decide('1e-3', {'1e-3': ok(300., 10.), '3e-3': ok(290., 11.)}) == '1e-3'     # 3.3% slower: not tied
+    assert select_lr.a3_decide('1e-3', {'1e-3': ok(300., 10.), '3e-3': ok(295., 10.4)}) == '3e-3'    # tied: higher tau
+    assert select_lr.a3_decide('3e-4', {'3e-4': ok(300., 10.4), '3e-3': ok(305., 10.)}) == '3e-4'    # tied: incumbent's tau
+    assert select_lr.a3_decide('1e-3', {'1e-3': ok(300., 10.), '3e-3': ok(300., 10.)}) == '1e-3'     # all equal: smaller LR
+    assert select_lr.a3_decide('1e-3', {'1e-3': ok(300., 10.), '3e-3': dict(status='no export index (fit missing or diverged)')}) == '1e-3'
+    _raises(lambda: select_lr.a3_decide('1e-3', {'1e-3': dict(status='dev evaluation missing'), '3e-3': ok(1., 1.)}), SystemExit, 'incumbent')
+    sel = read(HERE / 'selection.json'); n = 0
+    for k, per in sel['dev_table'].items():
+        for d, rows in per.items():
+            assert select_lr.choose({lr: r for lr, r in rows.items() if r.get('status') == 'ok'}) == sel['chosen'][k][d], (k, d)
+            n += 1
+    return dict(original_selections_reproduced=n)
+
+
+@test
+def t13_a3_jobs():
+    import make_jobs
+    from common_l1 import A3_KINDS, run_id
+    snap = lambda: {str(q): sha(q) for q in sorted((HERE / 'jobs').rglob('*')) if q.is_file()}  # noqa: E731
+    before = snap()
+    chosen = read(HERE / 'selection.json')['chosen']
+    changed = [('fusion_delta', 'math'), ('maps_full', 'kicad'), ('body_r16', 'kicad')]   # synthetic, for rendering only
+    saved = make_jobs.a3_changed, make_jobs.a3_planned
+    make_jobs.a3_changed = lambda: changed
+    make_jobs.a3_planned = lambda: {run_id(d, s, k, '3e-3') for k, d in changed for s in (43, 44)}
+    out = {}
+    limits = {'dev': {'math': 15, 'nanocoder': 15, 'kicad': 45}, 'test': {'math': 20, 'nanocoder': 20, 'kicad': 50}}
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            for stage in ['a3_fit_preflight', 'a3_eval_preflight', 'a3_sweep', 'a3_dev', 'a3_final_fit', 'a3_test']:
+                s = make_jobs.render(stage, 'node08', 4, root=tmp)
+                out[stage] = dict(jobs=s['jobs'], gpu_h=s['estimated_gpu_hours'], limit_gpu_h=s['time_limit_envelope_gpu_hours'])
+                for g in s['plan']:
+                    assert len(g['lanes']) * max(1, g['gpus_per_job']) <= 4
+                for f in (Path(tmp) / stage).glob('*.sbatch'):
+                    t = f.read_text(); lim = int(re.search(r'--time=(\d+)', t).group(1))
+                    assert all(x in t for x in ('--nodelist=node08', '--account=priyesh.shukla', '--partition=u22', '--qos=high',
+                                                '#SBATCH --job-name=l1-a3', 'rebuttal/runs/l1_lora_sweep_20261107/'))
+                    assert f'exec timeout --signal=TERM {max(60, lim * 60 - 60)} ' in t
+                    gpus = int(re.search(r'gres=gpu:(\d)', t).group(1)) if 'gres=gpu' in t else 0
+                    assert gpus or int(re.search(r'cpus-per-task=(\d+)', t).group(1)) <= 2
+                    if 'l1_fit.py' in t:
+                        kind = re.search(r'--kind (\S+)', t).group(1)
+                        assert '--lr 3e-3' in t and kind in A3_KINDS and gpus == 2 and lim == (20 if '--preflight' in t else 25)
+                    elif 'l1_eval.py' in t:
+                        split, d = re.search(r'--split (\S+)', t).group(1), re.search(r'--domain (\S+)', t).group(1)
+                        assert '--campaign a3' in t and gpus == 1 and lim == (30 if '--preflight' in t else limits[split][d])
+                    else:
+                        assert 'export_index.py' in t and '--runs' in t and gpus == 0 and lim == 60
+                        assert all(r.endswith('_lr3e-3') for r in re.search(r'--runs (\S+)', t).group(1).split(','))
+            sched = json.loads((Path(tmp) / 'schedule_a3_dev.json').read_text())
+            lanes = [l for g in sched['plan'] for l in g['lanes']]
+            for d in DOMAINS:
+                for k in A3_KINDS:
+                    inc, new = (f"a3dev_{run_id(d, 43, k, lr)[3:]}_p0" for lr in (chosen[k][d], '3e-3'))
+                    lane = next(l for l in lanes if inc in l)
+                    assert new in lane and abs(lane.index(inc) - lane.index(new)) == 1, (inc, new)
+                    args = sched['commands'][inc]['args']
+                    assert args[args.index('--checkpoint') + 1] == f'rebuttal/runs/l1_lora_sweep_20261107/fits/4b_{d}_subset43_{k}_lr{chosen[k][d]}/export/model.safetensors'
+            test_args = json.loads((Path(tmp) / 'schedule_a3_test.json').read_text())['commands']
+            natives = sorted({a['args'][4] for a in test_args.values() if 'native' in a['args']})
+            assert natives == ['kicad', 'math'], natives
+    finally:
+        make_jobs.a3_changed, make_jobs.a3_planned = saved
+    assert [out[s]['jobs'] for s in out] == [18, 6, 21, 39, 3 + 2, 2 + 6 + 2 + 6], out
+    if not (HERE / 'selection_a3.json').exists():
+        _raises(lambda: make_jobs.stage_jobs('a3_test'), SystemExit, 'selection_a3.json')
+    assert snap() == before, 'jobs/ was modified'
+    return out
+
+
 if __name__ == '__main__':
     ok = all(r['passed'] for r in RESULTS)
-    write(HERE / 'audit/cpu_tests.json', dict(passed=ok, results=RESULTS))
+    write(HERE / 'audit/cpu_tests_a3.json', dict(passed=ok, results=RESULTS))
     print('ALL CPU TESTS PASSED' if ok else 'CPU TESTS FAILED')
     sys.exit(0 if ok else 1)

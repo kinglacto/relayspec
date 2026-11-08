@@ -16,6 +16,10 @@ Rebound module-level names only:
 Dev evaluation is the 64-prompt dev split = rows[0::2] of the 128-row dev file (evaluate.py --workers 2 --worker 0);
 the odd rows are a sealed reserve and are never evaluated (hence no bounded --preflight on the dev file: the
 evaluator's preflight samples the whole file by length; the dev contract is derived from the audited test preflight). Cap 2,048, greedy, BF16 SDPA, seed 0: the evaluator's own.
+
+Amendment A3 (2026-11-08, README): optional --campaign a3 (popped before the canonical main, like --split). It adds
+case['l1_campaign'] = 'a3' (so every A3 contract key is new, even for a re-measured existing export) and selects the
+a3_eval_* policy flags. Without --campaign the case and guard are exactly as before.
 """
 import os
 import sys
@@ -50,7 +54,18 @@ def _pop_split():
     return split
 
 
+def _pop_campaign(argv=None):
+    argv = sys.argv if argv is None else argv
+    if '--campaign' not in argv:
+        return None
+    i = argv.index('--campaign'); campaign = argv[i + 1]; del argv[i:i + 2]
+    if campaign != 'a3':
+        raise SystemExit(f'unknown campaign {campaign}')
+    return campaign
+
+
 SPLIT = _pop_split() if __name__ == '__main__' else None
+CAMPAIGN = _pop_campaign() if __name__ == '__main__' else None
 _canonical_case = canonical.resolve_case
 _canonical_hashes = canonical.source_hashes
 
@@ -68,12 +83,16 @@ def resolve_case(a):
     if SPLIT == 'dev':
         case['eval'] = dev_file(a.domain)
         case['l1_split'] = 'dev'
+    if CAMPAIGN:
+        case['l1_campaign'] = CAMPAIGN
     return case
 
 
 def execution_guard(preflight=False):
     policy = read(HERE / 'execution_policy.json')
     key = 'eval_preflight_authorized' if preflight else f'eval_{SPLIT}_authorized'
+    if CAMPAIGN:
+        key = f'{CAMPAIGN}_{key}'
     if not policy.get(key, False):
         raise RuntimeError(f'{key} is false in {HERE.name}/execution_policy.json; not released')
     if not os.environ.get('SLURM_JOB_ID'):

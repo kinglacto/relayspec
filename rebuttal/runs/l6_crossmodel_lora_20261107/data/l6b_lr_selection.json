@@ -1,0 +1,112 @@
+{
+ "rule": "L6 rule (README 3.3): max geometric-mean dev tau over 4 tasks; within 1% -> LR 1e-4",
+ "amendment": "A3 (L6b), 2026-11-08",
+ "reviewer": "Claude (lead agent)",
+ "dev": {
+  "rectid_r128_lr1e-4": {
+   "math": {
+    "tau": 1.9378097893432467,
+    "tps": 54.96080862966051,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 1.9818424566088118,
+    "tps": 56.89426741889558,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 1.1832608440108145,
+    "tps": 31.430018418951395,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 1.1245361497369817,
+    "tps": 30.529060618124415,
+    "cap_hits": 2
+   }
+  },
+  "rectid_r128_lr1e-3": {
+   "math": {
+    "tau": 2.8812759097190237,
+    "tps": 78.49807037085239,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 2.6516613076098605,
+    "tps": 76.84151081008957,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 1.3214309156547424,
+    "tps": 34.293945932922206,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 1.2166681372981558,
+    "tps": 32.47108408788445,
+    "cap_hits": 2
+   }
+  },
+  "rectid_map_r128_lr1e-4": {
+   "math": {
+    "tau": 6.519280875455967,
+    "tps": 178.87316816929015,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 5.91394422310757,
+    "tps": 170.607146323623,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 2.5278754394776493,
+    "tps": 59.81761469399234,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 1.6581684805483736,
+    "tps": 44.45957903217762,
+    "cap_hits": 2
+   }
+  },
+  "rectid_map_r128_lr1e-3": {
+   "math": {
+    "tau": 6.742387496631635,
+    "tps": 181.65388629677437,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 6.442708333333333,
+    "tps": 183.5063076374809,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 3.004327712281749,
+    "tps": 69.78305219205446,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 1.9688013136288998,
+    "tps": 54.98635398747305,
+    "cap_hits": 2
+   }
+  }
+ },
+ "geometric_mean_tau": {
+  "rectid_r128_lr1e-4": 1.5035177061733795,
+  "rectid_r128_lr1e-3": 1.8721035826255459,
+  "rectid_map_r128_lr1e-4": 3.5654578825915686,
+  "rectid_map_r128_lr1e-3": 4.003666032261324
+ },
+ "selected": {
+  "rectid": "rectid_r128_lr1e-3",
+  "rectid_map": "rectid_map_r128_lr1e-3"
+ },
+ "failed": {},
+ "export_sha256": {
+  "rectid_r128_lr1e-4": "ed41f0dbbb595e51cac13f200c029627105e6c082f822b4ee9671a037855d433",
+  "rectid_r128_lr1e-3": "752a629c3d651315ab6a4a5198baf07c1ec88e7bc235179df04ddc46fcdf5ae0",
+  "rectid_map_r128_lr1e-4": "1a877f7be37905fb6417f96d53ed1985f8155800ed8a00376f0288cbcf19e2e3",
+  "rectid_map_r128_lr1e-3": "601ef2a1b8eae2c1ef76d01bebfe16404e9761abb196ee0a79a9fc50389a6a48"
+ }
+}

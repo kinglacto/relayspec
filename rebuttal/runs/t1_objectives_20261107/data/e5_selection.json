@@ -1,0 +1,59 @@
+{
+  "selected_arm": "e5_hybrid_l0.1",
+  "selected_lambda": 0.1,
+  "reason": "larger geometric-mean dev tau",
+  "dev_tau": {
+    "e5_hybrid_l0.1": {
+      "code": {
+        "tau": 4.891156462585034,
+        "prompts": 32,
+        "key": "8b31190f22f32f44b47a1af1e07939958b4ada426407824ba56d370150668c1d"
+      },
+      "chat": {
+        "tau": 2.551063829787234,
+        "prompts": 32,
+        "key": "d8dab2d4dc4a52b5210c19bc23b414403b57232e4dfe5fc9c6f54da4e6ba8285"
+      },
+      "gsm": {
+        "tau": 6.662477558348295,
+        "prompts": 32,
+        "key": "e3c0378c8e8a3b91d5c4d897367b43da91c6e77d52bd852ba820359f7e51a4c4"
+      },
+      "math": {
+        "tau": 7.67279975467648,
+        "prompts": 32,
+        "key": "ecafe9d691fa76ff423d9216a5a40fe1d86fa2641ebe02aef435bc3382abaa40"
+      }
+    },
+    "e5_hybrid_l1": {
+      "code": {
+        "tau": 3.7580735486279635,
+        "prompts": 32,
+        "key": "381cc8c6e740fb1118abfd478e1d35a8a67dc3ff72f04dd92aec917429de32c3"
+      },
+      "math": {
+        "tau": 7.196146102962324,
+        "prompts": 32,
+        "key": "581465fe510f21c4cf061e9cc5b45fc5906b1164ca2628557dad5687d74114ca"
+      },
+      "chat": {
+        "tau": 2.0961538461538463,
+        "prompts": 32,
+        "key": "9c02b26f20a91e76698a61ea8031dd104706b559ffd3b81a3926f2345c6175d5"
+      },
+      "gsm": {
+        "tau": 6.425974025974026,
+        "prompts": 32,
+        "key": "afba431f7bdb33860a132d2f96e4e4d575068af881b48d9a8e4fbab8ad75194f"
+      }
+    }
+  },
+  "geomean_tau": {
+    "e5_hybrid_l0.1": 5.0255156066226,
+    "e5_hybrid_l1": 4.368746467394836
+  },
+  "rule": "geomean over math/gsm/code/chat of pooled dev tau; tie band 1% -> smaller lambda",
+  "dev_subset": "rows[0::4] of ['experiments/dflash_phase2_20260913/data/workloads/qwen/chat_development.json', 'experiments/dflash_phase2_20260913/data/workloads/qwen/code_development.json', 'experiments/dflash_phase2_20260913/data/workloads/qwen/gsm_development.json', 'experiments/dflash_phase2_20260913/data/workloads/qwen/math_development.json']",
+  "reviewer": "Claude (lead agent)",
+  "timestamp": "2026-11-08T09:15:46.614361+00:00"
+}

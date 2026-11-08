@@ -23,6 +23,8 @@ drafter, on the Table 3/4 prompts:
 Without a learned map, drafter LoRA runs at a third of native speed. With RelaySpec's map, even in closed form, transfer
 works, and a drafter LoRA adds a further gain on top. The map is the necessary component; drafter LoRA is complementary.
 
+**[STALE — A3 (LR 3e-3 added, pre-registered as primary) changes this: direct update ΔF HM 1.443 vs maps 1.440 (ΔF KiCad 2.088→2.341 at 3e-3); LoRA r16 1.484, r64 1.460. Rewrite after the author decides the framing.]**
+
 **2. Same-width LoRA targets, every method tuned.** Table 21 used one learning rate for all arms. We re-ran it with each
 method's learning rate selected on a development split ({3e-5, 1e-4, 3e-4, 1e-3}) and two training subsets, on the test
 prompts:

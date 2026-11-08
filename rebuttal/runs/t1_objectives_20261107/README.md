@@ -325,6 +325,17 @@ To run with fewer GPUs: `make_jobs.py --fit-lanes 1 --eval-lanes 2` and re-uploa
 * **2026-11-08 (operational): release order for `e10_mse25_lr1e-3`.**
   - Its `fit_full` receipt was written about one minute before `verify_contracts.py --stage fit` covered it: that fit's run summary had not been synced, and the first diff printed "not present".
   - The re-run with the summary present printed "cell diff vs expected: none" and CONTRACTS IDENTICAL. The receipt stands; receipts are never overwritten.
+* **2026-11-08 (operational): E5 λ selection and C4 duplicates.**
+  - `select_lambda.py` on the C2 dev runs chose λ = 0.1: geometric-mean dev τ 5.03 vs 4.37 for λ = 1; frozen in `data/e5_selection.json`.
+  - C4 was submitted for the selected λ (jobs 60975–60978). A following `SECOND_LAMBDA=1` run of the same script submitted both λ, including a second copy of the four λ = 0.1 jobs.
+  - Those duplicates (60979, 60980, 60983, 60984) were cancelled while still pending, before producing any output. The λ = 1 confirmation jobs (60981, 60982, 60985, 60986) are unaffected.
+* **2026-11-08 18:45 (operational, user request to use all 6 GPUs): T1 GSM8K evaluations moved to node09.**
+  - When E3b finished, node09 was idle. **Every** pending T1 GSM8K job moved there as one block: C3 10 mapped + native passes 0–2, C4 both λ, O1, and O2 passes 1–2. None of them had started; no GSM8K C3/C4/O1/O2 output existed on node08.
+  - So every GSM8K ×native ratio (mapped ÷ mean of its 3 native passes) is measured on a single node, as before. The paper's own T1 evaluations also ran on node09.
+  - **Exports:** node08 scratch is not mounted on node09. The 13 released exports were relayed read-only from the login node through `~/spec_decode/rebuttal/t1o_relay09/` (`SHA256SUMS`), then copied to the identical node09 path by job 61241. sha256 was verified at both hops.
+  - **Models:** the `rebuttal_stage_receipt.json` sha256 is identical on both nodes (`e4532661…`).
+  - **Scheduling:** two dependency lanes (≤ 2 GPUs on node09). Native pass 0 runs first, pass 1 mid-lane, pass 2 late. The jobs are unchanged; only `NodeList` and `Dependency` were updated via `scontrol`.
+  - T4 (O4) GSM8K jobs stay on node08. At aggregation, node09 outputs are fetched from `/scratch/node09/…` into the same copy (keys are unique).
 * **2026-11-08 (operational): CPU-test state checks.** After launch, 15 of the 78 CPU tests fail on state alone, as expected (16 once the `e10_mse32_lr1e-4` fit gate exists):
   - flags no longer all false;
   - release gates no longer refuse, because releases exist;

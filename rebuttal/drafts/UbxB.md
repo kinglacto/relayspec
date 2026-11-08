@@ -29,6 +29,8 @@ subsets). Throughput relative to the unadapted drafter, mean of the two subsets:
 | RelaySpec maps W_i | **1.386** | **2.198** | 1.105 | **1.441** |
 | Direct fusion-projection update ΔF_i | 1.326 | 2.088 | 1.113 | 1.408 |
 
+**[STALE — A3 (LR 3e-3 added, pre-registered as primary) changes this: direct update ΔF HM 1.443 vs maps 1.440 (ΔF KiCad 2.088→2.341 at 3e-3); LoRA r16 1.484, r64 1.460. Rewrite after the author decides the framing.]**
+
 Tuning helps the direct update substantially: from 1.263 at the shared learning rate (Appendix I.1) to 1.408. The maps remain
 ahead with **each** training subset (HM 1.435 vs 1.421 and 1.448 vs 1.394), mostly on GSM8K and KiCad; NanoCoder is a tie. The
 gap is therefore not an artifact of a shared learning rate. The maps also reach it at mid-grid learning rates (10⁻⁴–3×10⁻⁴).
@@ -60,7 +62,10 @@ UltraChat, because the original ShareGPT pool is exhausted, and the native Llama
 raises the native baseline (its τ is 3.94, against 2.44 for the mapped drafter). For the reverse same-family direction (Qwen3-4B ← Qwen3-8B), whose checkpoints were not preserved, we refit the paper's
 CodeAlpaca configuration through the identical pipeline, with the recipe fixed in advance. The refit reproduces the paper's
 acceptance length (τ 4.917 vs. 4.917), and on the fresh cohorts it reaches **0.929** (CodeAlpaca) and **0.912**
-(LiveCodeBench) of native throughput, against 0.905 and 0.882 in Table 3.
+(LiveCodeBench) of native throughput, against 0.905 and 0.882 in Table 3. We also fit the reverse pair once on mixed math,
+code and chat data (Table 5 recipe, fixed before fitting) and evaluated that single fit on all five fresh cohorts: MATH
+**0.974**, GSM8K **0.957**, Chat **0.956**, LiveCodeBench 0.876 and CodeAlpaca 0.895 of native throughput. On Spec-Bench it
+reaches 0.946 of native, or 2.46× autoregressive decoding (native drafter: 2.60×).
 
 **Which choices used the Table 3–4 prompts.**
 - The map placement, initialization, 25% position coverage and loss form were chosen on 128 held-out NuminaMath problems that

@@ -9,6 +9,9 @@ solve/fit : t1o's S2 release (G1b) is passed + manually audited; the T1 cohort f
             8,192 IDs are exactly the solve manifest's IDs (= the records the t1_sweep loop's Cache(c, 8192) trains on);
             every one of those records exists in the t1o half cache (solve) / dense cache (fit) under p2digest(id).pt.
 eval      : the checkpoint (if given) exists (evaluate.py hashes it into the contract; the audited release binds it).
+L6b (README Amendment A3): l6b_fit = fit + the paper initializer pin; l6b_export = the fit-group pins + the initializer and
+L1's pre-A3 export_index.py (the bytes of L6's pin; L1's current export_index.py was edited by L1 A3, so role export
+would refuse it).
 """
 import argparse
 import sys
@@ -19,12 +22,15 @@ PKG = Path(__file__).resolve().parent
 sys.path.insert(0, str(PKG))
 import common_l6 as C  # noqa: E402
 
-GROUP = {'solve': 'solve', 'fit': 'fit', 'export': 'export', 'eval': 'eval'}
+GROUP = {'solve': 'solve', 'fit': 'fit', 'export': 'export', 'eval': 'eval', 'l6b_fit': 'fit', 'l6b_export': 'fit'}
 
 
 def check(role, checkpoint):
     C.verify_pins(GROUP[role])
-    if role in ('solve', 'fit'):
+    if role.startswith('l6b_'):
+        import common_l6b as B
+        B.verify_pins('export' if role == 'l6b_export' else 'fit')
+    if role in ('solve', 'fit', 'l6b_fit'):
         C.t1o_data_contract()
         assert C.sha(C.COHORT) == C.COHORT_SHA256, 'T1 cohort file changed'
         rows = C.read(C.COHORT)['rows'][:C.N_TRAIN]

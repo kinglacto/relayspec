@@ -22,6 +22,21 @@ solve:     audit/solve.json passed (paper contract structure, fold, residuals) -
 fit:       audit/export_<arm>.json passed -> evaluation releases of that arm (confirmation; + dev under O1).
 fallback:  native: evaluation preflight of the native drafter passed -> native releases for passes 0-2;
            reference: releases for the four t1o reference exports (sha256 computed from a t1o node copy).
+
+L6b (README Amendment A3; arms in common_l6b.ARMS):
+  python3 -B audit.py --stage l6b_preflight <copy> [--auditor ... --note ... --confirm]
+  python3 -B audit.py --stage l6b_fit       <copy> --arm <L6b arm> [--auditor ... --confirm]
+  python3 -B audit.py --stage l6b_native    <copy> [--auditor ... --confirm]          (optional same-campaign natives)
+l6b_preflight: both L6b fit-preflight export audits passed; both preflight cells equal the paper cell
+           T1_sweep_auf_n8192_a32_e3 except id and recipe.initialization (+ the rebuttal block); the 8 L6b evaluation-
+           preflight contracts equal L6's audited template of their task except checkpoint_sha (= the audited preflight
+           export) and exactly the two added code entries l6/l6b_eval.py, l6/common_l6b.py (current hashes); vs the paper
+           contract only checkpoint_sha and allowed code entries differ; 8 rows each, positive times. Writes the four L6b
+           fit releases and validation/l6b_eval_templates.json.
+l6b_fit:   audit/export_<arm>.json passed + cell check -> confirmation and dev evaluation releases of that arm.
+l6b_native: for each task and pass 0-2, L6's audited native record (same harness, node08) with the two L6b code entries
+           added -> native releases for l6b_eval.py --arm native (a node whose staged files differ yields another key
+           and the evaluator refuses).
 """
 import argparse
 import sys
@@ -31,6 +46,7 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parent
 sys.path.insert(0, str(PKG))
 import common_l6 as C  # noqa: E402
+import common_l6b as B  # noqa: E402
 
 PAPER_EVAL = {   # paper T1 NuminaMath mapped cells (subset-43 checkpoint 3565bc6a, pass 0), canonical evaluator contracts
     'math': '93117b5b8b3af5758fb27eab3354fa315b0250ee36bd1f817ff3e80d37aad76c',
@@ -50,6 +66,12 @@ ALLOWED_CODE = {'monitor_e2.py', 'restore_t4_native.py', 'restore_t4_target.py',
                 'l6/l6_eval.py', 'l6/common_l6.py'}
 # phase2 code_hashes() entries that differ from the paper's T1 fit records (the two T2 files added later; = t1o finding)
 ALLOWED_FIT_CODE = {'experiments/dflash_phase2_20260913/finalize_t2.py', 'experiments/dflash_phase2_20260913/generate_t2.py'}
+L6B_CODE = {f'l6/{n}' for n in B.CODE}                 # the two code entries every L6b evaluation contract adds
+ALLOWED_CODE_L6B = ALLOWED_CODE | L6B_CODE
+
+
+def is_l6b(contract):
+    return bool(L6B_CODE & set(contract.get('code', {})))
 
 
 def paper_contract(task, native=False):
@@ -95,11 +117,15 @@ def preflight_contracts(copy):
 
 
 def check_fit_cell(copy, arm, preflight=True):
-    s = C.read(copy / ('validation_fits' if preflight else 'runs') / C.ARMS[arm]['cell'] / 'summary.json')
+    l6b = arm in B.ARMS                      # L6b arms also carry recipe.initialization = 'rectangular_identity'
+    spec = B.ARMS[arm] if l6b else C.ARMS[arm]
+    s = C.read(copy / ('validation_fits' if preflight else 'runs') / spec['cell'] / 'summary.json')
     paper = C.read(C.T1O / 'reference/paper_reference.json')['fits']['T1_sweep_auf_n8192_a32_e3']
     cell = dict(s['cell']); reb = cell.pop('rebuttal', None)
     diff = C.field_diff(cell, paper['cell'])
-    allowed = {'id'} | ({'recipe.lr'} if C.ARMS[arm]['lr'] != C.PAPER_LR else set())
+    if l6b and (cell['recipe'].get('initialization') != B.INIT or (reb or {}).get('interface_trainable') is not spec['map_trainable']):
+        diff = diff + ['L6B_INITIALIZATION_OR_TRAINABLE_SET']
+    allowed = {'id'} | ({'recipe.lr'} if spec['lr'] != C.PAPER_LR else set()) | ({'recipe.initialization'} if l6b else set())
     code_diff = sorted(k for k in set(s['code_sha256']) | set(paper['code_sha256'])
                        if s['code_sha256'].get(k) != paper['code_sha256'].get(k))
     return dict(cell_diff=diff, cell_ok=set(diff) <= allowed and reb is not None and reb['arm'] == arm,
@@ -202,9 +228,85 @@ def stage_fallback(copy, kind, t1o_copy, a):
                 eval_release(dict(template(t), checkpoint_sha=sha), a, dict(arm=f'ref:{ref}', task=t))
 
 
+def l6b_template(task):
+    return dict(C.read(B.TEMPLATES)['templates'][task])
+
+
+def stage_l6b_preflight(copy, a):
+    """L6b gate b1 (README A3): fit preflights, export audits and evaluation preflights of both L6b arms."""
+    findings, exports = {}, {}
+    for arm in B.PREFLIGHT_ARMS:
+        r = C.read(copy / 'audit' / f'export_{arm}_preflight.json'); findings[f'export:{arm}'] = bool(r['passed'])
+        exports[r['export_sha256']] = arm
+        findings[f'cell:{arm}'] = check_fit_cell(copy, arm)
+    l6_templates = C.read(PKG / 'validation/eval_templates.json')['templates']
+    want_code = B.source_entries()
+    templates, evidence = {}, {}
+    pcs = {k: v for k, v in preflight_contracts(copy).items() if is_l6b(v['contract'])}
+    for key, r in pcs.items():
+        c = r['contract']; task = next(t for t in C.TASKS if c['case']['eval'] == C.CONF_FILES[t])
+        f_l6, code_l6 = contract_diff(c, l6_templates[task])
+        f_paper, code_paper = contract_diff(c, paper_contract(task))
+        ok = r['complete'] and C.digest(c) == key and set(f_l6) <= {'checkpoint_sha'} and set(code_l6) == L6B_CODE and \
+            all(c['code'][k] == v for k, v in want_code.items()) and set(f_paper) <= {'checkpoint_sha'} and \
+            set(code_paper) <= ALLOWED_CODE_L6B and c['checkpoint_sha'] in exports and c['method'] == 'mapped' and \
+            len(r['rows']) == 8 and all(row['seconds'] > 0 for row in r['rows'])
+        evidence[key] = dict(task=task, arm=exports.get(c['checkpoint_sha']), fields_vs_l6_template=f_l6, code_vs_l6_template=code_l6,
+                             fields_vs_paper=f_paper, code_vs_paper=code_paper, ok=ok)
+        templates.setdefault(task, {k: v for k, v in c.items() if k != 'checkpoint_sha'})
+        assert templates[task] == {k: v for k, v in c.items() if k != 'checkpoint_sha'}, 'L6b preflight contracts disagree'
+    findings['eval_preflights'] = evidence
+    covered = {(e['task'], e['arm']) for e in evidence.values()}
+    ok = all(v if isinstance(v, bool) else (v.get('cell_ok') and v.get('code_ok') and v.get('contract_ok'))
+             for k, v in findings.items() if k != 'eval_preflights') and len(pcs) == 8 and \
+        all(e['ok'] for e in evidence.values()) and covered == {(t, arm) for t in C.TASKS for arm in B.PREFLIGHT_ARMS}
+    print('L6B PREFLIGHT', 'PASS' if ok else 'FAIL'); print(findings)
+    if not ok:
+        raise SystemExit(1)
+    data_key = C.t1o_data_contract()
+    for arm in B.ARMS:
+        receipt(f'fit_{arm}_release.json', B.arm_contract(arm, data_key), dict(stage='l6b_preflight', amendment=B.AMENDMENT), a)
+    if a.confirm and not B.TEMPLATES.exists():
+        C.write(B.TEMPLATES, dict(templates=templates, amendment=B.AMENDMENT,
+                                  source='audited L6b evaluation preflights (= L6 templates + l6/l6b_eval.py, l6/common_l6b.py)'))
+
+
+def stage_l6b_fit(copy, arm, a):
+    r = C.read(copy / 'audit' / f'export_{arm}.json')
+    cell = check_fit_cell(copy, arm, preflight=False)
+    if not (r['passed'] and cell['cell_ok'] and cell['code_ok'] and cell['contract_ok']):
+        raise SystemExit(f'L6b fit audit failed: {r["checks"]} {cell}')
+    for t in C.TASKS:
+        base = dict(l6b_template(t), checkpoint_sha=r['export_sha256'])
+        eval_release(base, a, dict(arm=arm, task=t, cohort='confirmation', amendment=B.AMENDMENT))
+        dev = dict(base, case=dict(base['case'], eval=C.DEV_FILES[t], cohort=C.DEV_MARKER), eval_sha=C.PINS[C.DEV_FILES[t]])
+        eval_release(dev, a, dict(arm=arm, task=t, cohort='dev', amendment=B.AMENDMENT))
+
+
+def stage_l6b_native(copy, a):
+    want = B.source_entries()
+    found = {}
+    for f in sorted((copy / 'evaluations').glob('*/part0.json')):
+        r = C.read(f); c = r['contract']
+        if c['method'] != 'native' or is_l6b(c) or not r['complete'] or len(r['rows']) != 128:
+            continue
+        if not (PKG / 'validation' / f'eval_{r["key"]}_release.json').is_file():
+            continue                                    # only L6's own audited native releases
+        task = next(t for t in C.TASKS if c['case']['eval'] == C.CONF_FILES[t])
+        assert (task, c['timing_pass']) not in found, ('two audited L6 natives', task, c['timing_pass'])
+        found[(task, c['timing_pass'])] = c
+    assert set(found) == {(t, p) for t in C.TASKS for p in (0, 1, 2)}, sorted(found)
+    for (t, p), c in sorted(found.items()):
+        eval_release(dict(c, code=dict(c['code'], **want)), a, dict(arm='native', task=t, timing_pass=p, amendment=B.AMENDMENT,
+                                                                       derived_from=C.digest(c)))
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--stage', required=True, choices=['bind', 'preflight', 'solve', 'fit', 'fallback'])
-    ap.add_argument('copy', nargs='?'); ap.add_argument('--arm', choices=sorted(C.ARMS)); ap.add_argument('--kind', choices=['native', 'reference'])
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--stage', required=True, choices=['bind', 'preflight', 'solve', 'fit', 'fallback', 'l6b_preflight', 'l6b_fit',
+                                                       'l6b_native'])
+    ap.add_argument('copy', nargs='?'); ap.add_argument('--arm', choices=sorted(C.ARMS) + sorted(B.ARMS))
+    ap.add_argument('--kind', choices=['native', 'reference'])
     ap.add_argument('--t1o-copy'); ap.add_argument('--auditor'); ap.add_argument('--note'); ap.add_argument('--confirm', action='store_true')
     a = ap.parse_args(); copy = Path(a.copy) if a.copy else None
     if a.stage == 'bind':
@@ -214,7 +316,13 @@ def main():
     elif a.stage == 'solve':
         stage_solve(copy, a)
     elif a.stage == 'fit':
-        assert a.arm, '--arm required'; stage_fit(copy, a.arm, a)
+        assert a.arm in C.ARMS, '--arm <L6 arm> required'; stage_fit(copy, a.arm, a)
+    elif a.stage == 'l6b_preflight':
+        stage_l6b_preflight(copy, a)
+    elif a.stage == 'l6b_fit':
+        assert a.arm in B.ARMS, '--arm <L6b arm> required'; stage_l6b_fit(copy, a.arm, a)
+    elif a.stage == 'l6b_native':
+        stage_l6b_native(copy, a)
     else:
         assert a.kind, '--kind required'; stage_fallback(copy, a.kind, a.t1o_copy, a)
 

@@ -1,0 +1,205 @@
+{
+ "stage": "l6b_preflight",
+ "node": "node08",
+ "lanes": 4,
+ "o1": false,
+ "jobs": 6,
+ "gpu_jobs": 4,
+ "cpu_jobs": 2,
+ "estimated_gpu_hours": 0.28,
+ "time_limit_envelope_gpu_hours": 2.67,
+ "estimated_wall_hours_laned": 0.02,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [
+    [
+     "b_fitpf_rectid"
+    ],
+    [
+     "b_fitpf_rectid_map"
+    ]
+   ],
+   "wall_minutes": 1.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "commands": {
+  "b_fitpf_rectid": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_fit.py",
+     "--arm",
+     "rectid_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 1,
+   "after": []
+  },
+  "b_audit_fitpf_rectid": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_export_audit.py",
+     "--arm",
+     "rectid_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "b_fitpf_rectid"
+   ]
+  },
+  "b_evpf_rectid": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_r128_lr1e-4",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_r128_lr1e-4",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_r128_lr1e-4",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_r128_lr1e-4",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 6.5,
+   "after": [
+    "b_audit_fitpf_rectid"
+   ]
+  },
+  "b_fitpf_rectid_map": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_fit.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 25,
+   "est": 1,
+   "after": []
+  },
+  "b_audit_fitpf_rectid_map": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_export_audit.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4",
+     "--preflight"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "b_fitpf_rectid_map"
+   ]
+  },
+  "b_evpf_rectid_map": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ],
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_eval.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0",
+     "--preflight"
+    ]
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 6.5,
+   "after": [
+    "b_audit_fitpf_rectid_map"
+   ]
+  }
+ }
+}

@@ -275,3 +275,219 @@ Dev selection (data/lr_selection.json): xavier → LR 1e-3, lsq → LR 1e-4.
 Operational note (2026-11-08): the first confirmation render omitted `--o1`, so the xavier arm was queued at LR 1e-4
 instead of its dev-selected 1e-3. The four xavier_r128_lr1e-4 confirmation jobs were cancelled (one had run ~2.5 min; its
 output is not used) and the stage re-rendered with `--o1`; lsq (selected 1e-4) and lsq_only jobs were already correct.
+
+### Amendment A3 (2026-11-08, L6b: rectangular-identity map, frozen vs trained jointly with the drafter LoRA; approved by the user; written before any L6b output exists)
+**Request (user, 2026-11-08; plan row L6b).** "Map + drafter and only drafter, for Qwen→Qwen (T1) and Qwen→Llama (T4).
+This time, for only-drafter, NOT Xavier: use a rectangular identity-ish initialisation for W, NOT trained during
+only-drafter." This amendment covers T1; the T4 stage is a separate amendment. No L6b output exists: node08 and node09
+hold no `T1_l6b_*` run or preflight directory and no `rectid` audit (read-only check, 2026-11-08 20:48 IST).
+
+**Questions.** (i) What does training the map add on top of a drafter LoRA? Arm (b) vs arm (a): same init, LoRA, data,
+objective and schedule; only W's trainability differs. (ii) Did the seed-42 Xavier projection cause L6's ×native 0.34?
+Arm (a) vs L6 `xavier_r128` (dev-selected LR 1e-3): both freeze W behind the same LoRA, and only the init differs.
+
+**Arms** (T1, the L6 data; four fits = 2 arms × LR {1e-4, 1e-3}).
+
+| Arm | W in front of the frozen fusion | Trained | Trainable entries |
+|---|---|---|---:|
+| (a) `rectid_r128_lr{1e-4,1e-3}` | rectangular identity, **frozen** | drafter body LoRA r128 | 36,700,160 |
+| (b) `rectid_map_r128_lr{1e-4,1e-3}` | rectangular identity at step 0, **trained jointly** with the LoRA | LoRA r128 + W | 36,700,160 + 52,428,800 = 89,128,960 |
+
+**Initializer.** This is the paper's own rectangular identity from its T1 identity retry (`phase2_probe.md` §10;
+`experiments/dflash_identity_20260915/train.py`, sha256 `886239a4128070eb314eb18f9b641ad85327a36b4ec256ef90816da343142adf`):
+`identity_maps(ds, dt) = torch.eye(ds, dt).unsqueeze(0).repeat(5, 1, 1)`. It gives W_i = [I_2560 0_2560×1536] for all
+five streams, in FP32, with scale 1 and no noise. Each W_i copies the **first 2,560 of the 4,096** Qwen3-8B coordinates of
+its tapped layer and drops the other 1,536. The paper notes that this "does not imply that corresponding coordinates
+have the same meaning across models".
+
+The function is loaded unchanged from its original path, and its pin is checked in every fit, every audit and
+`node_check`. It is applied the way the retry applies it: `interfaces.initial_maps = identity_maps` before the paper's
+`assets.load_training` builds Interface `fivew`. As a result, `Interface.initial` = W = [I 0], and the loop's
+`interface.pt` records it. The template recipe carries the retry's own tag, `initialization = 'rectangular_identity'`.
+
+For arm (a) the folded fusion is exactly [F_i | 0] per stream: the released fusion block followed by zeros. The CPU
+audit checks this bit for bit. The LoRA initialization draws the same global-RNG values as the L6 arms, because the
+Xavier init uses a private generator and the identity uses none.
+
+**Frozen.** The Qwen3-8B target, every released drafter weight (body base weights, fusion F, RMSNorm), and the Qwen3-4B
+embedding and head. W is also frozen in arm (a).
+**Trained.** The LoRA in arm (a); the LoRA and W in arm (b).
+
+**Optimizer for (b) and W's learning rate.** W and the LoRA share the loop's single AdamW group, unchanged. The loop
+builds `params = [p for p in raw.parameters() if p.requires_grad]` and gives that group one LR, the 5 % warmup + cosine
+schedule, weight decay 0 and the clip-1 global norm (taken over W and the LoRA together). So **W's LR equals the
+LoRA's**, the default, and both are selected on the shared grid. Reasons:
+1. The paper loop has one parameter group and runs unchanged. Separate LRs would need an edit to the loop.
+2. It follows the rebuttal's own precedent for the same reviewer point: L1's L3 arm (`maps_full+body_r128`, maps +
+   body LoRA r128 trained jointly) "uses one LR for all of its parameters, on the same grid".
+3. The grid {1e-4, 1e-3} contains every LR the paper or rebuttal used for each part alone under AUF on T1:
+   - maps: Table 22 AUF at 1e-4, the t1o twin at 1e-3, and the identity retry's maps-only AUF at 1e-3;
+   - drafter LoRA: L6's dev-selected 1e-3 (`xavier`) and 1e-4 (`lsq`).
+4. AdamW normalizes every coordinate, so the different raw gradient scales of W and of the LoRA do not set the step size.
+5. A separate W-LR axis would add four fits (+4.4 GPU-h).
+
+PEFT's injection freezes every non-adapter parameter, so `apply_arm_rectid` re-enables W after it (test T12).
+
+**Unchanged from the L6 LoRA arms (§3):**
+- data: the first 8,192 T1 NuminaMath trajectories, from the t1o S2 dense cache through the loop's own Cache. **Fits run
+  on node08**, the only node that holds the cache.
+- objective: AUF, the pinned auf32 `objectives.py`, 32 anchors.
+- schedule: 3,072 updates, global batch 8 = 2 GPUs × 2 × accumulation 2, seeds and shuffles.
+- final checkpoint.
+- the LoRA config: r 128, alpha 256, dropout 0, q/k/v/o/gate/up/down, FP32.
+- the export: `l6_fit.export_full`, i.e. the released drafter file with 35 merged body weights and the loop's folded `fc.weight`.
+- the evaluator and its settings, the dev subsets, the selection rule (§3.3), the confirmation prompts, one timing pass,
+  the metrics, the band (§3.6), the reference cells (§3.5) and the denominators.
+
+**Selection.** For each L6b interface, the LR is chosen by L6's rule (`select_lr.choose`, unchanged in logic) on the 16
+dev runs (4 fits × 4 tasks, 32 prompts, pass 0). The result goes to `data/l6b_lr_selection.json`, which is written once.
+A fit that stops on a non-finite loss (the loop's assert) is reported as a result and is not a candidate; the other LR is
+selected, and `null` means both stopped. Only the selected LR per interface is evaluated on the confirmation prompts.
+
+**Evaluation.**
+- `l6b_eval.py` = `l6_eval.py`, unchanged, plus two rebinds: `execution_guard` (L6b flags) and `source_hashes` (adds
+  `l6/l6b_eval.py` and `l6/common_l6b.py`). An L6b contract therefore equals L6's audited template of its task except
+  `checkpoint_sha` and these two code entries, and no L6b key can collide with an L6 key.
+- Node: node08 by default, the node of the L6 arms and natives.
+- ×native: the same denominator as the L6 table (`aggregate.py`'s rule: t1o's natives if present, else L6's A2 natives).
+  L6b arms, L6 arms and references are then compared on identical denominators.
+- Optional `l6b_native_authorized` (3 passes × 4 tasks, +1.9 GPU-h): **required if L6b is evaluated on node09** (cross-node
+  timing), or on request. Its releases are derived from L6's audited native contracts plus the two code entries. If the
+  node's staged files differ, the key differs and the evaluator refuses. With these natives, L6b arms use them and every
+  other cell keeps the L6 denominator.
+
+**Metrics and reading (fixed now).** τ is primary (deterministic); also request TPS, ×native, HM ×native, GM τ and cap
+hits. For each pair below and each task, `aggregate.py --l6b` applies L6's band rule: |Δ×native| ≤ 0.02 and |Δτ| ≤ 2 %
+→ *matches*, otherwise the faster cell *leads*. HM differences are reported with it.
+
+| Pair | Question |
+|---|---|
+| (b) vs (a) | **primary (i)**: what training the map adds |
+| (a) vs `xavier_r128_lr1e-3` | **primary (ii)**: init of the frozen projection |
+| (a) vs `lsq_r128_lr1e-4`; (b) vs `lsq_r128_lr1e-4` | data-free fixed map vs least-squares map, both + LoRA; trained identity map + LoRA vs fixed least-squares map + LoRA |
+| (a), (b) vs `lsq_only` | vs the least-squares map alone |
+| (b) vs t1o `e10_mse25_lr1e-3`, `e6_both`, `e10_auf_lr1e-4`/`1e-3`; (a) vs the first two | vs RelaySpec, data-matched and canonical, and vs trained maps + AUF alone (Xavier init). Reported as "not available" until t1o's reference exports exist |
+
+**Context only, not a comparison:** the paper's identity retry trained the maps alone from [I 0] with AUF at LR 1e-3, on
+the old harness and old cache. It reached ×native 0.94 / 0.99 / 0.48 / 0.68 and τ 7.33 / 6.17 / 2.93 / 2.16
+(math / gsm / code / chat; `phase2_probe.md` §10).
+
+**Why the L6 wrappers are not edited.** `common_l6.py`, `l6_fit.py`, `l6_solve.py` and `l6_eval.py` enter L6's audited
+contracts:
+- the fit and solve receipts hash them;
+- every L6 evaluation contract and template records `l6/common_l6.py` and `l6/l6_eval.py`.
+
+They stay byte-identical to G0 (`package_sha256.txt`); `verify_contracts.py --l6b` S8 checks this. L6b lives in new
+modules that import them.
+
+**Finding (not caused by L6b).** L1's Amendment A3 edited `rebuttal/runs/l1_lora_sweep_20261107/export_index.py`
+(`8c917499…`; `main()` only, `compare()`/`gamma()` AST-identical) after L6 pinned it at `534b3998…`. node08 has held the
+edited file since 2026-11-08 14:28. Consequences:
+- L6's own `l6_export_audit.py` and `node_check.py --role export` would now refuse it. No pending L6 stage uses them.
+- Locally, `C.verify_pins()` fails. `verify_contracts.py` S1 now reports this case instead of crashing and checks every
+  other pin strictly.
+
+L6b loads `compare()`/`gamma()` from L1's preserved pre-A3 copy, `audit/pre_a3/export_index.py`. Its sha256 is
+`534b3998…`, the bytes L6 pinned, and it is present locally and on node08 (sha checked on 2026-11-08). The L6b CPU
+audits use the new `node_check` role `l6b_export`.
+
+**Code and configuration changes.** Pre-edit copies and SHA-256 are in `audit/pre_l6b/` (`SHA256SUMS`).
+
+| File | Change |
+|---|---|
+| `common_l6b.py` (new) | L6b arms and cells, initializer and L1-comparison pins, `l6b_*` policy keys and guard, fit contract, paths, rebuttal block, code entries |
+| `l6b_fit.py` (new) | `apply_arm_rectid(draft, identity_maps, map_trainable)` (the one arm variant) and `setup()`: the L6 loop wrapper pattern plus the initializer rebind; reuses `l6_fit.export_full` |
+| `l6b_eval.py` (new) | `l6_eval.py` plus two rebinds (above); arms: the four L6b fits, and `native` only under the optional flag |
+| `l6b_export_audit.py` (new) | L6's FP64 export audit adapted: identity init bit-exact, W frozen (a) or equal to the trained parameter (b), [F_i \| 0] fold for (a), parameter counts, merges, frozen tensors |
+| `make_jobs.py` | stages `l6b_preflight`, `l6b_fit`, `l6b_dev`, `l6b_eval`, `l6b_native` (`--stage l6b_all`); `--root` (tests render elsewhere); L6 stages unchanged |
+| `audit.py` | stages `l6b_preflight`, `l6b_fit`, `l6b_native`; `check_fit_cell` also accepts L6b arms (allowed diff: `id`, `recipe.initialization`, `recipe.lr` for 1e-3); L6 paths unchanged |
+| `select_lr.py` | `--l6b` (same rule, factored into `choose()`, which reproduces L6's frozen selection; T15) |
+| `aggregate.py` | `--l6b` (`results_l6b.{md,json}`, reading above); `find()` separates L6 and L6b records, so L6's aggregation is unchanged when both exist |
+| `verify_contracts.py` | `--l6b` (S6–S9, L6b runtime checks); S1 reports the stale L1 pin (above) |
+| `node_check.py` | roles `l6b_fit` (fit + initializer pin) and `l6b_export` (fit-group pins + initializer + L1 pre-A3 file) |
+| `test_cpu.py` | T1/T2/T8/T9 adapted (T8 renders into a temporary directory and checks that `jobs/` is untouched); T11–T17 added; results go to `audit/cpu_tests_l6b.json` |
+| `execution_policy.json` | six flags, all **false**: `l6b_fit_preflight`, `l6b_eval_preflight`, `l6b_fit`, `l6b_eval_dev`, `l6b_eval` and the optional `l6b_native` (`_authorized`); the L6 flags are unchanged |
+| `rebuttal/runs/node_stage_20261106/build_code_bundle.py` | one `TREES` line: `('experiments/dflash_identity_20260915', 1, {'.py'})` (T2 shows that it is needed) |
+| `jobs/l6b_{preflight,fit,dev,native}/`, `jobs/{submit,schedule}_l6b_*` | rendered; `l6b_eval` is rendered after the dev selection. L6's job files are unchanged (hash-checked) |
+
+**Local checks (2026-11-08).**
+- `test_cpu.py`: 17/17 pass (`audit/cpu_tests_l6b.json`).
+- `verify_contracts.py --l6b`: STATIC_CONTRACTS_OK, L6B_STATIC_OK (`audit/static_contract_diff_l6b.txt`). Its runtime
+  part on the real L6 node copy gives 59/59 L6 records OK.
+- Scratch dry run of the whole L6b chain (fake repo root; fabricated L6b outputs, with dev and confirmation rows relabeled
+  from L6's real records):
+  - `audit.py` `l6b_preflight` PASS and `--confirm` wrote the 4 fit releases and the templates;
+  - `l6b_fit` wrote 32 evaluation releases, whose keys equal the digest of the contract `l6b_eval.py` would build;
+  - `select_lr.py --l6b`, then `make_jobs.py --stage l6b_eval`;
+  - `aggregate.py --l6b` reproduces L6's numbers for the relabeled rows, and its only issues are the pending t1o
+    references;
+  - `verify_contracts.py --l6b <copy>`: 98/98 OK.
+
+  The dry run found and fixed one bug in `aggregate.main_l6b` (per-task template indexing) before this text was final.
+- Bundle: built into scratch with IMPORT_CHECK_OK. The sha256 is in the lead's report; it changes with every rebuild
+  because releases live in `validation/`.
+
+**GPU-hours.** Estimates use L6's recorded Slurm elapsed times (sacct, node08, 2026-11-07/08):
+- fit preflights: 0:26–0:27;
+- LoRA fits: 28:55–31:14 (t1o's maps-only AUF fits: 30:40); arm (b) trains both, so it is budgeted at 34 min;
+- eval preflight: 6:14;
+- dev, per task (math / gsm / code / chat): `xavier` 8:32 / 2:58 / 11:31 / 15:47, `lsq` 2:42 / 1:24 / 3:10 / 6:52;
+- confirmation, per task: `xavier` (1e-3) 17:52 / 8:55 / 33:59 / 44:45, `lsq` 7:17 / 3:52 / 9:48 / 19:13;
+- natives, per task: 7:26 / 4:08 / 8:52 / 17:57.
+
+Arm (a) is budgeted at `xavier` speed and (b) at `lsq` speed. The range below runs from both arms at `lsq` speed to both
+at `xavier` speed.
+
+| Gate / stage | Jobs | Expected GPU-h | Range | Slurm-limit envelope |
+|---|---:|---:|---:|---:|
+| b1 `l6b_preflight` (2 fit preflights, 2 CPU audits, 2 eval preflights) | 6 | 0.28 | — | 2.67 |
+| b2 `l6b_fit` (4 fits on 2 GPUs + 4 CPU audits) | 8 | 4.40 | — | 12.0 |
+| b3 `l6b_dev` (4 fits × 4 tasks, 32 prompts) | 16 | 1.79 | 0.97–2.60 | 7.33 |
+| b4 `l6b_eval` (2 selected arms × 4 tasks, 128 prompts) | 8 | 2.45 | 1.37–3.53 | 8.83 |
+| **Core total** | 38 | **≈ 8.9** | 7.0–10.8 | 30.8 |
+| optional `l6b_native` (3 passes × 4 tasks) | 12 | +1.94 | — | +11.75 |
+
+Wall time is about 2.5 h of compute at ≤ 4 concurrent GPUs: b1 ≈ 10 min, b2 ≈ 66 min in 2 two-GPU lanes, b3 ≈ 30 min,
+b4 ≈ 45 min. Add four manual gaps. New node08 scratch is about 11 GB (four run directories of 2.2–3 GB each).
+
+**Files evaluation needs (to evaluate on node09).** Evaluation reads nothing from the T1 caches. It needs:
+1. the L6 bundle (`~/spec_decode/rebuttal/l6_code_bundle.tar`, on the shared /home);
+2. node09 `model_staging/{dflash_qwen3_8b/target, dflash_qwen3_4b/target, dflash_qwen3_4b/draft}` and
+   `rebuttal_stage_receipt.json` (staged; the receipts agree with node08's);
+3. the L6b exports, copied to the same relative path under `/tmp/yashas.kotre/spec_decode` on node09:
+   `rebuttal/runs/l6_crossmodel_lora_20261107/runs/<cell>/export/model.safetensors`, 1.11 GB each. Dev needs all 4,
+   confirmation the 2 selected ones; the eval preflights need `validation_fits/<cell>/export/model.safetensors` (2 files).
+
+Render with `make_jobs.py --stage <stage> --node node09`. On node09, ×native requires the optional `l6b_native` stage
+(+1.9 GPU-h). Fetch the copy from `/scratch/node09/...`.
+
+**Runbook.** Each gate passes before the next submission, and the user sets each flag only after the previous gate.
+
+Before b1:
+- reserve about 9 GPU-h (envelope 31) in `turing_budget.json`;
+- build the bundle with `python3 rebuttal/runs/node_stage_20261106/build_code_bundle.py --package
+  rebuttal/runs/l6_crossmodel_lora_20261107` and copy `dist/code_bundle.tar` to `~/spec_decode/rebuttal/l6_code_bundle.tar`;
+- copy `jobs/` to `~/spec_decode/rebuttal/l6/`;
+- check `squeue`;
+- submit with `AFTER=<jobid>` so that L6b plus other packages stay within the GPU cap.
+
+After every gate, rebuild and re-upload the bundle (releases live in `validation/`) and fetch a copy with the §6
+`rsync`. `dist/` is shared with other packages, so build right before uploading.
+
+| Gate | Flag(s) | Submit | Then (local, on the fetched copy) |
+|---|---|---|---|
+| b1 preflight | `l6b_fit_preflight_authorized` + `l6b_eval_preflight_authorized` | `bash submit_l6b_preflight.sh` | `audit.py --stage l6b_preflight <copy>` (dry run); review the 64 preflight rows; `audit.py --stage l6b_preflight <copy> --auditor … --note … --confirm` → 4 fit releases + `validation/l6b_eval_templates.json`; `verify_contracts.py --l6b <copy>` |
+| b2 fits | `l6b_fit_authorized` | `bash submit_l6b_fit.sh` | for each arm, `audit.py --stage l6b_fit <copy> --arm <arm> --auditor … --note … --confirm` (4 confirmation + 4 dev releases); record any stopped fit |
+| b3 dev | `l6b_eval_dev_authorized` | `bash submit_l6b_dev.sh` (16) | `select_lr.py <copy> --reviewer … --l6b` → `data/l6b_lr_selection.json`; `make_jobs.py --stage l6b_eval` |
+| b4 confirmation | `l6b_eval_authorized` | `bash submit_l6b_eval.sh` (8) | — |
+| optional natives | `l6b_native_authorized` | after `audit.py --stage l6b_native <copy> --confirm …` (12 releases): `bash submit_l6b_native.sh` | — |
+| b5 aggregate | — | — | `aggregate.py <copy> <t1o copy> --l6b` → `results_l6b.{md,json}`; `verify_contracts.py --l6b <copy>` |
+
+**Risks.**
+1. Arm (a) may evaluate as slowly as `xavier` (budgeted). Chat limits are 100 min (est. 45), and evaluations resume from
+   their rows.
+2. Arm (b) trains 52 M map entries in FP32 with the LoRA; the all-reduce adds 210 MB per step. The t1o maps-only fits
+   took the same 31 min, so 34 min is budgeted.
+3. At LR 1e-3, the joint clip-1 norm is shared by W and the LoRA. This is the loop's behavior for every multi-tensor cell,
+   and a divergence is a result (above).
+4. node08 is saturated by t1o jobs (36 pending on 2026-11-08), so queueing dominates wall time.

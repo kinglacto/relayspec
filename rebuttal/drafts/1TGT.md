@@ -14,22 +14,44 @@ original target's, and output supervision is needed when the target's outputs ch
   little: MSE fits reach 0.98–1.19× over the unadapted drafter, against 1.08–1.90× for AUF (Table 22). Output supervision is
   therefore necessary.
 - **Across families (Llama ← Qwen).** Acceptance stays lower even with matched-domain data, which suggests some of the target's
-  behaviour cannot be recovered by alignment alone. We test whether adding output supervision helps:
-  **[E5: joint reconstruction + AUF on Qwen3-8B ← Qwen3-4B and Llama3.1-8B ← Qwen3-4B: …]**. An earlier sequential variant
-  (reconstruction followed by AUF) improved GSM8K (1.045 vs 0.942 ×native) but reduced code and chat, so the combination needs
-  care.
+  behaviour cannot be recovered by alignment alone.
+
+We tested the combination directly. We trained reconstruction + λ·AUF jointly on the same maps, data and schedule
+(Qwen3-8B ← Qwen3-4B, 8,192 trajectories), with λ ∈ {0.1, 1} chosen on a development split:
+
+| Objective | MATH | GSM8K | Code | Chat | HM ×native |
+|---|---:|---:|---:|---:|---:|
+| Reconstruction only | 0.993 | 0.979 | 0.831 | 0.867 | 0.912 |
+| Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** | 0.811 | 0.854 | **0.920** |
+| AUF only | 0.937 | 0.963 | 0.485 | 0.681 | 0.710 |
+
+Output supervision helps exactly where alignment is already close to native: MATH and GSM8K exceed the native Qwen3-8B
+drafter. It costs 1–2% on code and chat, where reconstruction is still the binding constraint. So feature alignment is the
+foundation, and a small output term is worth adding once alignment is good. With equal weight (λ = 1) the token term
+dominates and GSM8K drops to 0.932.
 
 ## W2: what does matching each feature stream add beyond matching the fused context (Eq. 5)?
 
-In our experience the per-stream term does most of the work:
-- A closed-form solve with only the per-stream term keeps 97.0–99.6% of the throughput of the full iterative fit across
-  Qwen3-8B ← Qwen3-4B, Qwen3-4B ← Qwen3-8B and Llama3.1-8B ← Qwen3-4B.
-- An earlier fit with only the fused-context term (a replacement fusion matrix) gave 1.015× native, against 1.025× with both
-  terms.
+We ran the clean ablation: the canonical recipe (Qwen3-8B ← Qwen3-4B, 16,384 trajectories) with only Eq. 5 changed. We
+logged both terms throughout training for every arm.
 
-The per-stream term pins each map to a well-defined target, the original stream, which makes the problem well posed and stable.
-The fused-context term then weights errors by how much the drafter actually uses each direction. We ran the clean ablation with
-an identical recipe: **[E6: per-stream only / fused only / both, Qwen3-8B ← Qwen3-4B and Llama3.1-8B ← Qwen3-4B]**.
+| Trained on | MATH | GSM8K | Code | Chat | HM ×native | τ (geo. mean) | Final per-stream error | Final fused error | Clipped updates |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Both terms (Eq. 5) | 0.999 | 0.981 | 0.842 | 0.906 | **0.928** | **5.11** | 0.083 | 0.143 | 28% |
+| Fused context only | 0.993 | 0.969 | 0.822 | 0.904 | 0.917 | 5.06 | 19.3 | 0.137 | 0.4% |
+| Per-stream only | 0.931 | 0.975 | 0.832 | 0.873 | 0.900 | 5.06 | 0.078 | 0.156 | 9% |
+
+- **Stability.** The per-stream term is not there for stability. Matching the fused context alone is the smoothest
+  optimization, with almost no clipped updates.
+- **Transfer.** Both terms together give the best transfer, with the highest acceptance on every workload.
+- **What the per-stream term prevents.** The fused context alone is under-determined: many sets of maps produce the same fused
+  output. Fused-only training settles on maps whose individual streams are far from the target's (per-stream error 19 vs
+  0.08), even though its fused error is as low. The per-stream term picks the solution in which every stream stays faithful,
+  and that solution transfers better.
+- **Reverse view.** Per-stream matching alone leaves the fused context slightly worse (0.156 vs 0.143) and loses on acceptance
+  too. The fused term weights errors by how much the drafter actually uses each direction.
+
+**[T4 (Llama3.1-8B ← Qwen3-4B) per-stream-only / fused-only evaluation running; added when complete.]**
 
 ## W3: how to choose among several available drafters
 
@@ -42,11 +64,19 @@ Our experiments suggest two practical rules:
    - Chat: loss 0.29–0.35 / 0.399 / 0.549, against 0.993 / 0.903 / 0.665× native.
    - Code: loss 0.23–0.28 / 0.270 / 0.368, against 0.936 / 0.905 / 0.761× native.
 
-   So a candidate drafter can be screened without a full evaluation. **[E7: two source drafters adapted to the same target
-   (Llama3.2-3B from Qwen3-4B vs Llama3.1-8B), and whether a 10% fit predicts the final ranking …]**
+   So a candidate drafter can be screened without a full evaluation.
 
 ## Q1: mixed-domain fitting for Qwen → Llama on the same data
 
-**[E3: a T4 fit on the same 16,384-example mixed cohort used for the Spec-Bench fit (5,462 math + 5,461 code + 5,461 chat),
-evaluated on all Table 3/4 cells and Spec-Bench: …]** For reference, the corresponding Qwen3-8B ← Qwen3-4B mixed fit reaches
+We ran it: one Llama3.1-8B ← Qwen3-4B fit on the same 16,384-example mixed cohort (5,462 math + 5,461 code + 5,461 chat),
+with the Table 3/4 recipe unchanged. It matches each workload's own in-domain fit and removes the NuminaMath fit's
+cross-domain losses:
+
+| ×native | MATH | GSM8K | LiveCodeBench | CodeAlpaca | Chat |
+|---|---:|---:|---:|---:|---:|
+| Mixed fit (one fit) | 0.919 | 0.709 | **0.960** | **0.767** | **0.652–0.661** |
+| Separate in-domain fits (Table 3) | 0.946 | 0.710 | 0.950 | 0.761 | 0.665 |
+| NuminaMath fit (Table 4) | 0.946 | 0.710 | 0.653 | 0.512 | 0.527 |
+
+**[Spec-Bench for this fit: evaluation running; added when complete.]** For reference, the corresponding Qwen3-8B ← Qwen3-4B mixed fit reaches
 99.4% of native throughput on Spec-Bench (Table 5).

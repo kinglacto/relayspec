@@ -1,0 +1,1235 @@
+{
+ "rule": "Pre-registered learning-rate selection on the 64-prompt DEV split (CPU, local). Writes selection.json.\n\n  python3 select_lr.py <node package copy>\n\nRule (README section 2.4, fixed before any output existed), applied separately to every (arm, target):\n  1. Candidates: the four LRs {3e-5, 1e-4, 3e-4, 1e-3} whose subset-43 fit completed (512 updates, finite) and whose\n     export passed the independent export audit, each evaluated once (timing pass 0) on the 64 dev prompts.\n  2. Metric: dev mean request TPS (mean over prompts of output tokens / CUDA-synchronized generation seconds;\n     experiments/paper_expansion_20260919/aggregate.metrics, unchanged).\n  3. Tie band: every candidate with TPS >= (1 - 0.02) x best TPS is tied (timing noise of one pass is 1-3%).\n     Among tied candidates the higher pooled acceptance tau (average_acceptance; deterministic under greedy decoding)\n     wins; if tau is equal, the higher TPS; if still equal, the smaller LR.\n  4. A diverged/failed fit is not retried; it is recorded and excluded. If all four LRs fail, the arm has no\n     selected configuration for that target and is reported as such.\nTest prompts are never used for selection. The full dev table (all LRs) is written for the appendix.\n\nAmendment A3 (2026-11-08, user-approved; README):  python3 select_lr.py --a3 <node package copy>  -> selection_a3.json\n  For each of the six A3 arms x three targets, the A3 dev campaign measured, in the same campaign (case.l1_campaign =\n  'a3', one pass on the same 64 dev prompts), the incumbent LR of selection.json (its existing subset-43 export,\n  re-measured) and the new 3e-3 subset-43 fit. choose() is applied, unchanged, to these two candidates; the incumbent\n  stays unless 3e-3 wins under the rule. A 3e-3 fit that stopped on a non-finite loss (or failed its export audit) is\n  excluded and reported as that cell's 3e-3 result; the incumbent then stays. selection.json is not modified.\n",
+ "tie_band": 0.02,
+ "a3_kinds": [
+  "maps_full",
+  "fusion_delta",
+  "body_r16",
+  "body_r64",
+  "body_r128",
+  "body_r256"
+ ],
+ "chosen_original": {
+  "maps_full": {
+   "math": "1e-4",
+   "kicad": "3e-4",
+   "nanocoder": "1e-4"
+  },
+  "maps_r128": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "fusion_delta": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "3e-4"
+  },
+  "body_r16": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "body_r64": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "3e-4"
+  },
+  "body_r128": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "body_r256": {
+   "math": "3e-4",
+   "kicad": "1e-3",
+   "nanocoder": "3e-4"
+  },
+  "body_r11": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "mapsfull_body_r128": {
+   "math": "1e-4",
+   "kicad": "3e-4",
+   "nanocoder": "3e-5"
+  }
+ },
+ "chosen_extended": {
+  "maps_full": {
+   "math": "1e-4",
+   "kicad": "3e-3",
+   "nanocoder": "1e-4"
+  },
+  "maps_r128": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "fusion_delta": {
+   "math": "1e-3",
+   "kicad": "3e-3",
+   "nanocoder": "3e-4"
+  },
+  "body_r16": {
+   "math": "3e-3",
+   "kicad": "3e-3",
+   "nanocoder": "1e-3"
+  },
+  "body_r64": {
+   "math": "1e-3",
+   "kicad": "3e-3",
+   "nanocoder": "3e-4"
+  },
+  "body_r128": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "body_r256": {
+   "math": "3e-4",
+   "kicad": "1e-3",
+   "nanocoder": "3e-4"
+  },
+  "body_r11": {
+   "math": "1e-3",
+   "kicad": "1e-3",
+   "nanocoder": "1e-3"
+  },
+  "mapsfull_body_r128": {
+   "math": "1e-4",
+   "kicad": "3e-4",
+   "nanocoder": "3e-5"
+  }
+ },
+ "changed": [
+  [
+   "maps_full",
+   "kicad"
+  ],
+  [
+   "fusion_delta",
+   "kicad"
+  ],
+  [
+   "body_r16",
+   "math"
+  ],
+  [
+   "body_r16",
+   "kicad"
+  ],
+  [
+   "body_r64",
+   "kicad"
+  ]
+ ],
+ "dev_table_a3": {
+  "maps_full": {
+   "math": {
+    "incumbent": "1e-4",
+    "rows": {
+     "1e-4": {
+      "status": "ok",
+      "run": "4b_math_subset43_maps_full_lr1e-4",
+      "tps": 171.5708731210644,
+      "tau": 6.033182503770739,
+      "pooled_tps": 162.83669547773982,
+      "cap_hits": 0,
+      "x_native": 1.3804925225524127
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_maps_full_lr3e-3",
+      "tps": 161.21038887333808,
+      "tau": 5.079365079365079,
+      "pooled_tps": 148.32167896449658,
+      "cap_hits": 0,
+      "x_native": 1.2971300568038353
+     }
+    },
+    "selected": "1e-4",
+    "changed": false
+   },
+   "kicad": {
+    "incumbent": "3e-4",
+    "rows": {
+     "3e-4": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_maps_full_lr3e-4",
+      "tps": 302.6366541308659,
+      "tau": 10.55395744680851,
+      "pooled_tps": 295.82210250158886,
+      "cap_hits": 52,
+      "x_native": 2.208600743531071
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_maps_full_lr3e-3",
+      "tps": 317.9236995057218,
+      "tau": 10.366911887644207,
+      "pooled_tps": 309.95258756563874,
+      "cap_hits": 52,
+      "x_native": 2.320163501447038
+     }
+    },
+    "selected": "3e-3",
+    "changed": true
+   },
+   "nanocoder": {
+    "incumbent": "1e-4",
+    "rows": {
+     "1e-4": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_maps_full_lr1e-4",
+      "tps": 167.81144997299407,
+      "tau": 5.833443489755453,
+      "pooled_tps": 161.43023267066445,
+      "cap_hits": 1,
+      "x_native": 1.059699905892945
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_maps_full_lr3e-3",
+      "tps": 140.6540749295594,
+      "tau": 4.4030930406585185,
+      "pooled_tps": 129.1885703943192,
+      "cap_hits": 1,
+      "x_native": 0.88820584048526
+     }
+    },
+    "selected": "1e-4",
+    "changed": false
+   }
+  },
+  "fusion_delta": {
+   "math": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_fusion_delta_lr1e-3",
+      "tps": 173.41299907102098,
+      "tau": 6.042296072507553,
+      "pooled_tps": 162.37019040723746,
+      "cap_hits": 0,
+      "x_native": 1.3953146252395068
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_fusion_delta_lr3e-3",
+      "tps": 166.59066929991593,
+      "tau": 5.843681519357195,
+      "pooled_tps": 157.568877258761,
+      "cap_hits": 0,
+      "x_native": 1.340420836660652
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   },
+   "kicad": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_fusion_delta_lr1e-3",
+      "tps": 296.8720149865792,
+      "tau": 10.03715095103197,
+      "pooled_tps": 289.9535782627696,
+      "cap_hits": 52,
+      "x_native": 2.1665311986610885
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_fusion_delta_lr3e-3",
+      "tps": 315.44480440884297,
+      "tau": 10.688588174452681,
+      "pooled_tps": 308.50416342651806,
+      "cap_hits": 52,
+      "x_native": 2.302072865433944
+     }
+    },
+    "selected": "3e-3",
+    "changed": true
+   },
+   "nanocoder": {
+    "incumbent": "3e-4",
+    "rows": {
+     "3e-4": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_fusion_delta_lr3e-4",
+      "tps": 170.30257255589268,
+      "tau": 5.9274680993955675,
+      "pooled_tps": 163.10334545864106,
+      "cap_hits": 1,
+      "x_native": 1.0754309085574847
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_fusion_delta_lr3e-3",
+      "tps": 159.3384816403027,
+      "tau": 5.582542694497154,
+      "pooled_tps": 151.18967446710425,
+      "cap_hits": 1,
+      "x_native": 1.0061945953421338
+     }
+    },
+    "selected": "3e-4",
+    "changed": false
+   }
+  },
+  "body_r16": {
+   "math": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r16_lr1e-3",
+      "tps": 180.44184439770876,
+      "tau": 6.097560975609756,
+      "pooled_tps": 169.23451633804962,
+      "cap_hits": 0,
+      "x_native": 1.4518700780337763
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r16_lr3e-3",
+      "tps": 185.77882886994493,
+      "tau": 6.0698027314112295,
+      "pooled_tps": 176.86016384959578,
+      "cap_hits": 0,
+      "x_native": 1.4948124902443942
+     }
+    },
+    "selected": "3e-3",
+    "changed": true
+   },
+   "kicad": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r16_lr1e-3",
+      "tps": 292.01958136581925,
+      "tau": 10.36431257835353,
+      "pooled_tps": 284.71248018946727,
+      "cap_hits": 52,
+      "x_native": 2.1311188044369858
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r16_lr3e-3",
+      "tps": 316.80145743824636,
+      "tau": 11.033810837263102,
+      "pooled_tps": 309.0213879734641,
+      "cap_hits": 52,
+      "x_native": 2.3119735329458124
+     }
+    },
+    "selected": "3e-3",
+    "changed": true
+   },
+   "nanocoder": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r16_lr1e-3",
+      "tps": 181.37007024966192,
+      "tau": 5.935440484196368,
+      "pooled_tps": 171.0656120142237,
+      "cap_hits": 1,
+      "x_native": 1.1453202174600958
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r16_lr3e-3",
+      "tps": 184.6299803046585,
+      "tau": 5.854726368159204,
+      "pooled_tps": 175.96474260705125,
+      "cap_hits": 1,
+      "x_native": 1.165905978318817
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   }
+  },
+  "body_r64": {
+   "math": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r64_lr1e-3",
+      "tps": 193.83850644964966,
+      "tau": 6.182380216383308,
+      "pooled_tps": 183.05176254889776,
+      "cap_hits": 0,
+      "x_native": 1.5596622192838605
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r64_lr3e-3",
+      "tps": 176.2293318912703,
+      "tau": 5.939123979213066,
+      "pooled_tps": 165.38107065899254,
+      "cap_hits": 0,
+      "x_native": 1.4179753853594936
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   },
+   "kicad": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r64_lr1e-3",
+      "tps": 327.91361495372115,
+      "tau": 10.931681946403385,
+      "pooled_tps": 320.0961746382123,
+      "cap_hits": 52,
+      "x_native": 2.393068532563074
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r64_lr3e-3",
+      "tps": 335.70260757257046,
+      "tau": 11.20124649986451,
+      "pooled_tps": 328.31178987511197,
+      "cap_hits": 52,
+      "x_native": 2.449911531104519
+     }
+    },
+    "selected": "3e-3",
+    "changed": true
+   },
+   "nanocoder": {
+    "incumbent": "3e-4",
+    "rows": {
+     "3e-4": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r64_lr3e-4",
+      "tps": 185.73052920590524,
+      "tau": 5.981701118264995,
+      "pooled_tps": 176.64923449722056,
+      "cap_hits": 1,
+      "x_native": 1.1728557518132328
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r64_lr3e-3",
+      "tps": 173.21051224328102,
+      "tau": 5.360461585180686,
+      "pooled_tps": 161.60759274813321,
+      "cap_hits": 1,
+      "x_native": 1.0937940382102211
+     }
+    },
+    "selected": "3e-4",
+    "changed": false
+   }
+  },
+  "body_r128": {
+   "math": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r128_lr1e-3",
+      "tps": 174.23778993882436,
+      "tau": 6.1255742725880555,
+      "pooled_tps": 164.85345287765665,
+      "cap_hits": 0,
+      "x_native": 1.4019510525360483
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r128_lr3e-3",
+      "tps": 164.2957396085982,
+      "tau": 5.6417489421720735,
+      "pooled_tps": 152.99607559195042,
+      "cap_hits": 0,
+      "x_native": 1.3219553872459828
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   },
+   "kicad": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r128_lr1e-3",
+      "tps": 343.6968349853809,
+      "tau": 11.234734553361116,
+      "pooled_tps": 335.66176550397245,
+      "cap_hits": 52,
+      "x_native": 2.508252304989281
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r128_lr3e-3",
+      "tps": 325.6155367041225,
+      "tau": 11.038721737582339,
+      "pooled_tps": 318.5098410129868,
+      "cap_hits": 52,
+      "x_native": 2.376297473071512
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   },
+   "nanocoder": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r128_lr1e-3",
+      "tps": 184.03766540411445,
+      "tau": 5.973604060913706,
+      "pooled_tps": 173.1755832873411,
+      "cap_hits": 1,
+      "x_native": 1.1621656134958773
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r128_lr3e-3",
+      "tps": 155.022129000594,
+      "tau": 4.844127332601537,
+      "pooled_tps": 145.61666192180718,
+      "cap_hits": 1,
+      "x_native": 0.9789375846504548
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   }
+  },
+  "body_r256": {
+   "math": {
+    "incumbent": "3e-4",
+    "rows": {
+     "3e-4": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r256_lr3e-4",
+      "tps": 173.41236684086581,
+      "tau": 6.153846153846154,
+      "pooled_tps": 163.33897988591877,
+      "cap_hits": 0,
+      "x_native": 1.3953095381930527
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_math_subset43_body_r256_lr3e-3",
+      "tps": 37.01870881813175,
+      "tau": 1.2360939431396787,
+      "pooled_tps": 36.637508357700064,
+      "cap_hits": 0,
+      "x_native": 0.2978597111988568
+     }
+    },
+    "selected": "3e-4",
+    "changed": false
+   },
+   "kicad": {
+    "incumbent": "1e-3",
+    "rows": {
+     "1e-3": {
+      "status": "ok",
+      "run": "4b_kicad_subset43_body_r256_lr1e-3",
+      "tps": 323.2734720837631,
+      "tau": 11.367586396553305,
+      "pooled_tps": 316.4571165538326,
+      "cap_hits": 52,
+      "x_native": 2.3592054070863826
+     },
+     "3e-3": {
+      "status": "dev evaluation incomplete (job time limit)",
+      "run": "4b_kicad_subset43_body_r256_lr3e-3",
+      "prompts_done": 47,
+      "partial_tps": 34.82663261440061,
+      "partial_tau": 1.2739722167432161
+     }
+    },
+    "selected": "1e-3",
+    "changed": false
+   },
+   "nanocoder": {
+    "incumbent": "3e-4",
+    "rows": {
+     "3e-4": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r256_lr3e-4",
+      "tps": 186.47805700892894,
+      "tau": 6.018411183088987,
+      "pooled_tps": 176.09474160755525,
+      "cap_hits": 1,
+      "x_native": 1.1775762589219196
+     },
+     "3e-3": {
+      "status": "ok",
+      "run": "4b_nanocoder_subset43_body_r256_lr3e-3",
+      "tps": 129.82976611009187,
+      "tau": 4.076674364896074,
+      "pooled_tps": 121.13703918189287,
+      "cap_hits": 1,
+      "x_native": 0.8198522267169986
+     }
+    },
+    "selected": "3e-4",
+    "changed": false
+   }
+  }
+ },
+ "dev_native_a3": {
+  "math": {
+   "tps": 124.28236322775912,
+   "tau": 4.3057050592034445
+  },
+  "kicad": {
+   "tps": 137.02642046883307,
+   "tau": 4.855481597494127
+  },
+  "nanocoder": {
+   "tps": 158.35752087907332,
+   "tau": 5.421375921375922
+  }
+ },
+ "dev_table_original": {
+  "maps_full": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 168.8123498387523,
+     "tau": 5.912786400591279,
+     "pooled_tps": 160.5993496314691,
+     "cap_hits": 0,
+     "x_native": 1.3377738145678923
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 175.8442040077418,
+     "tau": 6.033182503770739,
+     "pooled_tps": 166.59361264080343,
+     "cap_hits": 0,
+     "x_native": 1.393498590534341
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 167.05240529990323,
+     "tau": 5.847953216374269,
+     "pooled_tps": 157.5340878017976,
+     "cap_hits": 0,
+     "x_native": 1.323826921929925
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 161.55868939982122,
+     "tau": 5.305039787798409,
+     "pooled_tps": 150.29020053978414,
+     "cap_hits": 0,
+     "x_native": 1.28029130807925
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 253.10764552783664,
+     "tau": 8.43943106029672,
+     "pooled_tps": 248.82197946436457,
+     "cap_hits": 52,
+     "x_native": 1.846634549338657
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 299.56022431131913,
+     "tau": 9.995889085926164,
+     "pooled_tps": 292.4687474775639,
+     "cap_hits": 52,
+     "x_native": 2.185545437267645
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 323.80642453643935,
+     "tau": 10.55395744680851,
+     "pooled_tps": 316.42421649445834,
+     "cap_hits": 52,
+     "x_native": 2.3624419941951023
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 314.73255292535464,
+     "tau": 10.444622252168786,
+     "pooled_tps": 307.2386165875977,
+     "cap_hits": 52,
+     "x_native": 2.2962404190575807
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 170.80513773801707,
+     "tau": 5.866400797607178,
+     "pooled_tps": 164.15872673512612,
+     "cap_hits": 1,
+     "x_native": 1.0796627523389466
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 177.3322755346832,
+     "tau": 5.833443489755453,
+     "pooled_tps": 170.81514056694775,
+     "cap_hits": 1,
+     "x_native": 1.120920923209972
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 159.39687681822542,
+     "tau": 5.530075187969925,
+     "pooled_tps": 151.76133707101778,
+     "cap_hits": 1,
+     "x_native": 1.0075509028525738
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 143.9847905558373,
+     "tau": 4.8137442050722665,
+     "pooled_tps": 134.64657514922865,
+     "cap_hits": 1,
+     "x_native": 0.9101307918787596
+    }
+   }
+  },
+  "fusion_delta": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 157.56941070847395,
+     "tau": 5.571030640668524,
+     "pooled_tps": 151.46929598931067,
+     "cap_hits": 0,
+     "x_native": 1.2486777882307576
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 174.35317580571413,
+     "tau": 5.822416302765648,
+     "pooled_tps": 165.97170541315938,
+     "cap_hits": 0,
+     "x_native": 1.3816827578221007
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 176.29029695475998,
+     "tau": 5.9347181008902075,
+     "pooled_tps": 166.26784572039824,
+     "cap_hits": 0,
+     "x_native": 1.3970337078640527
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 183.20457144966312,
+     "tau": 6.042296072507553,
+     "pooled_tps": 171.70056478677267,
+     "cap_hits": 0,
+     "x_native": 1.4518267095304078
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 172.17066353964518,
+     "tau": 6.025411787571061,
+     "pooled_tps": 171.2686157566601,
+     "cap_hits": 52,
+     "x_native": 1.2561307463148272
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 203.72067906224763,
+     "tau": 6.8418758620689655,
+     "pooled_tps": 201.5065392975935,
+     "cap_hits": 52,
+     "x_native": 1.4863148190824003
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 246.17628102898325,
+     "tau": 8.246924253508013,
+     "pooled_tps": 241.61416109303886,
+     "cap_hits": 52,
+     "x_native": 1.7960643773829688
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 298.7959168415741,
+     "tau": 10.03715095103197,
+     "pooled_tps": 291.85398678829677,
+     "cap_hits": 52,
+     "x_native": 2.1799691672304227
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 171.05321044903332,
+     "tau": 5.751710654936462,
+     "pooled_tps": 164.43592097884556,
+     "cap_hits": 1,
+     "x_native": 1.08123082499474
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 174.408725413516,
+     "tau": 5.798948751642576,
+     "pooled_tps": 167.26971569440576,
+     "cap_hits": 1,
+     "x_native": 1.102441103385924
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 185.81216580106073,
+     "tau": 5.9274680993955675,
+     "pooled_tps": 177.73770373767866,
+     "cap_hits": 1,
+     "x_native": 1.1745224821898435
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 166.6459492132436,
+     "tau": 5.88596198732911,
+     "pooled_tps": 159.94941436003413,
+     "cap_hits": 1,
+     "x_native": 1.053372437014585
+    }
+   }
+  },
+  "body_r16": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 155.13759505912813,
+     "tau": 5.471956224350206,
+     "pooled_tps": 150.06106447778203,
+     "cap_hits": 0,
+     "x_native": 1.2294065719917875
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 169.80151211705515,
+     "tau": 5.86940572267058,
+     "pooled_tps": 162.50667874527417,
+     "cap_hits": 0,
+     "x_native": 1.3456125502737566
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 165.45399267648526,
+     "tau": 6.037735849056604,
+     "pooled_tps": 155.4395112053562,
+     "cap_hits": 0,
+     "x_native": 1.3111601084264946
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 179.57544277651297,
+     "tau": 6.097560975609756,
+     "pooled_tps": 168.10633792336398,
+     "cap_hits": 0,
+     "x_native": 1.4230672419128123
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 170.9967901809431,
+     "tau": 5.789943038565692,
+     "pooled_tps": 170.3632526683267,
+     "cap_hits": 52,
+     "x_native": 1.2475663463884368
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 223.54788314256518,
+     "tau": 7.421244763614602,
+     "pooled_tps": 219.78057312441703,
+     "cap_hits": 52,
+     "x_native": 1.6309710581112449
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 268.32508300928015,
+     "tau": 8.929219470046084,
+     "pooled_tps": 262.3680992847447,
+     "cap_hits": 52,
+     "x_native": 1.957658638504482
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 316.8162611776319,
+     "tau": 10.36431257835353,
+     "pooled_tps": 308.88430920194816,
+     "cap_hits": 52,
+     "x_native": 2.311442834778263
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 170.20939767195432,
+     "tau": 5.710773212552572,
+     "pooled_tps": 164.350142781225,
+     "cap_hits": 1,
+     "x_native": 1.0758970672552202
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 173.45629198644704,
+     "tau": 5.843098311817279,
+     "pooled_tps": 165.59346677288835,
+     "cap_hits": 1,
+     "x_native": 1.096420752306871
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 176.1710549228864,
+     "tau": 5.93344537815126,
+     "pooled_tps": 167.28528284419923,
+     "cap_hits": 1,
+     "x_native": 1.113580824086442
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 185.25589232373014,
+     "tau": 5.935440484196368,
+     "pooled_tps": 174.90459181385762,
+     "cap_hits": 1,
+     "x_native": 1.171006266216826
+    }
+   }
+  },
+  "body_r64": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 160.08182308890434,
+     "tau": 5.755395683453237,
+     "pooled_tps": 153.93839433970538,
+     "cap_hits": 0,
+     "x_native": 1.2685877029801607
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 174.46862874375236,
+     "tau": 5.9523809523809526,
+     "pooled_tps": 165.002662599402,
+     "cap_hits": 0,
+     "x_native": 1.3825976785460288
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 178.7518668167236,
+     "tau": 6.079027355623101,
+     "pooled_tps": 167.8867666648052,
+     "cap_hits": 0,
+     "x_native": 1.41654071494742
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 185.63420723710155,
+     "tau": 6.182380216383308,
+     "pooled_tps": 175.06813116714588,
+     "cap_hits": 0,
+     "x_native": 1.471080651190937
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 192.5896368497834,
+     "tau": 6.593067148705407,
+     "pooled_tps": 190.68821036211398,
+     "cap_hits": 52,
+     "x_native": 1.405104442853671
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 259.51751005186355,
+     "tau": 8.456120013637914,
+     "pooled_tps": 254.1554480257593,
+     "cap_hits": 52,
+     "x_native": 1.893399937487892
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 296.9268238705922,
+     "tau": 9.93661858974359,
+     "pooled_tps": 289.4965452168988,
+     "cap_hits": 52,
+     "x_native": 2.166332551675237
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 335.4051631653375,
+     "tau": 10.931681946403385,
+     "pooled_tps": 327.1455177339102,
+     "cap_hits": 52,
+     "x_native": 2.4470646117229347
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 179.93402721002926,
+     "tau": 5.768627450980392,
+     "pooled_tps": 172.29943644397753,
+     "cap_hits": 1,
+     "x_native": 1.1373666485078555
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 178.3182031675308,
+     "tau": 5.891855807743658,
+     "pooled_tps": 169.8458124507667,
+     "cap_hits": 1,
+     "x_native": 1.1271529918455183
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 187.48831065293206,
+     "tau": 5.981701118264995,
+     "pooled_tps": 178.57530237862153,
+     "cap_hits": 1,
+     "x_native": 1.1851174279160421
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 180.14797047224155,
+     "tau": 5.937436932391524,
+     "pooled_tps": 171.86421051444069,
+     "cap_hits": 1,
+     "x_native": 1.1387189882230624
+    }
+   }
+  },
+  "body_r128": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 170.57650324976856,
+     "tau": 5.86080586080586,
+     "pooled_tps": 163.80731296128135,
+     "cap_hits": 0,
+     "x_native": 1.3517540609206768
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 176.918827415119,
+     "tau": 5.974607916355489,
+     "pooled_tps": 166.27537365557387,
+     "cap_hits": 0,
+     "x_native": 1.4020145732588523
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 171.31827010434625,
+     "tau": 6.111535523300229,
+     "pooled_tps": 160.85203463511596,
+     "cap_hits": 0,
+     "x_native": 1.3576322817707287
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 184.92771707126607,
+     "tau": 6.1255742725880555,
+     "pooled_tps": 175.09230283709832,
+     "cap_hits": 0,
+     "x_native": 1.4654819847129974
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 217.3968706151349,
+     "tau": 7.199361393323658,
+     "pooled_tps": 214.12750386013133,
+     "cap_hits": 52,
+     "x_native": 1.586094214415433
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 262.5515163974338,
+     "tau": 8.999201741654572,
+     "pooled_tps": 256.71231021329976,
+     "cap_hits": 52,
+     "x_native": 1.9155355823000377
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 311.26092189320207,
+     "tau": 10.370379662150862,
+     "pooled_tps": 303.65488098894684,
+     "cap_hits": 52,
+     "x_native": 2.2709119316736466
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 335.95631275939564,
+     "tau": 11.234734553361116,
+     "pooled_tps": 328.04538147271126,
+     "cap_hits": 52,
+     "x_native": 2.4510857146023803
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 180.8124056772833,
+     "tau": 5.833443489755453,
+     "pooled_tps": 172.88352984949316,
+     "cap_hits": 1,
+     "x_native": 1.142918896678548
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 181.15073161814234,
+     "tau": 5.91356783919598,
+     "pooled_tps": 172.63395385032135,
+     "cap_hits": 1,
+     "x_native": 1.14505746183726
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 182.1167392210649,
+     "tau": 5.9614994934143875,
+     "pooled_tps": 172.42342913713534,
+     "cap_hits": 1,
+     "x_native": 1.1511636155581828
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 179.9338337340964,
+     "tau": 5.973604060913706,
+     "pooled_tps": 169.41266770727088,
+     "cap_hits": 1,
+     "x_native": 1.1373654255425458
+    }
+   }
+  },
+  "body_r256": {
+   "math": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 170.2025917899026,
+     "tau": 5.886681383370125,
+     "pooled_tps": 162.38778842779922,
+     "cap_hits": 0,
+     "x_native": 1.348790954486501
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 178.6252859862677,
+     "tau": 6.015037593984962,
+     "pooled_tps": 168.36354649405163,
+     "cap_hits": 0,
+     "x_native": 1.4155376098986965
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 183.4352845283069,
+     "tau": 6.153846153846154,
+     "pooled_tps": 172.1645548954249,
+     "cap_hits": 0,
+     "x_native": 1.4536550231317693
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 183.99081046510813,
+     "tau": 6.097560975609756,
+     "pooled_tps": 171.43302170450713,
+     "cap_hits": 0,
+     "x_native": 1.4580573553798295
+    }
+   },
+   "kicad": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 231.10798787874904,
+     "tau": 7.783154459298312,
+     "pooled_tps": 226.87611348605887,
+     "cap_hits": 52,
+     "x_native": 1.6861284223755357
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 288.53406704399936,
+     "tau": 9.623544932484867,
+     "pooled_tps": 281.70048454656825,
+     "cap_hits": 52,
+     "x_native": 2.105100285506969
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 329.09972064522213,
+     "tau": 10.76373578682406,
+     "pooled_tps": 321.3206287456514,
+     "cap_hits": 52,
+     "x_native": 2.401061070493543
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 340.2711840613565,
+     "tau": 11.367586396553305,
+     "pooled_tps": 332.93881477897065,
+     "cap_hits": 52,
+     "x_native": 2.4825663536227234
+    }
+   },
+   "nanocoder": {
+    "3e-5": {
+     "status": "ok",
+     "tps": 174.95144068758384,
+     "tau": 5.837301587301587,
+     "pooled_tps": 167.32001325683103,
+     "cap_hits": 1,
+     "x_native": 1.105871617680144
+    },
+    "1e-4": {
+     "status": "ok",
+     "tps": 178.59063228445441,
+     "tau": 5.9614994934143875,
+     "pooled_tps": 170.3611250915784,
+     "cap_hits": 1,
+     "x_native": 1.1288750218388208
+    },
+    "3e-4": {
+     "status": "ok",
+     "tps": 180.59700642720443,
+     "tau": 6.018411183088987,
+     "pooled_tps": 170.45526621880597,
+     "cap_hits": 1,
+     "x_native": 1.1415573536344001
+    },
+    "1e-3": {
+     "status": "ok",
+     "tps": 176.51918116667736,
+     "tau": 5.872255489021956,
+     "pooled_tps": 166.09877638809948,
+     "cap_hits": 1,
+     "x_native": 1.1157813371594694
+    }
+   }
+  }
+ },
+ "dev_file_sha256": {
+  "math": "8ce8babc4c06749b71820826716fb8fb6658e9976fdbf375d7c200a924cc75b2",
+  "kicad": "4b7f80bc6308747818822814223b84d6d531ad24e5eed39879ed4cab5c5e29c7",
+  "nanocoder": "682ffb265f1d098b8aaf0d1bae7d6c6a00f6711da09c7b8d759f71c58fbbf9cd"
+ }
+}

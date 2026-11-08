@@ -1,0 +1,163 @@
+{
+ "stage": "l6b_fit",
+ "node": "node08",
+ "lanes": 4,
+ "o1": false,
+ "jobs": 8,
+ "gpu_jobs": 4,
+ "cpu_jobs": 4,
+ "estimated_gpu_hours": 4.4,
+ "time_limit_envelope_gpu_hours": 12.0,
+ "estimated_wall_hours_laned": 1.1,
+ "plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [
+    [
+     "b_fit_rectid_map_r128_lr1e-3",
+     "b_fit_rectid_r128_lr1e-3"
+    ],
+    [
+     "b_fit_rectid_map_r128_lr1e-4",
+     "b_fit_rectid_r128_lr1e-4"
+    ]
+   ],
+   "wall_minutes": 66.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "commands": {
+  "b_fit_rectid_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_fit.py",
+     "--arm",
+     "rectid_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 90,
+   "est": 32,
+   "after": []
+  },
+  "b_audit_rectid_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_export_audit.py",
+     "--arm",
+     "rectid_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "b_fit_rectid_r128_lr1e-4"
+   ]
+  },
+  "b_fit_rectid_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_fit.py",
+     "--arm",
+     "rectid_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 90,
+   "est": 32,
+   "after": []
+  },
+  "b_audit_rectid_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_export_audit.py",
+     "--arm",
+     "rectid_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "b_fit_rectid_r128_lr1e-3"
+   ]
+  },
+  "b_fit_rectid_map_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_fit.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 90,
+   "est": 34,
+   "after": []
+  },
+  "b_audit_rectid_map_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_export_audit.py",
+     "--arm",
+     "rectid_map_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "b_fit_rectid_map_r128_lr1e-4"
+   ]
+  },
+  "b_fit_rectid_map_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_fit.py",
+     "--arm",
+     "rectid_map_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 2,
+   "cpus": 16,
+   "mem": "128G",
+   "limit": 90,
+   "est": 34,
+   "after": []
+  },
+  "b_audit_rectid_map_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6b_export_audit.py",
+     "--arm",
+     "rectid_map_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "16G",
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "b_fit_rectid_map_r128_lr1e-3"
+   ]
+  }
+ }
+}

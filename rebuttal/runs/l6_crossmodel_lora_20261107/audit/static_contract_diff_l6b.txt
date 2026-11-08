@@ -1,0 +1,18 @@
+S1 pins OK (34 files); rebuttal/runs/l1_lora_sweep_20261107/export_index.py changed by L1 Amendment A3 (8c917499208c..., main() only; compare/gamma AST-identical); pinned bytes 534b3998cc78... = rebuttal/runs/l1_lora_sweep_20261107/audit/pre_a3/export_index.py (used by L6b; L6 role export / l6_export_audit.py would refuse the current file)
+S2 regression.py substitution (only change):
+    -    destination = HERE / ("preflight" if args.preflight else "fits") / run_id(pair, domain)
+    +    destination = L6_OUT / ("preflight" if args.preflight else "fits") / run_id(pair, domain)
+S2 solver code map == paper closed-form contract code map
+S3 xavier_r128_lr1e-4: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id'] (+ rebuttal block)
+S3 lsq_r128_lr1e-4: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id'] (+ rebuttal block)
+S3 xavier_r128_lr1e-3: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.lr'] (+ rebuttal block)
+S3 lsq_r128_lr1e-3: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.lr'] (+ rebuttal block)
+S4 body LoRA config == assets.body_only {'r': '128', 'lora_alpha': '256', 'lora_dropout': '0', 'bias': "'none'", 'target_modules': "['q_proj', 'k_proj', 'v_proj', 'o_proj', 'gate_proj', 'up_proj', 'down_proj']"} == auf32 build(body_r128) (alpha = 2r)
+S5 evaluator code map vs paper T1 contracts: differs only in never-imported ['monitor_e2.py', 'restore_t4_native.py', 'restore_t4_target.py', 'test_timing.py', 'timing_matrix.py'] (+ l6/l6_eval.py, l6/common_l6.py)
+S6 initializer experiments/dflash_identity_20260915/train.py sha256 886239a4128070eb...: identity_maps = torch.eye(ds, dt) x 5 -> W_i = [I_2560 0_2560x1536] (first 2,560 target coordinates, scale 1, FP32)
+S7 rectid_r128_lr1e-4: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.initialization'] (+ rebuttal block); W frozen, behind the LoRA
+S7 rectid_r128_lr1e-3: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.initialization', 'recipe.lr'] (+ rebuttal block); W frozen, behind the LoRA
+S7 rectid_map_r128_lr1e-4: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.initialization'] (+ rebuttal block); W trained jointly with the LoRA
+S7 rectid_map_r128_lr1e-3: loop cell vs paper cell T1_sweep_auf_n8192_a32_e3 differs only in ['id', 'recipe.initialization', 'recipe.lr'] (+ rebuttal block); W trained jointly with the LoRA
+S8 common_l6.py, l6_fit.py, l6_solve.py, l6_eval.py byte-identical to G0 (package_sha256.txt) and to the code entries of L6's audited evaluation templates: every L6 release stays valid
+S9 l6b_eval.py rebinds ['execution_guard', 'source_hashes'] on top of l6_eval.py (HERE, resolve_case unchanged); added code entries ['l6/common_l6b.py', 'l6/l6b_eval.py']

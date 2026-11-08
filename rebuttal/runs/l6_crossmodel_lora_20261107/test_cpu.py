@@ -18,6 +18,26 @@ T7  evaluator wrapper: imports without running; translate() maps every arm/task/
 T8  jobs: every stage renders; bash -n passes; CPU jobs <= 2 CPUs/16G; laned GPU concurrency <= 4; limits >= 2x estimates
 T9  verify_contracts static part passes
 T10 select_lr + aggregate helpers on records rebuilt from the paper's own T1 evaluation rows
+
+Amendment A3 (L6b, 2026-11-08). Results now go to audit/cpu_tests_l6b.json (audit/cpu_tests.json stays L6's G0 record).
+Changed: T1 checks that every L6b flag is false (the L6 flags were set by the user at G1-G4); T2 verifies the pins as
+verify_contracts S1 does (L1 A3 edited L1's export_index.py after L6 pinned it) and the L6b bundle members, incl. the
+initializer TREES line; T8 renders every stage into a temporary directory (it used to rewrite jobs/, whose eval stage
+records the submitted --o1 render) and checks that jobs/ is untouched; T9 runs verify_contracts.py --l6b.
+Added:
+T11 initializer: the paper's identity_maps (pinned file) gives [I 0] per stream; the identity retry's own patch
+    (interfaces.initial_maps = identity_maps) makes Interface 'fivew' start at initial == W == [I 0]
+T12 l6b_fit.apply_arm_rectid on a scaled-down drafter: rectid = LoRA only (W frozen at [I 0]); rectid_map = LoRA + fc.W,
+    FP32; PEFT injection freezes W, so W is re-enabled after it (order matters); the loop's single AdamW group holds W
+T13 gradients: rectid -> W gets no gradient, LoRA does; rectid_map -> both; the [I 0] fold is [F_i | 0] bit-exact and
+    l6b_export_audit.identity_blocks_check accepts it and rejects a perturbed map
+T14 L6b wiring: arm/cell registry, contracts, guard refuses (flag false), l6b_fit/l6b_eval argument handling, L6b
+    evaluation code map = L6's + exactly two entries (a template-derived contract differs from L6's only there),
+    common_l6b.l1_compare = L6's pinned compare()/gamma() with sys.path/sys.modules restored
+T15 selection: select_lr.choose reproduces L6's frozen selection; select_lr --l6b on fabricated dev records (paper rows)
+    applies the same rule and treats a stopped fit as no candidate
+T16 aggregate.find tells L6 and L6b records apart (an L6b native next to an L6 native leaves L6's aggregation unchanged)
+T17 node_check: roles l6b_fit / l6b_export verify the L6b pins (role export refuses the edited L1 file, by design)
 """
 import importlib.util
 import json
@@ -43,19 +63,24 @@ def test(fn):
     return fn
 
 
+import common_l6b as B  # noqa: E402
+
+
 @test
 def t1_policy():
     p = C.policy()
-    assert set(k for k in p if k != 'note') == set(C.STAGES + C.OPTIONAL)
-    assert not any(v for k, v in p.items() if k != 'note')
+    assert set(k for k in p if k != 'note') == set(C.STAGES + C.OPTIONAL + B.STAGES + B.OPTIONAL)
+    assert not any(p[k] for k in B.STAGES + B.OPTIONAL), 'every L6b flag must be false until its gate'
 
 
-EXTRA_TREES = [('experiments/dflash_matched_domain_closed_form_20260924', 1, {'.py'})]
+EXTRA_TREES = [('experiments/dflash_matched_domain_closed_form_20260924', 1, {'.py'}),
+               ('experiments/dflash_identity_20260915', 1, {'.py'})]
 
 
 @test
 def t2_pins_bundle():
-    C.verify_pins()
+    import verify_contracts
+    verify_contracts.s1_pins(); B.verify_pins('export')
     spec = importlib.util.spec_from_file_location('builder_for_l6', C.ROOT / 'rebuttal/runs/node_stage_20261106/build_code_bundle.py')
     b = importlib.util.module_from_spec(spec); spec.loader.exec_module(b)
     b.TREES = list(b.TREES) + [t for t in EXTRA_TREES if t not in b.TREES]
@@ -63,11 +88,13 @@ def t2_pins_bundle():
     for group in ('solve', 'fit', 'eval', 'aggregate'):
         for k in C.verify_pins(group):
             assert k in members, f'{k} ({group}) is not in the bundle'
-    for f in C.PACKAGE_CODE + ('manifests/T1_numina8192_ls.json', 'manifests/T1_numina16_ls_preflight.json'):
+    for f in C.PACKAGE_CODE + B.PACKAGE_CODE + ('manifests/T1_numina8192_ls.json', 'manifests/T1_numina16_ls_preflight.json'):
         assert f'{C.REL}/{f}' in members, f
+    assert B.IDENTITY_REL in members and B.L1_COMPARE_REL not in members   # the latter: node08, from L1's bundle (as for L6)
     b.TREES = [t for t in b.TREES if t not in EXTRA_TREES]
-    assert 'experiments/dflash_matched_domain_closed_form_20260924/regression.py' not in set(b.members([C.REL])), \
-        'the TREES addition should be necessary'
+    rest = set(b.members([C.REL]))
+    assert 'experiments/dflash_matched_domain_closed_form_20260924/regression.py' not in rest and B.IDENTITY_REL not in rest, \
+        'the TREES additions should be necessary'
 
 
 @test
@@ -246,13 +273,28 @@ def t7_eval_wrapper():
     assert paper['eval_sha'] == C.PINS[C.CONF_FILES['math']]
 
 
+def tree_hash(folder):
+    return {str(f.relative_to(folder)): C.sha(f) for f in sorted(folder.rglob('*')) if f.is_file()}
+
+
 @test
 def t8_jobs():
-    r = subprocess.run([sys.executable, '-B', str(PKG / 'make_jobs.py'), '--stage', 'all'], capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr
-    for f in list((PKG / 'jobs').glob('*/*.sbatch')) + list((PKG / 'jobs').glob('*.sh')):
+    before = tree_hash(PKG / 'jobs')
+    root = Path(tempfile.mkdtemp())
+    sel = json.dumps({'rectid': 'rectid_r128_lr1e-3', 'rectid_map': 'rectid_map_r128_lr1e-4'})
+    for stage in ('all', 'l6b_all'):
+        r = subprocess.run([sys.executable, '-B', str(PKG / 'make_jobs.py'), '--stage', stage, '--root', str(root), '--selection', sel],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr
+    assert tree_hash(PKG / 'jobs') == before, 'jobs/ must not be rewritten by the tests'
+    assert {f'l6b_{s}' for s in ('preflight', 'fit', 'dev', 'eval', 'native')} <= {d.name for d in root.iterdir() if d.is_dir()}
+    ev = json.loads((root / 'schedule_l6b_eval.json').read_text())
+    assert sorted(ev['commands']) == sorted(f'b_ev_{a}_{t}' for a in ('rectid_r128_lr1e-3', 'rectid_map_r128_lr1e-4') for t in C.TASKS)
+    roles = {n: (root / 'l6b_fit' / f'{n}.sbatch').read_text() for n in ('b_fit_rectid_map_r128_lr1e-3', 'b_audit_rectid_r128_lr1e-4')}
+    assert '--role l6b_fit' in roles['b_fit_rectid_map_r128_lr1e-3'] and '--role l6b_export' in roles['b_audit_rectid_r128_lr1e-4']
+    for f in list(root.glob('*/*.sbatch')) + list(root.glob('*.sh')):
         assert subprocess.run(['bash', '-n', str(f)]).returncode == 0, f
-    for f in (PKG / 'jobs').glob('schedule_*.json'):
+    for f in root.glob('schedule_*.json'):
         s = json.loads(f.read_text())
         for name, j in s['commands'].items():
             if not j['gpus']:
@@ -264,8 +306,8 @@ def t8_jobs():
 
 @test
 def t9_verify_contracts():
-    r = subprocess.run([sys.executable, '-B', str(PKG / 'verify_contracts.py')], capture_output=True, text=True)
-    assert 'STATIC_CONTRACTS_OK' in r.stdout, r.stdout + r.stderr
+    r = subprocess.run([sys.executable, '-B', str(PKG / 'verify_contracts.py'), '--l6b'], capture_output=True, text=True)
+    assert 'STATIC_CONTRACTS_OK L6B_STATIC_OK' in r.stdout, r.stdout + r.stderr
 
 
 @test
@@ -285,13 +327,231 @@ def t10_selection_and_metrics():
     rng = random.Random(0); assert rng.random() < 1
 
 
+# ------------------------------------------------------------------------------------------------ L6b (Amendment A3)
+@test
+def t11_identity_initializer():
+    import torch
+    sys.path.insert(0, str(C.OLD))
+    import interfaces
+    identity_maps = B.identity_initializer()
+    w = identity_maps(2560, 4096)
+    assert tuple(w.shape) == (5, 2560, 4096) and w.dtype == torch.float32 and int(torch.count_nonzero(w)) == 5 * 2560
+    assert all(torch.equal(x[:, :2560], torch.eye(2560)) and not x[:, 2560:].any() for x in w)
+    src = (C.ROOT / B.IDENTITY_REL).read_text()
+    assert 'interfaces.initial_maps=identity_maps' in src          # the identity retry's own (and only) model change
+    original = interfaces.initial_maps
+    try:
+        interfaces.initial_maps = identity_maps
+        iface = interfaces.Interface(torch.randn(8, 40), 12, 'fivew')
+        assert torch.equal(iface.initial, identity_maps(8, 12)) and torch.equal(iface.W.detach(), iface.initial)
+    finally:
+        interfaces.initial_maps = original
+    assert not torch.equal(interfaces.Interface(torch.randn(8, 40), 12, 'fivew').initial, identity_maps(8, 12))
+
+
+def tiny_identity_draft(dtype=None):
+    import torch
+    sys.path.insert(0, str(C.OLD))
+    import interfaces
+    identity_maps = B.identity_initializer()
+    original = interfaces.initial_maps
+    interfaces.initial_maps = identity_maps
+    try:
+        d, per_rank = tiny_draft()
+    finally:
+        interfaces.initial_maps = original
+    if dtype is not None:
+        d = d.to(dtype)
+    return d, per_rank, identity_maps
+
+
+@test
+def t12_apply_arm_rectid():
+    import torch
+    import l6b_fit
+    local_peft_shim()
+    from peft import LoraConfig, inject_adapter_in_model
+    torch.manual_seed(0)
+    d, per_rank, idm = tiny_identity_draft()
+    n_lora, n_map = l6b_fit.apply_arm_rectid(d, idm, False)
+    assert (n_lora, n_map) == (C.LORA['r'] * per_rank, 0) and not d.fc.W.requires_grad
+    assert torch.equal(d.fc.W, d.fc.initial) and all('.lora_' in n for n, p in d.named_parameters() if p.requires_grad)
+    d2, _, _ = tiny_identity_draft()
+    n_lora, n_map = l6b_fit.apply_arm_rectid(d2, idm, True)
+    assert (n_lora, n_map) == (C.LORA['r'] * per_rank, d2.fc.W.numel()) and d2.fc.W.requires_grad and d2.fc.W.dtype == torch.float32
+    names = [n for n, p in d2.named_parameters() if p.requires_grad]
+    assert [n for n in names if '.lora_' not in n] == ['fc.W']
+    params = [p for p in d2.parameters() if p.requires_grad]                       # = the loop's own optimizer list
+    opt = torch.optim.AdamW(params, lr=1e-4, weight_decay=0)
+    assert len(opt.param_groups) == 1 and any(p is d2.fc.W for p in opt.param_groups[0]['params'])
+    d3, _, _ = tiny_identity_draft()                                               # order matters: PEFT freezes W
+    inject_adapter_in_model(LoraConfig(**C.LORA), d3)
+    assert not d3.fc.W.requires_grad
+    d4, _ = tiny_draft()                                                           # Xavier-built Interface is refused
+    try:
+        l6b_fit.apply_arm_rectid(d4, idm, True); raise AssertionError('Xavier init accepted')
+    except AssertionError as e:
+        assert 'rectangular identity' in str(e)
+    assert C.BODY_PARAMS + C.INTERFACE_PARAMS == B.ARMS['rectid_map_r128_lr1e-4']['trainable_parameters'] == 89_128_960
+
+
+@test
+def t13_gradients_and_fold():
+    import torch
+    import l6b_fit
+    import l6b_export_audit
+    local_peft_shim()
+    for trainable in (False, True):
+        torch.manual_seed(0)
+        d, _, idm = tiny_identity_draft()
+        d = d.float()
+        l6b_fit.apply_arm_rectid(d, idm, trainable)
+        for n, p in d.named_parameters():
+            if 'lora_B' in n:
+                with torch.no_grad():
+                    p.normal_()
+        x = torch.randn(3, 5 * d.fc.dt)
+        h = d.fc(x)                                                                  # mapped + fused context (2 x 5 x ds)
+        y = d.layers[0].self_attn.q_proj(h) .sum() + d.layers[1].mlp.up_proj(h).sum()
+        y.backward()
+        lora_grads = [p.grad for n, p in d.named_parameters() if '.lora_' in n and p.grad is not None]
+        assert lora_grads and any(g.abs().sum() > 0 for g in lora_grads)
+        assert (d.fc.W.grad is not None and d.fc.W.grad.abs().sum() > 0) if trainable else d.fc.W.grad is None
+    ds, dt = 6, 10
+    fusion = torch.randn(ds, 5 * ds).to(torch.bfloat16)
+    maps = idm(ds, dt)
+    folded = torch.cat([f @ w for f, w in zip(fusion.float().chunk(5, 1), maps)], 1).to(torch.bfloat16)
+    assert l6b_export_audit.identity_blocks_check(folded, fusion, ds, dt)
+    maps[2, 0, ds + 1] = 1e-2
+    bad = torch.cat([f @ w for f, w in zip(fusion.float().chunk(5, 1), maps)], 1).to(torch.bfloat16)
+    assert not l6b_export_audit.identity_blocks_check(bad, fusion, ds, dt)
+
+
+@test
+def t14_l6b_wiring():
+    import importlib
+    cells = {v['cell'] for v in B.ARMS.values()}
+    assert len(cells) == 4 and not cells & {v['cell'] for v in C.ARMS.values()} and not set(B.ARMS) & set(C.ARMS)
+    assert all(B.arm_of(v['interface'], v['lr']) == k for k, v in B.ARMS.items())
+    keys = {B.arm_contract(a, 'datakey') for a in B.ARMS}
+    assert len(keys) == 4 and B.arm_contract('rectid_r128_lr1e-4', 'datakey') == B.arm_contract('rectid_r128_lr1e-4', 'datakey')
+    try:
+        B.guard('l6b_fit_authorized'); raise AssertionError('guard passed')
+    except RuntimeError as e:
+        assert 'l6b_fit_authorized is false' in str(e)
+    import l6b_fit
+    for argv in (['--arm', 'xavier_r128_lr1e-3'], ['--arm', 'rectid_r128_lr1e-4', '--extra']):
+        sys.argv = ['l6b_fit.py'] + argv
+        try:
+            l6b_fit.parse(); raise AssertionError(argv)
+        except SystemExit:
+            pass
+    sys.argv = ['l6b_fit.py', '--arm', 'rectid_map_r128_lr1e-3', '--preflight']
+    assert l6b_fit.parse() == ('rectid_map_r128_lr1e-3', True)
+    try:
+        l6b_fit.setup('rectid_r128_lr1e-4', True); raise AssertionError('setup passed with the flag false')
+    except RuntimeError as e:
+        assert 'l6b_fit_preflight_authorized is false' in str(e)
+    spec = importlib.util.spec_from_file_location('l6b_eval_test', PKG / 'l6b_eval.py')
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    assert m.canonical.execution_guard is m.execution_guard and m.canonical.source_hashes is m.source_hashes
+    assert m.canonical.HERE == PKG and m.canonical.resolve_case is sys.modules['l6_eval'].resolve_case
+    out, cohort, opt = m.translate(['--arm', 'rectid_map_r128_lr1e-4', '--task', 'chat', '--timing-pass', '0'])
+    assert out[out.index('--checkpoint') + 1] == B.checkpoint_rel('rectid_map_r128_lr1e-4') and opt is None and cohort == 'confirmation'
+    out, cohort, _ = m.translate(['--arm', 'rectid_r128_lr1e-3', '--task', 'gsm', '--cohort', 'dev'])
+    assert cohort == 'dev' and out[-2:] == ['--workers', '4']
+    out, _, _ = m.translate(['--arm', 'rectid_r128_lr1e-4', '--task', 'math', '--preflight'])
+    assert out[out.index('--checkpoint') + 1].startswith(f'{C.REL}/validation_fits/') and out[-1] == '--preflight'
+    out, _, opt = m.translate(['--arm', 'native', '--task', 'code', '--timing-pass', '2'])
+    assert opt == 'l6b_native_authorized' and out[-2:] == ['--method', 'native']
+    for bad in (['--arm', 'xavier_r128_lr1e-3', '--task', 'math'], ['--arm', 'lsq_only', '--task', 'math'],
+                ['--arm', 'rectid_r128_lr1e-3', '--task', 'math', '--preflight'], ['--arm', 'rectid_r128_lr1e-4', '--task', 'math', '--timing-pass', '1'],
+                ['--arm', 'native', '--task', 'math', '--cohort', 'dev'], ['--arm', 'ref:e6_both', '--task', 'math']):
+        try:
+            m.translate(bad); raise AssertionError(bad)
+        except SystemExit:
+            pass
+    code = m.source_hashes()     # (in this test process several wrappers are stacked; on a node only l6b_eval -> l6_eval)
+    assert {k: v for k, v in code.items() if k.startswith('l6/')} == dict(
+        {f'l6/{n}': C.sha(PKG / n) for n in ('l6_eval.py', 'common_l6.py')}, **B.source_entries())
+    import audit
+    tmpl = C.read(PKG / 'validation/eval_templates.json')['templates']
+    for t in C.TASKS:
+        assert {k: v for k, v in code.items() if not k.startswith('l6/')} == {k: v for k, v in tmpl[t]['code'].items() if not k.startswith('l6/')}
+        b = dict(tmpl[t], code=dict(tmpl[t]['code'], **B.source_entries()), checkpoint_sha='x')
+        f, cd = audit.contract_diff(b, tmpl[t])
+        assert f == ['checkpoint_sha'] and set(cd) == audit.L6B_CODE and audit.is_l6b(b) and not audit.is_l6b(tmpl[t])
+    path0 = list(sys.path); had = 'common_l1' in sys.modules
+    compare, gamma = B.l1_compare()
+    assert sys.path == path0 and ('common_l1' in sys.modules) == had
+    spec = importlib.util.spec_from_file_location('l1_ei_now', C.ROOT / 'rebuttal/runs/l1_lora_sweep_20261107/export_index.py')
+    assert gamma(130) == (130 * 2.0 ** -24) / (1 - 130 * 2.0 ** -24)
+
+
+@test
+def t15_selection():
+    import math
+    import select_lr
+    l6 = C.read(PKG / 'data/lr_selection.json')
+    gm = l6['geometric_mean_tau']
+    assert {i: select_lr.choose(gm, f'{i}_r128_lr1e-4', f'{i}_r128_lr1e-3') for i in ('xavier', 'lsq')} == l6['selected']
+    assert select_lr.choose({'a': 2.0, 'b': 2.015}, 'a', 'b') == 'a' and select_lr.choose({'a': 2.0, 'b': 2.1}, 'a', 'b') == 'b'
+    rows = C.read(C.EXPANSION / 'evaluations/93117b5b8b3af5758fb27eab3354fa315b0250ee36bd1f817ff3e80d37aad76c/part0.json')['rows'][0::4]
+    tmp = Path(tempfile.mkdtemp()); scale = {'rectid_r128_lr1e-4': 1.0, 'rectid_r128_lr1e-3': 1.3, 'rectid_map_r128_lr1e-4': 1.0}
+    for k, (arm, f) in enumerate(scale.items()):
+        C.write(tmp / 'audit' / f'export_{arm}.json', dict(passed=True, export_sha256=f'sha_{arm}'))
+        for t in C.TASKS:
+            rr = [dict(r, acceptance_lengths=[min(16, max(1, round(a * f))) for a in r['acceptance_lengths']]) if 'acceptance_lengths' in r else r
+                  for r in rows]
+            C.write(tmp / 'evaluations' / f'k{k}{t}' / 'part0.json', dict(key=f'k{k}{t}', complete=True, worker=0, rows=rr,
+                    contract=dict(case=dict(eval=C.DEV_FILES[t], cohort=C.DEV_MARKER), checkpoint_sha=f'sha_{arm}', timing_pass=0)))
+    C.write(tmp / 'audit/export_rectid_map_r128_lr1e-3.json', dict(passed=False, export_sha256='stopped'))
+    old = B.SELECTION; B.SELECTION = tmp / 'sel.json'
+    try:
+        select_lr.main_l6b(type('A', (), dict(copy=str(tmp), reviewer='test'))())
+    finally:
+        B.SELECTION = old
+    sel = C.read(tmp / 'sel.json')
+    assert sel['selected']['rectid_map'] == 'rectid_map_r128_lr1e-4' and 'rectid_map_r128_lr1e-3' in sel['failed']
+    g = sel['geometric_mean_tau']
+    assert sel['selected']['rectid'] == select_lr.choose(g, 'rectid_r128_lr1e-4', 'rectid_r128_lr1e-3')
+    assert all(math.isfinite(v) for v in g.values())
+
+
+@test
+def t16_aggregate_record_split():
+    spec = importlib.util.spec_from_file_location('l6_aggregate_test', PKG / 'aggregate.py')   # 'aggregate' = paper's module
+    aggregate = importlib.util.module_from_spec(spec); spec.loader.exec_module(aggregate)
+    rows = C.read(C.EXPANSION / 'evaluations/93117b5b8b3af5758fb27eab3354fa315b0250ee36bd1f817ff3e80d37aad76c/part0.json')['rows']
+    base = dict(case=dict(eval=C.CONF_FILES['math']), timing_pass=0, method='native', checkpoint_sha=None, code={'l6/l6_eval.py': 'a'})
+    cells = {'k6': dict(contract=base, rows=rows), 'kb': dict(contract=dict(base, code={'l6/l6_eval.py': 'a', 'l6/l6b_eval.py': 'b'}), rows=rows)}
+    assert aggregate.find(cells, 'math', native=True) is cells['k6']
+    assert aggregate.find(cells, 'math', native=True, l6b=True) is cells['kb']
+    nat, src = aggregate.natives_for({}, {}, 'math', True)
+    assert nat is None and src is None
+    assert [p[0] for p in aggregate.L6B_PAIRS[:2]] == ['rectid_map', 'rectid']
+
+
+@test
+def t17_node_check_roles():
+    import node_check
+    node_check.check('l6b_export', None)                       # fit-group pins + initializer + L1 pre-A3 comparison bytes
+    assert set(node_check.GROUP) >= {'l6b_fit', 'l6b_export'}
+    try:
+        node_check.check('export', None); state = 'export role passes (L1 file restored?)'
+    except RuntimeError as e:
+        state = 'export role refuses the A3-edited L1 export_index.py'; assert 'export_index.py' in str(e)
+    RESULTS['t17_note'] = state
+
+
 def main():
     (PKG / 'audit').mkdir(exist_ok=True)
-    C.write(PKG / 'audit/cpu_tests.json', RESULTS)
+    C.write(PKG / 'audit/cpu_tests_l6b.json', RESULTS)
     print(json.dumps(RESULTS, indent=1))
-    n = sum(v == 'PASS' for v in RESULTS.values())
-    print(f'{n}/{len(RESULTS)} tests pass')
-    if n != len(RESULTS):
+    tests = {k: v for k, v in RESULTS.items() if not k.endswith('_note')}
+    n = sum(v == 'PASS' for v in tests.values())
+    print(f'{n}/{len(tests)} tests pass')
+    if n != len(tests):
         raise SystemExit(1)
 
 

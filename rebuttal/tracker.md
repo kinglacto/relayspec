@@ -35,7 +35,7 @@ Status: TODO / RUNNING / DONE. Evidence column links to the run or document.
 |---|---|---|---|---|
 | Z-W1a / Z-Q1 | Direct fusion-projection baseline not separately tuned | Same as U-W1 | E1 | DONE (L1; `drafts/24zd.md` Q1 filled) |
 | Z-W1b / Z-Q2 | Table 22 compares whole recipes; loss-only comparison with data, init, schedule fixed | List exact recipe differences; run loss-only swap for LoRA and cross-model settings | E10 loss-only swap; D2 recipe table | D2 DONE (`d2_recipe_differences.md`); E10 RUNNING (all fits released, eval preflight submitted) |
-| Z-W2 / Z-Q3 | Fresh-prompt evaluation for reverse and cross-family; which choices used Table 3–4 prompts; Llama chat 66.5% | Same as U-W2; T4 mixed fit for chat gap | E2, E3, D1 | E2a/E2b/D1/E3 DONE; E3b (reverse pair fresh MATH/GSM8K/Chat + Spec-Bench) evaluation RUNNING |
+| Z-W2 / Z-Q3 | Fresh-prompt evaluation for reverse and cross-family; which choices used Table 3–4 prompts; Llama chat 66.5% | Same as U-W2; T4 mixed fit for chat gap | E2, E3, D1 | E2a/E2b/D1/E3/E3b DONE (reverse pair one mixed fit: fresh MATH 0.974, GSM8K 0.957, Chat 0.956; Spec-Bench 0.946); 24zd W2/Q3 and UbxB W2 drafts filled |
 
 ## Experiments
 

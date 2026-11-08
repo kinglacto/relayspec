@@ -3,6 +3,7 @@
 
   python3 make_jobs.py --stage {stage,s1_preflight,s1,fit_preflight,eval_preflight,sweep,dev,final_fit,test,all} \
                        --node node08 [--lanes 4]
+  python3 make_jobs.py --stage {a3_fit_preflight,a3_eval_preflight,a3_sweep,a3_dev,a3_final_fit,a3_test} --node node08
 
 Stages (README section 6 runbook; each stage is submitted only after the previous gate passed and the matching
 execution_policy.json flag was set by the user):
@@ -19,6 +20,20 @@ execution_policy.json flag was set by the user):
 Resources copy the historical jobs of the reused scripts (sacct): collection/capture 1 GPU, 8 CPUs (10 allocated),
 64G; fits 2 GPUs, 16 CPUs (18 allocated), 128G, 60 min, USR1@120; canonical evaluations 1 GPU, 8 CPUs, 64G, 90 min;
 CPU-only jobs 2 CPUs (jobs above 2 cores are billed a GPU). OMP/MKL threads 2.
+
+Amendment A3 (2026-11-08, README), same constructors and resources; job names start with 'a3':
+  a3_fit_preflight   18 bounded fits (the canonical 2-update preflight): 6 A3 kinds x 3 targets at LR 3e-3, subset 43
+  a3_eval_preflight  6 bounded test-split evaluations with --campaign a3 ({native, mapped} x 3 targets; mapped uses the
+                     maps_full 3e-3 preflight export)
+  a3_sweep           18 subset-43 fits at 3e-3 (2 lanes) + 3 CPU export audits of exactly those runs
+  a3_dev             per (A3 arm, target): the incumbent's existing subset-43 export (re-measured) and the 3e-3 export,
+                     consecutive in one lane, + 3 native dev passes; all --campaign a3, 64 dev prompts, pass 0 (4 lanes)
+  a3_final_fit       subset-44 fits at 3e-3 for the changed cells (needs selection_a3.json) + CPU export audits
+  a3_test            changed cells x subsets 43/44 (maps_full 3 passes, others 1) + same-campaign native 3 passes for
+                     each affected target (needs selection_a3.json)
+Slurm limits are the lowered limits of the operational amendments (fits 25, preflight fits 20, evaluation preflights
+30, dev KiCad 45 / others 15, test KiCad 50 / others 20 minutes; CPU export audits 60); estimates are measured L1 wall
+times (sacct of the G4-G9 jobs).
 """
 import argparse
 import json
@@ -29,7 +44,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from common_l1 import (PKG_REL, DOMAINS, LRS, ARMS, SWEEP_SUBSET, FINAL_SUBSET, TEST_PASSES, NATIVE_TEST_PASSES,  # noqa: E402
-                       NODE_ROOT, run_id, read)
+                       NODE_ROOT, A3_KINDS, A3_CAMPAIGN, run_id, read)
 
 BUNDLE = '/home/yashas.kotre/spec_decode/rebuttal/l1_code_bundle.tar'
 LOGS = '/home/yashas.kotre/spec_decode/rebuttal/logs_l1'
@@ -43,6 +58,14 @@ DEV_MIN = {('math', 'mapped'): 2.3, ('nanocoder', 'mapped'): 3.0, ('kicad', 'map
            ('math', 'native'): 2.6, ('nanocoder', 'native'): 3.0, ('kicad', 'native'): 16.0}
 TEST_MIN = {('math', 'mapped'): 3.4, ('nanocoder', 'mapped'): 4.3, ('kicad', 'mapped'): 18.0,
             ('math', 'native'): 3.8, ('nanocoder', 'native'): 4.3, ('kicad', 'native'): 30.5}
+# Amendment A3: measured L1 wall minutes per job (sacct, G6-G9; mean over the six A3 kinds), and the lowered limits
+A3_FIT_MIN = {'math': 3.1, 'nanocoder': 3.2, 'kicad': 5.4}
+A3_HEAVY = {'body_r256': 1.15}
+A3_DEV_MIN = {('math', 'mapped'): 1.2, ('nanocoder', 'mapped'): 2.2, ('kicad', 'mapped'): 8.6,
+              ('math', 'native'): 1.5, ('nanocoder', 'native'): 2.3, ('kicad', 'native'): 15.7}
+A3_TEST_MIN = {('math', 'mapped'): 2.4, ('nanocoder', 'mapped'): 3.4, ('kicad', 'mapped'): 13.9,
+               ('math', 'native'): 2.9, ('nanocoder', 'native'): 3.7, ('kicad', 'native'): 30.1}
+A3_EVAL_LIMIT = {'dev': {'math': 15, 'nanocoder': 15, 'kicad': 45}, 'test': {'math': 20, 'nanocoder': 20, 'kicad': 50}}
 
 
 def sbatch(name, args, minutes, node, gpus, cpus, mem, signal=False, receipt=True, offline=True, module=False):
@@ -67,7 +90,8 @@ def sbatch(name, args, minutes, node, gpus, cpus, mem, signal=False, receipt=Tru
 
 
 def J(name, args, est, limit, gpus, cpus, mem, **kw):
-    return dict(name=name, args=args, est=est, limit=limit, gpus=gpus, cpus=cpus, mem=mem, kw=kw, after=kw.pop('after', []))
+    unit = kw.pop('unit', None)   # A3 dev: jobs of one unit run consecutively in one lane (schedule)
+    return dict(name=name, args=args, est=est, limit=limit, gpus=gpus, cpus=cpus, mem=mem, kw=kw, after=kw.pop('after', []), unit=unit)
 
 
 def gpu1(name, args, est, limit, **kw):
@@ -85,18 +109,45 @@ def cpu(name, args, est, limit, mem='16G', **kw):
     return J(name, args, est, limit, 0, 2, mem, **kw)
 
 
-def evaluation(split, d, method, checkpoint=None, run=None, p=0, preflight=False):
+def evaluation(split, d, method, checkpoint=None, run=None, p=0, preflight=False, campaign=None, unit=None):
     args = [f'{P}/l1_eval.py', '--split', split, '--domain', d, '--method', method, '--temperature', '0', '--timing-pass', str(p)]
     if checkpoint:
         args += ['--checkpoint', checkpoint]
     if split == 'dev':
         args += ['--workers', '2', '--worker', '0']
+    if campaign:   # Amendment A3
+        args += ['--campaign', campaign]
+    a3 = 'a3' if campaign else ''
     if preflight:
         args += ['--preflight']
-        return gpu1(f'evpf_{split}_{d}_{method}', args, 1.5, 30)
-    est = (DEV_MIN if split == 'dev' else TEST_MIN)[(d, method)]
+        return gpu1(f'{a3}evpf_{split}_{d}_{method}', args, 1.0 if campaign else 1.5, 30)
+    est = (A3_DEV_MIN if split == 'dev' else A3_TEST_MIN)[(d, method)] if campaign else (DEV_MIN if split == 'dev' else TEST_MIN)[(d, method)]
+    limit = A3_EVAL_LIMIT[split][d] if campaign else (60 if split == 'dev' else 90)
     tag = run[3:] if run else f'{d}_native'
-    return gpu1(f'{split}_{tag}_p{p}', args, est, 60 if split == 'dev' else 90)
+    return gpu1(f'{a3}{split}_{tag}_p{p}', args, est, limit, unit=unit)
+
+
+def a3fit(d, kind, subset, preflight=False):
+    """Amendment A3 fit at LR 3e-3: the original fit() job with the 'a3' name prefix, measured estimate, lowered limit."""
+    j = fit(d, kind, '3e-3', subset, preflight=preflight)
+    j.update(name='a3' + j['name'], est=0.5 if preflight else A3_FIT_MIN[d] * A3_HEAVY.get(kind, 1.0), limit=20 if preflight else 25)
+    return j
+
+
+def a3_changed():
+    f = HERE / 'selection_a3.json'
+    if not f.exists():
+        raise SystemExit('selection_a3.json missing: run select_lr.py --a3 on the A3 dev results first (README A3 gate)')
+    return [tuple(c) for c in read(f)['changed']]
+
+
+def a3_planned():
+    """A3 test runs released by audit_evals.py --stage a3_test (a subset whose 3e-3 fit stopped or failed its export
+    audit has no release and is not rendered; aggregate.py --a3 reports it)."""
+    f = HERE / 'validation/a3_test_plan.json'
+    if not f.exists():
+        raise SystemExit('validation/a3_test_plan.json missing: run audit_evals.py --stage a3_test first (README A3 gate)')
+    return {r for r, p in read(f).items() if 'keys' in p}
 
 
 def ckpt(run, folder='fits'):
@@ -162,6 +213,43 @@ def stage_jobs(stage):
                     r = run_id(d, s, k, chosen[k][d])
                     for p in TEST_PASSES[k]:
                         jobs.append(evaluation('test', d, 'mapped', checkpoint=ckpt(r), run=r, p=p))
+    elif stage == 'a3_fit_preflight':
+        jobs = [a3fit(d, k, SWEEP_SUBSET, preflight=True) for d in DOMAINS for k in A3_KINDS]
+    elif stage == 'a3_eval_preflight':
+        for d in DOMAINS:
+            pf = ckpt(run_id(d, SWEEP_SUBSET, 'maps_full', '3e-3'), 'preflight')
+            jobs.append(evaluation('test', d, 'native', preflight=True, campaign=A3_CAMPAIGN))
+            jobs.append(evaluation('test', d, 'mapped', checkpoint=pf, preflight=True, campaign=A3_CAMPAIGN))
+    elif stage == 'a3_sweep':
+        jobs = [a3fit(d, k, SWEEP_SUBSET) for k in A3_KINDS for d in DOMAINS]
+        jobs += [cpu(f'a3exportidx_s{SWEEP_SUBSET}_{d}', [f'{P}/export_index.py', '--subset', str(SWEEP_SUBSET), '--runs',
+                                                         ','.join(run_id(d, SWEEP_SUBSET, k, '3e-3') for k in A3_KINDS)], 5, 60,
+                     after=['__ALL_FITS__']) for d in DOMAINS]
+    elif stage == 'a3_dev':
+        chosen = selection()
+        for d in DOMAINS:
+            jobs.append(evaluation('dev', d, 'native', campaign=A3_CAMPAIGN))
+            for i, k in enumerate(A3_KINDS):
+                pair = [run_id(d, SWEEP_SUBSET, k, chosen[k][d]), run_id(d, SWEEP_SUBSET, k, '3e-3')]
+                if i % 2:   # alternate which of the two runs first
+                    pair.reverse()
+                for r in pair:
+                    jobs.append(evaluation('dev', d, 'mapped', checkpoint=ckpt(r), run=r, campaign=A3_CAMPAIGN, unit=f'{d}_{k}'))
+    elif stage == 'a3_final_fit':
+        changed = a3_changed()
+        jobs = [a3fit(d, k, FINAL_SUBSET) for k, d in changed]
+        jobs += [cpu(f'a3exportidx_s{FINAL_SUBSET}_{d}', [f'{P}/export_index.py', '--subset', str(FINAL_SUBSET), '--runs',
+                                                         ','.join(run_id(d, FINAL_SUBSET, k, '3e-3') for k, dd in changed if dd == d)], 5, 60,
+                     after=['__ALL_FITS__']) for d in DOMAINS if any(dd == d for _, dd in changed)]
+    elif stage == 'a3_test':
+        changed, planned = a3_changed(), a3_planned()
+        for d in DOMAINS:
+            runs = [(k, run_id(d, s, k, '3e-3')) for k, dd in changed if dd == d for s in (SWEEP_SUBSET, FINAL_SUBSET)]
+            runs = [(k, r) for k, r in runs if r in planned]
+            if runs:   # same-campaign native for every affected target
+                jobs += [evaluation('test', d, 'native', p=p, campaign=A3_CAMPAIGN) for p in NATIVE_TEST_PASSES]
+            for k, r in runs:
+                jobs += [evaluation('test', d, 'mapped', checkpoint=ckpt(r), run=r, p=p, campaign=A3_CAMPAIGN) for p in TEST_PASSES[k]]
     else:
         raise SystemExit(stage)
     return jobs
@@ -175,8 +263,11 @@ def schedule(jobs, lanes):
     ones = [j for j in jobs if j['gpus'] == 1 and not j['after']]
     for group, n in ((fits, max(1, lanes // 2)), (ones, lanes)):
         out, load = [[] for _ in range(n)], [0.0] * n
-        for j in sorted(group, key=lambda x: (-x['est'], x['name'])):
-            i = load.index(min(load)); out[i].append(j['name']); load[i] += j['est']
+        units = {}   # a job without a unit is its own unit (then identical to sorting jobs by (-est, name))
+        for j in group:
+            units.setdefault(j.get('unit') or j['name'], []).append(j)
+        for u in sorted(units.values(), key=lambda js: (-sum(x['est'] for x in js), js[0]['name'])):
+            i = load.index(min(load)); out[i] += [x['name'] for x in u]; load[i] += sum(x['est'] for x in u)
         plan.append(dict(lanes=[l for l in out if l], wall_minutes=max(load) if group else 0.0, gpus_per_job=group[0]['gpus'] if group else 0))
     return plan
 
@@ -211,10 +302,14 @@ def submit(stage, jobs, plan):
     return '\n'.join(lines) + '\n'
 
 
-def render(stage, node, lanes):
+def render(stage, node, lanes, root=None):
+    """root: output directory instead of jobs/ (test_cpu.py renders into a temporary directory)."""
+    base = Path(root) if root else HERE / 'jobs'
     jobs = stage_jobs(stage)
+    if not jobs:
+        raise SystemExit(f'{stage}: no jobs to render (no changed cells in selection_a3.json)')
     names = [j['name'] for j in jobs]; assert len(names) == len(set(names)), 'duplicate job names'
-    out = HERE / 'jobs' / stage; out.mkdir(parents=True, exist_ok=True)
+    out = base / stage; out.mkdir(parents=True, exist_ok=True)
     for old in out.glob('*.sbatch'):
         old.unlink()
     for j in jobs:
@@ -231,7 +326,7 @@ def render(stage, node, lanes):
     else:
         script = submit(stage, [j for j in jobs if j['after'] or j['gpus'] == 0 or (j['gpus'] == 1 and j['after'])], plan) \
             if any(j['after'] or j['gpus'] == 0 for j in jobs) else submit(stage, [], plan)
-    sub = HERE / 'jobs' / f'submit_{stage}.sh'; sub.write_text(script); sub.chmod(0o755)
+    sub = base / f'submit_{stage}.sh'; sub.write_text(script); sub.chmod(0o755)
     gpu_h = sum(j['est'] * j['gpus'] for j in jobs) / 60
     limit_gpu_h = sum(j['limit'] * j['gpus'] for j in jobs) / 60
     wall = sum(g['wall_minutes'] for g in plan) / 60
@@ -241,7 +336,7 @@ def render(stage, node, lanes):
                  max_concurrent_gpus=lanes, plan=plan,
                  commands={j['name']: dict(args=j['args'], gpus=j['gpus'], cpus=j['cpus'], mem=j['mem'], limit=j['limit'],
                                            est=j['est'], after=j['after']) for j in jobs})
-    (HERE / 'jobs' / f'schedule_{stage}.json').write_text(json.dumps(sched, indent=1) + '\n')
+    (base / f'schedule_{stage}.json').write_text(json.dumps(sched, indent=1) + '\n')
     return sched
 
 

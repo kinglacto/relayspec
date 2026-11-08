@@ -1,0 +1,191 @@
+{
+ "stage": "a3_eval_preflight",
+ "node": "node08",
+ "lanes": 4,
+ "jobs": 6,
+ "gpu_jobs": 6,
+ "cpu_jobs": 0,
+ "estimated_gpu_hours": 0.1,
+ "time_limit_envelope_gpu_hours": 3.0,
+ "estimated_wall_hours": 0.03,
+ "max_concurrent_gpus": 4,
+ "plan": [
+  {
+   "lanes": [],
+   "wall_minutes": 0.0,
+   "gpus_per_job": 0
+  },
+  {
+   "lanes": [
+    [
+     "a3evpf_test_kicad_mapped",
+     "a3evpf_test_nanocoder_mapped"
+    ],
+    [
+     "a3evpf_test_kicad_native",
+     "a3evpf_test_nanocoder_native"
+    ],
+    [
+     "a3evpf_test_math_mapped"
+    ],
+    [
+     "a3evpf_test_math_native"
+    ]
+   ],
+   "wall_minutes": 2.0,
+   "gpus_per_job": 1
+  }
+ ],
+ "commands": {
+  "a3evpf_test_math_native": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--campaign",
+    "a3",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 1.0,
+   "after": []
+  },
+  "a3evpf_test_math_mapped": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "math",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_math_subset43_maps_full_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 1.0,
+   "after": []
+  },
+  "a3evpf_test_kicad_native": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--campaign",
+    "a3",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 1.0,
+   "after": []
+  },
+  "a3evpf_test_kicad_mapped": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "kicad",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_kicad_subset43_maps_full_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 1.0,
+   "after": []
+  },
+  "a3evpf_test_nanocoder_native": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "native",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--campaign",
+    "a3",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 1.0,
+   "after": []
+  },
+  "a3evpf_test_nanocoder_mapped": {
+   "args": [
+    "rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py",
+    "--split",
+    "test",
+    "--domain",
+    "nanocoder",
+    "--method",
+    "mapped",
+    "--temperature",
+    "0",
+    "--timing-pass",
+    "0",
+    "--checkpoint",
+    "rebuttal/runs/l1_lora_sweep_20261107/preflight/4b_nanocoder_subset43_maps_full_lr3e-3/export/model.safetensors",
+    "--campaign",
+    "a3",
+    "--preflight"
+   ],
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "limit": 30,
+   "est": 1.0,
+   "after": []
+  }
+ }
+}
