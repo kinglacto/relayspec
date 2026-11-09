@@ -4,14 +4,16 @@
 
 > First, the benefit of the specific map parameterization is not yet isolated from optimization effects. For the same-width Qwen3-4B LoRA setting, each learned product is F_i W_i, where both factors are square. If F_i has full rank, this has the same function class as directly updating the corresponding fusion block. Yet Table 21 reports +107.5% for per-stream maps versus +36.7% for a direct fusion-projection update on KiCad. The two variants share a learning rate and schedule, but their optimization geometry is different. Without tuning the direct-update control or characterizing F_i, this ablation does not establish that feature-space mapping, rather than parameterization-induced preconditioning, explains the gap.
 
-We thank the reviewer for this precise analysis. RelaySpec's goal is to adapt a frozen drafter quickly and with
-little training data: each LoRA-target fit uses 4,096 rollouts and 512 updates. We prove below that the linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
+We thank the reviewer for the precise analysis. RelaySpec's goal is to adapt a frozen drafter quickly and with
+little training data: each LoRA-target fit uses 4,096 prompts and 512 updates. We prove below that linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
 expressiveness: for every update of a fusion block there exists a linear map that produces the same merged projection.
 Proposition A below shows why the two require different learning rates; and once each is tuned, they match in throughput speedup.
-The gap in Table 21 therefore reflects the shared learning rate, which was the maps' optimum; what is specific to the maps is
-that their learning rate does not depend on the scale of $F$.
+The gap in Table 21 therefore reflects the shared learning rate, which was the maps' optimum. 
 
-**For every direct update there exists an equivalent linear map.** Write the merged block of stream $i$ as
+What is specific to the maps is
+that their learning rate does not depend on the scale of $F$. The tuned comparison further strengthens our claim that effective adaptation can be confined to a linear input interface or an equivalent paramterization.
+
+**For every direct update there exists an equivalent linear map.** Let the merged block of stream $i$ be
 $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
 
 $$W_i \;\longmapsto\; D_i = F_i\,(W_i - I), \qquad D_i \;\longmapsto\; W_i = I + F_i^{-1}D_i$$
@@ -28,7 +30,7 @@ c \;=\; \mathrm{RMSNorm}\!\Big(\sum_{i=1}^{5} M_i\, h_i\Big),
 \qquad
 \mathrm{RMSNorm}(z) \;=\; g \odot \frac{z}{\sqrt{\tfrac{1}{d}\lVert z\rVert^2 + \epsilon}} ,
 $$
-where $M_i$ is the merged block of stream $i$. Let $L(M)$ denote the training loss as a function of $M = [M_1,\dots,M_5]$.
+Let $L(M)$ denote the training loss as a function of $M = [M_1,\dots,M_5]$.
 
 *Lemma (the loss ignores the scale of $M$).* For every $s > 0$ (neglecting the small constant $\epsilon$),
 $$
@@ -36,22 +38,22 @@ $$
 \quad\Longrightarrow\quad
 L(sM) \;=\; L(M).
 $$
-Differentiating both sides with respect to $M$ (chain rule on the left):
+Differentiating both sides with respect to $M$ (applying chain rule):
 $$
 s\,\nabla L(sM) \;=\; \nabla L(M)
 \quad\Longrightarrow\quad
 \nabla L(sM) \;=\; \tfrac{1}{s}\,\nabla L(M).
 $$
 
-*Proposition A* (idealized: $\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient clipping). Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. By the lemma this leaves the drafter
+*Proposition A* (idealized: $\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient clipping). Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. According to the lemma, this leaves the drafter
 unchanged. Then:
 1. **Maps.** The training problem in $W$ is unchanged, with identical gradients. Every optimizer, at every learning rate,
    follows the same trajectory, so the optimal learning rate does not depend on $s$.
-2. **Direct update.** Training $D$ at learning rate $\eta$ on the rescaled drafter is identical to training it at
+2. **Direct update.** Training $D_i$ at learning rate $\eta$ on the rescaled drafter is identical to training it at
    learning rate $\eta/s$ on the original drafter. Hence the optimal learning rate scales with $F$:
    $$\eta^{*}(s) \;=\; s\,\eta^{*}(1).$$
 
-*Proof of 1.* The map loss on the rescaled drafter is
+*Proof of 1.* The map loss on the fusion block is
 $$
 \ell_s(W) \;=\; L(sF\,W) \;=\; L(F\,W) \;=\; \ell_1(W).
 $$
@@ -89,7 +91,7 @@ $$
 \;\approx\; \frac{\hat{\tilde m}}{\sqrt{\hat{\tilde v}} + \epsilon}
 \;=:\; u ,
 $$
-the step Adam computes on the original problem ($\epsilon = 10^{-8} \ll \sqrt{\hat{\tilde v}}$). Dividing the update of
+is the step Adam computes on the original problem ($\epsilon = 10^{-8} \ll \sqrt{\hat{\tilde v}}$). Dividing the update of
 $D$ by $s$:
 $$
 D \;\leftarrow\; D - \eta\, u
@@ -103,19 +105,19 @@ the best learning rate on $sF$ is $s$ times the best learning rate on $F$:
 $$
 \eta^*(s) \;=\; s\,\eta^*(1).
 $$
-Both parts are exact in this idealized setting. Our recipe uses weight decay $0$ but small nonzero $\epsilon$ and gradient
-clipping, so there they hold approximately; the direct test below measures how closely. $\blacksquare$
+Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient
+clipping 1, so there they hold approximately; the direct test below measures how closely. $\blacksquare$
 
-In short: the larger the frozen fusion weights $F$, the larger the learning rate the direct update needs, while the
-maps' best learning rate does not depend on the size of $F$. No one rescales $F$ deliberately, but trained fusion blocks
-differ in scale. The gains $\lVert F_i\rVert_F/\sqrt{d}$ of the five blocks of the Qwen3-4B DFlash drafter are
-consistent with the shift of the direct update's optimum below:
+Thus, the larger the frozen fusion weights $F$, the larger the learning rate the direct update needs. The maps' best learning rate, however, does not depend on the size of $F$. No one rescales $F$ deliberately, but trained fusion blocks
+differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$: the factor by which $F_i$ stretches
+a typical input vector, which equals $s$ for $F_i = sI$. The five blocks of the Qwen3-4B DFlash drafter have gains well
+above 1, in line with the direct update's optimum lying at a larger learning rate below:
 
 | Block | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ | Mean |
 |---|---:|---:|---:|---:|---:|---:|
 | Gain $\lVert F_i\rVert_F/\sqrt{d}$ | 14.3 | 8.6 | 11.2 | 8.7 | 4.1 | 9.4 |
 
-The measurements confirm this. The grid is log-spaced around the paper's learning rate for LoRA targets ($10^{-4}$). The table reports mean acceptance length on
+The sweep is log-spaced around the paper's learning rate for LoRA targets ($10^{-4}$). The table reports mean acceptance length on
 the development split, as a geometric mean over the three targets, with only the learning rate varied:
 
 | Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
