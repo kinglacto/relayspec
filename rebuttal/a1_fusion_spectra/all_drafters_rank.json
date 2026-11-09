@@ -1,0 +1,286 @@
+{
+ "Qwen3-4B DFlash": {
+  "tensor": "fc.weight",
+  "whole": {
+   "shape": [
+    2560,
+    12800
+   ],
+   "sigma_max": 210.23671306632488,
+   "sigma_min": 2.73799938928774,
+   "condition": 76.78479180414121,
+   "numerical_rank": 2560,
+   "full_rank": 2560,
+   "exactly_nonsingular": true
+  },
+  "blocks": [
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 203.20630628064626,
+    "sigma_min": 0.00016963464081869,
+    "condition": 1197905.7184306982,
+    "numerical_rank": 2526,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 63.74036407779182,
+    "sigma_min": 0.0009090110956015636,
+    "condition": 70120.55670850733,
+    "numerical_rank": 2551,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 59.532271598541634,
+    "sigma_min": 0.0006235348436597766,
+    "condition": 95475.45290191451,
+    "numerical_rank": 2551,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 47.40448003643503,
+    "sigma_min": 0.0013030161715083645,
+    "condition": 36380.576905319496,
+    "numerical_rank": 2552,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 24.198171877255685,
+    "sigma_min": 0.0003006885458792415,
+    "condition": 80475.86849874165,
+    "numerical_rank": 2554,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   }
+  ]
+ },
+ "Qwen3-8B DFlash": {
+  "tensor": "fc.weight",
+  "whole": {
+   "shape": [
+    4096,
+    20480
+   ],
+   "sigma_max": 345.50803267087366,
+   "sigma_min": 2.5232093905526103,
+   "condition": 136.9319700396342,
+   "numerical_rank": 4096,
+   "full_rank": 4096,
+   "exactly_nonsingular": true
+  },
+  "blocks": [
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 323.8180438265743,
+    "sigma_min": 0.00019872406310888322,
+    "condition": 1629485.8245181441,
+    "numerical_rank": 3938,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 134.72296777164914,
+    "sigma_min": 0.0006253789313116967,
+    "condition": 215426.13770034653,
+    "numerical_rank": 4038,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 96.9008414088965,
+    "sigma_min": 0.0002674030144394934,
+    "condition": 362377.52073218575,
+    "numerical_rank": 4051,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 70.86791461735389,
+    "sigma_min": 0.000114928531933872,
+    "condition": 616625.9450536629,
+    "numerical_rank": 4062,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 32.06285020019825,
+    "sigma_min": 8.122489395334088e-05,
+    "condition": 394741.6689594762,
+    "numerical_rank": 4079,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   }
+  ]
+ },
+ "Llama-3.1-8B DFlash": {
+  "tensor": "fc.weight",
+  "whole": {
+   "shape": [
+    4096,
+    20480
+   ],
+   "sigma_max": 141.93065917790597,
+   "sigma_min": 2.197729959475758,
+   "condition": 64.58057258852757,
+   "numerical_rank": 4096,
+   "full_rank": 4096,
+   "exactly_nonsingular": true
+  },
+  "blocks": [
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 138.91720311203733,
+    "sigma_min": 0.0003302636628926189,
+    "condition": 420625.1511151093,
+    "numerical_rank": 4022,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 37.97003609819869,
+    "sigma_min": 0.0009655706645360388,
+    "condition": 39323.932978477,
+    "numerical_rank": 4076,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 46.3975541872727,
+    "sigma_min": 5.351819916319912e-05,
+    "condition": 866949.0923225457,
+    "numerical_rank": 4071,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 22.39980986039356,
+    "sigma_min": 0.0012693216987769102,
+    "condition": 17647.07077959631,
+    "numerical_rank": 4084,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     4096,
+     4096
+    ],
+    "sigma_max": 16.903832797730864,
+    "sigma_min": 0.0001267094971150088,
+    "condition": 133406.20223903167,
+    "numerical_rank": 4087,
+    "full_rank": 4096,
+    "exactly_nonsingular": true
+   }
+  ]
+ },
+ "Qwen3-4B EAGLE-3": {
+  "tensor": "fc.weight",
+  "whole": {
+   "shape": [
+    2560,
+    7680
+   ],
+   "sigma_max": 11.486391442672232,
+   "sigma_min": 0.544032648395798,
+   "condition": 21.113423020736764,
+   "numerical_rank": 2560,
+   "full_rank": 2560,
+   "exactly_nonsingular": true
+  },
+  "blocks": [
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 10.110147421619741,
+    "sigma_min": 0.0003165512035242564,
+    "condition": 31938.426734950102,
+    "numerical_rank": 2554,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 9.064431599107458,
+    "sigma_min": 6.862859075181809e-05,
+    "condition": 132079.5239973265,
+    "numerical_rank": 2555,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   },
+   {
+    "shape": [
+     2560,
+     2560
+    ],
+    "sigma_max": 3.1014961057744532,
+    "sigma_min": 8.387743768064319e-05,
+    "condition": 36976.52421838586,
+    "numerical_rank": 2558,
+    "full_rank": 2560,
+    "exactly_nonsingular": true
+   }
+  ]
+ }
+}

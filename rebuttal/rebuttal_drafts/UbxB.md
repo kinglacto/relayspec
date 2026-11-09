@@ -19,9 +19,9 @@ target of another width.
 
 $$W_i \;\longmapsto\; D_i = F_i\,(W_i - I), \qquad D_i \;\longmapsto\; W_i = I + F_i^{-1}D_i$$
 
-is a bijection, so both parameterizations represent exactly the same set of merged projections. All five fusion blocks of
-the released Qwen3-4B DFlash drafter are invertible, with $\sigma_{\min}(F_i)$ between $1.7\times10^{-4}$ and
-$1.3\times10^{-3}$.
+is a bijection, so both parameterizations represent exactly the same set of merged projections. Every fusion matrix
+$F$ and every block $F_i$ of all three released DFlash drafters (Qwen3-4B, Qwen3-8B, Llama-3.1-8B) is full rank, and
+so is the Qwen3-4B EAGLE-3 fusion (`torch.linalg.matrix_rank`, FP64).
 
 **Across widths.** For a target of hidden width $d_t \neq d_r$, the block $F_i \in \mathbb{R}^{d_d\times d_r}$ cannot read
 the new features; for example, $d_r = 2{,}560$ against $d_t = 4{,}096$ for Qwen3-8B. No update of $F_i$ can change that,
@@ -90,55 +90,51 @@ m_t = \tilde m_t,\quad v_t = \tilde v_t,\quad W_t = \tilde W_t \qquad \forall t,
 $$
 and $\lVert g_t\rVert = \lVert \tilde g_t\rVert$, so gradient clipping acts identically in both runs.
 
-*Proof of 2.* Adam with learning rate $\alpha$ on a loss $\ell$, from $X_0 = 0$, $m_0 = v_0 = 0$:
+*Proof of 2.* Let $\tilde D = D/s$. The direct-update loss on the rescaled drafter is
 $$
-\begin{aligned}
-g_t &= \nabla \ell(X_{t-1}),\\
-m_t &= \beta_1 m_{t-1} + (1-\beta_1)\, g_t, \qquad v_t = \beta_2 v_{t-1} + (1-\beta_2)\, g_t^{2},\\
-X_t &= X_{t-1} - \alpha\, \frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon}, \qquad \hat m_t = \frac{m_t}{1-\beta_1^t},\quad \hat v_t = \frac{v_t}{1-\beta_2^t}.
-\end{aligned}
+\ell_s(D) \;=\; L(sF + D) \;=\; L\big(s\,(F + D/s)\big) \;=\; L(F + \tilde D) \;=\; \ell_1(\tilde D),
 $$
-Run 1: $\ell_s(D) = L(sF + D)$ at rate $\eta$, iterates $D_t, m_t, v_t$.
-Run 2: $\ell_1(\tilde D) = L(F + \tilde D)$ at rate $\eta/s$, iterates $\tilde D_t, \tilde m_t, \tilde v_t$.
-
-*Claim.* For all $t$:
+so the gradients satisfy
 $$
-D_t = s\,\tilde D_t, \qquad m_t = \tfrac{1}{s}\,\tilde m_t, \qquad v_t = \tfrac{1}{s^2}\,\tilde v_t .
+\nabla_D\, \ell_s(D) \;=\; \tfrac{1}{s}\,\nabla_{\tilde D}\, \ell_1(\tilde D).
 $$
-
-*Induction.* $t = 0$: all are $0$. Assume the claim at $t-1$.
-
-Gradient:
+Adam updates a parameter by
 $$
-g_t \;=\; \nabla L(sF + D_{t-1}) \;=\; \nabla L\big(s\,(F + \tilde D_{t-1})\big) \;\overset{\text{Lemma}}{=}\; \tfrac{1}{s}\,\nabla L(F + \tilde D_{t-1}) \;=\; \tfrac{1}{s}\,\tilde g_t .
-$$
-Moments:
-$$
-m_t = \beta_1 \tfrac{\tilde m_{t-1}}{s} + (1-\beta_1)\tfrac{\tilde g_t}{s} = \tfrac{1}{s}\,\tilde m_t,
+D \;\leftarrow\; D - \eta\, \frac{\hat m}{\sqrt{\hat v} + \epsilon},
 \qquad
-v_t = \beta_2 \tfrac{\tilde v_{t-1}}{s^2} + (1-\beta_2)\tfrac{\tilde g_t^{2}}{s^2} = \tfrac{1}{s^2}\,\tilde v_t
+\hat m = \frac{1-\beta_1}{1-\beta_1^{t}}\sum_{k=1}^{t}\beta_1^{\,t-k}\,g_k,
+\qquad
+\hat v = \frac{1-\beta_2}{1-\beta_2^{t}}\sum_{k=1}^{t}\beta_2^{\,t-k}\,g_k^{2}.
 $$
+Every gradient is $g_k = \tfrac{1}{s}\,\tilde g_k$, where $\tilde g_k$ is the gradient of the original problem. Hence
 $$
-\Longrightarrow\quad \hat m_t = \tfrac{1}{s}\,\hat{\tilde m}_t, \qquad \sqrt{\hat v_t} = \tfrac{1}{s}\sqrt{\hat{\tilde v}_t} .
+\hat m = \tfrac{1}{s}\,\hat{\tilde m},
+\qquad
+\sqrt{\hat v} = \tfrac{1}{s}\,\sqrt{\hat{\tilde v}}
+\qquad\Longrightarrow\qquad
+\frac{\hat m}{\sqrt{\hat v} + \epsilon}
+\;=\; \frac{\hat{\tilde m}}{\sqrt{\hat{\tilde v}} + s\,\epsilon}
+\;\approx\; \frac{\hat{\tilde m}}{\sqrt{\hat{\tilde v}} + \epsilon}
+\;=:\; u ,
 $$
-Update:
+the step Adam computes on the original problem ($\epsilon = 10^{-8} \ll \sqrt{\hat{\tilde v}}$). Dividing the update of
+$D$ by $s$:
 $$
-D_t \;=\; s\tilde D_{t-1} - \eta\,\frac{\hat{\tilde m}_t / s}{\sqrt{\hat{\tilde v}_t}/s + \epsilon}
-\;=\; s\Big(\tilde D_{t-1} - \frac{\eta}{s}\,\frac{\hat{\tilde m}_t}{\sqrt{\hat{\tilde v}_t} + s\epsilon}\Big)
-\;=\; s\,\tilde D_t
+D \;\leftarrow\; D - \eta\, u
+\quad\Longleftrightarrow\quad
+\tfrac{D}{s} \;\leftarrow\; \tfrac{D}{s} - \tfrac{\eta}{s}\, u
+\quad\Longleftrightarrow\quad
+\tilde D \;\leftarrow\; \tilde D - \tfrac{\eta}{s}\, u .
 $$
-(with $s\epsilon$ in place of $\epsilon$; $\epsilon = 10^{-8} \ll \sqrt{\hat{\tilde v}_t}$).
-
-*Conclusion.* At every step,
+This is Adam on the original problem at learning rate $\eta/s$, from the same initialization $\tilde D^{(0)} = 0$. The
+trained drafters coincide, $sF + D = s\,(F + \tilde D)$, so with $A_s(\eta)$ the acceptance length after training at
+rate $\eta$ on $sF$:
 $$
-sF + D_t \;=\; s\,(F + \tilde D_t) \quad\overset{\text{Lemma}}{\Longrightarrow}\quad \text{identical drafters.}
+A_s(\eta) \;=\; A_1(\eta/s)
+\quad\Longrightarrow\quad
+\eta^*(s) \;=\; s\,\eta^*(1).
 $$
-With $A_s(\eta)$ the acceptance length after training at rate $\eta$ on $sF$:
-$$
-A_s(\eta) \;=\; A_1(\eta/s) \quad\Longrightarrow\quad \eta^*(s) \;=\; \arg\max_\eta A_1(\eta/s) \;=\; s\,\eta^*(1). \qquad\blacksquare
-$$
-Exact with weight decay $0$ (our recipe) while gradient clipping is inactive: clipping at norm $c$ acts on run 1 only
-when $\lVert \tilde g_t\rVert > s\,c$.
+The equivalence is exact with weight decay $0$, as in our recipe, while gradient clipping is inactive. $\blacksquare$
 
 A map's learning rate is thus measured relative to the identity, independently of the magnitude of the drafter's frozen
 weights, whereas a direct update's learning rate must be matched to that magnitude. The measurements confirm it. The grid
@@ -216,10 +212,11 @@ The maps reach their best at the paper's learning rate. The direct update needs 
 **Tuned comparison.** Tuned separately and evaluated on the test prompts, the two match (HM 1.440 vs 1.443; table in our
 reply to Weakness 1).
 
-**Ranks and conditioning.** All five blocks $F_i$ of the Qwen3-4B DFlash drafter are full rank, with
-$\sigma_{\min}(F_i)$ between $1.7\times10^{-4}$ and $1.3\times10^{-3}$ and condition numbers $\kappa(F_i)$ between
-$3.6\times10^{4}$ and $1.2\times10^{6}$. Despite this conditioning, learning the maps by gradient descent through the
-frozen $F_i$ reaches the same throughput as the tuned direct update.
+**Ranks and conditioning.** Every fusion matrix $F$ and every block $F_i$ of all three released DFlash drafters
+(Qwen3-4B, Qwen3-8B, Llama-3.1-8B) is full rank, and so is the Qwen3-4B EAGLE-3 fusion (`torch.linalg.matrix_rank`,
+FP64). The blocks $F_i$ of the Qwen3-4B DFlash drafter have condition numbers $\kappa(F_i)$ between $3.6\times10^{4}$
+and $1.2\times10^{6}$. Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches
+the same throughput as the tuned direct update.
 
 **What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes the
 optimization invariant to the scale of the frozen drafter weights (Proposition 1), so one learning rate serves across
