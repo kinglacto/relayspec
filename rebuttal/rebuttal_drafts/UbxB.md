@@ -172,19 +172,33 @@ transfer directions.
 | | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 |
 
 In all 11 cells, the untouched prompts match the original prompts (within 0.01) or exceed them. This covers both code
-cohorts, the reverse direction and the cross-family pair. Chat → Chat rows are omitted since no unused prompts remained in the
-Chat fits' source (UltraFeedback ShareGPT).
+cohorts, the reverse direction and the cross-family pair. 
+Chat → Chat rows are omitted since no unused prompts remained in the Chat fits' source (UltraFeedback ShareGPT) to use as a new unseen test set.
 
-**Dependence on the fitting domain.** A single fit on mixed math, code and chat data, with the recipe unchanged,
-recovers most of the cross-domain loss without any per-workload fit.
-- **Llama3.1-8B ← Qwen3-4B** (new mixed fit, original Table 3/4 prompts). Against the NuminaMath fit: LiveCodeBench
-  0.653 → 0.960, CodeAlpaca 0.512 → 0.767, Chat (Table 4 cohort) 0.527 → 0.661. On LiveCodeBench and CodeAlpaca this
-  matches the in-domain fits (0.950, 0.761). On the Table 3 Chat cohort it reaches 0.652, against 0.665 for the Chat fit.
-- **Qwen3-4B ← Qwen3-8B** (the "Mixed" rows of the table, fresh prompts). 0.974 on MATH, 0.957 on GSM8K and 0.956 on
-  Chat. On all 480 Spec-Bench prompts it reaches 0.946× native.
-- **Qwen3-8B ← Qwen3-4B.** One mixed fit reaches 0.994× native on Spec-Bench (Table 5).
+**Dependence on the fitting domain.** A single fit on mixed math, code and chat data, with the recipe unchanged, removes
+most of this dependence. For the reverse pair, see the "Mixed" rows of the table above (fresh prompts). For the
+cross-family pair the reviewer singles out, we fitted one new mixed model and evaluated it on the original Tables 3/4
+prompts. Throughput relative to the native drafter:
 
-A per-workload fit is therefore not required for near-native transfer.
+| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit (Tables 3/4) | Workload-matched fit (Table 3) | One mixed fit (new) |
+|---|---:|---:|---:|
+| MATH | 0.946 | — | 0.919 |
+| GSM8K | 0.710 | — | 0.709 |
+| LiveCodeBench | 0.653 | 0.950 | **0.960** |
+| CodeAlpaca | 0.512 | 0.761 | **0.767** |
+| Chat (Table 4 cohort) | 0.527 | — | **0.661** |
+| Chat (Table 3 cohort) | — | **0.665** | 0.652 |
+
+On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
+
+| Pair | Math fit | Chat fit | One mixed fit |
+|---|---:|---:|---:|
+| Qwen3-8B ← Qwen3-4B (Table 5) | 0.946 | **0.998** | 0.994 |
+| Qwen3-4B ← Qwen3-8B (new) | — | — | 0.946 |
+| Llama3.1-8B ← Qwen3-4B (new) | 0.621 | **0.712** | 0.705 |
+
+On both pairs with single-domain fits, the one mixed fit is within a point of the best of them, and it matches the
+code-matched fits on code. A per-workload fit is therefore not required.
 
 ## Question 1
 
