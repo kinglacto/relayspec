@@ -142,6 +142,38 @@ acceptance length, geometric mean over the three targets:
 The maps need no retuning. At its previous learning rate the direct update loses acceptance length, and multiplying
 the learning rate by $s$ recovers it, as part 2 predicts.
 
+**Practical advantage: one learning rate across drafters.** Trained drafters differ in the scale of their fusion. We
+repeated the learning-rate sweep on a second drafter, the Qwen3-4B EAGLE-3 drafter, on the same three LoRA targets with
+the same grid, data size, schedule and development prompts. Its fusion blocks have much smaller gains:
+
+| Drafter | Gains $\lVert F_i\rVert_F/\sqrt{d}$ of the fusion blocks | Mean |
+|---|---|---:|
+| DFlash | 14.3, 8.6, 11.2, 8.7, 4.1 | 9.4 |
+| EAGLE-3 | 1.70, 1.72, 0.79 | 1.4 |
+
+Development acceptance length of the EAGLE-3 drafter, geometric mean over the three targets (acceptance length is
+compared only within a drafter, since EAGLE-3 and DFlash count it differently):
+
+| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
+|---|---:|---:|---:|---:|---:|
+| Maps $F_iW_i$ | 5.921 | **6.160** | 6.136 | 6.032 | 5.580 |
+| Direct update $F_i + D_i$ | 5.935 | 6.208 | **6.265** | 6.140 | 5.652 |
+
+Best learning rate per drafter: the best grid point, and the optimum of a parabola fitted in log learning rate through
+the best grid point and its two neighbours:
+
+| Drafter | Maps: best grid point | Maps: fitted optimum | Direct update: best grid point | Direct update: fitted optimum |
+|---|---:|---:|---:|---:|
+| DFlash | $10^{-4}$ | $1.45\times10^{-4}$ | $10^{-3}$ | $1.54\times10^{-3}$ |
+| EAGLE-3 | $10^{-4}$ | $1.55\times10^{-4}$ | $3\times10^{-4}$ | $2.54\times10^{-4}$ |
+| Ratio DFlash / EAGLE-3 | | 0.94 | | 6.1 |
+| Ratio of mean gains | | | | 6.7 |
+
+The maps' optimum stays at the same learning rate on both drafters. The direct update's optimum moves with the scale of
+the fusion, by close to the ratio of the gains, as part 2 of Proposition A predicts. In practice, the maps can be
+trained on a new drafter at the paper's learning rate, whereas the direct update needs a learning-rate sweep for each
+drafter.
+
 **Tuned comparison.** We re-ran the comparison with each parameterization's learning rate selected separately on
 the development split (grid above). Each configuration was trained twice, on two independently drawn training sets of the same size, and we
 report the mean on the original test prompts:
@@ -210,8 +242,8 @@ For the cross-family pair, we fitted one mixed model and evaluated it on the ori
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
-| Chat (canonical evaluator, Table 4) | 0.527 | **0.670**(Chat) | 0.661 |
-| Chat (matched harness, Table 3) | 0.521 | **0.665** (Chat) | 0.652 |
+| Chat (canonical evaluator, Table 4) | 0.527 | **0.670**(UltraFeedback) | 0.661 |
+| Chat (matched harness, Table 3) | 0.521 | **0.665** (UltraFeedback) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
