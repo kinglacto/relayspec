@@ -13,7 +13,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(L7_DIR))
 import common_l7 as C7  # noqa: E402
 
-CODE = ('x3_common.py', 'x3_fit.py', 'x3_eval.py', 'x3_audit.py')
+CODE = ('x3_common.py', 'x3_fit.py', 'x3_eval.py', 'x3_audit.py', 'x3_relay.py', 'x3_rebuild.py')
 BUNDLE = '/home/yashas.kotre/spec_decode/rebuttal/x3/code_bundle.tar'
 LOGS = '/home/yashas.kotre/spec_decode/rebuttal/logs/x3'
 DOMAINS = ('kicad', 'math', 'nanocoder')

@@ -1,0 +1,27 @@
+#!/bin/bash
+# X4 stage fit
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p /home/yashas.kotre/spec_decode/rebuttal/logs/x4
+OUT=submitted_fit.txt; : >> "$OUT"
+prev=""
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr3e-5-nacha.sbatch); echo "x4-fit-maps_full_lr3e-5-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr1e-4-nacha.sbatch); echo "x4-fit-maps_full_lr1e-4-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr3e-4-nacha.sbatch); echo "x4-fit-maps_full_lr3e-4-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr1e-3-nacha.sbatch); echo "x4-fit-maps_full_lr1e-3-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr3e-3-nacha.sbatch); echo "x4-fit-maps_full_lr3e-3-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr3e-5-nacha.sbatch); echo "x4-fit-fusion_delta_lr3e-5-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr1e-4-nacha.sbatch); echo "x4-fit-fusion_delta_lr1e-4-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr3e-4-nacha.sbatch); echo "x4-fit-fusion_delta_lr3e-4-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr1e-3-nacha.sbatch); echo "x4-fit-fusion_delta_lr1e-3-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr3e-3-nacha.sbatch); echo "x4-fit-fusion_delta_lr3e-3-nacha $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr3e-5-medical.sbatch); echo "x4-fit-maps_full_lr3e-5-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr1e-4-medical.sbatch); echo "x4-fit-maps_full_lr1e-4-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr3e-4-medical.sbatch); echo "x4-fit-maps_full_lr3e-4-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr1e-3-medical.sbatch); echo "x4-fit-maps_full_lr1e-3-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-maps_full_lr3e-3-medical.sbatch); echo "x4-fit-maps_full_lr3e-3-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr3e-5-medical.sbatch); echo "x4-fit-fusion_delta_lr3e-5-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr1e-4-medical.sbatch); echo "x4-fit-fusion_delta_lr1e-4-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr3e-4-medical.sbatch); echo "x4-fit-fusion_delta_lr3e-4-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr1e-3-medical.sbatch); echo "x4-fit-fusion_delta_lr1e-3-medical $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x4-fit-fusion_delta_lr3e-3-medical.sbatch); echo "x4-fit-fusion_delta_lr3e-3-medical $prev" | tee -a "$OUT"
