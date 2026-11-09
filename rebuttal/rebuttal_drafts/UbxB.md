@@ -1,13 +1,14 @@
+We thank the reviewer for the thorough review, the recognition of RelaySpec's practical adaptation interface, the breadth of its empirical study; and the precise suggestions that helped strengthen the paper.
+
 ## Weakness 1 & Question 1
 
-We thank the reviewer for the precise mathematical analysis. RelaySpec's goal is to adapt a frozen drafter quickly and with
-little training data: each LoRA-target fit uses 4,096 prompts and 512 updates. We prove below that linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
-expressiveness: for every update of a fusion block there exists a linear map that produces the same merged projection.
-Proposition A below shows why the two require different learning rates; and once each is tuned, they match in throughput speedup.
-The gap in Table 21 therefore reflects the shared learning rate, which was the maps' optimum. 
+We thank the reviewer for this precise analysis of the two parameterizations; it prompted the tuned comparison and learning-rate theory below.
 
+RelaySpec's goal is to adapt a frozen drafter quickly and with little training data: LoRA-target fits use 4,096 prompts. We prove below that linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
+expressiveness w.r.t direct updates: for every update of a fusion block, there exists a linear map that produces the same merged projection.
+Proposition A below shows why the two require different learning rates and once each is tuned, they match in throughput speedup. The tuned comparison further strengthens our claim that effective adaptation can be confined to a linear input interface or an equivalent parameterization.
 What is specific to the maps is
-that their learning rate does not depend on the scale of $F$. The tuned comparison further strengthens our claim that effective adaptation can be confined to a linear input interface or an equivalent parameterization.
+that their learning rate does not depend on the scale of $F$. 
 
 **For every direct update there exists an equivalent linear map.** Let the merged block of stream $i$ be
 $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
@@ -60,32 +61,37 @@ $$
 With identical losses and gradients from the same initialization $W_0 = I$, training is identical for every learning
 rate.
 
-*Proof of 2.* Let $\tilde D = D/s$. The direct-update loss on the rescaled drafter is
+*Proof of 2.* Compare two training runs of the direct update, both started from zero:
+- **Run A:** fusion $F$, parameter $D'$, loss $\ell_1(D') = L(F + D')$, learning rate $\eta/s$.
+- **Run B:** fusion $sF$, parameter $D$, loss $\ell_s(D) = L(sF + D)$, learning rate $\eta$.
+
+We show that $D_t = s\,D'_t$ after every step $t$. Then $sF + D_t = s\,(F + D'_t)$, which by the lemma is the same drafter
+as Run A's.
+
+*Losses and gradients.* By the lemma, $\ell_s(D) = L\big(s\,(F + D/s)\big) = L(F + D/s) = \ell_1(D/s)$, so by the chain rule
 $$
-\ell_s(D) \;=\; L(sF + D) \;=\; L\big(s\,(F + D/s)\big) \;=\; L(F + \tilde D) \;=\; \ell_1(\tilde D),
+\nabla \ell_s(D) \;=\; \tfrac{1}{s}\,\nabla \ell_1(D/s).
 $$
-so, by chain rule ($\tilde D = D/s$),
+Hence, as long as $D_k = s\,D'_k$, every gradient of Run B is $\tfrac{1}{s}$ times the corresponding gradient of Run A:
+$g_k = \tfrac{1}{s}\,g'_k$.
+
+*Adam's step.* Adam moves a parameter by $\eta\,u_t$, where
 $$
-\nabla_D\, \ell_s(D) \;=\; \nabla_D\, \ell_1(D/s) \;=\; \tfrac{1}{s}\,\nabla \ell_1(\tilde D).
+u_t \;=\; \frac{\hat m_t}{\sqrt{\hat v_t}},
 $$
-Adam's step $u = \hat m/\sqrt{\hat v}$ divides a running average of the gradients by the square root of a running average
-of their squares. Every gradient is $g_k = \tfrac{1}{s}\,\tilde g_k$, where $\tilde g_k$ is the gradient of the original problem,
-so the factor $\tfrac{1}{s}$ cancels in this ratio and $u$ is exactly the step Adam computes on the original problem. Dividing
-the update of $D$ by $s$:
+with $\hat m_t$ a running average of the past gradients and $\hat v_t$ a running average of their squares. Scaling every
+gradient by $\tfrac{1}{s}$ scales both $\hat m_t$ and $\sqrt{\hat v_t}$ by $\tfrac{1}{s}$, so $u_t$ is identical in the two runs.
+
+*One step.* Therefore
 $$
-D \;\leftarrow\; D - \eta\, u
-\quad\Longleftrightarrow\quad
-\tfrac{D}{s} \;\leftarrow\; \tfrac{D}{s} - \tfrac{\eta}{s}\, u
-\quad\Longleftrightarrow\quad
-\tilde D \;\leftarrow\; \tilde D - \tfrac{\eta}{s}\, u .
+D_{t+1} \;=\; D_t - \eta\,u_t \;=\; s\,D'_t - \eta\,u_t \;=\; s\big(D'_t - \tfrac{\eta}{s}\,u_t\big) \;=\; s\,D'_{t+1}.
 $$
-This is Adam on the original problem at learning rate $\eta/s$, from the same initialization $\tilde D^{(0)} = 0$. Hence
-the best learning rate on $sF$ is $s$ times the best learning rate on $F$:
+Both runs start at zero, so $D_t = s\,D'_t$ at every step: training on $sF$ at learning rate $\eta$ gives the same drafter as
+training on $F$ at $\eta/s$. Hence
 $$
 \eta^*(s) \;=\; s\,\eta^*(1).
 $$
-Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient
-clipping 1, so both proofs holds approximately; the direct test below measures how closely.
+Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient clipping, so both parts hold approximately.
 
 Thus, scaling $F$ by $s$ scales the direct update's best learning rate by $s$ while the maps' best learning rate does not change. No one rescales $F$ deliberately, but trained fusion blocks
 differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$: the factor by which $F_i$ stretches
@@ -103,9 +109,6 @@ the development split, as a geometric mean over the three targets, with only the
 |---|---:|---:|---:|---:|---:|
 | Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
 | Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
-
-Proposition A explains why the two optimum learning rates differ: the direct update's best learning rate grows with the size of $F$,
-while the maps' does not depend on it.
 
 **Direct test of Proposition A.** We multiplied the frozen fusion of the Qwen3-4B DFlash drafter by $s = 8$ and
 $s = 1/8$. This leaves the drafter's function unchanged but changes its weight scale. We then retrained both
@@ -159,16 +162,7 @@ drafter.
 
 Tuned separately, the two match (HM column).
 
-**Ranks and conditioning.** Every fusion matrix $F$ and every block $F_i$ is full rank:
-
-| Drafter | Rank of each block $F_i$ | Rank of $F$ | $\kappa(F_i)$ per block |
-|---|---|---:|---|
-| Qwen3-4B DFlash | 2560 (all 5) | 2560 | $1.2{\times}10^{6}$, $7.0{\times}10^{4}$, $9.5{\times}10^{4}$, $3.6{\times}10^{4}$, $8.0{\times}10^{4}$ |
-| Qwen3-8B DFlash | 4096 (all 5) | 4096 | $1.6{\times}10^{6}$, $2.2{\times}10^{5}$, $3.6{\times}10^{5}$, $6.2{\times}10^{5}$, $3.9{\times}10^{5}$ |
-| Llama-3.1-8B DFlash | 4096 (all 5) | 4096 | $4.2{\times}10^{5}$, $3.9{\times}10^{4}$, $8.7{\times}10^{5}$, $1.8{\times}10^{4}$, $1.3{\times}10^{5}$ |
-| Qwen3-4B EAGLE-3 | 2560 (all 3) | 2560 | $3.2{\times}10^{4}$, $1.3{\times}10^{5}$, $3.7{\times}10^{4}$ |
-
-Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches the same throughput as
+**Ranks and conditioning.** Every $F_i$ of the four drafters above is full rank, with $\kappa(F_i)$ between $1.8{\times}10^{4}$ and $1.6{\times}10^{6}$. Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches the same throughput as
 the tuned direct update.
 
 ## Weakness 2
