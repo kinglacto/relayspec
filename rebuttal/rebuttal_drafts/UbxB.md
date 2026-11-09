@@ -9,7 +9,7 @@ Approved points only. Each section quotes the reviewer exactly, followed by our 
 We thank the reviewer for this precise analysis. RelaySpec's goal is to adapt a frozen drafter quickly and with
 little training data: each LoRA-target fit uses 4,096 rollouts and 512 updates. We prove below that the linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
 expressiveness: for every update of a fusion block there exists a linear map that produces the same merged projection.
-Proposition A below shows why the two require different learning rates; and once each is tuned, they match, as two exactly
+Proposition A below shows why the two require different learning rates; and once each is tuned, they match, just as two exactly
 equivalent parameterizations must.
 
 **For every direct update there exists an equivalent linear map.** Write the merged block of stream $i$ as
@@ -196,10 +196,10 @@ For Qwen3-4B ← Qwen3-8B: the mixed fit, evaluated on both prompt sets. Through
 
 | Qwen3-4B ← Qwen3-8B, one mixed fit | Fresh prompts | Original prompts (Tables 3/4) |
 |---|---:|---:|
-| MATH | 0.974 | — |
-| GSM8K | 0.957 | — |
+| MATH | 0.974 | 0.929 |
+| GSM8K | 0.957 | 0.940 |
 | LiveCodeBench | 0.876 | 0.868 |
-| CodeAlpaca | 0.895 | — |
+| CodeAlpaca | 0.895 | 0.911 |
 | Chat | 0.956 | 0.913 |
 
 For the cross-family pair, we fitted one mixed model and evaluated it on the original Tables 3/4 prompts:
