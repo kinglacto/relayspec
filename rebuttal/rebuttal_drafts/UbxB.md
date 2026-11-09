@@ -8,10 +8,9 @@ Approved points only. Each section quotes the reviewer exactly, followed by our 
 
 We thank the reviewer for this precise analysis. We first restate RelaySpec's main contribution. A single adaptation
 interface, with the same architecture, transfers a frozen drafter both to targets of the **same** hidden width
-(LoRA-adapted targets) and to targets of a **different** hidden width (replacement targets, including across model
-families). Within that setting, at equal width the two parameterizations indeed share a function class; we prove this
+(LoRA-adapted targets) and to targets of a **different** hidden width (replacement targets). Within that setting, at equal width the two parameterizations indeed share a function class; we prove this
 below and confirm it with a separately tuned control. The analysis also shows what the map
-parameterization provides. Its training is invariant to the scale of the frozen drafter weights, so its learning rate
+parameterization provides: Its training is invariant to the scale of the frozen drafter weights, so its learning rate
 does not have to be matched to the drafter (Proposition 1). Across widths, it is what lets the frozen drafter read a
 target of another width.
 
@@ -39,28 +38,107 @@ report the mean on the original test prompts:
 | Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
 | Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
 
-Tuned separately, the two match (HM 1.440 vs 1.443), as the equivalence predicts. This includes KiCad, as the reviewer
-anticipated: with its own learning rate the direct update reaches $2.341\times$ against $2.191\times$ for the maps. This
+Tuned separately, the two match (HM 1.440 vs 1.443), as the equivalence predicts. This includes KiCad: with its own learning rate the direct update reaches $2.341\times$ against $2.191\times$ for the maps. This
 reverses the +107.5% vs +36.7% gap of Table 21, which arose from evaluating both at a single learning rate. We will
 report this tuned comparison in place of the single-learning-rate ablation. Where the two differ is in where their
 optimal learning rates lie.
 
 **What the map parameterization provides: a learning rate independent of the drafter's weight scale.**
 
-*Proposition 1 (scale invariance).* Let $L(M)$ be the loss as a function of the merged projection
-$M = [M_1,\dots,M_5]$. The fused context passes through RMSNorm, so $L(sM) = L(M)$ for every $s > 0$. Rescale the frozen
-blocks, $F \mapsto sF$. Then:
-1. **Maps:** $L(sF\,W) = L(F\,W)$ for every $W$, so the training problem in $W$, and hence its optimal learning rate, does
-   not depend on $s$.
-2. **Direct update:** $L(sF + D) = L\!\left(F + D/s\right)$, so training $D$ with Adam at learning rate $\eta$ is the
-   original problem in $\tilde D = D/s$ at learning rate $\eta/s$. The optimal learning rate of the direct update scales
-   with the magnitude of $F$.
+**Setup.** The drafter reads the target only through the fused context
+$$
+c \;=\; \mathrm{RMSNorm}\!\Big(\sum_{i=1}^{5} M_i\, h_i\Big),
+\qquad
+\mathrm{RMSNorm}(z) \;=\; g \odot \frac{z}{\sqrt{\tfrac{1}{d}\lVert z\rVert^2 + \epsilon}} ,
+$$
+where $M_i$ is the merged block of stream $i$. Let $L(M)$ denote the training loss as a function of $M = [M_1,\dots,M_5]$.
 
-*Proof.* $\mathrm{RMSNorm}(s\,x) = \mathrm{RMSNorm}(x)$ for $s>0$ (up to its $\epsilon$), which gives $L(sM) = L(M)$.
-- **Part 1** follows from $sF\,W = s\,(F\,W)$.
-- **Part 2:** $sF + D = s\,(F + D/s)$, and $\nabla_D L = \tfrac{1}{s}\,\nabla_{\tilde D} L$. Adam's update
-  $\Delta = -\eta\,\hat m/(\sqrt{\hat v}+\epsilon)$ is invariant to rescaling the gradient (up to $\epsilon$). So a step of
-  size $\eta$ in $D$ is a step of size $\eta/s$ in $\tilde D$. $\blacksquare$
+*Lemma (the loss ignores the scale of $M$).* For every $s > 0$ (neglecting the small constant $\epsilon$),
+$$
+\mathrm{RMSNorm}(s\,z) \;=\; g \odot \frac{s\,z}{\sqrt{\tfrac{s^2}{d}\lVert z\rVert^2}} \;=\; \mathrm{RMSNorm}(z)
+\quad\Longrightarrow\quad
+L(sM) \;=\; L(M).
+$$
+Differentiating both sides with respect to $M$ (chain rule on the left):
+$$
+s\,\nabla L(sM) \;=\; \nabla L(M)
+\quad\Longrightarrow\quad
+\nabla L(sM) \;=\; \tfrac{1}{s}\,\nabla L(M).
+$$
+
+*Proposition 1.* Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. By the lemma this leaves the drafter
+unchanged. Then:
+1. **Maps.** The training problem in $W$ is unchanged, with identical gradients. Every optimizer, at every learning rate,
+   follows the same trajectory, so the optimal learning rate does not depend on $s$.
+2. **Direct update.** Training $D$ at learning rate $\eta$ on the rescaled drafter is identical to training it at
+   learning rate $\eta/s$ on the original drafter. Hence the optimal learning rate scales with $F$:
+   $$\eta^{*}(s) \;=\; s\,\eta^{*}(1).$$
+
+*Proof of 1.* The map loss on the rescaled drafter is
+$$
+\ell_s(W) \;=\; L(sF\,W) \;=\; L(F\,W) \;=\; \ell_1(W).
+$$
+Its gradient is also unchanged:
+$$
+\nabla_W \ell_s(W) \;=\; (sF)^{\top}\,\nabla L(sF\,W) \;=\; (sF)^{\top}\,\tfrac{1}{s}\,\nabla L(F\,W) \;=\; F^{\top}\,\nabla L(F\,W) \;=\; \nabla_W \ell_1(W).
+$$
+From the same initialization $W_0 = \tilde W_0 = I$, by induction over steps $t$,
+$$
+g_t = \tilde g_t
+\;\Longrightarrow\;
+m_t = \tilde m_t,\quad v_t = \tilde v_t,\quad W_t = \tilde W_t \qquad \forall t,
+$$
+and $\lVert g_t\rVert = \lVert \tilde g_t\rVert$, so gradient clipping acts identically in both runs.
+
+*Proof of 2.* Adam with learning rate $\alpha$ on a loss $\ell$, from $X_0 = 0$, $m_0 = v_0 = 0$:
+$$
+\begin{aligned}
+g_t &= \nabla \ell(X_{t-1}),\\
+m_t &= \beta_1 m_{t-1} + (1-\beta_1)\, g_t, \qquad v_t = \beta_2 v_{t-1} + (1-\beta_2)\, g_t^{2},\\
+X_t &= X_{t-1} - \alpha\, \frac{\hat m_t}{\sqrt{\hat v_t} + \epsilon}, \qquad \hat m_t = \frac{m_t}{1-\beta_1^t},\quad \hat v_t = \frac{v_t}{1-\beta_2^t}.
+\end{aligned}
+$$
+Run 1: $\ell_s(D) = L(sF + D)$ at rate $\eta$, iterates $D_t, m_t, v_t$.
+Run 2: $\ell_1(\tilde D) = L(F + \tilde D)$ at rate $\eta/s$, iterates $\tilde D_t, \tilde m_t, \tilde v_t$.
+
+*Claim.* For all $t$:
+$$
+D_t = s\,\tilde D_t, \qquad m_t = \tfrac{1}{s}\,\tilde m_t, \qquad v_t = \tfrac{1}{s^2}\,\tilde v_t .
+$$
+
+*Induction.* $t = 0$: all are $0$. Assume the claim at $t-1$.
+
+Gradient:
+$$
+g_t \;=\; \nabla L(sF + D_{t-1}) \;=\; \nabla L\big(s\,(F + \tilde D_{t-1})\big) \;\overset{\text{Lemma}}{=}\; \tfrac{1}{s}\,\nabla L(F + \tilde D_{t-1}) \;=\; \tfrac{1}{s}\,\tilde g_t .
+$$
+Moments:
+$$
+m_t = \beta_1 \tfrac{\tilde m_{t-1}}{s} + (1-\beta_1)\tfrac{\tilde g_t}{s} = \tfrac{1}{s}\,\tilde m_t,
+\qquad
+v_t = \beta_2 \tfrac{\tilde v_{t-1}}{s^2} + (1-\beta_2)\tfrac{\tilde g_t^{2}}{s^2} = \tfrac{1}{s^2}\,\tilde v_t
+$$
+$$
+\Longrightarrow\quad \hat m_t = \tfrac{1}{s}\,\hat{\tilde m}_t, \qquad \sqrt{\hat v_t} = \tfrac{1}{s}\sqrt{\hat{\tilde v}_t} .
+$$
+Update:
+$$
+D_t \;=\; s\tilde D_{t-1} - \eta\,\frac{\hat{\tilde m}_t / s}{\sqrt{\hat{\tilde v}_t}/s + \epsilon}
+\;=\; s\Big(\tilde D_{t-1} - \frac{\eta}{s}\,\frac{\hat{\tilde m}_t}{\sqrt{\hat{\tilde v}_t} + s\epsilon}\Big)
+\;=\; s\,\tilde D_t
+$$
+(with $s\epsilon$ in place of $\epsilon$; $\epsilon = 10^{-8} \ll \sqrt{\hat{\tilde v}_t}$).
+
+*Conclusion.* At every step,
+$$
+sF + D_t \;=\; s\,(F + \tilde D_t) \quad\overset{\text{Lemma}}{\Longrightarrow}\quad \text{identical drafters.}
+$$
+With $A_s(\eta)$ the acceptance length after training at rate $\eta$ on $sF$:
+$$
+A_s(\eta) \;=\; A_1(\eta/s) \quad\Longrightarrow\quad \eta^*(s) \;=\; \arg\max_\eta A_1(\eta/s) \;=\; s\,\eta^*(1). \qquad\blacksquare
+$$
+Exact with weight decay $0$ (our recipe) while gradient clipping is inactive: clipping at norm $c$ acts on run 1 only
+when $\lVert \tilde g_t\rVert > s\,c$.
 
 A map's learning rate is thus measured relative to the identity, independently of the magnitude of the drafter's frozen
 weights, whereas a direct update's learning rate must be matched to that magnitude. The measurements confirm it. The grid
