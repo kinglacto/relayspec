@@ -150,8 +150,8 @@ update needs a learning-rate sweep for each drafter.
 
 | Parameterization (32.8M parameters each) | GSM8K | KiCad | NanoCoder | HM |
 |---|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 1.373 | 2.144 | 1.105 | 1.429 |
-| Direct update $F_i + D_i$ | 1.367 | 2.176 | 1.125 | 1.443 |
+| Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
+| Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
 
 Tuned separately, the two match (HM column).
 

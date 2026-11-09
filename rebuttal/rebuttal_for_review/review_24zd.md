@@ -123,8 +123,8 @@ EAGLE-3's fusion blocks are 6.7× smaller than DFlash's, and the direct update's
 
 | Pair and fit | Fresh MATH | Fresh LiveCodeBench | Fresh CodeAlpaca | Fresh Chat |
 |---|---:|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B, the paper's fits | 1.003 to 1.007 (A.2) | 0.957 | 0.963 | 1.006 |
-| Llama3.1-8B ← Qwen3-4B, the paper's fits | 0.971 | 0.951 | 0.800 | 0.606 |
+| Qwen3-8B ← Qwen3-4B, the paper's fits | 1.003 to 1.007 (A.2) | 0.956 | 0.947 | 1.006 |
+| Llama3.1-8B ← Qwen3-4B, the paper's fits | 0.964 | 0.941 | 0.793 | 0.606 |
 | Qwen3-4B ← Qwen3-8B, one mixed fit (new) | 0.974 | 0.876 | 0.895 | 0.956 |
 
 We have added these results to the paper.
