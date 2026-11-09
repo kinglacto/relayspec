@@ -4,11 +4,11 @@ We thank the reviewer for the thorough review, the recognition of RelaySpec's pr
 
 We thank the reviewer for this precise analysis of the two parameterizations; it prompted the tuned comparison and learning-rate theory below.
 
-RelaySpec's goal is to adapt a frozen drafter quickly and with little training data: LoRA-target fits use 4,096 prompts. We prove below that linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
-expressiveness w.r.t direct updates: for every update of a fusion block, there exists a linear map that produces the same merged projection.
-Proposition A below shows why the two require different learning rates and once each is tuned, they match in throughput speedup. The tuned comparison further strengthens our claim that effective adaptation can be confined to a linear input interface or an equivalent parameterization.
-What is specific to the maps is
-that their learning rate does not depend on the scale of $F$. 
+**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. The map merges into the drafter's fusion projection, so equivalent parameterisations of this learnt interface (under proven assumptions, i.e all the $F_i's$ being full rank), is a choice between equivalent forms. We also show that training this interface needs little data and compute (using as little as 4096 prompts for LoRA-targets)
+
+**The parameterization of this linear map is secondary** and the reviewer's equivalence confirms it. Every fusion fusion $F_i$ we examined has full rank, so learning $W_i$ in front of $F_i$ and updating $F_i$ are equivalent parameterizations. Our result concerns this linear function class, not one parameterization of it. The Table 21 gap came from a shared learning rate, which was the maps' optimum. When tuned separately, the two match in terms of throughput.
+
+**What learning $W_i$ adds** is a learning rate that transfers between drafters. We prove that the maps' best learning rate does not depend on the scale of the frozen fusion, while the direct update's scales with it (Proposition A). Rescaling the fusion confirms this directly, and on a second drafter, with a much smaller fusion, the maps keep the paper's learning rate while the direct update has to be re-tuned.
 
 **For every direct update there exists an equivalent linear map.** Let the merged block of stream $i$ be
 $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
@@ -61,7 +61,8 @@ $$
 With identical losses and gradients from the same initialization $W_0 = I$, training is identical for every learning
 rate.
 
-*Proof of 2.* Compare two training runs of the direct update, both started from zero:
+*Proof of 2.* Assume the idealized setting of Proposition A ($\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient
+clipping). Compare two training runs of the direct update, both started from zero:
 - **Run A:** fusion $F$, parameter $D'$, loss $\ell_1(D') = L(F + D')$, learning rate $\eta/s$.
 - **Run B:** fusion $sF$, parameter $D$, loss $\ell_s(D) = L(sF + D)$, learning rate $\eta$.
 
