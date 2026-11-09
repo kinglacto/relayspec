@@ -9,11 +9,12 @@ We thank the reviewer for the positive assessment and the insightful questions.
 
 > This paper uses feature reconstruction when replacing the target model, but the replacement may change output preferences and hidden features. When is feature alignment sufficient to maintain good acceptance, and when would direct supervision on the output of new targets also be needed?
 
-Our results give a simple rule: **feature alignment suffices when the target is replaced, and output supervision is
-needed when the target is fine-tuned.** A replaced target computes different features but largely agrees with the
-original target on continuations, so reconstructing its features is enough. A LoRA-fine-tuned target keeps nearly the
-same features but was trained to change its continuations, which feature alignment cannot recover. The paper's objective
-comparison (Table 22) shows this split:
+Based on our empirical results: **feature alignment suffices when the target is replaced, and output supervision is
+needed when the target is fine-tuned.** A replaced target computes different features.
+Reconstruction maps them back into the space the drafter was trained on, and on same-family pairs the drafter's
+proposals are then accepted almost as often as the native drafter's (Table 3). A LoRA-fine-tuned target keeps nearly the
+same features but was trained to change its continuations, which no feature mapping can recover; there, output
+supervision is needed. The paper's objective comparison (Table 22) shows this split:
 
 | Setting | Metric | Feature reconstruction | Output supervision (AUF) |
 |---|---|---:|---:|
