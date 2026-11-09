@@ -27,8 +27,10 @@ BUNDLE = '/home/yashas.kotre/spec_decode/rebuttal/x1/code_bundle.tar'
 TURING_DIR = '/home/yashas.kotre/spec_decode/rebuttal/x1'
 LOGS = '/home/yashas.kotre/spec_decode/rebuttal/logs/x1'
 
-LRS = ('1e-4', '3e-4', '1e-3', '3e-3')
-LR_VALUE = {'1e-4': 1e-4, '3e-4': 3e-4, '1e-3': 1e-3, '3e-3': 3e-3}
+LRS = ('1e-4', '3e-4', '1e-3', '3e-3', '1e-2')       # 1e-2: Amendment A1 (2026-11-09, user-approved)
+LR_VALUE = {'1e-4': 1e-4, '3e-4': 3e-4, '1e-3': 1e-3, '3e-3': 3e-3, '1e-2': 1e-2}
+A1_LRS = ('1e-2',)
+SELECTION_FILES = ('data/x1_selection.json', 'data/x1_selection_a1.json')   # original grid; extended grid (A1)
 BASE_CELL = 'T1_mse25_n8192_e3_lr0.001'   # paper cell = E10b data setting (first 8,192, 25% positions, 3,072 updates)
 
 

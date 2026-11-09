@@ -81,7 +81,7 @@ def initial_check(src, arm):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--stage', required=True, choices=['preflight', 'fit', 'eval_check'])
+    ap.add_argument('--stage', required=True, choices=['preflight', 'release_a1', 'fit', 'eval_check'])
     ap.add_argument('src')
     ap.add_argument('t1o', nargs='?')
     ap.add_argument('--auditor')
@@ -103,8 +103,14 @@ def main():
             key = T.data_contract()
             for arm in X.ARMS:
                 put(PKG / 'validation' / f'fit_{arm}_release.json', dict(base, arm=arm, contract=X.arm_contract(arm, key), stage='fit'))
+    elif a.stage == 'release_a1':
+        assert a.confirm and a.auditor and a.note
+        key = T.data_contract()
+        for arm in X.ARMS:
+            if arm.split('_lr')[1] in X.A1_LRS:
+                put(PKG / 'validation' / f'fit_{arm}_release.json', dict(base, arm=arm, contract=X.arm_contract(arm, key), stage='fit'))
     elif a.stage == 'fit':
-        results = [fit_check(src, arm, False) for arm in X.ARMS]
+        results = [fit_check(src, arm, False) for arm in X.ARMS if (src / 'runs' / X.ARMS[arm]['cell'] / 'summary.json').is_file() or arm.split('_lr')[1] not in X.A1_LRS]
         for r in results:
             print(r)
         if a.confirm:

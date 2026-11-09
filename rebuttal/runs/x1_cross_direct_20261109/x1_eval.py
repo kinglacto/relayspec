@@ -38,8 +38,11 @@ def require_release(path, key):
     if receipt.get('export_sha256') != X.sha(X.ROOT / X.export_rel(arm)):
         raise RuntimeError(f'{arm}: export does not match its released fit receipt')
     if STATE['cohort'] == 'confirmation':
-        sel = PKG / 'data/x1_selection.json'
-        if not sel.is_file() or arm not in X.read(sel)['selected'].values():
+        chosen = set()
+        for rel in X.SELECTION_FILES:
+            if (PKG / rel).is_file():
+                chosen |= set(X.read(PKG / rel)['selected'].values())
+        if arm not in chosen:
             raise RuntimeError(f'{arm}: confirmation runs only for the dev-selected learning rate of each family')
 
 

@@ -62,6 +62,18 @@ def main():
         names = [(a, t) for a in X.ARMS for t in X.T.TASKS]
         lanes = [[(f'x1-dev-{a}-{t}', 'node08' if i < 4 else 'node09', 1, 30, eval_cmd(a, t, 'dev')) for a, t in names[i::6]]
                  for i in range(6)]
+    elif stage == 'fit_a1':
+        lanes = [[(f'x1-fit-{a}', 'node08', 2, 40, fit_cmd(a, False))] for a in X.ARMS if a.split('_lr')[1] in X.A1_LRS]
+    elif stage == 'dev_a1':
+        names = [(a, t) for a in X.ARMS if a.split('_lr')[1] in X.A1_LRS for t in X.T.TASKS]
+        lanes = [[(f'x1-dev-{a}-{t}', 'node08' if i < 4 else 'node09', 1, 30, eval_cmd(a, t, 'dev')) for a, t in names[i::6]]
+                 for i in range(6)]
+    elif stage == 'confirm_a1':
+        old = set(X.read(PKG / 'data/x1_selection.json')['selected'].values())
+        new = [a for a in X.read(PKG / 'data/x1_selection_a1.json')['selected'].values() if a not in old]
+        n08 = [(f'x1-conf-{a}-{t}', 'node08', 1, 50, eval_cmd(a, t, 'confirmation')) for a in new for t in ('math', 'code', 'chat')]
+        n09 = [(f'x1-conf-{a}-gsm', 'node09', 1, 25, eval_cmd(a, 'gsm', 'confirmation')) for a in new]
+        lanes = [l for l in (n08[0::3], n08[1::3], n08[2::3], n09) if l]
     elif stage == 'confirm':
         sel = X.read(PKG / 'data/x1_selection.json')['selected']
         n08 = [(f'x1-conf-{a}-{t}', 'node08', 1, 50, eval_cmd(a, t, 'confirmation')) for a in sel.values() for t in ('math', 'code', 'chat')]

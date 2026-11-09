@@ -1,0 +1,104 @@
+{
+ "reviewer": "Claude (lead agent)",
+ "rule": "X1 learning-rate selection on the dev split (CPU, local), the rule fixed in README \u00a74 (= T1o's E5 rule):\nper family, the LR with the largest geometric-mean pooled dev tau over the 4 tasks wins; candidates within 1% (relative)\nof the best are tied and the tie goes to the smaller LR. Writes data/x1_selection.json (never overwritten).\n  x1_select.py <copy> --reviewer R\n",
+ "selected": {
+  "direct": "x1_direct_lr1e-2",
+  "mapsid": "x1_mapsid_lr3e-3"
+ },
+ "table": {
+  "direct": {
+   "x1_direct_lr1e-2": {
+    "geo_tau": 5.065050397596174,
+    "per_task": {
+     "chat": 2.772393686538655,
+     "code": 5.06210711591652,
+     "gsm": 6.25273799494524,
+     "math": 7.500299760191846
+    }
+   },
+   "x1_direct_lr1e-3": {
+    "geo_tau": 4.489268800311155,
+    "per_task": {
+     "chat": 2.2409393791646353,
+     "code": 4.073654390934844,
+     "gsm": 6.088597210828548,
+     "math": 7.307535046728972
+    }
+   },
+   "x1_direct_lr1e-4": {
+    "geo_tau": 2.346477711911884,
+    "per_task": {
+     "chat": 1.2154883638928067,
+     "code": 1.5905822864817887,
+     "gsm": 3.4536993950674733,
+     "math": 4.540192342587552
+    }
+   },
+   "x1_direct_lr3e-3": {
+    "geo_tau": 4.974065695781767,
+    "per_task": {
+     "chat": 2.656231939895974,
+     "code": 4.933104631217839,
+     "gsm": 6.25273799494524,
+     "math": 7.471185428486115
+    }
+   },
+   "x1_direct_lr3e-4": {
+    "geo_tau": 3.4263469954946557,
+    "per_task": {
+     "chat": 1.5567033587355348,
+     "code": 2.5061620814141667,
+     "gsm": 5.245229681978799,
+     "math": 6.7351278600269175
+    }
+   }
+  },
+  "mapsid": {
+   "x1_mapsid_lr1e-2": {
+    "geo_tau": 4.9020171525745955,
+    "per_task": {
+     "chat": 2.6122004357298474,
+     "code": 4.797902764537655,
+     "gsm": 6.210878661087866,
+     "math": 7.418025496590572
+    }
+   },
+   "x1_mapsid_lr1e-3": {
+    "geo_tau": 4.858561872397219,
+    "per_task": {
+     "chat": 2.539786332657948,
+     "code": 4.770616113744076,
+     "gsm": 6.185,
+     "math": 7.435661218424963
+    }
+   },
+   "x1_mapsid_lr1e-4": {
+    "geo_tau": 3.4771470764069328,
+    "per_task": {
+     "chat": 1.5622592340811239,
+     "code": 2.552878518894243,
+     "gsm": 5.301428571428572,
+     "math": 6.913788339320254
+    }
+   },
+   "x1_mapsid_lr3e-3": {
+    "geo_tau": 4.95085851418183,
+    "per_task": {
+     "chat": 2.648324210121963,
+     "code": 4.892345078979344,
+     "gsm": 6.221290863369656,
+     "math": 7.453380994935955
+    }
+   },
+   "x1_mapsid_lr3e-4": {
+    "geo_tau": 4.3843978061286855,
+    "per_task": {
+     "chat": 2.08442932728647,
+     "code": 3.9536527886881383,
+     "gsm": 6.078624078624078,
+     "math": 7.376474056603773
+    }
+   }
+  }
+ }
+}

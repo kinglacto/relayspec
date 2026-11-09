@@ -59,3 +59,25 @@ Each gate needs the user-approved plan, then the lead sets one flag, rebuilds an
 - **Confirmation.** 8 runs, 61784–61791. `eval_check` PASSED (40 runs).
 - **Result** (`results/x1_results.md`): direct G HM 0.921 (τ 5.07) vs maps from the same init HM 0.921 (τ 5.06). Reference: T1o Xavier maps at 1e-3, HM 0.912.
 - **Operational fix.** `x1_aggregate.py` now skips T1o's T4 evaluations (pair filter). Metric code is unchanged.
+
+## Amendment A1 (2026-11-09, user-approved; written before any 1e-2 output exists)
+
+- **Change.** Both families' learning-rate grid gains **1e-2**: arms `x1_direct_lr1e-2` and `x1_mapsid_lr1e-2`.
+- **Reason.** On the original grid both families selected 3e-3, the top value.
+- **Unchanged.** Data, schedule, loss, initialization, dev split, selection rule and confirmation protocol.
+- **Comparison.** The 1e-2 dev runs are compared with the existing dev runs of the other LRs. τ is deterministic, so the time and node of measurement do not matter.
+- **Divergence.** A 1e-2 fit that diverges (non-finite loss, which the loop asserts against) is reported as that cell's result and excluded from selection.
+- **Selection.** `x1_select.py --a1` writes `data/x1_selection_a1.json` (extended grid). `data/x1_selection.json` (original grid) is kept.
+- **Confirmation.** Runs only for a family whose selection changes. Both grids' results are reported.
+- **Gates.** The A1 fit releases are written by `x1_audit.py --stage release_a1`, because the preflight already covers the code path. Then `fit_a1`, the fit audit, the relay to node09, `dev_a1`, `x1_select.py --a1`, and `confirm_a1` if a selection changes.
+- **Cost.** ≤ 3 GPU-h.
+
+## A1 execution log (2026-11-09, lead)
+
+- **Fits.** The 1e-2 fits (61855/61856) were stable, with no divergence; receipts were written.
+- **Dev.** 8 dev runs (61859–61866). `eval_check` PASSED (52 runs in total).
+- **Extended-grid selection** (`data/x1_selection_a1.json`):
+  - direct moves to 1e-2 (dev τ 5.07 vs 4.97 at 3e-3, beyond the 1% tie band);
+  - maps stay at 3e-3 (1e-2: 4.90 < 4.95), an interior optimum.
+- **Confirmation** of direct at 1e-2 (61867–61870): HM 0.934 (τ 5.15), against maps at 3e-3, HM 0.921 (τ 5.06). The original-grid selections were both 0.921.
+- **Reading.** Fully tuned, the directly trained projection is 1.4% ahead, at a learning rate 3.3× above the maps' optimum. The maps are much less learning-rate sensitive: worst/best dev τ 0.70 vs 0.46 over the grid, and within 2% of best from 1e-3 to 1e-2.

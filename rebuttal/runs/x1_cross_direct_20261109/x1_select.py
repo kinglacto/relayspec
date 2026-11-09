@@ -39,21 +39,25 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('src')
     ap.add_argument('--reviewer', required=True)
+    ap.add_argument('--a1', action='store_true', help='Amendment A1: extended grid incl. 1e-2')
     a = ap.parse_args()
     taus = dev_taus(Path(a.src))
     table, selected = {}, {}
     for fam, arms in X.FAMILIES.items():
+        arms = arms if a.a1 else [x for x in arms if x.split('_lr')[1] not in X.A1_LRS]
         geo = {}
         for arm in arms:
             if set(taus[arm]) != set(T.TASKS):
+                if a.a1 and arm.split('_lr')[1] in X.A1_LRS and not taus[arm]:
+                    print(f'{arm}: no dev results (failed fit) -> excluded'); continue
                 raise SystemExit(f'{arm}: dev results incomplete {sorted(taus[arm])}')
             geo[arm] = math.exp(sum(math.log(taus[arm][t]) for t in T.TASKS) / len(T.TASKS))
         best = max(geo.values())
-        tied = [arm for arm in arms if geo[arm] >= (1 - TIE) * best]
+        tied = [arm for arm in geo if geo[arm] >= (1 - TIE) * best]
         selected[fam] = min(tied, key=lambda arm: X.ARMS[arm]['lr'])
-        table[fam] = {arm: dict(geo_tau=geo[arm], per_task=taus[arm]) for arm in arms}
+        table[fam] = {arm: dict(geo_tau=geo[arm], per_task=taus[arm]) for arm in geo}
         print(fam, {arm.split('_lr')[1]: round(g, 4) for arm, g in geo.items()}, '->', selected[fam])
-    out = PKG / 'data/x1_selection.json'
+    out = PKG / ('data/x1_selection_a1.json' if a.a1 else 'data/x1_selection.json')
     if out.exists():
         raise SystemExit(f'{out} exists; the selection is frozen')
     X.write(out, dict(rule=__doc__, selected=selected, table=table, reviewer=a.reviewer))
