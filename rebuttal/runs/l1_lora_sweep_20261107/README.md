@@ -810,3 +810,15 @@ releases and evaluations.
    `jobs/submit_a5_test.sh` to `~/spec_decode/rebuttal/l1/`.
 4. Check `squeue`, then run `bash submit_a5_test.sh`.
 5. Fetch a node copy, then run `audit_evals.py --stage a5_check <copy>`, `verify_contracts.py <copy>` and `aggregate.py --a5 <copy>`.
+
+
+### Amendment A6 (2026-11-10, timing passes 1–2 for the tuned drafter LoRA r128; requested by the user; written before any A6 output exists)
+
+**Reason.** Under the paper convention, `maps_full` has 3 timing passes per test checkpoint and every other arm 1; A4
+equalised `fusion_delta`. The tuned drafter-LoRA r128 (`body_r128`, the rank of the paper's Table 21 row) is still single
+pass, and the partner rebuttal compares it with the maps. A6 adds passes 1 and 2 for its 6 selected test checkpoints
+(dev-selected LR 1e-3 on every target; subsets 43 and 44), so body_r128 becomes a 3-pass mean like maps_full and fusion_delta.
+Evaluation only. Construction identical to A4 (`a6.py`, reusing `audit_evals.a4_expected`): pass-r contract = the completed
+pass-0 contract with `timing_pass = r` and the current wrapper hash; × native as in A4 (the same-campaign native passes 0–2).
+Separate files: `audit/a6_release_audit.json`, `validation/a6_test_plan.json`, `jobs/a6_test/`, `jobs/submit_a6_test.sh`.
+Flag `a6_test_authorized`, false until the A6 release audit passes. node08, at most 3 GPUs.
