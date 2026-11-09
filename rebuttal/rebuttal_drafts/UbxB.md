@@ -1,4 +1,4 @@
-## Weakness 1
+## Weakness 1 & Question 1
 
 We thank the reviewer for the precise mathematical analysis. RelaySpec's goal is to adapt a frozen drafter quickly and with
 little training data: each LoRA-target fit uses 4,096 prompts and 512 updates. We prove below that linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
@@ -176,6 +176,18 @@ drafter.
 
 Tuned separately, the two match (HM column).
 
+**Ranks and conditioning.** Every fusion matrix $F$ and every block $F_i$ is full rank:
+
+| Drafter | Rank of each block $F_i$ | Rank of $F$ | $\kappa(F_i)$ per block |
+|---|---|---:|---|
+| Qwen3-4B DFlash | 2560 (all 5) | 2560 | $1.2{\times}10^{6}$, $7.0{\times}10^{4}$, $9.5{\times}10^{4}$, $3.6{\times}10^{4}$, $8.0{\times}10^{4}$ |
+| Qwen3-8B DFlash | 4096 (all 5) | 4096 | $1.6{\times}10^{6}$, $2.2{\times}10^{5}$, $3.6{\times}10^{5}$, $6.2{\times}10^{5}$, $3.9{\times}10^{5}$ |
+| Llama-3.1-8B DFlash | 4096 (all 5) | 4096 | $4.2{\times}10^{5}$, $3.9{\times}10^{4}$, $8.7{\times}10^{5}$, $1.8{\times}10^{4}$, $1.3{\times}10^{5}$ |
+| Qwen3-4B EAGLE-3 | 2560 (all 3) | 2560 | $3.2{\times}10^{4}$, $1.3{\times}10^{5}$, $3.7{\times}10^{4}$ |
+
+Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches the same throughput as
+the tuned direct update.
+
 ## Weakness 2
 
 We thank the reviewer for this suggestion. We now provide fully independent evaluation for code and for reverse/cross-family transfers.
@@ -195,7 +207,6 @@ We thank the reviewer for this suggestion. We now provide fully independent eval
 
 The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset. The native Llama3.1-8B drafter was trained on UltraChat, thus favouring the native baseline.
 
-
 The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so for this direction we retrained the fit with the
 paper's recipe on the same training prompts and evaluated it on
 both prompt sets:
@@ -207,8 +218,7 @@ both prompt sets:
 
 Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit more reliably.
 
-With the paper's checkpoints, all 8 cells on untouched prompts match the original prompts (within 0.01) or exceed them. The retrained reverse-direction fit stays within 0.02 or exceeds. Chat → Chat rows are omitted since no unused prompts remain in the Chat
-fits' source (UltraFeedback ShareGPT) to construct an unseen new test set. 
+All fresh evaluations above (barring llama chat -> chat), match the original prompts (within 0.02) or exceed them.
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
 three mixed fits (Table 5's and the two added for this rebuttal) use the same prompts selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
@@ -221,7 +231,7 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 
 For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Tables 3/4 prompts. Throughput relative to the native drafter:
 
-| Qwen3-4B ← Qwen3-8B| In-domain fit | Mixed fit | Mixed fit − in-domain fit |
+| Qwen3-4B ← Qwen3-8B | In-domain fit | Mixed fit | Mixed fit − in-domain fit |
 |---|---:|---:|---:|
 | MATH | **0.965** (NuminaMath) | 0.929 | −0.036 |
 | GSM8K | **0.960** (NuminaMath) | 0.940 | −0.020 |
@@ -241,7 +251,7 @@ For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 | Chat | **0.671** (UltraFeedback) | 0.661 | −0.010 |
 | Overall Mean | 0.808 | 0.803 | −0.004 |
 
-On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
+On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
 
 | Pair | Mixed fit |
 |---|---:|
@@ -249,49 +259,14 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 | Qwen3-4B ← Qwen3-8B | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 0.705 |
 
-Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the workload in advance. For the reverse and cross-family transfers, on an average, across evaluation datasets, it doesn't regress by more than 1.1% in throughput speedup and on Spec-Bench, not by more than 0.8%; despite the domain-matched training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
-
-## Question 1
-
-**Sensitivity.** The direct update's optimum lies at a larger learning rate than the maps', in the direction Proposition A
-(our reply to Weakness 1) explains. The table reports mean acceptance length on the development split, as a geometric mean over the
-three LoRA targets, with only the learning rate varied:
-
-| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
-|---|---:|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
-| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
-
-The maps reach their best at the paper's learning rate. The direct update needs a larger one.
-
-**Tuned comparison.** Tuned separately and evaluated on the test prompts, the two match (table in our reply to
-Weakness 1).
-
-**Ranks and conditioning.** Every fusion matrix $F$ and every block $F_i$ is full rank (`torch.linalg.matrix_rank`,
-FP64):
-
-| Drafter | Rank of each block $F_i$ | Rank of $F$ | $\kappa(F_i)$ per block |
-|---|---|---:|---|
-| Qwen3-4B DFlash | 2560 (all 5) | 2560 | $1.2{\times}10^{6}$, $7.0{\times}10^{4}$, $9.5{\times}10^{4}$, $3.6{\times}10^{4}$, $8.0{\times}10^{4}$ |
-| Qwen3-8B DFlash | 4096 (all 5) | 4096 | $1.6{\times}10^{6}$, $2.2{\times}10^{5}$, $3.6{\times}10^{5}$, $6.2{\times}10^{5}$, $3.9{\times}10^{5}$ |
-| Llama-3.1-8B DFlash | 4096 (all 5) | 4096 | $4.2{\times}10^{5}$, $3.9{\times}10^{4}$, $8.7{\times}10^{5}$, $1.8{\times}10^{4}$, $1.3{\times}10^{5}$ |
-| Qwen3-4B EAGLE-3 | 2560 (all 3) | 2560 | $3.2{\times}10^{4}$, $1.3{\times}10^{5}$, $3.7{\times}10^{4}$ |
-
-Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches the same throughput as
-the tuned direct update.
-
-**What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes training
-invariant to the scale of the frozen fusion (Proposition A): rescaling $F$ leaves the maps' best learning rate unchanged,
-while the direct update's moves with it (direct test in our reply to Weakness 1).
+Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the workload in advance. This result is despite the domain-matched training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
 
 ## Question 2
 
 Yes. The untouched code cohorts and the reverse and cross-family directions are given above. The design choices used these prompts as follows:
 
-| Cross-model transfer: what was decided | On which prompts | Tables 3–4 prompts used? |
-|---|---|---|
-| The maps (one per stream, in front of the frozen fusion, Xavier initialization) | 128 held-out NuminaMath problems from an initial math-transfer experiment | No |
-| Qwen3-8B ← Qwen3-4B only: training-set size and the loss for transfer chosen; 25% coverage, epochs and learning rate re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only |
-| Every other pair (reused recipe, no re-selection) and all evaluation cohorts added later | — | Indirectly: they reuse the recipe from row 2, with no selection on their own prompts |
-
-We will add this list to Appendix A.2.
+| Cross-model transfer: options compared | On which prompts | Tables 3–4 prompts used? | Holds on untouched cohorts (Weakness 2) |
+|---|---|---|---|
+| Map design: per-stream maps added in front of the frozen fusion vs. a learned replacement of the fusion; linear vs. pre- or post-RMSNorm maps; context maps only vs. context, embedding and head maps; 1,024 to 16,384 training examples (Xavier initialization throughout) | 128 held-out NuminaMath problems from an initial math-transfer experiment | No | Yes |
+| Qwen3-8B ← Qwen3-4B only: 4,096 / 8,192 / 16,384 training examples; 25% / 50% / 100% position coverage; feature reconstruction vs. AUF vs. decaying cross-entropy; identity vs. Xavier initialization (Xavier kept); three epochs and learning rate $10^{-3}$ re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only | Yes |
+| Every other pair and all evaluation cohorts added later: nothing compared (recipe from row 2 reused unchanged) | — | No | Yes, except Llama3.1-8B Chat (native drafter trained on UltraChat; see Weakness 2) |
