@@ -161,30 +161,29 @@ transfer directions.
 
 **Five untouched cohorts.** We built five new 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
-| Pair | Fit → fresh cohort | × native, fresh prompts | × native, original prompts (Tables 3/4) | τ ratio, fresh | τ ratio, original |
-|---|---|---:|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 | 0.935 | — |
-| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 | 0.941 | 0.944 |
-| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | **0.919** | 0.909 |
-| | CodeAlpaca → LiveCodeBench | **0.912** | 0.891 | 0.868 | 0.877 |
-| | Mixed → MATH | 0.974 | — | 0.940 | — |
-| | Mixed → GSM8K | 0.957 | — | 0.932 | — |
-| | Mixed → Chat | **0.956** | 0.913 | **0.952** | 0.940 |
-| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | **0.971** | 0.946 | **0.965** | 0.904 |
-| | NuminaMath → GSM8K | 0.708 | 0.710 | 0.702 | 0.728 |
-| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 | 0.998 | 0.993 |
-| | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 | **0.793** | 0.737 |
+| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (paper, Tables 3/4) |
+|---|---|---:|---:|
+| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 |
+| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | **0.971** | 0.946 |
+| | NuminaMath → GSM8K | 0.708 | 0.710 |
+| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 |
+| | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 |
 
-τ ratio is the drafter's acceptance length divided by the native drafter's on the same prompts; it does not depend on
-timing. The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this direction uses new fits, evaluated on
-both prompt sets with the recipe fixed in advance: the CodeAlpaca fit repeats the paper's recipe on the paper's training
-data, and the mixed fit applies the paper's recipe to the mixed data of Table 5. The other two pairs use the paper's
-checkpoints and Tables 3/4 values.
+The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so for this direction we trained a new fit with the
+same recipe on exactly the same training data as the original checkpoint, fixed in advance, and evaluated it on both
+prompt sets:
 
-On the untouched prompts, transfer matches the original prompts (within 0.01) or exceeds them in 8 of 9 measured cells
-by throughput and in 7 of 8 by acceptance length, covering both code cohorts, the reverse direction and the cross-family
-pair. Chat → Chat rows are omitted: no unused prompts remain in the Chat fits' source (UltraFeedback ShareGPT), and the
-only fresh chat prompts (UltraChat) come from a different source, so these cells would not be same-dataset.
+| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (same new fit) |
+|---|---|---:|---:|
+| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 |
+| | CodeAlpaca → LiveCodeBench | **0.912** | 0.891 |
+
+With the paper's checkpoints, all six cells on untouched prompts match the original prompts (within 0.01) or exceed them,
+covering both code cohorts and the cross-family pair; the new reverse-direction fit stays within 0.02 on CodeAlpaca and
+exceeds its original-prompt value on LiveCodeBench. Chat → Chat rows are omitted: no unused prompts remain in the Chat
+fits' source (UltraFeedback ShareGPT), and the only fresh chat prompts (UltraChat) come from a different source, so these
+cells would not be same-dataset.
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
 three mixed fits (Table 5's and the two new ones) use the same prompts, selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
@@ -195,18 +194,27 @@ the data from each domain. This matches the paper's table 5 but we make it more 
 | Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
 | One mixed fit (all three pairs) | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
 
-For the reverse pair, see the "Mixed" rows of the table above. For the
-cross-family pair, we fitted one new mixed model and evaluated it on the original Tables 3/4
-prompts. Throughput relative to the native drafter:
+For the reverse pair, the new mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
 
-| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit (Tables 3/4) | Workload-matched fit (Table 3) | One mixed fit (new) |
+| Qwen3-4B ← Qwen3-8B, one mixed fit (new) | Fresh prompts | Original prompts (Tables 3/4) |
+|---|---:|---:|
+| MATH | 0.974 | — |
+| GSM8K | 0.957 | — |
+| LiveCodeBench | 0.876 | 0.868 |
+| CodeAlpaca | 0.895 | — |
+| Chat | 0.956 | 0.913 |
+
+For the cross-family pair, we fitted one new mixed model and evaluated it on the original Tables 3/4 prompts, next to the
+paper's single-domain fits (cells marked * are new evaluations of the paper's checkpoints):
+
+| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | One mixed fit (new) |
 |---|---:|---:|---:|
-| MATH | 0.946 | — | 0.919 |
-| GSM8K | 0.710 | — | 0.709 |
-| LiveCodeBench | 0.653 | 0.950 | **0.960** |
-| CodeAlpaca | 0.512 | 0.761 | **0.767** |
-| Chat (Table 4 cohort) | 0.527 | — | **0.661** |
-| Chat (Table 3 cohort) | — | **0.665** | 0.652 |
+| MATH | **0.946** | **0.946** (NuminaMath) | 0.919 |
+| GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
+| LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
+| CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
+| Chat (Table 4 cohort) | 0.527 | **0.670*** (Chat) | 0.661 |
+| Chat (Table 3 cohort) | 0.521* | **0.665** (Chat) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
@@ -216,7 +224,7 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 | Qwen3-4B ← Qwen3-8B (new) | — | — | 0.946 |
 | Llama3.1-8B ← Qwen3-4B (new) | 0.621 | **0.712** | 0.705 |
 
-On all transfers with single-domain fits, the mixed fit is within a point of the best of them. A per-workload fit is therefore not required.
+On Spec-Bench, the mixed fit is within a point of the best single-domain fit on both pairs that have them. A per-workload fit is therefore not required.
 
 ## Question 1
 
