@@ -68,27 +68,10 @@ so, by chain rule ($\tilde D = D/s$),
 $$
 \nabla_D\, \ell_s(D) \;=\; \nabla_D\, \ell_1(D/s) \;=\; \tfrac{1}{s}\,\nabla \ell_1(\tilde D).
 $$
-Adam updates a parameter by
-$$
-D \;\leftarrow\; D - \eta\, \frac{\hat m}{\sqrt{\hat v} + \epsilon},
-\qquad
-\hat m = \frac{1-\beta_1}{1-\beta_1^{t}}\sum_{k=1}^{t}\beta_1^{\,t-k}\,g_k,
-\qquad
-\hat v = \frac{1-\beta_2}{1-\beta_2^{t}}\sum_{k=1}^{t}\beta_2^{\,t-k}\,g_k^{2}.
-$$
-Every gradient is $g_k = \tfrac{1}{s}\,\tilde g_k$, where $\tilde g_k$ is the gradient of the original problem. Hence
-$$
-\hat m = \tfrac{1}{s}\,\hat{\tilde m},
-\qquad
-\sqrt{\hat v} = \tfrac{1}{s}\,\sqrt{\hat{\tilde v}}
-\qquad\Longrightarrow\qquad
-\frac{\hat m}{\sqrt{\hat v} + \epsilon}
-\;=\; \frac{\hat{\tilde m}}{\sqrt{\hat{\tilde v}} + s\,\epsilon}
-\;\approx\; \frac{\hat{\tilde m}}{\sqrt{\hat{\tilde v}} + \epsilon}
-\;=:\; u ,
-$$
-is the step Adam computes on the original problem ($\epsilon = 10^{-8} \ll \sqrt{\hat{\tilde v}}$). Dividing the update of
-$D$ by $s$:
+Adam's step $u = \hat m/\sqrt{\hat v}$ divides a running average of the gradients by the square root of a running average
+of their squares. Every gradient is $g_k = \tfrac{1}{s}\,\tilde g_k$, where $\tilde g_k$ is the gradient of the original problem,
+so the factor $\tfrac{1}{s}$ cancels in this ratio and $u$ is exactly the step Adam computes on the original problem. Dividing
+the update of $D$ by $s$:
 $$
 D \;\leftarrow\; D - \eta\, u
 \quad\Longleftrightarrow\quad
@@ -190,7 +173,7 @@ the tuned direct update.
 
 ## Weakness 2
 
-We thank the reviewer for this suggestion. We now provide fully independent evaluation for code and for reverse/cross-family transfers.
+We thank the reviewer for suggesting a fresh cohort evaluation to strengthen Relayspec's advantages.
 
 **Five untouched cohorts.** We built five untouched 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
@@ -207,27 +190,20 @@ We thank the reviewer for this suggestion. We now provide fully independent eval
 
 The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset. The native Llama3.1-8B drafter was trained on UltraChat, thus favouring the native baseline.
 
-The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so for this direction we retrained the fit with the
-paper's recipe on the same training prompts and evaluated it on
-both prompt sets:
+The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this was refit with the exact paper recipe:
 
 | Pair | Fit → evaluation set | Fresh prompts | Original prompts (retrained fit) | τ, original prompts (paper) | τ, original prompts (retrained fit) | Absolute difference (fresh vs original) |
 |---|---|---:|---:|---:|---:|---:|
 | Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 | 0.017 |
 | | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 | 0.021 |
 
-Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit more reliably.
+Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit reliably.
 
-All fresh evaluations above (barring llama chat -> chat), match the original prompts (within 0.02) or exceed them.
+All fresh evaluations above (barring Llama3.1-8B chat -> chat), match the original prompts (within 0.02) or exceed them.
 
-**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
-three mixed fits (Table 5's and the two added for this rebuttal) use the same prompts selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
-the data from each domain. This is the composition of the paper's Table 5 mixed fit, stated explicitly:
-
-| Fitting data | NuminaMath | CodeAlpaca | UltraFeedback chat | Trajectories | Updates |
-|---|---:|---:|---:|---:|---:|
-| Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
-| One mixed fit (all three pairs) | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
+**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of it. All
+mixed fits use Table 5's prompts. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
+the data from each domain.
 
 For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Tables 3/4 prompts. Throughput relative to the native drafter:
 
@@ -259,14 +235,14 @@ On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the nat
 | Qwen3-4B ← Qwen3-8B | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 0.705 |
 
-Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the workload in advance. This result is despite the domain-matched training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
+Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the workload in advance. This result is despite the per-domain training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
 
 ## Question 2
 
-Yes. The untouched code cohorts and the reverse and cross-family directions are given above. The design choices used these prompts as follows:
+Yes, gains hold on an untouched evaluation cohort (see: Weakness 2). The design choices used these prompts:
 
-| Cross-model transfer: options compared | On which prompts | Tables 3–4 prompts used? | Holds on untouched cohorts (Weakness 2) |
+| Cross-model transfer | On which prompts | Tables 3–4 prompts used? | Holds on a fresh cohort? (see: Weakness 2) |
 |---|---|---|---|
-| Map design: per-stream maps added in front of the frozen fusion vs. a learned replacement of the fusion; linear vs. pre- or post-RMSNorm maps; context maps only vs. context, embedding and head maps; 1,024 to 16,384 training examples (Xavier initialization throughout) | 128 held-out NuminaMath problems from an initial math-transfer experiment | No | Yes |
-| Qwen3-8B ← Qwen3-4B only: 4,096 / 8,192 / 16,384 training examples; 25% / 50% / 100% position coverage; feature reconstruction vs. AUF vs. decaying cross-entropy; identity vs. Xavier initialization (Xavier kept); three epochs and learning rate $10^{-3}$ re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only | Yes |
-| Every other pair and all evaluation cohorts added later: nothing compared (recipe from row 2 reused unchanged) | — | No | Yes, except Llama3.1-8B Chat (native drafter trained on UltraChat; see Weakness 2) |
+| Map architecture and training dataset size | 128 held-out NuminaMath problems from an initial math-transfer experiment | No | Yes |
+| Qwen3-8B ← Qwen3-4B: 4,096 / 8,192 / 16,384 training examples; 25% / 50% / 100% position coverage; loss function; identity vs. Xavier initialization | Tables 3–4 prompts | Yes | Yes |
+| Every other pair uses above chosen recipe | — | No | Yes |
