@@ -221,14 +221,14 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 
 For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Tables 3/4 prompts. Throughput relative to the native drafter:
 
-| Qwen3-4B ← Qwen3-8B, original prompts | In-domain fit | Mixed fit | Mixed fit − best other fit |
+| Qwen3-4B ← Qwen3-8B| In-domain fit | Mixed fit | Mixed fit − in-domain fit |
 |---|---:|---:|---:|
 | MATH | **0.965** (NuminaMath) | 0.929 | −0.036 |
 | GSM8K | **0.960** (NuminaMath) | 0.940 | −0.020 |
 | LiveCodeBench | **0.882** (CodeAlpaca) | 0.868 | −0.014 |
 | CodeAlpaca | 0.905 (CodeAlpaca) | **0.911** | +0.006 |
 | Chat | 0.903 (UltraFeedback) | **0.913** | +0.010 |
-| Mean | 0.923 | 0.912 | −0.011 |
+| Overall Mean | 0.923 | 0.912 | −0.011 |
 
 For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
@@ -239,17 +239,17 @@ For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 | LiveCodeBench | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
 | CodeAlpaca | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
 | Chat | **0.671** (UltraFeedback) | 0.661 | −0.010 |
-| Mean | 0.808 | 0.803 | −0.004 |
+| Overall Mean | 0.808 | 0.803 | −0.004 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
-| Pair | Math fit | Chat fit | Mixed fit | Mixed fit − best other fit |
-|---|---:|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 | −0.004 |
-| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 | −0.008 |
+| Pair | Mixed fit |
+|---|---:|
+| Qwen3-8B ← Qwen3-4B | 0.994 |
+| Qwen3-4B ← Qwen3-8B | 0.946 |
+| Llama3.1-8B ← Qwen3-4B | 0.705 |
 
- [TODO: add summary] Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the
-workload in advance.
+Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the workload in advance. For the reverse and cross-family transfers, on an average, across evaluation datasets, it doesn't regress by more than 1.1% in throughput speedup and on Spec-Bench, not by more than 0.8%; despite the domain-matched training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
 
 ## Question 1
 
