@@ -1,7 +1,5 @@
 # Rebuttal: Reviewer UbxB
 
-Approved points only. Each section quotes the reviewer exactly, followed by our reply.
-
 ## Weakness 1
 
 > First, the benefit of the specific map parameterization is not yet isolated from optimization effects. For the same-width Qwen3-4B LoRA setting, each learned product is F_i W_i, where both factors are square. If F_i has full rank, this has the same function class as directly updating the corresponding fusion block. Yet Table 21 reports +107.5% for per-stream maps versus +36.7% for a direct fusion-projection update on KiCad. The two variants share a learning rate and schedule, but their optimization geometry is different. Without tuning the direct-update control or characterizing F_i, this ablation does not establish that feature-space mapping, rather than parameterization-induced preconditioning, explains the gap.
@@ -10,6 +8,8 @@ We thank the reviewer for this precise analysis. RelaySpec's goal is to adapt a 
 little training data: each LoRA-target fit uses 4,096 rollouts and 512 updates. We prove below that the linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
 expressiveness: for every update of a fusion block there exists a linear map that produces the same merged projection.
 Proposition A below shows why the two require different learning rates; and once each is tuned, they match in throughput speedup.
+The gap in Table 21 therefore reflects the shared learning rate, which was the maps' optimum; what is specific to the maps is
+that their learning rate does not depend on the scale of $F$.
 
 **For every direct update there exists an equivalent linear map.** Write the merged block of stream $i$ as
 $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
@@ -254,7 +254,8 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
 | Llama3.1-8B ← Qwen3-4B | 0.621 | **0.712** | 0.705 |
 
- [TODO: add summary] A per-workload fit is therefore not required.
+ [TODO: add summary] One mixed fit therefore comes close to the domain-matched fit on every workload, without knowing the
+workload in advance.
 
 ## Question 1
 
@@ -269,7 +270,7 @@ three LoRA targets, with only the learning rate varied:
 | Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
 | Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
 
-The maps reach their best at the paper's learning rate. The direct update needs a $10\times$ larger one.
+The maps reach their best at the paper's learning rate. The direct update needs a larger one.
 
 **Tuned comparison.** Tuned separately and evaluated on the test prompts, the two match (table in our reply to
 Weakness 1).
