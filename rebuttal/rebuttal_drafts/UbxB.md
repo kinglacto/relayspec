@@ -108,8 +108,12 @@ The equivalence is exact with weight decay $0$, as in our recipe. $\blacksquare$
 
 In short: the larger the frozen fusion weights $F$, the larger the learning rate the direct update needs, while the
 maps' best learning rate does not depend on the size of $F$. No one rescales $F$ deliberately, but trained fusion blocks
-differ in scale: the five blocks of the Qwen3-4B DFlash drafter have gains $\lVert F_i\rVert_F/\sqrt{d}$ between 4.1
-and 14.4 (mean 9.4), consistent with the $10\times$ shift of the direct update's optimum below.
+differ in scale. The gains $\lVert F_i\rVert_F/\sqrt{d}$ of the five blocks of the Qwen3-4B DFlash drafter are
+consistent with the shift of the direct update's optimum below:
+
+| Block | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ | Mean |
+|---|---:|---:|---:|---:|---:|---:|
+| Gain $\lVert F_i\rVert_F/\sqrt{d}$ | 14.4 | 8.6 | 11.2 | 8.7 | 4.1 | 9.4 |
 
 The measurements confirm this. The grid is log-spaced around the paper's learning rate for LoRA targets ($10^{-4}$). The table reports mean acceptance length on
 the development split, as a geometric mean over the three targets, with only the learning rate varied:
@@ -134,8 +138,8 @@ acceptance length, geometric mean over the three targets:
 | Direct update, same learning rate | 7.11 | 6.20 | 6.84 |
 | Direct update, learning rate $\times s$ | 7.11 | 7.09 | 7.22 |
 
-The maps need no retuning. At its previous learning rate the direct update loses up to 13% of its acceptance length,
-and multiplying the learning rate by $s$ recovers it, as part 2 predicts.
+The maps need no retuning. At its previous learning rate the direct update loses acceptance length, and multiplying
+the learning rate by $s$ recovers it, as part 2 predicts.
 
 **Tuned comparison.** We re-ran the comparison with each parameterization's learning rate selected separately on
 the development split (grid above). Each configuration was trained twice, on two independently drawn training sets of the same size, and we
@@ -146,7 +150,7 @@ report the mean on the original test prompts:
 | Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
 | Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
 
-Tuned separately, the two match (HM 1.440 vs 1.443), as two exactly equivalent parameterizations must. We will report this tuned comparison in place of the single-learning-rate ablation.
+Tuned separately, the two match (HM column), as two exactly equivalent parameterizations must. We will report this tuned comparison in place of the single-learning-rate ablation.
 
 ## Weakness 2
 
@@ -215,14 +219,21 @@ three LoRA targets, with only the learning rate varied:
 
 The maps reach their best at the paper's learning rate. The direct update needs a $10\times$ larger one.
 
-**Tuned comparison.** Tuned separately and evaluated on the test prompts, the two match (HM 1.440 vs 1.443; table in our
-reply to Weakness 1).
+**Tuned comparison.** Tuned separately and evaluated on the test prompts, the two match (table in our reply to
+Weakness 1).
 
-**Ranks and conditioning.** Every fusion matrix $F$ and every block $F_i$ of all three released DFlash drafters
-(Qwen3-4B, Qwen3-8B, Llama-3.1-8B) is full rank, and so is the Qwen3-4B EAGLE-3 fusion (`torch.linalg.matrix_rank`,
-FP64). The blocks $F_i$ of the Qwen3-4B DFlash drafter have condition numbers $\kappa(F_i)$ between $3.6\times10^{4}$
-and $1.2\times10^{6}$. Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches
-the same throughput as the tuned direct update.
+**Ranks and conditioning.** Every fusion matrix $F$ and every block $F_i$ is full rank (`torch.linalg.matrix_rank`,
+FP64):
+
+| Drafter | Rank of each block $F_i$ | Rank of $F$ | $\kappa(F_i)$ per block |
+|---|---|---:|---|
+| Qwen3-4B DFlash | 2560 (all 5) | 2560 | $1.2{\times}10^{6}$, $7.0{\times}10^{4}$, $9.5{\times}10^{4}$, $3.6{\times}10^{4}$, $8.0{\times}10^{4}$ |
+| Qwen3-8B DFlash | 4096 (all 5) | 4096 | $1.6{\times}10^{6}$, $2.2{\times}10^{5}$, $3.6{\times}10^{5}$, $6.2{\times}10^{5}$, $3.9{\times}10^{5}$ |
+| Llama-3.1-8B DFlash | 4096 (all 5) | 4096 | $4.2{\times}10^{5}$, $3.9{\times}10^{4}$, $8.7{\times}10^{5}$, $1.8{\times}10^{4}$, $1.3{\times}10^{5}$ |
+| Qwen3-4B EAGLE-3 | 2560 (all 3) | 2560 | $3.2{\times}10^{4}$, $1.3{\times}10^{5}$, $3.7{\times}10^{4}$ |
+
+Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches the same throughput as
+the tuned direct update.
 
 **What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes the
 optimization invariant to the scale of the frozen drafter weights (Proposition A), so one learning rate serves across
