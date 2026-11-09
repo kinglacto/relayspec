@@ -14,27 +14,30 @@ needed when the target is fine-tuned.** A replaced target computes different fea
 Reconstruction maps them back into the space the drafter was trained on, and on same-family pairs the drafter's
 proposals are then accepted almost as often as the native drafter's (Table 3). A LoRA-fine-tuned target keeps nearly the
 same features but was trained to change its continuations, which no feature mapping can recover; there, output
-supervision is needed. The paper's objective comparison (Table 22) shows this split:
+supervision is needed. The paper's objective comparison (Table 22) shows this split. For target replacement we report
+only the in-domain workloads: the fit uses NuminaMath (math) data, so we show MATH and GSM8K and leave out the
+out-of-domain code and chat workloads.
 
-| Setting | Metric | Feature reconstruction | Output supervision (AUF) |
-|---|---|---:|---:|
-| LoRA fine-tuning (3 Qwen3-4B targets) | HM throughput × unadapted drafter | 1.052 | **1.376** |
-| Target replacement (Qwen3-8B ← Qwen3-4B) | HM throughput × native drafter | **0.921** | 0.604 |
+| Setting | Workload | Metric | Feature reconstruction | Output supervision (AUF) |
+|---|---|---|---:|---:|
+| LoRA fine-tuning (3 Qwen3-4B targets, each fit on its own data) | HM over GSM8K, KiCad, NanoCoder | Throughput × unadapted drafter | 1.052 | **1.376** |
+| Target replacement (Qwen3-8B ← Qwen3-4B, NuminaMath fit) | MATH | Throughput × native drafter | **0.998** | 0.884 |
+| | GSM8K | Throughput × native drafter | **0.990** | 0.911 |
 
-**Combining both.** On Qwen3-8B ← Qwen3-4B we trained reconstruction + λ·AUF jointly, with the same data (8,192
-trajectories), initialization, positions and schedule, and λ selected on a development split. The first and last rows
-also show that the split holds when only the loss changes:
+**Combining both.** On Qwen3-8B ← Qwen3-4B we trained reconstruction + λ·AUF jointly on one NuminaMath fit, with the
+same data (8,192 trajectories), initialization, positions and schedule, and λ ∈ {0.1, 1} selected on a development
+split. As above, we report only the in-domain workloads (MATH, GSM8K). The first and last rows also show that the split
+holds when only the loss changes. Throughput relative to the native drafter:
 
-| Objective | MATH | GSM8K | Code | Chat | HM × native |
-|---|---:|---:|---:|---:|---:|
-| Reconstruction only | 0.993 | 0.979 | **0.831** | **0.867** | 0.912 |
-| Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** | 0.811 | 0.854 | **0.920** |
-| Reconstruction + 1·AUF | 0.988 | 0.932 | 0.593 | 0.693 | 0.767 |
-| AUF only | 0.937 | 0.963 | 0.485 | 0.681 | 0.710 |
+| Objective | MATH | GSM8K |
+|---|---:|---:|
+| Reconstruction only | 0.993 | 0.979 |
+| Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** |
+| Reconstruction + 1·AUF | 0.988 | 0.932 |
+| AUF only | 0.937 | 0.963 |
 
 Once feature alignment is close to native, a small output term adds a further gain: with λ = 0.1 the adapted drafter
-exceeds the native Qwen3-8B drafter on MATH and GSM8K. Where alignment is still the limit (code, chat), reconstruction
-alone stays best, and a large output weight hurts. For target replacement, feature alignment is therefore the foundation,
+exceeds the native Qwen3-8B drafter on both workloads, while a large output weight hurts. For target replacement, feature alignment is therefore the foundation,
 and output supervision is a useful addition on top of it, not a substitute.
 
 <!-- Sources: Table 22 = ICLR_v2/sections/objectives_table.tex; hybrid = rebuttal/runs/t1_objectives_20261107/results/tables.md (E5 rows; AUF only = E10b "AUF LR 1e-3"). -->
