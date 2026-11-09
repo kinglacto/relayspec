@@ -179,7 +179,17 @@ In all 11 cells, the untouched prompts match the original prompts (within 0.01) 
 cohorts, the reverse direction and the cross-family pair. 
 Chat → Chat rows are omitted since no unused prompts remained in the Chat fits' source (UltraFeedback ShareGPT) to use as a new unseen test set.
 
-**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. For the reverse pair, see the "Mixed" rows of the table above. For the
+**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
+three mixed fits (Table 5's and the two new ones) use the same prompts, selected by the Table 5 rule; each new target
+generates its own responses. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
+the data from each domain:
+
+| Fitting data | NuminaMath | CodeAlpaca | UltraFeedback chat | Trajectories | Updates |
+|---|---:|---:|---:|---:|---:|
+| Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
+| One mixed fit (all three pairs) | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
+
+For the reverse pair, see the "Mixed" rows of the table above. For the
 cross-family pair, we fitted one new mixed model and evaluated it on the original Tables 3/4
 prompts. Throughput relative to the native drafter:
 
