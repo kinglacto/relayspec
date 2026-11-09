@@ -11,9 +11,9 @@ interface, with the same architecture, transfers a frozen drafter both to target
 (LoRA-adapted targets) and to targets of a **different** hidden width (replacement targets, including across model
 families). Within that setting, at equal width the two parameterizations indeed share a function class; we prove this
 below and confirm it with a separately tuned control. The analysis also shows what the map
-parameterization provides. Its training is invariant to the scale of the frozen drafter weights, which makes it less
-sensitive to the learning rate, and markedly so across widths (Proposition 1). Across widths, it is the general form of any learned linear
-interface to the new target.
+parameterization provides. Its training is invariant to the scale of the frozen drafter weights, so its learning rate
+does not have to be matched to the drafter (Proposition 1). Across widths, it is what lets the frozen drafter read a
+target of another width.
 
 **Equivalence at equal width.** Write the merged block of stream $i$ as $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$
 (direct update). If $F_i$ is invertible, then
@@ -25,14 +25,9 @@ the released Qwen3-4B DFlash drafter are invertible, with $\sigma_{\min}(F_i)$ b
 $1.3\times10^{-3}$.
 
 **Across widths.** For a target of hidden width $d_t \neq d_r$, the block $F_i \in \mathbb{R}^{d_d\times d_r}$ cannot read
-the new features; for example, $d_r = 2{,}560$ against $d_t = 4{,}096$ for Qwen3-8B. Transfer therefore requires a
-learned input interface. Any linear one, including a directly trained projection $G_i \in \mathbb{R}^{d_d\times d_t}$,
-satisfies
-
-$$G_i = F_iW_i \quad\text{with}\quad W_i = F_i^{-1}G_i \in \mathbb{R}^{d_r\times d_t}.$$
-
-RelaySpec's maps are therefore the general linear form, written in the original target's feature space, where Eq. 5
-supervises every stream.
+the new features; for example, $d_r = 2{,}560$ against $d_t = 4{,}096$ for Qwen3-8B. No update of $F_i$ can change that,
+so transfer requires a learned input interface. RelaySpec's maps $W_i \in \mathbb{R}^{d_r\times d_t}$ are that interface.
+They are written in the original target's feature space, where Eq. 5 supervises every stream.
 
 **Tuned comparison at equal width.** We re-ran the comparison with each parameterization's learning rate selected
 separately on a development split. The grid is log-spaced around the paper's learning rate, from $3\times10^{-5}$ to
@@ -47,10 +42,10 @@ report the mean on the original test prompts:
 Tuned separately, the two match (HM 1.440 vs 1.443), as the equivalence predicts. This includes KiCad, as the reviewer
 anticipated: with its own learning rate the direct update reaches $2.341\times$ against $2.191\times$ for the maps. This
 reverses the +107.5% vs +36.7% gap of Table 21, which arose from evaluating both at a single learning rate. We will
-report this tuned comparison in place of the single-learning-rate ablation. Where the two differ is in how much tuning
-they need.
+report this tuned comparison in place of the single-learning-rate ablation. Where the two differ is in where their
+optimal learning rates lie.
 
-**What the map parameterization provides: robustness to the learning rate.**
+**What the map parameterization provides: a learning rate independent of the drafter's weight scale.**
 
 *Proposition 1 (scale invariance).* Let $L(M)$ be the loss as a function of the merged projection
 $M = [M_1,\dots,M_5]$. The fused context passes through RMSNorm, so $L(sM) = L(M)$ for every $s > 0$. Rescale the frozen
@@ -68,27 +63,18 @@ blocks, $F \mapsto sF$. Then:
   size $\eta$ in $D$ is a step of size $\eta/s$ in $\tilde D$. $\blacksquare$
 
 A map's learning rate is thus measured relative to the identity, independently of the magnitude of the drafter's frozen
-weights, whereas a direct update's learning rate must be matched to that magnitude. The measurements confirm it. Each
-grid is log-spaced around the learning rate the paper uses in that setting: $10^{-4}$ for LoRA targets and $10^{-3}$ for
-cross-model transfer. The tables report mean acceptance length on the development split, as a geometric mean over
-targets, with only the learning rate varied:
+weights, whereas a direct update's learning rate must be matched to that magnitude. The measurements confirm it. The grid
+is log-spaced around the paper's learning rate for LoRA targets ($10^{-4}$). The table reports mean acceptance length on
+the development split, as a geometric mean over the three targets, with only the learning rate varied:
 
-| Equal width (Qwen3-4B LoRA targets) | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ | Worst / best |
-|---|---:|---:|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 | 0.87 |
-| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 | 0.82 |
+| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
+|---|---:|---:|---:|---:|---:|
+| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
+| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
 
-| Across widths (Qwen3-8B ← Qwen3-4B) | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ | $10^{-2}$ | Worst / best |
-|---|---:|---:|---:|---:|---:|---:|
-| Maps $W_i$, from $W_i^0 = [I\;\,0]$ | 3.48 | 4.38 | 4.86 | **4.95** | 4.90 | 0.70 |
-| Directly trained $G_i$, from $G_i^0 = [F_i\;\,0] = F_i[I\;\,0]$ | 2.35 | 3.43 | 4.49 | 4.97 | **5.07** | 0.46 |
-
-In both settings the direct parameterization's optimum lies at a larger learning rate than the maps': $10\times$ larger at
-equal width and $3.3\times$ larger across widths, as Proposition 1 predicts. Away from its optimum the direct
-parameterization degrades faster, most strongly across widths. There, the maps stay within 2% of their best from
-$10^{-3}$ to $10^{-2}$, while the direct projection loses up to 54% and reaches or slightly exceeds the maps' level only at
-the largest learning rates. RelaySpec is therefore far less dependent on a learning-rate search, which matters when one
-drafter is adapted to many targets.
+The maps reach their best at the paper's learning rate. The direct update's optimum lies at a $10\times$ larger learning
+rate, as Proposition 1 predicts: its learning rate has to be retuned to the scale of $F$, whereas a map's learning rate
+carries over across drafters and blocks of different weight scale.
 
 ## Weakness 2
 
@@ -138,19 +124,16 @@ The near-native result therefore does not depend on matching the fitting domain 
 
 > In Table 21, how sensitive is the direct fusion-projection baseline to its learning rate or optimizer settings? Can you report a tuned comparison and, ideally, the ranks or conditioning of the frozen F_i blocks? This would clarify what advantage is specific to learning W_i.
 
-**Sensitivity.** The direct update is more sensitive to the learning rate than the maps, and its optimum is shifted
-to a $10\times$ larger learning rate, as Proposition 1 (our reply to Weakness 1) predicts. The table reports mean
-acceptance length on the development split, as a geometric mean over the three LoRA targets, with only the learning rate
-varied:
+**Sensitivity.** The direct update's optimum is shifted to a $10\times$ larger learning rate, as Proposition 1 (our reply
+to Weakness 1) predicts. The table reports mean acceptance length on the development split, as a geometric mean over the
+three LoRA targets, with only the learning rate varied:
 
-| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ | Worst / best |
-|---|---:|---:|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 | 0.87 |
-| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 | 0.82 |
+| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
+|---|---:|---:|---:|---:|---:|
+| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
+| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
 
-The maps reach their best at the paper's learning rate. The direct update needs $10\times$ more. Across widths the
-difference is larger: worst/best 0.70 for the maps against 0.46 for a directly trained projection (second table in our
-reply to Weakness 1).
+The maps reach their best at the paper's learning rate. The direct update needs a $10\times$ larger one.
 
 **Tuned comparison.** Tuned separately and evaluated on the test prompts, the two match (HM 1.440 vs 1.443; table in our
 reply to Weakness 1).
@@ -162,8 +145,9 @@ frozen $F_i$ reaches the same throughput as the tuned direct update.
 
 **What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes the
 optimization invariant to the scale of the frozen drafter weights (Proposition 1), so one learning rate serves across
-blocks and drafters of different weight scale. Across widths, $W_i$ is the general form of any learned linear interface, written in the original
-target's feature space, where each stream has its own supervised target.
+blocks and drafters of different weight scale. Across widths, $W_i$ is the learned input interface that lets the frozen
+drafter read a target of another width, written in the original target's feature space, where each stream has its own
+supervised target.
 
 ## Question 2
 
