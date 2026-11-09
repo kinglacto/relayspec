@@ -121,9 +121,9 @@ with the recipe unchanged. A mixed fit has the same size and number of updates a
 data from each domain.
 
 On the original Tables 3/4 prompts, the single mixed fit removes most of the Table 4 gap of the NuminaMath fit and stays
-close to the domain-matched fits:
+close to the in-domain fits:
 
-| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | One mixed fit |
+| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | In-domain fit | One mixed fit |
 |---|---:|---:|---:|
 | MATH | **0.946** | **0.946** (NuminaMath) | 0.919 |
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |

@@ -221,7 +221,7 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 
 For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Tables 3/4 prompts. Throughput relative to the native drafter:
 
-| Qwen3-4B ← Qwen3-8B, original prompts | Domain-matched fit | Mixed fit | Mixed fit − best other fit |
+| Qwen3-4B ← Qwen3-8B, original prompts | In-domain fit | Mixed fit | Mixed fit − best other fit |
 |---|---:|---:|---:|
 | MATH | **0.965** (NuminaMath) | 0.929 | −0.036 |
 | GSM8K | **0.960** (NuminaMath) | 0.940 | −0.020 |
@@ -232,7 +232,7 @@ For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Ta
 
 For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
-| Llama3.1-8B ← Qwen3-4B | Domain-matched fit | Mixed fit | Mixed fit − domain-matched fit |
+| Llama3.1-8B ← Qwen3-4B | In-domain fit | Mixed fit | Mixed fit − in-domain fit |
 |---|---:|---:|---:|
 | MATH | **0.946** (NuminaMath) | 0.919 | −0.027 |
 | GSM8K | **0.710** (NuminaMath) | 0.709 | −0.001 |
@@ -247,9 +247,8 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 |---|---:|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 | −0.004 |
 | Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 | −0.008 |
-| Mean | 0.784 | 0.856 | 0.850 | −0.006 |
 
- [TODO: add summary] Mixed fit therefore comes close to the domain-matched fit on every workload, without knowing the
+ [TODO: add summary] Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the
 workload in advance.
 
 ## Question 1
