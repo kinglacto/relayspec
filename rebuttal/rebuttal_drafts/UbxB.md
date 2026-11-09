@@ -130,6 +130,20 @@ The maps reach their best at the paper's learning rate. The direct update's opti
 rate, as part 2 of Proposition A predicts: its learning rate has to be matched to the scale of $F$, whereas a map's
 learning rate does not.
 
+**Direct test of Proposition A.** We multiplied the frozen fusion of the Qwen3-4B DFlash drafter by $s = 8$ and
+$s = 1/8$. This leaves the drafter's function unchanged but changes its weight scale. We then retrained both
+parameterizations on the same data, each target at its own $s = 1$ development-selected learning rate. Development
+acceptance length, geometric mean over the three targets:
+
+| | $s = 1$ | $s = 8$ | $s = 1/8$ |
+|---|---:|---:|---:|
+| Maps, same learning rate | 7.19 | 7.16 | 7.14 |
+| Direct update, same learning rate | 7.11 | 6.20 | 6.84 |
+| Direct update, learning rate $\times s$ | 7.11 | 7.09 | 7.22 |
+
+The maps need no retuning. At its previous learning rate the direct update loses up to 13% of its acceptance length,
+and multiplying the learning rate by $s$ recovers it (7.09 and 7.22 against 7.11), as part 2 predicts.
+
 **Tuned comparison.** We re-ran the comparison with each parameterization's learning rate selected separately on
 the development split (grid above). Each configuration was trained twice, on two independently drawn training sets of the same size, and we
 report the mean on the original test prompts:
