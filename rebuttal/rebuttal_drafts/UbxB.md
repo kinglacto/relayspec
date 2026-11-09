@@ -219,19 +219,19 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 | Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
 | One mixed fit (all three pairs) | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
 
-For Qwen3-4B ← Qwen3-8B: mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
+For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
 
-| Qwen3-4B ← Qwen3-8B, mixed fit | Fresh prompts | Original prompts (Tables 3/4) | Absolute difference |
+| Qwen3-4B ← Qwen3-8B, original prompts | Domain-matched fit | Mixed fit | Mixed fit vs best (absolute difference) |
 |---|---:|---:|---:|
-| MATH | 0.974 | 0.929 | 0.045 |
-| GSM8K | 0.957 | 0.940 | 0.017 |
-| LiveCodeBench | 0.876 | 0.868 | 0.008 |
-| CodeAlpaca | 0.895 | 0.911 | 0.016 |
-| Chat | 0.956 | 0.913 | 0.043 |
+| MATH | **0.965** (NuminaMath) | 0.929 | 0.036 |
+| GSM8K | **0.960** (NuminaMath) | 0.940 | 0.020 |
+| LiveCodeBench | **0.882** (CodeAlpaca) | 0.868 | 0.014 |
+| CodeAlpaca | 0.905 (CodeAlpaca) | **0.911** | 0.000 |
+| Chat | 0.903 (UltraFeedback) | **0.913** | 0.000 |
 
 For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
-| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | Mixed fit | Mixed fit vs best (absolute difference) |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath fit | Domain-matched fit | Mixed fit | Mixed fit vs best (absolute difference) |
 |---|---:|---:|---:|---:|
 | MATH | **0.946** | **0.946** (NuminaMath) | 0.919 | 0.027 |
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 | 0.001 |
