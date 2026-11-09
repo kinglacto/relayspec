@@ -58,6 +58,8 @@ TREES = [
     ('experiments/phase1_eagle_auf_20260916', 1, {'.py'}), ('experiments/phase1_extensions_20260916', 1, {'.py'}),
     ('experiments/dflash_extensions_20260916', 1, {'.py'}), ('experiments/dflash_reconstruction_20260913', 1, {'.py'}),
     ('experiments/dflash_ready_20260913', 1, {'.sh'}), ('experiments/dflash_ready_20260913/compat/EAGLE', None, {'.py'}),
+    # X5 (Qwen3-8B LoRA LR sweep): the paper's 8B model/objective/common (fit_lora.load_model(size='8b')), unchanged
+    ('experiments/dflash_qwen8b_20260913', 1, {'.py'}),
 ]
 SKIP_PARTS = {'__pycache__', '.git', 'results', 'measurements', 'outputs', 'cache', 'runs', 'logs'}
 MAX_BYTES = 8 << 20

@@ -1,0 +1,17 @@
+{
+ "scope": "8b_math",
+ "checked_records": 0,
+ "candidate_union": 0,
+ "errors": [],
+ "approved_records": {},
+ "inventory_sha256": {
+  "43": "fed853e5d4b39c67b40a4b793cbf6584bd7a8d1d9bbf684ce18116516c6977d5",
+  "44": "c441c89fba233a5b8fd732c656dff3a10ecc84fce54d15272855c1d400a1a04b"
+ },
+ "preflight": false,
+ "manual_audit": true,
+ "full_gpu_release": false,
+ "passed": true,
+ "qualification": "X5: the approved reuse set is empty by construction (every 8B cache was purged; all subset-43 records are regenerated).",
+ "review": "Empty approval; required only because bind_selected.py takes a reuse audit argument (E9's pattern)."
+}

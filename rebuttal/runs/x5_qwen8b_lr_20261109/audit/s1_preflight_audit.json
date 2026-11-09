@@ -1,0 +1,117 @@
+{
+ "passed": true,
+ "report": {
+  "8b_codealpaca": {
+   "feature_shapes": [
+    [
+     105,
+     20480
+    ],
+    [
+     111,
+     20480
+    ],
+    [
+     1237,
+     20480
+    ]
+   ],
+   "key": "d4db36d607472371f23413cad01e2cbecfe3d373643f798c8e4104787e1b4dbd",
+   "problems": [],
+   "rollouts": [
+    {
+     "cap": 64,
+     "finish": "length",
+     "id": "codealpaca/train/2521",
+     "ok": true,
+     "tokens": 64
+    },
+    {
+     "cap": 1,
+     "finish": "length",
+     "id": "codealpaca/train/15323",
+     "ok": true,
+     "tokens": 1
+    },
+    {
+     "cap": 256,
+     "finish": "stop",
+     "id": "codealpaca/train/13227",
+     "ok": true,
+     "tokens": 59
+    },
+    {
+     "cap": 4096,
+     "finish": "stop",
+     "id": "codealpaca/train/104",
+     "ok": true,
+     "tokens": 948
+    }
+   ],
+   "unchecked_artifacts": [],
+   "versions": {
+    "peft": "0.20.0",
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "vllm": "0.28.0+cu129"
+   }
+  },
+  "8b_math": {
+   "feature_shapes": [
+    [
+     146,
+     20480
+    ],
+    [
+     241,
+     20480
+    ],
+    [
+     458,
+     20480
+    ]
+   ],
+   "key": "26f617b2863af8f4d7f274487ba0342cbd29ac383972cd25fd27b12e53890830",
+   "problems": [],
+   "rollouts": [
+    {
+     "cap": 64,
+     "finish": "length",
+     "id": "c2025952923b90a867546ac35d656e436363274b6c0de5083ebc23aef9cde187",
+     "ok": true,
+     "tokens": 64
+    },
+    {
+     "cap": 1,
+     "finish": "length",
+     "id": "fd6232ceffc62f6cb5ee42b02482af54bc7c792d47384f210614343cfd6d748b",
+     "ok": true,
+     "tokens": 1
+    },
+    {
+     "cap": 256,
+     "finish": "stop",
+     "id": "bfb4c25650823003630bb2257aadd129510198027dd1594159a54577e8db0286",
+     "ok": true,
+     "tokens": 142
+    },
+    {
+     "cap": 4096,
+     "finish": "stop",
+     "id": "2605a6bda318da86c3798e0f6f6342d8ae16a8e062d66e930a2a5f6aa8fd19c8",
+     "ok": true,
+     "tokens": 212
+    }
+   ],
+   "unchecked_artifacts": [],
+   "versions": {
+    "peft": "0.20.0",
+    "torch": "2.13.0+cu129",
+    "transformers": "5.16.1",
+    "vllm": "0.28.0+cu129"
+   }
+  }
+ },
+ "stage": "s1_preflight",
+ "timestamp": "2026-11-09T16:07:10Z"
+}

@@ -1,0 +1,83 @@
+{
+ "package": {
+  "x5/build_dev_split.py": "d8e9d15527a6e5988e7c1a8f0dd74b1ef30de958b1e9454b8be6a40e06c55829",
+  "x5/make_jobs.py": "f2fbd59ec389485ff7cd1771d04c5c90722eae73058b6153a9d13f365e57891a",
+  "x5/rebuttal/runs/x5_qwen8b_lr_20261109/data/dev/8b_codealpaca_dev.json": "c54bc759f748a69d6973098097ed3d3cd790a6b86c26249ce8bb445cb2aebd4c",
+  "x5/rebuttal/runs/x5_qwen8b_lr_20261109/data/dev/8b_math_dev.json": "863500d8354c507e127a69a6e0164e7ea0106c6bef87826452e39dce23256523",
+  "x5/test_cpu.py": "ac7b30fb78554cc2b353dbe361e092713291deca1306dce08fa4aa58b7a79375",
+  "x5/x5_audit.py": "3acda8513af639c870f9cf141ffbf18e43b38947cd3df089e40e59666a7bbb7b",
+  "x5/x5_bind.py": "d1a60409271b208fd26bb8aa9e5c6fb660c851dd1eb1d3474d128bef71f1b704",
+  "x5/x5_common.py": "fbac513c27ad60a2244d51d905767bc3b6a71b9318abfa2e7d69cf221c382379",
+  "x5/x5_eval.py": "a8c9319c7bd00db2c8619da2d7c75a05d699d536ede53d587abc89bd7fde3bd7",
+  "x5/x5_fit.py": "b2f58c93b83a6bf0389bdf19e83ad3073e1fa61102e705ab15d866fb1dc53ca8",
+  "x5/x5_s1.py": "e87c3604eafee6eb7382f5edce0ed556f4b074b7381b30162b80e4397f25caa7",
+  "x5/x5_stage.py": "e590f45b1897b84c31a1ac2d49979e5a54f555e6568ac2ec6c438d75e37d7c9f"
+ },
+ "passed": true,
+ "tests": {
+  "T1": {
+   "passed": true,
+   "result": {
+    "pinned": 19
+   }
+  },
+  "T2": {
+   "passed": true,
+   "result": {
+    "bind": 1,
+    "collector": 4
+   }
+  },
+  "T3": {
+   "passed": true,
+   "result": {
+    "lines": [
+     103,
+     119,
+     162,
+     203
+    ]
+   }
+  },
+  "T4": {
+   "passed": true,
+   "result": {
+    "export_bit_identical": true,
+    "forward_bit_identical": false,
+    "forward_max_abs": 13.1875,
+    "forward_max_abs_diff": 0.0625,
+    "forward_rel_l2": 0.0037412671372294426,
+    "params_delta": 83886080,
+    "params_maps": 83886080
+   }
+  },
+  "T5": {
+   "passed": true,
+   "result": {
+    "codealpaca": {
+     "candidates": 8302,
+     "dev": 64
+    },
+    "math": {
+     "candidates": 672,
+     "dev": 64
+    }
+   }
+  },
+  "T6": {
+   "passed": true,
+   "result": {
+    "8b_codealpaca": "ok",
+    "8b_math": "ok"
+   }
+  },
+  "T7": {
+   "passed": true,
+   "result": {
+    "local_meta": 2,
+    "spec": "identical"
+   }
+  }
+ },
+ "timestamp": "2026-11-09T15:54:06Z"
+}

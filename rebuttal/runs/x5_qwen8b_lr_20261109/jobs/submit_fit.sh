@@ -1,0 +1,27 @@
+#!/bin/bash
+# X5 stage fit
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p /home/yashas.kotre/spec_decode/rebuttal/logs/x5
+OUT=submitted_fit.txt; : >> "$OUT"
+prev=""
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr3e-5-math.sbatch); echo "x5-fit-maps_full_lr3e-5-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr1e-4-math.sbatch); echo "x5-fit-maps_full_lr1e-4-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr3e-4-math.sbatch); echo "x5-fit-maps_full_lr3e-4-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr1e-3-math.sbatch); echo "x5-fit-maps_full_lr1e-3-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr3e-3-math.sbatch); echo "x5-fit-maps_full_lr3e-3-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr3e-5-math.sbatch); echo "x5-fit-fusion_delta_lr3e-5-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr1e-4-math.sbatch); echo "x5-fit-fusion_delta_lr1e-4-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr3e-4-math.sbatch); echo "x5-fit-fusion_delta_lr3e-4-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr1e-3-math.sbatch); echo "x5-fit-fusion_delta_lr1e-3-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr3e-3-math.sbatch); echo "x5-fit-fusion_delta_lr3e-3-math $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr3e-5-codealpaca.sbatch); echo "x5-fit-maps_full_lr3e-5-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr1e-4-codealpaca.sbatch); echo "x5-fit-maps_full_lr1e-4-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr3e-4-codealpaca.sbatch); echo "x5-fit-maps_full_lr3e-4-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr1e-3-codealpaca.sbatch); echo "x5-fit-maps_full_lr1e-3-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-maps_full_lr3e-3-codealpaca.sbatch); echo "x5-fit-maps_full_lr3e-3-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr3e-5-codealpaca.sbatch); echo "x5-fit-fusion_delta_lr3e-5-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr1e-4-codealpaca.sbatch); echo "x5-fit-fusion_delta_lr1e-4-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr3e-4-codealpaca.sbatch); echo "x5-fit-fusion_delta_lr3e-4-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr1e-3-codealpaca.sbatch); echo "x5-fit-fusion_delta_lr1e-3-codealpaca $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x5-fit-fusion_delta_lr3e-3-codealpaca.sbatch); echo "x5-fit-fusion_delta_lr3e-3-codealpaca $prev" | tee -a "$OUT"
