@@ -228,6 +228,7 @@ For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Ta
 | LiveCodeBench | **0.882** (CodeAlpaca) | 0.868 | −0.014 |
 | CodeAlpaca | 0.905 (CodeAlpaca) | **0.911** | +0.006 |
 | Chat | 0.903 (UltraFeedback) | **0.913** | +0.010 |
+| Mean | 0.923 | 0.912 | −0.011 |
 
 For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
@@ -238,6 +239,7 @@ For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
 | Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 | −0.010 |
+| Mean | 0.670 | 0.808 | 0.803 | −0.004 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
@@ -245,6 +247,7 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 |---|---:|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 | −0.004 |
 | Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 | −0.008 |
+| Mean | 0.784 | 0.856 | 0.850 | −0.006 |
 
  [TODO: add summary] Mixed fit therefore comes close to the domain-matched fit on every workload, without knowing the
 workload in advance.
