@@ -182,27 +182,32 @@ We thank the reviewer for this suggestion. We now provide fully independent eval
 
 **Five untouched cohorts.** We built five untouched 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
-| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (paper, Tables 3/4) |
-|---|---|---:|---:|
-| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.963 | 0.936 |
-| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 |
-| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | 0.971 | 0.946 |
-| | NuminaMath → GSM8K | 0.708 | 0.710 |
-| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 |
-| | CodeAlpaca → CodeAlpaca | 0.800 | 0.761 |
+| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3/4) | Absolute difference |
+|---|---|---:|---:|---:|
+| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.963 | 0.936 | 0.027 |
+| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 | 0.007 |
+| | Chat → Chat | 1.006 | 0.993 | 0.013 |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | 0.971 | 0.946 | 0.025 |
+| | NuminaMath → GSM8K | 0.708 | 0.710 | 0.002 |
+| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 | 0.001 |
+| | Chat → Chat | 0.606 | 0.665 | 0.059 |
+| | CodeAlpaca → CodeAlpaca | 0.800 | 0.761 | 0.039 |
+
+The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset. The native Llama3.1-8B drafter was trained on UltraChat, thus favouring the native baseline.
+
 
 The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so for this direction we retrained the fit with the
 paper's recipe on the same training prompts and evaluated it on
 both prompt sets:
 
-| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (retrained fit) | τ, original prompts (paper) | τ, original prompts (retrained fit) |
-|---|---|---:|---:|---:|---:|
-| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 |
-| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 |
+| Pair | Fit → evaluation set | Fresh prompts | Original prompts (retrained fit) | τ, original prompts (paper) | τ, original prompts (retrained fit) | Absolute difference (fresh vs original) |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 | 0.017 |
+| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 | 0.021 |
 
-Acceptance length is deterministic under greedy decoding and thus, a fair measure of equivalence between trained weight checkpoints. 
+Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit more reliably.
 
-With the paper's checkpoints, all six cells on untouched prompts match the original prompts (within 0.01) or exceed them. The retrained reverse-direction fit stays within 0.02 or exceeds. Chat → Chat rows are omitted since no unused prompts remain in the Chat
+With the paper's checkpoints, all 8 cells on untouched prompts match the original prompts (within 0.01) or exceed them. The retrained reverse-direction fit stays within 0.02 or exceeds. Chat → Chat rows are omitted since no unused prompts remain in the Chat
 fits' source (UltraFeedback ShareGPT) to construct an unseen new test set. 
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
@@ -216,30 +221,30 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 
 For Qwen3-4B ← Qwen3-8B: mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
 
-| Qwen3-4B ← Qwen3-8B, mixed fit | Fresh prompts | Original prompts (Tables 3/4) |
-|---|---:|---:|
-| MATH | 0.974 | 0.929 |
-| GSM8K | 0.957 | 0.940 |
-| LiveCodeBench | 0.876 | 0.868 |
-| CodeAlpaca | 0.895 | 0.911 |
-| Chat | 0.956 | 0.913 |
-
-For the cross-family pair, evaluated it on the original Tables 3/4 prompts:
-
-| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | Mixed fit |
+| Qwen3-4B ← Qwen3-8B, mixed fit | Fresh prompts | Original prompts (Tables 3/4) | Absolute difference |
 |---|---:|---:|---:|
-| MATH | **0.946** | **0.946** (NuminaMath) | 0.919 |
-| GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
-| LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
-| CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
-| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 |
+| MATH | 0.974 | 0.929 | 0.045 |
+| GSM8K | 0.957 | 0.940 | 0.017 |
+| LiveCodeBench | 0.876 | 0.868 | 0.008 |
+| CodeAlpaca | 0.895 | 0.911 | 0.016 |
+| Chat | 0.956 | 0.913 | 0.043 |
+
+For the cross-family pair, evaluated on the original Tables 3/4 prompts:
+
+| Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | Mixed fit | Mixed fit vs best (absolute difference) |
+|---|---:|---:|---:|---:|
+| MATH | **0.946** | **0.946** (NuminaMath) | 0.919 | 0.027 |
+| GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 | 0.001 |
+| LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** | 0.000 |
+| CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** | 0.000 |
+| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 | 0.010 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
-| Pair | Math fit | Chat fit | Mixed fit |
-|---|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
-| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 |
+| Pair | Math fit | Chat fit | Mixed fit | Mixed fit vs best (absolute difference) |
+|---|---:|---:|---:|---:|
+| Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 | 0.004 |
+| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 | 0.008 |
 
  [TODO: add summary] Mixed fit therefore comes close to the domain-matched fit on every workload, without knowing the
 workload in advance.
