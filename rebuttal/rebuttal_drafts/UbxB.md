@@ -218,7 +218,6 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 | Pair | Math fit | Chat fit | One mixed fit |
 |---|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
-| Qwen3-4B ← Qwen3-8B | — | — | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 0.621 | **0.712** | 0.705 |
 
  [TODO: add summary] A per-workload fit is therefore not required.
@@ -270,4 +269,4 @@ Yes. The untouched code cohorts and the reverse and cross-family directions are 
 | Qwen3-8B ← Qwen3-4B only: training-set size and the loss for transfer chosen; 25% coverage, epochs and learning rate re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only |
 | Every other pair (reused recipe, no re-selection) and all evaluation cohorts added later | — | No |
 
-We will add the fresh-cohort table and this provenance list to Appendix A.2.
+We will add this list to Appendix A.2.
