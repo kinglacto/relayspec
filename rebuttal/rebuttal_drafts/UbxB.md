@@ -232,14 +232,14 @@ For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Ta
 
 For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
-| Llama3.1-8B ← Qwen3-4B | NuminaMath fit | Domain-matched fit | Mixed fit | Mixed fit − best other fit |
-|---|---:|---:|---:|---:|
-| MATH | **0.946** | **0.946** (NuminaMath) | 0.919 | −0.027 |
-| GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 | −0.001 |
-| LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
-| CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
-| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 | −0.010 |
-| Mean | 0.670 | 0.808 | 0.803 | −0.004 |
+| Llama3.1-8B ← Qwen3-4B | Domain-matched fit | Mixed fit | Mixed fit − domain-matched fit |
+|---|---:|---:|---:|
+| MATH | **0.946** (NuminaMath) | 0.919 | −0.027 |
+| GSM8K | **0.710** (NuminaMath) | 0.709 | −0.001 |
+| LiveCodeBench | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
+| CodeAlpaca | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
+| Chat | **0.671** (UltraFeedback) | 0.661 | −0.010 |
+| Mean | 0.808 | 0.803 | −0.004 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
