@@ -164,12 +164,12 @@ transfer directions.
 
 | Pair | Fit → fresh cohort | Fresh prompts | Original prompts (paper, Tables 3/4) |
 |---|---|---:|---:|
-| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 |
+| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.963 | 0.936 |
 | | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 |
-| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | **0.971** | 0.946 |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | 0.971 | 0.946 |
 | | NuminaMath → GSM8K | 0.708 | 0.710 |
-| | CodeAlpaca → LiveCodeBench | **0.951** | 0.950 |
-| | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 |
+| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 |
+| | CodeAlpaca → CodeAlpaca | 0.800 | 0.761 |
 
 The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so for this direction we retrained the fit with the
 same recipe on the same 16,384 training prompts (target responses regenerated), fixed in advance, and evaluated it on
@@ -178,13 +178,13 @@ both prompt sets:
 | Pair | Fit → fresh cohort | Fresh prompts | Original prompts (same retrained fit) |
 |---|---|---:|---:|
 | Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 |
-| | CodeAlpaca → LiveCodeBench | **0.912** | 0.891 |
+| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 |
 
 With the paper's checkpoints, all six cells on untouched prompts match the original prompts (within 0.01) or exceed them. The retrained reverse-direction fit stays within 0.02 or exceeds. Chat → Chat rows are omitted since no unused prompts remain in the Chat
 fits' source (UltraFeedback ShareGPT) to construct an unseen new test set. 
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
-three mixed fits (Table 5's and the two added for this rebuttal) use the same prompts, selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
+three mixed fits (Table 5's and the two added for this rebuttal) use the same prompts selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
 the data from each domain. This is the composition of the paper's Table 5 mixed fit, given explicitly:
 
 | Fitting data | NuminaMath | CodeAlpaca | UltraFeedback chat | Trajectories | Updates |
@@ -192,18 +192,17 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 | Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
 | One mixed fit (all three pairs) | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
 
-For the reverse pair, the mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
+For Qwen3-4B ← Qwen3-8B: the mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
 
 | Qwen3-4B ← Qwen3-8B, one mixed fit | Fresh prompts | Original prompts (Tables 3/4) |
 |---|---:|---:|
 | MATH | 0.974 | — |
 | GSM8K | 0.957 | — |
-| LiveCodeBench | **0.876** | 0.868 |
+| LiveCodeBench | 0.876 | 0.868 |
 | CodeAlpaca | 0.895 | — |
-| Chat | **0.956** | 0.913 |
+| Chat | 0.956 | 0.913 |
 
-For the cross-family pair, we fitted one mixed model and evaluated it on the original Tables 3/4 prompts, next to the
-paper's single-domain fits (cells marked * were measured for this rebuttal with the paper's checkpoints):
+For the cross-family pair, we fitted one mixed model and evaluated it on the original Tables 3/4 prompts:
 
 | Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | One mixed fit |
 |---|---:|---:|---:|
@@ -211,20 +210,18 @@ paper's single-domain fits (cells marked * were measured for this rebuttal with 
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
-| Chat (canonical evaluator, Table 4) | 0.527 | **0.670*** (Chat) | 0.661 |
-| Chat (matched harness, Table 3) | 0.521* | **0.665** (Chat) | 0.652 |
+| Chat (canonical evaluator, Table 4) | 0.527 | **0.670**(Chat) | 0.661 |
+| Chat (matched harness, Table 3) | 0.521 | **0.665** (Chat) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
 | Pair | Math fit | Chat fit | One mixed fit |
 |---|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B | 0.946† | **0.998**† | 0.994 |
+| Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
 | Qwen3-4B ← Qwen3-8B | — | — | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 0.621 | **0.712** | 0.705 |
 
-† Same Spec-Bench runs as Table 5, which reports only the mixed fit.
-
-On Spec-Bench, the mixed fit is within a point of the best single-domain fit on both pairs that have them. A per-workload fit is therefore not required.
+ [TODO: add summary] A per-workload fit is therefore not required.
 
 ## Question 1
 
@@ -265,15 +262,12 @@ while the direct update's moves with it (direct test in our reply to Weakness 1)
 
 > Can you provide a fully untouched evaluation cohort for code and at least one additional transfer direction, with the fitting recipe fixed in advance? It would also help to specify which method-design choices were informed by the prompts used in Tables 3–4. These results would materially affect my confidence in the transfer claims.
 
-Yes. The untouched code cohorts and the reverse and cross-family directions are given above, and every pair evaluated
-there changes the target's hidden width. The design choices used these prompts as follows:
+Yes. The untouched code cohorts and the reverse and cross-family directions are given above. The design choices used these prompts as follows:
 
-| Design choice | Prompts that informed it | Overlap with the Tables 3–4 prompts |
+| Cross-model transfer: what was decided | On which prompts | Tables 3–4 prompts used? |
 |---|---|---|
-| Map placement, initialization, 25% position coverage, loss form | 128 held-out NuminaMath problems | None |
-| Qwen3-8B ← Qwen3-4B training size, 25% vs 50% / 100% coverage, objective, three epochs and LR 1e-3 (confirmed), identity vs Xavier initialization (Xavier kept) | The Tables 3–4 cohorts of that pair (disclosed in Appendix A.2) | Yes, that pair only |
-| Recipe of Qwen3-4B ← Qwen3-8B, Llama3.2-3B ← Llama3.1-8B, Llama3.1-8B ← Qwen3-4B | None: the recipe above, reused without re-selection | None |
-| Matched-domain Chat and CodeAlpaca cohorts | Frozen before fitting; used only for the final evaluation | None |
-| The five fresh cohorts above | Built after the recipe was frozen; never used for any choice | None |
+| The maps (one per stream, in front of the frozen fusion, Xavier initialization) and the starting recipe (reconstruction loss of Eq. 5, 25% of positions, three epochs, learning rate $10^{-3}$) | 128 held-out NuminaMath problems from the first math-transfer experiment | No |
+| Qwen3-8B ← Qwen3-4B only: training-set size and the loss for transfer chosen; 25% coverage, epochs and learning rate re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only |
+| Every other pair (reused recipe, no re-selection) and all evaluation cohorts added later | — | No |
 
 We will add the fresh-cohort table and this provenance list to Appendix A.2.
