@@ -1,0 +1,62 @@
+{
+ "Qwen3-4B DFlash": {
+  "file": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/draft/model.safetensors",
+  "file_sha256": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4",
+  "tensor": "fc.weight",
+  "shape": [
+   2560,
+   12800
+  ],
+  "device": "cuda",
+  "dtype": "float64",
+  "block_ranks": [
+   2560,
+   2560,
+   2560,
+   2560,
+   2560
+  ],
+  "whole_rank": 2560,
+  "all_full_rank": true
+ },
+ "Qwen3-8B DFlash": {
+  "file": "/tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_8b/draft/model.safetensors",
+  "file_sha256": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080",
+  "tensor": "fc.weight",
+  "shape": [
+   4096,
+   20480
+  ],
+  "device": "cuda",
+  "dtype": "float64",
+  "block_ranks": [
+   4096,
+   4096,
+   4096,
+   4096,
+   4096
+  ],
+  "whole_rank": 4096,
+  "all_full_rank": true
+ },
+ "Llama-3.1-8B DFlash": {
+  "file": "/tmp/yashas.kotre/spec_decode/model_staging/phase2_llama/llama8-draft/model.safetensors",
+  "file_sha256": "738b12235328a8f3323b69e7d56bb7847c70908481fb86a209d12ca9d6cc1f3c",
+  "tensor": "fc.weight",
+  "shape": [
+   4096,
+   20480
+  ],
+  "device": "cuda",
+  "dtype": "float64",
+  "block_ranks": [
+   4096,
+   4096,
+   4096,
+   4096,
+   4096
+  ],
+  "whole_rank": 4096,
+  "all_full_rank": true
+ }
+}
