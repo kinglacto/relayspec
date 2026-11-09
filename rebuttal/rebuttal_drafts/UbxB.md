@@ -161,23 +161,30 @@ transfer directions.
 
 **Five untouched cohorts.** We built five new 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
-| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (paper, Tables 3/4) |
-|---|---|---:|---:|
-| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 |
-| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 |
-| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | **0.929** | 0.905 |
-| | CodeAlpaca → LiveCodeBench | **0.912** | 0.882 |
-| | Mixed → MATH | **0.974** | 0.965 |
-| | Mixed → GSM8K | 0.957 | 0.960 |
-| | Mixed → Chat | **0.956** | 0.903 |
-| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | **0.971** | 0.946 |
-| | NuminaMath → GSM8K | 0.708 | 0.710 |
-| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 |
-| | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 |
+| Pair | Fit → fresh cohort | × native, fresh prompts | × native, original prompts (Tables 3/4) | τ ratio, fresh | τ ratio, original |
+|---|---|---:|---:|---:|---:|
+| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 | 0.935 | — |
+| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 | 0.941 | 0.944 |
+| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | **0.919** | 0.909 |
+| | CodeAlpaca → LiveCodeBench | **0.912** | 0.891 | 0.868 | 0.877 |
+| | Mixed → MATH | 0.974 | — | 0.940 | — |
+| | Mixed → GSM8K | 0.957 | — | 0.932 | — |
+| | Mixed → Chat | **0.956** | 0.913 | **0.952** | 0.940 |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | **0.971** | 0.946 | **0.965** | 0.904 |
+| | NuminaMath → GSM8K | 0.708 | 0.710 | 0.702 | 0.728 |
+| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 | 0.998 | 0.993 |
+| | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 | **0.793** | 0.737 |
 
-In all 11 cells, the untouched prompts match the original prompts (within 0.01) or exceed them. This covers both code
-cohorts, the reverse direction and the cross-family pair. 
-Chat → Chat rows are omitted since no unused prompts remained in the Chat fits' source (UltraFeedback ShareGPT) to use as a new unseen test set.
+τ ratio is the drafter's acceptance length divided by the native drafter's on the same prompts; it does not depend on
+timing. The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this direction uses new fits, evaluated on
+both prompt sets with the recipe fixed in advance: the CodeAlpaca fit repeats the paper's recipe on the paper's training
+data, and the mixed fit applies the paper's recipe to the mixed data of Table 5. The other two pairs use the paper's
+checkpoints and Tables 3/4 values.
+
+On the untouched prompts, transfer matches the original prompts (within 0.01) or exceeds them in 8 of 9 measured cells
+by throughput and in 7 of 8 by acceptance length, covering both code cohorts, the reverse direction and the cross-family
+pair. Chat → Chat rows are omitted: no unused prompts remain in the Chat fits' source (UltraFeedback ShareGPT), and the
+only fresh chat prompts (UltraChat) come from a different source, so these cells would not be same-dataset.
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
 three mixed fits (Table 5's and the two new ones) use the same prompts, selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
