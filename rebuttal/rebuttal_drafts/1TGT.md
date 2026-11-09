@@ -130,7 +130,6 @@ close to the domain-matched fits:
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
 | Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 |
-| Chat | 0.522 | **0.665** (UltraFeedback) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
 
