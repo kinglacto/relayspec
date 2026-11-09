@@ -131,7 +131,7 @@ We have added these results to the paper.
 
 **Cross family transfer and Llama chat (66.5%):**
 - **Hardest pair:** Llama is a different model family with a different tokenizer.
-- **Strong native baseline on chat:** the native Llama drafter was trained on UltraChat chat data, which also explains the fresh chat result (0.606, the fresh chat prompts come from UltraChat).
+- **Fresh chat result (0.606):** The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset, a different prompt source from the Chat fits' training data. The native Llama3.1-8B drafter is known to have been trained on UltraChat and thus keeps its acceptance length there, while the mapped drafter's drops.
 - **Not caused by the fitting data:** a new fit on mixed math, code and chat data reaches 0.652 on chat, the same as the chat only fit, and matches the code fits (LiveCodeBench 0.960, CodeAlpaca 0.767).
 - **Still faster than autoregressive decoding:** in every Spec-Bench category, for all three pairs (Table E).
 

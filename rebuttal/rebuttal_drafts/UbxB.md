@@ -171,7 +171,7 @@ All evaluations in this reply use greedy decoding (temperature 0), and every pap
 | | Chat → Chat | 0.606 | 0.665 | −0.059 |
 
 
-The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset. The native Llama3.1-8B drafter was trained on UltraChat, thus favouring the native baseline.
+The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset, a different prompt source from the Chat fits' training data. The native Llama3.1-8B drafter is known to have been trained on UltraChat and thus keeps its acceptance length there, while the mapped drafter's drops.
 
 The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this was refit with the exact paper recipe:
 
