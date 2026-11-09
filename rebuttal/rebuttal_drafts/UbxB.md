@@ -43,7 +43,7 @@ s\,\nabla L(sM) \;=\; \nabla L(M)
 \nabla L(sM) \;=\; \tfrac{1}{s}\,\nabla L(M).
 $$
 
-*Proposition A.* Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. By the lemma this leaves the drafter
+*Proposition A* (idealized: $\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient clipping). Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. By the lemma this leaves the drafter
 unchanged. Then:
 1. **Maps.** The training problem in $W$ is unchanged, with identical gradients. Every optimizer, at every learning rate,
    follows the same trajectory, so the optimal learning rate does not depend on $s$.
@@ -103,7 +103,8 @@ the best learning rate on $sF$ is $s$ times the best learning rate on $F$:
 $$
 \eta^*(s) \;=\; s\,\eta^*(1).
 $$
-The equivalence is exact with weight decay $0$, as in our recipe. $\blacksquare$
+Both parts are exact in this idealized setting. Our recipe uses weight decay $0$ but small nonzero $\epsilon$ and gradient
+clipping, so there they hold approximately; the direct test below measures how closely. $\blacksquare$
 
 In short: the larger the frozen fusion weights $F$, the larger the learning rate the direct update needs, while the
 maps' best learning rate does not depend on the size of $F$. No one rescales $F$ deliberately, but trained fusion blocks
