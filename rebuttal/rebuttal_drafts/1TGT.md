@@ -13,7 +13,7 @@ Based on our empirical results: **feature alignment suffices when the target is 
 needed when the target is fine-tuned.** A replaced target computes different features.
 Reconstruction maps them back into the space the drafter was trained on, and on same-family pairs the drafter's
 proposals are then accepted almost as often as the native drafter's (Table 3). A LoRA-fine-tuned target keeps nearly the
-same features but was trained to change its continuations, which no feature mapping can recover; there, output
+same features but was trained to change its continuations, which no feature mapping can recover and thus output
 supervision is needed. The paper's objective comparison (Table 22) shows this split. For target replacement the fit uses
 NuminaMath (math) data, so MATH and GSM8K are in domain and Code and Chat are out of domain:
 
@@ -27,12 +27,12 @@ NuminaMath (math) data, so MATH and GSM8K are in domain and Code and Chat are ou
 
 Reconstruction leads in domain and keeps working outside its fitting domain, where output supervision collapses.
 
-**Combining both.** On Qwen3-8B ← Qwen3-4B we trained reconstruction + λ·AUF jointly on one NuminaMath fit, with the
-same data (8,192 trajectories), initialization, positions and schedule, and λ ∈ {0.1, 1} selected on a development
+**Combining reconstruction and output supervision** On Qwen3-8B ← Qwen3-4B we trained reconstruction + λ·AUF jointly on one NuminaMath fit, with the
+same data, initialization, positions and schedule, and λ ∈ {0.1, 1} selected on a development
 split. The first and last rows also show that the split holds when only the loss changes. Throughput relative to the
 native drafter:
 
-| Objective | MATH (in domain) | GSM8K (in domain) | Code (out of domain) | Chat (out of domain) |
+| Objective | MATH | GSM8K | Code | Chat |
 |---|---:|---:|---:|---:|
 | Reconstruction only | 0.993 | 0.979 | **0.831** | **0.867** |
 | Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** | 0.811 | 0.854 |
