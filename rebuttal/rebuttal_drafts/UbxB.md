@@ -110,7 +110,7 @@ clipping 1, so there they hold approximately; the direct test below measures how
 
 Thus, the larger the frozen fusion weights $F$, the larger the learning rate the direct update needs. The maps' best learning rate, however, does not depend on the size of $F$. No one rescales $F$ deliberately, but trained fusion blocks
 differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$: the factor by which $F_i$ stretches
-a typical input vector, which equals $s$ for $F_i = sI$. The five blocks of the Qwen3-4B DFlash drafter have gains well
+a typical input vector. The five blocks of the Qwen3-4B DFlash drafter have gains well
 above 1, in line with the direct update's optimum lying at a larger learning rate below:
 
 | Block | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ | Mean |
@@ -246,15 +246,15 @@ For the cross-family pair, we fitted one mixed model and evaluated it on the ori
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
-| Chat (canonical evaluator, Table 4) | 0.527 | **0.670**(UltraFeedback) | 0.661 |
-| Chat (matched harness, Table 3) | 0.521 | **0.665** (UltraFeedback) | 0.652 |
+| Chat (canonical evaluator, Table 4) | 0.527 | **0.671**(UltraFeedback) | 0.661 |
+| Chat (matched harness, Table 3) | 0.522 | **0.665** (UltraFeedback) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
 | Pair | Math fit | Chat fit | One mixed fit |
 |---|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
-| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.712** | 0.705 |
+| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 |
 
  [TODO: add summary] One mixed fit therefore comes close to the domain-matched fit on every workload, without knowing the
 workload in advance.

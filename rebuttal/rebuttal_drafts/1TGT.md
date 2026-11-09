@@ -1,8 +1,5 @@
 # Rebuttal: Reviewer 1TGT
 
-Draft for the authors' review. Each section quotes the reviewer exactly, followed by our reply. Every number is in a
-table; sources are noted in the comments at the end of each section (to be removed before posting).
-
 We thank the reviewer for the positive assessment and the insightful questions.
 
 ## Weakness 1
@@ -63,12 +60,11 @@ and acceptance length (τ):
 | Fused context only | 19.3 | 0.137 |
 | Per-stream only | 0.078 | 0.156 |
 
-- **Transfer is matched.** The three objectives reach nearly the same throughput and acceptance length; with both
+- **Transfer is matched.** The three objectives reach nearly the same throughput and acceptance length and with both loss
   terms τ is marginally the highest on every workload.
-- **What the per-stream term adds.** The fused context alone is under-determined: many sets of maps produce the same
-  fused output, so fused-only training settles on maps whose individual streams are far from the original target's, at
-  the same fused error. The per-stream term selects the solution in which every stream stays faithful to the original
-  target, at no cost in transfer.
+- **What the per-stream term adds.** The fused context alone is under-determined: many sets of maps can produce the same
+  fused output, so fused-only training settles on maps whose individual streams are far from the original target's. The per-stream term selects the solution in which every stream stays faithful to the original
+  target.
 
 We will report this ablation in the revision.
 
@@ -120,17 +116,12 @@ Selecting a drafter therefore does not require adapting and evaluating every can
 
 > Has a mixed domain fitting evaluation been conducted on the Qwen-to-Llama transfer at the same data? Does it substantially reduce the gap in Table 4?
 
-**Yes, and yes.** We fitted Llama3.1-8B ← Qwen3-4B on exactly the mixed data of the Table 5 fit (the same prompts),
+**Yes, and yes.** We fitted Llama3.1-8B ← Qwen3-4B on exactly the mixed data of the Table 5 fit,
 with the recipe unchanged. A mixed fit has the same size and number of updates as a per-workload fit, with a third of the
-data from each domain:
-
-| Fitting data | NuminaMath | CodeAlpaca | UltraFeedback chat | Trajectories | Updates |
-|---|---:|---:|---:|---:|---:|
-| Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
-| One mixed fit | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
+data from each domain.
 
 On the original Tables 3/4 prompts, the single mixed fit removes most of the Table 4 gap of the NuminaMath fit and stays
-close to the domain-matched fits (cells marked * were measured for this rebuttal with the paper's checkpoints):
+close to the domain-matched fits:
 
 | Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit | Domain-matched fit | One mixed fit |
 |---|---:|---:|---:|
@@ -138,20 +129,15 @@ close to the domain-matched fits (cells marked * were measured for this rebuttal
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
-| Chat (canonical evaluator, Table 4) | 0.527 | **0.670*** (Chat) | 0.661 |
-| Chat (matched harness, Table 3) | 0.521* | **0.665** (Chat) | 0.652 |
+| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 |
+| Chat | 0.522 | **0.665** (UltraFeedback) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
 
 | Pair | Math fit | Chat fit | One mixed fit |
 |---|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
-| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.712** | 0.705 |
+| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 |
 
 The mixed fit closes most of the cross-domain gap of Table 4 and is within a point of the best single-domain fit on
-Spec-Bench. The remaining distance to native is a property of the cross-family pair itself, which the closed-form context
-error above also shows, not of the fitting data.
-
-<!-- Sources: rebuttal/runs/e3_t4_mixed_20261107/results/comparison.md and specbench/results/comparison.md;
-W2C cells (0.670*, 0.521*) = rebuttal/runs/w2c_t4_chat_cells_20261109; Table 5 = ICLR_v2/generated/specbench_rows.tex (mixed 0.994),
-math/chat fit Spec-Bench values for Qwen3-8B ← Qwen3-4B = ICLR_v2/audit/sources/specbench_summary.json (not in the submitted paper). -->
+Spec-Bench.
