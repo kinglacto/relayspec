@@ -102,33 +102,41 @@ The maps need no retuning. At its previous learning rate the direct update loses
 the learning rate by $s$ recovers it, as predicted.
 
 **A practical advantage of maps: one learning rate across drafters.** Trained drafters differ in the scale of their fusion. We
-repeated the learning-rate sweep on a second drafter, the Qwen3-4B EAGLE-3 drafter, on the same three LoRA targets with
-the same grid, data size, schedule and development prompts. Its fusion blocks have much smaller gains:
+repeated the learning-rate sweep on two more drafters, with the same grid, data size, schedule and development protocol: the
+Qwen3-8B DFlash drafter on the paper's two Qwen3-8B LoRA targets (GSM8K, CodeAlpaca), and the Qwen3-4B EAGLE-3 drafter on
+the same three Qwen3-4B targets. Their fusion blocks have different gains:
 
 | Drafter | Gains $\lVert F_i\rVert_F/\sqrt{d}$ of the fusion blocks | Mean |
 |---|---|---:|
-| DFlash | 14.3, 8.6, 11.2, 8.7, 4.1 | 9.4 |
-| EAGLE-3 | 1.70, 1.72, 0.79 | 1.4 |
+| Qwen3-4B DFlash | 14.3, 8.6, 11.2, 8.7, 4.1 | 9.4 |
+| Qwen3-8B DFlash | 16.6, 11.8, 13.7, 10.6, 5.3 | 11.6 |
+| Qwen3-4B EAGLE-3 | 1.70, 1.72, 0.79 | 1.4 |
 
-Development acceptance length of the EAGLE-3 drafter, geometric mean over the three targets:
+Development acceptance length of the Qwen3-8B DFlash drafter, geometric mean over its two targets:
+
+| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
+|---|---:|---:|---:|---:|---:|
+| Maps $F_iW_i$ | 6.185 | **6.206** | 5.753 | 5.202 | 4.825 |
+| Direct update $F_i + D_i$ | 5.880 | 6.089 | 6.236 | **6.322** | 6.068 |
+
+Development acceptance length of the Qwen3-4B EAGLE-3 drafter, geometric mean over the three targets:
 
 | Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
 |---|---:|---:|---:|---:|---:|
 | Maps $F_iW_i$ | 5.921 | **6.160** | 6.136 | 6.032 | 5.580 |
 | Direct update $F_i + D_i$ | 5.935 | 6.208 | **6.265** | 6.140 | 5.652 |
 
-Best learning rate per drafter: the best grid point, and the optimum of a parabola fitted on log learning rate through
-the best grid point and its two neighbours:
+Best learning rate per drafter (best grid point of the geometric-mean development acceptance length):
 
-| Drafter | Maps: best grid point | Maps: fitted optimum | Direct update: best grid point | Direct update: fitted optimum |
-|---|---:|---:|---:|---:|
-| DFlash | $10^{-4}$ | $1.45\times10^{-4}$ | $10^{-3}$ | $1.54\times10^{-3}$ |
-| EAGLE-3 | $10^{-4}$ | $1.55\times10^{-4}$ | $3\times10^{-4}$ | $2.54\times10^{-4}$ |
+| Drafter | Mean gain | Maps: best learning rate | Direct update: best learning rate |
+|---|---:|---:|---:|
+| Qwen3-4B DFlash | 9.4 | $10^{-4}$ | $10^{-3}$ |
+| Qwen3-8B DFlash | 11.6 | $10^{-4}$ | $10^{-3}$ |
+| Qwen3-4B EAGLE-3 | 1.4 | $10^{-4}$ | $3\times10^{-4}$ |
 
-The maps' optimum stays at the same learning rate on both drafters, while the direct update's optimum moves down with
-smaller $F_i$ gains. In practice, the maps can be
-trained on a new drafter at the paper's learning rate, whereas the direct update needs a learning-rate sweep for each
-drafter.
+The maps' optimum stays at the same learning rate on all three drafters, while the direct update's optimum moves down with
+smaller $F_i$ gains. In practice, the maps can be trained on a new drafter at the paper's learning rate, whereas the direct
+update needs a learning-rate sweep for each drafter.
 
 **Tuned comparison.** With each parameterization's learning rate selected separately for each target on the dev split, each configuration was trained twice, on two independently drawn training sets of the same size and we report the mean on the original test prompts:
 
@@ -147,6 +155,8 @@ the tuned direct update.
 We thank the reviewer for suggesting a fresh cohort evaluation to strengthen Relayspec's advantages.
 
 **The transfer gains hold on untouched prompts** in all three directions, with the recipe fixed in advance. On five cohorts built for this rebuttal and never used for any design choice, the paper's checkpoints match or exceed their original-prompt throughput in every {pair, evaluation dataset} cell (except 1, explained below).
+
+All evaluations in this reply use greedy decoding (temperature 0), and every paper value is taken from the temperature-0 rows of Tables 3/4.
 
 **Five untouched cohorts.** We built five untouched 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
@@ -173,7 +183,7 @@ The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this wa
 
 Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit reliably.
 
-All fresh evaluations above (barring Llama3.1-8B chat -> chat), match the original prompts (within 0.02) or exceed them.
+All fresh evaluations above (barring Llama3.1-8B chat -> chat), match the original prompts (within 0.01 regression) or exceed them.
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of it. All
 mixed fits use Table 5's prompts. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
