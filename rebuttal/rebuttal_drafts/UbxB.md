@@ -9,8 +9,7 @@ Approved points only. Each section quotes the reviewer exactly, followed by our 
 We thank the reviewer for this precise analysis. RelaySpec's goal is to adapt a frozen drafter quickly and with
 little training data: each LoRA-target fit uses 4,096 rollouts and 512 updates. We prove below that the linear maps, in view of the empirical evidence of all $F_i$ being full rank, lose no
 expressiveness: for every update of a fusion block there exists a linear map that produces the same merged projection.
-Proposition A below shows why the two require different learning rates; and once each is tuned, they match, just as two exactly
-equivalent parameterizations must.
+Proposition A below shows why the two require different learning rates; and once each is tuned, they match in throughput speedup.
 
 **For every direct update there exists an equivalent linear map.** Write the merged block of stream $i$ as
 $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
@@ -123,9 +122,9 @@ the development split, as a geometric mean over the three targets, with only the
 | Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
 | Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
 
-The maps reach their best at the paper's learning rate. The direct update's optimum lies at a $10\times$ larger learning
-rate, as part 2 of Proposition A predicts: its learning rate has to be matched to the scale of $F$, whereas a map's
-learning rate does not.
+The maps reach their best at the paper's learning rate, while the direct update's optimum lies at a larger learning
+rate. Proposition A explains why the two differ: the direct update's best learning rate grows with the size of $F$,
+while the maps' does not depend on it. The proposition does not fix the size of the gap, which the table measures.
 
 **Direct test of Proposition A.** We multiplied the frozen fusion of the Qwen3-4B DFlash drafter by $s = 8$ and
 $s = 1/8$. This leaves the drafter's function unchanged but changes its weight scale. We then retrained both
@@ -169,8 +168,10 @@ the best grid point and its two neighbours:
 | Ratio DFlash / EAGLE-3 | | 0.94 | | 6.1 |
 | Ratio of mean gains | | | | 6.7 |
 
-The maps' optimum stays at the same learning rate on both drafters. The direct update's optimum moves with the scale of
-the fusion, by close to the ratio of the gains, as part 2 of Proposition A predicts. In practice, the maps can be
+The maps' optimum stays at the same learning rate on both drafters, while the direct update's optimum moves down with
+the smaller fusion, by close to the ratio of the gains. Proposition A covers an exact rescaling of one fusion, which we
+test directly above. The two drafters' fusions also differ in direction, and the drafters themselves differ, so this
+agreement supports the proposition's scaling rather than following from it. In practice, the maps can be
 trained on a new drafter at the paper's learning rate, whereas the direct update needs a learning-rate sweep for each
 drafter.
 
@@ -183,7 +184,7 @@ report the mean on the original test prompts:
 | Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
 | Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
 
-Tuned separately, the two match (HM column), as two exactly equivalent parameterizations must. We will report this tuned comparison in place of the single-learning-rate ablation.
+Tuned separately, the two match (HM column). We will report this tuned comparison in place of the single-learning-rate ablation.
 
 ## Weakness 2
 
@@ -258,8 +259,8 @@ On all 480 Spec-Bench prompts (Table 5), throughput relative to the native draft
 
 > In Table 21, how sensitive is the direct fusion-projection baseline to its learning rate or optimizer settings? Can you report a tuned comparison and, ideally, the ranks or conditioning of the frozen F_i blocks? This would clarify what advantage is specific to learning W_i.
 
-**Sensitivity.** The direct update's optimum is shifted to a $10\times$ larger learning rate, as Proposition A (our reply
-to Weakness 1) predicts. The table reports mean acceptance length on the development split, as a geometric mean over the
+**Sensitivity.** The direct update's optimum lies at a larger learning rate than the maps', in the direction Proposition A
+(our reply to Weakness 1) explains. The table reports mean acceptance length on the development split, as a geometric mean over the
 three LoRA targets, with only the learning rate varied:
 
 | Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
