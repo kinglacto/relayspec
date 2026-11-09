@@ -39,7 +39,11 @@ jobs = {
  'aBh8': (P/'rebuttal_aBh8.md', [(r'^\*\*W1a:', [W('aBh8',1)]), (r'^\*\*W2:', [W('aBh8',2)]), (r'^\*\*Q1:', [Q('aBh8',1)])]),
  '24zd': (P/'rebuttal_24zd.md', [(r'^\*\*W1 and Q1:', [W('24zd',1), Q('24zd',1)]), (r'^\*\*W1 and Q2:', [Q('24zd',2)]), (r'^\*\*W2 and Q3:', [W('24zd',2), Q('24zd',3)])]),
 }
+import sys
+ONLY = set(sys.argv[1:])
 for name, (src, rules) in jobs.items():
+    if ONLY and name not in ONLY:
+        continue
     md = src.read_text()
     new = header(name) + insert(md, rules)
     nq = new.count('> **Reviewer,')

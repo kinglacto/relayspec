@@ -13,7 +13,7 @@ We thank the reviewer for the thorough review, the recognition of RelaySpec's pr
 
 We thank the reviewer for this precise analysis of the two parameterizations; it prompted the tuned comparison and learning-rate theory below.
 
-**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. Because every fusion block we examined has full rank, the maps and a direct update of the fusion can represent exactly the same set of merged projections and they differ only in parameterization. The Table 21 gap came from a shared learning rate, which was the maps' optimum. When tuned separately, the two match in throughput.
+**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. Because every fusion block we examined has full rank, the maps and a direct update of the fusion can represent exactly the same set of merged projections and they differ only in parameterization. The Table 21 gap came from a shared learning rate. When tuned separately, the two match in throughput.
 
 **What learning $W_i$ adds** is robustness of the learning rate to the scale of the frozen fusion. We prove that the maps' best learning rate does not depend on that scale while the direct update's scales with it (Proposition A). Across three drafters, the maps' best learning rate stays at the paper's value, while the direct update's moves with the size of the fusion.
 
@@ -219,8 +219,8 @@ For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 | GSM8K | **0.710** (NuminaMath) | 0.709 | −0.001 |
 | LiveCodeBench | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
 | CodeAlpaca | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
-| Chat | **0.671** (UltraFeedback) | 0.661 | −0.010 |
-| Overall Mean | 0.808 | 0.803 | −0.004 |
+| Chat | **0.665** (UltraFeedback) | 0.652 | −0.013 |
+| Overall Mean | 0.806 | 0.801 | −0.005 |
 
 On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
 
