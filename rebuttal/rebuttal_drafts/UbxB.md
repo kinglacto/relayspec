@@ -180,11 +180,8 @@ both prompt sets:
 | Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 |
 | | CodeAlpaca → LiveCodeBench | **0.912** | 0.891 |
 
-With the paper's checkpoints, all six cells on untouched prompts match the original prompts (within 0.01) or exceed them,
-covering both code cohorts and the cross-family pair; the retrained reverse-direction fit stays within 0.02 on CodeAlpaca and
-exceeds its original-prompt value on LiveCodeBench. Chat → Chat rows are omitted: no unused prompts remain in the Chat
-fits' source (UltraFeedback ShareGPT), and the only fresh chat prompts (UltraChat) come from a different source, so these
-cells would not be same-dataset.
+With the paper's checkpoints, all six cells on untouched prompts match the original prompts (within 0.01) or exceed them. The retrained reverse-direction fit stays within 0.02 or exceeds. Chat → Chat rows are omitted since no unused prompts remain in the Chat
+fits' source (UltraFeedback ShareGPT) to construct an unseen new test set. 
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
 three mixed fits (Table 5's and the two added for this rebuttal) use the same prompts, selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
