@@ -4,9 +4,9 @@ We thank the reviewer for the thorough review, the recognition of RelaySpec's pr
 
 We thank the reviewer for this precise analysis of the two parameterizations; it prompted the tuned comparison and learning-rate theory below.
 
-**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. Because every fusion block we examined has full rank, the maps and a direct update of the fusion can represent exactly the same set of merged projections and they differ only in parameterization. The Table 21 gap came from a shared learning rate, which was the maps' optimum. When tuned separately, the two match in throughput.
+**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. Because every fusion block we examined has full rank, the maps and a direct update of the fusion can represent exactly the same set of merged projections and they differ only in parameterization. The Table 21 gap came from a shared learning rate. When tuned separately, the two match in throughput.
 
-**What learning $W_i$ adds** is a learning rate that transfers between drafters. We prove that the maps' best learning rate does not depend on the scale of the frozen fusion, while the direct update's scales with it (Proposition A). Rescaling the fusion confirms this directly, and on a second drafter, with a much smaller fusion, the maps keep the paper's learning rate while the direct update has to be re-tuned.
+**What learning $W_i$ adds** is robustness of the learning rate to the scale of the frozen fusion. We prove that the maps' best learning rate does not depend on that scale while the direct update's scales with it (Proposition A). Across three drafters, the maps' best learning rate stays at the paper's value, while the direct update's moves with the size of the fusion.
 
 **For every direct update there exists an equivalent linear map.** Let the merged block of stream $i$ be
 $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
@@ -42,10 +42,10 @@ clipping). Compare two training runs of the direct update, both started from zer
 - **Run A:** fusion $F$, parameter $D'$, loss $\ell_1(D') = L(F + D')$, learning rate $\eta/s$.
 - **Run B:** fusion $sF$, parameter $D$, loss $\ell_s(D) = L(sF + D)$, learning rate $\eta$.
 
-We show that $D_t = s\,D'_t$ after every step $t$. Then $sF + D_t = s\,(F + D'_t)$, which by the lemma is the same drafter
+We show that $D_t = s\,D'_t$ after every step $t$. Then $sF + D_t = s\,(F + D'_t)$, which by scale invariance of RMSNorm, is the same drafter
 as Run A's.
 
-*Losses and gradients.* By the lemma, $\ell_s(D) = L\big(s\,(F + D/s)\big) = L(F + D/s) = \ell_1(D/s)$, so by the chain rule
+*Losses and gradients.* By scale invariance of RMSNorm, $\ell_s(D) = L\big(s\,(F + D/s)\big) = L(F + D/s) = \ell_1(D/s)$, so by the chain rule
 $$
 \nabla \ell_s(D) \;=\; \tfrac{1}{s}\,\nabla \ell_1(D/s).
 $$
@@ -68,7 +68,7 @@ training on $F$ at $\eta/s$. Hence
 $$
 \eta^*(s) \;=\; s\,\eta^*(1).
 $$
-Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient clipping, so both parts hold approximately and our runs below prove it.
+Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient clipping, so both parts hold approximately and the rescaling test below confirms it.
 
 Thus, scaling $F$ by $s$ scales the direct update's best learning rate by $s$ while the maps' best learning rate does not change. No one rescales $F$ deliberately, but trained fusion blocks
 differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$: the factor by which $F_i$ stretches
@@ -101,8 +101,7 @@ acceptance length, geometric mean over the three targets:
 The maps need no retuning. At its previous learning rate the direct update loses acceptance length, and multiplying
 the learning rate by $s$ recovers it, as predicted.
 
-**A practical advantage of maps: one learning rate across drafters.** We tested three
-drafters whose fusion blocks differ in scale: Qwen3-4B DFlash and Qwen3-4B EAGLE-3 on the three Qwen3-4B LoRA targets, and
+**A practical advantage of maps: one learning rate across drafters.** Proposition A covers rescaling one fusion; for drafters with multiple $F_i$ (which is true for DFlash and EAGLE-3), this result is empirical. We tested three drafters whose fusion blocks differ in scale: Qwen3-4B DFlash and Qwen3-4B EAGLE-3 on the three Qwen3-4B LoRA targets, and
 Qwen3-8B DFlash on the paper's two Qwen3-8B LoRA targets (GSM8K, CodeAlpaca), all with the same grid, data size, schedule and
 development protocol:
 
@@ -135,7 +134,7 @@ Best learning rate per drafter (best grid point of the geometric-mean developmen
 | Qwen3-4B EAGLE-3 | 1.4 | $10^{-4}$ | $3\times10^{-4}$ |
 
 The maps' optimum stays at the same learning rate on all three drafters, while the direct update's optimum moves down with
-smaller $F_i$ gains. In practice, the maps can be trained on a new drafter at the paper's learning rate, whereas the direct
+smaller $F_i$ gains. This gives empirical evidence that the maps can be trained on a new drafter at the paper's learning rate, whereas direct
 update needs a learning-rate sweep for each drafter.
 
 **Tuned comparison.** With each parameterization's learning rate selected separately for each target on the dev split, each configuration was trained twice, on two independently drawn training sets of the same size and we report the mean on the original test prompts:
@@ -208,8 +207,8 @@ For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 | GSM8K | **0.710** (NuminaMath) | 0.709 | −0.001 |
 | LiveCodeBench | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
 | CodeAlpaca | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
-| Chat | **0.671** (UltraFeedback) | 0.661 | −0.010 |
-| Overall Mean | 0.808 | 0.803 | −0.004 |
+| Chat | **0.665** (UltraFeedback) | 0.652 | −0.013 |
+| Overall Mean | 0.806 | 0.801 | −0.005 |
 
 On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
 
