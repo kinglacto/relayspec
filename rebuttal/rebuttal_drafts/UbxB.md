@@ -175,10 +175,10 @@ The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so for thi
 same recipe on the same 16,384 training prompts (target responses regenerated), fixed in advance, and evaluated it on
 both prompt sets:
 
-| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (same retrained fit) |
-|---|---|---:|---:|
-| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 |
-| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 |
+| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (same retrained fit) | τ, original prompts (paper) | τ, original prompts (retrained fit) |
+|---|---|---:|---:|---:|---:|
+| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 |
+| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 |
 
 With the paper's checkpoints, all six cells on untouched prompts match the original prompts (within 0.01) or exceed them. The retrained reverse-direction fit stays within 0.02 or exceeds. Chat → Chat rows are omitted since no unused prompts remain in the Chat
 fits' source (UltraFeedback ShareGPT) to construct an unseen new test set. 
@@ -265,7 +265,7 @@ Yes. The untouched code cohorts and the reverse and cross-family directions are 
 
 | Cross-model transfer: what was decided | On which prompts | Tables 3–4 prompts used? |
 |---|---|---|
-| The maps (one per stream, in front of the frozen fusion, Xavier initialization) and the starting recipe (reconstruction loss of Eq. 5, 25% of positions, three epochs, learning rate $10^{-3}$) | 128 held-out NuminaMath problems from the first math-transfer experiment | No |
+| The maps (one per stream, in front of the frozen fusion, Xavier initialization) | 128 held-out NuminaMath problems from an initial math-transfer experiment | No |
 | Qwen3-8B ← Qwen3-4B only: training-set size and the loss for transfer chosen; 25% coverage, epochs and learning rate re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only |
 | Every other pair (reused recipe, no re-selection) and all evaluation cohorts added later | — | No |
 
