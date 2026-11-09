@@ -153,14 +153,8 @@ supervised target.
 
 > Can you provide a fully untouched evaluation cohort for code and at least one additional transfer direction, with the fitting recipe fixed in advance? It would also help to specify which method-design choices were informed by the prompts used in Tables 3–4. These results would materially affect my confidence in the transfer claims.
 
-Yes. The untouched code cohorts and the reverse and cross-family directions are given above. Every pair evaluated there
-changes the target's hidden width, and one also changes the model family and tokenizer. These are exactly the transfers
-that no update of the drafter's own fusion projection can perform, and that RelaySpec's learned input interface handles:
-- Qwen3-8B ← Qwen3-4B: target width 4,096, drafter width 2,560; 0.96–1.01× native on untouched prompts.
-- Qwen3-4B ← Qwen3-8B: target width 2,560, drafter width 4,096; 0.91–0.97× native.
-- Llama3.1-8B ← Qwen3-4B: target width 4,096, drafter width 2,560, different tokenizer; up to 0.97× native.
-
-The design choices used these prompts as follows:
+Yes. The untouched code cohorts and the reverse and cross-family directions are given above, and every pair evaluated
+there changes the target's hidden width. The design choices used these prompts as follows:
 - The map placement, initialization, the 25% position coverage and the loss form were chosen on 128 held-out NuminaMath
   problems that do not overlap Tables 3–4.
 - The Table 3–4 Qwen3-8B ← Qwen3-4B cohorts informed only that pair's training size, the comparison of 25% against 50%
