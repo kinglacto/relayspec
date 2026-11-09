@@ -179,9 +179,8 @@ In all 11 cells, the untouched prompts match the original prompts (within 0.01) 
 cohorts, the reverse direction and the cross-family pair. 
 Chat → Chat rows are omitted since no unused prompts remained in the Chat fits' source (UltraFeedback ShareGPT) to use as a new unseen test set.
 
-**Dependence on the fitting domain.** A single fit on mixed math, code and chat data, with the recipe unchanged, removes
-most of this dependence. For the reverse pair, see the "Mixed" rows of the table above (fresh prompts). For the
-cross-family pair the reviewer singles out, we fitted one new mixed model and evaluated it on the original Tables 3/4
+**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. For the reverse pair, see the "Mixed" rows of the table above. For the
+cross-family pair, we fitted one new mixed model and evaluated it on the original Tables 3/4
 prompts. Throughput relative to the native drafter:
 
 | Llama3.1-8B ← Qwen3-4B, original prompts | NuminaMath fit (Tables 3/4) | Workload-matched fit (Table 3) | One mixed fit (new) |
