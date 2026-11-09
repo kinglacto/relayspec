@@ -161,11 +161,11 @@ transfer directions.
 
 **Five untouched cohorts.** We built five new 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
-| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (Tables 3/4) |
+| Pair | Fit → fresh cohort | Fresh prompts | Original prompts (paper, Tables 3/4) |
 |---|---|---:|---:|
 | Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 |
 | | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 |
-| Qwen3-4B ← Qwen3-8B (new fits) | CodeAlpaca → CodeAlpaca | **0.929** | 0.905 |
+| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | **0.929** | 0.905 |
 | | CodeAlpaca → LiveCodeBench | **0.912** | 0.882 |
 | | Mixed → MATH | **0.974** | 0.965 |
 | | Mixed → GSM8K | 0.957 | 0.960 |
@@ -180,9 +180,8 @@ cohorts, the reverse direction and the cross-family pair.
 Chat → Chat rows are omitted since no unused prompts remained in the Chat fits' source (UltraFeedback ShareGPT) to use as a new unseen test set.
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of the dependence. All
-three mixed fits (Table 5's and the two new ones) use the same prompts, selected by the Table 5 rule; each new target
-generates its own responses. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
-the data from each domain:
+three mixed fits (Table 5's and the two new ones) use the same prompts, selected by the Table 5 rule. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
+the data from each domain. This matches the paper's table 5 but we make it more explicit:
 
 | Fitting data | NuminaMath | CodeAlpaca | UltraFeedback chat | Trajectories | Updates |
 |---|---:|---:|---:|---:|---:|
@@ -202,7 +201,7 @@ prompts. Throughput relative to the native drafter:
 | Chat (Table 4 cohort) | 0.527 | — | **0.661** |
 | Chat (Table 3 cohort) | — | **0.665** | 0.652 |
 
-On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
+On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
 | Pair | Math fit | Chat fit | One mixed fit |
 |---|---:|---:|---:|
@@ -210,8 +209,7 @@ On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the nat
 | Qwen3-4B ← Qwen3-8B (new) | — | — | 0.946 |
 | Llama3.1-8B ← Qwen3-4B (new) | 0.621 | **0.712** | 0.705 |
 
-On both pairs with single-domain fits, the one mixed fit is within a point of the best of them, and it matches the
-code-matched fits on code. A per-workload fit is therefore not required.
+On all transfers with single-domain fits, the mixed fit is within a point of the best of them. A per-workload fit is therefore not required.
 
 ## Question 1
 
