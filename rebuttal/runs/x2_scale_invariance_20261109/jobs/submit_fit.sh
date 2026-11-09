@@ -1,0 +1,26 @@
+#!/bin/bash
+# X2 stage fit: one dependency chain per lane
+set -euo pipefail
+cd "$(dirname "$0")"
+mkdir -p /home/yashas.kotre/spec_decode/rebuttal/logs/x2
+OUT=submitted_fit.txt; : >> "$OUT"
+prev=""
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-kicad_s8_maps.sbatch); echo "x2-fit-kicad_s8_maps $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-kicad_s8_direct_scaled.sbatch); echo "x2-fit-kicad_s8_direct_scaled $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-kicad_s1_8_direct_same.sbatch); echo "x2-fit-kicad_s1_8_direct_same $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-math_s8_maps.sbatch); echo "x2-fit-math_s8_maps $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-math_s8_direct_scaled.sbatch); echo "x2-fit-math_s8_direct_scaled $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-nanocoder_s8_direct_same.sbatch); echo "x2-fit-nanocoder_s8_direct_same $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-math_s1_8_maps.sbatch); echo "x2-fit-math_s1_8_maps $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-math_s1_8_direct_scaled.sbatch); echo "x2-fit-math_s1_8_direct_scaled $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-nanocoder_s1_8_direct_same.sbatch); echo "x2-fit-nanocoder_s1_8_direct_same $prev" | tee -a "$OUT"
+prev=""
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-kicad_s8_direct_same.sbatch); echo "x2-fit-kicad_s8_direct_same $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-kicad_s1_8_maps.sbatch); echo "x2-fit-kicad_s1_8_maps $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-kicad_s1_8_direct_scaled.sbatch); echo "x2-fit-kicad_s1_8_direct_scaled $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-math_s8_direct_same.sbatch); echo "x2-fit-math_s8_direct_same $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-nanocoder_s8_maps.sbatch); echo "x2-fit-nanocoder_s8_maps $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-nanocoder_s8_direct_scaled.sbatch); echo "x2-fit-nanocoder_s8_direct_scaled $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-math_s1_8_direct_same.sbatch); echo "x2-fit-math_s1_8_direct_same $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-nanocoder_s1_8_maps.sbatch); echo "x2-fit-nanocoder_s1_8_maps $prev" | tee -a "$OUT"
+dep=""; [ -n "$prev" ] && dep="--dependency=afterany:$prev"; prev=$(sbatch --parsable $dep fit/x2-fit-nanocoder_s1_8_direct_scaled.sbatch); echo "x2-fit-nanocoder_s1_8_direct_scaled $prev" | tee -a "$OUT"
