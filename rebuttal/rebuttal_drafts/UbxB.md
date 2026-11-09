@@ -6,44 +6,24 @@ Approved points only. Each section quotes the reviewer exactly, followed by our 
 
 > First, the benefit of the specific map parameterization is not yet isolated from optimization effects. For the same-width Qwen3-4B LoRA setting, each learned product is F_i W_i, where both factors are square. If F_i has full rank, this has the same function class as directly updating the corresponding fusion block. Yet Table 21 reports +107.5% for per-stream maps versus +36.7% for a direct fusion-projection update on KiCad. The two variants share a learning rate and schedule, but their optimization geometry is different. Without tuning the direct-update control or characterizing F_i, this ablation does not establish that feature-space mapping, rather than parameterization-induced preconditioning, explains the gap.
 
-We thank the reviewer for this precise analysis. We first restate RelaySpec's main contribution. A single adaptation
-interface, with the same architecture, transfers a frozen drafter both to targets of the **same** hidden width
-(LoRA-adapted targets) and to targets of a **different** hidden width (replacement targets). Within that setting, at equal width the two parameterizations indeed share a function class; we prove this
-below and confirm it with a separately tuned control. The analysis also shows what the map
-parameterization provides: Its training is invariant to the scale of the frozen drafter weights, so its learning rate
-does not have to be matched to the drafter (Proposition 1). Across widths, it is what lets the frozen drafter read a
-target of another width.
+We thank the reviewer for this precise analysis. RelaySpec's goal is to adapt a frozen drafter quickly, and with
+little training data, when its target changes: each LoRA-target fit in Table 21 uses 4,096 rollouts and 512 updates. It
+does so by learning a linear map $W_i$ on each target-feature stream, and we prove below that this loses no
+expressiveness: for every update of a fusion block there exists a linear map that produces the same merged projection.
+The reviewer proposes an alternative parameterization of the same adaptation, the direct update $F_i + D_i$.
+Proposition A below shows why the two require different learning rates; once each is tuned, they match, as two exactly
+equivalent parameterizations must.
 
-**Equivalence at equal width.** Write the merged block of stream $i$ as $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$
-(direct update). If $F_i$ is invertible, then
+**For every direct update there exists an equivalent linear map.** Write the merged block of stream $i$ as
+$M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertible, then
 
 $$W_i \;\longmapsto\; D_i = F_i\,(W_i - I), \qquad D_i \;\longmapsto\; W_i = I + F_i^{-1}D_i$$
 
-is a bijection, so both parameterizations represent exactly the same set of merged projections. Every fusion matrix
-$F$ and every block $F_i$ of all three released DFlash drafters (Qwen3-4B, Qwen3-8B, Llama-3.1-8B) is full rank, and
-so is the Qwen3-4B EAGLE-3 fusion (`torch.linalg.matrix_rank`, FP64).
+is a bijection, so both parameterizations represent exactly the same set of merged projections. All drafters we
+examined were found to have full-rank fusion blocks: the Qwen3-4B, Qwen3-8B and Llama-3.1-8B DFlash drafters and the
+Qwen3-4B EAGLE-3 drafter (`torch.linalg.matrix_rank`, FP64).
 
-**Across widths.** For a target of hidden width $d_t \neq d_r$, the block $F_i \in \mathbb{R}^{d_d\times d_r}$ cannot read
-the new features; for example, $d_r = 2{,}560$ against $d_t = 4{,}096$ for Qwen3-8B. No update of $F_i$ can change that,
-so transfer requires a learned input interface. RelaySpec's maps $W_i \in \mathbb{R}^{d_r\times d_t}$ are that interface.
-They are written in the original target's feature space, where Eq. 5 supervises every stream.
-
-**Tuned comparison at equal width.** We re-ran the comparison with each parameterization's learning rate selected
-separately on a development split. The grid is log-spaced around the paper's learning rate, from $3\times10^{-5}$ to
-$3\times10^{-3}$. Each configuration was trained twice, on two independently drawn training sets of the same size, and we
-report the mean on the original test prompts:
-
-| Parameterization (32.8M parameters each) | GSM8K | KiCad | NanoCoder | HM |
-|---|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
-| Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
-
-Tuned separately, the two match (HM 1.440 vs 1.443), as the equivalence predicts. This includes KiCad: with its own learning rate the direct update reaches $2.341\times$ against $2.191\times$ for the maps. This
-reverses the +107.5% vs +36.7% gap of Table 21, which arose from evaluating both at a single learning rate. We will
-report this tuned comparison in place of the single-learning-rate ablation. Where the two differ is in where their
-optimal learning rates lie.
-
-**What the map parameterization provides: a learning rate independent of the drafter's weight scale.**
+**Why the two parameterizations need different learning rates.**
 
 **Setup.** The drafter reads the target only through the fused context
 $$
@@ -66,7 +46,7 @@ s\,\nabla L(sM) \;=\; \nabla L(M)
 \nabla L(sM) \;=\; \tfrac{1}{s}\,\nabla L(M).
 $$
 
-*Proposition 1.* Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. By the lemma this leaves the drafter
+*Proposition A.* Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. By the lemma this leaves the drafter
 unchanged. Then:
 1. **Maps.** The training problem in $W$ is unchanged, with identical gradients. Every optimizer, at every learning rate,
    follows the same trajectory, so the optimal learning rate does not depend on $s$.
@@ -147,8 +127,22 @@ the development split, as a geometric mean over the three targets, with only the
 | Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
 
 The maps reach their best at the paper's learning rate. The direct update's optimum lies at a $10\times$ larger learning
-rate, as Proposition 1 predicts: its learning rate has to be retuned to the scale of $F$, whereas a map's learning rate
-carries over across drafters and blocks of different weight scale.
+rate, as part 2 of Proposition A predicts: its learning rate has to be matched to the scale of $F$, whereas a map's
+learning rate does not.
+
+**Tuned comparison.** We re-ran the comparison with each parameterization's learning rate selected separately on
+the development split (grid above). Each configuration was trained twice, on two independently drawn training sets of the same size, and we
+report the mean on the original test prompts:
+
+| Parameterization (32.8M parameters each) | GSM8K | KiCad | NanoCoder | HM |
+|---|---:|---:|---:|---:|
+| Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
+| Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
+
+Tuned separately, the two match (HM 1.440 vs 1.443), as two exactly equivalent parameterizations must. This includes
+KiCad: with its own learning rate the direct update reaches $2.341\times$ against $2.191\times$ for the maps. This
+reverses the +107.5% vs +36.7% gap of Table 21, which arose from training both at the maps' learning rate, $10\times$
+below the direct update's optimum. We will report this tuned comparison in place of the single-learning-rate ablation.
 
 ## Weakness 2
 
@@ -198,7 +192,7 @@ The near-native result therefore does not depend on matching the fitting domain 
 
 > In Table 21, how sensitive is the direct fusion-projection baseline to its learning rate or optimizer settings? Can you report a tuned comparison and, ideally, the ranks or conditioning of the frozen F_i blocks? This would clarify what advantage is specific to learning W_i.
 
-**Sensitivity.** The direct update's optimum is shifted to a $10\times$ larger learning rate, as Proposition 1 (our reply
+**Sensitivity.** The direct update's optimum is shifted to a $10\times$ larger learning rate, as Proposition A (our reply
 to Weakness 1) predicts. The table reports mean acceptance length on the development split, as a geometric mean over the
 three LoRA targets, with only the learning rate varied:
 
@@ -219,7 +213,7 @@ and $1.2\times10^{6}$. Despite this conditioning, learning the maps by gradient 
 the same throughput as the tuned direct update.
 
 **What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes the
-optimization invariant to the scale of the frozen drafter weights (Proposition 1), so one learning rate serves across
+optimization invariant to the scale of the frozen drafter weights (Proposition A), so one learning rate serves across
 blocks and drafters of different weight scale. Across widths, $W_i$ is the learned input interface that lets the frozen
 drafter read a target of another width, written in the original target's feature space, where each stream has its own
 supervised target.
