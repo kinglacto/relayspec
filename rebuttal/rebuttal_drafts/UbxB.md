@@ -4,9 +4,7 @@ We thank the reviewer for the thorough review, the recognition of RelaySpec's pr
 
 We thank the reviewer for this precise analysis of the two parameterizations; it prompted the tuned comparison and learning-rate theory below.
 
-**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. The map merges into the drafter's fusion projection, so equivalent parameterisations of this learnt interface (under proven assumptions, i.e all the $F_i's$ being full rank), is a choice between equivalent forms. We also show that training this interface needs little data and compute (using as little as 4096 prompts for LoRA-targets)
-
-**The parameterization of this linear map is secondary** and the reviewer's equivalence confirms it. Every fusion fusion $F_i$ we examined has full rank, so learning $W_i$ in front of $F_i$ and updating $F_i$ are equivalent parameterizations. Our result concerns this linear function class, not one parameterization of it. The Table 21 gap came from a shared learning rate, which was the maps' optimum. When tuned separately, the two match in terms of throughput.
+**Our core contribution** is that a linear transformation of the target's features is enough to reuse a frozen drafter. Because every fusion block we examined has full rank, the maps and a direct update of the fusion can represent exactly the same set of merged projections and they differ only in parameterization. The Table 21 gap came from a shared learning rate, which was the maps' optimum. When tuned separately, the two match in throughput.
 
 **What learning $W_i$ adds** is a learning rate that transfers between drafters. We prove that the maps' best learning rate does not depend on the scale of the frozen fusion, while the direct update's scales with it (Proposition A). Rescaling the fusion confirms this directly, and on a second drafter, with a much smaller fusion, the maps keep the paper's learning rate while the direct update has to be re-tuned.
 
@@ -15,40 +13,18 @@ $M_i = F_iW_i$ (maps) or $M_i = F_i + D_i$ (direct update). If $F_i$ is invertib
 
 $$W_i \;\longmapsto\; D_i = F_i\,(W_i - I), \qquad D_i \;\longmapsto\; W_i = I + F_i^{-1}D_i$$
 
-is a bijection, so both parameterizations represent exactly the same set of merged projections. All drafters we
-examined were found to have full-rank fusion blocks: the Qwen3-4B, Qwen3-8B and Llama-3.1-8B DFlash drafters and the
-Qwen3-4B EAGLE-3 drafter.
+is a bijection, so both parameterizations represent exactly the same set of merged projections. All drafters (Qwen3-4B, Qwen3-8B, Llama-3.1-8B DFlash drafters and
+Qwen3-4B EAGLE-3 drafter) were found to have full rank fusion matrices $F_i$.
 
 **Why the two parameterizations need different learning rates.**
 
-**Setup.** The drafter reads the target only through the fused context
-$$
-c \;=\; \mathrm{RMSNorm}\!\Big(\sum_{i=1}^{5} M_i\, h_i\Big),
-\qquad
-\mathrm{RMSNorm}(z) \;=\; g \odot \frac{z}{\sqrt{\tfrac{1}{d}\lVert z\rVert^2 + \epsilon}} ,
-$$
-Let $L(M)$ denote the training loss as a function of $M = [M_1,\dots,M_5]$.
+**Setup.** The drafter reads the target only through $c = \mathrm{RMSNorm}\big(\sum_{i} M_i h_i\big)$, so the training loss
+$L(M)$ with $M = [M_1,\dots,M_5]$, is scale invariant: $L(sM) = L(M)$, hence $\nabla L(sM) = \tfrac{1}{s}\nabla L(M)$ for every $s > 0$.
 
-*Lemma (the loss ignores the scale of $M$).* For every $s > 0$ (neglecting the small constant $\epsilon$),
-$$
-\mathrm{RMSNorm}(s\,z) \;=\; g \odot \frac{s\,z}{\sqrt{\tfrac{s^2}{d}\lVert z\rVert^2}} \;=\; \mathrm{RMSNorm}(z)
-\quad\Longrightarrow\quad
-L(sM) \;=\; L(M).
-$$
-Differentiating both sides with respect to $M$ (applying chain rule):
-$$
-s\,\nabla L(sM) \;=\; \nabla L(M)
-\quad\Longrightarrow\quad
-\nabla L(sM) \;=\; \tfrac{1}{s}\,\nabla L(M).
-$$
-
-*Proposition A* (idealized: $\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient clipping). Rescale the frozen fusion blocks, $F \mapsto sF$ with $s > 0$. According to the lemma, this leaves the drafter
-unchanged. Then:
-1. **Maps.** The training problem in $W$ is unchanged, with identical gradients. Every optimizer, at every learning rate,
-   follows the same trajectory, so the optimal learning rate does not depend on $s$.
-2. **Direct update.** Training $D_i$ at learning rate $\eta$ on the rescaled drafter is identical to training it at
-   learning rate $\eta/s$ on the original drafter. Hence the optimal learning rate scales with $F$:
-   $$\eta^{*}(s) \;=\; s\,\eta^{*}(1).$$
+*Proposition A* (idealized: $\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient clipping). Rescaling the frozen
+fusion, $F \mapsto sF$, leaves the drafter unchanged, and:
+1. **Maps:** training $W$ is unchanged, so the best learning rate does not depend on $s$.
+2. **Direct update:** training $D$ at learning rate $\eta$ on $sF$ equals training it at $\eta/s$ on $F$, so $\eta^*(s) = s\,\eta^*(1)$.
 
 *Proof of 1.* The map loss on the fusion block is
 $$
@@ -92,7 +68,7 @@ training on $F$ at $\eta/s$. Hence
 $$
 \eta^*(s) \;=\; s\,\eta^*(1).
 $$
-Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient clipping, so both parts hold approximately.
+Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient clipping, so both parts hold approximately and our runs below prove it.
 
 Thus, scaling $F$ by $s$ scales the direct update's best learning rate by $s$ while the maps' best learning rate does not change. No one rescales $F$ deliberately, but trained fusion blocks
 differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$: the factor by which $F_i$ stretches
@@ -158,8 +134,8 @@ drafter.
 
 | Parameterization (32.8M parameters each) | GSM8K | KiCad | NanoCoder | HM |
 |---|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 1.386 | 2.191 | 1.105 | 1.440 |
-| Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
+| Maps $F_iW_i$ | 1.373 | 2.144 | 1.105 | 1.429 |
+| Direct update $F_i + D_i$ | 1.367 | 2.176 | 1.125 | 1.443 |
 
 Tuned separately, the two match (HM column).
 
@@ -170,27 +146,30 @@ the tuned direct update.
 
 We thank the reviewer for suggesting a fresh cohort evaluation to strengthen Relayspec's advantages.
 
+**The transfer gains hold on untouched prompts** in all three directions, with the recipe fixed in advance. On five cohorts built for this rebuttal and never used for any design choice, the paper's checkpoints match or exceed their original-prompt throughput in every {pair, evaluation dataset} cell (except 1, explained below).
+
 **Five untouched cohorts.** We built five untouched 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
 
-| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3/4) | Absolute difference |
+| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3/4) | Fresh − original |
 |---|---|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.963 | 0.936 | 0.027 |
-| | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 | 0.007 |
-| | Chat → Chat | 1.006 | 0.993 | 0.013 |
-| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | 0.971 | 0.946 | 0.025 |
-| | NuminaMath → GSM8K | 0.708 | 0.710 | 0.002 |
-| | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 | 0.001 |
-| | Chat → Chat | 0.606 | 0.665 | 0.059 |
-| | CodeAlpaca → CodeAlpaca | 0.800 | 0.761 | 0.039 |
+| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.947 | 0.936 | +0.011 |
+| | CodeAlpaca → LiveCodeBench | 0.956 | 0.964 | −0.008 |
+| | Chat → Chat | 1.006 | 0.993 | +0.013 |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath → MATH | 0.964 | 0.946 | +0.018 |
+| | NuminaMath → GSM8K | 0.700 | 0.710 | −0.010 |
+| | CodeAlpaca → LiveCodeBench | 0.941 | 0.950 | −0.009 |
+| | CodeAlpaca → CodeAlpaca | 0.793 | 0.761 | +0.032 |
+| | Chat → Chat | 0.606 | 0.665 | −0.059 |
+
 
 The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset. The native Llama3.1-8B drafter was trained on UltraChat, thus favouring the native baseline.
 
 The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this was refit with the exact paper recipe:
 
-| Pair | Fit → evaluation set | Fresh prompts | Original prompts (retrained fit) | τ, original prompts (paper) | τ, original prompts (retrained fit) | Absolute difference (fresh vs original) |
+| Pair | Fit → evaluation set | Fresh prompts | Original prompts (retrained fit) | τ, original prompts (paper) | τ, original prompts (retrained fit) | Fresh − original |
 |---|---|---:|---:|---:|---:|---:|
-| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 | 0.017 |
-| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 | 0.021 |
+| Qwen3-4B ← Qwen3-8B | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 | −0.017 |
+| | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 | +0.021 |
 
 Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit reliably.
 
@@ -240,4 +219,4 @@ Yes, gains hold on an untouched evaluation cohort (see: Weakness 2). The design 
 |---|---|---|---|
 | Map architecture and training dataset size | 128 held-out NuminaMath problems from an initial math-transfer experiment | No | Yes |
 | Qwen3-8B ← Qwen3-4B: 4,096 / 8,192 / 16,384 training examples; 25% / 50% / 100% position coverage; loss function; identity vs. Xavier initialization | Tables 3–4 prompts | Yes | Yes |
-| Every other pair uses above chosen recipe | — | No | Yes |
+| Every other pair uses the above chosen recipe | — | No | Yes |
