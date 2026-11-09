@@ -219,32 +219,32 @@ the data from each domain. This is the composition of the paper's Table 5 mixed 
 | Per-workload fit (Tables 3/4) | one domain only | | | 16,384 | 6,144 |
 | One mixed fit (all three pairs) | 5,462 | 5,461 | 5,461 | 16,384 | 6,144 |
 
-For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on both prompt sets. Throughput relative to the native drafter:
+For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Tables 3/4 prompts. Throughput relative to the native drafter:
 
-| Qwen3-4B ← Qwen3-8B, original prompts | Domain-matched fit | Mixed fit | Mixed fit vs best (absolute difference) |
+| Qwen3-4B ← Qwen3-8B, original prompts | Domain-matched fit | Mixed fit | Mixed fit − best other fit |
 |---|---:|---:|---:|
-| MATH | **0.965** (NuminaMath) | 0.929 | 0.036 |
-| GSM8K | **0.960** (NuminaMath) | 0.940 | 0.020 |
-| LiveCodeBench | **0.882** (CodeAlpaca) | 0.868 | 0.014 |
-| CodeAlpaca | 0.905 (CodeAlpaca) | **0.911** | 0.000 |
-| Chat | 0.903 (UltraFeedback) | **0.913** | 0.000 |
+| MATH | **0.965** (NuminaMath) | 0.929 | −0.036 |
+| GSM8K | **0.960** (NuminaMath) | 0.940 | −0.020 |
+| LiveCodeBench | **0.882** (CodeAlpaca) | 0.868 | −0.014 |
+| CodeAlpaca | 0.905 (CodeAlpaca) | **0.911** | +0.006 |
+| Chat | 0.903 (UltraFeedback) | **0.913** | +0.010 |
 
 For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
-| Llama3.1-8B ← Qwen3-4B | NuminaMath fit | Domain-matched fit | Mixed fit | Mixed fit vs best (absolute difference) |
+| Llama3.1-8B ← Qwen3-4B | NuminaMath fit | Domain-matched fit | Mixed fit | Mixed fit − best other fit |
 |---|---:|---:|---:|---:|
-| MATH | **0.946** | **0.946** (NuminaMath) | 0.919 | 0.027 |
-| GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 | 0.001 |
-| LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** | 0.000 |
-| CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** | 0.000 |
-| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 | 0.010 |
+| MATH | **0.946** | **0.946** (NuminaMath) | 0.919 | −0.027 |
+| GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 | −0.001 |
+| LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** | +0.010 |
+| CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** | +0.006 |
+| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 | −0.010 |
 
 On all 480 Spec-Bench prompts (Table 5), throughput relative to the native drafter:
 
-| Pair | Math fit | Chat fit | Mixed fit | Mixed fit vs best (absolute difference) |
+| Pair | Math fit | Chat fit | Mixed fit | Mixed fit − best other fit |
 |---|---:|---:|---:|---:|
-| Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 | 0.004 |
-| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 | 0.008 |
+| Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 | −0.004 |
+| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 | −0.008 |
 
  [TODO: add summary] Mixed fit therefore comes close to the domain-matched fit on every workload, without knowing the
 workload in advance.
