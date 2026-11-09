@@ -244,11 +244,9 @@ FP64):
 Despite this conditioning, learning the maps by gradient descent through the frozen $F_i$ reaches the same throughput as
 the tuned direct update.
 
-**What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes the
-optimization invariant to the scale of the frozen drafter weights (Proposition A), so one learning rate serves across
-blocks and drafters of different weight scale. Across widths, $W_i$ is the learned input interface that lets the frozen
-drafter read a target of another width, written in the original target's feature space, where each stream has its own
-supervised target.
+**What is specific to learning $W_i$.** At equal width the function class is the same. Learning $W_i$ makes training
+invariant to the scale of the frozen fusion (Proposition A): rescaling $F$ leaves the maps' best learning rate unchanged,
+while the direct update's moves with it (direct test in our reply to Weakness 1).
 
 ## Question 2
 
@@ -256,12 +254,13 @@ supervised target.
 
 Yes. The untouched code cohorts and the reverse and cross-family directions are given above, and every pair evaluated
 there changes the target's hidden width. The design choices used these prompts as follows:
-- The map placement, initialization, the 25% position coverage and the loss form were chosen on 128 held-out NuminaMath
-  problems that do not overlap Tables 3–4.
-- The Table 3–4 Qwen3-8B ← Qwen3-4B cohorts informed only that pair's training size, the comparison of 25% against 50%
-  and 100% coverage, and the objective comparison. Appendix A.2 discloses this.
-- Qwen3-4B ← Qwen3-8B, Llama3.2-3B ← Llama3.1-8B and Llama3.1-8B ← Qwen3-4B reuse that recipe without any re-selection.
-- The matched-domain Chat and CodeAlpaca cohorts were frozen before fitting and used only for the final evaluation.
-- The five fresh cohorts above were built after the recipe was frozen and never used for any choice.
+
+| Design choice | Prompts that informed it | Overlap with the Tables 3–4 prompts |
+|---|---|---|
+| Map placement, initialization, 25% position coverage, loss form | 128 held-out NuminaMath problems | None |
+| Qwen3-8B ← Qwen3-4B training size, 25% vs 50% / 100% coverage, objective | The Tables 3–4 cohorts of that pair (disclosed in Appendix A.2) | Yes, that pair only |
+| Recipe of Qwen3-4B ← Qwen3-8B, Llama3.2-3B ← Llama3.1-8B, Llama3.1-8B ← Qwen3-4B | None: the recipe above, reused without re-selection | None |
+| Matched-domain Chat and CodeAlpaca cohorts | Frozen before fitting; used only for the final evaluation | None |
+| The five fresh cohorts above | Built after the recipe was frozen; never used for any choice | None |
 
 We will add the fresh-cohort table and this provenance list to Appendix A.2.
