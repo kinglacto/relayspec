@@ -1,0 +1,1011 @@
+{
+ "cells": [
+  {
+   "pair": "T1",
+   "cohort": "codealpaca",
+   "complete": true,
+   "usable": true,
+   "problems": [],
+   "mapped_checkpoints": 3,
+   "mapped_passes": {
+    "20260922": [
+     0,
+     1,
+     2
+    ],
+    "20260923": [
+     0,
+     1,
+     2
+    ],
+    "20260924": [
+     0,
+     1,
+     2
+    ]
+   },
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_source": "pass 0 + same-contract repeats rep/p1, rep/p2 (A2)",
+   "x_native_3pass": 0.9472227727012709,
+   "mapped_tps_3pass": 147.32236269728725,
+   "native_tps_3pass": 155.53084970408418,
+   "x_native_pass0": 0.9631570161658217,
+   "x_native_per_checkpoint_3pass": {
+    "20260922": 0.939310084575563,
+    "20260923": 0.9577354708643023,
+    "20260924": 0.9446227626639473
+   },
+   "day_split_per_checkpoint": {
+    "20260922": 0.9254833122856612,
+    "20260923": 0.9481911667400288,
+    "20260924": 0.9363378785341735
+   },
+   "mapped_tau": 4.926858620541489,
+   "native_tau": 5.265542375303702,
+   "mapped_tau_by_pass": {
+    "20260922": {
+     "0": 4.934110084371233,
+     "1": 4.934110084371233,
+     "2": 4.934110084371233
+    },
+    "20260923": {
+     "0": 4.926193341355797,
+     "1": 4.926193341355797,
+     "2": 4.926193341355797
+    },
+    "20260924": {
+     "0": 4.920272435897436,
+     "1": 4.920272435897436,
+     "2": 4.920272435897436
+    }
+   },
+   "native_tau_by_pass": {
+    "0": 5.265542375303702,
+    "1": 5.265542375303702,
+    "2": 5.265542375303702
+   },
+   "mapped": {
+    "20260922": {
+     "0": {
+      "mean_tps": 153.72859260843063,
+      "tau": 4.934110084371233,
+      "job_id": "58426",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/da662cab462f61c3dd61df8b409f51e7adefa44107cfe54d47fe2efdbc86cf27/part0.json"
+     },
+     "1": {
+      "mean_tps": 143.03623180466758,
+      "tau": 4.934110084371233,
+      "job_id": "62492",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/16709767befb8e2bfc32bf03c61d9faf8e1ef31101aaffa2ea3b7d19a3e71108/part0.json"
+     },
+     "2": {
+      "mean_tps": 141.51026235585923,
+      "tau": 4.934110084371233,
+      "job_id": "62498",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/e5a531fccff36c3b20eb8ef53357977de07a068074a6374d8bf12d2727ffd88a/part0.json"
+     }
+    },
+    "20260923": {
+     "0": {
+      "mean_tps": 154.2863418134694,
+      "tau": 4.926193341355797,
+      "job_id": "58427",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/bf8a72fb8d16527b0bfc7079af4e6c5069b6775eb705200e37bf38d587afd128/part0.json"
+     },
+     "1": {
+      "mean_tps": 148.25815538031554,
+      "tau": 4.926193341355797,
+      "job_id": "62492",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/8be3b128e911c03dd83d212f1e461207f4bd81efaffa4cd23b5803142c6802ee/part0.json"
+     },
+     "2": {
+      "mean_tps": 144.32773753201334,
+      "tau": 4.926193341355797,
+      "job_id": "62498",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/a4b7d0961872b2650a72b590569e47094906dc42dbc7893cbb32e2a1f5bf1607/part0.json"
+     }
+    },
+    "20260924": {
+     "0": {
+      "mean_tps": 153.42975680298576,
+      "tau": 4.920272435897436,
+      "job_id": "58429",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/d8e54025fde15c62b14e6486ec16b7f893920bc0435847378a3083810a4d52c7/part0.json"
+     },
+     "1": {
+      "mean_tps": 144.29903478596157,
+      "tau": 4.920272435897436,
+      "job_id": "62492",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/1f6da2b4c0955a4d4965fdb998129a80282b2e7af379d65d202a8b34141dede1/part0.json"
+     },
+     "2": {
+      "mean_tps": 143.02515119188214,
+      "tau": 4.920272435897436,
+      "job_id": "62498",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/b83c95dbae3304eba17c2c295b56bf798280f1dde66613f45b5afab5dd19abf0/part0.json"
+     }
+    }
+   },
+   "native": {
+    "0": {
+     "mean_tps": 159.69867269126595,
+     "tau": 5.265542375303702,
+     "job_id": "58428",
+     "gpu": "NVIDIA L40S",
+     "file": "matched/evaluations/1992abfbe02f17408b47469a65a38f8c80b89891869a6f7fd43e5bbc55fd9d54/part0.json"
+    },
+    "1": {
+     "mean_tps": 153.87750038492106,
+     "tau": 5.265542375303702,
+     "job_id": "62492",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p1/matched/evaluations/1992abfbe02f17408b47469a65a38f8c80b89891869a6f7fd43e5bbc55fd9d54/part0.json"
+    },
+    "2": {
+     "mean_tps": 153.01637603606548,
+     "tau": 5.265542375303702,
+     "job_id": "62498",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p2/matched/evaluations/1992abfbe02f17408b47469a65a38f8c80b89891869a6f7fd43e5bbc55fd9d54/part0.json"
+    }
+   },
+   "native_session_ref": {},
+   "x_native_new_passes_only": 0.9389310545304672
+  },
+  {
+   "pair": "T1",
+   "cohort": "code",
+   "complete": true,
+   "usable": true,
+   "problems": [],
+   "mapped_checkpoints": 3,
+   "mapped_passes": {
+    "20260922": [
+     0,
+     1,
+     2
+    ],
+    "20260923": [
+     0,
+     1,
+     2
+    ],
+    "20260924": [
+     0,
+     1,
+     2
+    ]
+   },
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_source": "original passes 0/1/2",
+   "x_native_3pass": 0.9555197175101235,
+   "mapped_tps_3pass": 139.50664023919182,
+   "native_tps_3pass": 146.00079693040325,
+   "x_native_pass0": 0.9570133896747202,
+   "x_native_per_checkpoint_3pass": {
+    "20260922": 0.9605327714330351,
+    "20260923": 0.9547658868362845,
+    "20260924": 0.9512604942610512
+   },
+   "day_split_per_checkpoint": {
+    "20260922": 1.0020532121279893,
+    "20260923": 0.995805982118705,
+    "20260924": 0.9951010225318521
+   },
+   "mapped_tau": 5.302630630905141,
+   "native_tau": 5.634044411177645,
+   "mapped_tau_by_pass": {
+    "20260922": {
+     "0": 5.304186975160021,
+     "1": 5.304186975160021,
+     "2": 5.304186975160021
+    },
+    "20260923": {
+     "0": 5.30356408901415,
+     "1": 5.30356408901415,
+     "2": 5.30356408901415
+    },
+    "20260924": {
+     "0": 5.3001408285412515,
+     "1": 5.3001408285412515,
+     "2": 5.3001408285412515
+    }
+   },
+   "native_tau_by_pass": {
+    "0": 5.634044411177645,
+    "1": 5.634044411177645,
+    "2": 5.634044411177645
+   },
+   "mapped": {
+    "20260922": {
+     "0": {
+      "mean_tps": 140.0468528424967,
+      "tau": 5.304186975160021,
+      "job_id": "58419",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/adf1bff7fd639fc746b361df8faf80a3a3ec0e7b48b95fb7c6a9037650ae9dff/part0.json"
+     },
+     "1": {
+      "mean_tps": 140.27286403313443,
+      "tau": 5.304186975160021,
+      "job_id": "62488",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/86e105612f1b06e4acd930384a4cdfa8411ddb0c4f634ab9b1edb370fc0f3c8f/part0.json"
+     },
+     "2": {
+      "mean_tps": 140.39593344534487,
+      "tau": 5.304186975160021,
+      "job_id": "62494",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/1bc3b198b425c57318e4ac217456c6e9c9a2bf5512acbb39361b9d05a70a88ad/part0.json"
+     }
+    },
+    "20260923": {
+     "0": {
+      "mean_tps": 139.7874276742247,
+      "tau": 5.30356408901415,
+      "job_id": "58409",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/08702d0a9454a8be749635741afce93b25f7a4359ac09c7c9aa2bc9acbbd7062/part0.json"
+     },
+     "1": {
+      "mean_tps": 138.30046386799782,
+      "tau": 5.30356408901415,
+      "job_id": "62488",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/f306ed5841c0b71e6f23a78c92fa98f1c403abe62bfe6e63e8bfe559e26f6f16/part0.json"
+     },
+     "2": {
+      "mean_tps": 140.10184953795968,
+      "tau": 5.30356408901415,
+      "job_id": "62494",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/6e77320cf5bb71e724469c688ed858a2de879e72b4b9e0ee6ea0413bacbe7cf2/part0.json"
+     }
+    },
+    "20260924": {
+     "0": {
+      "mean_tps": 139.33987218000576,
+      "tau": 5.3001408285412515,
+      "job_id": "58431",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/c35b290cdf4f45104576b27a7cb05fa172ae3d85d067fe8994754a956fd4eb7c/part0.json"
+     },
+     "1": {
+      "mean_tps": 137.67557730316904,
+      "tau": 5.3001408285412515,
+      "job_id": "62488",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/bb0f4d4859c5656710c9ef7be588df74603248eca853298852cfe3cd6b5d211a/part0.json"
+     },
+     "2": {
+      "mean_tps": 139.63892126839352,
+      "tau": 5.3001408285412515,
+      "job_id": "62494",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/f4599afa711e2c685853b7130b22a0266419199ee44c66df83d96844f76c3811/part0.json"
+     }
+    }
+   },
+   "native": {
+    "0": {
+     "mean_tps": 145.93842394535005,
+     "tau": 5.634044411177645,
+     "job_id": "58439",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/3b6b869c3b5f41260ad502087cd802bb3cf8524cd7fdab9f1777e2fc95c4ed58/part0.json"
+    },
+    "1": {
+     "mean_tps": 146.10861791984973,
+     "tau": 5.634044411177645,
+     "job_id": "58430",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/8762a049f228f12d3e00dc5fba03b71ce85e12291d5a24104566ffa6bd5e48bf/part0.json"
+    },
+    "2": {
+     "mean_tps": 145.95534892600995,
+     "tau": 5.634044411177645,
+     "job_id": "58420",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/9131de627874d55bba28927c48857fbd4a4cdab0f566da265db6c6ec5fd40677/part0.json"
+    }
+   },
+   "native_session_ref": {
+    "1": {
+     "mean_tps": 144.55433617725527,
+     "tau": 5.634044411177645,
+     "job_id": "62488",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p1/evaluations/8762a049f228f12d3e00dc5fba03b71ce85e12291d5a24104566ffa6bd5e48bf/part0.json"
+    },
+    "2": {
+     "mean_tps": 146.18025378822048,
+     "tau": 5.634044411177645,
+     "job_id": "62494",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p2/evaluations/9131de627874d55bba28927c48857fbd4a4cdab0f566da265db6c6ec5fd40677/part0.json"
+    }
+   },
+   "session_ref_native_tps": 145.36729498273786,
+   "x_native_session_matched_p12": 0.9589337243466842,
+   "native_ref_vs_original": 0.9954483365588006
+  },
+  {
+   "pair": "T4",
+   "cohort": "math",
+   "complete": true,
+   "usable": true,
+   "problems": [],
+   "mapped_checkpoints": 2,
+   "mapped_passes": {
+    "subset43": [
+     0,
+     1,
+     2
+    ],
+    "subset44": [
+     0,
+     1,
+     2
+    ]
+   },
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_source": "original passes 0/1/2",
+   "x_native_3pass": 0.9640082370566364,
+   "mapped_tps_3pass": 127.20094009507355,
+   "native_tps_3pass": 131.95005520227767,
+   "x_native_pass0": 0.9712693441288716,
+   "x_native_per_checkpoint_3pass": {
+    "subset43": 0.9642090500640189,
+    "subset44": 0.9638074240492539
+   },
+   "day_split_per_checkpoint": {
+    "subset43": 0.9839695785911609,
+    "subset44": 0.9936361334486298
+   },
+   "mapped_tau": 4.943067324115584,
+   "native_tau": 5.1189606595012,
+   "mapped_tau_by_pass": {
+    "subset43": {
+     "0": 4.942818277998891,
+     "1": 4.942818277998891,
+     "2": 4.942818277998891
+    },
+    "subset44": {
+     "0": 4.943316370232277,
+     "1": 4.943316370232277,
+     "2": 4.943316370232277
+    }
+   },
+   "native_tau_by_pass": {
+    "0": 5.1189606595012,
+    "1": 5.1189606595012,
+    "2": 5.1189606595012
+   },
+   "mapped": {
+    "subset43": {
+     "0": {
+      "mean_tps": 128.60179806037786,
+      "tau": 4.942818277998891,
+      "job_id": "58411",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/ca64e772c1291ffe957c95d9c2774499a1808ae8610d193187e85a0013ddb25f/part0.json"
+     },
+     "1": {
+      "mean_tps": 126.31486016294028,
+      "tau": 4.942818277998891,
+      "job_id": "62489",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/6c20ee7d1f29f6a14450e796a9dc5492fc378b82a044dcff177e3efa974c214a/part0.json"
+     },
+     "2": {
+      "mean_tps": 126.76565392413086,
+      "tau": 4.942818277998891,
+      "job_id": "62495",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/d9e91b9d749769e9845a9e2c18728a0566b90b8ebbfa965651c4bac539e5d136/part0.json"
+     }
+    },
+    "subset44": {
+     "0": {
+      "mean_tps": 127.71628908779138,
+      "tau": 4.943316370232277,
+      "job_id": "58441",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/f067cc1fb960b092f4724d033f2fe0c1be838f030f90e206090b21a893adc473/part0.json"
+     },
+     "1": {
+      "mean_tps": 126.78495828545647,
+      "tau": 4.943316370232277,
+      "job_id": "62489",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/fceff63d345d151cfa40e0bc0596b62816b40f5b4102456f34b40800ebca03b8/part0.json"
+     },
+     "2": {
+      "mean_tps": 127.02208104974443,
+      "tau": 4.943316370232277,
+      "job_id": "62495",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/d991c4e4f8f1038e68dac3417437fe28d9322e99d1094fe19907a1435766ff04/part0.json"
+     }
+    }
+   },
+   "native": {
+    "0": {
+     "mean_tps": 132.08876160731128,
+     "tau": 5.1189606595012,
+     "job_id": "58410",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/e18da25996d9bbc9fa3656e6756a3bff7e383b3b0c3aa4a1c43b4b9437015daa/part0.json"
+    },
+    "1": {
+     "mean_tps": 131.92487926740074,
+     "tau": 5.1189606595012,
+     "job_id": "58432",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/a25b911e76f3de7760ee7dd8cdd8987277fd35e0f4bb1b118ebfeb37842a2d8f/part0.json"
+    },
+    "2": {
+     "mean_tps": 131.83652473212095,
+     "tau": 5.1189606595012,
+     "job_id": "58422",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/a4f9946b93dd9c78f64d7f11f39924da86f5c91375ee4ee16d37516c26c84083/part0.json"
+    }
+   },
+   "native_session_ref": {
+    "1": {
+     "mean_tps": 131.34157961944308,
+     "tau": 5.1189606595012,
+     "job_id": "62489",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p1/evaluations/a25b911e76f3de7760ee7dd8cdd8987277fd35e0f4bb1b118ebfeb37842a2d8f/part0.json"
+    },
+    "2": {
+     "mean_tps": 131.19200667461993,
+     "tau": 5.1189606595012,
+     "job_id": "62495",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p2/evaluations/a4f9946b93dd9c78f64d7f11f39924da86f5c91375ee4ee16d37516c26c84083/part0.json"
+    }
+   },
+   "session_ref_native_tps": 131.2667931470315,
+   "x_native_session_matched_p12": 0.9653765839592595,
+   "native_ref_vs_original": 0.9953449682673781
+  },
+  {
+   "pair": "T4",
+   "cohort": "gsm",
+   "complete": true,
+   "usable": true,
+   "problems": [],
+   "mapped_checkpoints": 2,
+   "mapped_passes": {
+    "subset43": [
+     0,
+     1,
+     2
+    ],
+    "subset44": [
+     0,
+     1,
+     2
+    ]
+   },
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_source": "original passes 0/1/2",
+   "x_native_3pass": 0.6999064465418523,
+   "mapped_tps_3pass": 87.6206817725866,
+   "native_tps_3pass": 125.18913378424946,
+   "x_native_pass0": 0.708032544266921,
+   "x_native_per_checkpoint_3pass": {
+    "subset43": 0.6996451046170721,
+    "subset44": 0.7001677884666325
+   },
+   "day_split_per_checkpoint": {
+    "subset43": 0.9799651862206382,
+    "subset44": 0.9856124241493781
+   },
+   "mapped_tau": 2.920613186862856,
+   "native_tau": 4.164974167112061,
+   "mapped_tau_by_pass": {
+    "subset43": {
+     "0": 2.916417165668663,
+     "1": 2.916417165668663,
+     "2": 2.916417165668663
+    },
+    "subset44": {
+     "0": 2.92480920805705,
+     "1": 2.92480920805705,
+     "2": 2.92480920805705
+    }
+   },
+   "native_tau_by_pass": {
+    "0": 4.164974167112061,
+    "1": 4.164974167112061,
+    "2": 4.164974167112061
+   },
+   "mapped": {
+    "subset43": {
+     "0": {
+      "mean_tps": 88.77367395418982,
+      "tau": 2.916417165668663,
+      "job_id": "58412",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/6a1f7e400bdc4e28e0b5c6e29bc6b41b5c25d606c96b016c51035bd65c8eeb91/part0.json"
+     },
+     "1": {
+      "mean_tps": 86.9590306345242,
+      "tau": 2.916417165668663,
+      "job_id": "62493",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/84e29096b8d09210fd13f38d750d1b48e0870f068cab5f5dee3f306d37117cdf/part0.json"
+     },
+     "2": {
+      "mean_tps": 87.0311892214915,
+      "tau": 2.916417165668663,
+      "job_id": "62499",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/426e00cba05530443753fd544418b4be4663b40f5b398db8b3e30628099042f6/part0.json"
+     }
+    },
+    "subset44": {
+     "0": {
+      "mean_tps": 88.50228786147841,
+      "tau": 2.92480920805705,
+      "job_id": "58421",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/8b1ff110812a9a3150e2392b943df8bb0491afe941fcf0a9084a8c625032c714/part0.json"
+     },
+     "1": {
+      "mean_tps": 87.18459574648492,
+      "tau": 2.92480920805705,
+      "job_id": "62493",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/6f86964019f276d5e01916147a446f8ddd49d660e2172279962603aae2843860/part0.json"
+     },
+     "2": {
+      "mean_tps": 87.27331321735072,
+      "tau": 2.92480920805705,
+      "job_id": "62499",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/9955946be2e8c3fb9fb2e4f7702c31b3a478d0fb814ccb7846823db94c56eef2/part0.json"
+     }
+    }
+   },
+   "native": {
+    "0": {
+     "mean_tps": 125.38948088964628,
+     "tau": 4.164974167112061,
+     "job_id": "58440",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/4db5481d88ffc20c9ce08a47ef41d8920445c7b1180a3e5b035ad3c855c9c3b9/part0.json"
+    },
+    "1": {
+     "mean_tps": 125.27442439812371,
+     "tau": 4.164974167112061,
+     "job_id": "58423",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/9eea1766ddd6588b445aeccd97fdfa9c17b795526b9929ec7d74378f26bf06e1/part0.json"
+    },
+    "2": {
+     "mean_tps": 124.90349606497838,
+     "tau": 4.164974167112061,
+     "job_id": "58433",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/e961e99bd0351e5c2049205e80afdff9af33ffe44c05f2c6652246944e9a4271/part0.json"
+    }
+   },
+   "native_session_ref": {
+    "1": {
+     "mean_tps": 124.81031026934781,
+     "tau": 4.164974167112061,
+     "job_id": "62493",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p1/evaluations/9eea1766ddd6588b445aeccd97fdfa9c17b795526b9929ec7d74378f26bf06e1/part0.json"
+    },
+    "2": {
+     "mean_tps": 124.91554894291012,
+     "tau": 4.164974167112061,
+     "job_id": "62499",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p2/evaluations/e961e99bd0351e5c2049205e80afdff9af33ffe44c05f2c6652246944e9a4271/part0.json"
+    }
+   },
+   "session_ref_native_tps": 124.86292960612897,
+   "x_native_session_matched_p12": 0.6976612872992121,
+   "native_ref_vs_original": 0.9981930409765684
+  },
+  {
+   "pair": "T4",
+   "cohort": "code",
+   "complete": true,
+   "usable": true,
+   "problems": [],
+   "mapped_checkpoints": 3,
+   "mapped_passes": {
+    "20260922": [
+     0,
+     1,
+     2
+    ],
+    "20260923": [
+     0,
+     1,
+     2
+    ],
+    "20260924": [
+     0,
+     1,
+     2
+    ]
+   },
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_source": "original passes 0/1/2",
+   "x_native_3pass": 0.941130635913438,
+   "mapped_tps_3pass": 110.28752852769236,
+   "native_tps_3pass": 117.1862059517912,
+   "x_native_pass0": 0.9508107993751326,
+   "x_native_per_checkpoint_3pass": {
+    "20260922": 0.9422620615201639,
+    "20260923": 0.9388380009644314,
+    "20260924": 0.942291845255719
+   },
+   "day_split_per_checkpoint": {
+    "20260922": 0.9858717829841445,
+    "20260923": 0.9833423275002415,
+    "20260924": 0.9849687491285428
+   },
+   "mapped_tau": 4.199008998915303,
+   "native_tau": 4.208839779005525,
+   "mapped_tau_by_pass": {
+    "20260922": {
+     "0": 4.200882306601544,
+     "1": 4.200882306601544,
+     "2": 4.200882306601544
+    },
+    "20260923": {
+     "0": 4.195924148241404,
+     "1": 4.195924148241404,
+     "2": 4.195924148241404
+    },
+    "20260924": {
+     "0": 4.2002205419029615,
+     "1": 4.2002205419029615,
+     "2": 4.2002205419029615
+    }
+   },
+   "native_tau_by_pass": {
+    "0": 4.208839779005525,
+    "1": 4.208839779005525,
+    "2": 4.208839779005525
+   },
+   "mapped": {
+    "20260922": {
+     "0": {
+      "mean_tps": 111.47003119619731,
+      "tau": 4.200882306601544,
+      "job_id": "58436",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/981108295ab045ceb444a9bbe33fe5d077b709d5e73989328aae509455ef192f/part0.json"
+     },
+     "1": {
+      "mean_tps": 109.63848161516664,
+      "tau": 4.200882306601544,
+      "job_id": "62490",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/d4e23eb3ef26be744652470420467739222e2175c03456f017f34aef53435813/part0.json"
+     },
+     "2": {
+      "mean_tps": 110.15183519421986,
+      "tau": 4.200882306601544,
+      "job_id": "62496",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/cd36ded6db8815b71b85c303e2974d5cc2bdfab1259c762a8879d165cb122352/part0.json"
+     }
+    },
+    "20260923": {
+     "0": {
+      "mean_tps": 111.25435575123626,
+      "tau": 4.195924148241404,
+      "job_id": "58408",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/8a56fd5968cbf18581ff665328cad843c09477cf23ce3ad6416b77226a64fd41/part0.json"
+     },
+     "1": {
+      "mean_tps": 109.20102885492685,
+      "tau": 4.195924148241404,
+      "job_id": "62490",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/d43a6cab6ecd6dec9b4534a0602361b58aeef8bf9f22db09d30c255ab89c0718/part0.json"
+     },
+     "2": {
+      "mean_tps": 109.60120540299427,
+      "tau": 4.195924148241404,
+      "job_id": "62496",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/39669a171b455c61d640729c5bc0158cbde151a17dd448a1270192ad79f38d15/part0.json"
+     }
+    },
+    "20260924": {
+     "0": {
+      "mean_tps": 111.54134352285094,
+      "tau": 4.2002205419029615,
+      "job_id": "58434",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/084124dc94616473fa26e7cd5fc5f8cc1647a7881ead2cbb4e5165907a20197e/part0.json"
+     },
+     "1": {
+      "mean_tps": 109.65483409965238,
+      "tau": 4.2002205419029615,
+      "job_id": "62490",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/10a2bcf1b69d5fd377cd41480830cd0949174cba74b29a18b1b1136cb899415d/part0.json"
+     },
+     "2": {
+      "mean_tps": 110.0746411119868,
+      "tau": 4.2002205419029615,
+      "job_id": "62496",
+      "gpu": "NVIDIA L40S",
+      "file": "evaluations/96642f28873d71ff87ddc45c615b4378c22bd0f287bec75ca996b017ef3b52ab/part0.json"
+     }
+    }
+   },
+   "native": {
+    "0": {
+     "mean_tps": 117.02540719544197,
+     "tau": 4.208839779005525,
+     "job_id": "58435",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/eaa2859a5ed18270491a89eeac2ccfba87a6a85f3e15769ce96e4604f21f0079/part0.json"
+    },
+    "1": {
+     "mean_tps": 117.17329260610803,
+     "tau": 4.208839779005525,
+     "job_id": "58437",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/aaad79ab5aa5b2a0b5633a1003232e09533465308baf6eac5135099bbc3339fe/part0.json"
+    },
+    "2": {
+     "mean_tps": 117.35991805382359,
+     "tau": 4.208839779005525,
+     "job_id": "58438",
+     "gpu": "NVIDIA L40S",
+     "file": "evaluations/5de01e7f76687c3a64268b2b3a92c34dfc003af41213a103290c6476b73e4e9d/part0.json"
+    }
+   },
+   "native_session_ref": {
+    "1": {
+     "mean_tps": 116.6387469765201,
+     "tau": 4.208839779005525,
+     "job_id": "62490",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p1/evaluations/aaad79ab5aa5b2a0b5633a1003232e09533465308baf6eac5135099bbc3339fe/part0.json"
+    },
+    "2": {
+     "mean_tps": 116.31917620344211,
+     "tau": 4.208839779005525,
+     "job_id": "62496",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p2/evaluations/5de01e7f76687c3a64268b2b3a92c34dfc003af41213a103290c6476b73e4e9d/part0.json"
+    }
+   },
+   "session_ref_native_tps": 116.47896158998111,
+   "x_native_session_matched_p12": 0.9419755826754841,
+   "native_ref_vs_original": 0.9932833074022359
+  },
+  {
+   "pair": "T4",
+   "cohort": "codealpaca",
+   "complete": true,
+   "usable": true,
+   "problems": [],
+   "mapped_checkpoints": 3,
+   "mapped_passes": {
+    "20260922": [
+     0,
+     1,
+     2
+    ],
+    "20260923": [
+     0,
+     1,
+     2
+    ],
+    "20260924": [
+     0,
+     1,
+     2
+    ]
+   },
+   "native_passes": [
+    0,
+    1,
+    2
+   ],
+   "native_source": "original passes 0/1/2",
+   "x_native_3pass": 0.7925117989214626,
+   "mapped_tps_3pass": 115.94885193812584,
+   "native_tps_3pass": 146.3055213763654,
+   "x_native_pass0": 0.8003323288404043,
+   "x_native_per_checkpoint_3pass": {
+    "20260922": 0.7917720791360077,
+    "20260923": 0.7918486044083829,
+    "20260924": 0.7939147132199973
+   },
+   "day_split_per_checkpoint": {
+    "20260922": 0.9902398928110251,
+    "20260923": 0.9829769916204545,
+    "20260924": 0.9828419928628026
+   },
+   "mapped_tau": 3.875071151468511,
+   "native_tau": 4.889990982867448,
+   "mapped_tau_by_pass": {
+    "20260922": {
+     "0": 3.8759939247744124,
+     "1": 3.8759939247744124,
+     "2": 3.8759939247744124
+    },
+    "20260923": {
+     "0": 3.8732256048567093,
+     "1": 3.8732256048567093,
+     "2": 3.8732256048567093
+    },
+    "20260924": {
+     "0": 3.8759939247744124,
+     "1": 3.8759939247744124,
+     "2": 3.8759939247744124
+    }
+   },
+   "native_tau_by_pass": {
+    "0": 4.889990982867448,
+    "1": 4.889990982867448,
+    "2": 4.889990982867448
+   },
+   "mapped": {
+    "20260922": {
+     "0": {
+      "mean_tps": 116.59930801214836,
+      "tau": 3.8759939247744124,
+      "job_id": "58406",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/c4aa2ed62f083a309905f736cad1d83721b67d1d0d9f06699f4ab8044ad4dfec/pass0.json"
+     },
+     "1": {
+      "mean_tps": 115.86220669871726,
+      "tau": 3.8759939247744124,
+      "job_id": "62491",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/c4aa2ed62f083a309905f736cad1d83721b67d1d0d9f06699f4ab8044ad4dfec/pass1.json"
+     },
+     "2": {
+      "mean_tps": 115.06036583686172,
+      "tau": 3.8759939247744124,
+      "job_id": "62497",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/c4aa2ed62f083a309905f736cad1d83721b67d1d0d9f06699f4ab8044ad4dfec/pass2.json"
+     }
+    },
+    "20260923": {
+     "0": {
+      "mean_tps": 117.18167939260208,
+      "tau": 3.8732256048567093,
+      "job_id": "58407",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/1a758bdd0672a8859ed9dd05831d91f2b8d1298d60e72d054f4b48e4f0793666/pass0.json"
+     },
+     "1": {
+      "mean_tps": 115.07145099159015,
+      "tau": 3.8732256048567093,
+      "job_id": "62491",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/1a758bdd0672a8859ed9dd05831d91f2b8d1298d60e72d054f4b48e4f0793666/pass1.json"
+     },
+     "2": {
+      "mean_tps": 115.30233837315504,
+      "tau": 3.8732256048567093,
+      "job_id": "62497",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/1a758bdd0672a8859ed9dd05831d91f2b8d1298d60e72d054f4b48e4f0793666/pass2.json"
+     }
+    },
+    "20260924": {
+     "0": {
+      "mean_tps": 117.49812853131776,
+      "tau": 3.8759939247744124,
+      "job_id": "58417",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/e8ff9da28f969d0c6fd6bab4e1a32654e725ec9e4665b7c6df2894b9a1cc0d32/pass0.json"
+     },
+     "1": {
+      "mean_tps": 115.400908243162,
+      "tau": 3.8759939247744124,
+      "job_id": "62491",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/e8ff9da28f969d0c6fd6bab4e1a32654e725ec9e4665b7c6df2894b9a1cc0d32/pass1.json"
+     },
+     "2": {
+      "mean_tps": 115.56328136357817,
+      "tau": 3.8759939247744124,
+      "job_id": "62497",
+      "gpu": "NVIDIA L40S",
+      "file": "matched/evaluations/e8ff9da28f969d0c6fd6bab4e1a32654e725ec9e4665b7c6df2894b9a1cc0d32/pass2.json"
+     }
+    }
+   },
+   "native": {
+    "0": {
+     "mean_tps": 146.15929429414126,
+     "tau": 4.889990982867448,
+     "job_id": "58418",
+     "gpu": "NVIDIA L40S",
+     "file": "matched/evaluations/6bf8c65dc030ff11f3fcd4e0ca4b32dec97b9e8935ac5aadb69ab35a55397a31/pass0.json"
+    },
+    "1": {
+     "mean_tps": 146.25709513259028,
+     "tau": 4.889990982867448,
+     "job_id": "58415",
+     "gpu": "NVIDIA L40S",
+     "file": "matched/evaluations/6bf8c65dc030ff11f3fcd4e0ca4b32dec97b9e8935ac5aadb69ab35a55397a31/pass1.json"
+    },
+    "2": {
+     "mean_tps": 146.5001747023646,
+     "tau": 4.889990982867448,
+     "job_id": "58416",
+     "gpu": "NVIDIA L40S",
+     "file": "matched/evaluations/6bf8c65dc030ff11f3fcd4e0ca4b32dec97b9e8935ac5aadb69ab35a55397a31/pass2.json"
+    }
+   },
+   "native_session_ref": {
+    "1": {
+     "mean_tps": 145.00669112094286,
+     "tau": 4.889990982867448,
+     "job_id": "62491",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p1/matched/evaluations/6bf8c65dc030ff11f3fcd4e0ca4b32dec97b9e8935ac5aadb69ab35a55397a31/pass1.json"
+    },
+    "2": {
+     "mean_tps": 146.07376908274824,
+     "tau": 4.889990982867448,
+     "job_id": "62497",
+     "gpu": "NVIDIA L40S",
+     "file": "rep/p2/matched/evaluations/6bf8c65dc030ff11f3fcd4e0ca4b32dec97b9e8935ac5aadb69ab35a55397a31/pass2.json"
+    }
+   },
+   "session_ref_native_tps": 145.54023010184557,
+   "x_native_session_matched_p12": 0.7927482216001227,
+   "native_ref_vs_original": 0.9942723552784563
+  }
+ ],
+ "check_passed": true,
+ "node_copy": "/tmp/claude-1000/-home-yashas-spec-decode/21fb1e72-e09d-480d-94b9-cfda34abfae5/scratchpad/e2a_node_a3"
+}

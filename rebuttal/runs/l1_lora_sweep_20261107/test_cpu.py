@@ -46,6 +46,18 @@ T16 A4 job rendering: 16 jobs = the plan's (checkpoint, pass 1/2); resources, li
     pre-A4 make_jobs.py renders every existing stage byte for byte like the current one; pre-A4 jobs/ files unchanged.
 T17 A4 aggregation helpers (synthetic files): only completed A4 passes of the same campaign are added; no note before
     A4 outputs exist.
+Amendment A5 (2026-11-09, README). Results are written to audit/cpu_tests_a5.json (cpu_tests_a4.json is kept). The A5
+wrapper change makes the state checks of T14/T15 that compare the current l1_eval.py hash with the A3/A4 wrapper fail by
+design (A3/A4 used the pre-A5 wrapper, audit/pre_a5/l1_eval.py); T2/T5/T14 also check flags that are now true.
+T18 A5 wrapper: --campaign a5 is popped, the case gains only l1_campaign = 'a5', the guard reads a5_eval_test_authorized
+    (preflight/dev refused), the a3 path is unchanged; the only l1_eval.py change vs pre-A5 is the accepted campaign set.
+T19 A5 releases: every pre-A5 validation file is byte-identical; the only new ones are the 45 A5 releases and
+    a5_test_plan.json; each key = pass-0 contract + case.l1_campaign/wrapper/timing_pass, pass 0 reproduces the existing
+    plan key, C4 allows the diff vs the paper, no key collides with an existing one.
+T20 A5 jobs: jobs/a5_test equals a fresh render; 3 jobs x 15 evaluations in the pre-registered order with --campaign a5,
+    resources and limits; GPU logging at start/before each/end; 2 lanes; every existing stage renders byte for byte like
+    the pre-A5 make_jobs.py; pre-A5 jobs/ files unchanged.
+T21 A5 GPU-log parser (synthetic log): one UUID throughout -> same GPU; a changed UUID -> not same GPU.
 """
 import json
 import os
@@ -626,8 +638,177 @@ def t17_a4_aggregate_helpers():
     return dict(checked=[orig, a3])
 
 
+def _sums5(name):
+    out = {}
+    for line in (HERE / 'audit/pre_a5' / name).read_text().splitlines():
+        h, path = line.split(None, 1); out[path.strip()] = h
+    return out
+
+
+@test
+def t18_a5_wrapper():
+    for k in ('common', 'model', 'evaluate'):
+        sys.modules.pop(k, None)
+    import l1_eval
+    sys.path.insert(0, str(X))
+    os.environ.pop('SLURM_JOB_ID', None)
+    argv = ['x', '--split', 'test', '--campaign', 'a5', '--domain', 'kicad']
+    assert l1_eval._pop_campaign(argv) == 'a5' and argv == ['x', '--split', 'test', '--domain', 'kicad']
+    assert l1_eval._pop_campaign(['x', '--campaign', 'a3']) == 'a3'
+    _raises(lambda: l1_eval._pop_campaign(['x', '--campaign', 'a4']), SystemExit, 'unknown campaign')
+    a = SimpleNamespace(pair=None, size='4b', domain='kicad', task=None, method='native', temperature=0.)
+    pol = read(HERE / 'execution_policy.json')
+    try:
+        l1_eval.CAMPAIGN, l1_eval.SPLIT = None, 'test'; base = l1_eval.resolve_case(a)
+        l1_eval.CAMPAIGN = 'a5'; c5 = l1_eval.resolve_case(a)
+        l1_eval.CAMPAIGN = 'a3'; c3 = l1_eval.resolve_case(a)
+        assert _diff(c5, base) == ['l1_campaign'] and c5['l1_campaign'] == 'a5' and c3['l1_campaign'] == 'a3'
+        l1_eval.CAMPAIGN = 'a5'
+        _raises(lambda: l1_eval.execution_guard(preflight=True), RuntimeError, 'a5_eval_preflight_authorized')
+        l1_eval.SPLIT = 'dev'
+        _raises(lambda: l1_eval.execution_guard(preflight=False), RuntimeError, 'a5_eval_dev_authorized')
+        l1_eval.SPLIT = 'test'
+        _raises(lambda: l1_eval.execution_guard(preflight=False), RuntimeError,
+                'a5_eval_test_authorized' if not pol.get('a5_eval_test_authorized') else 'Slurm')
+    finally:
+        l1_eval.CAMPAIGN, l1_eval.SPLIT = None, None
+    old = (HERE / 'audit/pre_a5/l1_eval.py').read_text().splitlines(); new = (HERE / 'l1_eval.py').read_text().splitlines()
+    changed = [x for x in new if x not in old]; removed = [x for x in old if x not in new]
+    assert removed == ["    if campaign != 'a3':"] and len(changed) == 3 and "    if campaign not in ('a3', 'a5'):" in changed[2], (removed, changed)
+    assert sha(HERE / 'audit/pre_a5/l1_eval.py') == read(HERE / 'validation/eval_templates_a3.json')['kicad/test/mapped']['code']['l1/l1_eval.py']
+    bad = [q for q, h in _sums5('SHA256SUMS').items() if sha(HERE / 'audit/pre_a5' / q) != h]
+    assert not bad, bad
+    return dict(a5_flag=pol.get('a5_eval_test_authorized'))
+
+
+@test
+def t19_a5_releases():
+    import glob
+    import audit_evals
+    import verify_contracts
+    from common_l1 import digest
+    flat = verify_contracts.flat
+    if not (HERE / 'validation/a5_test_plan.json').exists():
+        return dict(skipped='a5_test_plan.json not staged yet')
+    before = _sums5('validation_SHA256SUMS')
+    changed = [q for q, h in before.items() if not (HERE / q).exists() or sha(HERE / q) != h]
+    assert not changed, f'pre-A5 validation files changed: {changed}'
+    plan = read(HERE / 'validation/a5_test_plan.json')
+    keys = [k for v in plan.values() for k in v['keys']]
+    now = {str(q.relative_to(HERE)) for q in (HERE / 'validation').iterdir() if q.is_file()}
+    assert now - set(before) == {f'validation/eval_{k}_release.json' for k in keys} | {'validation/a5_test_plan.json'}, sorted(now - set(before))
+    old = audit_evals.existing_keys() | {k for v in read(HERE / 'validation/a4_test_plan.json').values() for k in v['keys']}
+    assert len(keys) == len(set(keys)) == 45 and not set(keys) & old
+    assert [v['name'] for v in plan.values()] == [e['name'] for e in audit_evals.a5_sources()]
+    refs = {}
+    for f in glob.glob(str(X / 'evaluations/*/part0.json')):
+        j = json.loads(Path(f).read_text()); cc = j['contract']; d = verify_contracts.ADAPTER.get(cc['case'].get('adapter') or '')
+        if d and cc['temperature'] == 0 and not j.get('preflight'):
+            refs.setdefault((d, cc['method']), cc)
+    wrapper = sha(HERE / 'l1_eval.py')
+    for name, v in plan.items():
+        pname, tname = audit_evals.A4_SOURCES[v['campaign']]
+        assert read(HERE / 'validation' / pname)[v['entry']]['keys'][0] == v['pass0_key']
+        c0 = json.loads(json.dumps(read(HERE / 'validation' / tname)[f"{v['domain']}/test/{v['method']}"])); c0['timing_pass'] = 0
+        if v['method'] == 'mapped':
+            c0['checkpoint_sha'] = v['export_sha256']
+        assert digest(c0) == v['pass0_key'], name
+        assert v['passes'] == [0, 1, 2] and v['wrapper_sha']['a5'] == wrapper
+        for p, k in zip(v['passes'], v['keys']):
+            c = audit_evals.a5_expected(c0, p, wrapper)
+            assert digest(c) == k and c['case']['l1_campaign'] == 'a5', (name, p)
+            assert _diff(flat(c), flat(c0)) == ['case.l1_campaign', 'code.l1/l1_eval.py'] + (['timing_pass'] if p else []), (name, p)
+            rel = read(HERE / 'validation' / f'eval_{k}_release.json')
+            assert rel['passed'] and rel['manual_audit'] and rel['contract'] == k and rel['review'].startswith('L1 A5 ')
+            allowed = {'checkpoint_sha', 'timing_pass', 'case.l1_campaign'}
+            bad = [x for x in _diff(flat(c), flat(refs[(v['domain'], v['method'])])) if x not in allowed and not (x.startswith('code.l1/') or x[5:] in verify_contracts.AUX)]
+            assert not bad, (name, bad)
+    return dict(a5_releases=len(keys), sources=len(plan), pre_a5_validation_files_unchanged=len(before))
+
+
+@test
+def t20_a5_jobs():
+    import importlib.util
+    import make_jobs
+    if not (HERE / 'validation/a5_test_plan.json').exists():
+        return dict(skipped='a5_test_plan.json not staged yet')
+    plan = read(HERE / 'validation/a5_test_plan.json')
+    stages = ['stage', 's1_preflight', 's1', 'fit_preflight', 'eval_preflight', 'sweep', 'dev', 'final_fit', 'test',
+              'a3_fit_preflight', 'a3_eval_preflight', 'a3_sweep', 'a3_dev', 'a3_final_fit', 'a3_test', 'a4_test']
+    pre_dir = str(HERE / 'audit/pre_a5')
+    spec = importlib.util.spec_from_file_location('make_jobs_pre_a5', HERE / 'audit/pre_a5/make_jobs.py')
+    old = importlib.util.module_from_spec(spec)
+    try:
+        spec.loader.exec_module(old)
+    finally:
+        while pre_dir in sys.path:
+            sys.path.remove(pre_dir)
+    old.HERE = HERE
+    order = ['native', 'maps_full_s43', 'maps_full_s44', 'fusion_delta_s43', 'fusion_delta_s44']
+    with tempfile.TemporaryDirectory() as tmp:
+        s = make_jobs.render_a5('node08', root=tmp)
+        assert s['jobs'] == 3 and s['evaluations'] == 45 and s['max_concurrent_gpus'] == 2
+        for d in DOMAINS:
+            t = (Path(tmp) / f'a5_test/a5test_{d}.sbatch').read_text(); lines = t.splitlines()
+            assert all(x in t for x in ('--nodelist=node08', '--account=priyesh.shukla', '--partition=u22', '--qos=high', '--gres=gpu:1',
+                                        '--cpus-per-task=8', '--mem=64G', f'--time={make_jobs.A5_LIMIT[d]}', 'gpu start', 'tgpu start',
+                                        'gpu end', 'tgpu end', 'clocks.max.sm', 'CUDA_VISIBLE_DEVICES')), d
+            runs = [x for x in lines if x.startswith('run p')]
+            assert [x.split()[1] for x in runs] == [f'p{p}_{o}' for p in (0, 1, 2) for o in order], d
+            for x in runs:
+                p = int(x.split()[1][1]); tag = x.split()[1][3:]
+                assert f'--domain {d}' in x and '--split test' in x and x.endswith('--campaign a5') and f'--timing-pass {p}' in x
+                if tag == 'native':
+                    assert '--method native' in x and '--checkpoint' not in x
+                else:
+                    k, sub = tag.rsplit('_s', 1)
+                    v = plan[f"4b_{d}_subset{sub}_{k}_lr{read(HERE / 'selection_a3.json')['chosen_extended'][k][d]}"]
+                    assert f"fits/{v['name']}/export/model.safetensors" in x and '--method mapped' in x
+        for name in ['submit_a5_test.sh', 'schedule_a5_test.json'] + [f'a5_test/a5test_{d}.sbatch' for d in DOMAINS]:
+            assert (Path(tmp) / name).read_bytes() == (HERE / 'jobs' / name).read_bytes(), f'jobs/{name} differs from a fresh render'
+        sub = (Path(tmp) / 'submit_a5_test.sh').read_text()
+        assert sub.count('sbatch --parsable') == 3 and sub.count('afterany') == 1
+    with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b:
+        for stage in stages:
+            old.render(stage, 'node08', 4, root=a); make_jobs.render(stage, 'node08', 4, root=b)
+        fa = {str(q.relative_to(a)): q.read_bytes() for q in Path(a).rglob('*') if q.is_file()}
+        fb = {str(q.relative_to(b)): q.read_bytes() for q in Path(b).rglob('*') if q.is_file()}
+        assert fa == fb, sorted(k for k in set(fa) | set(fb) if fa.get(k) != fb.get(k))
+    jobs_before = _sums5('jobs_SHA256SUMS')
+    changed = [q for q, h in jobs_before.items() if not (HERE / q).exists() or sha(HERE / q) != h]
+    assert not changed, changed
+    new = sorted(str(q.relative_to(HERE)) for q in (HERE / 'jobs').rglob('*') if q.is_file() and str(q.relative_to(HERE)) not in jobs_before)
+    assert all(x.startswith('jobs/a5_test/') or x in ('jobs/submit_a5_test.sh', 'jobs/schedule_a5_test.json') for x in new), new
+    return dict(jobs=s['jobs'], evaluations=s['evaluations'], gpu_h=s['estimated_gpu_hours'], limit_gpu_h=s['time_limit_envelope_gpu_hours'],
+                existing_stages_identical=len(stages))
+
+
+@test
+def t21_a5_gpu_log_parser():
+    import importlib.util
+    sys.path.insert(0, str(X))
+    spec = importlib.util.spec_from_file_location('l1_aggregate5', HERE / 'aggregate.py')
+    agg = importlib.util.module_from_spec(spec); spec.loader.exec_module(agg)
+    head = 'index, uuid, name, clocks.max.sm [MHz]'
+    def block(mark, u):
+        return [f'### {mark} 2026-11-09T21:00:00+05:30 job=1 host=node08 CUDA_VISIBLE_DEVICES=0 SLURM_JOB_GPUS=2', head,
+                f'0, GPU-{u}, NVIDIA L40S, 2520 MHz', '# -i 0', head, f'0, GPU-{u}, NVIDIA L40S, 2520 MHz']
+    with tempfile.TemporaryDirectory() as tmp:
+        src = Path(tmp); (src / 'a5_gpu').mkdir()
+        good = block('start', 'aaaa') + ['### torch start 2026', 'TORCH_DEVICE 1 NVIDIA L40S uuid aaaa'] + block('before p0_native', 'aaaa') \
+            + ['### done p0_native 2026 rc=0'] + block('end', 'aaaa') + ['### torch end 2026', 'TORCH_DEVICE 1 NVIDIA L40S uuid aaaa', '### A5 job finished FAILED=0']
+        (src / 'a5_gpu/a5test_math_101.log').write_text('\n'.join(good) + '\n')
+        bad = block('start', 'aaaa') + ['### torch start 2026', 'TORCH_DEVICE 1 NVIDIA L40S uuid aaaa'] + block('before p0_native', 'bbbb') + block('end', 'aaaa')
+        (src / 'a5_gpu/a5test_kicad_102.log').write_text('\n'.join(bad) + '\n')
+        g = agg.a5_gpu_logs(src)
+        assert g['101']['same_gpu'] and g['101']['uuid'] == 'aaaa' and g['101']['rcs'] == {'p0_native': 0} and g['101']['finished'] == '0'
+        assert not g['102']['same_gpu'] and g['102']['uuid'] is None
+        assert [m for m, _ in g['101']['marks']] == ['start', 'before p0_native', 'end']
+    return dict(parsed=sorted(g))
+
+
 if __name__ == '__main__':
     ok = all(r['passed'] for r in RESULTS)
-    write(HERE / 'audit/cpu_tests_a4.json', dict(passed=ok, results=RESULTS))
+    write(HERE / 'audit/cpu_tests_a5.json', dict(passed=ok, results=RESULTS))
     print('ALL CPU TESTS PASSED' if ok else 'CPU TESTS FAILED')
     sys.exit(0 if ok else 1)

@@ -1,0 +1,66 @@
+{
+ "node": "node08",
+ "lanes": [
+  [
+   "T1_chat_p1"
+  ],
+  [
+   "T1_chat_p2"
+  ],
+  [
+   "T4_chat_p1",
+   "T4_chat_p2"
+  ]
+ ],
+ "jobs": [
+  {
+   "name": "T1_chat_p1",
+   "runs": [
+    "T1_chat_mapped_20260922:mapped",
+    "T1_chat_mapped_20260923:mapped",
+    "T1_chat_mapped_20260924:mapped",
+    "T1_chat_native:native_rep"
+   ],
+   "est_min": 122.2,
+   "limit_min": 234
+  },
+  {
+   "name": "T1_chat_p2",
+   "runs": [
+    "T1_chat_native:native_rep",
+    "T1_chat_mapped_20260922:mapped",
+    "T1_chat_mapped_20260923:mapped",
+    "T1_chat_mapped_20260924:mapped"
+   ],
+   "est_min": 122.2,
+   "limit_min": 234
+  },
+  {
+   "name": "T4_chat_p1",
+   "runs": [
+    "T4_chat_mapped_20260922:mapped",
+    "T4_chat_mapped_20260923:mapped",
+    "T4_chat_mapped_20260924:mapped",
+    "T4_chat_native:native_ref"
+   ],
+   "est_min": 58.1,
+   "limit_min": 119
+  },
+  {
+   "name": "T4_chat_p2",
+   "runs": [
+    "T4_chat_native:native_ref",
+    "T4_chat_mapped_20260922:mapped",
+    "T4_chat_mapped_20260923:mapped",
+    "T4_chat_mapped_20260924:mapped"
+   ],
+   "est_min": 58.1,
+   "limit_min": 119
+  }
+ ],
+ "n_jobs": 4,
+ "n_runs": 16,
+ "est_gpu_hours": 6.01,
+ "est_wall_hours": 2.04,
+ "limit_gpu_hours": 11.77
+}

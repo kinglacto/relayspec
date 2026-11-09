@@ -1,5 +1,7 @@
 {
  "evaluation_preflight_authorized": true,
  "evaluation_authorized": true,
- "note": "User approved the rebuttal budget (200 GPU-h, 2026-11-06). Flags are set to true only after staging is verified on the node (preflight) and after the preflight audit passes (full). 2026-11-06: preflight stage authorized under the approved rebuttal budget (30 bounded jobs, reserved 15 GPU-h). 2026-11-06: full stage authorized after audit.json ALL PASSED (30/30) and verify_contracts.py review."
+ "note": "User approved the rebuttal budget (200 GPU-h, 2026-11-06). Flags are set to true only after staging is verified on the node (preflight) and after the preflight audit passes (full). 2026-11-06: preflight stage authorized under the approved rebuttal budget (30 bounded jobs, reserved 15 GPU-h). 2026-11-06: full stage authorized after audit.json ALL PASSED (30/30) and verify_contracts.py review. 2026-11-09: Amendment A2 (3 timing passes) adds e2a3_authorized=false; set true only after audit_3pass.py --stage release passes. 2026-11-09: e2a3_authorized set true after audit_3pass.py --stage release PASSED (22/22 pass-0 runs; 20 new canonical releases, 16 rep/ copies; audit_3pass_release.json). 2026-11-10 01:15: Amendment A3 (Chat -> Chat cells, 3 passes) prepared by the lead after the A2 subagent was stopped; e2a3_chat_authorized false until the A3 release audit passes. 2026-11-10 01:20: E2A3_SET=chat audit_3pass.py --stage release passed (8/8 entries, 16 runs, 0 new canonical keys, 8 rep copies) -> e2a3_chat_authorized set by the lead. 2026-11-10 01:22: user decided not to run A3 (Chat cells); flag set back to false; nothing was submitted or uploaded.",
+ "e2a3_authorized": true,
+ "e2a3_chat_authorized": false
 }

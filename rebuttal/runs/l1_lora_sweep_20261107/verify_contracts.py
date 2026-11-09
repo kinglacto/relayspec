@@ -24,6 +24,7 @@ Run-time (node copy):
 Amendment A3 (2026-11-08, README): C3 reconstructs original-grid fits with the pre-A3 wrapper hashes and 3e-3 fits with
 the current ones (audit_fits.implementation); the allowed diff is unchanged (lr and implementation.l1/*). C4 additionally
 allows case.l1_campaign for A3 evaluation contracts (case.l1_campaign == 'a3').
+Amendment A5 (2026-11-09, README): C4 allows case.l1_campaign == 'a5' in the same way.
 """
 import ast
 import glob
@@ -134,8 +135,8 @@ def evals(src):
         a, b = flat(c), flat(ref)
         diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
         allowed = {'checkpoint_sha', 'timing_pass'} | ({'case.eval', 'case.l1_split', 'eval_sha'} if split == 'dev' else set())
-        if c['case'].get('l1_campaign') == 'a3':   # Amendment A3
-            allowed |= {'case.l1_campaign'}; split += '/a3'
+        if c['case'].get('l1_campaign') in ('a3', 'a5'):   # Amendment A3; Amendment A5 (same-GPU re-measurement)
+            allowed |= {'case.l1_campaign'}; split += '/' + c['case']['l1_campaign']
         bad = [k for k in diff if k not in allowed and not (k.startswith('code.l1/') or k[len('code.'):] in AUX)]
         ok &= not bad
         print(f"C4 {d}/{split}/{c['method']} {Path(f).parent.name[:12]}: allowed-diff {[k for k in diff if k in allowed]} UNEXPECTED={bad or 'none'}")

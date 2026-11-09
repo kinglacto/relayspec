@@ -1,0 +1,240 @@
+{
+ "passed": false,
+ "results": [
+  {
+   "test": "t1_static_contracts",
+   "passed": true,
+   "info": null
+  },
+  {
+   "test": "t2_fit_wrapper",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 103, in t2_fit_wrapper\n    mod.execution_guard(preflight=pf); raise AssertionError('guard did not refuse')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/l1_fit.py\", line 157, in execution_guard\n    raise RuntimeError('GPU work requires a recorded Slurm allocation.')\nRuntimeError: GPU work requires a recorded Slurm allocation.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 80, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 105, in t2_fit_wrapper\n    assert 'execution_policy.json' in str(e)\nAssertionError\n"
+  },
+  {
+   "test": "t3_param_counts",
+   "passed": true,
+   "info": {
+    "counts": {
+     "maps_full": 32768000,
+     "fusion_delta": 32768000,
+     "maps_r128": 3276800,
+     "body_r11": 3153920,
+     "body_r16": 4587520,
+     "body_r64": 18350080,
+     "body_r128": 36700160,
+     "body_r256": 73400320,
+     "mapsfull_body_r128": 69468160
+    },
+    "maps_before_lora_get_frozen": true,
+    "r11_vs_maps_r128": -122880
+   }
+  },
+  {
+   "test": "t4_dev_split",
+   "passed": true,
+   "info": {
+    "math": {
+     "sha": "8ce8babc4c06",
+     "skipped": 107
+    },
+    "kicad": {
+     "sha": "4b7f80bc6308",
+     "skipped": 10
+    },
+    "nanocoder": {
+     "sha": "682ffb265f1d",
+     "skipped": 24
+    }
+   }
+  },
+  {
+   "test": "t5_eval_wrapper",
+   "passed": true,
+   "info": {
+    "test_case": "experiments/dflash_auf32_20260912/setup/kicad_eval.json",
+    "dev_case": "rebuttal/runs/l1_lora_sweep_20261107/data/dev/kicad_dev.json"
+   }
+  },
+  {
+   "test": "t6_jobs",
+   "passed": true,
+   "info": {
+    "stage": {
+     "jobs": 1,
+     "gpu_h": 0.0
+    },
+    "s1_preflight": {
+     "jobs": 5,
+     "gpu_h": 0.33
+    },
+    "s1": {
+     "jobs": 9,
+     "gpu_h": 2.2
+    },
+    "fit_preflight": {
+     "jobs": 27,
+     "gpu_h": 1.8
+    },
+    "eval_preflight": {
+     "jobs": 6,
+     "gpu_h": 0.15
+    },
+    "sweep": {
+     "jobs": 111,
+     "gpu_h": 20.01
+    },
+    "dev": {
+     "jobs": 111,
+     "gpu_h": 11.34
+    }
+   }
+  },
+  {
+   "test": "t7_s1_wrappers",
+   "passed": true,
+   "info": {
+    "math_preflight_records": 3,
+    "nanocoder43_reused_in_bundle": 940
+   }
+  },
+  {
+   "test": "t8_selection_and_dev_contract",
+   "passed": true,
+   "info": {
+    "dev_contract_diff": [
+     "case.eval",
+     "case.l1_split",
+     "eval_sha"
+    ]
+   }
+  },
+  {
+   "test": "t9_a3_fit_wrapper",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 80, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 311, in t9_a3_fit_wrapper\n    assert not any(flags.values()), 'A3 flags must start false'\nAssertionError: A3 flags must start false\n"
+  },
+  {
+   "test": "t10_a3_fit_contracts",
+   "passed": true,
+   "info": {
+    "original_fit_releases_reconstructed": 135,
+    "a3_vs_1e3_contract_diff": [
+     "implementation.l1/common_l1.py",
+     "implementation.l1/l1_fit.py",
+     "lr"
+    ]
+   }
+  },
+  {
+   "test": "t11_a3_eval_wrapper",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 288, in _raises\n    fn()\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 381, in <lambda>\n    _raises(lambda: l1_eval.execution_guard(preflight=True), RuntimeError, 'a3_eval_preflight_authorized')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/l1_eval.py\", line 101, in execution_guard\n    raise RuntimeError('GPU work requires a recorded Slurm allocation.')\nRuntimeError: GPU work requires a recorded Slurm allocation.\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 80, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 381, in t11_a3_eval_wrapper\n    _raises(lambda: l1_eval.execution_guard(preflight=True), RuntimeError, 'a3_eval_preflight_authorized')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 290, in _raises\n    assert text in str(e), (text, str(e)); return str(e)\nAssertionError: ('a3_eval_preflight_authorized', 'GPU work requires a recorded Slurm allocation.')\n"
+  },
+  {
+   "test": "t12_a3_selection",
+   "passed": true,
+   "info": {
+    "original_selections_reproduced": 27
+   }
+  },
+  {
+   "test": "t13_a3_jobs",
+   "passed": true,
+   "info": {
+    "a3_fit_preflight": {
+     "jobs": 18,
+     "gpu_h": 0.3,
+     "limit_gpu_h": 12.0
+    },
+    "a3_eval_preflight": {
+     "jobs": 6,
+     "gpu_h": 0.1,
+     "limit_gpu_h": 3.0
+    },
+    "a3_sweep": {
+     "jobs": 21,
+     "gpu_h": 2.4,
+     "limit_gpu_h": 15.0
+    },
+    "a3_dev": {
+     "jobs": 39,
+     "gpu_h": 2.72,
+     "limit_gpu_h": 16.25
+    },
+    "a3_final_fit": {
+     "jobs": 5,
+     "gpu_h": 0.46,
+     "limit_gpu_h": 2.5
+    },
+    "a3_test": {
+     "jobs": 16,
+     "gpu_h": 3.58,
+     "limit_gpu_h": 10.83
+    }
+   }
+  },
+  {
+   "test": "t14_a4_constants",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 80, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 502, in t14_a4_constants\n    assert pol.get('a4_test_authorized') is False, 'a4_test_authorized must exist and start false'\nAssertionError: a4_test_authorized must exist and start false\n"
+  },
+  {
+   "test": "t15_a4_releases",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 80, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 532, in t15_a4_releases\n    assert now - set(before) == {f'validation/eval_{k}_release.json' for k in keys} | {'validation/a4_test_plan.json'}, sorted(now - set(before))\nAssertionError: ['validation/a4_test_plan.json', 'validation/a5_test_plan.json', 'validation/eval_029de5343e730b20c193776f1bda5e717a71a2134bcaa2dd9bb4b2d7ea50933e_release.json', 'validation/eval_03f11c15142618fb45b2b522b9b09c6591df9d65180c7d2c291cae9ead21bdaa_release.json', 'validation/eval_05434f86e7a848a49855fbfa1fb921493a65bad364835baa08021b74842c50a5_release.json', 'validation/eval_0831caa45539b784a142ff9e4d55bc1bb254e1336501cae2525145e7965fc2dd_release.json', 'validation/eval_0e50f0dd31eeecc0d1304347f2dc779711db0860de0875a025144f3974e7dd74_release.json', 'validation/eval_13679781ed4d605e4a13ae817a8f6bfbe279672afd20c820854c8fd367fdfc2a_release.json', 'validation/eval_14779e0aa8dbe0cb8b047cd41ef65bbe1e900110e77edfcba01eeae13be1b7e0_release.json', 'validation/eval_188d3fc68938b54a369324947fe74d74f7de6b65b92949911e703aa0966eb31d_release.json', 'validation/eval_1a0bdfa27f430a56a890f7f8a1cd5d1d878550fa93690316d800f75fd126edeb_release.json', 'validation/eval_1dade513cfd2f980e8daf5025d0da9f4d77a23fb5dd40a1b16d3ddde2cd75809_release.json', 'validation/eval_1ee3bd5daf150cd53f14734481117754cfbe1ea4b202cd25b26c278f53fd447a_release.json', 'validation/eval_273901130b1aa534dd797a32c726c861375e3a9f80473dde2bdd407420ff19af_release.json', 'validation/eval_27f38c23b7599e81a5eaa633bd8cc019b1adecaa11f0e81463c75faebd6d2aad_release.json', 'validation/eval_3013010c0ac4e6fb506eff49293aee1262064fb7c93bbcd8988d9da0c980b0d8_release.json', 'validation/eval_31e3a0239df5e5c36ae24a648265db6fdd5b2c450250fd09d1ddd03244fdbb9f_release.json', 'validation/eval_35be40746bf87e659c397c623b63c889f1ecddeb1c15b7eb3ce164216c834980_release.json', 'validation/eval_3f750525183b89f57476c66a9fab794f162ba154d7be19c7d706bfd35bb8a2a7_release.json', 'validation/eval_422bff9ae3911c5f8c480dc710001820aa161d8663fb103ace497c2c990b8c55_release.json', 'validation/eval_45c5b658169284a07dafe8db0692bd54b110f2cb57cb1b01da4b60414a0f5322_release.json', 'validation/eval_477f7e1a05b81bbe0c147bcb24b0675ed88c7a907914c5f4700e2a20ab551d13_release.json', 'validation/eval_4c6120783812d6d8200444a612f0e103d85da692356f3f4e4645138ff9a8e672_release.json', 'validation/eval_5247537a89ec3ddf3200d707b5af8f1c37e93fa65313c3a6f0b5d3a3c3398384_release.json', 'validation/eval_53649a4d7f615b63e1221447ea8b2fda1cf273d778372dd126c06872ac1ce18b_release.json', 'validation/eval_551543c344bf0d166e7982a9f782034c63b439d52e3d92de4f47759783a5b93a_release.json', 'validation/eval_5519ec666464058879666a70dd05988dc7af7007566900f9fb1195f745e29816_release.json', 'validation/eval_5a7b6f0bf8be79068562be5017cb957468a31adc8926bb162cb82222f853d4eb_release.json', 'validation/eval_5cc04ae215da772c27e42913c8c5bb5954acd9c94006ae63b69fb45b857cf575_release.json', 'validation/eval_5f9598c88c03d898017269a0b847e6a36323822cce0a82e086e50ec710e41a3d_release.json', 'validation/eval_6054fb65a6ed6258e6176aa1a52cd6620aeb7d474b11e82b8738616c68a751c8_release.json', 'validation/eval_66e3481795e4ff94083792926fff0fe6239a508c4d144f39dde968147c47b04b_release.json', 'validation/eval_6fd6f481bca35a002b8e3a5b2f22c36fb9c7532c8a77d08fd19642a4679253da_release.json', 'validation/eval_700c890cb7a286e3816008a2696d530e57388b7033fe039a5c2796a0f02b559f_release.json', 'validation/eval_71716f08b49bf6f015d5fe2f504f785dfa4b281c90fe5a9eb699a49632397891_release.json', 'validation/eval_7539178c77c3b0c756a30cb29e9c9d7dead20eade9906ff219e79eb326ed7d1b_release.json', 'validation/eval_76983d67a655c61ba2c0865450050ed37c9bcca0f1ccc091ba1ef1a26f957eab_release.json', 'validation/eval_76a0fb352c7cd58631692a3dd76ee53b72d82e99c06ede6bcd094e934c0dbaa6_release.json', 'validation/eval_82b9eec807a9db3d0ae02f524c24e9b266080f62adde0ea3daae1ae26247417f_release.json', 'validation/eval_83a31e5970dd19391a9982d005c80e63aa8b2e816032f02962859bd5196c3fc1_release.json', 'validation/eval_8baf3e55a00707ac631cb2fc72d4dc92b8deefa6f418942b423cb51ed943b7a6_release.json', 'validation/eval_8f2ec920ed6b31d6d7057d8694cfc529676248491c4d4644b9fd5e5d95c1bfc0_release.json', 'validation/eval_920144c2833315ac548cff0d0a265d96a486ba689347181f883ee96d45ae5568_release.json', 'validation/eval_92e81f68262569221fcbcc9f52aee123e797fee35a7a7869012ad59ff800281f_release.json', 'validation/eval_978754166debda8e773785ad186477ef148826fdfbcb32ce5299a528dd6e07ed_release.json', 'validation/eval_9862c09c05cf9626b1c70f602098d3506e02611516d6a8555395e5d00d753cc8_release.json', 'validation/eval_adc2657e157a3ea1705e7855a275315840267d5926e93a32125ed2503d6f7707_release.json', 'validation/eval_b43f07cd07fcb169079217e08026d6a1b3d1ee7f2260fc45ad501a1f23d13527_release.json', 'validation/eval_bbd3a3519bd3ceded715a3f12efa6f40a89a9ad531eec9863310f5579aba84f4_release.json', 'validation/eval_c47a0c63b166dfbaf1d6e7dc717649e72d01415fdec47afe1858ac99e3a0059b_release.json', 'validation/eval_ca9fe4688099c9afd0a0eb56a617263e90b222f9f9f6ecb44153c00e9d7e2038_release.json', 'validation/eval_cb8aaa17978849ceb3d935b019a8e11c72f07f0b86b08a7c223b4201d1a15da5_release.json', 'validation/eval_d72504a0c7e3e312366c4f0b6c5384eb836997c0980e1b844ab7b155da3842a9_release.json', 'validation/eval_d93454b5affa515374281659427a6b2a60d7feecae244dd8068bd3646ab204ca_release.json', 'validation/eval_e0921ae639d65074b54e0d8c7157be785fef83707b2573ae651234a70807a8d1_release.json', 'validation/eval_e19ec340c10f0e9a98a5d8ed6ae3214b00e6baf176a73e71bd9e56afd8e41e7c_release.json', 'validation/eval_e19f0782a31924e1036686a510ad73f24f532a2d91c62519a01d902e366849ff_release.json', 'validation/eval_e409b9ff4968e135e5bb5adf29f37c9146e6f3a3985cb84951bcd4cb74e94f90_release.json', 'validation/eval_e5af45d4032aa51f89de7f15bd78abc049031cb47716b9183742d8c4d67cea17_release.json', 'validation/eval_e650d0a6a77333b9a80a63e77582e2f6d0b7438c00d4ef21d665bbf12d3dffe0_release.json', 'validation/eval_ef39f064fafe2c2b9c3cd2e4c0960404e686fb3af2095c00dddd6d3303d9f18d_release.json', 'validation/eval_f4de3a2fafd924cef5ebdc0fa716702ed7582edff45435c5029e963d3f1927f7_release.json', 'validation/eval_ffc4a13839dd2cd8d49dd57369519d985b7933c2922efdc0c9599bf290bb629f_release.json']\n"
+  },
+  {
+   "test": "t16_a4_jobs",
+   "passed": false,
+   "error": "Traceback (most recent call last):\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 80, in test\n    info = fn(); RESULTS.append(dict(test=fn.__name__, passed=True, info=info)); print('PASS', fn.__name__, info if info else '')\n  File \"/home/yashas/spec_decode/rebuttal/runs/l1_lora_sweep_20261107/test_cpu.py\", line 608, in t16_a4_jobs\n    assert all(x.startswith('jobs/a4_test/') or x in ('jobs/submit_a4_test.sh', 'jobs/schedule_a4_test.json') for x in new), new\nAssertionError: ['jobs/a4_test/a4test_kicad_subset43_fusion_delta_lr1e-3_p1.sbatch', 'jobs/a4_test/a4test_kicad_subset43_fusion_delta_lr1e-3_p2.sbatch', 'jobs/a4_test/a4test_kicad_subset43_fusion_delta_lr3e-3_p1.sbatch', 'jobs/a4_test/a4test_kicad_subset43_fusion_delta_lr3e-3_p2.sbatch', 'jobs/a4_test/a4test_kicad_subset44_fusion_delta_lr1e-3_p1.sbatch', 'jobs/a4_test/a4test_kicad_subset44_fusion_delta_lr1e-3_p2.sbatch', 'jobs/a4_test/a4test_kicad_subset44_fusion_delta_lr3e-3_p1.sbatch', 'jobs/a4_test/a4test_kicad_subset44_fusion_delta_lr3e-3_p2.sbatch', 'jobs/a4_test/a4test_math_subset43_fusion_delta_lr1e-3_p1.sbatch', 'jobs/a4_test/a4test_math_subset43_fusion_delta_lr1e-3_p2.sbatch', 'jobs/a4_test/a4test_math_subset44_fusion_delta_lr1e-3_p1.sbatch', 'jobs/a4_test/a4test_math_subset44_fusion_delta_lr1e-3_p2.sbatch', 'jobs/a4_test/a4test_nanocoder_subset43_fusion_delta_lr3e-4_p1.sbatch', 'jobs/a4_test/a4test_nanocoder_subset43_fusion_delta_lr3e-4_p2.sbatch', 'jobs/a4_test/a4test_nanocoder_subset44_fusion_delta_lr3e-4_p1.sbatch', 'jobs/a4_test/a4test_nanocoder_subset44_fusion_delta_lr3e-4_p2.sbatch', 'jobs/a5_test/a5test_kicad.sbatch', 'jobs/a5_test/a5test_math.sbatch', 'jobs/a5_test/a5test_nanocoder.sbatch', 'jobs/schedule_a4_test.json', 'jobs/schedule_a5_test.json', 'jobs/submit_a4_test.sh', 'jobs/submit_a5_test.sh']\n"
+  },
+  {
+   "test": "t17_a4_aggregate_helpers",
+   "passed": true,
+   "info": {
+    "checked": [
+     "4b_math_subset43_fusion_delta_lr1e-3",
+     "4b_kicad_subset43_fusion_delta_lr3e-3"
+    ]
+   }
+  },
+  {
+   "test": "t18_a5_wrapper",
+   "passed": true,
+   "info": {
+    "a5_flag": false
+   }
+  },
+  {
+   "test": "t19_a5_releases",
+   "passed": true,
+   "info": {
+    "a5_releases": 45,
+    "sources": 15,
+    "pre_a5_validation_files_unchanged": 436
+   }
+  },
+  {
+   "test": "t20_a5_jobs",
+   "passed": true,
+   "info": {
+    "jobs": 3,
+    "evaluations": 45,
+    "gpu_h": 5.79,
+    "limit_gpu_h": 9.0,
+    "existing_stages_identical": 16
+   }
+  },
+  {
+   "test": "t21_a5_gpu_log_parser",
+   "passed": true,
+   "info": {
+    "parsed": [
+     "101",
+     "102"
+    ]
+   }
+  }
+ ]
+}

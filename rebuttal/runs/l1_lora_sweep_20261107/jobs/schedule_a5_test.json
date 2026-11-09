@@ -1,0 +1,35 @@
+{
+ "stage": "a5_test",
+ "node": "node08",
+ "lanes": 2,
+ "jobs": 3,
+ "gpu_jobs": 3,
+ "cpu_jobs": 0,
+ "evaluations": 45,
+ "estimated_gpu_hours": 5.79,
+ "time_limit_envelope_gpu_hours": 9.0,
+ "estimated_wall_hours": 4.31,
+ "max_concurrent_gpus": 2,
+ "lanes_plan": [
+  [
+   "a5test_kicad"
+  ],
+  [
+   "a5test_math",
+   "a5test_nanocoder"
+  ]
+ ],
+ "limits_minutes": {
+  "math": 75,
+  "kicad": 375,
+  "nanocoder": 90
+ },
+ "eval_timeouts_minutes": {
+  "math/native": 10,
+  "math/mapped": 10,
+  "nanocoder/native": 10,
+  "nanocoder/mapped": 10,
+  "kicad/native": 45,
+  "kicad/mapped": 25
+ }
+}

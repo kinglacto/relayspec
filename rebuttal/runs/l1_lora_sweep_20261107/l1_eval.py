@@ -20,6 +20,8 @@ evaluator's preflight samples the whole file by length; the dev contract is deri
 Amendment A3 (2026-11-08, README): optional --campaign a3 (popped before the canonical main, like --split). It adds
 case['l1_campaign'] = 'a3' (so every A3 contract key is new, even for a re-measured existing export) and selects the
 a3_eval_* policy flags. Without --campaign the case and guard are exactly as before.
+Amendment A5 (2026-11-09, README): --campaign a5 is accepted the same way (case['l1_campaign'] = 'a5', guard flag
+a5_eval_test_authorized); the a3 path and the no-campaign path are unchanged.
 """
 import os
 import sys
@@ -59,7 +61,7 @@ def _pop_campaign(argv=None):
     if '--campaign' not in argv:
         return None
     i = argv.index('--campaign'); campaign = argv[i + 1]; del argv[i:i + 2]
-    if campaign != 'a3':
+    if campaign not in ('a3', 'a5'):   # Amendment A5 (2026-11-09, README): 'a5' = same-GPU re-measurement campaign
         raise SystemExit(f'unknown campaign {campaign}')
     return campaign
 

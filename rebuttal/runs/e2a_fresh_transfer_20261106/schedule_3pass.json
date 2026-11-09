@@ -1,0 +1,156 @@
+{
+ "node": "node08",
+ "lanes": [
+  [
+   "T1_code_p1",
+   "T4_math_p1",
+   "T4_code_p1",
+   "T4_codealpaca_p1",
+   "T1_codealpaca_p1",
+   "T4_gsm_p1"
+  ],
+  [
+   "T1_code_p2",
+   "T4_math_p2",
+   "T4_code_p2",
+   "T4_codealpaca_p2",
+   "T1_codealpaca_p2",
+   "T4_gsm_p2"
+  ]
+ ],
+ "jobs": [
+  {
+   "name": "T1_codealpaca_p1",
+   "runs": [
+    "T1_codealpaca_mapped_20260922:mapped",
+    "T1_codealpaca_mapped_20260923:mapped",
+    "T1_codealpaca_mapped_20260924:mapped",
+    "T1_codealpaca_native:native_rep"
+   ],
+   "est_min": 20.3,
+   "limit_min": 51
+  },
+  {
+   "name": "T1_codealpaca_p2",
+   "runs": [
+    "T1_codealpaca_native:native_rep",
+    "T1_codealpaca_mapped_20260922:mapped",
+    "T1_codealpaca_mapped_20260923:mapped",
+    "T1_codealpaca_mapped_20260924:mapped"
+   ],
+   "est_min": 20.3,
+   "limit_min": 51
+  },
+  {
+   "name": "T1_code_p1",
+   "runs": [
+    "T1_code_mapped_20260922:mapped",
+    "T1_code_mapped_20260923:mapped",
+    "T1_code_mapped_20260924:mapped",
+    "T1_code_native:native_ref"
+   ],
+   "est_min": 46.4,
+   "limit_min": 98
+  },
+  {
+   "name": "T1_code_p2",
+   "runs": [
+    "T1_code_native:native_ref",
+    "T1_code_mapped_20260922:mapped",
+    "T1_code_mapped_20260923:mapped",
+    "T1_code_mapped_20260924:mapped"
+   ],
+   "est_min": 46.4,
+   "limit_min": 98
+  },
+  {
+   "name": "T4_math_p1",
+   "runs": [
+    "T4_math_mapped_subset43:mapped",
+    "T4_math_mapped_subset44:mapped",
+    "T4_math_native:native_ref"
+   ],
+   "est_min": 36.9,
+   "limit_min": 81
+  },
+  {
+   "name": "T4_math_p2",
+   "runs": [
+    "T4_math_native:native_ref",
+    "T4_math_mapped_subset43:mapped",
+    "T4_math_mapped_subset44:mapped"
+   ],
+   "est_min": 36.9,
+   "limit_min": 81
+  },
+  {
+   "name": "T4_gsm_p1",
+   "runs": [
+    "T4_gsm_mapped_subset43:mapped",
+    "T4_gsm_mapped_subset44:mapped",
+    "T4_gsm_native:native_ref"
+   ],
+   "est_min": 14.4,
+   "limit_min": 40
+  },
+  {
+   "name": "T4_gsm_p2",
+   "runs": [
+    "T4_gsm_native:native_ref",
+    "T4_gsm_mapped_subset43:mapped",
+    "T4_gsm_mapped_subset44:mapped"
+   ],
+   "est_min": 14.4,
+   "limit_min": 40
+  },
+  {
+   "name": "T4_code_p1",
+   "runs": [
+    "T4_code_mapped_20260922:mapped",
+    "T4_code_mapped_20260923:mapped",
+    "T4_code_mapped_20260924:mapped",
+    "T4_code_native:native_ref"
+   ],
+   "est_min": 34.4,
+   "limit_min": 76
+  },
+  {
+   "name": "T4_code_p2",
+   "runs": [
+    "T4_code_native:native_ref",
+    "T4_code_mapped_20260922:mapped",
+    "T4_code_mapped_20260923:mapped",
+    "T4_code_mapped_20260924:mapped"
+   ],
+   "est_min": 34.4,
+   "limit_min": 76
+  },
+  {
+   "name": "T4_codealpaca_p1",
+   "runs": [
+    "T4_codealpaca_mapped_20260922:mapped",
+    "T4_codealpaca_mapped_20260923:mapped",
+    "T4_codealpaca_mapped_20260924:mapped",
+    "T4_codealpaca_native:native_ref"
+   ],
+   "est_min": 26.9,
+   "limit_min": 63
+  },
+  {
+   "name": "T4_codealpaca_p2",
+   "runs": [
+    "T4_codealpaca_native:native_ref",
+    "T4_codealpaca_mapped_20260922:mapped",
+    "T4_codealpaca_mapped_20260923:mapped",
+    "T4_codealpaca_mapped_20260924:mapped"
+   ],
+   "est_min": 26.9,
+   "limit_min": 63
+  }
+ ],
+ "n_jobs": 12,
+ "n_runs": 44,
+ "est_gpu_hours": 5.98,
+ "est_wall_hours": 2.99,
+ "limit_gpu_hours": 13.63
+}

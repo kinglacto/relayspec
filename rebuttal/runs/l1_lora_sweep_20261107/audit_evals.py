@@ -15,6 +15,12 @@
                                                          test checkpoints (original campaign + the A3 KiCad 3e-3 cell)
                                                          -> validation/a4_test_plan.json, audit/a4_release_audit.json
   python3 audit_evals.py --stage a4_check <copy>      -> audits the 16 completed A4 evaluations -> audit/a4_check.json
+  Amendment A5 (2026-11-09, README):
+  python3 audit_evals.py --stage a5 <copy>            -> releases for the same-GPU re-measurement: the tuned maps_full and
+                                                         fusion_delta checkpoints (selection_a3.json chosen_extended, both
+                                                         subsets) + the native of each target, timing passes 0, 1, 2
+                                                         -> validation/a5_test_plan.json, audit/a5_release_audit.json
+  python3 audit_evals.py --stage a5_check <copy>      -> audits the 45 completed A5 evaluations -> audit/a5_check.json
 
 A canonical evaluation contract contains no preflight flag, so a full run's contract is the audited preflight
 contract of the same (target, method) with only `checkpoint_sha` and `timing_pass` replaced (the e2a audit did the
@@ -34,6 +40,10 @@ A4: an A4 contract is the completed pass-0 contract of the same checkpoint with 
 code['l1/l1_eval.py'] = the current wrapper hash. That is a no-op for the A3 cell; for the original campaign it is
 the pre-A3 -> A3 wrapper change, which is unused without --campaign. The pass list is A4_PASSES here, not
 common_l1.TEST_PASSES: common_l1.py's hash is part of every fit contract, so that file is not edited.
+A5: an A5 contract is the completed pass-0 contract of the same checkpoint/native with case.l1_campaign = 'a5',
+code['l1/l1_eval.py'] = the A5 wrapper hash and timing_pass = 0, 1 or 2 (every A5 key is new). Since the A5 wrapper
+changed l1_eval.py, a3_expected/a4_expected (current wrapper hash) no longer reproduce the A3/A4 keys; those stages
+are complete and are not re-run (pre-A5 wrapper: audit/pre_a5/l1_eval.py).
 """
 import argparse
 import copy
@@ -61,6 +71,13 @@ A4_KIND = 'fusion_delta'
 A4_PASSES = [1, 2]
 A4_CELLS = [('original', 'math', '1e-3'), ('original', 'kicad', '1e-3'), ('original', 'nanocoder', '3e-4'), ('a3', 'kicad', '3e-3')]
 A4_SOURCES = {'original': ('test_plan.json', 'eval_templates.json'), 'a3': ('a3_test_plan.json', 'eval_templates_a3.json')}
+# Amendment A5 (2026-11-09, user request via the lead): same-GPU re-measurement of the tuned comparison. Cells = the
+# extended-grid selection of the two arms (both subsets) + the native of each target; 3 timing passes each.
+A5_CAMPAIGN = 'a5'
+A5_KINDS = ['maps_full', 'fusion_delta']
+A5_PASSES = [0, 1, 2]
+A5_CELLS = {'maps_full': {'math': '1e-4', 'kicad': '3e-3', 'nanocoder': '1e-4'},
+            'fusion_delta': {'math': '1e-3', 'kicad': '3e-3', 'nanocoder': '3e-4'}}
 
 
 def now():
@@ -377,9 +394,184 @@ def a4_check(src):
     print(f"A4 CHECK {'PASSED' if ok else 'FAILED'} ({sum(not i['problems'] for i in report)}/{len(report)})")
 
 
+def a5_sources():
+    """Amendment A5 contract sources, in job order per target: native, maps_full s43/s44, fusion_delta s43/s44.
+    Re-derived from selection_a3.json (chosen_extended, changed); refuses unless they are exactly A5_CELLS."""
+    sel = read(HERE / 'selection_a3.json'); changed = {tuple(c) for c in sel['changed']}
+    cells = {k: {d: sel['chosen_extended'][k][d] for d in DOMAINS} for k in A5_KINDS}
+    assert cells == A5_CELLS, f'A5 cells {cells} differ from the approved {A5_CELLS}'
+    out = []
+    for d in DOMAINS:
+        camps = {'a3' if (k, d) in changed else 'original' for k in A5_KINDS}
+        assert len(camps) == 1, f'{d}: the two arms come from different campaigns {camps}'
+        camp = camps.pop()
+        out.append(dict(name=f'native_{d}', domain=d, method='native', campaign=camp, entry=f'native_{d}_p0'))
+        for k in A5_KINDS:
+            for s in (SWEEP_SUBSET, FINAL_SUBSET):
+                rid = run_id(d, s, k, cells[k][d])
+                out.append(dict(name=rid, domain=d, method='mapped', campaign=camp, entry=rid, kind=k, subset=s, lr=cells[k][d]))
+    return out
+
+
+def a5_expected(pass0_contract, p, wrapper=None):
+    """A5 contract: the completed pass-0 contract with case.l1_campaign = 'a5', the A5 wrapper hash and timing_pass = p."""
+    c = copy.deepcopy(pass0_contract)
+    c['case']['l1_campaign'] = A5_CAMPAIGN
+    c['code']['l1/l1_eval.py'] = wrapper or sha(HERE / 'l1_eval.py')
+    c['timing_pass'] = p
+    return c
+
+
+def a5_earlier_keys(src_name, d, method, camp):
+    """Every earlier evaluation of the same checkpoint/native (tau parity reference): its campaign's plan keys, the A4
+    passes, and for a native also the other campaign's native passes (same target and contract up to the campaign)."""
+    out = []
+    plans = {'original': read(HERE / 'validation/test_plan.json'), 'a3': read(HERE / 'validation/a3_test_plan.json')}
+    if method == 'native':
+        for c, plan in plans.items():
+            for p in NATIVE_TEST_PASSES:
+                for k in plan.get(f'native_{d}_p{p}', {}).get('keys', []):
+                    out.append(dict(source=f'{c} native pass {p}', key=k))
+        return out
+    for i, k in enumerate(plans[camp][src_name]['keys']):
+        out.append(dict(source=f'{camp} pass {plans[camp][src_name]["passes"][i]}', key=k))
+    a4 = HERE / 'validation/a4_test_plan.json'
+    v = read(a4).get(src_name) if a4.exists() else None
+    if v:
+        out += [dict(source=f'A4 pass {p}', key=k) for p, k in zip(v['passes'], v['keys'])]
+    return out
+
+
+def a5(src):
+    import verify_contracts
+    flat = verify_contracts.flat
+    xcode = {p.name: sha(p) for p in sorted(X.glob('*.py'))}
+    devs = {f'l1/data/dev/{d}_dev.json': sha(HERE / f'data/dev/{d}_dev.json') for d in DOMAINS}
+    wrapper = sha(HERE / 'l1_eval.py')
+    old = existing_keys()
+    a4f = HERE / 'validation/a4_test_plan.json'
+    if a4f.exists():
+        old |= {k for v in read(a4f).values() for k in v['keys']}
+    report, plan, ok = [], {}, True
+    for e in a5_sources():
+        d, camp, method = e['domain'], e['campaign'], e['method']
+        pname, tname = A4_SOURCES[camp]
+        p0 = read(HERE / 'validation' / pname).get(e['entry'], {})
+        tmpl = read(HERE / 'validation' / tname)[f'{d}/test/{method}']
+        item = dict(source=e['name'], campaign=camp, problems=[]); report.append(item)
+        if not p0.get('keys') or p0.get('passes', [None])[0] != 0:
+            item['problems'].append(f'{pname} has no pass-0 entry {e["entry"]}'); ok = False; continue
+        k0 = p0['keys'][0]
+        f0 = src / 'evaluations' / k0 / 'part0.json'
+        if not f0.exists():
+            item['problems'].append('pass-0 evaluation missing from the copy'); ok = False; continue
+        j0 = read(f0); c0 = j0['contract']
+        if not (j0['key'] == k0 == digest(c0) and j0['complete'] and not j0['preflight'] and len(j0['rows']) == 128 and j0['workers'] == 1):
+            item['problems'].append('pass-0 evaluation incomplete or key mismatch')
+        t0 = copy.deepcopy(tmpl); t0['timing_pass'] = 0
+        if method == 'mapped':
+            idx = src / 'fits_index' / f'{e["entry"]}.json'
+            ix = read(idx) if idx.exists() else {}
+            if not (ix.get('passed') and ix.get('export_sha256') == p0.get('export_sha256') == c0['checkpoint_sha']):
+                item['problems'].append('export index missing, failed or different from the pass-0 checkpoint')
+            t0['checkpoint_sha'] = p0.get('export_sha256')
+        if t0 != c0 or c0['method'] != method:
+            item['problems'].append('pass-0 contract differs from the audited template (+ checkpoint)')
+        if c0['case'].get('l1_campaign') != (A3_CAMPAIGN if camp == 'a3' else None):
+            item['problems'].append('pass-0 campaign')
+        if {k: v for k, v in c0['code'].items() if not k.startswith('l1/')} != xcode or any(c0['code'].get(k) != v for k, v in devs.items()):
+            item['problems'].append('evaluator directory or dev-file hashes differ from the bundle sources (the run key would differ)')
+        keys = []
+        for p in A5_PASSES:
+            c = a5_expected(c0, p, wrapper); k = digest(c); a, b = flat(c), flat(c0)
+            diff = sorted(x for x in set(a) | set(b) if a.get(x) != b.get(x))
+            want = ['case.l1_campaign', 'code.l1/l1_eval.py'] + (['timing_pass'] if p else [])
+            if diff != want:
+                item['problems'].append(f'pass {p}: unexpected diff vs pass 0 {diff}')
+            if k in old or k in keys:
+                item['problems'].append(f'pass {p}: key collides with an existing key')
+            rel = HERE / 'validation' / f'eval_{k}_release.json'
+            if rel.exists() and not read(rel)['review'].startswith('L1 A5 '):
+                item['problems'].append(f'pass {p}: a non-A5 release exists for this key')
+            if (src / 'evaluations' / k).exists():
+                item.setdefault('outputs_already_present', []).append(p)
+            keys.append(k); item[f'diff_vs_pass0_p{p}'] = diff
+        ok &= not item['problems']
+        plan[e['name']] = dict(e, pass0_key=k0, pass0_job_id=j0.get('job_id'), export_sha256=p0.get('export_sha256'),
+                               keys=keys, passes=list(A5_PASSES), wrapper_sha=dict(pass0=c0['code']['l1/l1_eval.py'], a5=wrapper),
+                               earlier_keys=a5_earlier_keys(e['entry'], d, method, camp))
+    # info: the A5 native contract does not depend on which campaign's native pass 0 it is derived from
+    for d in DOMAINS:
+        other = 'original' if plan[f'native_{d}']['campaign'] == 'a3' else 'a3'
+        pname, _ = A4_SOURCES[other]
+        k = read(HERE / 'validation' / pname).get(f'native_{d}_p0', {}).get('keys', [None])[0]
+        f = src / 'evaluations' / str(k) / 'part0.json'
+        if k and f.exists():
+            same = digest(a5_expected(read(f)['contract'], 0, wrapper)) == plan[f'native_{d}']['keys'][0]
+            plan[f'native_{d}']['info_same_key_from_other_campaign_native'] = same
+            if not same:
+                report.append(dict(source=f'native_{d}', problems=[f'A5 native key differs when derived from the {other} native']))
+                ok = False
+    write(HERE / 'audit/a5_release_audit.json', dict(stage='a5', passed=ok, cases=report, timestamp=now()))
+    for i in report:
+        print(f"{i['source']:<46} {i.get('campaign', ''):<8} {'PASS' if not i['problems'] else 'FAIL'} diff p1={i.get('diff_vs_pass0_p1')} {i['problems']}"
+              + (f" outputs already present for passes {i['outputs_already_present']}" if i.get('outputs_already_present') else ''))
+    if not ok:
+        print('NOT RELEASED'); return
+    n = 0
+    for name, v in plan.items():
+        for p, k in zip(v['passes'], v['keys']):
+            release(k, f'L1 A5 test {name} pass {p} ({v["campaign"]} pass-0 source): the completed pass-0 contract '
+                       f'({v["pass0_key"][:12]}' + (f', export {v["export_sha256"][:12]}' if v['export_sha256'] else '')
+                       + f') with case.l1_campaign=a5, code[l1/l1_eval.py] = the A5 wrapper and timing_pass={p}.')
+            n += 1
+    write(HERE / 'validation/a5_test_plan.json', plan)
+    print('RELEASED', n, 'A5 evaluations for', len(plan), 'contract sources -> validation/a5_test_plan.json')
+
+
+def a5_check(src):
+    """After the A5 runs: every A5 evaluation is complete, has its released key and contract, evaluated exactly the
+    prompts of its pass 0; all evaluations of a target ran in one Slurm job. Output-token and acceptance identity with
+    pass 0 are reported (greedy decoding)."""
+    plan = read(HERE / 'validation/a5_test_plan.json')
+    report, ok, jobs = [], True, {}
+    for name, v in plan.items():
+        j0 = read(src / 'evaluations' / v['pass0_key'] / 'part0.json')
+        for p, k in zip(v['passes'], v['keys']):
+            item = dict(source=name, domain=v['domain'], timing_pass=p, key=k, problems=[]); report.append(item)
+            f = src / 'evaluations' / k / 'part0.json'
+            if not f.exists():
+                item['problems'].append('missing'); ok = False; continue
+            j = read(f); c = j['contract']
+            if not (j['key'] == k == digest(c) == digest(a5_expected(j0['contract'], p, v['wrapper_sha']['a5']))):
+                item['problems'].append('contract/key differs from the A5 release')
+            if not (j['complete'] and not j['preflight'] and j['workers'] == 1 and len(j['rows']) == 128):
+                item['problems'].append(f"incomplete ({len(j['rows'])}/128 rows)")
+            if [(r['id'], r['input_ids']) for r in j['rows']] != [(r['id'], r['input_ids']) for r in j0['rows']]:
+                item['problems'].append('prompts differ from pass 0')
+            if not all(r['seconds'] > 0 for r in j['rows']):
+                item['problems'].append('non-positive timings')
+            o0 = {r['id']: r for r in j0['rows']}
+            item.update(job_id=j.get('job_id'), gpu_name=j.get('gpu_name'),
+                        info_output_ids_equal_pass0=sum(r['output_ids'] == o0[r['id']]['output_ids'] for r in j['rows'] if r['id'] in o0),
+                        info_acceptance_equal_pass0=sum(r['acceptance_lengths'] == o0[r['id']]['acceptance_lengths'] for r in j['rows'] if r['id'] in o0))
+            jobs.setdefault(v['domain'], set()).add(j.get('job_id'))
+            ok &= not item['problems']
+    one_job = {d: sorted(map(str, js)) for d, js in jobs.items()}
+    for d, js in one_job.items():
+        if len(js) != 1:
+            report.append(dict(source=f'{d} (all)', problems=[f'evaluations of {d} ran in several jobs {js}'])); ok = False
+    write(HERE / 'audit/a5_check.json', dict(stage='a5_check', passed=ok, jobs_per_target=one_job, cases=report, timestamp=now()))
+    for i in report:
+        print(f"{i['source']:<46} p{i.get('timing_pass')} {'PASS' if not i['problems'] else 'FAIL'} job={i.get('job_id')} "
+              f"outputs==p0 {i.get('info_output_ids_equal_pass0')}/128 acc==p0 {i.get('info_acceptance_equal_pass0')}/128 {i['problems']}")
+    print('jobs per target', one_job)
+    print(f"A5 CHECK {'PASSED' if ok else 'FAILED'} ({sum(not i['problems'] for i in report)}/{len(report)})")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--stage', choices=['preflight', 'dev', 'test', 'a3_preflight', 'a3_dev', 'a3_test', 'a4', 'a4_check'], required=True)
+    ap.add_argument('--stage', choices=['preflight', 'dev', 'test', 'a3_preflight', 'a3_dev', 'a3_test', 'a4', 'a4_check', 'a5', 'a5_check'], required=True)
     ap.add_argument('src')
     a = ap.parse_args(); src = Path(a.src)
     if a.stage == 'preflight':
@@ -390,6 +582,10 @@ def main():
         a4(src)
     elif a.stage == 'a4_check':
         a4_check(src)
+    elif a.stage == 'a5':
+        a5(src)
+    elif a.stage == 'a5_check':
+        a5_check(src)
     elif a.stage == 'a3_dev':   # same campaign: the new 3e-3 fit and the re-measured incumbent export of every A3 cell
         chosen = read(HERE / 'selection.json')['chosen']
         runs = {}

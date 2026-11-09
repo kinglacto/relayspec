@@ -86,3 +86,107 @@ Consequences (all inherited from the original harnesses, not chosen here):
 
 Before release of the full stage, `verify_contracts.py` diffs every preflight contract against a paper contract of
 the same harness/pair/method; only prompt-file and checkpoint identity may differ.
+
+## Amendment A2 (2026-11-09, three timing passes for every rebuttal cell; requested by the user through the lead; written before any A2 output exists)
+
+**Reason.** The user requires every fresh evaluation in the rebuttal to be a 3-timing-pass mean. In the pass-0 design
+(above) each mapped checkpoint has one timing pass and the T1 matched native has one pass. A2 adds timing passes 1 and 2
+for every mapped checkpoint of the six cells the rebuttal reports (UbxB W2), and two more native passes where the native
+has one. Evaluation only: no fit, no new checkpoint, no change to cohorts, harnesses, decoding or metric definitions.
+The Chat → Chat cells are not in A2 (the rebuttal omits them). An earlier attempt on Modal (`modal_setup/e2a_3pass/`)
+was stopped by the user and is not used; A2 runs only on Turing node08, where pass 0 ran.
+
+**Cells and runs (34 + 10 diagnostic).**
+
+| Cell | Harness (as pass 0) | Mapped checkpoints × new passes | Native |
+|---|---|---|---|
+| T1 CodeAlpaca → CodeAlpaca | matched `t1` | 3 seeds × {1, 2} | pass-0 contract re-run twice (`native_rep`, counts as passes 1–2) |
+| T1 CodeAlpaca → LiveCodeBench | canonical | 3 seeds × {1, 2} | 3 original passes; session reference ×2 (diagnostic) |
+| T4 NuminaMath → MATH | canonical | subsets 43/44 × {1, 2} | 3 original passes; session reference ×2 (diagnostic) |
+| T4 NuminaMath → GSM8K | canonical | subsets 43/44 × {1, 2} | 3 original passes; session reference ×2 (diagnostic) |
+| T4 CodeAlpaca → LiveCodeBench | canonical | 3 seeds × {1, 2} | 3 original passes; session reference ×2 (diagnostic) |
+| T4 CodeAlpaca → CodeAlpaca | matched `t2t4` / `seedext` | 3 seeds × {1, 2} | 3 original passes; session reference ×2 (diagnostic) |
+
+Checkpoints are the pass-0 files (sha256 re-verified on Turing against `checkpoint_sha256.txt`, 2026-11-09: 8/8 OK).
+
+**Contracts (every A2 contract is derived from the completed pass-0 contract of the same run; nothing else changes).**
+- Canonical mapped, pass r: pass-0 contract with `timing_pass = r` (new key → new release, staged by the audit).
+- T1 matched mapped, pass r: the harness's own repetition contract, i.e. pass-0 contract + `timing_pass = r` +
+  `validated_parent_contract = <pass-0 key>`; it requires the existing pass-0 release. For seed 20260922 the harness
+  hard-codes the parent as the paper's original-prompt contract (`AUDITED_ORIGINAL_MAPPED_CONTRACT`); `e2a3_eval_matched.py
+  --parent-key` rebinds that one module constant to the fresh pass-0 key, which is what the harness already computes for
+  seeds 20260923/24. The harness file is not modified.
+- T4 matched mapped, pass r: the T2/T4 harness keeps the pass out of the key (same key and release as pass 0) and writes
+  `pass<r>.json`, exactly as the T4 natives' passes 1–2 did.
+- T1 matched native: the T1 harness refuses timing passes > 0 for native. Its pass-0 contract (identical key) is re-run
+  twice, each into a separate root `rep/p<r>/matched` that holds byte-identical copies of `matched/data/frozen/
+  codealpaca_{confirmation,warmup}.json` and of the pass-0 release (`e2a3_eval_matched.py --root`; HERE/BASE rebinding
+  only, as `e2a_eval_matched.py` already does). These two runs are native passes 1 and 2 of this cell.
+- Native session references (diagnostic): the existing native pass-r contract re-run unchanged into `rep/p<r>/`
+  (`e2a3_eval_ref.py` rebinds only `canonical.HERE`; matched via `e2a3_eval_matched.py --root`). Not used in x native.
+
+**Metric (unchanged definition).** x native = mean mapped request throughput over checkpoints × passes {0, 1, 2} / mean
+native throughput over its 3 passes. Reported next to the pass-0-only value (results.md, unchanged), with per-checkpoint
+range, tau for both arms, and the per-checkpoint pass list. `results.md`/`summary.json` are not modified; A2 writes
+`results_3pass.md`/`summary_3pass.json` (`aggregate_3pass.py`).
+
+**Tau parity (greedy determinism).** Every new run must reproduce its pass 0 exactly (pooled tau; per-row output tokens and
+acceptance lengths reported). A run that does not is reported and excluded, and its cell is marked unusable; it is not
+re-run to obtain parity.
+
+**Day-drift disclosure and diagnostic.** L1 Amendment A4 found that identical outputs ran up to 6–7% faster two days
+after pass 0. Passes 1–2 here run 2026-11-09 or later, pass 0 ran 2026-11-06/07. For five cells the native passes are all
+from 2026-11-06/07, so day drift enters the 3-pass x native through the mapped passes 1–2 only. To make this visible
+without changing the metric, `results_3pass.md` shows (a) the mapped day split per checkpoint (mean of passes 1–2 / pass 0)
+and (b) for those five cells a same-session ratio: mean mapped passes 1–2 / mean of a native session reference re-run in
+the same Slurm jobs (on the same GPU, immediately before or after the mapped runs). For T1 CodeAlpaca the two new native
+passes run in the same jobs as the new mapped passes, so its new-passes-only ratio is shown instead.
+
+**Jobs.** One Slurm job per cell × new pass (12 jobs), 1 GPU each, runs sequential on that GPU: pass 1 = mapped checkpoints
+(checkpoint order) then native; pass 2 = native then mapped. GPU identity is logged at job start and before every run. A
+failed run is recorded (rc) and the job continues; a documented infrastructure failure is resubmitted identically. Two
+dependency lanes → **at most 2 GPUs** (the rest of the 6-GPU cap is held by other packages). Resources: 8 CPUs / 64G
+(deviation: pass-0 matched jobs had 16 CPUs / 128G; resources are not part of any contract and `OMP_NUM_THREADS=2` as
+before), account `priyesh.shukla`, partition `u22`, QoS `high`, node08. Own bundle path `~/spec_decode/rebuttal/e2a3_code_bundle.tar`.
+
+**Budget.** From the measured pass-0 elapsed times (sacct 58404–58441): 34 A2 runs ≈ 4.6 GPU-h + 10 diagnostic natives
+≈ 1.35 GPU-h ≈ **6.0 GPU-h**, ≈ 3 h wall on 2 lanes.
+
+**Gate.** New policy flag `e2a3_authorized`, **false** until `audit_3pass.py --stage release <fresh node copy>` passes
+(pass-0 runs complete, keys, checkpoint hashes, releases; derives `validation/e2a3_plan.json`, writes the new canonical
+releases and the `rep/` copies). Each A2 job runs `e2a3_plan.guard()` (flag + Slurm allocation) before any run; the
+evaluators' own guards and releases apply unchanged.
+
+**New files.** `e2a3_plan.py` (definitions, job guard), `e2a3_eval_matched.py`, `e2a3_eval_ref.py`, `audit_3pass.py`
+(`--stage release`, `--stage check`), `make_jobs_3pass.py` (→ `jobs_3pass/`, `schedule_3pass.json`, `submit_3pass.sh`),
+`aggregate_3pass.py`. Changed: `execution_policy.json` (adds `e2a3_authorized`), this README (this section). Not changed:
+`e2a_eval.py`, `e2a_eval_matched.py`, the harnesses, `plan.json`, `aggregate.py`, all existing releases and outputs.
+
+**Runbook.** (1) fetch node copy; `audit_3pass.py --stage release <copy>` → PASS. (2) set `e2a3_authorized` true (note in
+policy). (3) `make_jobs_3pass.py`; `build_code_bundle.py --package rebuttal/runs/e2a_fresh_transfer_20261106`; upload to
+`~/spec_decode/rebuttal/e2a3_code_bundle.tar`, sha256 checked on Turing; copy `jobs_3pass/` + `submit_3pass.sh` to
+`~/spec_decode/rebuttal/e2a3/`. (4) `squeue`, then `bash submit_3pass.sh`. (5) fetch node copy; `audit_3pass.py --stage
+check <copy>` and `aggregate_3pass.py <copy>`.
+
+
+## Amendment A3 (2026-11-10, the two Chat → Chat cells; requested by the user; written before any A3 output exists)
+
+**Reason.** The rebuttal (UbxB W2) now reports the Chat → Chat cells for Qwen3-8B ← Qwen3-4B (T1) and
+Llama3.1-8B ← Qwen3-4B (T4), which A2 left out. A3 adds timing passes 1 and 2 for their mapped checkpoints (3 Chat-fit
+seeds each) so that every reported fresh cell is a 3-pass mean. Evaluation only; same cohorts, harnesses, decoding and
+metric. A2's subagent was stopped by the user at 01:05; the lead takes over A2's remaining aggregation and runs A3.
+
+**Design = A2, applied to `CELLS = [('T1','chat'), ('T4','chat')]`.** Selected with `E2A3_SET=chat`; every A3 file has the
+suffix `_chat` (`validation/e2a3_plan_chat.json`, `audit_3pass_release_chat.json`, `audit_3pass_check_chat.json`,
+`jobs_3pass_chat/`, `schedule_3pass_chat.json`, `submit_3pass_chat.sh`, `results_3pass_chat.md`, `summary_3pass_chat.json`).
+No A2 file is touched. T1 Chat native has one pass (T1 harness), so, as for T1 CodeAlpaca, its pass-0 contract is re-run
+twice in the same jobs (`native_rep`, counts as native passes 1–2). T4 Chat native already has 3 passes; its pass-r
+contract is re-run in the same jobs as a diagnostic same-session reference (`native_ref`, not in × native).
+Run order per job as A2 (pass 1: mapped then native; pass 2: native then mapped). Tau parity with pass 0 is required.
+
+**Gate.** New flag `e2a3_chat_authorized`, false until `E2A3_SET=chat audit_3pass.py --stage release <fresh node copy>`
+passes. Up to 3 dependency lanes (node08; total with other jobs within the 6-GPU cap). Code changes: `e2a3_plan.py`
+(the set switch and the chat PASS0_MIN entries), file-name suffixes in `audit_3pass.py`, `make_jobs_3pass.py`,
+`aggregate_3pass.py` (empty suffix for A2, so A2 behaviour is unchanged), and `--lanes` up to 3 for the chat set.
+
+**A3 status (2026-11-10 01:22): not run.** The user decided against the Chat-cell passes; `e2a3_chat_authorized` is false again. The A3 release audit, plan and `rep/` copies remain on disk (nothing submitted, no bundle uploaded).

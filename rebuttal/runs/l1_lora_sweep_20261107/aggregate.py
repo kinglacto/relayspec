@@ -22,6 +22,13 @@ incomplete A4 pass is left out and listed by --a4. With no A4 output available, 
 ones.
   python3 aggregate.py --a4 <node package copy>  -> results_a4.json, results_a4.md: per-pass values, the day split
   (pass 0 vs passes 1-2) and the fusion_delta HM three ways (pass 0 only / passes 1-2 only / all), beside maps_full.
+
+Amendment A5 (2026-11-09, README):  python3 aggregate.py --a5 <node package copy>  -> results_a5.json, results_a5.md
+  Same-GPU re-measurement (validation/a5_test_plan.json): every evaluation (TPS, tau, x native against the native of the
+  same pass in the same job, GPU UUID from a5_gpu/*.log, job id); per checkpoint the 3-pass mean of the per-pass
+  x native; per target the mean over subsets 43/44; HM over the three targets for maps_full and fusion_delta; tau parity
+  against every earlier evaluation of the same checkpoint/native; beside the current rebuttal and A4 numbers
+  (results_a4.json). main(), --a3 and --a4 never read A5 evaluations (campaign 'a5').
 """
 import datetime
 import statistics as st
@@ -308,8 +315,202 @@ def main_a4(src):
     print('\n'.join(lines))
 
 
+def a5_gpu_logs(src):
+    """Parse a5_gpu/<job name>_<job id>.log: per job, the UUIDs of the CUDA_VISIBLE_DEVICES GPU at every checkpoint of the
+    log (start, before each evaluation, end), the UUIDs torch saw, all GPUs nvidia-smi listed, and the evaluation rcs."""
+    import re
+    jobs = {}
+    for f in sorted((src / 'a5_gpu').glob('*.log')):
+        m = re.match(r'(a5test_\w+?)_(\d+)\.log$', f.name)
+        if not m:
+            continue
+        j = jobs.setdefault(m.group(2), dict(job_name=m.group(1), log=f.name, marks=[], torch=[], listed=set(), names=set(), max_sm=set(),
+                                             cvd=set(), host=set(), rcs={}, finished=None))
+        mark, section = None, None
+        for line in f.read_text().splitlines():
+            if line.startswith('### torch'):
+                section = 'torch'; continue
+            if line.startswith('### done'):
+                t = line.split()[2]; j['rcs'][t] = int(line.rsplit('rc=', 1)[1]); continue
+            if line.startswith('### A5 job finished'):
+                j['finished'] = line.rsplit('FAILED=', 1)[1]; continue
+            if line.startswith('### '):
+                mark = line[4:].split(' 20')[0]; section = 'all'
+                cv = re.search(r'CUDA_VISIBLE_DEVICES=(\S+)', line); h = re.search(r'host=(\S+)', line)
+                j['cvd'].add(cv.group(1) if cv else None); j['host'].add(h.group(1) if h else None); continue
+            if line.startswith('# -i'):
+                section = 'one'; continue
+            if line.startswith('TORCH_DEVICE'):
+                j['torch'].append(line.split(' uuid ', 1)[1].strip().removeprefix('GPU-')); continue
+            parts = [x.strip() for x in line.split(',')]
+            if len(parts) == 4 and parts[1].startswith('GPU-'):
+                if section == 'one':
+                    j['marks'].append((mark, parts[1].removeprefix('GPU-'))); j['names'].add(parts[2]); j['max_sm'].add(parts[3])
+                elif section == 'all':
+                    j['listed'].add(parts[1].removeprefix('GPU-'))
+    for j in jobs.values():
+        u = {x for _, x in j['marks']}
+        j['uuid'] = u.pop() if len(u) == 1 else None
+        j['same_gpu'] = bool(j['uuid']) and set(j['torch']) <= {j['uuid']} and len(j['torch']) >= 1 and \
+            [m for m, _ in j['marks']][:1] == ['start'] and [m for m, _ in j['marks']][-1:] == ['end']
+        j['listed'] = sorted(j['listed']); j['names'] = sorted(j['names']); j['max_sm'] = sorted(j['max_sm'])
+        j['cvd'] = sorted(map(str, j['cvd'])); j['host'] = sorted(map(str, j['host']))
+    return jobs
+
+
+def main_a5(src):
+    """Amendment A5 report (README A5 'Analysis', fixed before any output)."""
+    plan = read(HERE / 'validation/a5_test_plan.json')
+    A5_LR = {k: {v['domain']: v['lr'] for v in plan.values() if v.get('kind') == k} for k in ('maps_full', 'fusion_delta')}
+    gpus = a5_gpu_logs(src)
+    f3 = lambda v: f'{v:.3f}' if v is not None else '--'  # noqa: E731
+    f1 = lambda v: f'{v:.1f}' if v is not None else '--'  # noqa: E731
+    ev, missing = {}, []
+    for name, v in plan.items():
+        for p, key in zip(v['passes'], v['keys']):
+            f = src / 'evaluations' / key / 'part0.json'
+            x = dict(source=name, domain=v['domain'], method=v['method'], kind=v.get('kind'), subset=v.get('subset'), timing_pass=p, key=key)
+            ev[(name, p)] = x
+            if not f.exists():
+                x['status'] = 'missing'; missing.append((name, p, 'missing')); continue
+            j = read(f)
+            if not j.get('complete'):
+                x.update(status='incomplete', rows_done=len(j['rows'])); missing.append((name, p, f"incomplete {len(j['rows'])}/128")); continue
+            m = load(src, key, 'a5')
+            g = gpus.get(str(j.get('job_id')), {})
+            x.update(status='ok', tps=m['mean_request_tps'], tau=m['average_acceptance'], cap_hits=m['cap_hits'], job_id=j.get('job_id'),
+                     gpu_name=j.get('gpu_name'), gpu_uuid=g.get('uuid'))
+    # x native: same pass, same job
+    for (name, p), x in ev.items():
+        if x['status'] != 'ok' or x['method'] == 'native':
+            continue
+        n = ev.get((f"native_{x['domain']}", p), {})
+        if n.get('status') == 'ok':
+            x['x_native'] = x['tps'] / n['tps']; x['native_same_job'] = n['job_id'] == x['job_id']
+    # tau parity against every earlier evaluation of the same checkpoint/native
+    parity, mismatches = {}, []
+    for name, v in plan.items():
+        ref = []
+        for e in v['earlier_keys']:
+            f = src / 'evaluations' / e['key'] / 'part0.json'
+            if f.exists() and read(f).get('complete'):
+                ref.append(dict(e, tau=metrics(read(f)['rows'])['average_acceptance']))
+        taus = {r['tau'] for r in ref}
+        a5t = [ev[(name, p)].get('tau') for p in v['passes']]
+        ok = len(taus) == 1 and all(t is not None and t == next(iter(taus)) for t in a5t)
+        parity[name] = dict(earlier=ref, earlier_taus=sorted(taus), a5_taus=a5t, identical=ok)
+        if not ok:
+            mismatches.append(name)
+    # per checkpoint, per target/arm, HM
+    ck = {}
+    for name, v in plan.items():
+        if v['method'] != 'mapped':
+            continue
+        xs = [ev[(name, p)] for p in v['passes']]
+        good = [x for x in xs if x.get('x_native') is not None]
+        nat = [ev.get((f"native_{v['domain']}", x['timing_pass']), {}) for x in good]
+        ck[name] = dict(domain=v['domain'], kind=v['kind'], subset=v['subset'], lr=v['lr'], passes_ok=len(good),
+                        x_native=st.mean(x['x_native'] for x in good) if len(good) == 3 else None,
+                        per_pass=[x.get('x_native') for x in xs], tps=st.mean(x['tps'] for x in good) if good else None,
+                        tau=st.mean(x['tau'] for x in good) if good else None,
+                        ratio_of_means=(st.mean(x['tps'] for x in good) / st.mean(n['tps'] for n in nat)) if len(good) == 3 else None)
+    arms = {}
+    for k in ('maps_full', 'fusion_delta'):
+        per = {}
+        for d in DOMAINS:
+            subs = {s: next((c for c in ck.values() if c['kind'] == k and c['domain'] == d and c['subset'] == s), None) for s in (SWEEP_SUBSET, FINAL_SUBSET)}
+            xs = [c['x_native'] if c else None for c in subs.values()]
+            rm = [c['ratio_of_means'] if c else None for c in subs.values()]
+            per[d] = dict(lr=next(iter(subs.values()))['lr'] if subs[SWEEP_SUBSET] else None, subsets=xs,
+                          x_native=st.mean(xs) if all(x is not None for x in xs) else None,
+                          ratio_of_means=st.mean(rm) if all(x is not None for x in rm) else None,
+                          per_pass=[st.mean(c['per_pass'][i] for c in subs.values()) if all(c and c['per_pass'][i] is not None for c in subs.values()) else None
+                                    for i in range(3)])
+        vals = [per[d]['x_native'] for d in DOMAINS]
+        arms[k] = dict(targets=per, hm=st.harmonic_mean(vals) if all(x is not None for x in vals) else None,
+                       hm_ratio_of_means=st.harmonic_mean([per[d]['ratio_of_means'] for d in DOMAINS]) if all(per[d]['ratio_of_means'] for d in DOMAINS) else None,
+                       hm_per_pass=[st.harmonic_mean([per[d]['per_pass'][i] for d in DOMAINS]) if all(per[d]['per_pass'][i] for d in DOMAINS) else None for i in range(3)])
+    # post-hoc (added after the math job, labelled as such in the report): head-to-head fusion_delta TPS / maps_full TPS of
+    # the same subset, same pass, same job -- independent of the native's run-to-run spread
+    h2h = {}
+    for d in DOMAINS:
+        rows = []
+        for s_ in (SWEEP_SUBSET, FINAL_SUBSET):
+            for p in (0, 1, 2):
+                a = ev.get((run_id(d, s_, 'maps_full', A5_LR['maps_full'][d]), p), {}); b = ev.get((run_id(d, s_, 'fusion_delta', A5_LR['fusion_delta'][d]), p), {})
+                rows.append(b['tps'] / a['tps'] if a.get('status') == b.get('status') == 'ok' else None)
+        nat = [ev.get((f'native_{d}', p), {}).get('tps') for p in (0, 1, 2)]
+        h2h[d] = dict(per_subset_pass=rows, mean=st.mean(rows) if all(r is not None for r in rows) else None,
+                      native_tps=nat, native_spread=(max(nat) / min(nat) - 1) if all(nat) else None)
+    a4 = read(HERE / 'results_a4.json')['hm']['extended']
+    ref = {'Current rebuttal: maps_full (3 passes, 2026-11-07/08)': a4['maps_full'],
+           'Current rebuttal: fusion_delta (pass 0, 2026-11-07/08)': a4['fusion_delta']['pass0'],
+           'A4: fusion_delta (3 passes: pass 0 + A4 passes 1-2 on 2026-11-09)': a4['fusion_delta']['all']}
+    jobs_by_domain = {}
+    for x in ev.values():
+        if x['status'] == 'ok':
+            jobs_by_domain.setdefault(x['domain'], set()).add(str(x['job_id']))
+    write(HERE / 'results_a5.json', dict(evaluations=[dict(x) for x in ev.values()], checkpoints=ck, arms=arms, tau_parity=parity,
+                                         tau_mismatches=mismatches, gpu_jobs=gpus, jobs_by_domain={d: sorted(v) for d, v in jobs_by_domain.items()},
+                                         missing=missing, reference=ref, head_to_head_posthoc=h2h))
+    L = ['# L1 Amendment A5: same-GPU re-measurement of maps_full vs fusion_delta (generated by aggregate.py --a5; every evaluation reported)', '',
+         'One Slurm job per target on node08, 1 GPU; inside the job, per pass: native, maps_full s43, maps_full s44, fusion_delta s43, '
+         'fusion_delta s44 (passes 0, 1, 2). x native = TPS / native TPS of the same pass in the same job. Per checkpoint: 3-pass mean of '
+         'the per-pass x native; per target: mean over subsets 43/44 [s43, s44]; HM over GSM8K, KiCad, NanoCoder.', '',
+         '## Same-GPU record (a5_gpu/*.log)', '', '| Job | Target job name | Host | CUDA_VISIBLE_DEVICES | GPU UUID (every mark) | Marks | torch UUID(s) | GPU | Max SM clock | Same GPU throughout | Exit |',
+         '|---|---|---|---|---|---:|---|---|---|---|---|']
+    for jid, g in sorted(gpus.items()):
+        L.append(f"| {jid} | {g['job_name']} | {', '.join(g['host'])} | {', '.join(g['cvd'])} | {g['uuid'] or 'SEVERAL: ' + ', '.join(sorted({u for _, u in g['marks']}))} "
+                 f"| {len(g['marks'])} | {', '.join(sorted(set(g['torch']))) or '--'} | {', '.join(g['names'])} | {', '.join(g['max_sm'])} "
+                 f"| {'yes' if g['same_gpu'] else 'NO'} | {'FAILED=' + str(g['finished']) if g['finished'] is not None else 'not finished'} |")
+    L += ['', f"Evaluations per target ran in jobs: {', '.join(f'{d} {sorted(v)}' for d, v in sorted(jobs_by_domain.items()))}.", '',
+          '## Tuned comparison (x native; mean over subsets [s43, s44])', '',
+          '| Arm / measurement | GSM8K | KiCad | NanoCoder | HM |', '|---|---|---|---|---:|']
+    for k in ('maps_full', 'fusion_delta'):
+        a = arms[k]
+        L.append(f'| **A5 {k}** (same GPU, 3 passes) | ' + ' | '.join(
+            f"{f3(a['targets'][d]['x_native'])} [{', '.join(f3(x) for x in a['targets'][d]['subsets'])}] lr {a['targets'][d]['lr']}" for d in DOMAINS)
+            + f" | {f3(a['hm'])} |")
+    for label, r in ref.items():
+        L.append(f'| {label} | ' + ' | '.join(f3(r['targets'][d]) for d in DOMAINS) + f" | {f3(r['hm'])} |")
+    L += ['', '## Per pass (x native, mean over subsets; HM)', '', '| Arm | Pass | GSM8K | KiCad | NanoCoder | HM |', '|---|---:|---:|---:|---:|---:|']
+    for k in ('maps_full', 'fusion_delta'):
+        for i in range(3):
+            L.append(f'| {k} | {i} | ' + ' | '.join(f3(arms[k]['targets'][d]['per_pass'][i]) for d in DOMAINS) + f" | {f3(arms[k]['hm_per_pass'][i])} |")
+    L += ['', '## Head-to-head on the same GPU (post hoc, added after the math job: not in the A5 pre-registration)', '',
+          'fusion_delta TPS / maps_full TPS of the same subset in the same pass of the same job (6 ratios per target: subsets 43/44 x passes 0-2). '
+          'It does not use the native, whose TPS spread within each job is shown beside it.', '',
+          '| Target | fusion_delta / maps_full TPS (mean of 6) | s43 p0 / p1 / p2 | s44 p0 / p1 / p2 | Native TPS p0 / p1 / p2 | Native spread (max/min - 1) |',
+          '|---|---:|---|---|---|---:|']
+    for d in DOMAINS:
+        h = h2h[d]; r = h['per_subset_pass']
+        spread = f"{100 * h['native_spread']:.1f}%" if h['native_spread'] is not None else '--'
+        L.append(f"| {d} | {f3(h['mean'])} | {' / '.join(f3(x) for x in r[:3])} | {' / '.join(f3(x) for x in r[3:])} "
+                 f"| {' / '.join(f1(x) for x in h['native_tps'])} | {spread} |")
+    L += ['', '## Per checkpoint', '', '| Checkpoint | 3-pass x native | Pass 0 / 1 / 2 | Mean TPS | tau |', '|---|---:|---|---:|---:|']
+    for name, c in ck.items():
+        L.append(f"| {name[3:]} | {f3(c['x_native'])} | {' / '.join(f3(x) for x in c['per_pass'])} | {f1(c['tps'])} | {f3(c['tau'])} |")
+    L += ['', '## Every evaluation', '', '| Target | Source | Pass | Status | TPS | tau | x native | tau parity | Slurm job | GPU UUID |', '|---|---|---:|---|---:|---:|---:|---|---|---|']
+    for name, v in plan.items():
+        for p in v['passes']:
+            x = ev[(name, p)]
+            L.append(f"| {v['domain']} | {name if v['method'] == 'native' else name[3:]} | {p} | {x['status']}" + (f" ({x['rows_done']}/128)" if 'rows_done' in x else '')
+                     + f" | {f1(x.get('tps'))} | {f3(x.get('tau'))} | {f3(x.get('x_native')) if v['method'] == 'mapped' else '(native)'} "
+                     f"| {'identical' if parity[name]['identical'] else 'MISMATCH'} | {x.get('job_id', '--')} | {x.get('gpu_uuid') or '--'} |")
+    L += ['', '## tau parity (deterministic greedy: A5 tau must equal every earlier tau of the same checkpoint/native)', '',
+          '| Source | Earlier evaluations found | Earlier tau(s) | A5 tau (p0, p1, p2) | Verdict |', '|---|---:|---|---|---|']
+    for name, r in parity.items():
+        L.append(f"| {name} | {len(r['earlier'])} | {', '.join(f'{t:.6f}' for t in r['earlier_taus'])} | {', '.join(f'{t:.6f}' if t is not None else '--' for t in r['a5_taus'])} "
+                 f"| {'identical' if r['identical'] else '**MISMATCH**'} |")
+    L += ['', f"tau mismatches: {mismatches or 'none'}.", f"Missing, incomplete or failed evaluations: {missing or 'none'}."]
+    (HERE / 'results_a5.md').write_text('\n'.join(L) + '\n')
+    print('\n'.join(L[:40]))
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == '--a3':
+    if sys.argv[1] == '--a5':
+        main_a5(Path(sys.argv[2]))
+    elif sys.argv[1] == '--a3':
         main_a3(Path(sys.argv[2]))
     elif sys.argv[1] == '--a4':
         main_a4(Path(sys.argv[2]))

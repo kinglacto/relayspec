@@ -704,3 +704,109 @@ Slurm-limit envelope is 9.3 GPU-h (8 × 50 + 8 × 20 min).
 - **Results.** `aggregate.py`, `--a3` and `--a4` were written. 3-pass `fusion_delta`: original-grid HM 1.431 vs maps 1.441; extended-grid HM 1.470 vs maps 1.440.
 - **Day drift.** It is visible in the day split. The same math checkpoints, with identical outputs, ran 6–7% faster in passes 1–2 (2026-11-09) than in pass 0 (2026-11-07). KiCad changed −2% to +0%, NanoCoder −1% to +5%.
 - **User decision (2026-11-09).** The A4 3-pass numbers are not used in the rebuttal for now, because the day drift makes them unreliable. The user's research partner will run additional training seeds to average out the noise and will update the rebuttal from those runs. The rebuttal keeps the pass-0 comparison (extended grid 1.440 vs 1.443). The A4 results remain recorded here and in `results_a4.md`.
+
+### Amendment A5 (2026-11-09, same-GPU re-measurement of the tuned `maps_full` vs `fusion_delta` comparison; requested by the user through the lead; written before any A5 code or output exists)
+**Reason.** The rebuttal's tuned comparison (extended grid, `selection_a3.json` `chosen_extended`) mixes sessions and
+GPUs. The `maps_full` passes ran on 2026-11-07/08. `fusion_delta` pass 0 ran on 2026-11-07/08 and its A4 passes 1–2 ran
+on 2026-11-09 on two other lanes. A4 showed a day drift of up to 7% for identical outputs. A5 re-measures both arms and
+their native **on one GPU per target, inside one Slurm job, interleaved by pass**, so that every ×native ratio and every
+arm-to-arm comparison within a target shares GPU, node, session and day. This is evaluation only: no fit, no selection,
+no new checkpoint.
+
+**Cells (fixed; `audit_evals.py` re-derives them from `selection_a3.json` and refuses if they differ).**
+
+| Target | `maps_full` LR (campaign of pass 0) | `fusion_delta` LR (campaign of pass 0) | Native pass-0 source |
+|---|---|---|---|
+| GSM8K (math) | 1e-4 (original, `test_plan.json`) | 1e-3 (original, `test_plan.json`) | original `native_math_p0` |
+| KiCad | 3e-3 (A3, `a3_test_plan.json`) | 3e-3 (A3, `a3_test_plan.json`) | A3 `native_kicad_p0` |
+| NanoCoder | 1e-4 (original, `test_plan.json`) | 3e-4 (original, `test_plan.json`) | original `native_nanocoder_p0` |
+
+Each arm uses both training subsets (43 and 44): 4 checkpoints + 1 native per target, × 3 timing passes = **15
+evaluations per target, 45 in total**, on the 128 Table-2 prompts.
+
+**Contracts.** Each A5 contract is the completed pass-0 contract of the same checkpoint (or native) with exactly:
+- `case.l1_campaign` = `'a5'` (absent in the original campaign, `'a3'` in the A3 campaign);
+- `code['l1/l1_eval.py']` = the A5 wrapper hash;
+- `timing_pass` = 0, 1 or 2.
+
+Every A5 key is therefore new; no existing contract, release, plan or evaluation is changed or reused. The evaluator,
+prompts, decoding (greedy, cap 2,048, BF16 SDPA, seed 0, warmup), checkpoints (the audited `export_sha256` of
+`fits_index/`), metric definitions (`aggregate.metrics`) and selections are unchanged.
+
+**Wrapper change.** `l1_eval._pop_campaign` accepts `a5` besides `a3`. With `--campaign a5` the case gains
+`l1_campaign = 'a5'` and the guard reads `a5_eval_test_authorized` (an A5 preflight or dev run needs flags that do not
+exist, so it is refused). Without `--campaign` or with `--campaign a3` the case and guard are as before. The wrapper's
+SHA-256 changes (pre-A5 `029c050c…`, kept in `audit/pre_a5/`). The A3/A4 release stages and `a4_check` reconstruct
+their contracts with the current wrapper hash, so they are tied to the pre-A5 wrapper; their recorded audits
+(`audit/a3_*`, `audit/a4_*`) stand and are not re-run.
+
+**Gate.** New policy flag `a5_eval_test_authorized`, **false** until `audit_evals.py --stage a5` passes on a fresh node
+copy. The flag is read by the evaluator's own guard (`l1_eval.execution_guard`, plus the Slurm allocation check). The 45
+releases (`validation/eval_<key>_release.json`, `validation/a5_test_plan.json`) are staged by `--stage a5`; the
+evaluator refuses any other key.
+
+**Jobs (fixed design).** Three Slurm jobs on node08, one per target, 1 GPU each (8 CPUs, 64G, account/partition/QoS as
+the test jobs). Inside a job everything runs sequentially on that one GPU, in this order:
+for pass in 0, 1, 2: native, `maps_full` s43, `maps_full` s44, `fusion_delta` s43, `fusion_delta` s44.
+- At job start, before each evaluation and at job end the job logs `CUDA_VISIBLE_DEVICES`, `SLURM_JOB_GPUS` and
+  `nvidia-smi --query-gpu=index,uuid,name,clocks.max.sm --format=csv`. At start and end it also logs the UUID that torch
+  sees for its device 0. The log goes to `a5_gpu/<job name>_<job id>.log` in the node package and to the Slurm `.out`.
+- An evaluation that fails is recorded (`rc`) and the job continues with the next one; the job exits non-zero if any
+  evaluation failed.
+- Lanes: KiCad alone in one lane; math then NanoCoder (`afterany`) in a second lane. A5 never holds more than 2 GPUs.
+  This respects the 5-GPU cap while W2F holds 3, and does not lengthen the critical path (KiCad).
+- *Order disclosure:* within a pass the order is fixed (native first, `maps_full` before `fusion_delta`), not
+  randomised.
+
+**Time limits (from `sacct` of the existing evaluations of exactly these checkpoints, `ElapsedRaw`).**
+
+| Target | Native | `maps_full` s43 / s44 | `fusion_delta` s43 / s44 | Per pass (max) | 3 passes | Slurm limit | Per-evaluation timeout |
+|---|---:|---:|---:|---:|---:|---:|---|
+| GSM8K | 171–190 s | 136–144 / 137–146 s | 135–146 / 139–148 s | 774 s | 38.7 min | 75 min | 10 min |
+| KiCad | 1,771–1,937 s | 820–884 / 875–895 s | 802–806 / 790–848 s | 5,370 s | 268.5 min | 375 min | native 45, mapped 25 min |
+| NanoCoder | 215–227 s | 205–214 / 195–207 s | 198–208 / 195–208 s | 1,056 s | 52.8 min | 90 min | 10 min |
+
+**Estimate:** ≈ 5.8 GPU-h (KiCad 4.3, NanoCoder 0.9, math 0.6) and ≈ 4.4 h wall. The Slurm-limit envelope is 9.0 GPU-h.
+
+**Analysis (`aggregate.py --a5` → `results_a5.md`/`.json`).** Defined before any output:
+- **Every evaluation:** TPS (`mean_request_tps`), τ (`average_acceptance`), ×native = its TPS / the native TPS of the
+  **same pass in the same job**, GPU UUID (from the job's GPU log), Slurm job id.
+- **Per checkpoint:** the 3-pass mean of the per-pass ×native.
+- **Per target and arm:** the mean over subsets 43/44 (both shown).
+- **HM** over GSM8K/KiCad/NanoCoder for `maps_full` and `fusion_delta`.
+- **Shown beside the A5 numbers:**
+  - the current rebuttal table (pass-0 `fusion_delta`; `maps_full` 3 passes): maps 1.386/2.191/1.105, HM 1.440; direct 1.326/2.341/1.113, HM 1.443;
+  - the A4 3-pass `fusion_delta` (`results_a4.md`, extended grid): 1.371/2.335/1.132, HM 1.470.
+- **Secondary (JSON only):** the paper-convention ratio (3-pass mean TPS / 3-pass mean native TPS).
+- **τ parity:** decoding is deterministic greedy, so every A5 evaluation must have exactly the τ of the earlier
+  evaluations of the same checkpoint/native. These are the pass-0 contract source plus every other completed pass:
+  `maps_full` passes 1–2, A4 passes 1–2, and the 3 native passes of the campaign. Any mismatch is reported loudly.
+  `audit_evals.py --stage a5_check` also counts output-token identity with pass 0.
+- **Same-GPU check:** each job's logged UUIDs must be identical at start, before every evaluation and at end. Any
+  difference is reported as a failure of the A5 design for that target.
+- A missing, incomplete or failed evaluation is listed, never replaced.
+
+**Code and configuration changes** (pre-A5 copies and SHA-256 in `audit/pre_a5/`, with hash lists of `validation/` and
+`jobs/` taken before any A5 file was written):
+
+| File | Change |
+|---|---|
+| `l1_eval.py` | `_pop_campaign` accepts `a5` |
+| `audit_evals.py` | adds `A5_CELLS`, `A5_PASSES = [0, 1, 2]` and stages `a5` (derive and stage the 45 releases from the completed pass-0 contracts → `validation/a5_test_plan.json`, `audit/a5_release_audit.json`) and `a5_check` (→ `audit/a5_check.json`) |
+| `make_jobs.py` | adds `--stage a5_test` (separate renderer: 3 multi-evaluation jobs + `submit_a5_test.sh`); existing stages render byte for byte as before |
+| `verify_contracts.py` | C4 allows `case.l1_campaign` for `a5` as for `a3` |
+| `aggregate.py` | adds `--a5`; `main()`, `--a3` and `--a4` are unchanged and never read A5 evaluations |
+| `test_cpu.py` | adds A5 tests; results go to `audit/cpu_tests_a5.json` |
+| `execution_policy.json` | adds `a5_eval_test_authorized: false` |
+
+Not changed: `common_l1.py`, `l1_fit.py`, `pinned.py`, `export_index.py`, `select_lr.py`, all existing plans, templates,
+releases and evaluations.
+
+**A5 runbook.**
+1. Run `audit_evals.py --stage a5 <fresh node copy>`; expect 45 releases for 15 contract sources. Run `verify_contracts.py`.
+2. Set `a5_eval_test_authorized` and record it in the policy note.
+3. Run `make_jobs.py --stage a5_test`. Rebuild the bundle with `build_code_bundle.py --package rebuttal/runs/l1_lora_sweep_20261107`,
+   upload it to `~/spec_decode/rebuttal/l1_code_bundle.tar` and check its SHA-256 on Turing. Copy `jobs/a5_test/` and
+   `jobs/submit_a5_test.sh` to `~/spec_decode/rebuttal/l1/`.
+4. Check `squeue`, then run `bash submit_a5_test.sh`.
+5. Fetch a node copy, then run `audit_evals.py --stage a5_check <copy>`, `verify_contracts.py <copy>` and `aggregate.py --a5 <copy>`.

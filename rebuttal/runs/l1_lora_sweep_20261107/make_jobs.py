@@ -41,6 +41,12 @@ Amendment A4 (2026-11-09, README):  python3 make_jobs.py --stage a4_test --node 
                      (validation/a4_test_plan.json): 16 jobs, 4 lanes, the test jobs' resources and lowered limits;
                      A3-campaign checkpoints keep --campaign a3. Natives are not re-run. Every job first runs
                      common_l1.guard('a4_test_authorized') (sbatch(guard=...); no other stage renders a guard line).
+
+Amendment A5 (2026-11-09, README):  python3 make_jobs.py --stage a5_test --node node08
+  a5_test            3 jobs (one per target, 1 GPU each) from validation/a5_test_plan.json; inside a job, for pass 0, 1,
+                     2: native, maps_full s43, maps_full s44, fusion_delta s43, fusion_delta s44, all --campaign a5,
+                     sequentially on the job's one GPU, with GPU UUID logging (a5_gpu/<job>_<id>.log). Lanes: KiCad;
+                     math then NanoCoder (afterany). Rendered by render_a5(); render() and every other stage unchanged.
 """
 import argparse
 import json
@@ -373,11 +379,106 @@ def render(stage, node, lanes, root=None):
     return sched
 
 
+# Amendment A5: Slurm limits and per-evaluation timeouts (minutes) from sacct ElapsedRaw of the existing evaluations of
+# exactly these checkpoints/natives (README A5 table); estimates = measured means per evaluation (minutes).
+A5_LIMIT = {'math': 75, 'kicad': 375, 'nanocoder': 90}
+A5_EVAL_TIMEOUT = {('math', 'native'): 10, ('math', 'mapped'): 10, ('nanocoder', 'native'): 10, ('nanocoder', 'mapped'): 10,
+                   ('kicad', 'native'): 45, ('kicad', 'mapped'): 25}
+A5_EST = {'math': 2229 / 60, 'kicad': 15500 / 60, 'nanocoder': 3099 / 60}
+A5_LANES = [['kicad'], ['math', 'nanocoder']]
+A5_GPU_QUERY = 'nvidia-smi --query-gpu=index,uuid,name,clocks.max.sm --format=csv'
+
+
+def a5_plan():
+    f = HERE / 'validation/a5_test_plan.json'
+    if not f.exists():
+        raise SystemExit('validation/a5_test_plan.json missing: run audit_evals.py --stage a5 first (README A5)')
+    return read(f)
+
+
+def a5_job(d, plan, node):
+    """One target: every A5 evaluation of d, interleaved by pass, sequentially on the job's single GPU."""
+    name = f'a5test_{d}'
+    srcs = [v for v in plan.values() if v['domain'] == d]
+    order = ['native'] + [f'{k}_s{s}' for k in ('maps_full', 'fusion_delta') for s in (SWEEP_SUBSET, FINAL_SUBSET)]
+    tag = lambda v: 'native' if v['method'] == 'native' else f"{v['kind']}_s{v['subset']}"  # noqa: E731
+    srcs = sorted(srcs, key=lambda v: order.index(tag(v)))
+    assert [tag(v) for v in srcs] == order, (d, [tag(v) for v in srcs])
+    gpulog = f'{P}/a5_gpu/{name}_${{SLURM_JOB_ID}}.log'
+    torch_uuid = ('import torch; p = torch.cuda.get_device_properties(0); '
+                  'print("TORCH_DEVICE", torch.cuda.device_count(), p.name, "uuid", p.uuid, flush=True)')
+    lines = ['#!/bin/bash', f'#SBATCH --job-name=l1-{name}', '#SBATCH --account=priyesh.shukla', '#SBATCH --partition=u22',
+             '#SBATCH --qos=high', f'#SBATCH --nodelist={node}', '#SBATCH --gres=gpu:1', '#SBATCH --cpus-per-task=8', '#SBATCH --mem=64G',
+             f'#SBATCH --time={A5_LIMIT[d]}', f'#SBATCH --output={LOGS}/%x-%j.out', f'#SBATCH --error={LOGS}/%x-%j.err',
+             'set -euo pipefail', f'cd {NODE_ROOT}',
+             f'flock {NODE_ROOT}/.rebuttal-extract.lock tar -xf {BUNDLE} -C {NODE_ROOT}',
+             f'test -f {NODE_ROOT}/model_staging/rebuttal_stage_receipt.json',
+             f'test -f {NODE_ROOT}/model_staging/l1_stage_receipt.json',
+             'export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 PYTHONNOUSERSITE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1',
+             f'GPULOG={gpulog}', 'mkdir -p "$(dirname "$GPULOG")"', 'FAILED=0',
+             'gpu() {  # same-GPU record: environment + nvidia-smi (all visible GPUs and the CUDA_VISIBLE_DEVICES one)',
+             '  { echo "### $1 $(date -Is) job=${SLURM_JOB_ID} host=$(hostname) CUDA_VISIBLE_DEVICES=${CUDA_VISIBLE_DEVICES:-unset} '
+             'SLURM_JOB_GPUS=${SLURM_JOB_GPUS:-unset} SLURM_STEP_GPUS=${SLURM_STEP_GPUS:-unset} GPU_DEVICE_ORDINAL=${GPU_DEVICE_ORDINAL:-unset}"',
+             f'    {A5_GPU_QUERY} || echo "nvidia-smi failed"',
+             f'    echo "# -i ${{CUDA_VISIBLE_DEVICES:-0}}"; {A5_GPU_QUERY} -i "${{CUDA_VISIBLE_DEVICES:-0}}" || echo "nvidia-smi -i failed"',
+             '  } 2>&1 | tee -a "$GPULOG"', '}',
+             'tgpu() {  # the UUID torch sees as device 0',
+             f'  {{ echo "### torch $1 $(date -Is)"; {PY} -B -c {shlex.quote(torch_uuid)} || echo "torch uuid query failed"; }} 2>&1 | tee -a "$GPULOG"', '}',
+             'run() {  # run TAG TIMEOUT_S ARGS...; a failed evaluation is recorded and the job continues',
+             '  local t=$1 lim=$2; shift 2; gpu "before $t"; local rc=0',
+             f'  timeout --signal=TERM "$lim" {PY} "$@" || rc=$?',
+             '  echo "### done $t $(date -Is) rc=$rc" | tee -a "$GPULOG"; [ "$rc" -eq 0 ] || FAILED=1', '}',
+             'gpu start', 'tgpu start']
+    for p in (0, 1, 2):
+        for v in srcs:
+            i = v['passes'].index(p)
+            args = [f'{P}/l1_eval.py', '--split', 'test', '--domain', d, '--method', v['method'], '--temperature', '0', '--timing-pass', str(p)]
+            if v['method'] == 'mapped':
+                args += ['--checkpoint', ckpt(v['name'])]
+            args += ['--campaign', 'a5']
+            assert v['keys'][i]
+            lines.append(f"run p{p}_{tag(v)} {A5_EVAL_TIMEOUT[(d, v['method'])] * 60} {shlex.join(args)}")
+    lines += ['gpu end', 'tgpu end', 'echo "### A5 job finished FAILED=$FAILED" | tee -a "$GPULOG"', 'exit "$FAILED"']
+    return name, '\n'.join(lines) + '\n', len(srcs) * 3
+
+
+def render_a5(node, root=None):
+    """Amendment A5 renderer (separate from render(): one job holds 15 evaluations of one target)."""
+    base = Path(root) if root else HERE / 'jobs'
+    plan = a5_plan()
+    out = base / 'a5_test'; out.mkdir(parents=True, exist_ok=True)
+    for old in out.glob('*.sbatch'):
+        old.unlink()
+    names, n_eval = {}, 0
+    for d in DOMAINS:
+        name, text, n = a5_job(d, plan, node); names[d] = name; n_eval += n
+        (out / f'{name}.sbatch').write_text(text)
+    lines = ['#!/bin/bash', '# Submit stage a5_test (Turing login node). Renders only; review README A5 first.',
+             '# AFTER=<jobid> makes the first job of every lane wait for that job (afterok).',
+             'set -euo pipefail', 'cd "$(dirname "$0")"', f'mkdir -p {LOGS}', 'OUT=submitted_a5_test.txt; : > "$OUT"']
+    for i, lane in enumerate(A5_LANES):
+        lines.append(f'prev=""  # lane {i} (1-GPU jobs)')
+        for k, d in enumerate(lane):
+            lines.append('dep=""; [ -n "${AFTER:-}" ] && dep="--dependency=afterok:$AFTER"' if k == 0 else 'dep="--dependency=afterany:$prev"')
+            lines.append(f'prev=$(sbatch --parsable $dep a5_test/{names[d]}.sbatch); echo "{names[d]} $prev" | tee -a "$OUT"')
+    sub = base / 'submit_a5_test.sh'; sub.write_text('\n'.join(lines) + '\n'); sub.chmod(0o755)
+    sched = dict(stage='a5_test', node=node, lanes=len(A5_LANES), jobs=len(names), gpu_jobs=len(names), cpu_jobs=0, evaluations=n_eval,
+                 estimated_gpu_hours=round(sum(A5_EST.values()) / 60, 2), time_limit_envelope_gpu_hours=round(sum(A5_LIMIT.values()) / 60, 2),
+                 estimated_wall_hours=round(max(sum(A5_EST[d] for d in lane) for lane in A5_LANES) / 60, 2), max_concurrent_gpus=len(A5_LANES),
+                 lanes_plan=[[names[d] for d in lane] for lane in A5_LANES], limits_minutes=A5_LIMIT,
+                 eval_timeouts_minutes={f'{d}/{m}': v for (d, m), v in A5_EVAL_TIMEOUT.items()})
+    (base / 'schedule_a5_test.json').write_text(json.dumps(sched, indent=1) + '\n')
+    return sched
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--stage', required=True); ap.add_argument('--node', default='node08')
     ap.add_argument('--lanes', type=int, default=4)
     a = ap.parse_args(); assert 1 <= a.lanes <= 4
     stages = ['stage', 's1_preflight', 's1', 'fit_preflight', 'eval_preflight', 'sweep', 'dev'] if a.stage == 'all' else [a.stage]
+    if a.stage == 'a5_test':   # Amendment A5
+        sched = render_a5(a.node)
+        print(json.dumps({k: v for k, v in sched.items() if k not in ('plan', 'commands')})); return
     for s in stages:
         sched = render(s, a.node, a.lanes)
         print(json.dumps({k: v for k, v in sched.items() if k not in ('plan', 'commands')}))
