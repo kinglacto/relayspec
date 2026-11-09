@@ -101,10 +101,10 @@ acceptance length, geometric mean over the three targets:
 The maps need no retuning. At its previous learning rate the direct update loses acceptance length, and multiplying
 the learning rate by $s$ recovers it, as predicted.
 
-**A practical advantage of maps: one learning rate across drafters.** Trained drafters differ in the scale of their fusion. We
-repeated the learning-rate sweep on two more drafters, with the same grid, data size, schedule and development protocol: the
-Qwen3-8B DFlash drafter on the paper's two Qwen3-8B LoRA targets (GSM8K, CodeAlpaca), and the Qwen3-4B EAGLE-3 drafter on
-the same three Qwen3-4B targets. Their fusion blocks have different gains:
+**A practical advantage of maps: one learning rate across drafters.** We tested three
+drafters whose fusion blocks differ in scale: Qwen3-4B DFlash and Qwen3-4B EAGLE-3 on the three Qwen3-4B LoRA targets, and
+Qwen3-8B DFlash on the paper's two Qwen3-8B LoRA targets (GSM8K, CodeAlpaca), all with the same grid, data size, schedule and
+development protocol:
 
 | Drafter | Gains $\lVert F_i\rVert_F/\sqrt{d}$ of the fusion blocks | Mean |
 |---|---|---:|
