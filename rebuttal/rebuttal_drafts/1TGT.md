@@ -32,12 +32,12 @@ same data, initialization, positions and schedule, and λ ∈ {0.1, 1} selected 
 split. The first and last rows also show that the split holds when only the loss changes. Throughput relative to the
 native drafter:
 
-| Objective | MATH | GSM8K | Code | Chat |
-|---|---:|---:|---:|---:|
-| Reconstruction only | 0.993 | 0.979 | **0.831** | **0.867** |
-| Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** | 0.811 | 0.854 |
-| Reconstruction + 1·AUF | 0.988 | 0.932 | 0.593 | 0.693 |
-| AUF only | 0.937 | 0.963 | 0.485 | 0.681 |
+| Objective | MATH | GSM8K | Code | Chat | HM |
+|---|---:|---:|---:|---:|---:|
+| Reconstruction only | 0.993 | 0.979 | **0.831** | **0.867** | 0.912 |
+| Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** | 0.811 | 0.854 | **0.920** |
+| Reconstruction + 1·AUF | 0.988 | 0.932 | 0.593 | 0.693 | 0.767 |
+| AUF only | 0.937 | 0.963 | 0.485 | 0.681 | 0.710 |
 
 Once feature alignment is close to native, a small output term adds a further gain in domain: with λ = 0.1 the adapted
 drafter exceeds the native Qwen3-8B drafter on MATH and GSM8K. Out of domain, reconstruction alone stays slightly ahead,
