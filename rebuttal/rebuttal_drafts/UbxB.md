@@ -159,8 +159,7 @@ transfer directions.
 
 | Pair | Fit → fresh cohort | Fresh prompts | Original prompts (Tables 3/4) |
 |---|---|---:|---:|
-| Qwen3-8B ← Qwen3-4B | Chat → Chat | **1.006** | 0.993 |
-| | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 |
+| Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | **0.963** | 0.936 |
 | | CodeAlpaca → LiveCodeBench | 0.957 | 0.964 |
 | Qwen3-4B ← Qwen3-8B (new fits) | CodeAlpaca → CodeAlpaca | **0.929** | 0.905 |
 | | CodeAlpaca → LiveCodeBench | **0.912** | 0.882 |
@@ -171,10 +170,10 @@ transfer directions.
 | | NuminaMath → GSM8K | 0.708 | 0.710 |
 | | CodeAlpaca → LiveCodeBench | 0.951 | 0.950 |
 | | CodeAlpaca → CodeAlpaca | **0.800** | 0.761 |
-| | Chat → Chat | 0.606 | 0.665 |
 
-In 12 of 13 cells, the untouched prompts match the original prompts (within 0.01) or exceed them. This covers both code
-cohorts, the reverse direction and the cross-family pair.
+In all 11 cells, the untouched prompts match the original prompts (within 0.01) or exceed them. This covers both code
+cohorts, the reverse direction and the cross-family pair. Chat → Chat rows are omitted since no unused prompts remained in the
+Chat fits' source (UltraFeedback ShareGPT).
 
 **Dependence on the fitting domain.** A single fit on mixed math, code and chat data, with the recipe unchanged,
 recovers most of the cross-domain loss without any per-workload fit.
