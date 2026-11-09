@@ -1,0 +1,38 @@
+{
+ "block": "T1_codealpaca_p2",
+ "code_tar_sha256": "50cc2a9fd3054c11776859ef0b0736fc17a07ee96efafc3e9f25a982257f8e3b",
+ "host": {
+  "gpu": "NVIDIA L40S, 610.57.04, 46068 MiB, [Unknown Error], 2520 MHz",
+  "cpu_model": "unknown",
+  "nproc": "4",
+  "cpu_quota": "",
+  "hostname": "modal",
+  "modal_task_id": "ta-01M6ZZWMW2KJ279Y46V91FA5MR",
+  "python": "3.12.10"
+ },
+ "started_unix": 1794222482.557583,
+ "runs": [
+  {
+   "run_id": "T1_codealpaca_mapped_20260924_p2",
+   "tag": "T1_codealpaca_mapped_20260924",
+   "campaign_pass": 2,
+   "harness_pass": 2,
+   "returncode": 0,
+   "wall_seconds": 302.8,
+   "complete": true,
+   "key": "f53cc67ee432bdb40cfe06316ca819046a40fea271d0f772b3832b00133e511f",
+   "gpu_name": "NVIDIA L40S",
+   "job_id": "modal-ta-01M6ZZWMW2KJ279Y46V91FA5MR",
+   "mean_tps": 159.08270866246076,
+   "tau": 4.920272435897436,
+   "output_tokens": 36971,
+   "stopped": 128,
+   "n_rows": 128,
+   "gen_seconds": 260.87270530600006,
+   "turing_tau": 4.920272435897436,
+   "tau_diff": 0.0,
+   "tau_ok": true
+  }
+ ],
+ "checkpoints_verified": true
+}

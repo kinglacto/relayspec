@@ -1,0 +1,33 @@
+{
+  "domain": "kicad",
+  "method": "omnidraft",
+  "objective": "RKL",
+  "seed": 42,
+  "lr": 0.0001,
+  "lr_schedule": "constant, no warmup",
+  "weight_decay": 0.01,
+  "lora_rank": 32,
+  "lora_alpha": 32,
+  "grad_clip": 1.0,
+  "trainable_parameters": 9175040,
+  "optimizer_steps": 512,
+  "training_seconds": 1018.1887556836009,
+  "training_gpu_hours": 0.2828302099121114,
+  "world_size": 1,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 3.7845826148986816,
+      "microbatches": 2048,
+      "seconds": 979.7161411829293
+    }
+  ],
+  "val_history": [],
+  "peak_cuda_bytes_rank0": 5086178304,
+  "peak_cuda_mb_rank0": 4850.5576171875,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 4,
+  "global_batch": 8
+}

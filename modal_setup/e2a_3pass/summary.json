@@ -1,0 +1,288 @@
+{
+ "cells": [
+  {
+   "cohort": "codealpaca",
+   "complete": false,
+   "done_runs": 2,
+   "failed": [],
+   "fit": "CodeAlpaca -> CodeAlpaca (matched t1)",
+   "mapped_runs": 2,
+   "native_runs": 0,
+   "pair": "T1",
+   "planned_runs": 12,
+   "tau_violations": [],
+   "turing_tau_mapped": 4.926858620541489,
+   "turing_tau_native": 5.265542375303702,
+   "turing_x_native": 0.9631570161658217,
+   "turing_x_native_per_checkpoint": {
+    "20260922": 0.9626165954780548,
+    "20260923": 0.9661091054384664,
+    "20260924": 0.9607453475809443
+   }
+  },
+  {
+   "cohort": "code",
+   "complete": false,
+   "done_runs": 0,
+   "failed": [],
+   "fit": "CodeAlpaca -> LiveCodeBench (canonical)",
+   "mapped_runs": 0,
+   "native_runs": 0,
+   "pair": "T1",
+   "planned_runs": 12,
+   "tau_violations": [],
+   "turing_tau_mapped": 5.302630630905141,
+   "turing_tau_native": 5.634044411177645,
+   "turing_x_native": 0.9570133896747202,
+   "turing_x_native_per_checkpoint": {
+    "20260922": 0.9592197836375871,
+    "20260923": 0.9574429086223385,
+    "20260924": 0.9543774767642352
+   }
+  },
+  {
+   "cohort": "math",
+   "complete": false,
+   "done_runs": 0,
+   "failed": [],
+   "fit": "NuminaMath -> MATH (canonical)",
+   "mapped_runs": 0,
+   "native_runs": 0,
+   "pair": "T4",
+   "planned_runs": 9,
+   "tau_violations": [],
+   "turing_tau_mapped": 4.943067324115584,
+   "turing_tau_native": 5.1189606595012,
+   "turing_x_native": 0.9712693441288716,
+   "turing_x_native_per_checkpoint": {
+    "subset43": 0.9746248143908165,
+    "subset44": 0.9679138738669265
+   }
+  },
+  {
+   "cohort": "gsm",
+   "complete": false,
+   "done_runs": 2,
+   "failed": [],
+   "fit": "NuminaMath -> GSM8K (canonical)",
+   "identical_mapped": 1.0,
+   "identical_native": 1.0,
+   "mapped_runs": 1,
+   "mapped_tps": 91.65889316055703,
+   "native_runs": 1,
+   "native_tps": 126.33744408247912,
+   "native_tps_by_pass": {
+    "2": 126.33744408247912
+   },
+   "pair": "T4",
+   "passes_per_checkpoint": {
+    "subset43": 1
+   },
+   "planned_runs": 9,
+   "tau_mapped": 2.916417165668663,
+   "tau_native": 4.164974167112061,
+   "tau_violations": [],
+   "turing_tau_mapped": 2.920613186862856,
+   "turing_tau_native": 4.164974167112061,
+   "turing_x_native": 0.708032544266921,
+   "turing_x_native_per_checkpoint": {
+    "subset43": 0.7091164486143188,
+    "subset44": 0.7069486399195233
+   },
+   "x_native": 0.7255085285777804,
+   "x_native_per_checkpoint": {
+    "subset43": 0.7255085285777804
+   },
+   "x_native_same_container_by_pass": {}
+  },
+  {
+   "cohort": "code",
+   "complete": false,
+   "done_runs": 0,
+   "failed": [],
+   "fit": "CodeAlpaca -> LiveCodeBench (canonical)",
+   "mapped_runs": 0,
+   "native_runs": 0,
+   "pair": "T4",
+   "planned_runs": 12,
+   "tau_violations": [],
+   "turing_tau_mapped": 4.199008998915303,
+   "turing_tau_native": 4.208839779005525,
+   "turing_x_native": 0.9508107993751326,
+   "turing_x_native_per_checkpoint": {
+    "20260922": 0.9512214367794667,
+    "20260923": 0.949380985992539,
+    "20260924": 0.9518299753533921
+   }
+  },
+  {
+   "cohort": "codealpaca",
+   "complete": false,
+   "done_runs": 0,
+   "failed": [
+    "T4_codealpaca_mapped_20260923_p1",
+    "T4_codealpaca_mapped_20260924_p2"
+   ],
+   "fit": "CodeAlpaca -> CodeAlpaca (matched t2t4 / seedext)",
+   "mapped_runs": 0,
+   "native_runs": 0,
+   "pair": "T4",
+   "planned_runs": 12,
+   "tau_violations": [],
+   "turing_tau_mapped": 3.875071151468511,
+   "turing_tau_native": 4.889990982867448,
+   "turing_x_native": 0.8003323288404043,
+   "turing_x_native_per_checkpoint": {
+    "20260922": 0.7969576740183377,
+    "20260923": 0.8009381894149891,
+    "20260924": 0.8031011230878861
+   }
+  }
+ ],
+ "runs": {
+  "T1_codealpaca_mapped_20260923_p1": {
+   "block": "T1_codealpaca_p1",
+   "campaign_pass": 1,
+   "complete": true,
+   "gen_seconds": 265.71727365800024,
+   "gpu_name": "NVIDIA L40S",
+   "harness_pass": 1,
+   "host_gpu": "NVIDIA L40S, 610.57.04, 46068 MiB, [Unknown Error], 2520 MHz",
+   "identical_outputs": 128,
+   "job_id": "modal-ta-01M6ZZWMX37CV0TBM89S3XZNBR",
+   "key": "8bd79f8b2f163c1071cc1d57e0aadcd88ec919e8b0002ae78bb60e3397696c6e",
+   "mean_tps": 156.09852687432002,
+   "modal_task": "ta-01M6ZZWMX37CV0TBM89S3XZNBR",
+   "n_compared": 128,
+   "n_rows": 128,
+   "output_file": "results/T1_codealpaca_p1/T1_codealpaca_mapped_20260923_p1/matched_evaluations/8bd79f8b2f163c1071cc1d57e0aadcd88ec919e8b0002ae78bb60e3397696c6e/part0.json",
+   "output_tokens": 36971,
+   "outputs": [
+    "matched_evaluations/8bd79f8b2f163c1071cc1d57e0aadcd88ec919e8b0002ae78bb60e3397696c6e/part0.json"
+   ],
+   "returncode": 0,
+   "run_id": "T1_codealpaca_mapped_20260923_p1",
+   "stopped": 128,
+   "tag": "T1_codealpaca_mapped_20260923",
+   "tau": 4.926193341355797,
+   "tau_diff": 0.0,
+   "tau_ok": true,
+   "turing_tau": 4.926193341355797,
+   "wall_seconds": 314.4
+  },
+  "T1_codealpaca_mapped_20260924_p2": {
+   "block": "T1_codealpaca_p2",
+   "campaign_pass": 2,
+   "complete": true,
+   "gen_seconds": 260.87270530600006,
+   "gpu_name": "NVIDIA L40S",
+   "harness_pass": 2,
+   "host_gpu": "NVIDIA L40S, 610.57.04, 46068 MiB, [Unknown Error], 2520 MHz",
+   "identical_outputs": 128,
+   "job_id": "modal-ta-01M6ZZWMW2KJ279Y46V91FA5MR",
+   "key": "f53cc67ee432bdb40cfe06316ca819046a40fea271d0f772b3832b00133e511f",
+   "mean_tps": 159.08270866246076,
+   "modal_task": "ta-01M6ZZWMW2KJ279Y46V91FA5MR",
+   "n_compared": 128,
+   "n_rows": 128,
+   "output_file": "results/T1_codealpaca_p2/T1_codealpaca_mapped_20260924_p2/matched_evaluations/f53cc67ee432bdb40cfe06316ca819046a40fea271d0f772b3832b00133e511f/part0.json",
+   "output_tokens": 36971,
+   "outputs": [
+    "matched_evaluations/f53cc67ee432bdb40cfe06316ca819046a40fea271d0f772b3832b00133e511f/part0.json"
+   ],
+   "returncode": 0,
+   "run_id": "T1_codealpaca_mapped_20260924_p2",
+   "stopped": 128,
+   "tag": "T1_codealpaca_mapped_20260924",
+   "tau": 4.920272435897436,
+   "tau_diff": 0.0,
+   "tau_ok": true,
+   "turing_tau": 4.920272435897436,
+   "wall_seconds": 302.8
+  },
+  "T4_codealpaca_mapped_20260923_p1": {
+   "block": "T4_codealpaca_p1",
+   "campaign_pass": 1,
+   "complete": false,
+   "harness_pass": 1,
+   "incomplete": true,
+   "outputs": [],
+   "returncode": 1,
+   "run_id": "T4_codealpaca_mapped_20260923_p1",
+   "tag": "T4_codealpaca_mapped_20260923",
+   "wall_seconds": 28.9
+  },
+  "T4_codealpaca_mapped_20260924_p2": {
+   "block": "T4_codealpaca_p2",
+   "campaign_pass": 2,
+   "complete": false,
+   "harness_pass": 2,
+   "incomplete": true,
+   "outputs": [],
+   "returncode": 1,
+   "run_id": "T4_codealpaca_mapped_20260924_p2",
+   "tag": "T4_codealpaca_mapped_20260924",
+   "wall_seconds": 16.6
+  },
+  "T4_gsm_mapped_subset43_p0": {
+   "block": "T4_gsm_p0",
+   "campaign_pass": 0,
+   "complete": true,
+   "gen_seconds": 264.7260145169999,
+   "gpu_name": "NVIDIA L40S",
+   "harness_pass": 0,
+   "host_gpu": "NVIDIA L40S, 610.57.04, 46068 MiB, [Unknown Error], 2520 MHz",
+   "identical_outputs": 128,
+   "job_id": "modal-ta-01M6ZZWMW2GV06QPXQWJWR9QGR",
+   "key": "249002b3a3605e2799e52604a2456b13729a6861289c5e90893ebaf10bb92659",
+   "mean_tps": 91.65889316055703,
+   "modal_task": "ta-01M6ZZWMW2GV06QPXQWJWR9QGR",
+   "n_compared": 128,
+   "n_rows": 128,
+   "output_file": "results/T4_gsm_p0/T4_gsm_mapped_subset43_p0/evaluations/249002b3a3605e2799e52604a2456b13729a6861289c5e90893ebaf10bb92659/part0.json",
+   "output_tokens": 23506,
+   "outputs": [
+    "evaluations/249002b3a3605e2799e52604a2456b13729a6861289c5e90893ebaf10bb92659/part0.json"
+   ],
+   "returncode": 0,
+   "run_id": "T4_gsm_mapped_subset43_p0",
+   "stopped": 128,
+   "tag": "T4_gsm_mapped_subset43",
+   "tau": 2.916417165668663,
+   "tau_diff": 0.0,
+   "tau_ok": true,
+   "turing_tau": 2.916417165668663,
+   "wall_seconds": 309.7
+  },
+  "T4_gsm_native_p2": {
+   "block": "T4_gsm_p2",
+   "campaign_pass": 2,
+   "complete": true,
+   "gen_seconds": 186.9446930059998,
+   "gpu_name": "NVIDIA L40S",
+   "harness_pass": 2,
+   "host_gpu": "NVIDIA L40S, 610.57.04, 46068 MiB, [Unknown Error], 2520 MHz",
+   "identical_outputs": 128,
+   "job_id": "modal-ta-01M6ZZWMWPQNV8B6NRRM2X6NBR",
+   "key": "1661ef78786154db513efb639cce461d6b4cde3d1f41974a9b94be3aa1291e49",
+   "mean_tps": 126.33744408247912,
+   "modal_task": "ta-01M6ZZWMWPQNV8B6NRRM2X6NBR",
+   "n_compared": 128,
+   "n_rows": 128,
+   "output_file": "results/T4_gsm_p2/T4_gsm_native_p2/evaluations/1661ef78786154db513efb639cce461d6b4cde3d1f41974a9b94be3aa1291e49/part0.json",
+   "output_tokens": 23506,
+   "outputs": [
+    "evaluations/1661ef78786154db513efb639cce461d6b4cde3d1f41974a9b94be3aa1291e49/part0.json"
+   ],
+   "returncode": 0,
+   "run_id": "T4_gsm_native_p2",
+   "stopped": 128,
+   "tag": "T4_gsm_native",
+   "tau": 4.164974167112061,
+   "tau_diff": 0.0,
+   "tau_ok": true,
+   "turing_tau": 4.164974167112061,
+   "wall_seconds": 229.9
+  }
+ }
+}

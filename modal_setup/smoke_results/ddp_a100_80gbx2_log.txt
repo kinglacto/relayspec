@@ -1,0 +1,9 @@
+name, driver_version, memory.total [MiB]
+NVIDIA A100-SXM4-80GB, 610.57.04, 81920 MiB
+NVIDIA A100-SXM4-80GB, 610.57.04, 81920 MiB
+	[4mGPU0	GPU1	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+Failed to run topology matrix
+
+DDP_RESULT {"world_size": 2, "backend": "nccl", "gpus": ["NVIDIA A100-SXM4-80GB", "NVIDIA A100-SXM4-80GB"], "torch": "2.13.0+cu129", "cuda": "12.9", "nccl": "2.29.7", "init_seconds": 0.504, "allreduce_correct": true, "allreduce_128MiB_ms": 0.838, "allreduce_busbw_GBps": 160.1, "ddp_steps": 20, "ddp_loss_first": 1.03946, "ddp_loss_last": 0.64036, "ddp_params_identical_across_ranks": true, "total_seconds": 3.94}
+/usr/local/lib/python3.12/site-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)

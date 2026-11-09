@@ -1,0 +1,46 @@
+{
+  "domain": "gsm8k",
+  "method": "eda",
+  "private_width": 3840,
+  "tag": "lrscreen_lr1e-4",
+  "objective": "AUF",
+  "seed": 999,
+  "lr": 0.0001,
+  "trainable_parameters": 147456000,
+  "optimizer_steps": 512,
+  "training_seconds": 205.13869815971702,
+  "training_gpu_hours": 0.11396594342206501,
+  "world_size": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.449652761220932,
+      "microbatches": 2048,
+      "seconds": 181.36018326273188
+    }
+  ],
+  "val_history": [
+    {
+      "step": 128,
+      "val_loss": 0.41972678899765015
+    },
+    {
+      "step": 256,
+      "val_loss": 0.3995134234428406
+    },
+    {
+      "step": 384,
+      "val_loss": 0.3946186602115631
+    },
+    {
+      "step": 512,
+      "val_loss": 0.39376091957092285
+    }
+  ],
+  "peak_cuda_bytes_rank0": 6118824960,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

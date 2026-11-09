@@ -1,0 +1,14 @@
+CMD ["timeout", "--signal=TERM", "1500", "python", "modal_setup/e2a_3pass/e2a3_eval_matched.py", "--harness", "seedext", "--pair", "T4", "--domain", "codealpaca", "--method", "mapped", "--selection-seed", "20260923", "--timing-pass", "1"]
+MODAL GATE {"tag": "T4_codealpaca_mapped_20260923", "key": "1e500199618d9a2b8401243e56bf6cbc31d1b46a5d83e0c024f79f30f2896432", "passed": false, "problems": ["timing_pass 0 != expected 1"]}
+Traceback (most recent call last):
+  File "/tmp/yashas.kotre/spec_decode/modal_setup/e2a_3pass/e2a3_eval_matched.py", line 46, in <module>
+    e2a_eval_matched.main()
+  File "/tmp/yashas.kotre/spec_decode/rebuttal/runs/e2a_fresh_transfer_20261106/e2a_eval_matched.py", line 57, in main
+    mod.main()
+  File "/tmp/yashas.kotre/spec_decode/experiments/dflash_matched_domain_seed_extension_t2_t4_20260924/evaluate_matched.py", line 93, in main
+    require_release(HERE / "validation" / f"eval_{key}_release.json", key)
+  File "/tmp/yashas.kotre/spec_decode/modal_setup/e2a_3pass/e2a3_eval_matched.py", line 40, in require_release
+    e2a3_gate.release_gate(f['contract'], f['key'], allowed_top=('validated_parent_contract',))
+  File "/tmp/yashas.kotre/spec_decode/modal_setup/e2a_3pass/e2a3_gate.py", line 88, in release_gate
+    raise RuntimeError(f'Modal gate refused {tag}: {problems}')
+RuntimeError: Modal gate refused T4_codealpaca_mapped_20260923: ['timing_pass 0 != expected 1']

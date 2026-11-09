@@ -1,0 +1,30 @@
+{
+ "training_ready": true,
+ "decontamination_passed": true,
+ "manual_audit_complete": true,
+ "unresolved_disagreements": 0,
+ "decontamination": "E3 report covers every row of both full pools (pool_hits 0 incl. Spec-Bench); sha 39442d3d6c0bd5d871d8cf02a5d46b82fac0e2e016e89e1e5afcbc8fbf85e6fe",
+ "artifact_sha256_before_release_receipt": {
+  "math_train.json": "1bc4d804477c2f47f0011108c024a12ae4b2a8d1a2c6d7ab322d0b744e93d5e7",
+  "chat_train.json": "2f92a8b63bc76bc8e963bdd319394e5eba86e3f08d293a114577896590be8483"
+ },
+ "stats": {
+  "math": {
+   "pool": 16384,
+   "reused_from_e3b": 5462,
+   "collected_here": 10922,
+   "new_qwen_prompt_tokens_max": 964,
+   "new_qwen_prompt_tokens_mean": 112.4
+  },
+  "chat": {
+   "pool": 16384,
+   "reused_from_e3b": 5461,
+   "collected_here": 10923,
+   "new_qwen_prompt_tokens_max": 1022,
+   "new_qwen_prompt_tokens_mean": 99.9
+  }
+ },
+ "e3b_eligibility_release_sha256": "45fd897905eefad87777ef9b3b7bff0b3a66437da4107cdf90fb8fdb8861829f",
+ "auditor": "Claude (W2D agent)",
+ "released_at": "2026-11-09"
+}

@@ -1,0 +1,26 @@
+{
+  "domain": "kicad",
+  "method": "relayspec",
+  "objective": "AUF",
+  "seed": 44,
+  "lr": 0.0001,
+  "trainable_parameters": 32768000,
+  "optimizer_steps": 512,
+  "training_seconds": 546.9836087380536,
+  "training_gpu_hours": 0.303879782632252,
+  "world_size": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.11094222217798233,
+      "microbatches": 2048,
+      "seconds": 506.7823083479889
+    }
+  ],
+  "peak_cuda_bytes_rank0": 5129921536,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

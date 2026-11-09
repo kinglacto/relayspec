@@ -1,0 +1,46 @@
+{
+  "domain": "kicad",
+  "method": "eda",
+  "private_width": 3840,
+  "tag": "",
+  "objective": "AUF",
+  "seed": 42,
+  "lr": 0.003,
+  "trainable_parameters": 147456000,
+  "optimizer_steps": 512,
+  "training_seconds": 553.2079777847975,
+  "training_gpu_hours": 0.3073377654359986,
+  "world_size": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.10028016567230225,
+      "microbatches": 2048,
+      "seconds": 515.6440884973854
+    }
+  ],
+  "val_history": [
+    {
+      "step": 128,
+      "val_loss": 0.12168489396572113
+    },
+    {
+      "step": 256,
+      "val_loss": 0.08362424373626709
+    },
+    {
+      "step": 384,
+      "val_loss": 0.058748941868543625
+    },
+    {
+      "step": 512,
+      "val_loss": 0.054530639201402664
+    }
+  ],
+  "peak_cuda_bytes_rank0": 7015209472,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

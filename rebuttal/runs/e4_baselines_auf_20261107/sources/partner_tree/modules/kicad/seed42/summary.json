@@ -1,0 +1,25 @@
+{
+  "domain": "kicad",
+  "objective": "AUF",
+  "seed": 42,
+  "lr": 0.0001,
+  "trainable_parameters": 44569600,
+  "optimizer_steps": 512,
+  "training_seconds": 570.651321681682,
+  "training_gpu_hours": 0.3170285120453789,
+  "world_size": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.13973695039749146,
+      "microbatches": 2048,
+      "seconds": 529.2183546097949
+    }
+  ],
+  "peak_cuda_bytes_rank0": 4569628672,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

@@ -1,0 +1,27 @@
+{
+  "domain": "gsm8k",
+  "method": "eda",
+  "private_width": 3840,
+  "tag": "smoke",
+  "objective": "AUF",
+  "seed": 999,
+  "lr": 0.0001,
+  "trainable_parameters": 147456000,
+  "optimizer_steps": 10,
+  "training_seconds": 26.99108710885048,
+  "training_gpu_hours": 0.014995048393805822,
+  "world_size": 2,
+  "history": [],
+  "val_history": [
+    {
+      "step": 10,
+      "val_loss": 0.6524978876113892
+    }
+  ],
+  "peak_cuda_bytes_rank0": 6087291392,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

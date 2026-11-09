@@ -1,0 +1,17 @@
+{
+ "key": "19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022",
+ "harness": "evaluate_matched.py (t2t4)",
+ "method": "native",
+ "reference": "E2b Turing original CodeAlpaca native (node08 L40S)",
+ "reference_key": "ce945d8b67d8cf5cdc6054f4386526e9dd8658e8eb9b478e6d08eae4b45d8e85",
+ "full_diff_vs_reference": [
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/draft/modal_stage_receipt.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/modal_stage_receipt.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_8b/target/download_manifest.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_8b/target/modal_stage_receipt.json"
+ ],
+ "passed": true,
+ "problems": [],
+ "slurm_job_id": "modal-ta-01M6ZZ2KSYDJ82V45KD2CDGHYR",
+ "gpu": "L40S"
+}

@@ -1,0 +1,33 @@
+{
+  "domain": "nanocoder",
+  "method": "omnidraft",
+  "objective": "RKL",
+  "seed": 42,
+  "lr": 0.0001,
+  "lr_schedule": "constant, no warmup",
+  "weight_decay": 0.01,
+  "lora_rank": 32,
+  "lora_alpha": 32,
+  "grad_clip": 1.0,
+  "trainable_parameters": 9175040,
+  "optimizer_steps": 512,
+  "training_seconds": 557.7772389790043,
+  "training_gpu_hours": 0.1549381219386123,
+  "world_size": 1,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 5.783924579620361,
+      "microbatches": 2048,
+      "seconds": 541.2121544433758
+    }
+  ],
+  "val_history": [],
+  "peak_cuda_bytes_rank0": 4938374656,
+  "peak_cuda_mb_rank0": 4709.60107421875,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 4,
+  "global_batch": 8
+}

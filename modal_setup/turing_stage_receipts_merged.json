@@ -1,0 +1,105 @@
+{
+ "dflash_qwen3_4b/target": {
+  "repo": "Qwen/Qwen3-4B",
+  "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "files": {
+   "config.json": "8ba006f74fecfaaeb392872a60f4a480e7ec9860153d2e1b769ec81f9a147f8a",
+   "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+   "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+   "model-00001-of-00003.safetensors": "328a91d3122359d5547f9d79521205bc0a46e1f79a792dfe650e99fc2d651223",
+   "model-00002-of-00003.safetensors": "6cd087b316306a68c562436b5492edbcf6e16c6dba3a1308279caa5a58e21ca5",
+   "model-00003-of-00003.safetensors": "e4bf436957184f4eeb86a80e9db394503f1f56446b2e6b7edeac5b81470f4ca1",
+   "model.safetensors.index.json": "6dc0981b8829fead746441f68f38f24c5ca4a3a66351f652c26c6df0efc43ab2",
+   "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+ },
+ "dflash_qwen3_4b/draft": {
+  "repo": "z-lab/Qwen3-4B-DFlash-b16",
+  "revision": "b74e3a329c4d963783143b1e970d95b002be72bd",
+  "files": {
+   "config.json": "2de97cdf48f429628074d229d024753f1ea02b575732983d6ed2bc882bbd63c8",
+   "model.safetensors": "a21d0ffe5970c84e9a0710ccb12087d1a4bcbedf979e623476c92c9d005a9cd4"
+  }
+ },
+ "dflash_qwen3_8b/target": {
+  "repo": "Qwen/Qwen3-8B",
+  "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+  "files": {
+   "config.json": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30",
+   "download_manifest.json": "054a901cdc9e14af0690cd1d2a4eb49e547d1bc8968df3c7609872cc54568e0d",
+   "generation_config.json": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2",
+   "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+   "model-00001-of-00005.safetensors": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f",
+   "model-00002-of-00005.safetensors": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282",
+   "model-00003-of-00005.safetensors": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836",
+   "model-00004-of-00005.safetensors": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a",
+   "model-00005-of-00005.safetensors": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff",
+   "model.safetensors.index.json": "f9fdbcb91c23971c13ec5d5f2573d2349e8f61f2f049371ec699281748fdb1bc",
+   "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+   "tokenizer_config.json": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+   "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  }
+ },
+ "dflash_qwen3_8b/draft": {
+  "repo": "z-lab/Qwen3-8B-DFlash-b16",
+  "revision": "9b41424b7109f9c5413454f481b09a82b85333f4",
+  "files": {
+   "config.json": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+   "download_manifest.json": "3aa8c100936afd264ad3e8d22cb13cc3b6fa4b70bf76aa6a3b2daff4de30fda2",
+   "model.safetensors": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080"
+  }
+ },
+ "phase2_llama/llama8-source": {
+  "repo": "unsloth/Llama-3.1-8B-Instruct",
+  "revision": "4699cc75b550f9c6f3173fb80f4703b62d946aa5",
+  "files": {
+   "chat_template.jinja": "e10ca381b1ccc5cf9db52e371f3b6651576caee0a630b452e2816b2d404d4b65",
+   "config.json": "ad98082c6bc4ea7078915219241814762be259de16d6ca5f170ba02820b3928b",
+   "generation_config.json": "6d4f979915331212d7672c68b22a4ddad9e21ed8126cf2bd1ea6b2b88f595c1c",
+   "model-00001-of-00004.safetensors": "2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668",
+   "model-00002-of-00004.safetensors": "09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15",
+   "model-00003-of-00004.safetensors": "fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa",
+   "model-00004-of-00004.safetensors": "92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b",
+   "model.safetensors.index.json": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+   "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+   "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "tokenizer_config.json": "671ecdff1a4241f7d3e0ad21d347ada7d90f673810906727c124972e3ce03465"
+  }
+ },
+ "phase2_llama/llama8-draft": {
+  "repo": "z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat",
+  "revision": "d3af30def9601abdd10810aba220d692f0e803f0",
+  "files": {
+   "config.json": "a995f9265c9627628e3205eec41273451c968c18b50af1735a2ec73d3e5b3fa2",
+   "model.safetensors": "738b12235328a8f3323b69e7d56bb7847c70908481fb86a209d12ca9d6cc1f3c"
+  }
+ },
+ "qwen3_4b_math_lora_20260906/math_grpo": {
+  "repo": "witcheer/qwen3-4b-gsm8k-grpo",
+  "revision": "f52e1ed1b3accd404d37a9621db0536dd99bdfc5",
+  "files": {
+   "adapter_model.safetensors": "2968014ca16ebf6d4041992d3016e9c28fb91f1eb608cba48f7b3e6d7af59196",
+   "adapter_config.json": "620a780c771fb845bd4cfc02e61a2c712bf815af8a22285853b8e3f11ba3c753",
+   "source_info.json": "13f6bc48a56a5ece331f40ef666e0ca2667db579738d00e9dc782f1c9db13a27",
+   "validation.json": "aa91a117bc279f61c3f05fea4843003de8e87b475906dfca3a65601a2978d8ba"
+  }
+ },
+ "e9_new_targets_20261107/nacha": {
+  "repo": "paawandesai/qwen3-4b-nacha-writer",
+  "revision": "c8cb97379818f7d2d7eaa3cb25a66b2124657f97",
+  "files": {
+   "adapter_config.json": "5458e1a31bedbefe3e241195bccd93468df48563b0bd810598d61a48aabe0fd4",
+   "adapter_model.safetensors": "5678784945e5ec1c37d3b9ca38f5ef1165153caa75514838f0c20f5ead978600"
+  }
+ },
+ "e9_new_targets_20261107/medical": {
+  "repo": "KingLLM/medical-finetuned",
+  "revision": "11864ae4f7f27998220d6c0a5b05388496d7414f",
+  "files": {
+   "adapter_config.json": "653113eae5c3244751eafa375b7a9618aadb7faba00c8c06ad3711a8b34ba523",
+   "adapter_model.safetensors": "3a479caaec2ce12cabf2cb65ae95623325854dc8b262af9a4af1d3238f2113c2"
+  }
+ }
+}

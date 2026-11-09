@@ -1,0 +1,13 @@
+{
+ "cmd": "set -euo pipefail; sha256sum --quiet -c rebuttal/runs/e3b_t2_mixed_20261107/required_files.sha256 && echo PINS_OK; mkdir -p $(dirname rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors) && ln -s /work/data/e3b/overrides.safetensors rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors && sha256sum rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors; export SLURM_JOB_ID=modal-$MODAL_TASK_ID E3B_MODAL_OUT=/work/results/e3b_original_gsm_p0_native-mapped_20261109_162326/e3b OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1; echo SLURM_JOB_ID=$SLURM_JOB_ID; nvidia-smi --query-gpu=name,driver_version,memory.total,power.limit,clocks.max.sm --format=csv; grep -m1 'model name' /proc/cpuinfo; nproc;  echo RUN_START native $(date +%s); timeout --signal=TERM 3600 python modal_setup/e3b_modal_eval.py --cohort original_gsm --pair T2 --task gsm --method native --temperature 0 --timing-pass 0 ; echo RUN_END native $(date +%s); echo RUN_START mapped $(date +%s); timeout --signal=TERM 3600 python modal_setup/e3b_modal_eval.py --cohort original_gsm --pair T2 --task gsm --method mapped --temperature 0 --timing-pass 0 --checkpoint rebuttal/runs/e3b_t2_mixed_20261107/fits/T2_subsetmixed_20261107_fivew/export/overrides.safetensors; echo RUN_END mapped $(date +%s);",
+ "name": "e3b_original_gsm_p0_native-mapped_20261109_162326",
+ "code_tar_sha256": "ae3595603854228f78ba977a3f128c5f9d1da7a8df2b0417dd9a0445f19a1aff",
+ "started_unix": 1794221625.3287683,
+ "modal_task_id": "ta-01M6ZZ2EGSHSJSCCT2RFHW628R",
+ "gpu": "L40S",
+ "returncode": 0,
+ "seconds": 651.18,
+ "saved_files": [
+  ".rebuttal-extract.lock"
+ ]
+}

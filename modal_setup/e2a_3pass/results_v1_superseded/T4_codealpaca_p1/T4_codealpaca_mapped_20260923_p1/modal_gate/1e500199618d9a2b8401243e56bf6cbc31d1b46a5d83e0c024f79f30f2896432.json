@@ -1,0 +1,18 @@
+{
+ "key": "1e500199618d9a2b8401243e56bf6cbc31d1b46a5d83e0c024f79f30f2896432",
+ "tag": "T4_codealpaca_mapped_20260923",
+ "expected_pass": 1,
+ "reference_key": "1a758bdd0672a8859ed9dd05831d91f2b8d1298d60e72d054f4b48e4f0793666",
+ "reference": "Turing E2a contract of the same run tag, pass 0 (node08 L40S)",
+ "full_diff_vs_reference": [
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/draft/modal_stage_receipt.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/modal_stage_receipt.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/phase2_llama/llama8-source/modal_stage_receipt.json"
+ ],
+ "passed": false,
+ "problems": [
+  "timing_pass 0 != expected 1"
+ ],
+ "slurm_job_id": "modal-ta-01M6ZZWMWPGG0MR261Q0WW4XPR",
+ "modal_task_id": "ta-01M6ZZWMWPGG0MR261Q0WW4XPR"
+}

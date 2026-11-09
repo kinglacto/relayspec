@@ -1,0 +1,1666 @@
+[
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Parse data from a given JSON object.\ndata:\n{\n  \"data\": [\n    {\n      \"name\": \"John\",\n      \"age\": 24\n    },\n    {\n      \"name\": \"Bob\",\n      \"age\": 26\n    }\n  ]\n}"
+      }
+    ],
+    "reference": "import json\n\ndata = '{\"data\":[{\"name\":\"John\",\"age\":24},{\"name\":\"Bob\",\"age\":26}]}'\n\nparsed_data = json.loads(data)\n\nfor item in parsed_data['data']:\n  print(item['name'] + \" is \" + str(item['age']) + \"years old.\")"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a Python program to implement Find-Max algorithm.\narr = [10, 7, 8, 11, 15]"
+      }
+    ],
+    "reference": "def FindMax(arr):\n    curr_max = arr[0]\n    curr_index = 0\n    for i in range(len(arr)):\n        if arr[i] > curr_max:\n            curr_max = arr[i]\n            curr_index = i\n    return curr_max, curr_index\n\nif __name__ == \"__main__\":\n    arr = [10, 7, 8, 11, 15]\n    curr_max, curr_index = FindMax(arr)\n    print(\"Max element:\", curr_max)\n    print(\"Index of max element:\", curr_index)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a SQL query to select users born before 1989-02-17.\n"
+      }
+    ],
+    "reference": "SELECT * FROM users WHERE date_of_birth < '1989-02-17';"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Request the age of a user using HTML and store the user's answer in a variable called \"Age\".\n"
+      }
+    ],
+    "reference": "<label for=\"age\">Please enter your age: </label>\n<input type=\"number\" name=\"age\" id=\"age\">\n\n// Store the user's answer in a variable\nvar Age = document.getElementById(\"age\").value;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a switch-case statement to output \"Monthly\" if the user enters \"M\" to output \"Yearly\" if the user enters \"Y\", and \"Invalid\" if the user enters neither \"M\" nor \"Y\".\n"
+      }
+    ],
+    "reference": "def printOption(option):\nswitch(option):\n    case \"M\":\n        print(\"Monthly\")\n        break\n    case \"Y\":\n        print(\"Yearly\")\n        break\n    default:\n        print(\"Invalid\")"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a SQL query to find the list of customers with the highest total of sales.\n"
+      }
+    ],
+    "reference": "SELECT customer.name, SUM(sales.amount) AS total_sales\nFROM customer\nINNER JOIN sales ON customer.ID = sales.customer_id\nGROUP BY customer.name\nORDER BY total_sales DESC;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a MySQL query to insert values into a table called 'users' with three columns: 'name', 'email', and 'age'.\nname: John, email: john@example.com, age: 28"
+      }
+    ],
+    "reference": "INSERT INTO users (name, email, age) VALUES ('John', 'john@example.com', 28);"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a while loop that adds 1 to the value of \u2018var\u2019 each time it is iterated until it reaches 5.\nvar = 0"
+      }
+    ],
+    "reference": "while var < 5: \n    var += 1"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a HTML form with three text fields (First Name, Last Name and Email).\n"
+      }
+    ],
+    "reference": "<form>\n    <label for=\"first-name\">First Name:</label>\n    <input type=\"text\" id=\"first-name\" name=\"first-name\">\n    <br>\n    <label for=\"last-name\">Last Name:</label>\n    <input type=\"text\" id=\"last-name\" name=\"last-name\">\n    <br>\n    <label for=\"email\">Email:</label>\n    <input type=\"email\" id=\"email\" name=\"email\">\n</form>"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "How do you insert a given element in a balanced AVL tree?\n"
+      }
+    ],
+    "reference": "The process of insertion in a balanced AVL tree is similar to the process in a binary search tree, with two additional steps. First, the tree is checked to see if it needs to be rebalanced. If it does, the tree is rebalanced according to the AVL rules. Second, any newly inserted node is checked against its siblings to see if it is in balance or not. If it's not, the tree is rotated to balance it. In order to insert an element in a balanced AVL tree, the following steps must be taken:\n\n1. Start by searching the tree to see if the node to be inserted already exists in the tree.\n2. If the node does not exist, insert it in the same fashion as in a binary search tree.\n3. Perform post-insertion balancing. This involves checking the newly inserted node's balance factors and rotation if either one is unequal.\n4. Update the current node's balance factor as well as the ancestors' balance factors until the root is reached.\n5. Once all nodes that need to be balanced have been updated, the insertion is complete."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Recognize the type of error in the given code and provide which line of code is causing the error.\ndef divide(numerator, denominator):\n    return numerator / denominator\n\nnumber = int(input(\"Enter a number: \"))\n    result = divide(100, number)"
+      }
+    ],
+    "reference": "Line 4 is causing a syntax error due to improper indentation."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a code to validate an email address using Regular Expressions.\n"
+      }
+    ],
+    "reference": "```\nimport re\n\n#Function to validate an email\ndef is_valid_email(email):\n    regex = '^\\w+([\\.-]?\\w+)*@\\w+([\\.-]?\\w+)*(\\.\\w{2,3})+$'\n    if (re.search(regex, email)):  \n        return True  \n    else:  \n        return False\n\n#Test the function\nif(is_valid_email(\"abc@gmail.com\")): \n    print(\"Valid Email\")  \nelse : \n    print(\"Invalid Email\") \n#Output: Valid Email\n```"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Given an array of strings, sort the strings alphabetically.\narray = [\"Banana\", \"Apple\", \"Orange\"]"
+      }
+    ],
+    "reference": "def sort_strings(array):\n    return sorted(array)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a while loop in JavaScript to print out all the numbers between 20 and 30.\n"
+      }
+    ],
+    "reference": "let i = 20;\nwhile (i <= 30) {\n  console.log(i);\n  i++;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a shell script to calculate the sum of two numbers given as command line argument.\n"
+      }
+    ],
+    "reference": "sum=$(echo \"$1 + $2\" | bc -l)\necho $sum"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Explain the concept of a priority queue\n"
+      }
+    ],
+    "reference": "A priority queue is a type of data structure where each element has an associated priority. A priority queue can be used to store and manage data where the highest priority elements are retrieved first. Elements in the priority queue are ordered according to their priority, with the highest priority element at the front of the queue and the lowest priority element at the back."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a function that takes a 2D array of numerical values and returns the number of times the maximum value appears.\nmy_array = [[1, 2, 4, 1],\n            [2, 3, 3, 2],\n            [3, 4, 3, 3]]"
+      }
+    ],
+    "reference": "def count_max(arr):\n    max_val = 0\n    count = 0\n    for row in arr:\n        max_val = max(max_val, max(row))\n\n    for row in arr:\n        if max(row) == max_val:\n            count += 1\n    \n    return count"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Given a list of numbers, write a Python function to count how many numbers in the list are greater than 10.\n"
+      }
+    ],
+    "reference": "def count_greater_than_ten(nums):\n    return len([n for n in nums if n > 10])"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Convert this Python list of dictionaries to JSON.\nlist_of_dictionaries=[\n  { \n         \"name\" : \"John\", \n         \"age\" : 30, \n         \"city\" : \"New York\"\n     }, \n     { \n         \"name\" : \"Mike\", \n         \"age\" : 25, \n         \"city\" : \"California\"\n     }\n ]"
+      }
+    ],
+    "reference": "[ \n    { \n        \"name\" : \"John\", \n        \"age\" : 30, \n        \"city\" : \"New York\"\n    }, \n    { \n        \"name\" : \"Mike\", \n        \"age\" : 25, \n        \"city\" : \"California\"\n    } \n]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a route for a REST API to retrieve a list of all books.\n"
+      }
+    ],
+    "reference": "app.get('/books', (req, res) => {\n  // retrieve list of books from database\n  res.json(books);\n});"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Rewrite the following C# program to use a for loop instead of a while loop.\nint i = 0;\nwhile (i < 10)\n{\n Console.WriteLine(i);\n i++;\n}"
+      }
+    ],
+    "reference": "for (int i = 0; i < 10; i++) \n{ \n Console.WriteLine(i); \n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a classifier to identify which programming language a given code snippet belongs to.\ndef foo(x, y):\n return x + y"
+      }
+    ],
+    "reference": "from sklearn.feature_extraction.text import CountVectorizer \nfrom sklearn.naive_bayes import MultinomialNB\n\ndef get_features(code):\n # Count the words in the code\n vectorizer = CountVectorizer(token_pattern=r\"(?u)\\b\\w+\\b\")\n count_vectors = vectorizer.fit_transform([code])\n return count_vectors.toarray()\n\ndef classify_language(code):\n # Training data\n data = [(\"Python\", \"def foo(x, y):\\n return x + y\"),\n (\"Java\", \"public int foo(int x, int y) {\\n return x + y;\\n }\"),\n (\"C++\", \"int foo(int x, int y) {\\n return x + y;\\n }\"),\n (\"JavaScript\", \"function foo(x, y) {\\n return x + y;\\n }\")]\n languages, codes = zip(*data)\n \n # Extract features from the code\n X_train = [get_features(c) for c in codes]\n # Train a classifier\n clf = MultinomialNB().fit(X_train, languages)\n # Extract features from the given code\n X_input = get_features(code)\n # Predict the language\n return clf.predict([X_input])[0]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Filter the provided array by returning only even numbers.\nnumbers = [1, 2, 3, 4, 5]"
+      }
+    ],
+    "reference": "numbers = [2, 4]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Replace the placeholder in the given HTML document with the corresponding table.\n<html>\n  <body>\n    <!-- replace placeholder with table -->\n  </body>\n</html>\n\n<table style=\"width:100%\">\n  <tr>\n    <th>Firstname</th>\n    <th>Lastname</th> \n    <th>Age</th>\n  </tr>\n  <tr>\n    <td>Jill</td>\n    <td>Smith</td> \n    <td>50</td>\n  </tr>\n  <tr>\n    <td>Eve</td>\n    <td>Jackson</td> \n    <td>94</td>\n  </tr>\n</table>"
+      }
+    ],
+    "reference": "<html>\n  <body>\n    <table style=\"width:100%\">\n  <tr>\n    <th>Firstname</th>\n    <th>Lastname</th> \n    <th>Age</th>\n  </tr>\n  <tr>\n    <td>Jill</td>\n    <td>Smith</td> \n    <td>50</td>\n  </tr>\n  <tr>\n    <td>Eve</td>\n    <td>Jackson</td> \n    <td>94</td>\n  </tr>\n</table>\n  </body>\n</html>"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Calculate the sum of the following list of numbers: 10, 12, 14, 16, 18.\n"
+      }
+    ],
+    "reference": "The sum of the numbers is 70."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a function to check if an array is sorted according to given constraints.\narr = [2, 3, 15, 9, 5]"
+      }
+    ],
+    "reference": "def isSorted(arr) : \n\tn = len(arr) \n\tfor i in range(0,n-1): \n\t\tif arr[i] > arr[i+1]:\n\t\t\treturn False\n\treturn True"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a function that returns a list of all the factors of a given number.\n64"
+      }
+    ],
+    "reference": "def factor(x): \n    factors = []\n    for i in range(1, x + 1): \n        if x % i == 0: \n            factors.append(i) \n    return factors\n\nprint(factor(64)) # Output: [1, 2, 4, 8, 16, 32, 64]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a function in Javascript to check if a given list is palindrome.\nlet list = [1, 2, 3, 3, 2, 1]"
+      }
+    ],
+    "reference": "function isPalindrome(list) {\n    for (let i = 0; i < Math.floor(list.length / 2); i++) {\n        if (list[i] !== list[list.length - i - 1]) {\n            return false;\n        }\n    }\n    return true;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write an SQL query to find the names andphone numbers of all customers in the database.\n"
+      }
+    ],
+    "reference": "SELECT name, phone_number FROM Customer;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Explain the purpose and implementation of the media query.\n"
+      }
+    ],
+    "reference": "A media query is a CSS tool that allows a web page to adapt to different screen sizes (desktop, mobile, tablet, etc.). It uses a set of rules consisting of media type, media feature and value, which, when satisfied, trigger the application of a corresponding CSS stylesheet. Media queries are implemented using the @media rule, which combines a media type and media query expression, and has a corresponding block of style rules that get applied when the condition is true."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a SQL statement to query the names of all employees from the Employees table whose salary is less than 3000.\n"
+      }
+    ],
+    "reference": "SELECT name FROM Employees WHERE salary < 3000;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "How do you install the Django web framework?\n"
+      }
+    ],
+    "reference": "Install Django using pip by running the following command from the command line:\npip install Django\n\nYou can also install Django from source:\ngit clone https://github.com/django/django.git\ncd django\npython setup.py install"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Describe the steps of creating an application using the Flask framework.\n"
+      }
+    ],
+    "reference": "Steps to creating a Flask application include importing the Flask module, creating an instance of Flask, creating an HTML template file, and creating a route for the app that renders the HTML template. The next step is to create a file containing the code to execute on each route; this could include performing a database query, calling a web API, running functions, etc. Once the application has been built, it can be run using a Flask client, such as the flask command line interface."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Calculate the sum of all odd numbers from 1 to 10.\n"
+      }
+    ],
+    "reference": "25"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a SQL query to retrieve the first name of each customer.\nTable name = Customer"
+      }
+    ],
+    "reference": "SELECT first_name FROM Customer;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Visit the API documentation and create code to make a POST request using Python.\n"
+      }
+    ],
+    "reference": "import requests \n  \ndata = {'name': 'John Doe', 'age': '25'} \n  \nheaders = {'Content-type': 'application/x-www-form-urlencoded', 'Accept': 'text/plain'} \n  \nresponse = requests.post('https://example.com/api/v1/data', data=data, headers=headers)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a regular expression that captures all the words starting with \"A\".\n"
+      }
+    ],
+    "reference": "^A\\w+"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a function that given two strings, returns a new string with the characters of the two strings alternating.\n('abcd', 'efgh')"
+      }
+    ],
+    "reference": "def alternating_strings(str1, str2):\n    result = \"\"\n    \n    for i in range(min(len(str1), len(str2))):\n        result += str1[i] + str2[i]\n    \n    # take care of the rest of the elements\n    if len(str1) > len(str2):\n        result += str1[len(str1)-1]\n    else:\n        result += str2[len(str2)-1]\n    \n    return result"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Describe the difference between the 'break' and 'continue' keywords in Python.\n"
+      }
+    ],
+    "reference": "The 'break' keyword is used to end a loop and exit the loop, whereas the 'continue' keyword is used to skip the current iteration and continue with the next iteration."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Design a program to find out how many times a pattern occurs in a given string.\nFind the number of times \u201cquick\u201d occurs in \u201cThe quick brown fox jumps over the lazy dog.\u201d"
+      }
+    ],
+    "reference": "def count_pattern(sentence, pattern):\n    count = 0\n    words = sentence.split(' ')\n    for word in words:\n        if word == pattern:\n            count += 1\n    return count\n\nif __name__ == \"__main__\":\n    sentence = \"The quick brown fox jumps over the lazy dog.\"\n    pattern = \"quick\"\n    print(count_pattern(sentence, pattern))"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a function in Java that changes a given string to uppercase.\nThis is a sample string."
+      }
+    ],
+    "reference": "String input = \"This is a sample string\";\n\nString upper = input.toUpperCase();\n\nSystem.out.println(upper);"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a C# event handler that is triggered when a button is clicked, and prints the text \"Button clicked!\"\n"
+      }
+    ],
+    "reference": "public void btnClick_Click(object sender, System.EventArgs e)  \n{\n    System.Console.WriteLine(\"Button clicked!\");\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Design an algorithm in Python that takes an array of classmates' age and returns the median age.\nages = [10, 9, 12, 14, 11]"
+      }
+    ],
+    "reference": "def median_age(ages):\n    ages.sort()\n    mid_index = len(ages)//2\n\n    if len(ages)%2 == 0:\n        return (ages[mid_index-1] + ages[mid_index])/2\n    else:\n        return ages[mid_index]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Generate a HTML layout to make a basic website page.\n"
+      }
+    ],
+    "reference": "<!Doctype html>\n<html>\n    <head>\n        <title>My Website</title>\n    </head>\n    <body>\n        <h1>Welcome to My Website!</h1>\n        <p>Content goes here.</p>\n    </body>\n</html>"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Print the following statements in a sorted order\nI am learning Python\nI am learning Java"
+      }
+    ],
+    "reference": "I am learning Java\nI am learning Python"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Initialize a list of length n using an input n.\nn = 10"
+      }
+    ],
+    "reference": "my_list = [0] * n\nprint(my_list)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a function that returns True if a given number is prime and False if it is not.\n"
+      }
+    ],
+    "reference": "def is_prime(n):\n    if n <= 1:\n        return False\n    for i in range(2,n):\n        if n % i == 0:\n            return False\n    return True"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a new branch in Git with the name \"feature-X\" and switch to it.\n"
+      }
+    ],
+    "reference": "git branch feature-X\ngit checkout feature-X"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Name four different types of sorting algorithms.\n"
+      }
+    ],
+    "reference": "The four different types of sorting algorithms are Selection sort, Bubble sort, Insertion sort and Merge sort."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a loop to output all the elements from a list.\n['a', 'b', 'c', 'd']"
+      }
+    ],
+    "reference": "for i in range(len(arr)):\n    print(arr[i])"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct an artificial neural network of 3-layers to classify handwritten digits.\n"
+      }
+    ],
+    "reference": "import numpy as np\nfrom tensorflow.keras.utils import to_categorical\n\n# Create a 3-layer neural network\nmodel = tf.keras.Sequential()\nmodel.add(tf.keras.layers.Dense(10, input_dim=784, activation='relu'))\nmodel.add(tf.keras.layers.Dense(50, activation='relu'))\nmodel.add(tf.keras.layers.Dense(10, activation='softmax'))\n\n# Compile the model\nmodel.compile(\n\toptimizer='adam',\n\tloss='categorical_crossentropy',\n\tmetrics=['accuracy']\n)\n\n# Train the model\nmodel.fit(x_train, y_train, epochs=30, batch_size=128)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Find all words that contain the string \"ed\" in the provided text.\nShe's a very dedicated person, who always tries to get the job done."
+      }
+    ],
+    "reference": "dedicated, tried"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a HTML page that displays the top 5 countries in the world by population.\nCountry    Population (Millions)\nChina      1400\nIndia      1351\nUnited     329\nIndonesia  265\nBrazil     212"
+      }
+    ],
+    "reference": "<!DOCTYPE html>\n<html>\n<head>\n <title>World's Top 5 Countries By Population</title>\n <style>\n  table {\n   font-family: arial, sans-serif;\n   border-collapse: collapse;\n   width: 100%;\n  }\n  td, th {\n   border: 1px solid #dddddd;\n   text-align: left;\n   padding: 8px;\n  } \n </style>\n</head>\n<body>\n <h1>World's Top 5 Countries By Population</h1>\n <table>\n  <tr>\n   <th>Country</th>\n   <th>Population (Millions)</th>\n  </tr>\n  <tr>\n   <td>China</td>\n   <td>1400</td>\n  </tr>\n  <tr>\n   <td>India</td>\n   <td>1351</td>\n  </tr>\n  <tr>\n   <td>United States</td>\n   <td>329</td>\n  </tr>\n  <tr>\n   <td>Indonesia</td>\n   <td>265</td>\n  </tr>\n  <tr>\n   <td>Brazil</td>\n   <td>212</td>\n  </tr>\n </table>\n</body>\n</html>"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Compute the modulus of 3 and 4.\n"
+      }
+    ],
+    "reference": "3"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Rewrite the code snippet using a different loop structure.\ni = 0\nwhile i < 5:\n    print(i)\n    i += 1"
+      }
+    ],
+    "reference": "for i in range(0, 5):\n    print(i)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Explain what the following line of code does.\na %= b"
+      }
+    ],
+    "reference": "This line of code assigns the remainder of a divided by b to a, so that the resulting value of a is the remainder of a divided by b. For example, if a is 10 and b is 3, the value of a after executing this line of code would be 1 (the remainder of 10 divided by 3)."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a function in C to replace all the given characters in a string with a given character.\nString1 = \"Hello World\", Character1 = 'o', Character2 = '*'"
+      }
+    ],
+    "reference": "char *replaceCharacter(char *str, char o, char *) \n{ \n    int i = 0; \n    while (str[i] != '\\0') { \n        if (str[i] == o) \n            str[i] = *; \n  \n        i++; \n    }return str; \n}  \n\n// Driver Program \nint main() \n{ \n    char str[] = \"Hello World\"; \n    printf(\"%s\", replaceCharacter(str, 'o', '*')); \n    return 0; \n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a for-loop in C# to convert a string to lower cas\n"
+      }
+    ],
+    "reference": "for (int i = 0; i < str.Length; i++)\n{\n     str[i] = char.ToLower(str[i]);\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Read the provided code and determine whether it is using object-oriented programming or not. Output true if it is and false if it is not.\nfunction displayName(name) {\n  console.log(name);\n}"
+      }
+    ],
+    "reference": "false"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a function in TypeScript that takes two strings of equal length and returns the number of characters which match at the same position in the strings.\n\"abcdefg\", \"hijklmn\""
+      }
+    ],
+    "reference": "function countMatchingChar(str1: string, str2: string): number {\n    let count = 0;\n    if(str1.length != str2.length) {\n        return -1; // handle unequal lengths\n    }\n    for(let i = 0; i < str1.length; i++) {\n        if(str1.charAt(i) === str2.charAt(i)) {\n            count++;\n        }\n    }\n    return count;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Suggest a way to solve the following problem in Python: extracting the last element from a given list.\n"
+      }
+    ],
+    "reference": "A convenient way to extract the last element from a given list in Python is to use negative indexing. This allows you to access the last element of a list by using the index -1. For example, the following code will return the last element of the list \"my_list\": \n\nmy_last_element = my_list[-1]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "How to generate a random string of a given length in Python?\nLength: 10"
+      }
+    ],
+    "reference": "import random\nimport string\n\nlength = 10\n\nx = ''.join(random.choices(string.ascii_letters + string.digits, k=length))\nprint(x) # 'sbMTWHmfrh'"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Reverse the elements of a given array.\nint[] array = {1, 2, 3, 4, 5};"
+      }
+    ],
+    "reference": "for (int i = 0; i < array.length / 2; i++) {\n    int temp = array[i];\n    array[i] = array[array.length - i - 1];\n    array[array.length - i - 1] = temp;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Rewrite the following Java code using a for loop instead of a for-each loop.\nList<Integer> someList = new ArrayList<>();\nfor (Integer i : someList) {\n    System.out.println(i);\n}"
+      }
+    ],
+    "reference": "List<Integer> someList = new ArrayList<>();\nfor (int i=0; i < someList.size(); i++) { \n    System.out.println(someList.get(i));\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Calculate the distance between two points (x1, y1) and (x2, y2).\nx1 = 5, x2 = 8\ny1 = 3, y2 = 12"
+      }
+    ],
+    "reference": "def calculate_distance(x1, x2, y1, y2):\n    return ((x2-x1)**2 + (y2-y1)**2)**0.5\n    \ncalculate_distance(x1, x2, y1, y2)\n7.615773105863909"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a class in Python called Cat with constructor that takes three arguments i.e. name, color and age. The class should have three methods called meow, purr and display_info.\n"
+      }
+    ],
+    "reference": "class Cat:\n    def __init__(self, name, color, age):\n        self.name = name\n        self.color = color\n        self.age = age\n    \n    def meow(self):\n        print('%s the %s cat meows!' % (self.name, self.color))\n    \n    def purr(self):\n        print('%s the %s cat purrs contentedly.' % (self.name, self.color))\n    \n    def display_info(self):\n        print('%s is a %s cat and is %d years old.' % (self.name, self.color, self.age))"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Build a Keras model to predict whether a patient has cancer.\n"
+      }
+    ],
+    "reference": "model = keras.Sequential([\n     keras.layers.Dense(64, activation='relu', input_shape=(len(features.keys()),)),\n     keras.layers.Dense(32, activation='relu'),\n     keras.layers.Dense(1, activation='sigmoid')\n ])\n\nmodel.compile(optimizer='adam',\n              loss='binary_crossentropy',\n              metrics=['accuracy'])"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Find all substrings of a string that are palindromes in Python.\n"
+      }
+    ],
+    "reference": "def get_all_palindromes(input_string):\n    palindromes = []\n    for substring_length in range(len(input_string)):\n        for i in range(len(input_string) - substring_length + 1):\n            sub_string = input_string[i: i + substring_length]\n            if sub_string == sub_string[::-1]:\n                palindromes.append(sub_string)\n    return palindromes\n\n# Usage\npalindromes = get_all_palindromes(\"banana\")\nprint(palindromes) # ['a', 'ana', 'anana', 'b', 'na', 'nana']"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Consider the formula z=(x1n+x2+x3)(2x2+3x3)? find the value of y\nx1 = 2; x2 = 4; x3 = 6"
+      }
+    ],
+    "reference": "y = 28"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a GCP Cloud Function that sends an email with input \"name\" and \"message\".\n"
+      }
+    ],
+    "reference": "import os\nimport smtplib\nfrom email.message import EmailMessage\n\ndef sendEmail(request):\n    request_json = request.get_json()\n    name = request_json.get('name')\n    message = request_json.get('message')\n  \n    SENDER = os.environ.get('SENDER')\n    RECEIVER = os.environ.get('RECEIVER')\n    PASSWORD = os.environ.get('PASSWORD')\n  \n    msg = EmailMessage()\n    msg.set_content(f'Hello,\"\\n\\n{message}\"\\n\\nRegards,\\n{name}')\n\n    msg['Subject'] = 'Message Sent Via Cloud Function'\n    msg['From'] = SENDER\n    msg['To'] = RECEIVER\n  \n    s = smtplib.SMTP('smtp.gmail.com', 587)\n    s.starttls()\n    s.login(SENDER, PASSWORD)\n    s.send_message(msg)\n    s.quit()"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a web service for sending a daily email reminder.\n"
+      }
+    ],
+    "reference": "import smtplib\nfrom email.mime.text import MIMEText\n\n# write your code here\ndef send_email(recipient, message):\n sender_email = \"<your@email.com>\"\n sender_name = \"Daily Reminder\"\n\n # create the message\n msg = MIMEText(message)\n msg['Subject'] = 'Daily Reminder'\n msg['From'] = sender_name + ' <' + sender_email + '>'\n msg['To'] = recipient\n\n # send the message\n server = smtplib.SMTP('<smtp_server_address>')\n server.starttls()\n server.login(sender_email, '<sender_password>')\n server.send_message(msg)\n server.quit()"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Convert the following regular expression to match strings of 3 or 4 digits: \"(\\d{3,4})\".\n"
+      }
+    ],
+    "reference": "^\\d{3,4}$"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a Python function to print out the squares of the numbers between 1 and 10.\n"
+      }
+    ],
+    "reference": "def print_squares():\n    for i in range(1, 11):\n        print(i**2)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a Ruby method for calculating the mean of the given array of numbers.\n"
+      }
+    ],
+    "reference": "def calculate_mean(numbers)\n  sum = 0\n  numbers.each { |number| sum += number }\n  return (sum.to_f / numbers.length)\nend"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Code a function in R which concatenates two strings of a given length and returns the resulting string.\nlet string1 = \"Hello\";\nlet string2 = \"World\";\nlet length = 10;"
+      }
+    ],
+    "reference": "concat_strings <- function(string1, string2, length) {\n  return( substr(paste0(string1,string2), 1, length) )\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Generate a Python program that creates a list of numbers from 1 to 10.\n"
+      }
+    ],
+    "reference": "# Create a list of numbers from 1 to 10\nnumbers = list(range(1, 11))\nprint(numbers)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a function in PHP that takes in two arrays, and returns a new array that contains only elements present in both arrays.\n[1, 3, 4], [2, 4, 6]"
+      }
+    ],
+    "reference": "function intersect_arrays($arr1, $arr2)\n{\n  return array_intersect($arr1, $arr2);\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Enter the variables from the equation below into Python code.\n2x + 5y - 7z = 9"
+      }
+    ],
+    "reference": "x = 2\ny = 5\nz = -7"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a Java method that computes the factorial of an integer.\n"
+      }
+    ],
+    "reference": "public static int factorial(int n) {\n   int factorial = 1; \n   for (int i = 1; i <= n; i++) {\n      factorial *= i;\n   }\n   return factorial;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Assign a value to a variable based on the value of another variable.\nint x = 0;\nint y = 1;"
+      }
+    ],
+    "reference": "if (x == 0) {\n    int y = 1;\n} else {\n    int y = 0;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a SQL query to join two tables called Employees and Departments.\nEmployees table has the following columns:\nEmp_ID: int\nName: string\nAge: int\nDept_ID: int\n\nDepartments table has the following columns:\nDept_ID: int\nDept_Name: string\nLocation: string"
+      }
+    ],
+    "reference": "SELECT e.Name, e.Age, d.Dept_Name, d.Location\nFROM Employees e\nINNER JOIN Departments d \nON e.Dept_ID = d.Dept_ID;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Scale a vector of 10 numbers from 0 to 10.\n[2.5, 3.5, 5.5, 7.5, 1.5, 8.5, 0.5, 4.5, 6.5, 9.5]"
+      }
+    ],
+    "reference": "def scale(vector): \n    scaled_vector = []\n    for i in vector: \n        scaled_vector.append(i/10*10) \n    return scaled_vector"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Add two matrices of size 3x3.\nmat1 = [[1,2,3],\n        [4,5,6],\n        [7,8,9]]\nmat2 = [[10,11,12],\n        [13,14,15],\n        [16,17,18]]"
+      }
+    ],
+    "reference": "# adding two matrices\nres = [[0, 0, 0],\n        [0, 0, 0],\n        [0, 0, 0]]\n\n# iterating through rows\nfor i in range(3):\n  # iterating through columns\n  for j in range(3):\n    res[i][j] = mat1[i][j] + mat2[i][j]\n\n# printing the result\nfor i in range(3):\n  for j in range(3):\n    print(res[i][j], end=\" \")\n  print()\n\n# Output:\n11 13 15\n17 19 21\n23 25 27"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a Ruby program to print out all the numbers between 1-100 which are divisible by 5.\n"
+      }
+    ],
+    "reference": "1.upto(100) do |i|\n  puts i if i % 5 == 0\nend"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "You need to design a database for a school where multiple students can have a tutor of a subject. What is the best way to design the database?\n"
+      }
+    ],
+    "reference": "The best way to design the database is to create three tables: students, tutors and subjects. The students table would contain columns for each student's name, ID and contact details. The tutors table would contain the tutor's name, ID and contact details. The subjects table would contain the subject name, description and number of available tutors. The three tables would then be linked by a linking table, which would contain two columns - one for the student ID, one for the tutor ID - and an extra column to identify which subject the tutor-student pair is associated with."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Name 3 popular JavaScript frameworks.\n"
+      }
+    ],
+    "reference": "Three popular JavaScript frameworks are React, Angular, and Vue."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a program in JavaScript that will take a list of numbers and return the first index of the highest value.\nlist = [1, 2, 5, 4, 4]"
+      }
+    ],
+    "reference": "function findIndexOfHighestValue(list){\n\tlet highest = list[0];\n\tlet highestIndex = 0;\n    for (let i=0; i<list.length; i++){\n        if (list[i] > highest){\n            highest = list[i];\n            highestIndex = i;\n        }\n    }\n    return highestIndex;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Develop a program in Java to calculate the product of two numbers.\n"
+      }
+    ],
+    "reference": "public static int product(int a, int b) \n{ \n    return (a*b); \n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a JavaScript function to convert a given number to its Roman numeral equivalent.\n"
+      }
+    ],
+    "reference": "function toRoman(num) {\n    // store roman equivalents of numbers\n    var romanNumerals = {\n        1: 'I',\n        4: 'IV',\n        5: 'V',\n        9: 'IX',\n        10: 'X',\n        40: 'XL',\n        50: 'L'\n    };\n  \n    // array to store roman numeral\n    var roman = [];\n  \n    // loop to check for roman equivalents\n    for (let i = Object.keys(romanNumerals).length; i >= 0; i--) {\n        let div = Math.floor(num / Object.keys(romanNumerals)[i]);\n        let rem = num % Object.keys(romanNumerals)[i];\n  \n        if (div > 0) {\n            roman.push(romanNumerals[Object.keys(romanNumerals)[i]].repeat(div));\n            num = rem;\n        }\n    }\n  \n    // return the new created string\n    return roman.join(\"\");\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a SQL query to sort all the customers by their first name in ascending order.\n"
+      }
+    ],
+    "reference": "SELECT * FROM customers ORDER BY first_name ASC;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a Python function that takes an integer as an argument and returns the square of that number\n"
+      }
+    ],
+    "reference": "def square(n):\n    return n ** 2"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Generate C code that prints the result of multiplying two numbers.\nint num1 = 10\nint num2 = 5"
+      }
+    ],
+    "reference": "int num1 = 10;\nint num2 = 5;\nint result = num1 * num2;\n\nprintf(\"Result: %d\\n\", result);"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a program to list all the prime numbers between two numbers\n"
+      }
+    ],
+    "reference": "def list_primes(start, end):\n    prime_list = [2]\n    for num in range(start, end + 1):\n        if all(num % i != 0 for i in range(2, num)):\n            prime_list.append(num)\n\n    return prime_list"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Find the most frequent word from the given list.\n['apple', 'mango', 'banana', 'apple', 'orange']"
+      }
+    ],
+    "reference": "from collections import Counter\n\nwords = ['apple', 'mango', 'banana', 'apple', 'orange']\nword_counts = Counter(words)\nmost_frequent = word_counts.most_common(1)\nprint(most_frequent[0][0]) # prints 'apple'"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Develop an algorithm to traverse a two-dimensional array.\nA two-dimensional array with 3 rows and 4 columns."
+      }
+    ],
+    "reference": "One possible algorithm to traverse a two-dimensional array is an in-place spiral traversal. Start at the top left corner of the array and traverse in a clockwise direction while updating the location at each step. Each time move one step in the direction you are currently going, then turn right and continue in the new direction. When you reach the end of a row or column, turn right and continue in the new direction until you have traversed the entire array. \n\nFor example, for an array of 3 rows and 4 columns: \n\nStep 1: [0, 0] \nStep 2: [0, 1] \nStep 3: [0, 2] \nStep 4: [0, 3] \nStep 5: [1, 3] \nStep 6: [2, 3] \nStep 7: [2, 2] \nStep 8: [2, 1] \nStep 9: [2, 0] \nStep 10: [1, 0] \nStep 11: [1, 1] \nStep 12: [1, 2]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Design a web page containing HTML/CSS containing at least 5 containers.\n"
+      }
+    ],
+    "reference": "<html>\n<head>\n    <title>My Webpage</title>\n</head>\n<body>\n    <div class=\"container1\" >\n    </div>\n    <div class=\"container2\" >\n    </div>\n    <div class=\"container3\" >\n    </div>\n    <div class=\"container4\" >\n    </div>\n    <div class=\"container5\" >\n    </div>\n</body>\n</html>"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a function to remove all duplicate elements in an array.\ndata = [1, 2, 3, 2, 4, 5]"
+      }
+    ],
+    "reference": "def remove_duplicates(data):\n    \"\"\"Remove all duplicate elements in an array\"\"\"\n    \n    # Initialize an empty list\n    unique_data = []\n\n    # Iterate over the data\n    for i in data:\n        # Check if element is not already in list\n        if i not in unique_data:\n            # If not, then add to list\n            unique_data.append(i)\n    \n    return unique_data\n\nprint(remove_duplicates(data)) # prints [1, 2, 3, 4, 5]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a regular expression pattern to detect valid 4-digit numeric codes\n"
+      }
+    ],
+    "reference": "^\\d{4}$"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a SQL query to list the top 3 most used languages by developers.\n"
+      }
+    ],
+    "reference": "SELECT language, COUNT(*) AS language_usage\nFROM developers\nGROUP BY language\nORDER BY language_usage DESC\nLIMIT 3;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Find the number of negative numbers in a given list.\nList: [-2, -7, -11, 1, 4, 8, 10]"
+      }
+    ],
+    "reference": "function countNegatives(list) {\n    let count = 0;\n    for (let i=0; i<list.length; i++) {\n        if (list[i] < 0) {\n            count++;\n        }\n    }\n    return count;\n}\n\ncountNegatives([-2, -7, -11, 1, 4, 8, 10]); // returns 3"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "What is the syntax of creating a variable in Java?\n"
+      }
+    ],
+    "reference": "The syntax for creating a variable in Java is:\n<data_type> <variable_name> = <variable_value>;\n\nFor example:\n\nint myVar = 5;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "How would you display the below list in descending order?\n[2, 5, 8, 9, 1]"
+      }
+    ],
+    "reference": "[9, 8, 5, 2, 1]"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a SQL query to select customers who have an email address ending with \".com\".\n"
+      }
+    ],
+    "reference": "SELECT *\nFROM customers\nWHERE email LIKE '%.com'"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a JavaScript object that stores the properties name, age and favorite color.\n"
+      }
+    ],
+    "reference": "let person = {\n  name: \"John Smith\",\n  age: 30,\n  favoriteColor: \"blue\"\n};"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Find the sum of the series n3/(3n+1).\n14"
+      }
+    ],
+    "reference": "def sum_series(n):\n    result = 0\n    for x in range(1, n+1):\n        result += (x**3) / (3*x+1)\n    return result\n\nprint(sum_series(14))"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a C++ code to create a function which prints the sum of two integers.\n"
+      }
+    ],
+    "reference": "#include <iostream>\n \nusing namespace std;\n \n// Function to print the sum of two integers\nvoid printSumOfIntegers(int first, int second) {\n    cout << first + second << endl;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a SQL query to find the number of books published after the year 2000.\n"
+      }
+    ],
+    "reference": "SELECT COUNT(*) FROM books WHERE year > 2000;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Identify the most efficient way to render a list of 10 divs using React.\n"
+      }
+    ],
+    "reference": "render() { \n    return ( \n        <div> \n            {[...Array(10)].map((_, i) => <div key={i}>Div #{i+1}</div> )}\n        </div> \n    );\n};"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "How can you create a copy of a list?\n"
+      }
+    ],
+    "reference": "You can create a copy of a list by using the \"list\" method. For example, to create a copy of a list called \"my_list\", you can simply write \"my_list_copy = list(my_list)\"."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Develop a python program to search for a substring in a string.\nString = \"This is a sample string\"\nSubstring = \"sample\""
+      }
+    ],
+    "reference": "def search_substring(string, substring):\n    start = 0\n    index = -1\n\n    while start < len(string):\n        i = string.find(substring, start)\n        if i == -1:\n            break\n        else:\n            index = i\n            start = i + 1\n\n    return index"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a Python program to calculate the number of bits needed to represent an integer in binary form.\n"
+      }
+    ],
+    "reference": "def num_of_bits(num):\n    return len(bin(num)[2:])\n\nif __name__ == '__main__':\n    print(num_of_bits(50))"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a CSS style sheet to set background color of all <h1> tags as blue.\n"
+      }
+    ],
+    "reference": "h1 {\n    background-color: blue;\n}"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Replace all vowels in a string with a specified letter\nstring = 'hello world'"
+      }
+    ],
+    "reference": "def replaceVowels(string, ch): \n    vowels = \"aeiouAEIOU\"\n    for x in string:\n        if x in vowels:\n            string = string.replace(x, ch) \n    return string"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a python program that takes a keyword as an input and prints the top 10 relevant Wikipedia articles for that keyword\n"
+      }
+    ],
+    "reference": "import wikipedia\n\ndef get_top_ten_results(keyword):\n    results = wikipedia.search(keyword, results=10)\n    for result in results:\n        print(result)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a code to generate a random password consisting of 8 characters with atleast one lowercase letter, one uppercase letter and one number.\n"
+      }
+    ],
+    "reference": "import string\nimport random \n\ndef generate_password():\n    password_characters = string.ascii_letters + string.digits\n    password = ''.join(random.choice(password_characters) for i in range(8))\n    if not any(char.islower() for char in password):\n        password = password[:7] + random.choice(string.ascii_lowercase)\n    if not any(char.isupper() for char in password):\n        password = password[:7] + random.choice(string.ascii_uppercase)\n    if not any(char.isdigit() for char in password):\n        password = password[:7] + random.choice(string.digits)\n    return password"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a code to count repeated words in a given sentence.\n\"This is a sentence. This is a test sentence.\""
+      }
+    ],
+    "reference": "def count_words(sentence):\n    words = sentence.split()\n    counts = dict()\n    for word in words:\n        if word in counts:\n            counts[word] += 1\n        else:\n            counts[word] = 1\n    return counts\n\nif __name__ == '__main__':\n    sentence = \"This is a sentence. This is a test sentence.\"\n    word_counts = count_words(sentence)\n    print(word_counts)"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write an SQL query to retrieve names and email addresses from a table called \"user_info\".\n"
+      }
+    ],
+    "reference": "SELECT name, email FROM user_info;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Create a HTML page with a form that takes user input and performs some action when the user clicks the submit button.\n"
+      }
+    ],
+    "reference": "<html>\n <head>\n  <title>Form Demo</title>\n </head>\n <body>\n  <form action=\"form_action.php\" method=\"post\">\n   <label for=\"username\">Username:</label>\n   <input type=\"text\" name=\"username\">\n   <input type=\"submit\" name=\"submit\" value=\"Submit\">\n  </form>\n </body>\n</html>"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Design a code to divide two integers without using division operator.\n38, 4"
+      }
+    ],
+    "reference": "def divide_without_operator(x, y):\n    if x == 0:\n        return 0 \n  \n    sign = 1\n    if x * y < 0:\n        sign = -1\n  \n    x = abs(x) \n    y = abs(y) \n  \n    result = 0\n  \n    while (x >= y): \n  \n        temp = y \n        i = 1\n  \n        while (x >= temp): \n            x -= temp \n            result += i \n            i <<= 1 \n            temp <<= 1 \n  \n    return result * sign"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Explain what a trisection algorithm is.\n"
+      }
+    ],
+    "reference": "A trisection algorithm is a method used to divide an interval into three equal parts. It involves dividing a closed interval into three parts using only two points that lie in the original interval. It is useful for quickly finding roots of equations as the points at each division become closer and closer to the root. The method can be applied in a number of applications such as numerical analysis and optimization."
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Replace the following if-else statement with a ternary operator.\nif n > 0:\n  x = n * 10\nelse:\n  x = n * 5"
+      }
+    ],
+    "reference": "x = n * 10 if n > 0 else n * 5"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write an SQL query to retrieve a student's grade from a student table.\nSELECT grade FROM student_table"
+      }
+    ],
+    "reference": "SELECT grade \nFROM student_table;"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Extract the strings that match the following regex pattern from a text block\ntext block = \u201chotel #9888, school #9876, airport #987\u201d\nregex pattern = #[0-9]{4}"
+      }
+    ],
+    "reference": "['#9888', '#9876', '#987']"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Write a function to find the number of occurrences of an element in a list.\narr = [10, 20, 10, 40, 40, 40, 50]"
+      }
+    ],
+    "reference": "def count_occurrences(arr, element):\n    count = 0\n    for e in arr:\n        if e == element:\n            count += 1\n    return count\n\nprint(count_occurrences(arr, 40)) # Outputs: 3"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Convert this octal number to a binary number.\nOctal number: 77"
+      }
+    ],
+    "reference": "Binary number: 111111"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Calculate the number of valid permutations of length n with respect to a given set of n distinct elements.\nn=5"
+      }
+    ],
+    "reference": "#Calculate the number of valid permutations of length n with respect to a given set of n distinct elements.\n\ndef num_permutations(n):\n    if n == 0:\n        return 0\n    else:\n        return math.factorial(n)\n\nif __name__ == '__main__':\n    print(num_permutations(5))"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Use the following code to create a dictionary of the words in the text and the frequency of their occurrence.\ntext = \u201ca happy day makes a happy life\u201d"
+      }
+    ],
+    "reference": "text = \u201ca happy day makes a happy life\u201d\nwords_dict = {}\n\nfor word in text.split():\n    if word not in words_dict:\n        words_dict[word] = 1\n    else:\n        words_dict[word] += 1"
+  },
+  {
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent."
+      },
+      {
+        "role": "user",
+        "content": "Construct a class in Java that creates methods for finding the area and circumference of a circle.\n"
+      }
+    ],
+    "reference": "public class Circle {\n  double radius;\n \n  public Circle(double radius) {\n    this.radius = radius;  \n  }\n \n  public double getArea(){\n    return Math.PI * Math.pow(radius, 2);\n  }\n \n  public double getCircumference(){\n    return 2 * Math.PI * radius;\n  }\n}"
+  }
+]

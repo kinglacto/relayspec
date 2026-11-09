@@ -1,0 +1,31 @@
+{
+  "gsm8k": {
+    "status": "ok",
+    "dataset": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "fidelity": "fresh sample (seed 20260921, disjoint from yashas's eval-128 by question hash); prompt wrapper taken verbatim from math_contract.json's GRPO adapter contract ('Solve the math problem. Show brief reasoning...') -- the previous pass stored the bare question, which was confirmed as the root cause of an unadapted-drafter acceptance anomaly (tau 5.95 measured vs 4.47 with the correct wrapper).",
+    "train_count": 4096,
+    "eval_count": 128,
+    "train_sha256": "6bd47b173f53d00dea5113c8b47fbf2df7b9b800b2be6a0fdd83d8591991730c",
+    "eval_sha256": "b5408825ccf2d6e71f73e428246cb19c8481eb8e097700fd32ea886a2c120b27",
+    "wall_seconds": 5.894557249266654,
+    "peak_rss_mb_after": 169.453125
+  },
+  "nanocoder": {
+    "status": "ok",
+    "dataset": "HuggingFaceH4/CodeAlpaca_20K",
+    "revision": "798c567f69c8f4b12fc191015e59ee34e9afe00d",
+    "fidelity": "fresh sample (train seed 20260921; eval seed 20260921, disjoint from yashas's eval-128 by prompt hash) drawn from the publisher's own pre-published train/test HF splits. System prompt ('You are NanoCoder, an expert Senior Full-Stack Engineer and debugging agent.') taken verbatim from data_contract.json -- the previous pass stored only the bare instruction with no system message, confirmed as part of the same prompt-contract bug that affected GSM8K. NOTE: target-adapter training-data overlap remains unverifiable (publisher's private mixture was never released) -- same caveat as the original RelaySpec run.",
+    "train_count": 4096,
+    "eval_count": 128,
+    "train_sha256": "a7f7654f451dfe89a9da0d7c6e80d1cc876cf80e2cfb85418efb95e8b4c55127",
+    "eval_sha256": "524879590f0d74870bd983afb3aa3c435286decd2e4974d32fb3cac1f4a49385",
+    "wall_seconds": 2.1660435860976577,
+    "peak_rss_mb_after": 184.8671875
+  },
+  "_run": {
+    "total_wall_seconds": 8.200807514134794,
+    "final_peak_rss_mb": 184.8671875,
+    "timestamp_utc": "2026-09-20T18:47:22Z"
+  }
+}

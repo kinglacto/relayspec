@@ -1,0 +1,26 @@
+{
+  "domain": "nanocoder",
+  "method": "relayspec",
+  "objective": "AUF",
+  "seed": 43,
+  "lr": 0.0001,
+  "trainable_parameters": 32768000,
+  "optimizer_steps": 512,
+  "training_seconds": 180.8520950106904,
+  "training_gpu_hours": 0.10047338611705021,
+  "world_size": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.45017170906066895,
+      "microbatches": 2048,
+      "seconds": 161.96647108811885
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3661470720,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

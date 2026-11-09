@@ -1,0 +1,542 @@
+{
+ "results_dir": "/home/yashas/spec_decode/modal_setup/results_e3b_original_numina",
+ "export_sha256": "9943bdfa35d9cc92ce0e0d5d2f73defd8a1bb8d2fdf5670f12d1edb56f286e66",
+ "n_runs": 22,
+ "parity_original_chat": {
+  "turing": {
+   "mapped_p0": {
+    "mean_tps": 90.88146992625978,
+    "tau": 3.156554957457892,
+    "job": "60680"
+   },
+   "native_p0": {
+    "mean_tps": 101.47898361694271,
+    "tau": 3.3608060639674617,
+    "job": "60681"
+   },
+   "x_native_p0": 0.8955693749290411,
+   "x_native_3pass": 0.913161537804372,
+   "mapped_equal_native": 128
+  },
+  "modal": [
+   {
+    "run": "e3b_original_chat_mapped_p0_20261109_160513",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "modal-ta-01M6ZY1GY4P9WJME63DGZ19YJR",
+    "mean_tps": 113.93697159330043,
+    "tau": 3.156554957457892,
+    "tau_minus_turing": 0.0,
+    "tps_over_turing": 1.253687596445652,
+    "outputs_identical_to_turing": 128,
+    "output_tokens": 91021,
+    "turing_output_tokens": 91021
+   },
+   {
+    "run": "e3b_original_chat_native_p0_20261109_160558",
+    "method": "native",
+    "timing_pass": 0,
+    "job_id": "modal-ta-01M6ZY293VZK6V110GGEGVD4MR",
+    "mean_tps": 73.5222256136774,
+    "tau": 3.3608060639674617,
+    "tau_minus_turing": 0.0,
+    "tps_over_turing": 0.7245069175229923,
+    "outputs_identical_to_turing": 128,
+    "output_tokens": 91021,
+    "turing_output_tokens": 91021
+   },
+   {
+    "run": "e3b_original_chat_p0_native-mapped_20261109_160841",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "modal-ta-01M6ZY77VQM5X53SXHW6VBS1DR",
+    "mean_tps": 108.82345341499273,
+    "tau": 3.156554957457892,
+    "tau_minus_turing": 0.0,
+    "tps_over_turing": 1.1974218012020588,
+    "outputs_identical_to_turing": 128,
+    "output_tokens": 91021,
+    "turing_output_tokens": 91021
+   },
+   {
+    "run": "e3b_original_chat_p0_native-mapped_20261109_160841",
+    "method": "native",
+    "timing_pass": 0,
+    "job_id": "modal-ta-01M6ZY77VQM5X53SXHW6VBS1DR",
+    "mean_tps": 122.17942560125888,
+    "tau": 3.3608060639674617,
+    "tau_minus_turing": 0.0,
+    "tps_over_turing": 1.2039874784561804,
+    "outputs_identical_to_turing": 128,
+    "output_tokens": 91021,
+    "turing_output_tokens": 91021
+   }
+  ],
+  "modal_x_native_p0": {
+   "same container modal-ta-01M6ZY77VQM5X53SXHW6VBS1DR": 0.8906855870328421,
+   "separate containers": 1.5496942678528576
+  },
+  "modal_mapped_equal_native_same_container": 128
+ },
+ "parity_codealpaca": {
+  "turing_native_tau": 5.410204357829206,
+  "turing_e2b_refit_mapped_tau": 4.916492436354692,
+  "modal": [
+   {
+    "method": "native",
+    "timing_pass": 0,
+    "tau": 5.410204357829206,
+    "job_id": "modal-ta-01M6ZZ2GPHCVAHJP7JY7C5PN4R",
+    "tau_minus_turing": 0.0,
+    "outputs_identical_to_turing": 128
+   },
+   {
+    "method": "mapped",
+    "timing_pass": 0,
+    "tau": 4.909247206189365,
+    "job_id": "modal-ta-01M6ZZ2GPHCVAHJP7JY7C5PN4R"
+   },
+   {
+    "method": "native",
+    "timing_pass": 1,
+    "tau": 5.410204357829206,
+    "job_id": "modal-ta-01M6ZZ2KSYDJ82V45KD2CDGHYR",
+    "tau_minus_turing": 0.0,
+    "outputs_identical_to_turing": 128
+   },
+   {
+    "method": "mapped",
+    "timing_pass": 1,
+    "tau": 4.909247206189365,
+    "job_id": "modal-ta-01M6ZZ2KSYDJ82V45KD2CDGHYR"
+   },
+   {
+    "method": "native",
+    "timing_pass": 2,
+    "tau": 5.410204357829206,
+    "job_id": "modal-ta-01M6ZZBX8BBY4SSCMGGHRNDRXR",
+    "tau_minus_turing": 0.0,
+    "outputs_identical_to_turing": 128
+   },
+   {
+    "method": "mapped",
+    "timing_pass": 2,
+    "tau": 4.909247206189365,
+    "job_id": "modal-ta-01M6ZZBX8BBY4SSCMGGHRNDRXR"
+   }
+  ]
+ },
+ "cells": {
+  "original_codealpaca_matched": {
+   "passes": {
+    "mapped": [
+     0,
+     1,
+     2
+    ],
+    "native": [
+     0,
+     1,
+     2
+    ]
+   },
+   "mapped_mean_tps": 142.29487533921554,
+   "native_mean_tps": 162.45339901922523,
+   "mapped_sd_passes": 55.584846733513935,
+   "native_sd_passes": 72.44016288232324,
+   "x_native": 0.8759119612041847,
+   "tau_mapped": 4.909247206189365,
+   "tau_native": 5.410204357829206,
+   "tau_identical_across_passes": {
+    "mapped": true,
+    "native": true
+   },
+   "outputs_equal_native_pass0": 128,
+   "cross_pass_outputs_equal": {
+    "mapped": {
+     "1": 128,
+     "2": 128
+    },
+    "native": {
+     "1": 128,
+     "2": 128
+    }
+   },
+   "cap_hits": {
+    "mapped": 1,
+    "native": 1
+   },
+   "output_tokens": {
+    "mapped": 40104,
+    "native": 40104
+   },
+   "per_pass_same_container": {
+    "0": {
+     "ratio": 0.9121589591417826,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ2GPHCVAHJP7JY7C5PN4R",
+     "mapped_tps": 109.30581818515364,
+     "native_tps": 119.83198442516591
+    },
+    "1": {
+     "ratio": 0.8389861681635729,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ2KSYDJ82V45KD2CDGHYR",
+     "mapped_tps": 206.47028863384335,
+     "native_tps": 246.0949851959763
+    },
+    "2": {
+     "ratio": 0.9149762510983247,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZBX8BBY4SSCMGGHRNDRXR",
+     "mapped_tps": 111.1085191986496,
+     "native_tps": 121.43322743653346
+    }
+   },
+   "mean_of_same_container_ratios": 0.88870712613456,
+   "runs": {
+    "mapped/p0": {
+     "run": "e3b_codealpaca_matched_p0_native-mapped_20261109_162335",
+     "job_id": "modal-ta-01M6ZZ2GPHCVAHJP7JY7C5PN4R",
+     "key": "a249e140f0b4553ec59682b86faf3677274298762df7df1923a11cc6bc078145",
+     "mean_tps": 109.30581818515364,
+     "tau": 4.909247206189365,
+     "seconds": 407.3582683219991,
+     "file": "e3b_codealpaca_matched_p0_native-mapped_20261109_162335/e3b/evaluations/a249e140f0b4553ec59682b86faf3677274298762df7df1923a11cc6bc078145/pass0.json"
+    },
+    "mapped/p1": {
+     "run": "e3b_codealpaca_matched_p1_mapped-native_20261109_162338",
+     "job_id": "modal-ta-01M6ZZ2KSYDJ82V45KD2CDGHYR",
+     "key": "a249e140f0b4553ec59682b86faf3677274298762df7df1923a11cc6bc078145",
+     "mean_tps": 206.47028863384335,
+     "tau": 4.909247206189365,
+     "seconds": 217.0635391100002,
+     "file": "e3b_codealpaca_matched_p1_mapped-native_20261109_162338/e3b/evaluations/a249e140f0b4553ec59682b86faf3677274298762df7df1923a11cc6bc078145/pass1.json"
+    },
+    "mapped/p2": {
+     "run": "e3b_codealpaca_matched_p2_native-mapped_20261109_162341",
+     "job_id": "modal-ta-01M6ZZBX8BBY4SSCMGGHRNDRXR",
+     "key": "a249e140f0b4553ec59682b86faf3677274298762df7df1923a11cc6bc078145",
+     "mean_tps": 111.1085191986496,
+     "tau": 4.909247206189365,
+     "seconds": 395.0957067769995,
+     "file": "e3b_codealpaca_matched_p2_native-mapped_20261109_162341/e3b/evaluations/a249e140f0b4553ec59682b86faf3677274298762df7df1923a11cc6bc078145/pass2.json"
+    },
+    "native/p0": {
+     "run": "e3b_codealpaca_matched_p0_native-mapped_20261109_162335",
+     "job_id": "modal-ta-01M6ZZ2GPHCVAHJP7JY7C5PN4R",
+     "key": "19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022",
+     "mean_tps": 119.83198442516591,
+     "tau": 5.410204357829206,
+     "seconds": 365.07772706399993,
+     "file": "e3b_codealpaca_matched_p0_native-mapped_20261109_162335/e3b/evaluations/19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022/pass0.json"
+    },
+    "native/p1": {
+     "run": "e3b_codealpaca_matched_p1_mapped-native_20261109_162338",
+     "job_id": "modal-ta-01M6ZZ2KSYDJ82V45KD2CDGHYR",
+     "key": "19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022",
+     "mean_tps": 246.0949851959763,
+     "tau": 5.410204357829206,
+     "seconds": 178.73272590200042,
+     "file": "e3b_codealpaca_matched_p1_mapped-native_20261109_162338/e3b/evaluations/19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022/pass1.json"
+    },
+    "native/p2": {
+     "run": "e3b_codealpaca_matched_p2_native-mapped_20261109_162341",
+     "job_id": "modal-ta-01M6ZZBX8BBY4SSCMGGHRNDRXR",
+     "key": "19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022",
+     "mean_tps": 121.43322743653346,
+     "tau": 5.410204357829206,
+     "seconds": 358.8427114820001,
+     "file": "e3b_codealpaca_matched_p2_native-mapped_20261109_162341/e3b/evaluations/19dbc8ec07860133991d41bfefa9bf9eed8df490b3010850d5b248bc9a9cb022/pass2.json"
+    }
+   },
+   "paper_reference": {
+    "cohort": "codealpaca",
+    "table": "Table 3 same dataset (CodeAlpaca -> CodeAlpaca)",
+    "fit": "CodeAlpaca (3 fits)",
+    "harness": "matched (T2/T4 evaluate_matched.py)",
+    "x_native": 0.9054681765987059,
+    "sd": 0.010759772286335447,
+    "tau": 4.9150873304318825,
+    "native_tps": 171.2622399469223,
+    "native_tau": 5.410204357829206,
+    "tau_printed": 4.92
+   },
+   "secondary_mapped_over_paper_native": 0.8308595951058193
+  },
+  "original_gsm": {
+   "passes": {
+    "mapped": [
+     0,
+     1,
+     2
+    ],
+    "native": [
+     0,
+     1,
+     2
+    ]
+   },
+   "mapped_mean_tps": 155.0898254563055,
+   "native_mean_tps": 160.62378272202122,
+   "mapped_sd_passes": 47.9354430324091,
+   "native_sd_passes": 53.319143388484456,
+   "x_native": 0.9655470866646635,
+   "tau_mapped": 6.015001704739175,
+   "tau_native": 6.341480948957584,
+   "tau_identical_across_passes": {
+    "mapped": true,
+    "native": true
+   },
+   "outputs_equal_native_pass0": 128,
+   "cross_pass_outputs_equal": {
+    "mapped": {
+     "1": 128,
+     "2": 128
+    },
+    "native": {
+     "1": 128,
+     "2": 128
+    }
+   },
+   "cap_hits": {
+    "mapped": 0,
+    "native": 0
+   },
+   "output_tokens": {
+    "mapped": 35412,
+    "native": 35412
+   },
+   "per_pass_same_container": {
+    "0": {
+     "ratio": 0.9712052779241719,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ2EGSHSJSCCT2RFHW628R",
+     "mapped_tps": 126.44269841604476,
+     "native_tps": 130.19152726012774
+    },
+    "1": {
+     "ratio": 0.991564184553415,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ2DKSSDK2X99B4HM0X12R",
+     "mapped_tps": 128.39737645732683,
+     "native_tps": 129.4897279041548
+    },
+    "2": {
+     "ratio": 0.947069235413021,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ2FRSEBPZYPRVEG29WN3R",
+     "mapped_tps": 210.4294014955449,
+     "native_tps": 222.19009300178115
+    }
+   },
+   "mean_of_same_container_ratios": 0.9699462326302026,
+   "runs": {
+    "mapped/p0": {
+     "run": "e3b_original_gsm_p0_native-mapped_20261109_162326",
+     "job_id": "modal-ta-01M6ZZ2EGSHSJSCCT2RFHW628R",
+     "key": "b87c99c35cb244fed1a38f64b2a5a1ebfb3627e20cf6ff10dd8919e4f1cc45ae",
+     "mean_tps": 126.44269841604476,
+     "tau": 6.015001704739175,
+     "seconds": 286.64624505899957,
+     "file": "e3b_original_gsm_p0_native-mapped_20261109_162326/e3b/evaluations/b87c99c35cb244fed1a38f64b2a5a1ebfb3627e20cf6ff10dd8919e4f1cc45ae/part0.json"
+    },
+    "mapped/p1": {
+     "run": "e3b_original_gsm_p1_mapped-native_20261109_162329",
+     "job_id": "modal-ta-01M6ZZ2DKSSDK2X99B4HM0X12R",
+     "key": "30c0cdb911889890f61a76e50cef0235dc0bc0356a4f8ec15b36888e408b5c7d",
+     "mean_tps": 128.39737645732683,
+     "tau": 6.015001704739175,
+     "seconds": 282.321920663,
+     "file": "e3b_original_gsm_p1_mapped-native_20261109_162329/e3b/evaluations/30c0cdb911889890f61a76e50cef0235dc0bc0356a4f8ec15b36888e408b5c7d/part0.json"
+    },
+    "mapped/p2": {
+     "run": "e3b_original_gsm_p2_native-mapped_20261109_162332",
+     "job_id": "modal-ta-01M6ZZ2FRSEBPZYPRVEG29WN3R",
+     "key": "01681842267c908920b7ba396ad8f2ac2a7a6336eab87deef4f913a2b067fcc4",
+     "mean_tps": 210.4294014955449,
+     "tau": 6.015001704739175,
+     "seconds": 172.31207934100001,
+     "file": "e3b_original_gsm_p2_native-mapped_20261109_162332/e3b/evaluations/01681842267c908920b7ba396ad8f2ac2a7a6336eab87deef4f913a2b067fcc4/part0.json"
+    },
+    "native/p0": {
+     "run": "e3b_original_gsm_p0_native-mapped_20261109_162326",
+     "job_id": "modal-ta-01M6ZZ2EGSHSJSCCT2RFHW628R",
+     "key": "cf6fab951a2be8b8fd6aedb580c57313701bed525640bbab8f8d82b726247fc6",
+     "mean_tps": 130.19152726012774,
+     "tau": 6.341480948957584,
+     "seconds": 278.2234872269999,
+     "file": "e3b_original_gsm_p0_native-mapped_20261109_162326/e3b/evaluations/cf6fab951a2be8b8fd6aedb580c57313701bed525640bbab8f8d82b726247fc6/part0.json"
+    },
+    "native/p1": {
+     "run": "e3b_original_gsm_p1_mapped-native_20261109_162329",
+     "job_id": "modal-ta-01M6ZZ2DKSSDK2X99B4HM0X12R",
+     "key": "e82e70e87c1fdce66c84c58ed9e3df30a1d0e9632da0fa22d1d5defbbd5e0540",
+     "mean_tps": 129.4897279041548,
+     "tau": 6.341480948957584,
+     "seconds": 280.1340851439995,
+     "file": "e3b_original_gsm_p1_mapped-native_20261109_162329/e3b/evaluations/e82e70e87c1fdce66c84c58ed9e3df30a1d0e9632da0fa22d1d5defbbd5e0540/part0.json"
+    },
+    "native/p2": {
+     "run": "e3b_original_gsm_p2_native-mapped_20261109_162332",
+     "job_id": "modal-ta-01M6ZZ2FRSEBPZYPRVEG29WN3R",
+     "key": "54e2ef44446e1dbd0834a7419f18d93d07f9dc93046e651a5668eb37ddd693e1",
+     "mean_tps": 222.19009300178115,
+     "tau": 6.341480948957584,
+     "seconds": 162.52503814199972,
+     "file": "e3b_original_gsm_p2_native-mapped_20261109_162332/e3b/evaluations/54e2ef44446e1dbd0834a7419f18d93d07f9dc93046e651a5668eb37ddd693e1/part0.json"
+    }
+   },
+   "paper_reference": {
+    "cohort": "gsm",
+    "table": "Table 3 other dataset (NuminaMath -> GSM8K)",
+    "fit": "NuminaMath (3 fits)",
+    "harness": "canonical",
+    "x_native": 0.9597961841569094,
+    "sd": 0.0312539193548006,
+    "tau": 5.980686298544763,
+    "native_tps": 183.46031725876097,
+    "native_tau": 6.341480948957584,
+    "tau_printed": 5.98
+   },
+   "secondary_mapped_over_paper_native": 0.8453589733934647
+  },
+  "original_math": {
+   "passes": {
+    "mapped": [
+     0,
+     1,
+     2
+    ],
+    "native": [
+     0,
+     1,
+     2
+    ]
+   },
+   "mapped_mean_tps": 264.04039024680856,
+   "native_mean_tps": 289.3202614379096,
+   "mapped_sd_passes": 3.3694042291643425,
+   "native_sd_passes": 20.763530313417817,
+   "x_native": 0.912623225675723,
+   "tau_mapped": 7.581106068246764,
+   "tau_native": 8.091137423753139,
+   "tau_identical_across_passes": {
+    "mapped": true,
+    "native": true
+   },
+   "outputs_equal_native_pass0": 128,
+   "cross_pass_outputs_equal": {
+    "mapped": {
+     "1": 128,
+     "2": 128
+    },
+    "native": {
+     "1": 128,
+     "2": 128
+    }
+   },
+   "cap_hits": {
+    "mapped": 10,
+    "native": 10
+   },
+   "output_tokens": {
+    "mapped": 90328,
+    "native": 90328
+   },
+   "per_pass_same_container": {
+    "0": {
+     "ratio": 0.9524760662112084,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ1XFAFRHJKX2MM0WBAPVR",
+     "mapped_tps": 262.68044727316675,
+     "native_tps": 275.78692692832266
+    },
+    "1": {
+     "ratio": 0.8350621520753166,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ2283J4H3JFQRB0DN4GDR",
+     "mapped_tps": 261.56349601097946,
+     "native_tps": 313.226381247115
+    },
+    "2": {
+     "ratio": 0.9603142181629795,
+     "same_container": true,
+     "job_id": "modal-ta-01M6ZZ259EEHVEH2K96BATA2NR",
+     "mapped_tps": 267.8772274562794,
+     "native_tps": 278.9474761382911
+    }
+   },
+   "mean_of_same_container_ratios": 0.9159508121498349,
+   "runs": {
+    "mapped/p0": {
+     "run": "e3b_original_math_p0_native-mapped_20261109_162252",
+     "job_id": "modal-ta-01M6ZZ1XFAFRHJKX2MM0WBAPVR",
+     "key": "03ba3b85fcd6cf79b0af1efed34e9c42bd62a2c74ecdba40faea962a72d0935f",
+     "mean_tps": 262.68044727316675,
+     "tau": 7.581106068246764,
+     "seconds": 349.92107610600016,
+     "file": "e3b_original_math_p0_native-mapped_20261109_162252/e3b/evaluations/03ba3b85fcd6cf79b0af1efed34e9c42bd62a2c74ecdba40faea962a72d0935f/part0.json"
+    },
+    "mapped/p1": {
+     "run": "e3b_original_math_p1_mapped-native_20261109_162320",
+     "job_id": "modal-ta-01M6ZZ2283J4H3JFQRB0DN4GDR",
+     "key": "cb88359b26eea1d78dc0f62a2245081bb7f30c2c810de9b05d261569b28a00de",
+     "mean_tps": 261.56349601097946,
+     "tau": 7.581106068246764,
+     "seconds": 351.6483711559998,
+     "file": "e3b_original_math_p1_mapped-native_20261109_162320/e3b/evaluations/cb88359b26eea1d78dc0f62a2245081bb7f30c2c810de9b05d261569b28a00de/part0.json"
+    },
+    "mapped/p2": {
+     "run": "e3b_original_math_p2_native-mapped_20261109_162323",
+     "job_id": "modal-ta-01M6ZZ259EEHVEH2K96BATA2NR",
+     "key": "19c357b7544d6067c01fdbd12d8b0c6c661e5eb67b4d22dfd446d59077a50b13",
+     "mean_tps": 267.8772274562794,
+     "tau": 7.581106068246764,
+     "seconds": 344.35405925199944,
+     "file": "e3b_original_math_p2_native-mapped_20261109_162323/e3b/evaluations/19c357b7544d6067c01fdbd12d8b0c6c661e5eb67b4d22dfd446d59077a50b13/part0.json"
+    },
+    "native/p0": {
+     "run": "e3b_original_math_p0_native-mapped_20261109_162252",
+     "job_id": "modal-ta-01M6ZZ1XFAFRHJKX2MM0WBAPVR",
+     "key": "c082034c3709ea23c11fb81a1546ca0564dcadfdb7477e1040a64e7c1db8b042",
+     "mean_tps": 275.78692692832266,
+     "tau": 8.091137423753139,
+     "seconds": 331.6630667660004,
+     "file": "e3b_original_math_p0_native-mapped_20261109_162252/e3b/evaluations/c082034c3709ea23c11fb81a1546ca0564dcadfdb7477e1040a64e7c1db8b042/part0.json"
+    },
+    "native/p1": {
+     "run": "e3b_original_math_p1_mapped-native_20261109_162320",
+     "job_id": "modal-ta-01M6ZZ2283J4H3JFQRB0DN4GDR",
+     "key": "b6add829a1f466d87eb23a43863eedde01048892d1fc0d888a0f135560248a52",
+     "mean_tps": 313.226381247115,
+     "tau": 8.091137423753139,
+     "seconds": 293.8494198640003,
+     "file": "e3b_original_math_p1_mapped-native_20261109_162320/e3b/evaluations/b6add829a1f466d87eb23a43863eedde01048892d1fc0d888a0f135560248a52/part0.json"
+    },
+    "native/p2": {
+     "run": "e3b_original_math_p2_native-mapped_20261109_162323",
+     "job_id": "modal-ta-01M6ZZ259EEHVEH2K96BATA2NR",
+     "key": "411268603b7f7ed20810c71e1194cd0ff309787dd3d55f30b8befc8b547c4bf8",
+     "mean_tps": 278.9474761382911,
+     "tau": 8.091137423753139,
+     "seconds": 326.48973538300004,
+     "file": "e3b_original_math_p2_native-mapped_20261109_162323/e3b/evaluations/411268603b7f7ed20810c71e1194cd0ff309787dd3d55f30b8befc8b547c4bf8/part0.json"
+    }
+   },
+   "paper_reference": {
+    "cohort": "math",
+    "table": "Table 3 other dataset (NuminaMath -> MATH)",
+    "fit": "NuminaMath (3 fits)",
+    "harness": "canonical",
+    "x_native": 0.9649491926941844,
+    "sd": 0.03530276374392665,
+    "tau": 7.656831249900115,
+    "native_tps": 234.01565905338316,
+    "native_tau": 8.091137423753139,
+    "tau_printed": 7.66
+   },
+   "secondary_mapped_over_paper_native": 1.1283022312048623
+  }
+ }
+}

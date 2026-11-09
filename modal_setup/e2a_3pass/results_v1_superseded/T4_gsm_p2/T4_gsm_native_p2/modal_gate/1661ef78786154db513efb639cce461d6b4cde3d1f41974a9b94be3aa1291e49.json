@@ -1,0 +1,18 @@
+{
+ "key": "1661ef78786154db513efb639cce461d6b4cde3d1f41974a9b94be3aa1291e49",
+ "tag": "T4_gsm_native",
+ "expected_pass": 2,
+ "reference_key": "4db5481d88ffc20c9ce08a47ef41d8920445c7b1180a3e5b035ad3c855c9c3b9",
+ "reference": "Turing E2a contract of the same run tag, pass 0 (node08 L40S)",
+ "full_diff_vs_reference": [
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/dflash_qwen3_4b/target/modal_stage_receipt.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/phase2_llama/llama8-draft/modal_stage_receipt.json",
+  "artifact_sha256./tmp/yashas.kotre/spec_decode/model_staging/phase2_llama/llama8-source/modal_stage_receipt.json",
+  "code.modal_setup/e2a_3pass/e2a3_eval.py",
+  "timing_pass"
+ ],
+ "passed": true,
+ "problems": [],
+ "slurm_job_id": "modal-ta-01M6ZZWMWPQNV8B6NRRM2X6NBR",
+ "modal_task_id": "ta-01M6ZZWMWPQNV8B6NRRM2X6NBR"
+}

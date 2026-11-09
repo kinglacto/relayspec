@@ -1,0 +1,26 @@
+{
+  "domain": "gsm8k",
+  "objective": "AUF",
+  "seed": 44,
+  "lr": 0.0001,
+  "trainable_parameters": 44569600,
+  "optimizer_steps": 512,
+  "training_seconds": 177.61911151139066,
+  "training_gpu_hours": 0.0986772841729948,
+  "world_size": 2,
+  "history": [
+    {
+      "epoch": 1,
+      "mean_batch_loss": 0.4353450536727905,
+      "microbatches": 2048,
+      "seconds": 155.73455863911659
+    }
+  ],
+  "peak_cuda_bytes_rank0": 3760363008,
+  "peak_cuda_mb_rank0": 3586.16162109375,
+  "anchors_per_example": 32,
+  "epochs": 1,
+  "batch_per_gpu": 2,
+  "gradient_accumulation": 2,
+  "global_batch": 8
+}

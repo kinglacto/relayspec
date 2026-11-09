@@ -1,18 +1,19 @@
-# Rebuttal: Reviewer 1TGT
-
-We thank the reviewer for the positive assessment and the insightful questions.
+We thank the reviewer for the positive and thoughtful review, for recognizing that reusing a drafter is a meaningful way to reduce training and maintenance costs, that changing only the feature interface recovers substantial performance, and for the insightful questions which led to new experiments that strengthened the paper.
 
 ## Weakness 1
 
-> This paper uses feature reconstruction when replacing the target model, but the replacement may change output preferences and hidden features. When is feature alignment sufficient to maintain good acceptance, and when would direct supervision on the output of new targets also be needed?
+Based on our empirical results: **Feature alignment is the foundation when the target is replaced; output supervision is needed when the target is fine-tuned.** 
 
-Based on our empirical results: **feature alignment suffices when the target is replaced, and output supervision is
-needed when the target is fine-tuned.** A replaced target computes different features.
+A replaced target computes different features.
 Reconstruction maps them back into the space the drafter was trained on, and on same-family pairs the drafter's
-proposals are then accepted almost as often as the native drafter's (Table 3). A LoRA-fine-tuned target keeps nearly the
+proposals are then accepted almost as often as the native drafter's (Table 3). 
+
+A LoRA-fine-tuned target keeps nearly the
 same features but was trained to change its continuations, which no feature mapping can recover and thus output
 supervision is needed. The paper's objective comparison (Table 22) shows this split. For target replacement the fit uses
-NuminaMath (math) data, so MATH and GSM8K are in domain and Code and Chat are out of domain:
+NuminaMath (math) data, so MATH and GSM8K are in domain and Code and Chat are out of domain.
+
+All evaluations in this reply use greedy decoding (temperature 0), and every paper value is taken from the temperature-0 rows of Tables 3/4.
 
 | Setting | Workload | Metric | Feature reconstruction | Output supervision (AUF) |
 |---|---|---|---:|---:|
@@ -39,11 +40,7 @@ native drafter:
 With λ = 0.1, a small output term raises acceptance length in domain (MATH and GSM8K) over reconstruction alone; while large output weight hurts everywhere. For target replacement, feature alignment is therefore the foundation,
 and adding a downweighted AUF supervision term at best matches target reconstruction in terms of throughput (~0.8% difference in speedup). 
 
-<!-- Sources: Table 22 = ICLR_v2/sections/objectives_table.tex; hybrid = rebuttal/runs/t1_objectives_20261107/results/tables.md (E5 rows; AUF only = E10b "AUF LR 1e-3"). -->
-
 ## Weakness 2
-
-> Since the drafter receives only the fused features, what additional benefit does matching each feature stream provide beyond matching the fused context? Is this mainly intended for stable training or to improve transfer performance? (Equation (5))
 
 **It mainly determines which maps are learned; transfer performance is matched.** We ran an ablation with Qwen3-8B ← Qwen3-4B, changing only Eq. 5, and logged both terms throughout training. Throughput relative to the native drafter
 and acceptance length (τ):
@@ -68,11 +65,7 @@ and acceptance length (τ):
 
 We will report this ablation in the revision.
 
-<!-- Sources: rebuttal/runs/t1_objectives_20261107/results/tables.md (E6, fit diagnostics rows e6_*). -->
-
 ## Weakness 3
-
-> RelaySpec assumes access to a pretrained drafter for a related model. When several drafters are available, what should guide the choice for a new target? Is a drafter trained for the same model family a reasonable default, or does selecting a suitable drafter require adapting and evaluating each candidate?
 
 **A same-family drafter is a reasonable default, and candidates can be screened without training.**
 
@@ -108,13 +101,9 @@ We will report this ablation in the revision.
 
 Selecting a drafter therefore does not require adapting and evaluating every candidate: a closed-form fit ranks them.
 
-<!-- Sources: Table 3 = ICLR_v2/generated/samesame_rows.tex; DFlash native 219.79 tok/s = ICLR_v2/generated/crossarch.tex
-(logged run, not in the submitted paper), DFlash 0.999 = Table 3 NuminaMath → MATH; EAGLE-3 = ICLR_v2/sections/controls.tex
-(Table "EAGLE-3 transfer", 72.18 tok/s native, ratio 1.08); closed-form table = ICLR_v2/sections/theory.tex tab:theory-residual. -->
-
 ## Question 1
 
-> Has a mixed domain fitting evaluation been conducted on the Qwen-to-Llama transfer at the same data? Does it substantially reduce the gap in Table 4?
+We thank the reviewer for suggesting this experiment; it showed that a single mixed fit closes most of the Table 4 gap.
 
 **Yes, and yes.** We fitted Llama3.1-8B ← Qwen3-4B on exactly the mixed data of the Table 5 fit,
 with the recipe unchanged. A mixed fit has the same size and number of updates as a per-workload fit, with a third of the
