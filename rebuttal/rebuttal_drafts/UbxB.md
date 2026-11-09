@@ -267,6 +267,6 @@ Yes. The untouched code cohorts and the reverse and cross-family directions are 
 |---|---|---|
 | The maps (one per stream, in front of the frozen fusion, Xavier initialization) | 128 held-out NuminaMath problems from an initial math-transfer experiment | No |
 | Qwen3-8B ← Qwen3-4B only: training-set size and the loss for transfer chosen; 25% coverage, epochs and learning rate re-checked and kept | That pair's Tables 3–4 prompts (disclosed in Appendix A.2) | Yes, that pair only |
-| Every other pair (reused recipe, no re-selection) and all evaluation cohorts added later | — | No |
+| Every other pair (reused recipe, no re-selection) and all evaluation cohorts added later | — | Indirectly: they reuse the recipe from row 2, with no selection on their own prompts |
 
 We will add this list to Appendix A.2.
