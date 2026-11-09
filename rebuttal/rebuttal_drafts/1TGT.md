@@ -39,9 +39,8 @@ native drafter:
 | Reconstruction + 1·AUF | 0.988 | 0.932 | 0.593 | 0.693 | 0.767 | 4.48 |
 | AUF only | 0.937 | 0.963 | 0.485 | 0.681 | 0.710 | 4.13 |
 
-With λ = 0.1, a small output term raises acceptance length in domain (MATH and GSM8K) over reconstruction alone; out of
-domain the two are on par, and a large output weight hurts everywhere. For target replacement, feature alignment is therefore the foundation,
-and output supervision is a useful addition on top of it, not a substitute.
+With λ = 0.1, a small output term raises acceptance length in domain (MATH and GSM8K) over reconstruction alone; while large output weight hurts everywhere. For target replacement, feature alignment is therefore the foundation,
+and adding a downweighted AUF supervision term at best matches target reconstruction in terms of throughput (~0.8% difference in speedup). 
 
 <!-- Sources: Table 22 = ICLR_v2/sections/objectives_table.tex; hybrid = rebuttal/runs/t1_objectives_20261107/results/tables.md (E5 rows; AUF only = E10b "AUF LR 1e-3"). -->
 
@@ -49,8 +48,7 @@ and output supervision is a useful addition on top of it, not a substitute.
 
 > Since the drafter receives only the fused features, what additional benefit does matching each feature stream provide beyond matching the fused context? Is this mainly intended for stable training or to improve transfer performance? (Equation (5))
 
-**It improves transfer, not stability.** We ran the ablation with the canonical recipe (Qwen3-8B ← Qwen3-4B, 16,384
-trajectories), changing only Eq. 5, and logged both terms throughout training. Throughput relative to the native drafter
+**It mainly determines which maps are learned; transfer performance is matched.** We ran an ablation with Qwen3-8B ← Qwen3-4B, changing only Eq. 5, and logged both terms throughout training. Throughput relative to the native drafter
 and acceptance length (τ):
 
 | Trained on | MATH | GSM8K | Code | Chat | HM × native | τ (geo. mean) |
@@ -59,35 +57,22 @@ and acceptance length (τ):
 | Fused context only | **0.993** | 0.969 | 0.824 | 0.902 | 0.917 | 5.06 |
 | Per-stream only | 0.972 | 0.975 | 0.832 | 0.889 | 0.913 | 5.06 |
 
-| Trained on | Final per-stream error | Final fused-context error | Clipped updates |
-|---|---:|---:|---:|
-| Both terms (Eq. 5) | 0.083 | 0.143 | 28% |
-| Fused context only | 19.3 | 0.137 | 0.4% |
-| Per-stream only | 0.078 | 0.156 | 9% |
+| Trained on | Final per-stream error | Final fused-context error |
+|---|---:|---:|
+| Both terms (Eq. 5) | 0.083 | 0.143 |
+| Fused context only | 19.3 | 0.137 |
+| Per-stream only | 0.078 | 0.156 |
 
-- **Not for stability.** Matching the fused context alone is the smoothest optimization, with almost no clipped updates.
-- **For transfer.** With both terms the drafter has the highest acceptance length on every workload.
-- **Why.** The fused context alone is under-determined: many sets of maps produce the same fused output. Fused-only
-  training settles on maps whose individual streams are far from the original target's, at the same fused error. The
-  per-stream term selects the solution in which every stream stays faithful, and that solution transfers better.
-  Per-stream matching alone leaves the fused context worse, because the fused term weights errors by how much the
-  drafter actually uses each direction.
+- **Transfer is matched.** The three objectives reach nearly the same throughput and acceptance length; with both
+  terms τ is marginally the highest on every workload.
+- **What the per-stream term adds.** The fused context alone is under-determined: many sets of maps produce the same
+  fused output, so fused-only training settles on maps whose individual streams are far from the original target's, at
+  the same fused error. The per-stream term selects the solution in which every stream stays faithful to the original
+  target, at no cost in transfer.
 
-**Across families**, the streams of the two targets do not correspond one-to-one, and the fused context, which is what
-the drafter reads, is the better target. The same ablation on Llama3.1-8B ← Qwen3-4B (mixed 16,384-trajectory data,
-unchanged recipe):
+We will report this ablation in the revision.
 
-| Llama3.1-8B ← Qwen3-4B | MATH | GSM8K | Code | Chat | HM × native | τ (geo. mean) |
-|---|---:|---:|---:|---:|---:|---:|
-| Fused context only | **0.950** | **0.744** | **0.996** | 0.661 | **0.814** | **3.75** |
-| Both terms (Eq. 5) | 0.919 | 0.709 | 0.960 | 0.661 | 0.792 | 3.65 |
-| Per-stream only | 0.885 | 0.680 | 0.915 | 0.626 | 0.756 | 3.47 |
-
-The per-stream term therefore serves transfer within a family, where streams correspond, and the fused-context term
-alone is preferable across families. We will report both ablations in the revision.
-
-<!-- Sources: rebuttal/runs/t1_objectives_20261107/results/tables.md (E6, fit diagnostics rows e6_*, optional E6 on T4);
-T4 both-terms row = the E3 mixed fit (rebuttal/runs/e3_t4_mixed_20261107/results/comparison.md; HM computed from the four cells). -->
+<!-- Sources: rebuttal/runs/t1_objectives_20261107/results/tables.md (E6, fit diagnostics rows e6_*). -->
 
 ## Weakness 3
 
