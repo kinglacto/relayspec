@@ -43,7 +43,7 @@ Its gradient is also unchanged:
 $$
 \nabla_W \ell_s(W) \;=\; (sF)^{\top}\,\nabla L(sF\,W) \;=\; (sF)^{\top}\,\tfrac{1}{s}\,\nabla L(F\,W) \;=\; F^{\top}\,\nabla L(F\,W) \;=\; \nabla_W \ell_1(W).
 $$
-With identical losses and gradients from the same initialization $W_0 = I$, training is identical for every learning
+From the same initialization $W_0 = I$, training is identical for every learning
 rate.
 
 *Proof of 2.* Assume the idealized setting of Proposition A ($\epsilon = 0$ in RMSNorm and Adam, no weight decay, no gradient
@@ -51,14 +51,14 @@ clipping). Compare two training runs of the direct update, both started from zer
 - **Run A:** fusion $F$, parameter $D'$, loss $\ell_1(D') = L(F + D')$, learning rate $\eta/s$.
 - **Run B:** fusion $sF$, parameter $D$, loss $\ell_s(D) = L(sF + D)$, learning rate $\eta$.
 
-We show that $D_t = s\,D'_t$ after every step $t$. Then $sF + D_t = s\,(F + D'_t)$, which by scale invariance of RMSNorm, is the same drafter
+We show that $D_t = s\,D'_t$ after every step $t$. Then $sF + D_t = s\,(F + D'_t)$, which, by scale invariance of RMSNorm, is the same drafter
 as Run A's.
 
 *Losses and gradients.* By scale invariance of RMSNorm, $\ell_s(D) = L\big(s\,(F + D/s)\big) = L(F + D/s) = \ell_1(D/s)$, so by the chain rule
 $$
 \nabla \ell_s(D) \;=\; \tfrac{1}{s}\,\nabla \ell_1(D/s).
 $$
-Hence, as long as $D_k = s\,D'_k$, every gradient of Run B is $\tfrac{1}{s}$ times the corresponding gradient of Run A:
+Hence, as long as $D_k = s\,D'_k$, every gradient of Run B is $\tfrac{1}{s}$ times the gradient of Run A:
 $g_k = \tfrac{1}{s}\,g'_k$.
 
 *Adam's step.* Adam moves a parameter by $\eta\,u_t$, where
@@ -79,27 +79,12 @@ $$
 $$
 Our recipe uses weight decay $0$ but a small nonzero $\epsilon$ and gradient clipping, so both parts hold approximately and the rescaling test below confirms it.
 
-Thus, scaling $F$ by $s$ scales the direct update's best learning rate by $s$ while the maps' best learning rate does not change. No one rescales $F$ deliberately, but trained fusion blocks
-differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$: the factor by which $F_i$ stretches
-a typical input vector. The five blocks of the Qwen3-4B DFlash drafter have gains well
-above 1, in line with the direct update's optimum LR lying above RelaySpec's:
+Thus, scaling $F$ by $s$ scales the direct update's best learning rate by $s$ while the maps' does not change. No one rescales $F$ deliberately, but trained fusion blocks
+differ in scale. We measure a block's scale by its gain $\lVert F_i\rVert_F/\sqrt{d}$, the factor by which $F_i$ stretches
+a typical input vector.
 
-| Block | $F_1$ | $F_2$ | $F_3$ | $F_4$ | $F_5$ | Mean |
-|---|---:|---:|---:|---:|---:|---:|
-| Gain $\lVert F_i\rVert_F/\sqrt{d}$ | 14.3 | 8.6 | 11.2 | 8.7 | 4.1 | 9.4 |
-
-The swept grid is log-spaced around the paper's learning rate for LoRA targets ($10^{-4}$). The table reports mean acceptance length on
-the development split, as a geometric mean over the three targets, with only the learning rate varied:
-
-| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
-|---|---:|---:|---:|---:|---:|
-| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
-| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
-
-**Direct test of Proposition A.** We multiplied the frozen fusion of the Qwen3-4B DFlash drafter by $s = 8$ and
-$s = 1/8$. This leaves the drafter's function unchanged but changes its weight scale. We then retrained both
-parameterizations on the same data, each target at its own $s = 1$ development-selected learning rate. Development
-acceptance length, geometric mean over the three targets:
+**Direct test of Proposition A.** Multiplying the Qwen3-4B DFlash drafter fusion block by $s = 8$ and
+$s = 1/8$ leaves the drafter's function unchanged but changes its weight scale. We trained on the best LR for s = 1 for the same number of updates. Geometric mean mean acceptance length:
 
 | | $s = 1$ | $s = 8$ | $s = 1/8$ |
 |---|---:|---:|---:|
@@ -110,9 +95,9 @@ acceptance length, geometric mean over the three targets:
 The maps need no retuning. At its previous learning rate the direct update loses acceptance length, and multiplying
 the learning rate by $s$ recovers it, as predicted.
 
-**A practical advantage of maps: one learning rate across drafters.** Proposition A covers rescaling one fusion; for drafters with multiple $F_i$ (which is true for DFlash and EAGLE-3), this result is empirical. We tested three drafters whose fusion blocks differ in scale: Qwen3-4B DFlash and Qwen3-4B EAGLE-3 on the three Qwen3-4B LoRA targets, and
-Qwen3-8B DFlash on the paper's two Qwen3-8B LoRA targets (GSM8K, CodeAlpaca), all with the same grid, data size, schedule and
-development protocol:
+**A practical advantage of maps: one learning rate across drafters.** Proposition A covers rescaling one fusion; for drafters with multiple $F_i$, this result is empirical. 
+
+We tested three drafters whose fusion blocks differ in scale: Qwen3-4B DFlash, Qwen3-4B EAGLE-3 and Qwen3-8B DFlash on their LoRA targets as given in the paper:
 
 | Drafter | Gains $\lVert F_i\rVert_F/\sqrt{d}$ of the fusion blocks | Mean |
 |---|---|---:|
@@ -120,21 +105,30 @@ development protocol:
 | Qwen3-8B DFlash | 16.6, 11.8, 13.7, 10.6, 5.3 | 11.6 |
 | Qwen3-4B EAGLE-3 | 1.70, 1.72, 0.79 | 1.4 |
 
-Development acceptance length of the Qwen3-8B DFlash drafter, geometric mean over its two targets:
+The swept grid is log-spaced around ($10^{-4}$). We report geometric mean of mean acceptance length over their LoRA-targets.
+
+On Qwen3-4B DFlash drafter:
+
+| Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
+|---|---:|---:|---:|---:|---:|
+| Maps $F_iW_i$ | 6.64 | **7.06** | 6.99 | 6.44 | 6.14 |
+| Direct update $F_i + D_i$ | 5.78 | 6.14 | 6.62 | **7.09** | 7.04 |
+
+On Qwen3-8B DFlash drafter:
 
 | Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
 |---|---:|---:|---:|---:|---:|
 | Maps $F_iW_i$ | 6.185 | **6.206** | 5.753 | 5.202 | 4.825 |
 | Direct update $F_i + D_i$ | 5.880 | 6.089 | 6.236 | **6.322** | 6.068 |
 
-Development acceptance length of the Qwen3-4B EAGLE-3 drafter, geometric mean over the three targets:
+On Qwen3-4B EAGLE-3 drafter:
 
 | Learning rate | $3\times10^{-5}$ | $10^{-4}$ | $3\times10^{-4}$ | $10^{-3}$ | $3\times10^{-3}$ |
 |---|---:|---:|---:|---:|---:|
 | Maps $F_iW_i$ | 5.921 | **6.160** | 6.136 | 6.032 | 5.580 |
 | Direct update $F_i + D_i$ | 5.935 | 6.208 | **6.265** | 6.140 | 5.652 |
 
-Best learning rate per drafter (best grid point of the geometric-mean development acceptance length):
+Best learning rate per drafter:
 
 | Drafter | Mean gain | Maps: best learning rate | Direct update: best learning rate |
 |---|---:|---:|---:|
@@ -146,7 +140,7 @@ The maps' optimum stays at the same learning rate on all three drafters, while t
 smaller $F_i$ gains. This gives empirical evidence that the maps can be trained on a new drafter at the paper's learning rate, whereas direct
 update needs a learning-rate sweep for each drafter.
 
-**Tuned comparison.** With each parameterization's learning rate selected separately for each target on the dev split, each configuration was trained twice, on two independently drawn training sets of the same size and we report the mean on the original test prompts:
+**Tuned comparison.** With each parameterization's learning rate selected separately, mean on the original test prompts:
 
 | Parameterization (32.8M parameters each) | GSM8K | KiCad | NanoCoder | HM |
 |---|---:|---:|---:|---:|
@@ -163,13 +157,13 @@ the tuned direct update.
 > **Reviewer, Weakness 2:** Second, the strongest cross-model claims need more independent evaluation. Appendix A.2 explicitly states that the evaluation prompts in Tables 3–4 were used during method development. The fresh-prompt check is reassuring, but it covers only MATH and Chat for Qwen3-8B ← Qwen3-4B; it does not independently test code or the reverse/cross-family transfers. The limitation matters because transfer is sensitive to the fitting domain: for example, a NuminaMath fit achieves 0.777× native throughput on CodeAlpaca for that pair (Table 4), while cross-family transfer can fall substantially further below native. Thus, the near-native result is well supported for matched fitting conditions, but less so as a general claim about transfer.
 
 
-We thank the reviewer for suggesting a fresh cohort evaluation to strengthen Relayspec's advantages.
+We thank the reviewer for suggesting a fresh cohort evaluation to strengthen RelaySpec's advantages.
 
-**The transfer gains hold on untouched prompts** in all three directions, with the recipe fixed in advance. On five cohorts built for this rebuttal and never used for any design choice, the paper's checkpoints match or exceed their original-prompt throughput in every {pair, evaluation dataset} cell (except 1, explained below).
+**The transfer gains hold on untouched prompts** in all three directions, with the recipe fixed in advance. On five cohorts built for this rebuttal, the paper's checkpoints match or exceed their original-prompt throughput in every {pair, evaluation dataset} cell (except 1, explained below).
 
-All evaluations in this reply use greedy decoding (temperature 0), and every paper value is taken from the temperature-0 rows of Tables 3/4.
+All evaluations in this reply use greedy decoding (temperature 0).
 
-**Five untouched cohorts.** We built five untouched 128-prompt cohorts: MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat. Throughput relative to the native drafter:
+**Five untouched cohorts** of 128 prompts each (MATH, GSM8K, LiveCodeBench, CodeAlpaca, Chat); throughput relative to the native drafter:
 
 | Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3/4) | Fresh − original |
 |---|---|---:|---:|---:|
@@ -183,7 +177,7 @@ All evaluations in this reply use greedy decoding (temperature 0), and every pap
 | | Chat → Chat | 0.606 | 0.665 | −0.059 |
 
 
-The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the untouched Chat cohort comes from UltraFeedback's UltraChat subset, a different prompt source from the Chat fits' training data. The native Llama3.1-8B drafter is known to have been trained on UltraChat and thus keeps its acceptance length there, while the mapped drafter's drops.
+The fits' own Chat source (UltraFeedback's ShareGPT subset) has no unused prompts left, so the fresh cohort uses UltraFeedback's UltraChat subset. The native Llama3.1-8B drafter is known to have been trained on UltraChat and thus keeps its acceptance length there, while the mapped drafter's drops.
 
 The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this was refit with the exact paper recipe:
 
@@ -194,13 +188,10 @@ The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not preserved, so this wa
 
 Acceptance length does not depend on timing, so it compares the retrained fit with the paper's fit reliably.
 
-All fresh evaluations above (barring Llama3.1-8B chat -> chat), match the original prompts (within 0.01 regression) or exceed them.
-
-**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of it. All
-mixed fits use Table 5's prompts. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
+**Dependence on the fitting domain.** A single fit on mixed math, code and chat data removes most of it. All mixed fits use Table 5's prompts. A mixed fit has the same size and number of updates as a per-workload fit, with a third of
 the data from each domain.
 
-For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Tables 3/4 prompts. Throughput relative to the native drafter:
+Evaluated on the original Tables 3/4 prompts, the throughput relative to the native drafter:
 
 | Qwen3-4B ← Qwen3-8B | In-domain fit | Mixed fit | Mixed fit − in-domain fit |
 |---|---:|---:|---:|
@@ -210,8 +201,6 @@ For Qwen3-4B ← Qwen3-8B: newly trained mixed fit, evaluated on the original Ta
 | CodeAlpaca | 0.905 (CodeAlpaca) | **0.911** | +0.006 |
 | Chat | 0.903 (UltraFeedback) | **0.913** | +0.010 |
 | Overall Mean | 0.923 | 0.912 | −0.011 |
-
-For the cross-family pair, evaluated on the original Tables 3/4 prompts:
 
 | Llama3.1-8B ← Qwen3-4B | In-domain fit | Mixed fit | Mixed fit − in-domain fit |
 |---|---:|---:|---:|
@@ -230,7 +219,7 @@ On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the nat
 | Qwen3-4B ← Qwen3-8B | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 0.705 |
 
-Mixed fit therefore comes close to the in-domain fit on every workload, without knowing the workload in advance. This result is despite the per-domain training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
+Mixed fit comes close to the in-domain fit on every workload, without knowing the workload in advance. This result is despite the per-domain training data in the mixed dataset being 1/3rd of the in-domain fitting dataset. This control was done to match compute and training time. 
 
 ## Question 2
 
