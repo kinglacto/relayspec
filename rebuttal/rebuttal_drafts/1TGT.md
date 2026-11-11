@@ -2,16 +2,16 @@ We thank the reviewer for the positive and thoughtful review, for recognizing th
 
 ## Weakness 1
 
-**Feature alignment suffices when the new target writes nearly the same text as the original (a replaced model of the same family); output supervision is needed when the target's text itself has changed (a fine-tuned target).**
+**Feature alignment suffices when the new target makes nearly the same next-token predictions as the original (a replaced model of the same family); output supervision is needed when the target's outputs themselves have changed (a fine-tuned target).**
 
 A drafted token is rejected when the drafter and the new target disagree. Let $d(\cdot,\cdot)$ be the probability that two next-token predictors disagree (total variation under sampling, top-token mismatch under greedy decoding). By the triangle inequality,
 
 $$d(p,\,q_{\hat c}) \;\le\; \underbrace{d(p,\,p^{o})}_{\text{output gap}} \;+\; \underbrace{d(p^{o},\,q_{c^{o}})}_{\text{native error}} \;+\; \underbrace{d(q_{c^{o}},\,q_{\hat c})}_{\text{interface gap}}$$
 
-where $p$ and $p^{o}$ are the new and original targets, and $q_{c^{o}}$ and $q_{\hat c}$ are the drafter reading the original and the mapped features. No map can change the native error. Reconstruction reduces the interface gap, which Proposition 1 bounds by the context error of Eq. 5; only training on the new target's own tokens reduces the output gap.
+where $p$ and $p^{o}$ are the new and original targets, and $q_{c^{o}}$ and $q_{\hat c}$ are the drafter reading the original and the mapped features. No map can change the native error. Reconstruction reduces the interface gap, which the paper bounds by the context error of Eq. 5 (Appendix G, Proposition 1); only training on the new target's own tokens reduces the output gap.
 
-- **Replaced target: the interface gap dominates.** The new model's features differ (here even in width), so the drafter cannot read them without a map. Its text stays close to the original's: the mapped drafter, which still imitates the original target, reaches native throughput in domain. Reconstruction restores the drafter's inputs regardless of what the text is about, so it keeps working outside the fitting domain, where output supervision collapses.
-- **Fine-tuned target: the output gap dominates.** A LoRA is trained to change the text, while its features remain readable (the unadapted drafter still drafts usefully, Table 2). Even perfect reconstruction leaves the drafter predicting the base model's text; only output supervision reduces this gap.
+- **Replaced target: the interface gap dominates.** The new model's features differ (here even in width), so the drafter cannot read them without a map. Its outputs stay close to the original's: the mapped drafter, which still imitates the original target, reaches native throughput in domain. Reconstruction restores the drafter's inputs regardless of what the text is about, so it keeps working outside the fitting domain, where output supervision collapses.
+- **Fine-tuned target: the output gap dominates.** A LoRA is trained to change the outputs, while its features remain readable (the unadapted drafter still drafts usefully, Table 2). Even perfect reconstruction leaves the drafter predicting the base model's outputs; only output supervision reduces this gap.
 
 Greedy decoding; paper values from the temperature-0 rows (Table 22):
 
@@ -22,6 +22,14 @@ Greedy decoding; paper values from the temperature-0 rows (Table 22):
 | | GSM8K (in domain) | × native drafter | **0.990** | 0.911 |
 | | Code (out of domain) | × native drafter | **0.828** | 0.385 |
 | | Chat (out of domain) | × native drafter | **0.891** | 0.558 |
+
+**Both gaps at once (ablation; the paper's recipe is unchanged).** A small AUF term on top of reconstruction helps slightly in domain and costs slightly out of domain; a large one hurts everywhere:
+
+| Objective (Qwen3-8B ← Qwen3-4B) | MATH | GSM8K | Code | Chat |
+|---|---:|---:|---:|---:|
+| Reconstruction | 0.993 | 0.979 | 0.831 | 0.867 |
+| + 0.1·AUF | 1.015 | 1.041 | 0.811 | 0.854 |
+| + 1·AUF | 0.988 | 0.932 | 0.593 | 0.693 |
 
 ## Weakness 2
 
