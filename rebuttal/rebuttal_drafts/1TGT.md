@@ -2,43 +2,26 @@ We thank the reviewer for the positive and thoughtful review, for recognizing th
 
 ## Weakness 1
 
-Based on our empirical results: **Feature alignment is the foundation when the target is replaced; output supervision is needed when the target is fine-tuned.** 
+**Feature alignment suffices when the new target writes nearly the same text as the original (a replaced model of the same family); output supervision is needed when the target's text itself has changed (a fine-tuned target).**
 
-A replaced target computes different features.
-Reconstruction maps them back into the space the drafter was trained on, and on same-family pairs the drafter's
-proposals are then accepted almost as often as the native drafter's (Table 3). 
+A drafted token is rejected when the drafter and the new target disagree. Let $d(\cdot,\cdot)$ be the probability that two next-token predictors disagree (total variation under sampling, top-token mismatch under greedy decoding). By the triangle inequality,
 
-A LoRA-fine-tuned target keeps nearly the
-same features but was trained to change its continuations, which no feature mapping can recover and thus output
-supervision is needed. The paper's objective comparison (Table 22) shows this split. For target replacement the fit uses
-NuminaMath (math) data, so MATH and GSM8K are in domain and Code and Chat are out of domain.
+$$d(p,\,q_{\hat c}) \;\le\; \underbrace{d(p,\,p^{o})}_{\text{output gap}} \;+\; \underbrace{d(p^{o},\,q_{c^{o}})}_{\text{native error}} \;+\; \underbrace{d(q_{c^{o}},\,q_{\hat c})}_{\text{interface gap}}$$
 
-All evaluations in this reply use greedy decoding (temperature 0), and every paper value is taken from the temperature-0 rows of Tables 3/4.
+where $p$ and $p^{o}$ are the new and original targets, and $q_{c^{o}}$ and $q_{\hat c}$ are the drafter reading the original and the mapped features. No map can change the native error. Reconstruction reduces the interface gap, which Proposition 1 bounds by the context error of Eq. 5; only training on the new target's own tokens reduces the output gap.
 
-| Setting | Workload | Metric | Feature reconstruction | Output supervision (AUF) |
+- **Replaced target: the interface gap dominates.** The new model's features differ (here even in width), so the drafter cannot read them without a map. Its text stays close to the original's: the mapped drafter, which still imitates the original target, reaches native throughput in domain. Reconstruction restores the drafter's inputs regardless of what the text is about, so it keeps working outside the fitting domain, where output supervision collapses.
+- **Fine-tuned target: the output gap dominates.** A LoRA is trained to change the text, while its features remain readable (the unadapted drafter still drafts usefully, Table 2). Even perfect reconstruction leaves the drafter predicting the base model's text; only output supervision reduces this gap.
+
+Greedy decoding; paper values from the temperature-0 rows (Table 22):
+
+| Setting | Workload | Metric | Reconstruction | Output supervision (AUF) |
 |---|---|---|---:|---:|
-| LoRA fine-tuning (3 Qwen3-4B targets, each fit on its own data) | HM over GSM8K, KiCad, NanoCoder | Throughput × unadapted drafter | 1.052 | **1.376** |
-| Target replacement (Qwen3-8B ← Qwen3-4B, NuminaMath fit) | MATH (in domain) | Throughput × native drafter | **0.998** | 0.884 |
-| | GSM8K (in domain) | Throughput × native drafter | **0.990** | 0.911 |
-| | Code (out of domain) | Throughput × native drafter | **0.828** | 0.385 |
-| | Chat (out of domain) | Throughput × native drafter | **0.891** | 0.558 |
-
-Reconstruction leads in domain and keeps working outside its fitting domain, where output supervision collapses.
-
-**Combining reconstruction and output supervision** On Qwen3-8B ← Qwen3-4B we trained reconstruction + λ·AUF jointly on one NuminaMath fit, with the
-same data, initialization, positions and schedule, and λ ∈ {0.1, 1} selected on a development
-split. The first and last rows also show that the split holds when only the loss changes. Throughput relative to the
-native drafter:
-
-| Objective | MATH | GSM8K | Code | Chat | HM | τ (geo. mean) |
-|---|---:|---:|---:|---:|---:|---:|
-| Reconstruction only | 0.993 | 0.979 | **0.831** | **0.867** | 0.912 | 5.05 |
-| Reconstruction + 0.1·AUF (selected) | **1.015** | **1.041** | 0.811 | 0.854 | **0.920** | **5.13** |
-| Reconstruction + 1·AUF | 0.988 | 0.932 | 0.593 | 0.693 | 0.767 | 4.48 |
-| AUF only | 0.937 | 0.963 | 0.485 | 0.681 | 0.710 | 4.13 |
-
-With λ = 0.1, a small output term raises acceptance length in domain (MATH and GSM8K) over reconstruction alone; while large output weight hurts everywhere. For target replacement, feature alignment is therefore the foundation,
-and adding a downweighted AUF supervision term at best matches target reconstruction in terms of throughput (~0.8% difference in speedup). 
+| Fine-tuned (3 Qwen3-4B LoRA targets) | HM over GSM8K, KiCad, NanoCoder | × unadapted drafter | 1.052 | **1.376** |
+| Replaced (Qwen3-8B ← Qwen3-4B, math fit) | MATH (in domain) | × native drafter | **0.998** | 0.884 |
+| | GSM8K (in domain) | × native drafter | **0.990** | 0.911 |
+| | Code (out of domain) | × native drafter | **0.828** | 0.385 |
+| | Chat (out of domain) | × native drafter | **0.891** | 0.558 |
 
 ## Weakness 2
 
