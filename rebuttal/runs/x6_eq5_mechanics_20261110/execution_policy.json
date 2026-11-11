@@ -1,0 +1,11 @@
+{
+ "preflight_authorized": true,
+ "fit_authorized": true,
+ "s1_authorized": true,
+ "s3_capture_authorized": true,
+ "s3_eval_authorized": true,
+ "dev_eval_authorized": true,
+ "s4_authorized": false,
+ "s4_analysis_authorized": false,
+ "note": "2026-11-10: X6 prepared by the X6 subagent (lead delegated flag setting after each passing audit). Every flag false. 2026-11-10 ~21:10 IST: tests/test_cpu.py 55/55 PASS (tests/cpu_test_result.json); preflight_authorized set by the X6 subagent. 2026-11-10 ~21:20: user reprioritization (README A1) before any output: S2 both/fused only, dev tau required, S4 dropped, S5 added; tests/test_cpu.py 87/87 PASS; preflight_authorized kept. 2026-11-10 ~21:40: preflight audit (job 63462) PASSED, releases written (validation/fit_*_release.json, s1, s3_capture); fit_authorized, s1_authorized, s3_capture_authorized set by the X6 subagent. 2026-11-10 ~21:50: dev-eval preflight (job 63461) audited (audit_eval_x6.py PASS; audit/eval_preflight_audit.json); canonical releases for both_s42/fused_s42 dev keys; dev_eval_authorized set by the X6 subagent. Seed-42 dev evals on node09 (T1o-relayed exports), 2 GPUs. 2026-11-11 ~10:05: the X6 subagent stopped (API limit); the lead took over. audit_x6.py --stage fits (job 63801) PASSED; audit_eval_x6.py released dev keys for the 8 X6 fits (40 keys in total); release_x6.py --stage s3_eval written; s3_eval_authorized set by the lead. Dev evals of the 8 X6 fits run on node08 (exports there)."
+}

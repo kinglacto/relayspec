@@ -1,0 +1,452 @@
+{
+  "passed": true,
+  "n": 89,
+  "ok": 89,
+  "results": [
+    {
+      "test": "initial_maps shim seed 42 == initial_maps(seed)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "shuffle shim seed 42 == Random(seed+epoch)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "audit expected_order seed 42",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "initial_maps shim seed 43 == initial_maps(seed)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "shuffle shim seed 43 == Random(seed+epoch)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "audit expected_order seed 43",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "initial_maps shim seed 44 == initial_maps(seed)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "shuffle shim seed 44 == Random(seed+epoch)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "audit expected_order seed 44",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "seed 42 full-size maps bit-identical to paper",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "seed 42 order identical to paper",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "seed 43 maps differ from seed 42",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "shim refuses non-paper seed argument",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "first-update loss bit-identical seed 42 (both)",
+      "passed": true,
+      "detail": "(tensor(4.1453), tensor(4.1453))"
+    },
+    {
+      "test": "first-update grad bit-identical seed 42 (both)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "first-update loss bit-identical seed 42 (per_stream)",
+      "passed": true,
+      "detail": "(tensor(2.2530), tensor(2.2530))"
+    },
+    {
+      "test": "first-update grad bit-identical seed 42 (per_stream)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "first-update loss bit-identical seed 42 (fused)",
+      "passed": true,
+      "detail": "(tensor(1.8922), tensor(1.8922))"
+    },
+    {
+      "test": "first-update grad bit-identical seed 42 (fused)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell both_s43 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal'], [])"
+    },
+    {
+      "test": "both_s43 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell both_s44 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal'], [])"
+    },
+    {
+      "test": "both_s44 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell both_n2048 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal', 'recipe'], ['examples'])"
+    },
+    {
+      "test": "both_n2048 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell both_n4096 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal'], [])"
+    },
+    {
+      "test": "both_n4096 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell fused_s43 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal'], [])"
+    },
+    {
+      "test": "fused_s43 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell fused_s44 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal'], [])"
+    },
+    {
+      "test": "fused_s44 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell fused_n2048 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal', 'recipe'], ['examples'])"
+    },
+    {
+      "test": "fused_n2048 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "injected cell fused_n4096 differs only in id/rebuttal(/examples)",
+      "passed": true,
+      "detail": "(['id', 'rebuttal'], [])"
+    },
+    {
+      "test": "fused_n4096 updates rule 3n/8",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "cells unique",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract both_s43",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract both_s44",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract both_n2048",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract both_n4096",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract fused_s43",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract fused_s44",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract fused_n2048",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "arm contract fused_n4096",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "stage contract s1",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "stage contract s3_capture",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "stage contract s3_eval",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "stage contract s4_analysis",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "jobs rendered",
+      "passed": true,
+      "detail": "28"
+    },
+    {
+      "test": "bash -n a_fits_audit.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_both_n2048.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_both_n4096.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_both_s42.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_both_s42_n09.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_both_s43.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_both_s44.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_fused_n2048.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_fused_n4096.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_fused_s42.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_fused_s42_n09.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_fused_s43.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n d_fused_s44.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_both_n2048.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_both_n4096.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_both_s43.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_both_s44.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_fused_n2048.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_fused_n4096.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_fused_s43.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n f_fused_s44.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n p1_fit_preflight.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n p2_analysis_preflight.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n p3_preflight_audit.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n p4_eval_preflight.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n s1_spectra.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n s3_capture.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "bash -n s3_errors.sbatch",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "test": "x6_eval translate both_s42",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/t1_objectives_20261107/runs/T1_mse25_n16384_e3_lr0.001/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate fused_s42",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/t1_objectives_20261107/runs/T1_mse25_n16384_e3_lr0.001_eq5fused/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate both_s43",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n16384_e3_lr0.001_x6s43/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate both_s44",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n16384_e3_lr0.001_x6s44/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate both_n2048",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n2048_e3_lr0.001_x6/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate both_n4096",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n4096_e3_lr0.001_x6/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate fused_s43",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n16384_e3_lr0.001_eq5fused_x6s43/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate fused_s44",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n16384_e3_lr0.001_eq5fused_x6s44/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate fused_n2048",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n2048_e3_lr0.001_eq5fused_x6/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval translate fused_n4096",
+      "passed": true,
+      "detail": "['evaluate.py', '--pair', 'T1', '--task', 'math', '--method', 'mapped', '--checkpoint', 'rebuttal/runs/x6_eq5_mechanics_20261110/runs/T1_mse25_n4096_e3_lr0.001_eq5fused_x6/export/overrides.safetensors', '--temperature', '0', '--timing-pass', '0', '--worker', '0', '--workers', '4']"
+    },
+    {
+      "test": "x6_eval dev case + canonical evaluator",
+      "passed": true,
+      "detail": "{'target': 'model_staging/dflash_qwen3_8b/target', 'adapter': None, 'tokenizer': 'model_staging/dflash_qwen3_8b/target', 'draft': 'model_staging/dflash_qwen3_4b/draft', 'source_model': 'model_staging/dflash_qwen3_4b/target', 'layers': [1, 9, 17, 25, 33], 'eval': 'experiments/dflash_phase2_20260913/data/workloads/qwen/code_development.json', 'warmup': 'experiments/dflash_phase2_20260913/data/workloads/qwen/warmup.json', 'pair': 'T1', 'cohort': 'development_rows_0_mod_4_t1o_e5_lambda_selection'}"
+    },
+    {
+      "test": "s3 sequences sha256",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}
