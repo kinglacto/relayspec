@@ -10,7 +10,7 @@ $$d(p,\,q_{\hat c}) \;\le\; \underbrace{d(p,\,p^{o})}_{\text{output gap}} \;+\; 
 
 where $p$ and $p^{o}$ are the new and original targets, and $q_{c^{o}}$ and $q_{\hat c}$ are the drafter reading the original and the mapped features. No map can change the native error. Reconstruction reduces the interface gap, which the paper bounds by the context error of Eq. 5 (Appendix G, Proposition 1); only training on the new target's own tokens reduces the output gap.
 
-- **Replaced target: the interface gap dominates.** The new model's features differ (here even in width), so the drafter cannot read them without a map. Its outputs stay close to the original's: the mapped drafter, which still imitates the original target, reaches native throughput in domain. Reconstruction restores the drafter's inputs regardless of what the text is about, so it keeps working outside the fitting domain, where output supervision collapses.
+- **Replaced target: the interface gap dominates.** The new model's features differ (here even in width), so the drafter cannot read them without a map. Its outputs stay close to the original's: the mapped drafter, which still imitates the original target, reaches native throughput in domain. Reconstruction restores the drafter's inputs regardless of the prompt's domain, so it keeps working outside the fitting domain, where output supervision collapses.
 - **Fine-tuned target: the output gap dominates.** A LoRA is trained to change the outputs, while its features remain readable (the unadapted drafter still drafts usefully, Table 2). Even perfect reconstruction leaves the drafter predicting the base model's outputs; only output supervision reduces this gap.
 
 Greedy decoding; paper values from the temperature-0 rows (Table 22):
