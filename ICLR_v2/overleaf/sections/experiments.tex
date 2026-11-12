@@ -62,6 +62,12 @@ RelaySpec maps + drafter LoRA & 89.1 & \textbf{1.039} & \textbf{1.101} & \textbf
 \end{tabular}
 \end{revblock}
 \end{table}
+
+\subsection{Architecture and objective ablations}\label{sec:ablations}
+\begin{revblock}
+\textbf{An equivalent parameterization.}
+The maps and a direct update of the fusion are equivalent for targets of the same width (Section~\ref{sec:method-inputs}). When each is trained with its own learning rate, selected on held-out prompts, they give similar throughput (HM 1.440 and 1.443, Table~\ref{tab:tuned-direct}). Appendix~\ref{app:equivalence} gives the learning rate sweep.
+\end{revblock}
 \begin{table}[!htbp]\centering
 \caption{\rev{Speedup over the unadapted drafter on the Qwen3-4B LoRA targets, each form with its own learning rate, tuned on a held-out set with a log-space sweep (mean of two fits over two different training subsets). Both forms have the same number of trained parameters.}}
 \label{tab:tuned-direct}
@@ -74,12 +80,6 @@ Direct update $F_i+D_i$ & 1.326 & 2.341 & 1.113 & 1.443\\\bottomrule
 \end{tabular}
 \end{revblock}
 \end{table}
-
-\subsection{Architecture and objective ablations}\label{sec:ablations}
-\begin{revblock}
-\textbf{An equivalent parameterization.}
-The maps and a direct update of the fusion are equivalent for targets of the same width (Section~\ref{sec:method-inputs}). When each is trained with its own learning rate, selected on held-out prompts, they give similar throughput (HM 1.440 and 1.443, Table~\ref{tab:tuned-direct}). Appendix~\ref{app:equivalence} gives the learning rate sweep.
-\end{revblock}
 
 \textbf{A nonlinear map.}
 Adding a nonlinear branch to each map, an MLP $W_ih+B_i\operatorname{SiLU}(A_ih)$~\citep{elfwing2018silu} with bottleneck width 256, gives no consistent benefit. It trails the linear maps on five of seven workloads and cannot be merged into the fusion projection (Appendix~\ref{app:nonlinear}).
