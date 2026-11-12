@@ -4,29 +4,33 @@ We thank the reviewer for the positive and thoughtful review, for recognizing th
 
 Based on our empirical results we find that **feature reconstruction is sufficient when a same-family target replaces the original; output supervision is needed when the target is fine-tuned.**
 
-A replaced target computes different features and reconstruction maps them back into the space that the drafter was trained on, so the drafter predicts similar to how it did with its original target; and on same-family pairs this reaches near-native throughput since next-token predictions align at most positions. Because it matches features rather than outputs, its gains hold out of domain as well.
+A replaced target computes different features and reconstruction maps them back into the space that the drafter was trained on, so the drafter predicts tokens similar to how it did with its original target. On same-family pairs this reaches near-native throughput since next-token predictions align at most positions. Because it matches features rather than outputs, its gains hold out of domain as well.
 
 A LoRA-fine-tuned target was trained to change its token predictions, which no feature mapping can recover and thus output
-supervision is needed. The paper's objective comparison (Table 22) shows this split. For target replacement the fit uses
-NuminaMath (math) data, so MATH and GSM8K are in domain and Code and Chat are out of domain.
+supervision is needed.
 
+A direct comparison of the two losses below illustrates this.
 All evaluations in this reply use greedy decoding (temperature 0).
 
-Throughput relative to the unadapted drafter (LoRA fine-tuning) and to the native drafter (target replacement):
+For LoRA targets, AUF is 31% faster than reconstruction loss. Throughput relative to the unadapted drafter.
 
 | Setting | Workload | Feature reconstruction | Output supervision (AUF) |
 |---|---|---:|---:|
-| LoRA fine-tuning (3 Qwen3-4B targets, each fit on its own data) | HM over GSM8K, KiCad, NanoCoder | 1.052 | **1.376** |
-| Target replacement (Qwen3-8B ← Qwen3-4B, NuminaMath fit) | MATH (in domain) | **0.998** | 0.884 |
-| | GSM8K (in domain) | **0.990** | 0.911 |
-| | Code (out of domain) | **0.828** | 0.385 |
-| | Chat (out of domain) | **0.891** | 0.558 |
+| LoRA fine-tuning | HM over GSM8K, KiCad, NanoCoder | 1.052 | **1.376** |
 
-Reconstruction leads in domain and keeps working outside its fitting domain where output supervision collapses.
+
+For cross-model targets (Qwen3-8B ← Qwen3-4B, NuminaMath fit), only the loss changed (trained on 8,192 trajectories). Position coverage is a characteristic of each loss, not a setting to be held fixed. Reconstruction supervises features at 25% of positions, while AUF supervises 32 anchors per sequence, each of which represents a full drafted block of 16 tokens (of which, 15 tokens receive a loss). AUF therefore received twice the training compute. Throughput relative to the native drafter:
+
+| Loss | Supervised per sequence | MATH (in domain) | GSM8K (in domain) | Code (out of domain) | Chat (out of domain) | Training time |
+|---|---:|---:|---:|---:|---:|---:|
+| Reconstruction (25% of positions) | ≈ 330 tokens (feature matched) | **0.993** | **0.979** | **0.831** | **0.867** | **15 min** |
+| AUF (32 anchors) | 480 tokens (32 blocks × 15) | 0.937 | 0.963 | 0.485 | 0.681 | 30 min |
+
+With only the loss changed, reconstruction beats AUF in domain and stays far ahead out of domain, even though AUF received twice the training compute.
 
 ## Weakness 2
 
-We thank the reviewer for this question which lead to strengthening the justification of the objective term and overall soundness of the paper.
+We thank the reviewer for this question which led to strengthening the justification of the objective term and overall soundness of the paper.
 
 We found that **matching each feature stream is mainly for transfer performance, not stability.** Fused-context-only loss is already stable; adding the per-stream term gave a small acceptance gain that is larger than the seed-to-seed noise and also serves as a regulariser to prevent the per-stream vector's norm from increasing. 
 
@@ -50,7 +54,7 @@ Mean over 3 seeds:
 | Both terms (Eq. 5) | 2.7 | 0.70 |
 | Per-stream only | 55.7 | 1.67 |
 
-**The per-stream term acts as a regularizer.** RMSNorm normalises the scale of the fused vector so the fused term does not see its scale. With the fused term alone, nothing stops the maps from learning updates that increases the scale of the learned projections; infact, the per-stream outputs and the fused context vector became ~5x without the per-stream term.
+**The per-stream term acts as a regularizer.** RMSNorm normalises the scale of the fused vector so the fused term does not see its scale. With the fused term alone, nothing stops the maps from learning updates that increase the scale of the learned projections; in fact, the per-stream outputs and the fused context vector became ~5x without the per-stream term.
 
 Norm of the fused vector before RMSNorm, relative to the original target's for the same token (median over held-out tokens):
 
@@ -107,7 +111,7 @@ close to the in-domain fits:
 | GSM8K | **0.710** | **0.710** (NuminaMath) | 0.709 |
 | LiveCodeBench | 0.653 | 0.950 (CodeAlpaca) | **0.960** |
 | CodeAlpaca | 0.512 | 0.761 (CodeAlpaca) | **0.767** |
-| Chat | 0.527 | **0.671** (UltraFeedback) | 0.661 |
+| Chat | 0.527 | **0.665** (UltraFeedback) | 0.652 |
 
 On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the native drafter:
 
