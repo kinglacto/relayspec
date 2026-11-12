@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage{rebuttalstyle}
+\rheader{General response to all reviewers}
+
+\newcommand{\SDtwo}{SD\textsuperscript{2}}
+\newcommand{\gpskip}{5.0pt}
+\newif\ifedited\editedtrue
+\addtolength{\footskip}{8.37pt}
+\setlength{\parskip}{\gpskip}
+\newcommand{\titleadj}{0pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=7.9pt,parsep=0pt,topsep=0pt,label={\color{rsblue}\small$\blacktriangleright$}}
+\setlist[enumerate]{leftmargin=17.5pt,itemsep=7.9pt,parsep=0pt,topsep=0pt}
+
+
+\begin{document}
+\rtitle{General Response to All Reviewers}
+\vspace{\titleadj}
+
+We thank all four reviewers for their thoughtful and detailed reviews. We are glad that Reviewer UbxB found RelaySpec ``a practically useful adaptation interface'', Reviewer 24zd saw ``the finding that linear adaptation at the target--drafter interface can recover substantial performance'' as its ``strongest contribution'', Reviewer 1TGT recognized drafter reuse as ``a meaningful way to reduce training and maintenance costs'', and Reviewer aBh8 found our choice of loss for the two settings ``well argued and backed by ablation''. Their questions led to several new experiments, summarized below with the paper changes and answered in full in each reply.
+
+\textbf{Our contribution}
+
+\textbf{Linear transformations of features are enough to reuse a drafter across models:} the hidden features of one model can be mapped linearly onto the features a frozen drafter was trained on, and this alone keeps the drafter fast. A Qwen3-4B DFlash drafter reused for Qwen3-8B reaches 99.4\% of the native drafter's throughput on Spec-Bench, and even a closed form least squares fit with no training reaches 0.90 of its speed. How the linear map is parameterized is secondary, and any equivalent linear form would do.
+
+\textbf{One frozen drafter serves different models and their fine tunes:} the same maps reuse a drafter for other models and adapt it to LoRA fine tunes. As the drafter never changes, \textbf{one copy serves models of different sizes at once}. Drafter LoRA, \SDtwo{} and OmniDraft cannot do this on their own, because \textbf{a new model's hidden width does not match the drafter's input}, while \textbf{our maps bridge the two widths}.
+
+\textbf{New results}
+\begin{enumerate}
+\ifedited
+\item \textbf{The maps and a direct update of the fusion are mathematically equivalent.} Reviewers UbxB and 24zd suggested tuning the direct update separately, which showed that the two forms are equivalent. All fusion blocks are full rank, so $D_i = F_i(W_i - I)$ turns one form into the other, and tuned separately the two match (HM 1.440 vs 1.443). This does not lessen our contribution: the core finding is that a linear transformation is enough, and both are equivalent ways to apply it. We have also added the direct update to the paper as an equivalent parameterization of RelaySpec.
+\else
+\item \textbf{The maps and a direct update of the fusion are mathematically equivalent.} Reviewers UbxB and 24zd suggested tuning the direct update separately, which showed that the two forms are equivalent. All fusion blocks are full rank, so $D_i = F_i(W_i - I)$ turns one form into the other, and tuned separately the two match (HM 1.440 vs 1.443). This does not lessen our contribution: the core finding is that a linear transformation is enough, and both are equivalent ways to apply it. The only difference is a minor practical one: the maps keep their best learning rate at the paper's default, while the direct update's depends on the scale of the drafter's fusion weights.
+\fi
+\item \textbf{A drafter LoRA alone cannot connect a different model.} As Reviewer aBh8 suggested, we compared against LoRA-tuning the drafter itself. With a fixed projection in front, it keeps at most 0.344 of the native drafter's speed, and 0.696 when the projection is trained jointly with it, against 0.912 for our maps and 0.983 with a drafter LoRA added. \SDtwo{} and OmniDraft would need the full 582M parameter drafter retrained per model, against 52.4M for our maps.
+\item \textbf{Serving different models from one drafter.} Following Reviewer aBh8's point on multi-target serving, we served different models from one frozen drafter. In vLLM, one frozen Qwen3-4B DFlash drafter served Qwen3-4B, a LoRA fine tune of it and Qwen3-8B together, 2.91\x{} to 3.83\x{} faster than autoregressive decoding.
+\item \textbf{Independent checks of transfer on fresh prompts.} Reviewers UbxB, 24zd and 1TGT asked whether the transfer results hold beyond the development prompts and fitting domains. On prompts never used anywhere, in all three directions, code included, all but one result match the original prompts within 0.02 or exceed them. One mixed fit per pair stays close to in-domain fits and reaches 0.994, 0.946 and 0.705 of the native drafter on all of Spec-Bench (2.49\x, 2.46\x{} and 1.83\x{} over autoregressive decoding).
+\item \textbf{Baselines with the same loss, and more LoRA targets.} Reviewer aBh8 asked whether the baselines used the same loss and whether our gains depend on KiCad. Retrained with AUF over 3 seeds, RelaySpec stays on par with or slightly ahead of \SDtwo{} and OmniDraft (HM 1.433 vs 1.406 and 1.366) while training 19\x{} fewer parameters than \SDtwo. Two new LoRA targets, chosen by a fixed rule in advance, gave 2.42\x{} (NACHA) and 1.36\x{} (medical).
+\item \textbf{Ablations that change only the loss.} Reviewers 24zd and 1TGT asked what each loss and each term of Eq.~5 contributes. With the data, initialization, schedule and learning rate fixed, and each loss on its own positions, reconstruction beats AUF for transfer (HM 0.912 vs 0.710). Changing only the terms of Eq.~5, both terms together work best, and the per-stream term keeps the scale of the maps in check.
+\item \textbf{Choosing a drafter.} Reviewer 1TGT asked how to choose among available drafters. A same-family drafter is a good default, and a closed form fit ranks candidates before any training.
+\end{enumerate}
+
+\textbf{Changes to the paper}
+\begin{itemize}
+\item \textbf{Contribution:} rewritten around the finding that linear feature maps are enough to reuse a drafter.
+\item \textbf{Theory and ablations:} the equivalence, the fusion ranks, the tuned comparison, the learning rate sweep, and the loss-only and Eq.~5 ablations.
+\item \textbf{Different models:} the drafter LoRA experiment with a jointly trained projection, fresh prompts in all three directions, mixed fits for all three pairs, the design choices made on evaluation prompts, and how to choose a drafter.
+\item \textbf{LoRA targets, baselines and serving:} the drafter LoRA comparison in the main paper, two new targets, the AUF baselines, and serving different models as the main serving result.
+\end{itemize}
+
+We have added all of these to the paper. The method and the main experiments are unchanged. We welcome further questions.
+
+\end{document}
