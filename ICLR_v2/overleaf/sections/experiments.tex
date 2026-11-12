@@ -31,12 +31,6 @@ Figure~\ref{fig:scaling-main} varies the number of training examples and anchors
 \caption{Supervision scaling (single-request). The left and middle panels vary training examples and anchors for the LoRA-fine-tuned Qwen3-4B targets. Dashed lines train LoRA on the drafter instead of maps. The right panel shows cross-model transfer Qwen3-8B $\leftarrow$ Qwen3-4B with NuminaMath fits and 25\% of positions supervised. Details: Appendices~\ref{app:scaling} and~\ref{app:audit-scaling}.}
 \label{fig:scaling-main}
 \end{figure}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\linewidth]{figures/relayspec_serving_multimodel.pdf}
-\caption{\rev{vLLM serving of Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B from one frozen Qwen3-4B DFlash drafter. Details: Appendix~\ref{app:multimodel}.}}
-\label{fig:multimodel}
-\end{figure}
 
 \subsection{What does adaptation cost?}\label{sec:cost}
 With the chosen recipes, a fit takes 4.6 minutes on average on two L40S GPUs for LoRA targets (0.15 GPU-hours) and 18.0 minutes for cross-model transfer (0.60 GPU-hours) excluding rollout generation and feature extraction (Appendix~\ref{app:costs}).
@@ -94,6 +88,12 @@ With three input maps on a frozen EAGLE-3 drafter, throughput on the LoRA-fine-t
 
 \subsection{\rev{Serving different models from one drafter}}\label{sec:serving}
 \rev{In vLLM~\citep{kwon2023vllm}, one frozen Qwen3-4B DFlash drafter serves Qwen3-4B, its NanoCoder LoRA and Qwen3-8B together, with each request routed to its target and map. From 1 to 32 concurrent clients, aggregate throughput is 2.91--3.83$\times$ that of AR (Figure~\ref{fig:multimodel}). A drafter LoRA, SD$^2$ and OmniDraft cannot serve Qwen3-8B from this drafter, because its hidden width differs. When the same drafter serves three LoRA fine-tunes of Qwen3-4B, aggregate throughput at 32 clients is 1.77$\times$ that of the unadapted drafter (Appendix~\ref{app:audit-serving}).}
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/relayspec_serving_multimodel.pdf}
+\caption{\rev{vLLM serving of Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B from one frozen Qwen3-4B DFlash drafter. Details: Appendix~\ref{app:multimodel}.}}
+\label{fig:multimodel}
+\end{figure}
 
 \subsection{A second GPU architecture}\label{sec:spark}
 On a DGX Spark (NVIDIA GB10, Blackwell), the same Qwen3-4B LoRA-target maps speed up the unadapted drafter by 1.40$\times$, 2.07$\times$ and 1.11$\times$ on GSM8K, KiCad and NanoCoder, matching the L40S results (1.41$\times$, 2.09$\times$ and 1.09$\times$, see Appendix~\ref{app:spark}).
