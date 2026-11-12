@@ -1,12 +1,10 @@
-## General Response to All Reviewers
-
 We thank all reviewers for their thoughtful reviews and the new experiments their questions led to.
 
 **Our contribution and the strengths the reviewers noted**
 
-- **A linear transformation of a model's hidden features is enough to reuse a frozen drafter across model sizes, families and fine tunes.** Reviewer 24zd called this finding the paper's "strongest contribution", and Reviewer 1TGT saw drafter reuse as "a meaningful way to reduce training and maintenance costs".
+- **A linear transformation of a model's hidden features is enough to reuse a frozen drafter across model sizes, families and fine tunes.** Reviewer 24zd called this finding the paper's **"strongest contribution"**, and Reviewer 1TGT saw drafter reuse as **"a meaningful way to reduce training and maintenance costs"**.
 
-- **The reviewers found our experimental study comprehensive and convincing.** Reviewer UbxB noted that it is "more substantial than the simplicity of the method might suggest", and Reviewer 24zd that it "goes beyond an isolated improvement over an unadapted baseline", spanning two drafter families, comparisons with adaptation baselines and alternative components, and concurrent serving. Reviewer aBh8 found our choice of loss "well argued and backed by ablation".
+- **The reviewers found our experimental study comprehensive and convincing.** Reviewer UbxB noted that it is **"more substantial than the simplicity of the method might suggest"**, and Reviewer 24zd that it **"goes beyond an isolated improvement over an unadapted baseline"**, spanning two drafter families, comparisons with adaptation baselines and alternative components, and concurrent serving. Reviewer aBh8 found our choice of loss **"well argued and backed by ablation"**.
 
 **What the new experiments show**
 
@@ -18,7 +16,7 @@ We thank all reviewers for their thoughtful reviews and the new experiments thei
 
 **New results added to the paper**
 
-1. **The maps and a direct update of the fusion are equivalent, and this is an important addition to the paper.**
+1. **The maps and a direct update of the fusion are equivalent, an important addition to the paper.**
    - Reviewers UbxB and 24zd pointed us to this equivalence and suggested that we tune the direct update separately.
    - Every fusion block of our drafters has full rank, so either form can be turned into the other.
    - When each form is tuned with its own learning rate, the two perform the same (HM 1.440 vs 1.443).
