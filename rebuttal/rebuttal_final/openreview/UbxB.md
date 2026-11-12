@@ -16,7 +16,7 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 |---|---:|---:|---:|---:|
 | Qwen3-4B DFlash | 5 | 2,560 × 2,560 | 2,560 (full) | $3.6{\times}10^{4}$ to $1.2{\times}10^{6}$ |
 | Qwen3-8B DFlash | 5 | 4,096 × 4,096 | 4,096 (full) | $2.2{\times}10^{5}$ to $1.6{\times}10^{6}$ |
-| Llama-3.1-8B DFlash | 5 | 4,096 × 4,096 | 4,096 (full) | $1.8{\times}10^{4}$ to $8.7{\times}10^{5}$ |
+| Llama3.1-8B DFlash | 5 | 4,096 × 4,096 | 4,096 (full) | $1.8{\times}10^{4}$ to $8.7{\times}10^{5}$ |
 
 - **When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table B):** As you suggested, the Table 21 gap was an optimization effect of the shared learning rate, not a difference between the two forms. We have replaced the single learning rate comparison in the paper with this tuned comparison.
 
@@ -65,11 +65,11 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 | CodeAlpaca → CodeAlpaca | 0.929 | 0.946 | 4.92 | 4.92 | −0.017 |
 | CodeAlpaca → LiveCodeBench | 0.912 | 0.891 | 5.50 | 5.49 | +0.021 |
 
-- **One fit on mixed math, code and chat data removes most of the dependence on the fitting domain:** a mixed fit has the same size and number of updates as a per-workload fit, with a third of the data from each domain. All mixed fits use the prompts of Table 5. Evaluated on the original Tables 3/4 prompts (Tables F and G), it comes close to the in-domain fit on every workload without knowing the workload in advance even though each domain gets only a third of the in-domain fit's data (a control that matches compute and training time). On all 480 Spec-Bench prompts, one mixed fit per pair stays close to the native drafter (Table H).
+- **One fit on mixed math, code and chat data removes most of the dependence on the fitting domain:** a mixed fit has the same size and number of updates as a per-workload fit, with a third of the data from each domain. All mixed fits use the mixed fitting data of Appendix B.1 (as for Table 5). Evaluated on the original Tables 3/4 prompts (Tables F and G), it comes close to the in-domain fit on every workload without knowing the workload in advance even though each domain gets only a third of the in-domain fit's data (a control that matches compute and training time). On all 480 Spec-Bench prompts, one mixed fit per pair stays close to the native drafter (Table H).
 
 **Table F (new).** Qwen3-4B ← Qwen3-8B, original prompts of Tables 3/4: throughput relative to the native drafter, in-domain fits against one mixed fit. Bold: better of the two.
 
-| Workload | In-domain fit (paper table 3) | Mixed fit | Mixed − in-domain |
+| Workload | In-domain fit (paper Table 3) | Mixed fit | Mixed − in-domain |
 |---|---:|---:|---:|
 | MATH | **0.965** (NuminaMath) | 0.929 | −0.036 |
 | GSM8K | **0.960** (NuminaMath) | 0.940 | −0.020 |

@@ -4,11 +4,11 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 
 - **Our main contribution is a method that works across model sizes, families and fine tunes. We show that a linear transformation between features suffices. Drafter LoRA cannot do this for targets with a different hidden dimension:** (e.g. Qwen3-4B drafter, width 2,560 → Qwen3-8B, width 4,096). Behind a random frozen projection it keeps only 0.344 of the native speed and 0.696 when the projection is trained jointly with it (AUF loss) against 0.912 for RelaySpec maps alone (Table A).
 
-- **The two combine well:** maps fitted in closed form (per stream term of eq. 5) and then frozen, with a drafter LoRA trained on top with AUF, reaches 0.983 (0.973 with gradient-descent learned maps instead): about 8% faster than maps alone but costs 70% more parameters. Since it is built on maps, we see this as a variant of RelaySpec. Most of the gains, however, come from the maps alone. When a projection (Xavier initialisation) and the drafter LoRA are jointly trained with AUF, the result is about 24% slower than RelaySpec maps alone despite the same 70% increase in parameter count.
+- **The two combine well:** maps fitted in closed form (per stream term of Eq. 5) and then frozen, with a drafter LoRA trained on top with AUF, reaches 0.983 (0.973 with gradient-descent learned maps instead): about 8% faster than maps alone but costs 70% more parameters. Since it is built on maps, we see this as a variant of RelaySpec. Most of the gains, however, come from the maps alone. When a projection (Xavier initialization) and the drafter LoRA are jointly trained with AUF, the result is about 24% slower than RelaySpec maps alone despite the same 70% increase in parameter count.
 
 - Thank you for leading us to this; we have added it and its ablations to the paper (Table A).
 
-**Table A. Qwen3-4B DFlash -> Qwen3-8B target.** Every row is fitted on the same 8,192 NuminaMath trajectories, so MATH and GSM8K are in domain and Code and Chat are out of domain. The maps are trained with our reconstruction loss (closed form: its per-stream term by least squares; gradient descent: both terms) unless marked AUF. The drafter LoRA (r128) is trained with AUF. Throughput relative to native drafter:
+**Table A. Qwen3-8B ← Qwen3-4B DFlash.** Every row is fitted on the same 8,192 NuminaMath trajectories, so MATH and GSM8K are in domain and Code and Chat are out of domain. The maps are trained with our reconstruction loss (closed form: its per-stream term by least squares; gradient descent: both terms) unless marked AUF. The drafter LoRA (r128) is trained with AUF. Throughput relative to native drafter:
 
 | What is in front of the frozen fusion | Drafter LoRA | Trained params | MATH (in domain) | GSM8K (in domain) | Code (out of domain) | Chat (out of domain) | HM × native |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -68,7 +68,7 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 
 - **The baselines previously used their own losses. We have now retrained them with the same loss (AUF) and RelaySpec still stays on par or slightly ahead with 19× fewer parameters than SD²:** We used AUF over 3 seeds and kept everything else unchanged. RelaySpec is ahead on KiCad, on par on GSM8K and marginally behind on NanoCoder (Table E).
 
-- **The biggest advantage over SD² and OmniDraft is the cross-model case: for a different model with a different hidden dimension, neither applies:** SD² leaves the drafter's input layer unchanged so it still expects the old width, and OmniDraft bridges models through their vocabularies which does not give DFlash the hidden states it needs. **The only option is to retrain the full drafter for each new model (582M parameters), against 52.4M parameters (for the Qwen3-4B → Qwen3-8B pair) of our maps.**
+- **The biggest advantage over SD² and OmniDraft is the cross-model case. For a different model with a different hidden dimension, neither applies to a DFlash drafter:** SD² leaves the drafter's input layer unchanged so it still expects the old width, and OmniDraft bridges models through their vocabularies which does not give DFlash the hidden states it needs. **The only option is to retrain the full drafter for each new model (582M parameters), against 52.4M parameters (for the Qwen3-8B ← Qwen3-4B pair) of our maps.**
 
 **Table E.** Speedup over the unadapted drafter on LoRA fine tunes of Qwen3-4B, mean $\pm$ standard deviation over 3 seeds.
 
@@ -83,6 +83,6 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 | **RelaySpec (linear maps)** | AUF | 32.8M | **1.400** ±.014 | **2.154** ±.106 | 1.093 ±.017 | **1.433** ±.023 |
 
 - **The loss matters for the baselines:** with AUF, SD² with drafter fine tuning and OmniDraft come closer, while SD² with a frozen drafter does not gain.
-- **All rows of Table E come from the same runs:** RelaySpec was refitted and timed together with the retrained baselines so the rows are directly comparable. We have updated the paper with these rows.
+- **The AUF baselines and RelaySpec were refitted and timed together in new runs**, so they are directly comparable. The original-loss rows are from Table 6 of the paper. We have updated the paper with these rows.
 
 We hope these answers address your concerns. We are happy to clarify anything further.
