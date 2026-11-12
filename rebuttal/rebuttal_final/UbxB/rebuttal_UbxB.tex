@@ -82,7 +82,7 @@ Direct update & 5.78 & 6.14 & 6.62 & \textbf{7.09} & 7.04 \\
 \begin{reviewbox}{Reviewer, Weakness 2}Second, the strongest cross-model claims need more independent evaluation. Appendix A.2 explicitly states that the evaluation prompts in Tables 3–4 were used during method development. The fresh-prompt check is reassuring, but it covers only MATH and Chat for Qwen3-8B ← Qwen3-4B; it does not independently test code or the reverse/cross-family transfers. The limitation matters because transfer is sensitive to the fitting domain: for example, a NuminaMath fit achieves 0.777× native throughput on CodeAlpaca for that pair (Table 4), while cross-family transfer can fall substantially further below native. Thus, the near-native result is well supported for matched fitting conditions, but less so as a general claim about transfer.\end{reviewbox}
 
 \begin{itemize}
-\item We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that \textbf{RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:} on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Tables 3.
+\item We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that \textbf{RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:} on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Table 3.
 \end{itemize}
 
 \textbf{Table D (new).} Throughput relative to the native drafter on the fresh cohorts and on the original prompts.
@@ -90,7 +90,7 @@ Direct update & 5.78 & 6.14 & 6.62 & \textbf{7.09} & 7.04 \\
 \begin{center}\small\adjustbox{max width=\linewidth}{%
 \begin{tabular}{lrrrr}
 \toprule
-\textbf{Pair} & \textbf{\makecell[b]{Fit →\\evaluation set}} & \textbf{Fresh prompts} & \textbf{\makecell[b]{Original prompts\\(paper, Tables 3)}} & \textbf{\makecell[b]{Fresh −\\original}} \\
+\textbf{Pair} & \textbf{\makecell[b]{Fit →\\evaluation set}} & \textbf{Fresh prompts} & \textbf{\makecell[b]{Original prompts\\(paper, Table 3)}} & \textbf{\makecell[b]{Fresh −\\original}} \\
 \midrule
 Qwen3-8B ← Qwen3-4B & CodeAlpaca → CodeAlpaca & 0.947 & 0.936 & +0.011 \\
  & CodeAlpaca → LiveCodeBench & 0.956 & 0.964 & −0.008 \\

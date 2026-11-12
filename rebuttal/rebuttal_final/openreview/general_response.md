@@ -10,12 +10,11 @@ We thank all reviewers for their thoughtful reviews and the new experiments thei
 
 **What the new experiments show**
 
-- **The new experiments confirm our claims and address the reviewers' main concerns.**
-  - The transfer results hold on fresh prompts and with mixed fitting data in all three directions.
-  - RelaySpec gains on two new LoRA targets and stays on par with or ahead of the baselines under the same loss.
-  - One frozen drafter serves models of different sizes at the same time, which drafter LoRA methods cannot do.
-  - The loss-only ablations confirm which loss works best in each setting.
-  - Training the fusion $F_i$ directly and training maps $W_i$ in front of it are equivalent, since every fusion block has full rank, and both perform the same when tuned.
+- The transfer results hold on fresh prompts and with mixed fitting data in all three directions.
+- RelaySpec gains on two new LoRA targets and stays on par with or ahead of the baselines under the same loss.
+- One frozen drafter serves models of different sizes at the same time, which drafter LoRA methods cannot do.
+- The loss-only ablations confirm which loss works best in each setting.
+- Training the fusion $F_i$ directly and training maps $W_i$ in front of it are equivalent, since every fusion block has full rank, and both perform the same when tuned.
 
 **New results added to the paper**
 
@@ -39,7 +38,7 @@ We thank all reviewers for their thoughtful reviews and the new experiments thei
    - A single fit on mixed data per model pair stays close to the in-domain fits on the original prompts, and reaches 0.994, 0.946 and 0.705 of the native drafter on Spec-Bench.
 5. **RelaySpec also gains on two new LoRA targets.**
    - We thank Reviewer aBh8 for asking whether our gains depend on KiCad, and we have added both targets to the paper.
-   - On two targets chosen in advance by a fixed rule, RelaySpec speeds up the unadapted drafter by 2.42× on bank payment files (NACHA) and by 1.36× on medical answers.
+   - On two targets chosen in advance by a fixed rule, RelaySpec speeds up the unadapted drafter by 2.42× on bank payment files (NACHA) and by 1.36× on medical Q&A (ChatDoctor).
 6. **Feature reconstruction works best for a new model, and the output loss works best for a fine tune.**
    - We thank Reviewers 24zd and 1TGT for asking for loss-only ablations, and we have added these ablations to the paper.
    - In the loss ablations, reconstruction is clearly faster when the target model is replaced (HM 0.912 vs 0.710, with only the loss changed), while the output loss (AUF) is faster for LoRA fine tunes (HM 1.376 vs 1.052).

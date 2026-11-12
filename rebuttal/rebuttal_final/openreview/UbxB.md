@@ -42,11 +42,11 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 
 ## **Weakness 2**
 
-- We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that **RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:** on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Tables 3.
+- We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that **RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:** on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Table 3.
 
 **Table D (new).** Throughput relative to the native drafter on the fresh cohorts and on the original prompts.
 
-| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3) | Fresh − original |
+| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Table 3) | Fresh − original |
 |---|---:|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.947 | 0.936 | +0.011 |
 | | CodeAlpaca → LiveCodeBench | 0.956 | 0.964 | −0.008 |
