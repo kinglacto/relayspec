@@ -36,6 +36,9 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 
 - **In vLLM** one Qwen3-4B DFlash drafter served Qwen3-4B, its NanoCoder LoRA and Qwen3-8B together 2.91× to 3.83× faster than autoregressive decoding at 1 to 32 clients. We have added this multi-target serving result to the paper.
 
+
+---
+
 ## **Weakness 2**
 
 - We thank the reviewer for raising this concern. It led us to test RelaySpec on two new unseen LoRAs: bank payment files (NACHA) and medical Q&A (ChatDoctor), fitted with the paper's recipe unchanged. **The gains are not limited to KiCad:** over all seven LoRA targets the speedup is 1.05× to 2.42× (Table C), and the largest is on the new NACHA target.
@@ -63,6 +66,9 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 | Qwen3-8B ← Qwen3-4B | 2.49× | 1.76× to 4.38× | 0.994 |
 | Qwen3-4B ← Qwen3-8B | 2.46× | 1.81× to 4.19× | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 1.83× | 1.50× to 2.18× | 0.705 |
+
+
+---
 
 ## **Question 1**
 
