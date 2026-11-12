@@ -8,7 +8,7 @@
 
 We thank the reviewer for the positive and thoughtful review, for recognizing that changing only the feature interface recovers substantial performance, and for the insightful questions which led to new experiments that strengthened the paper.
 
-\rpart{Weakness 1}
+\rpart{\textbf{Weakness 1}}
 \begin{reviewbox}{Reviewer, Weakness 1}This paper uses feature reconstruction when replacing the target model, but the replacement may change output preferences and hidden features. When is feature alignment sufficient to maintain good acceptance, and when would direct supervision on the output of new targets also be needed?\end{reviewbox}
 
 Based on empirical results, we find that \textbf{feature reconstruction is sufficient when a same-family target replaces the original and output supervision is needed when the target is fine-tuned.}
@@ -33,20 +33,22 @@ LoRA fine-tuning & HM over GSM8K, KiCad, NanoCoder & 1.052 & \textbf{1.376} \\
 
 For cross-model targets (Qwen3-8B ← Qwen3-4B, NuminaMath fit), only the loss changed (trained on 8,192 trajectories). Position coverage is a characteristic of each loss, not a control to be held fixed. Reconstruction supervises features at 25\% of positions, while AUF supervises 32 anchors per sequence, each of which represents a full drafted block of 16 tokens (of which, 15 tokens receive a loss). Throughput relative to the native drafter:
 
-\begin{center}\small
-\begin{tabularx}{\linewidth}{LLrrrrr}
+\begin{center}\small\adjustbox{max width=\linewidth}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{4.4cm}rrrrr}
 \toprule
 \textbf{Loss} & \textbf{Supervised per sequence} & \textbf{\makecell[b]{MATH (in\\domain)}} & \textbf{\makecell[b]{GSM8K (in\\domain)}} & \textbf{\makecell[b]{Code (out\\of domain)}} & \textbf{\makecell[b]{Chat (out\\of domain)}} & \textbf{Training time} \\
 \midrule
 Reconstruction (25\% of positions) & ≈ 330 tokens (feature matched) & \textbf{0.993} & \textbf{0.979} & \textbf{0.831} & \textbf{0.867} & \textbf{15 min} \\
 AUF (32 anchors) & 480 tokens (32 blocks × 15 tokens) & 0.937 & 0.963 & 0.485 & 0.681 & 30 min \\
 \bottomrule
-\end{tabularx}
-\end{center}
+\end{tabular}
+}\end{center}
 
 With only the loss changed, reconstruction marginally beats AUF in-domain and stays far ahead out of domain even though AUF received twice the training compute.
 
-\rpart{Weakness 2}
+We have replaced the transfer rows of Table 22 in the paper with this loss-only comparison.
+
+\rpart{\textbf{Weakness 2}}
 \begin{reviewbox}{Reviewer, Weakness 2}Since the drafter receives only the fused features, what additional benefit does matching each feature stream provide beyond matching the fused context? Is this mainly intended for stable training or to improve transfer performance? (Equation (5))\end{reviewbox}
 
 We thank the reviewer for this question which led to strengthening the justification of the objective term and overall soundness of the paper.
@@ -101,7 +103,9 @@ Fused context only & 3.75 & 4.9 \\
 \end{tabular}
 }\end{center}
 
-\rpart{Weakness 3}
+We have added this three-seed ablation of Eq. 5, with the stability and map-scale measurements to the paper.
+
+\rpart{\textbf{Weakness 3}}
 \begin{reviewbox}{Reviewer, Weakness 3}RelaySpec assumes access to a pretrained drafter for a related model. When several drafters are available, what should guide the choice for a new target? Is a drafter trained for the same model family a reasonable default, or does selecting a suitable drafter require adapting and evaluating each candidate?\end{reviewbox}
 
 We thank the reviewer for this practical question that strengthened the paper's deployability.
@@ -144,7 +148,9 @@ Qwen3-8B DFlash & 0.290 & 1.624 & 2.993 \\
 \end{tabularx}
 \end{center}
 
-\rpart{Question 1}
+We have added this guidance and the drafter-screening experiment to the paper.
+
+\rpart{\textbf{Question 1}}
 \begin{reviewbox}{Reviewer, Question 1}Has a mixed domain fitting evaluation been conducted on the Qwen-to-Llama transfer at the same data? Does it substantially reduce the gap in Table 4?\end{reviewbox}
 
 We thank the reviewer for suggesting this experiment; it showed that a single mixed fit closes most of the Table 4 gap.
@@ -175,11 +181,15 @@ On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the nat
 \textbf{Pair} & \textbf{Math fit} & \textbf{Chat fit} & \textbf{One mixed fit} \\
 \midrule
 Qwen3-8B ← Qwen3-4B & 0.946 & \textbf{0.998} & 0.994 \\
-Llama3.1-8B ← Qwen3-4B & 0.621 & \textbf{0.713} & 0.705 \\
+Llama3.1-8B ← Qwen3-4B & 0.621 & \textbf{0.712} & 0.705 \\
 \bottomrule
 \end{tabular}
 }\end{center}
 
 The mixed fit is within a point of the best single-domain fit on Spec-Bench.
+
+We have added the mixed fits to the paper.
+
+We hope these answers address your concerns. We are happy to clarify anything further.
 
 \end{document}

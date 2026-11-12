@@ -1,0 +1,33 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{reviewstyle}[2026/11/10 review copy: partner rebuttal style + reviewer quote boxes]
+\RequirePackage{rebuttalstyle}
+\RequirePackage{adjustbox}
+\definecolor{rsquote}{RGB}{242,242,242}
+\newtcolorbox{reviewbox}[1]{enhanced,breakable,colback=rsquote,colframe=rsgray,boxrule=0pt,leftrule=3pt,arc=1pt,
+  left=8pt,right=8pt,top=4pt,bottom=4pt,fontupper=\small\itshape,
+  title={\sffamily\small\bfseries #1},coltitle=rsgray,colbacktitle=rsquote,attach title to upper={\ \ }}
+\DeclareUnicodeCharacter{2190}{\ensuremath{\leftarrow}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\rightarrow}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{03C4}{\ensuremath{\tau}}
+\DeclareUnicodeCharacter{03BA}{\ensuremath{\kappa}}
+\DeclareUnicodeCharacter{03BB}{\ensuremath{\lambda}}
+\DeclareUnicodeCharacter{03B5}{\ensuremath{\epsilon}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03C1}{\ensuremath{\rho}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+\DeclareUnicodeCharacter{1D62}{\ensuremath{_i}}
+\DeclareUnicodeCharacter{2006}{\,}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2009}{\,}
+\DeclareUnicodeCharacter{202F}{\,}
+% headings: keep with the next few lines only (the 22-line reservation of rebuttalstyle left page 1 of 1TGT blank)
+\renewcommand{\rpart}[1]{\needspace{6\baselineskip}\section*{#1}}
