@@ -23,7 +23,7 @@ For cross-model targets (Qwen3-8B ← Qwen3-4B, NuminaMath fit), only the loss c
 | Loss | Supervised per sequence | MATH (in domain) | GSM8K (in domain) | Code (out of domain) | Chat (out of domain) | Training time |
 |---|---:|---:|---:|---:|---:|---:|
 | Reconstruction (25% of positions) | ≈ 330 tokens (feature matched) | **0.993** | **0.979** | **0.831** | **0.867** | **15 min** |
-| AUF (32 anchors) | upto 480 tokens (32 blocks × 15 tokens) | 0.937 | 0.963 | 0.485 | 0.681 | 30 min |
+| AUF (32 anchors) | up to 480 tokens (32 blocks × 15 tokens) | 0.937 | 0.963 | 0.485 | 0.681 | 30 min |
 
 With only the loss changed, reconstruction beats AUF in-domain and stays far ahead out of domain even though AUF received twice the training compute.
 
