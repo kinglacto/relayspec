@@ -1,0 +1,34 @@
+\begin{revblock}
+\section{Maps and a direct update of the fusion}\label{app:equivalence}
+
+\textbf{Equivalence.} For a same-width target ($d_t=d_r$) and an invertible $F_i$, the maps and a direct update of the fusion give the same merged blocks with the same number of trained parameters:
+\begin{equation*}
+F_i+D_i=F_iW_i\quad\iff\quad W_i=I+F_i^{-1}D_i\quad\iff\quad D_i=F_i(W_i-I).
+\end{equation*}
+The identity start $W_i=I$ corresponds to $D_i=0$. A direct update needs $d_t=d_r$, while the maps also connect a target of a different width. Every fusion block of our DFlash and EAGLE-3 drafters has full rank (Table~\ref{tab:fusion-rank}), so the equivalence holds for all of them.
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Rank and conditioning of the fusion blocks $F_i$ of our DFlash and EAGLE-3 drafters, computed in double precision.}
+\label{tab:fusion-rank}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+Drafter & Fusion blocks & Size of each block & Rank of each block & Condition number $\kappa(F_i)$\\\midrule
+Qwen3-4B DFlash & 5 & 2,560 $\times$ 2,560 & 2,560 (full) & $3.6{\times}10^{4}$ to $1.2{\times}10^{6}$\\
+Qwen3-8B DFlash & 5 & 4,096 $\times$ 4,096 & 4,096 (full) & $2.2{\times}10^{5}$ to $1.6{\times}10^{6}$\\
+Llama-3.1-8B DFlash & 5 & 4,096 $\times$ 4,096 & 4,096 (full) & $1.8{\times}10^{4}$ to $8.7{\times}10^{5}$\\
+Qwen3-4B EAGLE-3 & 3 & 2,560 $\times$ 2,560 & 2,560 (full) & $3.2{\times}10^{4}$ to $1.3{\times}10^{5}$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Learning rate.} Each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its best each reaches the same acceptance length (Table~\ref{tab:lr-sweep}). Table~\ref{tab:tuned-direct} gives the resulting throughput.
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Learning rate sweep on the Qwen3-4B DFlash drafter: acceptance length (mean over three targets) at each learning rate.}
+\label{tab:lr-sweep}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Method & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-4}$ & $10^{-3}$ & $3\times10^{-3}$\\\midrule
+Maps & 6.64 & \textbf{7.06} & 6.99 & 6.44 & 6.14\\
+Direct update & 5.78 & 6.14 & 6.62 & \textbf{7.09} & 7.04\\\bottomrule
+\end{tabular}
+\end{table}
+\end{revblock}

@@ -1,15 +1,15 @@
 \section{Recipes and ablation results}\label{app:audit-main}
 
-\subsection{Recipes and placement ablation}\label{app:audit-recipes}
+\subsection{\rev{Recipes}}\label{app:audit-recipes}
 
 \paragraph{LoRA targets.} The targets use the public LoRAs \texttt{witcheer/qwen3-4b-gsm8k-grpo}, \texttt{AbijahKaj/qwen3-4b-kicad-netlist} and \texttt{usernamebetter/nanocoder-v1} on Qwen3-4B, and \texttt{sumitdotml/lora-and-friends} and \texttt{lovepon/Qwen3-8B-code\_alpaca-lora} on Qwen3-8B. Each fit uses 4,096 rollouts that the LoRA target generates for training prompts disjoint from the 128 evaluation prompts. For each rollout we sample up to 32 response anchors. Each block, built as in SpecForge~\citep{li2026specforge}, holds the anchor and 15 masked positions, sees only the context before the anchor, and is trained with Eq.~\ref{eq:auf}, with gradients flowing through the frozen drafter into the maps. One epoch is 512 updates at global batch 8 with AdamW~\citep{loshchilov2019adamw} (learning rate $10^{-4}$, no weight decay, 5\% warmup, cosine decay, gradient clipping 1), and we evaluate the final checkpoint.
 
 \paragraph{Cross-model transfer.} Fits use 16,384 new-target trajectories with responses capped at 4,096 tokens, three epochs at global batch 8 (6,144 updates), Xavier-initialized maps and learning rate $10^{-3}$. The 25\% of prompt and response positions supervised in each trajectory are fixed across epochs. For Llama3.1-8B $\leftarrow$ Qwen3-4B, paired features are taken at positions where the two tokenizations end on a shared text prefix, and proposals pass through the tokenizer bridge at inference.
 
-\paragraph{Placement variants.} The fused-projection update starts from $\Delta F=0$, the joint map from the identity on the concatenated streams, drafter-transformer LoRA uses rank 128 on the attention and MLP projections, and rank-128 maps are $W_i=B_iA_i$ without an identity path. Table~\ref{tab:placement-main} compares these placements on the Qwen3-4B LoRA targets, averaged over fits on two training subsets, and Table~\ref{tab:objectives-main} (Appendix~\ref{app:objective}) compares the training objectives.
-\input{sections/ablation_main}
+\paragraph{Drafter LoRA.} Drafter-transformer LoRA uses rank 128 on the attention and MLP projections.
 
 \subsection{Objective comparison}\label{app:audit-ablation}\label{app:objective}
+\rev{In the cross-transfer panel of Table~\ref{tab:objectives-main}, MATH and GSM8K are in domain and Code and Chat are out of domain. AUF received about twice the training compute of reconstruction (30 against 15 minutes), and reconstruction is still ahead in domain and far ahead out of domain.}
 \input{sections/objectives_table}
 
 \FloatBarrier
@@ -27,3 +27,30 @@ Tables~\ref{tab:audit-smalllora} and~\ref{tab:audit-scalinglora} give the LoRA-t
 Table~\ref{tab:body-lora} gives the drafter-transformer LoRA points behind the dashed lines of Figure~\ref{fig:scaling-main} (middle).
 \input{generated/bodylora_main}
 
+\begin{revblock}
+\subsection{The two terms of Equation~\ref{eq:mse}}\label{app:eq5-terms}
+We train Qwen3-8B $\leftarrow$ Qwen3-4B with the cross-model recipe and change only Equation~\ref{eq:mse}, over three seeds (Table~\ref{tab:eq5-terms}). Both terms together give the highest $\tau$ and throughput, by several times the seed-to-seed standard deviation. The per-stream term alone trains with frequent loss spikes, likely because its error is divided by the original target's hidden-state norm, which can be small. It also acts as a regularizer. RMSNorm hides the scale of the fused vector, so without the per-stream term the map weights and the fused vector grow several times larger (Table~\ref{tab:eq5-stability}).
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Changing only Equation~\ref{eq:mse} for Qwen3-8B $\leftarrow$ Qwen3-4B: acceptance length $\tau$ and HM of throughput relative to the native drafter (greedy decoding), mean $\pm$ std. dev over three seeds. The fits are evaluated on separate held-out prompts, so their values differ from those of Tables~\ref{tab:same-domain} and~\ref{tab:cross-domain}.}
+\label{tab:eq5-terms}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Trained on & MATH $\tau$ & GSM8K $\tau$ & Code $\tau$ & Chat $\tau$ & \hd{$\tau$\\(geo.\ mean)} & \hd{HM\\$\times$native}\\\midrule
+Both terms & \textbf{7.491{\scriptsize$\pm$.010}} & 6.270{\scriptsize$\pm$.011} & \textbf{4.991{\scriptsize$\pm$.039}} & \textbf{2.691{\scriptsize$\pm$.013}} & \textbf{5.011{\scriptsize$\pm$.013}} & \textbf{0.935{\scriptsize$\pm$.002}}\\
+Fused context only & 7.434{\scriptsize$\pm$.010} & 6.260{\scriptsize$\pm$.021} & 4.916{\scriptsize$\pm$.036} & 2.643{\scriptsize$\pm$.003} & 4.959{\scriptsize$\pm$.014} & 0.922{\scriptsize$\pm$.002}\\
+Per-stream only & 7.425{\scriptsize$\pm$.005} & \textbf{6.293{\scriptsize$\pm$.011}} & 4.899{\scriptsize$\pm$.008} & 2.677{\scriptsize$\pm$.006} & 4.975{\scriptsize$\pm$.002} & 0.920{\scriptsize$\pm$.006}\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Stability and scale of the fits in Table~\ref{tab:eq5-terms}, mean over three seeds. A spike is an update whose loss exceeds twice the median of the previous 100 updates. Gradient-norm variability is measured over the second half of training. The map-weight ratio is the median over streams of $\|W_i\|_F$ divided by that of the least-squares maps, and the fused-vector ratio is the median over held-out tokens of the fused-vector norm before RMSNorm divided by the original target's.}
+\label{tab:eq5-stability}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Trained on & \hd{Loss spikes\\per run} & \hd{Gradient-norm\\variability} & \hd{Map weights\\ratio} & \hd{Fused-vector\\ratio}\\\midrule
+Both terms & 2.7 & 0.70 & 0.86 & 0.97\\
+Fused context only & 0.3 & 0.24 & 3.75 & 4.9\\
+Per-stream only & 55.7 & 1.67 & 0.80 & 0.98\\\bottomrule
+\end{tabular}
+\end{table}
+\end{revblock}

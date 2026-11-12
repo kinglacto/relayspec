@@ -1,4 +1,27 @@
 \section{Concurrent serving}\label{app:serving}
 
-\subsection{Serving configuration}\label{app:audit-serving}
+\begin{revblock}
+\subsection{Serving models of different sizes}\label{app:multimodel}
+One frozen Qwen3-4B DFlash drafter serves Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B together in vLLM, the last through the Qwen3-8B $\leftarrow$ Qwen3-4B maps. From 1 to 32 concurrent clients, RelaySpec is 2.91--3.83$\times$ faster than autoregressive decoding (Figure~\ref{fig:multimodel} and Table~\ref{tab:multimodel}). At one client, each target matches its speedup when served alone (4.65$\times$ for NanoCoder, 3.67$\times$ for Qwen3-8B and 3.21$\times$ for Qwen3-4B).
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Aggregate throughput (tokens/s) when one frozen Qwen3-4B DFlash drafter serves Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B together.}
+\label{tab:multimodel}
+\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Concurrent clients & 1 & 4 & 8 & 16 & 32\\\midrule
+AR & 61.1 & 115.3 & 205.9 & 388.6 & 571.5\\
+RelaySpec & 233.8 & 414.5 & 698.3 & 1{,}132.0 & 1{,}906.2\\
+RelaySpec / AR & 3.83$\times$ & 3.59$\times$ & 3.39$\times$ & 2.91$\times$ & 3.34$\times$\\\bottomrule
+\end{tabular}
+\end{table}
+\end{revblock}
+
+\subsection{\rev{Serving LoRA fine-tunes}}\label{app:audit-serving}
 Figure~\ref{fig:serving} uses one vLLM 0.28.0 engine~\citep{kwon2023vllm} on one L40S with BF16, CUDA graphs and 15 DFlash proposals per block. It serves the Qwen3-4B target with its GSM8K, KiCad and NanoCoder LoRAs and a single frozen drafter, and each request selects its target LoRA and the matching set of five maps. Each point has 384 requests (128 per target) with response caps of 2,048 tokens (8,192 for KiCad). Aggregate throughput divides all returned tokens by the wall time until the last request finishes.
+\rev{All LoRA variants share one frozen DFlash drafter, with each request routed to its map, and the gains persist under batched inference (Figure~\ref{fig:serving}). At 32 concurrent clients, aggregate throughput is 4,324 tokens/s, 1.77$\times$ that of the unadapted drafter and 5.2$\times$ that of AR.}
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/relayspec_serving.pdf}
+\caption{vLLM serving of three LoRA-fine-tuned Qwen3-4B targets that share one frozen DFlash drafter (greedy, one L40S, 384 requests per point).}
+\label{fig:serving}
+\end{figure}

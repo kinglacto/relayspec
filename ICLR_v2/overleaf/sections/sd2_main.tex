@@ -1,9 +1,17 @@
-\begin{table}[t]\centering\caption{RelaySpec versus SD$^2$ and OmniDraft on LoRA-fine-tuned Qwen3-4B targets (single-request setting, fresh prompts). Values are speedups over the unadapted DFlash drafter, mean $\pm$ std. dev over three seeds. Details: Appendix~\ref{app:sd2}.}
+\begin{table}[t]\centering\caption{RelaySpec versus SD$^2$ and OmniDraft on LoRA-fine-tuned Qwen3-4B targets (single-request setting, fresh prompts). Values are speedups over the unadapted DFlash drafter, mean $\pm$ std. dev over three seeds. \rev{SD$^2$ trains steering and fine-tunes the drafter, and its frozen-drafter ablation trains only the steering. Each baseline is trained with its original objective and with the objective replaced by AUF. SD$^2$ with drafter fine-tuning and OmniDraft with AUF were trained together with RelaySpec in new runs, and the forward-KL and reverse-KL rows are those of the original comparison.} Details: Appendix~\ref{app:sd2}.}
 \label{tab:sd2-main}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Method &Params (M) &GSM8K &KiCad &NanoCoder &HM\\\midrule
-\input{generated/sd2_rows}
+\begin{revblock}
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Method &Loss &Params (M) &GSM8K &KiCad &NanoCoder &HM\\\midrule
+RelaySpec (five maps) & AUF & 32.8 & \textbf{1.400{\scriptsize$\pm$.014}} & \textbf{2.154{\scriptsize$\pm$.106}} & 1.093{\scriptsize$\pm$.017} & \textbf{1.433{\scriptsize$\pm$.023}} \\\midrule
+SD$^2$ & forward KL & 626.6 & 1.293{\scriptsize$\pm$.018} & 1.927{\scriptsize$\pm$.029} & 1.041{\scriptsize$\pm$.029} & 1.332{\scriptsize$\pm$.011} \\
+SD$^2$ & AUF & 626.6 & \underline{1.389{\scriptsize$\pm$.007}} & \underline{1.928{\scriptsize$\pm$.079}} & \textbf{1.117{\scriptsize$\pm$.020}} & \underline{1.406{\scriptsize$\pm$.012}} \\
+SD$^2$, frozen drafter & forward KL & 44.6 & 1.218{\scriptsize$\pm$.018} & 1.758{\scriptsize$\pm$.047} & 0.991{\scriptsize$\pm$.027} & 1.250{\scriptsize$\pm$.026} \\
+SD$^2$, frozen drafter & AUF & 44.6 & 1.292{\scriptsize$\pm$.014} & 1.481{\scriptsize$\pm$.007} & 1.050{\scriptsize$\pm$.006} & 1.249{\scriptsize$\pm$.008} \\
+OmniDraft (drafter LoRA) & reverse KL & 9.2 & 1.314{\scriptsize$\pm$.035} & 1.393{\scriptsize$\pm$.015} & 1.031{\scriptsize$\pm$.020} & 1.225{\scriptsize$\pm$.020} \\
+OmniDraft (drafter LoRA) & AUF & 9.2 & 1.376{\scriptsize$\pm$.023} & 1.752{\scriptsize$\pm$.077} & \underline{1.113{\scriptsize$\pm$.040}} & 1.366{\scriptsize$\pm$.031} \\\bottomrule
 \end{tabular}
+\end{revblock}
 \end{table}

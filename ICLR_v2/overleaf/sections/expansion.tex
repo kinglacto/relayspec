@@ -1,7 +1,7 @@
 \section{Repeated fits, sampled decoding, and in-domain fitting}\label{app:expansion}
 
 \subsection{Training-subset repeats and sampling}\label{app:expansion-repeats}
-\label{app:training}Each main configuration is fit on three training subsets of the same size, drawn with different selection seeds from the same pool after excluding held-out prompts. The subsets overlap but are never identical. Each target generates its own responses (capped at 4,096 tokens). Initialization, minibatch order and anchor or position sampling keep their original seeds, so the spread across fits measures sensitivity to the fitting data. Tables~\ref{tab:main}--\ref{tab:cross-domain} weight the three fits equally, and the std. dev in their captions is taken over the three per-fit ratios. The median pass-to-pass variation of throughput is 0.5\%. Across all cross-model pairs and workloads, including the tokenizer-bridged pair, the throughput ratio to the native drafter divided by the $\tau$ ratio lies between 0.97 and 1.05. Throughput differences therefore come from acceptance length. Some early greedy timings of T2 also included building the prompt tensor on the GPU, and using only the later timings changes its ratios by at most 0.006.
+\label{app:training}Each main configuration is fit on three training subsets of the same size, drawn with different selection seeds from the same pool after excluding held-out prompts. The subsets overlap but are never identical. Each target generates its own responses (capped at 4,096 tokens). Initialization, minibatch order and anchor or position sampling keep their original seeds, so the spread across fits measures sensitivity to the fitting data. Tables~\ref{tab:main}--\ref{tab:cross-domain} weight the three fits equally, and the std. dev in their captions is taken over the three per-fit ratios. The median pass-to-pass variation of throughput is 0.5\%. Across all cross-model pairs and workloads, including the tokenizer-bridged pair, the throughput ratio to the native drafter divided by the $\tau$ ratio lies between 0.97 and 1.05. Throughput differences therefore come from acceptance length.
 
 \textbf{Sampling.} Temperature-1 runs use top-$p$ 1 and top-$k$ 0, reset the sampling seed for each prompt, and use the upstream DFlash rejection sampler. For Llama3.1-8B $\leftarrow$ Qwen3-4B, the retokenized proposals form a deterministic target-vocabulary proposal that the target accepts with the point-mass rule~\citep{hf2024uag,timor2025heterogeneous}, which preserves the target's sampling distribution. AUF fits are not retrained for sampling, and the temperature-1 AR baseline is a separate run with the same prompts and seeds.
 
@@ -12,3 +12,34 @@ The closed form solves the feature term of Eq.~\ref{eq:mse} exactly for each str
 \input{generated/x_domain}
 Table~\ref{tab:fig2b} lists the speedups over AR that Figure~\ref{fig:headline}(b) plots.
 \input{generated/fig2b_table}
+
+\FloatBarrier
+\begin{revblock}
+\subsection{One mixed fit per pair}\label{app:mixed-fits}
+A mixed fit uses 16,384 trajectories, a third each from NuminaMath, CodeAlpaca and UltraFeedback chat, with the cross-model recipe (Appendix~\ref{app:models}). Table~\ref{tab:specbench} reports it for Qwen3-8B $\leftarrow$ Qwen3-4B. For the other two pairs it stays close to the in-domain fits of Table~\ref{tab:same-domain} (mean 0.912 against 0.923, and 0.801 against 0.806, Table~\ref{tab:mixed-vs-domain}), and for Llama3.1-8B $\leftarrow$ Qwen3-4B it removes most of the gap of the NuminaMath fit in Table~\ref{tab:cross-domain}. On all 480 Spec-Bench prompts, the three mixed fits reach 0.994, 0.946 and 0.705 of the native drafter, 2.49$\times$, 2.46$\times$ and 1.83$\times$ faster than AR, and every category gains (Table~\ref{tab:specbench-all}). There, the mixed fit is within a point of the best single-domain fit (0.994 against 0.946 for the math fit and 0.998 for the chat fit of Qwen3-8B $\leftarrow$ Qwen3-4B, and 0.705 against 0.621 and 0.712 for Llama3.1-8B $\leftarrow$ Qwen3-4B).
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{One mixed fit per pair, throughput relative to the native drafter on the original prompts of Tables~\ref{tab:same-domain} and~\ref{tab:cross-domain}.}
+\label{tab:mixed-vs-domain}
+\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Pair & MATH & GSM8K & LiveCodeBench & CodeAlpaca & Chat & Mean\\\midrule
+Qwen3-4B $\leftarrow$ Qwen3-8B & 0.929 & 0.940 & 0.868 & 0.911 & 0.913 & 0.912\\
+Llama3.1-8B $\leftarrow$ Qwen3-4B & 0.919 & 0.709 & 0.960 & 0.767 & 0.652 & 0.801\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{One mixed fit per pair on all 480 Spec-Bench prompts, by category: speedup over AR and throughput relative to the native drafter.}
+\label{tab:specbench-all}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrrr@{}}\toprule
+Pair & Metric & All & MT-Bench & \hd{Trans-\\lation} & \hd{Summar-\\ization} & QA & Math & RAG\\\midrule
+Qwen3-8B $\leftarrow$ Qwen3-4B & $\times$AR & 2.49$\times$ & 2.85$\times$ & 1.91$\times$ & 1.76$\times$ & 1.87$\times$ & 4.38$\times$ & 2.19$\times$\\
+ & $\times$native & 0.994 & 0.984 & 0.976 & 1.018 & 0.985 & 0.997 & 1.008\\\midrule
+Qwen3-4B $\leftarrow$ Qwen3-8B & $\times$AR & 2.46$\times$ & 2.80$\times$ & 1.81$\times$ & 1.81$\times$ & 1.88$\times$ & 4.19$\times$ & 2.28$\times$\\
+ & $\times$native & 0.946 & 0.960 & 0.967 & 0.931 & 0.947 & 0.938 & 0.936\\\midrule
+Llama3.1-8B $\leftarrow$ Qwen3-4B & $\times$AR & 1.83$\times$ & 2.12$\times$ & 1.50$\times$ & 1.59$\times$ & 1.78$\times$ & 2.18$\times$ & 1.83$\times$\\
+ & $\times$native & 0.705 & 0.746 & 0.740 & 0.648 & 0.722 & 0.706 & 0.671\\\bottomrule
+\end{tabular}
+\end{table}
+\end{revblock}

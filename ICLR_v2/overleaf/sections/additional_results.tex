@@ -1,10 +1,36 @@
 \section{Additional results}\label{app:additional}
 
 \subsection{Comparison with SD$^2$ and OmniDraft}\label{app:sd2}
-We port both methods to the Qwen3-4B DFlash drafter. SD$^2$~\citep{berdoz2026steering} adds a steering vector computed from the target features to every drafter MLP. Its main method also fine-tunes all 582.0M drafter parameters, while its ablation keeps the drafter frozen. OmniDraft~\citep{ramakrishnan2025omnidraft} trains a rank-32 LoRA on the drafter with a reverse-KL loss. All methods use the same 4,096 rollouts per task, 512 updates and three seeds, and are evaluated on 128 held-out prompts per task that appear nowhere else in our experiments. The held-out loss of SD$^2$ with drafter fine-tuning stops improving after about 160 updates, and more updates would not help it. RelaySpec is 3.6--10.2\% faster than SD$^2$ (HM 1.406 against 1.332) and 9.9--20.8\% faster than its frozen-drafter ablation, while training 19$\times$ fewer parameters than SD$^2$. It is also faster than OmniDraft on every task (HM 1.225, and 2.124 against 1.393 on KiCad).
+We port both methods to the Qwen3-4B DFlash drafter. SD$^2$~\citep{berdoz2026steering} adds a steering vector computed from the target features to every drafter MLP. Its main method also fine-tunes all 582.0M drafter parameters, while its ablation keeps the drafter frozen. OmniDraft~\citep{ramakrishnan2025omnidraft} trains a rank-32 LoRA on the drafter with a reverse-KL loss. All methods use the same 4,096 rollouts per task, 512 updates and three seeds, and are evaluated on 128 held-out prompts per task that appear nowhere else in our experiments. The held-out loss of SD$^2$ with drafter fine-tuning stops improving after about 160 updates, and more updates would not help it. \rev{We also retrain the baselines with their objectives replaced by AUF and refit RelaySpec in the same new runs as SD$^2$ with drafter fine-tuning and OmniDraft (HM 1.433, against 1.406 in the original runs, Table~\ref{tab:sd2-main}). Neither baseline handles a target of a different width, since SD$^2$ keeps the drafter's input layer and OmniDraft bridges vocabularies rather than hidden states. A new model would need the full 582M-parameter drafter retrained, against 52.4M parameters for our maps.}
 
 \subsection{Held-out prompt cohort}\label{app:fresh}
 The evaluation prompts of Tables~\ref{tab:same-domain} and~\ref{tab:cross-domain} were also used during method development. To check that they do not favor RelaySpec, we evaluate the three math fits of Qwen3-8B $\leftarrow$ Qwen3-4B on 128 new MATH and 128 new Chat prompts that appear nowhere in our data. The fits reach 1.003--1.007 of native throughput on MATH and on average 0.920 of native throughput on Chat, in line with the original prompt sets (0.999 and 0.897).
+
+\begin{revblock}
+\textbf{All three directions.} Five further cohorts of 128 unused prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat) test code and the other two pairs, with the recipe fixed in advance. Every result but one matches the original prompts within 0.02 or exceeds them (Table~\ref{tab:fresh-all}). The exception, Llama3.1-8B $\leftarrow$ Qwen3-4B on Chat, comes from the prompt source. The fresh chat prompts are from UltraFeedback's UltraChat subset, since its ShareGPT subset has none left, and the native Llama3.1-8B drafter was trained on UltraChat. The checkpoints of Qwen3-4B $\leftarrow$ Qwen3-8B were not kept, so we refit it with the same recipe. Its $\tau$ on the original prompts matches the paper's fit (4.92 against 4.92, and 5.49 against 5.50).
+
+\textbf{Design choices.} Only Qwen3-8B $\leftarrow$ Qwen3-4B used the prompts of Tables~\ref{tab:same-domain} and~\ref{tab:cross-domain}, to choose the number of training examples (4,096, 8,192 or 16,384), the position coverage (25\%, 50\% or 100\%), the loss and the initialization (identity or Xavier). The map architecture was chosen on 128 separate NuminaMath problems, and the other pairs reuse the recipe unchanged.
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Throughput relative to the native drafter on fresh prompts and on the original prompts of Tables~\ref{tab:same-domain} and~\ref{tab:cross-domain}. For Qwen3-4B $\leftarrow$ Qwen3-8B, the original value is that of the refit. The fresh MATH value of Qwen3-8B $\leftarrow$ Qwen3-4B is the range over its three fits.}
+\label{tab:fresh-all}
+\footnotesize
+\begin{tabular}{@{}llrr@{}}\toprule
+Pair & Fit $\rightarrow$ evaluation set & Fresh & Original\\\midrule
+Qwen3-8B $\leftarrow$ Qwen3-4B & NuminaMath $\rightarrow$ MATH & 1.003--1.007 & 0.999\\
+ & CodeAlpaca $\rightarrow$ CodeAlpaca & 0.947 & 0.936\\
+ & CodeAlpaca $\rightarrow$ LiveCodeBench & 0.956 & 0.964\\
+ & Chat $\rightarrow$ Chat & 1.006 & 0.993\\\midrule
+Qwen3-4B $\leftarrow$ Qwen3-8B & CodeAlpaca, refit $\rightarrow$ CodeAlpaca & 0.929 & 0.946\\
+ & CodeAlpaca, refit $\rightarrow$ LiveCodeBench & 0.912 & 0.891\\\midrule
+
+Llama3.1-8B $\leftarrow$ Qwen3-4B & NuminaMath $\rightarrow$ MATH & 0.964 & 0.946\\
+ & NuminaMath $\rightarrow$ GSM8K & 0.700 & 0.710\\
+ & CodeAlpaca $\rightarrow$ LiveCodeBench & 0.941 & 0.950\\
+ & CodeAlpaca $\rightarrow$ CodeAlpaca & 0.793 & 0.761\\
+ & Chat $\rightarrow$ Chat & 0.606 & 0.665\\\bottomrule
+\end{tabular}
+\end{table}
+\end{revblock}
 
 \subsection{Tokenizer-bridge cost}\label{app:e4}
 Llama3.1-8B and Qwen3-4B use different tokenizers. At every draft block, the bridge~\citep{hf2024uag,timor2025heterogeneous} decodes the committed text and re-encodes it with the drafter's tokenizer, then converts the drafter's proposals into target tokens. Timing every tokenizer call shows that the bridge takes 2.0--4.1\% of request time; removing it would raise throughput by at most 1.04$\times$ (Table~\ref{tab:x-e4bridge}). The remaining gap to the native drafter therefore comes from lower acceptance length (Appendix~\ref{app:expansion-repeats}).

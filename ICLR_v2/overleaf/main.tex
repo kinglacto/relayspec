@@ -4,6 +4,11 @@
 \usepackage{placeins,longtable,float}
 \usepackage{enumitem}
 \usepackage{hyperref,url}
+\usepackage{xcolor}
+% Revision marking: new or changed text is blue. Set \revisedfalse for the camera-ready.
+\newif\ifrevised\revisedtrue
+\newcommand{\rev}[1]{\ifrevised{\color{blue}#1}\else#1\fi}
+\newenvironment{revblock}{\ifrevised\color{blue}\fi}{}
 \hypersetup{hidelinks,pdfauthor={},pdftitle={RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps},pdfsubject={},pdfkeywords={}}
 \title{RelaySpec: Adapting Frozen Speculative Drafters with Linear Maps}
 \author{Anonymous authors\\Paper under double-blind review}
@@ -17,6 +22,8 @@
   \sbox\@tempboxa{#1{#2: }#3}\ifdim\wd\@tempboxa>\hsize#1{#2: }#3\else\hbox to\hsize{\hfil\box\@tempboxa\hfil}\fi
   \endgraf\vskip\baselineskip}\hss}}}
 \makeatother
+% Revision: allow three top floats per page in the main text (tables of Sections 4.6 to 4.8).
+\setcounter{topnumber}{3}
 \begin{document}
 \maketitle
 \suppressfloats[t]
@@ -64,4 +71,6 @@ All model revisions, training recipes and evaluation protocols needed to reprodu
 \input{sections/theory}
 \input{sections/probes}
 \input{sections/evidence_detail}
+\input{sections/equivalence}
+\input{sections/drafter_lora}
 \end{document}

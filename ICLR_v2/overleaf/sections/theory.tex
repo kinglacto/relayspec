@@ -23,9 +23,24 @@ Llama3.1-8B $\leftarrow$ Qwen3-4B & Chat & 0.302 & 0.665\\\bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Fitting the maps is a linear regression.} The feature term of Equation~\ref{eq:mse} asks each map $W_i$ to predict the original target's features $h^{(o)}_{i,t}$ from the new target's features $h_{i,t}$ at the selected positions. It is therefore an ordinary least-squares regression with $d_t$ inputs and $d_r$ outputs per stream, with the closed-form solution of Appendix~\ref{app:expansion-domain}. That solution keeps 97.0--99.6\% of the throughput of the iteratively trained maps (Table~\ref{tab:x-domain}), and a nonlinear map gives no consistent gain (Table~\ref{tab:mlp-main}). The change of interface between two models is therefore close to linear.
+\begin{revblock}
+\textbf{Choosing a source drafter.} A same-family drafter is a good default, since transfer within Qwen3 stays much closer to native than transfer to Llama3.1-8B (Table~\ref{tab:same-domain}). The stronger drafter architecture should also be preferred, since RelaySpec keeps a transferred drafter close to its native quality (Tables~\ref{tab:same-domain} and~\ref{tab:eagle}), and native DFlash is about three times faster than native EAGLE-3 for Qwen3-8B (219.8 against 72.2 tokens/s on MATH). Finally, the closed-form fit screens candidates without adapting each one. For a Llama-3.2-3B target, its context error picks out the same-family drafter clearly, but does not order the two Qwen3 drafters, whose errors and throughputs are within 5\% of each other (Table~\ref{tab:source-choice}).
+\begin{table}[H]\centering\ifrevised\color{blue}\fi
+\caption{Three candidate source drafters for a Llama-3.2-3B target, fitted on NuminaMath with the same recipe. All three are fitted and evaluated together in one session.}
+\label{tab:source-choice}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}\toprule
+Source drafter & \hd{Context error of the\\closed-form maps} & \hd{Throughput\\$\times$AR (HM)} & $\tau$ (mean)\\\midrule
+Llama-3.1-8B DFlash (same family) & \textbf{0.193} & \textbf{2.258} & \textbf{3.833}\\
+Qwen3-4B DFlash & 0.295 & 1.696 & 3.094\\
+Qwen3-8B DFlash & 0.290 & 1.624 & 2.993\\\bottomrule
+\end{tabular}
+\end{table}
+\end{revblock}
 
-\textbf{Supervised positions per input dimension.} The estimation error of a least-squares fit falls with the number of training positions $n$ per input dimension, $n/d_t$, rather than with the size of the model. A NuminaMath trajectory of the Qwen3-8B $\leftarrow$ Qwen3-4B cohort averages 1,315 tokens, and supervising 25\% of positions gives 329.5 supervised positions per trajectory. The fits of Figure~\ref{fig:scaling-main}, with 16 to 16,384 trajectories, therefore span $n/d_t\approx$ 1.3 to 1,318 (Table~\ref{tab:scaling-complete}). On MATH, throughput rises steeply up to $n/d_t\approx82$ (97.0\% of native) and then flattens (98.3\% at 165 and 99.7\% at 330). Code and Chat keep improving up to $n/d_t\approx1{,}318$ and stay below native (84.2\% and 90.4\%). Their remaining gap comes from fitting on math only rather than from too little data, and in-domain fitting data closes most of it (Table~\ref{tab:same-domain}).
+\textbf{Fitting the maps is a linear regression.} The feature term of Equation~\ref{eq:mse} asks each map $W_i$ to predict the original target's features $h^{(o)}_{i,t}$ from the new target's features $h_{i,t}$ at the selected positions. It is therefore an ordinary least-squares regression with $d_t$ inputs and $d_r$ outputs per stream, with the closed-form solution of Appendix~\ref{app:expansion-domain}. \rev{That solution performs nearly as well as the iterative fit (Table~\ref{tab:x-domain}), and a nonlinear map gives no consistent gain (Table~\ref{tab:mlp-main}).} The change of interface between two models is therefore close to linear. \rev{For same-width targets the maps are equivalent to a direct update of the fusion projection (Appendix~\ref{app:equivalence}).}
+
+\textbf{Supervised positions per input dimension.} The estimation error of a least-squares fit falls with the number of training positions $n$ per input dimension, $n/d_t$, rather than with the size of the model. A NuminaMath trajectory of the Qwen3-8B $\leftarrow$ Qwen3-4B cohort averages 1,315 tokens, and supervising 25\% of positions gives 329.5 supervised positions per trajectory. The fits of Figure~\ref{fig:scaling-main}, with 16 to 16,384 trajectories, therefore span $n/d_t\approx$ 1.3 to 1,318 (Table~\ref{tab:scaling-complete}). \rev{On MATH, throughput flattens beyond $n/d_t\approx82$, while Code and Chat keep improving and stay below native (Table~\ref{tab:scaling-complete}).} Their remaining gap comes from fitting on math only rather than from too little data, and in-domain fitting data closes most of it (Table~\ref{tab:same-domain}).
 \begin{table}[!htbp]\centering
 \caption{Cross-model supervision scaling for Qwen3-8B $\leftarrow$ Qwen3-4B (the right panel of Figure~\ref{fig:scaling-main}). Every fit supervises 25\% of positions and trains for three epochs. Here $n/d_t$ is the number of supervised positions per input dimension ($d_t=4{,}096$). Throughput is a percentage of the native Qwen3-8B drafter's.}
 \label{tab:scaling-complete}

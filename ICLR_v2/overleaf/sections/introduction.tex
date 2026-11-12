@@ -13,12 +13,12 @@ Recent high-performance drafters condition on the target's own hidden states. EA
 
 This dependence degrades the drafter when a LoRA adapter~\citep{hu2022lora} is added to the target model and can make it incompatible when the target model itself changes. The hidden states change, sometimes in width, and so do the continuations the drafter must predict. Retraining target-specific drafters from scratch increases training and maintenance costs. Can we instead reuse an existing drafter by adapting only its target-feature inputs for cases where no native drafter for the new target exists?
 
-We introduce RelaySpec, which learns one linear map per target feature stream before the drafter's original fusion projection (Figure~\ref{fig:relayspec-overview}). Only these maps are trained, and the target and drafter remain frozen. Before inference, we multiply each map into its corresponding fusion block, so the drafter still runs a single projection with no separate mapping operation.
+\rev{We introduce RelaySpec, which learns a linear transformation of the target's features while the target and drafter stay frozen (Figure~\ref{fig:relayspec-overview}). We learn it as one linear map per feature stream and multiply each map into the drafter's fusion projection before inference, so the drafter still runs a single projection. For a target of the same width, this is equivalent to a direct update of the fusion projection (Section~\ref{sec:method-inputs}).}
 
 RelaySpec uses training signals that match the change in the feature interface. For a LoRA-fine-tuned target, identity-initialized maps preserve the existing interface and receive token supervision. For cross-model transfer, the maps are trained to reconstruct the original target's features and fused context. Figure~\ref{fig:headline} shows the resulting throughput. Our contributions are as follows.
 \begin{itemize}
-\item \textbf{Input-only adaptation.} We adapt a feature-conditioned drafter by training only per-stream linear maps, which merge into its fusion projection.
-\item \textbf{LoRA and cross-model transfer.} RelaySpec speeds up LoRA-fine-tuned targets by up to 2.09$\times$ over the unadapted drafter, ahead of SD$^2$~\citep{berdoz2026steering}, and reaches 94--100\% of native throughput on Qwen3-8B with in-domain fitting data from a few thousand trajectories.
+\item \textbf{Input-only adaptation.} We adapt a feature-conditioned drafter by training only \rev{a linear transformation of the target's features. We use per-stream linear maps, which merge into its fusion projection and, for targets of the same width, are equivalent to a direct update of it.}
+\item \textbf{LoRA and cross-model transfer.} RelaySpec speeds up LoRA-fine-tuned targets by up to \rev{2.42$\times$} over the unadapted drafter, \rev{on par with or ahead of} SD$^2$~\citep{berdoz2026steering}, and reaches 94--100\% of native throughput on Qwen3-8B with in-domain fitting data from a few thousand trajectories.
 \item \textbf{Generalization.} The maps work with DFlash and EAGLE-3 drafters and on two GPU architectures.
 \end{itemize}
 
