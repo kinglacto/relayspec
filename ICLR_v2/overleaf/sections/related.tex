@@ -11,7 +11,7 @@ Method & Trained for a new target & Drafter frozen & Shown to support a differen
 SD$^2$\newline\citep{berdoz2026steering} & Steering projections + whole drafter & No (a) & Yes (b) & No\\
 PARD-2\newline\citep{an2026pard2} & Drafter + feature projection, none in target-independent mode (c) & No (c) & Yes (c) & No\\
 Osprey\newline\citep{bie2026osprey} & Feature projection, vocabulary, whole drafter & No & Yes & Yes\\
-OmniDraft\newline\citep{ramakrishnan2025omnidraft} & Whole drafter or LoRA adapters, online & No & Yes & Yes\\
+OmniDraft\newline\citep{ramakrishnan2025omnidraft} & Whole drafter or LoRA adapters, online & No & Yes \rev{(e)} & Yes \rev{(e)}\\
 \textbf{RelaySpec} & \textbf{Linear input maps only} & \textbf{Yes} & \textbf{Yes} & \textbf{Yes (d)}\\\bottomrule
 \end{tabularx}
 \par\raggedright\scriptsize
@@ -19,6 +19,7 @@ OmniDraft\newline\citep{ramakrishnan2025omnidraft} & Whole drafter or LoRA adapt
 (b) SD$^2$ does not adapt a drafter's existing feature input, so a target with a different input width is incompatible.
 (c) PARD-2 has two modes. The target-dependent mode trains a drafter with a feature projection for each target, and the target-independent mode trains nothing per target, reads no target features and serves Qwen3-8B/14B/32B unchanged (the ``Yes'').
 (d) Via a text-level token bridge.
+\rev{(e) OmniDraft bridges models through their vocabularies with a standalone drafter, so it does not supply the hidden states that a feature-conditioned drafter such as DFlash reads.}
 \end{table}
 \begin{figure}[t]
 \centering

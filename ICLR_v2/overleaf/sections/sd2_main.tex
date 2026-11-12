@@ -2,16 +2,14 @@
 \label{tab:sd2-main}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{revblock}
 \begin{tabular}{@{}llrrrrr@{}}\toprule
-Method &Loss &Params (M) &GSM8K &KiCad &NanoCoder &HM\\\midrule
-RelaySpec (five maps) & AUF & 32.8 & \textbf{1.400{\scriptsize$\pm$.014}} & \textbf{2.154{\scriptsize$\pm$.106}} & 1.093{\scriptsize$\pm$.017} & \textbf{1.433{\scriptsize$\pm$.023}} \\\midrule
-SD$^2$ & forward KL & 626.6 & 1.293{\scriptsize$\pm$.018} & 1.927{\scriptsize$\pm$.029} & 1.041{\scriptsize$\pm$.029} & 1.332{\scriptsize$\pm$.011} \\
-SD$^2$ & AUF & 626.6 & \underline{1.389{\scriptsize$\pm$.007}} & \underline{1.928{\scriptsize$\pm$.079}} & \textbf{1.117{\scriptsize$\pm$.020}} & \underline{1.406{\scriptsize$\pm$.012}} \\
-SD$^2$, frozen drafter & forward KL & 44.6 & 1.218{\scriptsize$\pm$.018} & 1.758{\scriptsize$\pm$.047} & 0.991{\scriptsize$\pm$.027} & 1.250{\scriptsize$\pm$.026} \\
-SD$^2$, frozen drafter & AUF & 44.6 & 1.292{\scriptsize$\pm$.014} & 1.481{\scriptsize$\pm$.007} & 1.050{\scriptsize$\pm$.006} & 1.249{\scriptsize$\pm$.008} \\
-OmniDraft (drafter LoRA) & reverse KL & 9.2 & 1.314{\scriptsize$\pm$.035} & 1.393{\scriptsize$\pm$.015} & 1.031{\scriptsize$\pm$.020} & 1.225{\scriptsize$\pm$.020} \\
-OmniDraft (drafter LoRA) & AUF & 9.2 & 1.376{\scriptsize$\pm$.023} & 1.752{\scriptsize$\pm$.077} & \underline{1.113{\scriptsize$\pm$.040}} & 1.366{\scriptsize$\pm$.031} \\\bottomrule
+Method &\rev{Loss} &Params (M) &GSM8K &KiCad &NanoCoder &HM\\\midrule
+\rev{RelaySpec (five maps)} & \rev{AUF} & \rev{32.8} & \rev{\textbf{1.400{\scriptsize$\pm$.014}}} & \rev{\textbf{2.154{\scriptsize$\pm$.106}}} & \rev{1.093{\scriptsize$\pm$.017}} & \rev{\textbf{1.433{\scriptsize$\pm$.023}}} \\\midrule
+SD$^2$ & \rev{forward KL} & 626.6 & 1.293{\scriptsize$\pm$.018} & 1.927{\scriptsize$\pm$.029} & 1.041{\scriptsize$\pm$.029} & 1.332\rev{{\scriptsize$\pm$.011}} \\
+\rev{SD$^2$} & \rev{AUF} & \rev{626.6} & \rev{\underline{1.389{\scriptsize$\pm$.007}}} & \rev{\underline{1.928{\scriptsize$\pm$.079}}} & \rev{\textbf{1.117{\scriptsize$\pm$.020}}} & \rev{\underline{1.406{\scriptsize$\pm$.012}}} \\
+SD$^2$, frozen drafter & \rev{forward KL} & 44.6 & 1.218{\scriptsize$\pm$.018} & 1.758{\scriptsize$\pm$.047} & 0.991{\scriptsize$\pm$.027} & 1.250\rev{{\scriptsize$\pm$.026}} \\
+\rev{SD$^2$, frozen drafter} & \rev{AUF} & \rev{44.6} & \rev{1.292{\scriptsize$\pm$.014}} & \rev{1.481{\scriptsize$\pm$.007}} & \rev{1.050{\scriptsize$\pm$.006}} & \rev{1.249{\scriptsize$\pm$.008}} \\
+OmniDraft (drafter LoRA) & \rev{reverse KL} & 9.2 & 1.314{\scriptsize$\pm$.035} & 1.393{\scriptsize$\pm$.015} & 1.031{\scriptsize$\pm$.020} & 1.225\rev{{\scriptsize$\pm$.020}} \\
+\rev{OmniDraft (drafter LoRA)} & \rev{AUF} & \rev{9.2} & \rev{1.376{\scriptsize$\pm$.023}} & \rev{1.752{\scriptsize$\pm$.077}} & \rev{\underline{1.113{\scriptsize$\pm$.040}}} & \rev{1.366{\scriptsize$\pm$.031}} \\\bottomrule
 \end{tabular}
-\end{revblock}
 \end{table}

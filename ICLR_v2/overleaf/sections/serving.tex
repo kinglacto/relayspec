@@ -2,7 +2,7 @@
 
 \begin{revblock}
 \subsection{Serving models of different sizes}\label{app:multimodel}
-One frozen Qwen3-4B DFlash drafter serves Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B together in vLLM, the last through the Qwen3-8B $\leftarrow$ Qwen3-4B maps. From 1 to 32 concurrent clients, RelaySpec is 2.91--3.83$\times$ faster than autoregressive decoding (Figure~\ref{fig:multimodel} and Table~\ref{tab:multimodel}). At one client, each target matches its speedup when served alone (4.65$\times$ for NanoCoder, 3.67$\times$ for Qwen3-8B and 3.21$\times$ for Qwen3-4B).
+One frozen Qwen3-4B DFlash drafter serves Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B together in vLLM, the last through the Qwen3-8B $\leftarrow$ Qwen3-4B maps. From 1 to 32 concurrent clients, RelaySpec is 2.91--3.83$\times$ faster than autoregressive decoding (Figure~\ref{fig:multimodel} and Table~\ref{tab:multimodel}). At one client, each target's speedup over vLLM's autoregressive decoding (4.65$\times$ for NanoCoder, 3.67$\times$ for Qwen3-8B and 3.21$\times$ for Qwen3-4B) matches its speedup when served alone in vLLM. These vLLM speedups are not comparable with the single-request speedups of Table~\ref{tab:main}, which use Transformers.
 \begin{table}[H]\centering\ifrevised\color{blue}\fi
 \caption{Aggregate throughput (tokens/s) when one frozen Qwen3-4B DFlash drafter serves Qwen3-4B, Qwen3-4B + NanoCoder LoRA and Qwen3-8B together.}
 \label{tab:multimodel}

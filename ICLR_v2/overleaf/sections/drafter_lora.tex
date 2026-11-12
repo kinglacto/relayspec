@@ -1,7 +1,7 @@
 \begin{revblock}
 \section{Maps versus a drafter LoRA}\label{app:drafter-lora}
 
-\textbf{A model of a different width.} Table~\ref{tab:drafter-lora-full} adds four rows to Table~\ref{tab:drafter-lora}. Behind a frozen random projection, a drafter LoRA keeps only 0.344 of the native drafter's throughput. The maps reach 0.903 with the closed-form fit, 0.912 with gradient descent and 0.710 when trained with AUF. A drafter LoRA on top of frozen closed-form maps raises 0.903 to 0.983 (0.973 on top of gradient-descent maps), about 8\% faster than the maps alone for 70\% more parameters, so most of the gain comes from the maps.
+\textbf{A model of a different width.} Table~\ref{tab:drafter-lora-full} adds four rows to Table~\ref{tab:drafter-lora}. Behind a frozen random projection, a drafter LoRA keeps only 0.344 of the native drafter's throughput. The maps reach 0.903 with the closed-form fit, 0.912 with gradient descent and 0.710 when trained with AUF. A drafter LoRA on top of frozen closed-form maps raises 0.903 to 0.983 (0.973 on top of gradient-descent maps), about 8\% faster than the gradient-descent maps alone (0.912) for 70\% more parameters, so most of the gain comes from the maps.
 \begin{table}[H]\centering\ifrevised\color{blue}\fi
 \caption{Further rows for Table~\ref{tab:drafter-lora}, with the same data and shapes ($2{,}560\times4{,}096$ per stream). The maps use the reconstruction loss unless marked AUF.}
 \label{tab:drafter-lora-full}

@@ -24,14 +24,14 @@ Llama3.1-8B $\leftarrow$ Qwen3-4B & Chat & 0.302 & 0.665\\\bottomrule
 \end{table}
 
 \begin{revblock}
-\textbf{Choosing a source drafter.} A same-family drafter is a good default, since transfer within Qwen3 stays much closer to native than transfer to Llama3.1-8B (Table~\ref{tab:same-domain}). The stronger drafter architecture should also be preferred, since RelaySpec keeps a transferred drafter close to its native quality (Tables~\ref{tab:same-domain} and~\ref{tab:eagle}), and native DFlash is about three times faster than native EAGLE-3 for Qwen3-8B (219.8 against 72.2 tokens/s on MATH). Finally, the closed-form fit screens candidates without adapting each one. For a Llama-3.2-3B target, its context error picks out the same-family drafter clearly, but does not order the two Qwen3 drafters, whose errors and throughputs are within 5\% of each other (Table~\ref{tab:source-choice}).
+\textbf{Choosing a source drafter.} A same-family drafter is a good default, since transfer within Qwen3 stays much closer to native than transfer to Llama3.1-8B (Table~\ref{tab:same-domain}). The stronger drafter architecture should also be preferred, since RelaySpec keeps a transferred drafter close to its native quality (Tables~\ref{tab:same-domain} and~\ref{tab:eagle}), and native DFlash is about three times faster than native EAGLE-3 for Qwen3-8B (219.8 against 72.2 tokens/s on MATH). Finally, the closed-form fit screens candidates without adapting each one. For a Llama3.2-3B target, its context error picks out the same-family drafter clearly, but does not order the two Qwen3 drafters, whose errors and throughputs are within 5\% of each other (Table~\ref{tab:source-choice}).
 \begin{table}[H]\centering\ifrevised\color{blue}\fi
-\caption{Three candidate source drafters for a Llama-3.2-3B target, fitted on NuminaMath with the same recipe. All three are fitted and evaluated together in one session.}
+\caption{Three candidate source drafters for a Llama3.2-3B target, fitted on NuminaMath with the same recipe. All three are fitted and evaluated together in one session, and throughput is the HM over MATH, GSM8K, Code and Chat.}
 \label{tab:source-choice}
 \footnotesize
 \begin{tabular}{@{}lrrr@{}}\toprule
 Source drafter & \hd{Context error of the\\closed-form maps} & \hd{Throughput\\$\times$AR (HM)} & $\tau$ (mean)\\\midrule
-Llama-3.1-8B DFlash (same family) & \textbf{0.193} & \textbf{2.258} & \textbf{3.833}\\
+Llama3.1-8B DFlash (same family) & \textbf{0.193} & \textbf{2.258} & \textbf{3.833}\\
 Qwen3-4B DFlash & 0.295 & 1.696 & 3.094\\
 Qwen3-8B DFlash & 0.290 & 1.624 & 2.993\\\bottomrule
 \end{tabular}

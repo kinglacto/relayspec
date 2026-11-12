@@ -1,5 +1,5 @@
 \begin{table}[H]\centering
-\caption{Objective comparison for the five maps, covering AUF, decaying cross-entropy (DFlash's training loss~\citep{chen2026dflash}, which weights proposal position $j$ by $\exp(-(j-1)/7)$ instead of stopping at the first error), and reconstruction\rev{, where MSE50 supervises half of the eligible positions}. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer). \rev{LoRA-target values are single fits. Cross-transfer is Qwen3-8B $\leftarrow$ Qwen3-4B fitted on 8,192 NuminaMath trajectories. Within each panel, rows share the data, initialization, schedule, learning rate and number of updates, so they differ only in the loss, and each loss is computed on its own positions (32 anchors for the token losses, and half or 25\% of the positions for reconstruction).} Best is bold and second best underlined.}
+\caption{Objective comparison for the five maps, covering AUF, decaying cross-entropy (DFlash's training loss~\citep{chen2026dflash}, which weights proposal position $j$ by $\exp(-(j-1)/7)$ instead of stopping at the first error), and reconstruction\rev{, where MSE50 supervises half of the eligible positions}. Values are throughput ratios to the unadapted drafter (LoRA) or native drafter (cross-transfer). \rev{LoRA-target values are single fits. Cross-transfer is Qwen3-8B $\leftarrow$ Qwen3-4B fitted on 8,192 NuminaMath trajectories. In the cross-transfer panel, rows share the data, initialization, schedule, learning rate and number of updates, so they differ only in the loss, and each loss is computed on its own positions.} Best is bold and second best underlined.}
 
 \label{tab:objectives-main}
 \footnotesize
@@ -10,13 +10,12 @@ Accept-until-fail &\textbf{1.376}&\underline{1.895}&\textbf{1.081}&\textbf{1.376
 Decaying cross-entropy &\underline{1.368}&\textbf{1.935}&\underline{1.031}&\underline{1.353}\\
 Reconstruction, MSE50 &1.011&1.191&0.977&1.052\\\bottomrule
 \end{tabular}\par\vspace{5pt}
-\begin{revblock}
-\begin{tabular}{@{}lrrrrr@{}}\toprule
-Cross-transfer objective &MATH &GSM8K &Code &Chat &HM\\\midrule
-Reconstruction (25\% of positions) &\textbf{0.993}&\textbf{0.979}&\textbf{0.831}&\textbf{0.867}&\textbf{0.912}\\
-Decaying cross-entropy (32 anchors) &0.929&\underline{0.971}&\underline{0.508}&\underline{0.692}&\underline{0.725}\\
-Accept-until-fail (32 anchors) &\underline{0.937}&0.963&0.485&0.681&0.710\\\bottomrule
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}\toprule
+Cross-transfer objective &\rev{\hd{Supervised\\per sequence}} &MATH &GSM8K &Code &Chat &HM &\rev{\hd{Training\\time (min)}}\\\midrule
+\rev{Reconstruction} & \rev{$\approx$330 (25\%)} & \rev{\textbf{0.993}} & \rev{\textbf{0.979}} & \rev{\textbf{0.831}} & \rev{\textbf{0.867}} & \rev{\textbf{0.912}} & \rev{15}\\
+\rev{Decaying cross-entropy} & \rev{480 (32$\times$15)} & \rev{0.929} & \rev{\underline{0.971}} & \rev{\underline{0.508}} & \rev{\underline{0.692}} & \rev{\underline{0.725}} & \rev{31}\\
+\rev{Accept-until-fail} & \rev{$\le$480 (32$\times$15)} & \rev{\underline{0.937}} & \rev{0.963} & \rev{0.485} & \rev{0.681} & \rev{0.710} & \rev{30}\\\bottomrule
 \end{tabular}
-\end{revblock}
 
 \end{table}
