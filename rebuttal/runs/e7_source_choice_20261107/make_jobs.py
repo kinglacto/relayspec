@@ -18,6 +18,17 @@
   o2     GPU  optional passes 1-2 for both pairs on tied workloads (--tasks)                   O2
 Resources: fits 2 GPUs/16 CPUs/128G; GPU jobs 1 GPU/8 CPUs/64G; CPU jobs 2 CPUs/16G. Every job extracts the bundle and
 runs node_check.py under the shared lock. Limits ~2.5x expected (README section 6).
+
+Amendment A1 (2026-11-11, operational, before any E7 output):
+  * bundles: a versioned base bundle (node_stage builder members + import-closure check) and a small versioned state
+    bundle (this package's files without data/frozen) in E.BUNDLE_DIR; every job checks both sha256 (pinned in the sbatch),
+    extracts base then state under the shared lock, then checks required_files.sha256 (every package file) under the lock
+    with retries. --bundle-version NN selects dist/bundle_vNN.json (written by make_bundle.py).
+  * CPU jobs 2 CPUs/15G (u22 MaxMemPerCPU 8000M). Logs in E.LOGS (rebuttal/logs/e7).
+  * renders into jobs_run/<stage>[_<tag>]/ (never overwrites or removes anything; the original jobs/ stays as prepared).
+  * new stages: cfp (closed-form preflight, both pairs), a2 = --gen-shards concurrent generation shards + CPU finalize,
+    a4 with --align-shards, a5T3 / a5T5 = --capture-shards concurrent capture shards + the unchanged full capture
+    (resume; writes the canonical summary), cfT3 / cfT5 (closed-form proxy, full).
 """
 import argparse
 import json
@@ -43,10 +54,13 @@ def limit(est, floor=20):
     return max(floor, int(5 * -(-2.5 * est // 5)))
 
 
-def J(name, cmds, est, lim, gpus, role, pair=None, after=(), online=False, background=None, torchrun=False):
-    cpus, mem = {0: (2, '16G'), 1: (8, '64G'), 2: (16, '128G')}[gpus]
+def J(name, cmds, est, lim, gpus, role, pair=None, after=(), online=False, background=None, torchrun=False, pre=()):
+    cpus, mem = {0: (2, '15G'), 1: (8, '64G'), 2: (16, '128G')}[gpus]
     return dict(name=name, cmds=cmds, est=est, limit=lim, gpus=gpus, cpus=cpus, mem=mem, role=role, pair=pair, after=list(after),
-                online=online, background=background, torchrun=torchrun)
+                online=online, background=background, torchrun=torchrun, pre=list(pre), post=[])
+
+
+OPTS = dict(gen_shards=4, align_shards=16, capture_shards=2, attempt=1)   # A1 operational knobs (set by main)
 
 
 def stage_jobs(stage, tasks):
@@ -58,15 +72,57 @@ def stage_jobs(stage, tasks):
         for p in E.PAIRS:
             jobs.append(J(f'cap_preflight_{p}', [[f'{P}/e7_collect.py', '--stage', 'capture', '--pair', p, '--preflight']], 5, 30, 1,
                           'capture', p, after=['gen_preflight']))
-    elif stage == 'a2':
-        jobs.append(J('generate_w1', [[f'{P}/e7_collect.py', '--stage', 'generate']], 165, 360, 1, 'generate'))
-        jobs.append(dict(J('generate_w2', [[f'{P}/e7_collect.py', '--stage', 'generate']], 3, 360, 1, 'generate'), after=['generate_w1'], dep='afterany'))
+        jobs.append(J('paper_t3_render', [[f'{P}/check_paper_t3_render.py']], 5, 30, 0, 'stage'))   # A1.5 (G1 gate)
+    elif stage == 'a2':   # A1: N concurrent shards (staggered 45 s so only one engine compiles/writes the warm cache at a time) + finalize
+        n = OPTS['gen_shards']
+        names = []
+        for k in range(n):
+            est = 165 / n + 3
+            jobs.append(J(f'gen_s{k:02d}', [[f'{P}/e7_collect.py', '--stage', 'generate', '--shard-index', str(k), '--shard-count', str(n)]], est,
+                          limit(est, 60), 1, 'generate', pre=[f'sleep {45 * k}']))
+            names.append(f'gen_s{k:02d}')
+        jobs.append(J('gen_finalize', [[f'{P}/e7_collect.py', '--stage', 'finalize_generation', '--shard-count', str(n)]], 5, 30, 0, 'stage', after=names))
+        jobs.append(J('paper_t3_overlap', [[f'{P}/check_paper_t3_render.py', '--responses']], 5, 30, 0, 'stage', after=['gen_finalize']))   # A1.5 (report)
+    elif stage == 'cfp':  # A1: closed-form preflight on each pair's 5 G1 capture-preflight records
+        for p in E.PAIRS:
+            jobs.append(J(f'cfp_{p}', [[f'{P}/e7_closed_form.py', '--pair', p, '--preflight', '--attempt', str(OPTS['attempt'])]], 4, 30, 1, 'capture', p))
+    elif stage in ('cfT3', 'cfT5', 'cfT6'):  # A1: closed-form proxy on the pair's 16,384 fitting records
+        p = stage[2:]
+        jobs.append(J(f'cf_{p}', [[f'{P}/build_manifest.py', '--pair', p], [f'{P}/e7_closed_form.py', '--pair', p, '--attempt', str(OPTS['attempt'])]],
+                      45, 150, 1, 'capture', p))
+    elif stage == 'r9T6':   # Amendment A3: relay the shared rollouts + T5 alignment memo node08 -> node09 (CPU)
+        jobs.append(J('relay_T6', [[f'{P}/e7b_relay.py']], 15, 60, 0, 'stage'))
+    elif stage == 'pT6':    # Amendment A3: T6 proxies (CPU)
+        jobs.append(J('proxy_T6', [[f'{P}/e7_proxy.py', '--pair', 'T6']], 20, 90, 0, 'proxy'))
+    elif stage in ('c1T6', 'c2T6'):   # Amendment A3: T6 evaluator preflights / full evaluations (pass 0 only)
+        for t in E.TASKS:
+            args = [f'{P}/e7_eval.py', '--pair', 'T6', '--task', t, '--method', 'mapped', '--checkpoint', E.export_rel('T6'),
+                    '--temperature', '0', '--timing-pass', '0'] + (['--preflight'] if stage == 'c1T6' else [])
+            est = 3 if stage == 'c1T6' else EVAL_EST[('T5', t)]
+            jobs.append(J(f"{'evpf' if stage == 'c1T6' else 'ev'}_T6_{t}_p0", [args], est, 20 if stage == 'c1T6' else limit(est), 1, 'eval', 'T6'))
+    elif stage in ('a5T3', 'a5T5', 'a5T6'):  # A1: capture shards + the unchanged full capture (resume) that writes the canonical summary
+        p, n = stage[2:], OPTS['capture_shards']
+        names = []
+        for k in range(n):
+            est = {'T3': 93, 'T5': 71, 'T6': 95}[p] / n + 3
+            jobs.append(J(f'cap_{p}_s{k:02d}', [[f'{P}/e7_collect.py', '--stage', 'capture', '--pair', p, '--shard-index', str(k), '--shard-count', str(n)]],
+                          est, limit(est, 60), 1, 'capture', p))
+            names.append(f'cap_{p}_s{k:02d}')
+        jobs.append(J(f'cap_{p}_final', [[f'{P}/e7_collect.py', '--stage', 'capture', '--pair', p]], 10, 60, 1, 'capture', p, after=names))
     elif stage == 'a3':
         jobs.append(J('align_preflight', [[f'{P}/e7_align.py', '--stage', 'preflight', '--workers', '2']], 5, 30, 0, 'align', 'T5'))
+    elif stage == 'a4x':  # A1 (17:41): selected shards of the SAME --align-shards split, 8 workers in a 1-GPU allocation (CPU only)
+        n = OPTS['align_shards']
+        for k in OPTS['align_only']:
+            est = 90 * 16 / n / 4
+            jobs.append(J(f'align8w_s{k:02d}', [[f'{P}/e7_align.py', '--stage', 'full', '--shard-index', str(k), '--shard-count', str(n),
+                                                  '--workers', '8']], est, limit(est, 60), 1, 'align', 'T5'))
     elif stage == 'a4':
-        for k in range(SHARDS):
-            jobs.append(J(f'align_s{k:02d}', [[f'{P}/e7_align.py', '--stage', 'full', '--shard-index', str(k), '--shard-count', str(SHARDS),
-                                                '--workers', '2']], 90, 240, 0, 'align', 'T5'))
+        n = OPTS['align_shards']
+        for k in range(n):
+            est = 90 * 16 / n
+            jobs.append(J(f'align_s{k:02d}', [[f'{P}/e7_align.py', '--stage', 'full', '--shard-index', str(k), '--shard-count', str(n),
+                                                '--workers', '2']], est, limit(est, 120), 0, 'align', 'T5'))
     elif stage == 'a5':
         jobs.append(J('capture_T3', [[f'{P}/e7_collect.py', '--stage', 'capture', '--pair', 'T3']], 93, 240, 1, 'capture', 'T3'))
         jobs.append(J('capture_T5', [[f'{P}/e7_collect.py', '--stage', 'capture', '--pair', 'T5']], 71, 180, 1, 'capture', 'T5'))
@@ -81,6 +137,16 @@ def stage_jobs(stage, tasks):
                           'fit', p, background=watch, torchrun=True))
         if pre:
             jobs.append(J('proxy_preflight', [[f'{P}/e7_proxy.py', '--preflight']], 5, 30, 0, 'proxy', after=[f'fit_preflight_{p}' for p in E.PAIRS]))
+    elif stage in ('b1T3', 'b1T5', 'b2T3', 'b2T5', 'b1T6', 'b2T6'):   # A1: per-pair fit gates (same jobs as b1/b2, one pair); T6: A3
+        pre, p = stage.startswith('b1'), stage[2:]
+        man = f'{P}/manifests/{p}_{E.SUBSET}.json'
+        fit = [f'{P}/e7_fit.py', '--manifest', man] + (['--preflight'] if pre else [])
+        watch = [f'{P}/snapshot_watch.py', '--pair', p] + (['--preflight'] if pre else [])
+        est = 3 if pre else {'T3': 23, 'T5': 19, 'T6': 23}[p]
+        jobs.append(J(f"fit_{'preflight_' if pre else ''}{p}", [[f'{P}/build_manifest.py', '--pair', p], fit], est, 30 if pre else 60, 2,
+                      'fit', p, background=watch, torchrun=True))
+    elif stage == 'pp':   # A1: proxy preflight alone (after both per-pair fit preflights and the closed-form preflight)
+        jobs.append(J('proxy_preflight', [[f'{P}/e7_proxy.py', '--preflight']], 5, 30, 0, 'proxy'))
     elif stage == 'p':
         jobs.append(J('proxy', [[f'{P}/e7_proxy.py']], 40, 120, 0, 'proxy'))
     elif stage in ('c1', 'c2', 'o2'):
@@ -103,7 +169,23 @@ def stage_jobs(stage, tasks):
     return jobs
 
 
-def sbatch(j, node):
+def bundle_lines(bundle):
+    """A1: pinned base + state bundles: sha256 checked, extracted under the lock, then every package file checked."""
+    if bundle is None:   # legacy single bundle (as prepared)
+        return [f'flock {E.LOCK} tar -xf {E.BUNDLE} -C {E.NODE_ROOT}', f'export E7_BUNDLE_SHA256=$(sha256sum {E.BUNDLE} | cut -c1-64)']
+    b, st = f"{E.BUNDLE_DIR}/{bundle['base']}", f"{E.BUNDLE_DIR}/{bundle['state']}"
+    req = f'{P}/required_files.sha256'
+    # extraction of base + state and the required-files check run inside ONE lock hold, so a job using another bundle version
+    # cannot interleave (A1, 2026-11-11 17:31); retried as in the X7 pattern
+    return [f'echo "{bundle["base_sha256"]}  {b}" | sha256sum --quiet -c -', f'echo "{bundle["state_sha256"]}  {st}" | sha256sum --quiet -c -',
+            f'for i in 1 2 3 4 5 6; do if flock {E.LOCK} bash -c "tar -xf {b} -C {E.NODE_ROOT} && tar -xf {st} -C {E.NODE_ROOT} && '
+            f'sha256sum --quiet -c {req}"; then break; fi; '
+            f'if [ "$i" -eq 6 ]; then echo REQUIRED_FILES_CHECK_FAILED; exit 1; fi; sleep 20; done',
+            f'export E7_BUNDLE_SHA256={bundle["base_sha256"]}+{bundle["state_sha256"]} E7_BUNDLE_VERSION={bundle["version"]}',
+            'echo "E7 bundle $E7_BUNDLE_VERSION $E7_BUNDLE_SHA256 host $(hostname) job ${SLURM_JOB_ID}"']
+
+
+def sbatch(j, node, bundle=None):
     lines = ['#!/bin/bash', f"#SBATCH --job-name=e7-{j['name']}", '#SBATCH --account=priyesh.shukla', '#SBATCH --partition=u22',
              '#SBATCH --qos=high', f'#SBATCH --nodelist={node}']
     if j['gpus']:
@@ -111,12 +193,21 @@ def sbatch(j, node):
     lines += [f"#SBATCH --cpus-per-task={j['cpus']}", f"#SBATCH --mem={j['mem']}", f"#SBATCH --time={j['limit']}",
               '#SBATCH --signal=USR1@120' if j['torchrun'] else '#SBATCH --signal=TERM@60',
               f'#SBATCH --output={E.LOGS}/%x-%j.out', f'#SBATCH --error={E.LOGS}/%x-%j.err',
-              'set -euo pipefail', f'cd {E.NODE_ROOT}', f'flock {E.LOCK} tar -xf {E.BUNDLE} -C {E.NODE_ROOT}',
-              f'export E7_BUNDLE_SHA256=$(sha256sum {E.BUNDLE} | cut -c1-64)',
+              'set -euo pipefail'] + list(j.get('pre', [])) + [f'cd {E.NODE_ROOT}'] + bundle_lines(bundle) + [
               'export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONNOUSERSITE=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false',
               f"export OMP_NUM_THREADS={2 if not j['gpus'] else 4} MKL_NUM_THREADS={2 if not j['gpus'] else 4}"]
+    if j['gpus']:
+        lines.append('nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader || true')
     if j['online']:
         lines.append('unset HF_HUB_OFFLINE TRANSFORMERS_OFFLINE')
+    if node == 'node09' and j['role'] == 'eval':   # Amendment A2: relay the released export(s) from node08 (sha256-checked, never overwrite)
+        lines.append('relay() { f=$1; s=$2; if [ ! -f "$f" ]; then mkdir -p "$(dirname "$f")"; ssh -o BatchMode=yes node08 cat '
+                     f'"{E.NODE_ROOT}/$f" > "$f.relay.$SLURM_JOB_ID"; echo "$s  $f.relay.$SLURM_JOB_ID" | sha256sum -c - && mv -n "$f.relay.$SLURM_JOB_ID" "$f"; fi; '
+                     'echo "$s  $f" | sha256sum -c -; }')
+        for p in E.PAIRS:
+            rel = HERE / 'validation' / f'export_{p}_release.json'
+            if rel.exists():
+                lines.append(f"relay {E.export_rel(p)} {json.loads(rel.read_text())['export_sha256']}")
     check = [E.PY, f'{P}/node_check.py', '--role', j['role']] + (['--pair', j['pair']] if j['pair'] else [])
     lines.append(f'flock {E.LOCK} {shlex.join(check)}')
     budget = max(60, j['limit'] * 60 - 150)
@@ -133,7 +224,7 @@ def sbatch(j, node):
 
 def plan(jobs, lanes):
     out = []
-    for gpus, n in ((2, max(1, lanes // 2)), (1, lanes), (0, 8)):
+    for gpus, n in ((2, max(1, lanes // 2)), (1, lanes), (0, OPTS.get('cpu_lanes', 24))):   # A1: CPU shards all concurrent (was 8)
         group = [j for j in jobs if j['gpus'] == gpus and not j['after']]
         chains, load = [[] for _ in range(n)], [0.0] * n
         for j in sorted(group, key=lambda x: (-x['est'], x['name'])):
@@ -145,7 +236,8 @@ def plan(jobs, lanes):
 def submit_script(tag, jobs, lanes_plan):
     lines = ['#!/bin/bash', f'# Submit E7 {tag} from the Turing login node. Renders only; check the README gate first.',
              '# AFTER=<jobid> makes the first job of every lane wait for that job (afterok).',
-             'set -euo pipefail', 'cd "$(dirname "$0")"', f'mkdir -p {E.LOGS}', f'OUT=submitted_{tag}.txt; : > "$OUT"', 'declare -A ID']
+             'set -euo pipefail', 'cd "$(dirname "$0")"', f'mkdir -p {E.LOGS}',
+             f'OUT=submitted_{tag}.txt; if [ -e "$OUT" ]; then echo "$OUT exists: already submitted"; exit 1; fi; : > "$OUT"', 'declare -A ID']
     done = set()
     for group in lanes_plan:
         for i, lane in enumerate(group['lanes']):
@@ -167,49 +259,64 @@ def submit_script(tag, jobs, lanes_plan):
     return '\n'.join(lines) + '\n'
 
 
-def render(stage, node, lanes, tasks):
+def render(stage, node, lanes, tasks, bundle=None, tag=''):
+    """A1: renders into jobs_run/<stage>[_<tag>]/ and refuses an existing folder (nothing is overwritten or removed)."""
     jobs = stage_jobs(stage, tasks)
     names = [j['name'] for j in jobs]
     assert len(names) == len(set(names))
-    out = HERE / 'jobs' / stage
-    out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob('*.sbatch'):
-        old.unlink()
+    name = stage + (f'_{tag}' if tag else '')
+    root = HERE / 'jobs_run' / name
+    if root.exists():
+        raise SystemExit(f'{root} exists; choose a new --tag')
+    out = root / stage
+    out.mkdir(parents=True)
     for j in jobs:
-        assert j['gpus'] or (j['cpus'] <= 2 and j['mem'] == '16G')
-        (out / f"{j['name']}.sbatch").write_text(sbatch(j, node))
+        assert j['gpus'] or (j['cpus'] <= 2 and j['mem'] == '15G')
+        (out / f"{j['name']}.sbatch").write_text(sbatch(j, node, bundle))
     lp = plan(jobs, lanes)
-    sub = HERE / 'jobs' / f'submit_{stage}.sh'
+    sub = root / f'submit_{stage}.sh'
     sub.write_text(submit_script(stage, jobs, lp)); sub.chmod(0o755)
     sched = dict(stage=stage, node=node, lanes=lanes, tasks=tasks, jobs=len(jobs), gpu_jobs=sum(1 for j in jobs if j['gpus']),
                  cpu_jobs=sum(1 for j in jobs if not j['gpus']), estimated_gpu_hours=round(sum(j['est'] * j['gpus'] for j in jobs) / 60, 2),
                  time_limit_envelope_gpu_hours=round(sum(j['limit'] * j['gpus'] for j in jobs) / 60, 2),
                  cpu_core_hours=round(sum(j['est'] * j['cpus'] for j in jobs if not j['gpus']) / 60, 1),
                  lane_plan=lp, job_table=[{k: j[k] for k in ('name', 'est', 'limit', 'gpus', 'cpus', 'mem', 'after')} for j in jobs])
-    (HERE / 'jobs' / f'schedule_{stage}.json').write_text(json.dumps(sched, indent=1) + '\n')
+    sched['bundle'] = bundle
+    (root / f'schedule_{stage}.json').write_text(json.dumps(sched, indent=1) + '\n')
     return sched
+
+
+STAGES = ['r9T6', 'a5T6', 'cfT6', 'b1T6', 'b2T6', 'pT6', 'c1T6', 'c2T6', 'stage', 'a1', 'cfp', 'a2', 'a3', 'a4', 'a4x', 'a5', 'a5T3', 'a5T5', 'cfT3', 'cfT5', 'b1', 'b2', 'b1T3', 'b1T5', 'b2T3', 'b2T5', 'pp', 'p', 'c1', 'c2', 'o1', 'o2']
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--stage', required=True, choices=['stage', 'a1', 'a2', 'a3', 'a4', 'a5', 'b1', 'b2', 'p', 'c1', 'c2', 'o1', 'o2', 'all'])
+    ap.add_argument('--stage', required=True, choices=STAGES)
     ap.add_argument('--node', default='node08')
     ap.add_argument('--lanes', type=int, default=4)
     ap.add_argument('--tasks', default='math,gsm,code,chat', help='o2 only: workloads within the tie band after pass 0')
+    ap.add_argument('--bundle-version', required=True, help='A1: NN of dist/bundle_vNN.json (make_bundle.py)')
+    ap.add_argument('--tag', default='')
+    ap.add_argument('--gen-shards', type=int, default=4)
+    ap.add_argument('--align-shards', type=int, default=16)
+    ap.add_argument('--capture-shards', type=int, default=2)
+    ap.add_argument('--attempt', type=int, default=1)
+    ap.add_argument('--align-only', default='')
     a = ap.parse_args()
-    assert 1 <= a.lanes <= 4
+    assert 1 <= a.lanes <= 4 and 1 <= a.gen_shards <= 4 and 1 <= a.capture_shards <= 4 and 1 <= a.align_shards <= 24
+    OPTS.update(gen_shards=a.gen_shards, align_shards=a.align_shards, capture_shards=a.capture_shards, attempt=a.attempt,
+                align_only=[int(x) for x in a.align_only.split(',') if x])
+    bundle = json.loads((HERE / 'dist' / f'bundle_v{int(a.bundle_version):02d}.json').read_text())
     tasks = [t for t in a.tasks.split(',') if t]
     assert set(tasks) <= set(E.TASKS)
-    stages = ['stage', 'a1', 'a2', 'a3', 'a4', 'a5', 'b1', 'b2', 'p', 'c1', 'c2', 'o1', 'o2'] if a.stage == 'all' else [a.stage]
+    stages = [a.stage]
     core = 0.0
     for s in stages:
-        sched = render(s, a.node, a.lanes, tasks)
+        sched = render(s, a.node, a.lanes, tasks, bundle, a.tag)
         if s not in ('o1', 'o2', 'stage'):
             core += sched['estimated_gpu_hours']
         print(f"{s:6s} jobs={sched['jobs']:3d} est={sched['estimated_gpu_hours']:5.2f} GPU-h  limits={sched['time_limit_envelope_gpu_hours']:6.2f}"
               f"  cpu={sched['cpu_core_hours']} core-h")
-    if a.stage == 'all':
-        print(f'core total (without stage/o1/o2): {core:.2f} GPU-h')
 
 
 if __name__ == '__main__':

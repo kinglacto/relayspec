@@ -1,0 +1,99 @@
+{
+ "results": {
+  "both_n4096_lr1e-4": {
+   "kind": "both",
+   "lr": "1e-4"
+  },
+  "both_n4096_lr3e-4": {
+   "kind": "both",
+   "lr": "3e-4"
+  },
+  "both_n4096_lr1e-3": {
+   "kind": "both",
+   "lr": "1e-3",
+   "complete": true,
+   "spikes": 0,
+   "clipped": 0.28125,
+   "per_stream_end": 0.10602329188259318,
+   "fused_end": 0.15679630625527352,
+   "largest_jump": 1.393376616904549
+  },
+  "both_n4096_lr3e-3": {
+   "kind": "both",
+   "lr": "3e-3"
+  },
+  "both_n4096_lr1e-2": {
+   "kind": "both",
+   "lr": "1e-2"
+  },
+  "fused_n4096_lr1e-4": {
+   "kind": "fused",
+   "lr": "1e-4"
+  },
+  "fused_n4096_lr3e-4": {
+   "kind": "fused",
+   "lr": "3e-4"
+  },
+  "fused_n4096_lr1e-3": {
+   "kind": "fused",
+   "lr": "1e-3",
+   "complete": true,
+   "spikes": 0,
+   "clipped": 0.008463541666666666,
+   "per_stream_end": 12.93287704885006,
+   "fused_end": 0.1525181898032315,
+   "largest_jump": 1.3775075841936515
+  },
+  "fused_n4096_lr3e-3": {
+   "kind": "fused",
+   "lr": "3e-3"
+  },
+  "fused_n4096_lr1e-2": {
+   "kind": "fused",
+   "lr": "1e-2"
+  },
+  "perstream_n4096_lr1e-4": {
+   "kind": "perstream",
+   "lr": "1e-4"
+  },
+  "perstream_n4096_lr3e-4": {
+   "kind": "perstream",
+   "lr": "3e-4"
+  },
+  "perstream_n4096_lr1e-3": {
+   "kind": "perstream",
+   "lr": "1e-3"
+  },
+  "perstream_n4096_lr3e-3": {
+   "kind": "perstream",
+   "lr": "3e-3"
+  },
+  "perstream_n4096_lr1e-2": {
+   "kind": "perstream",
+   "lr": "1e-2"
+  }
+ },
+ "native_gsm": {},
+ "markdown": [
+  "| Arm | LR | spikes | clipped frac. | per-stream err (end) | fused err (end) | \u03c4 GSM8K | \u00d7 native GSM8K | cap hits |",
+  "|---|---|---:|---:|---:|---:|---:|---:|---:|",
+  "| Eq. 5 (both) | 1e-4 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Eq. 5 (both) | 3e-4 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Eq. 5 (both) | 1e-3 | 0 | 0.281 | 0.106 | 0.157 | \u2014 | \u2014 | \u2014 |",
+  "| Eq. 5 (both) | 3e-3 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Eq. 5 (both) | 1e-2 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Fused only | 1e-4 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Fused only | 3e-4 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Fused only | 1e-3 | 0 | 0.008 | 12.9 | 0.153 | \u2014 | \u2014 | \u2014 |",
+  "| Fused only | 3e-3 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Fused only | 1e-2 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Per-stream only | 1e-4 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Per-stream only | 3e-4 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Per-stream only | 1e-3 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Per-stream only | 3e-3 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "| Per-stream only | 1e-2 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 | \u2014 |",
+  "",
+  "| Arm | best LR (GSM8K \u03c4) | \u03c4 at best | \u03c4 at 1e-3 | \u0394\u03c4 vs 1e-3 | \u00d7 native at best | \u00d7 native at 1e-3 | \u0394 \u00d7 native |",
+  "|---|---|---:|---:|---:|---:|---:|---:|"
+ ]
+}

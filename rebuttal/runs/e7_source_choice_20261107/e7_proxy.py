@@ -13,6 +13,12 @@ hidden_norm gain), aggregated like experiments/dflash_matched_domain_closed_form
 record's positions, then mean over records). Records come from cross_data.pair_record (unchanged).
 
   e7_proxy.py [--preflight]
+
+Amendment A1 (2026-11-11, before any E7 output): CF, the closed-form proxy (W3's original claim), is added to the locked
+file: diagnose.py's fused_context_loss of the paper's closed-form per-stream least-squares maps on the pair's own 16,384
+fitting records (e7_closed_form.py; released by validation/closed_form_<pair>_release.json, whose diagnostics sha256 is
+re-checked here). Its prediction (lower CF -> higher final throughput/acceptance) is written next to P1's; P1 stays the
+primary pre-registered proxy.
 """
 import argparse
 import random
@@ -83,20 +89,53 @@ def pair_proxies(pair, preflight):
     tail = summ['history'][-10:]
     out['final_objective_last10'] = sum(h['loss'] for h in tail) / len(tail)
     out['fit_seconds'] = summ['training_seconds']
+    out.update(closed_form(pair, preflight))
     return out
 
 
+def closed_form(pair, preflight):
+    """Amendment A1: the released closed-form proxy CF of this pair (sha256-checked)."""
+    if preflight:
+        rel = E.require_release('closed_form_preflight_release.json')
+        run = rel['runs'][pair]
+    else:
+        run = E.require_release(f'closed_form_{pair}_release.json')
+    diag = HERE / run['folder'] / 'objective_diagnostics.json'
+    if E.sha(diag) != run['objective_diagnostics_sha256']:
+        raise RuntimeError(f'{diag} differs from its release')
+    d = E.read(diag)
+    want = E.CF_PREFLIGHT_RECORDS if preflight else E.COUNT
+    assert d['complete'] and d['pair'] == pair and d['records'] == want and bool(d['preflight']) == preflight
+    return dict(CF=d['fused_context_loss'], CF_feature=d['feature_loss'], CF_records=d['records'], CF_run=run['folder'],
+                CF_objective_diagnostics_sha256=run['objective_diagnostics_sha256'])
+
+
+def main_t6(preflight):
+    """Amendment A3 (E7b): the same proxies for T6 alone (same probe, same code), written to proxy/proxies_T6[_preflight].json.
+    T3/T5 keep their locked values (validation/proxy_release.json); the 3-way prediction is formed by release.py --stage proxy_T6."""
+    if preflight:
+        raise SystemExit('E7b runs no T6 proxy preflight (A3.3: same code path as E7, only widths differ)')
+    E.require_release('proxy_release.json')   # E7's locked T3/T5 values exist before T6's proxies are computed
+    res = {'T6': pair_proxies('T6', False)}
+    E.write(HERE / 'proxy' / 'proxies_T6.json', res)
+    print('E7B_PROXY_DONE T6', {k: res['T6'][k] for k in ('P1', 'P2', 'CF', 'final_objective_last10')})
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--preflight', action='store_true'); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--preflight', action='store_true'); ap.add_argument('--pair', choices=['T6']); a = ap.parse_args()
     E.guard('fit_preflight_authorized' if a.preflight else 'proxy_authorized')
     import torch
     torch.set_num_threads(2)
+    if a.pair == 'T6':
+        return main_t6(a.preflight)
     res = {p: pair_proxies(p, a.preflight) for p in E.PAIRS}
     lo = min(E.PAIRS, key=lambda p: res[p]['P1'])
     res['prediction'] = dict(rule='lower P1 (context error at update 512) -> higher final mapped throughput and acceptance',
                              predicted_winner=lo, by_P2=min(E.PAIRS, key=lambda p: res[p]['P2']),
                              by_step256=None if a.preflight else min(E.PAIRS, key=lambda p: res[p]['step256']['context_error']),
-                             by_final_objective=min(E.PAIRS, key=lambda p: res[p]['final_objective_last10']))
+                             by_final_objective=min(E.PAIRS, key=lambda p: res[p]['final_objective_last10']),
+                             by_closed_form=min(E.PAIRS, key=lambda p: res[p]['CF']),
+                             closed_form_rule='lower CF (closed-form fused-context error on the fitting features) -> higher final mapped throughput and acceptance (Amendment A1)')
     E.write(HERE / 'proxy' / ('proxies_preflight.json' if a.preflight else 'proxies.json'), res)
     print('E7_PROXY_DONE', res['prediction'])
 

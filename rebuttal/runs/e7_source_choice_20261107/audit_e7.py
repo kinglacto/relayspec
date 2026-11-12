@@ -17,7 +17,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import common_e7 as E  # noqa: E402
 
-WIDTH = {'T3': (15360, 20480), 'T5': (15360, 12800)}
+ONLY_PAIR = None   # Amendment A3: eval audits restricted to T6 (stages eval_preflight_T6 / eval_T6)
+WIDTH = {'T3': (15360, 20480), 'T5': (15360, 12800), 'T6': (15360, 20480)}
 
 
 def gen_folder(copy, preflight=False):
@@ -90,8 +91,13 @@ def stage_collection_preflight(copy):
     caps = {}
     for p in E.PAIRS:
         caps[p] = capture_checks(folder / f'capture_{p}', folder.name, True, p, problems, 5)
+    # A1.5: the staged tokenizer + E7 rendering reproduce the prompt ids of the 4,096 surviving paper T3 records
+    rc = Path(copy) / 'node_reports/generate/paper_t3_render_check.json'
+    render = E.read(rc) if rc.exists() else {}
+    if not (render.get('passed') and render.get('paper_records') == 4096 and render.get('prompt_id_mismatches') == 0):
+        problems.append(f'paper T3 render check: {dict((k, render.get(k)) for k in ("passed", "paper_records", "prompt_id_mismatches"))}')
     return dict(passed=not problems, problems=problems, contract=folder.name, rollouts=roll, captures=caps,
-                artifacts=len(c['artifacts']), e7_rendering=c['e7_rendering'])
+                artifacts=len(c['artifacts']), e7_rendering=c['e7_rendering'], paper_t3_render=render)
 
 
 def stage_generation(copy):
@@ -186,19 +192,103 @@ def stage_fit_preflight(copy):
     return dict(passed=not problems, problems=problems, contracts={p: res[p]['contract'] for p in E.PAIRS}, fits=res)
 
 
+def stage_proxy_preflight(copy):
+    pf = Path(copy) / 'proxy/proxies_preflight.json'
+    if not pf.exists():
+        return dict(passed=False, problems=['proxy preflight output missing'])
+    d = E.read(pf)
+    problems = [f'{p}: non-finite' for p in E.PAIRS if not all(math.isfinite(d[p][k]) for k in ('P1', 'P2', 'CF', 'final_objective_last10'))]
+    if 'by_closed_form' not in d.get('prediction', {}):
+        problems.append('prediction lacks by_closed_form')
+    return dict(passed=not problems, problems=problems, proxies={p: {k: d[p][k] for k in ('P1', 'P2', 'CF', 'CF_feature', 'final_objective_last10')} for p in E.PAIRS},
+                prediction=d.get('prediction'))
+
+
 def stage_proxy(copy):
     d = E.read(Path(copy) / 'proxy/proxies.json')
     problems = []
+    keys = ('P1', 'P2', 'final_objective_last10', 'CF', 'CF_feature')   # CF: Amendment A1
     for p in E.PAIRS:
         x = d[p]
-        if not all(math.isfinite(v) for v in (x['P1'], x['P2'], x['final_objective_last10'])):
+        if not all(math.isfinite(x[k]) for k in keys):
             problems.append(f'{p}: non-finite proxy')
         if len(x['probe_manifest_indices']) != E.PROBE:
             problems.append(f'{p}: probe size')
+        rel = E.read(HERE / 'validation' / f'closed_form_{p}_release.json')
+        if x['CF_objective_diagnostics_sha256'] != rel['objective_diagnostics_sha256'] or x['CF'] != rel['CF'] or x['CF_records'] != E.COUNT:
+            problems.append(f'{p}: CF differs from its release')
     if d['T3']['probe_ids_sha256'] != d['T5']['probe_ids_sha256']:
         problems.append('probe records differ between pairs')
-    return dict(passed=not problems, problems=problems, proxies={p: {k: d[p][k] for k in ('P1', 'P2', 'final_objective_last10')} for p in E.PAIRS},
-                prediction=d['prediction'], proxies_sha256=E.sha(Path(copy) / 'proxy/proxies.json'))
+    if d['prediction']['predicted_winner'] != min(E.PAIRS, key=lambda p: d[p]['P1']) or d['prediction']['by_closed_form'] != min(E.PAIRS, key=lambda p: d[p]['CF']):
+        problems.append('prediction inconsistent with proxies')
+    report = {p: {k: d[p][k] for k in keys} for p in E.PAIRS}
+    for p in E.PAIRS:
+        report[p]['P1_step256'] = d[p]['step256']['context_error']
+        report[p]['final_context_error_probe'] = d[p]['final']['context_error']
+        report[p]['fit_seconds'] = d[p]['fit_seconds']
+    return dict(passed=not problems, problems=problems, proxies=report, prediction=d['prediction'], proxies_sha256=E.sha(Path(copy) / 'proxy/proxies.json'))
+
+
+def stage_closed_form(copy, pair, preflight):
+    """Amendment A1: closed-form proxy run(s). preflight: both pairs on their 5 G1 records; full: one pair, 16,384 records."""
+    problems, runs = [], {}
+    pairs = E.PAIRS if preflight else [pair]
+    rep_dir = Path(copy) / 'node_reports/closed_form'
+    for p in pairs:
+        reps = sorted(rep_dir.glob(f"{p}_e7_math_weighted_feature_ls{'_preflight' if preflight else ''}_a*.json"))
+        if not reps:
+            problems.append(f'{p}: no closed-form report'); continue
+        r = E.read(reps[-1])   # latest attempt
+        folder = Path(copy) / r['folder']
+        summ, diag = E.read(folder / 'summary.json'), E.read(folder / 'objective_diagnostics.json')
+        want = E.CF_PREFLIGHT_RECORDS if preflight else E.COUNT
+        cfg = E.config(p)
+        if not (summ['complete'] and diag['complete'] and summ['records'] == diag['records'] == want and bool(summ['preflight']) == preflight):
+            problems.append(f'{p}: summary/diagnostics incomplete or wrong record count')
+        if diag['solver_contract'] != summ['contract'] or E.sha(folder / 'objective_diagnostics.json') != r['objective_diagnostics_sha256']:
+            problems.append(f'{p}: contract/sha mismatch')
+        if summ['map_shape'] != [5, cfg['source_width_expected'], cfg['target_width_expected']]:
+            problems.append(f"{p}: map shape {summ['map_shape']}")
+        if not all(math.isfinite(v) for v in (diag['fused_context_loss'], diag['feature_loss'])):
+            problems.append(f'{p}: non-finite CF')
+        resid = max(x['normal_equation_relative_residual'] for x in summ['diagnostics'])
+        if not preflight and resid > 1e-4:
+            problems.append(f'{p}: normal-equation residual {resid}')
+        man = E.read(Path(copy) / r['manifest'])
+        if not preflight:
+            fit_man = E.read(Path(copy) / 'manifests' / f'{p}_{E.SUBSET}.json')
+            if man['items'] != fit_man['items']:
+                problems.append(f'{p}: closed-form records differ from the fit manifest')
+        if E.read(folder / 'contract.json')['manifest_sha256'] != E.digest(man):
+            problems.append(f'{p}: solver contract does not hash the manifest')
+        runs[p] = dict(folder=r['folder'], CF=diag['fused_context_loss'], CF_feature=diag['feature_loss'], records=diag['records'],
+                       selected_positions=diag['selected_positions'], ranks=[x['rank'] for x in summ['diagnostics']],
+                       max_normal_equation_residual=resid, solve_seconds=summ['timing']['total_seconds'], diagnose_seconds=diag['seconds'],
+                       objective_diagnostics_sha256=r['objective_diagnostics_sha256'], job_id=r['job_id'])
+    return dict(passed=not problems, problems=problems, runs=runs)
+
+
+def stage_proxy_t6(copy):
+    """Amendment A3: T6 proxies (same probe as E7's locked T3/T5) + CF consistency with its release."""
+    d = E.read(Path(copy) / 'proxy/proxies_T6.json')['T6']
+    locked = E.read(HERE / 'validation/proxy_release.json')
+    e7 = E.read(Path(copy) / 'proxy/proxies.json') if (Path(copy) / 'proxy/proxies.json').exists() else \
+        E.read(HERE / 'dist/node_copy/g8/proxy/proxies.json')
+    problems = []
+    keys = ('P1', 'P2', 'final_objective_last10', 'CF', 'CF_feature')
+    if not all(math.isfinite(d[k]) for k in keys):
+        problems.append('T6: non-finite proxy')
+    if len(d['probe_manifest_indices']) != E.PROBE or d['probe_ids_sha256'] != e7['T3']['probe_ids_sha256'] or d['probe_manifest_indices'] != e7['T3']['probe_manifest_indices']:
+        problems.append('T6 probe differs from E7 probe')
+    if E.sha(HERE / 'dist/node_copy/g8/proxy/proxies.json') != locked['proxies_sha256'] if (HERE / 'dist/node_copy/g8/proxy/proxies.json').exists() else False:
+        problems.append('E7 proxies copy differs from the locked sha256')
+    rel = E.read(HERE / 'validation/closed_form_T6_release.json')
+    if d['CF_objective_diagnostics_sha256'] != rel['objective_diagnostics_sha256'] or d['CF'] != rel['CF'] or d['CF_records'] != E.COUNT:
+        problems.append('T6: CF differs from its release')
+    t6 = {k: d[k] for k in keys}
+    t6.update(P1_step256=d['step256']['context_error'], final_context_error_probe=d['final']['context_error'], fit_seconds=d['fit_seconds'])
+    return dict(passed=not problems, problems=problems, proxies_T6=t6, proxies_T6_sha256=E.sha(Path(copy) / 'proxy/proxies_T6.json'),
+                e7_locked_proxies=locked['proxies'], e7_proxy_release_sha256=E.sha(HERE / 'validation/proxy_release.json'))
 
 
 def stage_eval(copy, preflight):
@@ -209,6 +299,8 @@ def stage_eval(copy, preflight):
         d = E.read(f)
         c = d['contract']
         pair, task = c['case']['pair'], Path(c['case']['eval']).stem.split('_')[0]
+        if ONLY_PAIR and pair != ONLY_PAIR:
+            continue
         name = f"{pair}_{task}_{c['method']}_p{c['timing_pass']}"
         n = 8 if preflight else 128
         if not d['complete'] or len(d['rows']) != n or d['key'] != f.parent.name:
@@ -217,7 +309,7 @@ def stage_eval(copy, preflight):
         if c['method'] == 'mapped' and c['checkpoint_sha'] != E.read(HERE / 'validation' / f'export_{pair}_release.json')['export_sha256']:
             problems.append(f'{name}: checkpoint is not the released export')
         cells[name] = dict(key=d['key'], rows=len(d['rows']))
-    expect = 6 if preflight else 8
+    expect = (4 if ONLY_PAIR else 6) if preflight else (4 if ONLY_PAIR else 8)
     if len(cells) < expect:
         problems.append(f'{len(cells)} evaluation cells, expected >= {expect}')
     return dict(passed=not problems, problems=problems, cells=cells)
@@ -226,12 +318,22 @@ def stage_eval(copy, preflight):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stage', required=True, choices=['collection_preflight', 'generation', 'alignment_preflight', 'alignment_full', 'capture_T3',
-                                                        'capture_T5', 'fit_preflight', 'fit_T3', 'fit_T5', 'proxy', 'eval_preflight', 'eval'])
+                                                        'capture_T5', 'fit_preflight', 'fit_T3', 'fit_T5', 'proxy', 'eval_preflight', 'eval',
+                                                        'closed_form_preflight', 'closed_form_T3', 'closed_form_T5', 'fit_preflight_T3', 'fit_preflight_T5',
+                                                        'proxy_preflight', 'capture_T6', 'closed_form_T6', 'fit_preflight_T6', 'fit_T6',
+                                                        'proxy_T6', 'eval_preflight_T6', 'eval_T6'])
     ap.add_argument('copy')
     ap.add_argument('--out', default=str(HERE / 'audit'))
     a = ap.parse_args()
     s = a.stage
-    if s == 'collection_preflight':
+    global ONLY_PAIR
+    if s in ('eval_preflight_T6', 'eval_T6'):   # Amendment A3
+        ONLY_PAIR = 'T6'
+    if s == 'proxy_T6':
+        res = stage_proxy_t6(a.copy)
+    elif s in ('eval_preflight_T6', 'eval_T6'):
+        res = stage_eval(a.copy, s == 'eval_preflight_T6')
+    elif s == 'collection_preflight':
         res = stage_collection_preflight(a.copy)
     elif s == 'generation':
         res = stage_generation(a.copy)
@@ -241,10 +343,16 @@ def main():
         res = stage_capture(a.copy, s.split('_')[1])
     elif s == 'fit_preflight':
         res = stage_fit_preflight(a.copy)
+    elif s.startswith('fit_preflight_'):   # A1: one pair
+        res = stage_fit(a.copy, s.split('_')[-1], True)
+    elif s == 'proxy_preflight':           # A1: proxy preflight alone
+        res = stage_proxy_preflight(a.copy)
     elif s.startswith('fit_'):
         res = stage_fit(a.copy, s.split('_')[1], False)
     elif s == 'proxy':
         res = stage_proxy(a.copy)
+    elif s.startswith('closed_form'):
+        res = stage_closed_form(a.copy, s.split('_')[-1], s == 'closed_form_preflight')
     else:
         res = stage_eval(a.copy, s == 'eval_preflight')
     res['audit_sha256'] = E.sha(__file__)

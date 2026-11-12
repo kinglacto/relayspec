@@ -1,0 +1,37 @@
+{
+ "passed": true,
+ "problems": [],
+ "proxies": {
+  "T3": {
+   "P1": 0.25757522910134867,
+   "P2": 0.615186458826065,
+   "final_objective_last10": 0.4112790524959564,
+   "CF": 0.19283784601930165,
+   "CF_feature": 0.22961464692343725,
+   "P1_step256": 0.27162098145345226,
+   "final_context_error_probe": 0.17905249749310315,
+   "fit_seconds": 1088.9953490289627
+  },
+  "T5": {
+   "P1": 0.3133058146922849,
+   "P2": 0.7472258865833282,
+   "final_objective_last10": 0.4422681361436844,
+   "CF": 0.2948923411090618,
+   "CF_feature": 0.15131286383598308,
+   "P1_step256": 0.3785120819811709,
+   "final_context_error_probe": 0.26503682998009026,
+   "fit_seconds": 591.9786105270032
+  }
+ },
+ "prediction": {
+  "rule": "lower P1 (context error at update 512) -> higher final mapped throughput and acceptance",
+  "predicted_winner": "T3",
+  "by_P2": "T3",
+  "by_step256": "T3",
+  "by_final_objective": "T3",
+  "by_closed_form": "T3",
+  "closed_form_rule": "lower CF (closed-form fused-context error on the fitting features) -> higher final mapped throughput and acceptance (Amendment A1)"
+ },
+ "proxies_sha256": "60786d62081340d1c7e4288c1ad0f68fe8b537a627d3f1634e3888657950caed",
+ "audit_sha256": "d13446c9fe05ebe6cef85c9b25f2ad6143b4cdec920a99fc1ea4d012db94da79"
+}

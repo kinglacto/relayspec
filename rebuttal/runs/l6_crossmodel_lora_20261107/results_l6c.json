@@ -1,0 +1,310 @@
+{
+ "amendment": "A4 (L6c), 2026-11-11",
+ "arm": "xavier_map_r128_lr1e-3",
+ "export_sha256": "8e32ab2e194d1b1dce4cffdbf60590e70ba293eef72a1d19e57cffc76de1855b",
+ "tasks": {
+  "math": {
+   "x_native": 0.9190329248923261,
+   "tau": 7.18002123662501,
+   "tps": 202.2945931127114,
+   "cap_hits": 8,
+   "output_tokens": 88033,
+   "native_tps": [
+    220.15696014776196,
+    219.59982916620433,
+    220.5936322002974
+   ],
+   "key": "3a175afa8f1563cce231ba53e9f98fe7b353da7196b8780948461eba4a4db898"
+  },
+  "gsm": {
+   "x_native": 0.9668170229054247,
+   "tau": 6.111243206521739,
+   "tps": 172.0005236676109,
+   "cap_hits": 1,
+   "output_tokens": 36111,
+   "native_tps": [
+    178.32624286116837,
+    177.51814078468334,
+    177.86733095777979
+   ],
+   "key": "13f51e811fca671250f0c55bb18687793d9383c474e6dfe3de9352d11bca1bfd"
+  },
+  "code": {
+   "x_native": 0.4655705519263633,
+   "tau": 2.826109597820862,
+   "tps": 70.41399432656227,
+   "cap_hits": 3,
+   "output_tokens": 70679,
+   "native_tps": [
+    150.90800474859475,
+    151.45931950445902,
+    151.35978994187025
+   ],
+   "key": "102eadcb661460a750a6a1e613c5bd8524f70175586e87d0eabfe027f4d2bc9f"
+  },
+  "chat": {
+   "x_native": 0.6789920108310851,
+   "tau": 2.147325551109322,
+   "tps": 60.41373901176197,
+   "cap_hits": 4,
+   "output_tokens": 90816,
+   "native_tps": [
+    89.37081318967459,
+    87.85406538988882,
+    89.70199853265323
+   ],
+   "key": "d50082780f00bc202044bada33fe54a268b85d9fdbe77eb9b2ac41dc2da96725"
+  }
+ },
+ "summary": {
+  "hm_x_native": 0.6964884773903742,
+  "gm_tau": 4.03957380223715
+ },
+ "selection": {
+  "rule": "L6 rule (README 3.3): max geometric-mean dev tau over 4 tasks; within 1% -> LR 1e-4",
+  "amendment": "A4 (L6c), 2026-11-11",
+  "reviewer": "lead (main session) for the user",
+  "dev": {
+   "xavier_map_r128_lr1e-4": {
+    "math": {
+     "tau": 6.462035123966942,
+     "tps": 177.56779428760674,
+     "cap_hits": 3
+    },
+    "gsm": {
+     "tau": 5.834905660377358,
+     "tps": 166.76462205333115,
+     "cap_hits": 0
+    },
+    "code": {
+     "tau": 2.554498160131963,
+     "tps": 60.996395374604376,
+     "cap_hits": 2
+    },
+    "chat": {
+     "tau": 1.6792717086834734,
+     "tps": 47.35735706178738,
+     "cap_hits": 2
+    }
+   },
+   "xavier_map_r128_lr1e-3": {
+    "math": {
+     "tau": 6.62281630492324,
+     "tps": 184.74813878412704,
+     "cap_hits": 3
+    },
+    "gsm": {
+     "tau": 6.365351629502573,
+     "tps": 183.66715292974496,
+     "cap_hits": 0
+    },
+    "code": {
+     "tau": 2.9913818722139673,
+     "tps": 70.90872173976675,
+     "cap_hits": 2
+    },
+    "chat": {
+     "tau": 1.9785478547854785,
+     "tps": 54.702380022574964,
+     "cap_hits": 2
+    }
+   }
+  },
+  "geometric_mean_tau": {
+   "xavier_map_r128_lr1e-4": 3.5662142383771007,
+   "xavier_map_r128_lr1e-3": 3.9743936596886917
+  },
+  "selected": {
+   "xavier_map": "xavier_map_r128_lr1e-3"
+  },
+  "failed": {},
+  "export_sha256": {
+   "xavier_map_r128_lr1e-4": "c7f1fa7b6e4f1a0b9c05d0494dd4028688ad09936fdd64c11ea49f4a7138b561",
+   "xavier_map_r128_lr1e-3": "8e32ab2e194d1b1dce4cffdbf60590e70ba293eef72a1d19e57cffc76de1855b"
+  }
+ },
+ "reading": {
+  "xavier_map_r128_lr1e-3 vs ref:e10_auf_lr1e-3": {
+   "question": "what the body LoRA adds on top of AUF-trained Xavier maps",
+   "per_task": {
+    "math": {
+     "label": "ref:e10_auf_lr1e-3 leads",
+     "delta_x_native": -0.017507735928767088,
+     "relative_delta_tau": -0.020909907702360453
+    },
+    "gsm": {
+     "label": "matches",
+     "delta_x_native": 0.003595106789885949,
+     "relative_delta_tau": -0.012567934782608758
+    },
+    "code": {
+     "label": "ref:e10_auf_lr1e-3 leads",
+     "delta_x_native": -0.019035500359878887,
+     "relative_delta_tau": -0.04113924050632911
+    },
+    "chat": {
+     "label": "matches",
+     "delta_x_native": -0.0020680592958430832,
+     "relative_delta_tau": -0.010915634693249299
+    }
+   },
+   "hm_x_native": [
+    0.6964884773903742,
+    0.709500044864361
+   ]
+  },
+  "xavier_map_r128_lr1e-3 vs xavier_r128_lr1e-3": {
+   "question": "what training the Xavier maps adds behind the same LoRA",
+   "per_task": {
+    "math": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.5078427287994044,
+     "relative_delta_tau": 1.243241035693866
+    },
+    "gsm": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.5361576868880332,
+     "relative_delta_tau": 1.3186141304347827
+    },
+    "code": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.23406893627960296,
+     "relative_delta_tau": 1.100464669123538
+    },
+    "chat": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.2883728497074841,
+     "relative_delta_tau": 0.6940780905926645
+    }
+   },
+   "hm_x_native": [
+    0.6964884773903742,
+    0.3438302386062337
+   ]
+  },
+  "xavier_map_r128_lr1e-3 vs rectid_map_r128_lr1e-3": {
+   "question": "init of the jointly trained maps: Xavier vs rectangular identity",
+   "per_task": {
+    "math": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.028080450283165193,
+     "relative_delta_tau": -0.002940455770644501
+    },
+    "gsm": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.023094642812245825,
+     "relative_delta_tau": -0.009850543478260865
+    },
+    "code": {
+     "label": "matches",
+     "delta_x_native": -0.006721767559110636,
+     "relative_delta_tau": -0.01466111200128184
+    },
+    "chat": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.0364602419040605,
+     "relative_delta_tau": 0.005351265597991928
+    }
+   },
+   "hm_x_native": [
+    0.6964884773903742,
+    0.683094634734854
+   ]
+  },
+  "xavier_map_r128_lr1e-3 vs lsq_r128_lr1e-4": {
+   "question": "vs frozen least-squares maps + LoRA",
+   "per_task": {
+    "math": {
+     "label": "lsq_r128_lr1e-4 leads",
+     "delta_x_native": -0.1200739999811975,
+     "relative_delta_tau": -0.13321898227558604
+    },
+    "gsm": {
+     "label": "lsq_r128_lr1e-4 leads",
+     "delta_x_native": -0.13368914744929294,
+     "relative_delta_tau": -0.1183763586956521
+    },
+    "code": {
+     "label": "lsq_r128_lr1e-4 leads",
+     "delta_x_native": -0.40595085270527986,
+     "relative_delta_tau": -0.43306361160070506
+    },
+    "chat": {
+     "label": "lsq_r128_lr1e-4 leads",
+     "delta_x_native": -0.2711719976998832,
+     "relative_delta_tau": -0.2861506404944001
+    }
+   },
+   "hm_x_native": [
+    0.6964884773903742,
+    0.9825821878576536
+   ]
+  },
+  "xavier_map_r128_lr1e-3 vs lsq_only": {
+   "question": "vs least-squares maps alone",
+   "per_task": {
+    "math": {
+     "label": "lsq_only leads",
+     "delta_x_native": -0.04602675429683578,
+     "relative_delta_tau": -0.09262435677530012
+    },
+    "gsm": {
+     "label": "xavier_map_r128_lr1e-3 leads",
+     "delta_x_native": 0.020594294835658444,
+     "relative_delta_tau": -0.013247282608695565
+    },
+    "code": {
+     "label": "lsq_only leads",
+     "delta_x_native": -0.3579464338828071,
+     "relative_delta_tau": -0.3992148694119533
+    },
+    "chat": {
+     "label": "lsq_only leads",
+     "delta_x_native": -0.21272449734760657,
+     "relative_delta_tau": -0.25702649586815995
+    }
+   },
+   "hm_x_native": [
+    0.6964884773903742,
+    0.9031841554091858
+   ]
+  },
+  "xavier_map_r128_lr1e-3 vs ref:e10_mse25_lr1e-3": {
+   "question": "vs RelaySpec, data-matched",
+   "per_task": {
+    "math": {
+     "label": "ref:e10_mse25_lr1e-3 leads",
+     "delta_x_native": -0.07442983133054148,
+     "relative_delta_tau": -0.09940374091317483
+    },
+    "gsm": {
+     "label": "matches",
+     "delta_x_native": -0.011990847480137234,
+     "relative_delta_tau": -0.014945652173913082
+    },
+    "code": {
+     "label": "ref:e10_mse25_lr1e-3 leads",
+     "delta_x_native": -0.3652780776577841,
+     "relative_delta_tau": -0.3974122736740907
+    },
+    "chat": {
+     "label": "ref:e10_mse25_lr1e-3 leads",
+     "delta_x_native": -0.18807703758111638,
+     "relative_delta_tau": -0.23356143300262833
+    }
+   },
+   "hm_x_native": [
+    0.6964884773903742,
+    0.9121735205670455
+   ]
+  }
+ },
+ "issues": [],
+ "denominator": "t1o native passes 0-2 per task (node08), as in results_l6b.json",
+ "fit": {
+  "first_loss": 8.497116088867188,
+  "last_loss": 0.34684446454048157,
+  "training_seconds": 2061.6935929540196,
+  "map_relative_change_from_init": 1.812278495478157
+ }
+}

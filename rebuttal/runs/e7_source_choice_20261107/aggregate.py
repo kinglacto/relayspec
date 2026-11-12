@@ -87,6 +87,22 @@ def main():
                                throughput_workloads_won_or_tied=w_tps, acceptance_verdict=v_tau, acceptance_ratio_pred_over_other=r_tau,
                                acceptance_workloads_won_or_tied=w_tau, H0_same_family_wins=overall_tps['T3'] > overall_tps['T5'] * (1 + E.TIE),
                                secondary_predictions=rel['prediction'])
+        # Amendment A1: every locked proxy ranking (P1 primary; CF = closed form; P2, step 256, final objective) scored with the
+        # same rule, plus plain agreement with the HM / per-workload winners (ties counted separately)
+        out['proxy_rankings'] = {}
+        for name, key in (('P1', 'predicted_winner'), ('CF', 'by_closed_form'), ('P2', 'by_P2'), ('P1_step256', 'by_step256'),
+                          ('final_objective', 'by_final_objective')):
+            w = rel['prediction'].get(key)
+            if w is None:
+                continue
+            vt, rt, wt = decide(w, per_w, overall_tps)
+            va, ra, wa = decide(w, per_tau, overall_tau)
+            out['proxy_rankings'][name] = dict(
+                predicted_winner=w, throughput_verdict=vt, acceptance_verdict=va,
+                same_as_hm_tps_winner=w == max(E.PAIRS, key=lambda p: overall_tps[p]), same_as_mean_tau_winner=w == max(E.PAIRS, key=lambda p: overall_tau[p]),
+                per_workload_tps={t: ('tie' if x['winner'] == 'tie' else x['winner'] == w) for t, x in per_w.items()},
+                per_workload_tps_raw={t: w == ('T3' if x['ratio_T3_over_T5'] > 1 else 'T5') for t, x in per_w.items()},
+                per_workload_tau={t: ('tie' if x['tau_winner'] == 'tie' else x['tau_winner'] == w) for t, x in per_w.items()})
     paper = E.read(HERE / 'data/reference/paper_t3.json')['standalone_mapped']
     out['replication_T3'] = {t: dict(e7_tps=cells.get(f'T3_mapped_{t}', {}).get('tps'), paper_tps=paper[t]['mean_request_tps'],
                                      e7_tau=cells.get(f'T3_mapped_{t}', {}).get('tau'), paper_tau=paper[t]['tau']) for t in E.TASKS}

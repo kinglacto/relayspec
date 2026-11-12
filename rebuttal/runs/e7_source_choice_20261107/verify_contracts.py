@@ -73,6 +73,14 @@ def check_contract(c, refs=None):
         for path, h in ref['artifact_sha256'].items():
             if '/dflash_qwen3_4b/' in path and c['artifact_sha256'].get(path) != h:
                 probs.append(f'T5 artifact {path}')
+    if pair == 'T6' and c['method'] == 'mapped':   # Amendment A3: Qwen3-8B DFlash through the same bridge as the paper's T4
+        if c['case']['draft'] != 'model_staging/dflash_qwen3_8b/draft' or c['case']['source_model'] != 'model_staging/dflash_qwen3_8b/target' \
+                or c['draft_config_sha'] != '9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102' \
+                or c['bridge_generator_sha'] != ref['bridge_generator_sha'] or c['bridge_generator_sha'] is None:
+            probs.append('T6 draft / source / bridge')
+        for path, h in E.read(HERE / 'data/configs/T6_provenance.json')['model_pins_from_T2'].items():
+            if not any(k.endswith(path) and v == h for k, v in c['artifact_sha256'].items()):
+                probs.append(f'T6 artifact {path}')
     if pair == 'T3' and c['method'] == 'mapped':
         if c['case']['draft'] != 'model_staging/phase2_llama/llama8-draft' or c['draft_config_sha'] != LLAMA8_DRAFT_CONFIG or c['bridge_generator_sha'] is not None:
             probs.append('T3 draft / bridge')
@@ -89,7 +97,15 @@ def pairwise(contracts):
         by.setdefault((c['case']['eval'], c['method'], c['timing_pass'], c['timing_smoke']), {})[c['case']['pair']] = c
     allowed = {'case', 'checkpoint_sha', 'draft_config_sha', 'bridge_generator_sha', 'artifact_sha256', 'code'}
     for key, d in by.items():
-        if set(d) == set(E.PAIRS):
+        for other in ('T3', 'T5'):   # Amendment A3: T6 vs each E7 pair, same allowed differences
+            if 'T6' in d and other in d:
+                for k in set(d[other]) | set(d['T6']):
+                    if k not in allowed and d[other].get(k) != d['T6'].get(k):
+                        probs.append(f'{Path(key[0]).stem}: {other}/T6 differ in {k}')
+                for k in ('eval', 'warmup', 'target', 'tokenizer', 'layers'):
+                    if d[other]['case'][k] != d['T6']['case'][k]:
+                        probs.append(f'{Path(key[0]).stem}: {other}/T6 case.{k}')
+        if set(d) >= set(E.PAIRS):
             for k in set(d['T3']) | set(d['T5']):
                 if k not in allowed and d['T3'].get(k) != d['T5'].get(k):
                     probs.append(f'{Path(key[0]).stem}: T3/T5 differ in {k}')

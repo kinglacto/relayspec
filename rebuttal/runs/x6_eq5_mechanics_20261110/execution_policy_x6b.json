@@ -1,0 +1,8 @@
+{
+ "preflight_authorized": true,
+ "fit_authorized": true,
+ "eval_preflight_authorized": true,
+ "dev_eval_authorized": true,
+ "analysis_authorized": true,
+ "note": "2026-11-11 18:34 IST: X6B (README A3) prepared by the X6B operator subagent. Fit and dev-eval flags stay false until the preflights are audited (log in README A3 execution log). analysis_authorized covers forward-pass-only analysis (x6b_scale.py). 2026-11-11 18:50 IST: fit preflight 64070 audited (bit-identical to T1o E6 preflights, LR injection checked); 15 fit receipts in validation_x6b/; fit_authorized set by the X6B operator. 2026-11-11 19:00 IST: eval preflight 64068 audited (audit/x6b_eval_preflight_audit_*.json PASS); native dev keys released; dev_eval_authorized set by the X6B operator (mapped keys are released per fit after its export sha256 is read). 2026-11-11 19:12 IST (A4, user reprioritization): 13 screen fit receipts written; x6s_eval keys derived from the audited 64068 preflight contracts (audit_eval_x6s.py)."
+}

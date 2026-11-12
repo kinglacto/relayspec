@@ -1,0 +1,30 @@
+{
+ "passed": true,
+ "problems": [],
+ "proxies": {
+  "T3": {
+   "P1": 2.4475410878658295,
+   "P2": 5.184292316436768,
+   "CF": 4.1896243961093984e-13,
+   "CF_feature": 7.880912936131246e-13,
+   "final_objective_last10": 5.184292316436768
+  },
+  "T5": {
+   "P1": 4.130630910396576,
+   "P2": 5.071934223175049,
+   "CF": 8.336491002722268e-13,
+   "CF_feature": 7.485759408176751e-13,
+   "final_objective_last10": 5.071934223175049
+  }
+ },
+ "prediction": {
+  "rule": "lower P1 (context error at update 512) -> higher final mapped throughput and acceptance",
+  "predicted_winner": "T3",
+  "by_P2": "T5",
+  "by_step256": null,
+  "by_final_objective": "T5",
+  "by_closed_form": "T3",
+  "closed_form_rule": "lower CF (closed-form fused-context error on the fitting features) -> higher final mapped throughput and acceptance (Amendment A1)"
+ },
+ "audit_sha256": "d13446c9fe05ebe6cef85c9b25f2ad6143b4cdec920a99fc1ea4d012db94da79"
+}

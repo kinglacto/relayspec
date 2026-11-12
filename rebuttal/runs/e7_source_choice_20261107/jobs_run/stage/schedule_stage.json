@@ -1,0 +1,79 @@
+{
+ "stage": "stage",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 1,
+ "gpu_jobs": 0,
+ "cpu_jobs": 1,
+ "estimated_gpu_hours": 0.0,
+ "time_limit_envelope_gpu_hours": 0.0,
+ "cpu_core_hours": 0.7,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [
+    [
+     "stage_llama3b"
+    ]
+   ],
+   "wall_minutes": 20.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "stage_llama3b",
+   "est": 20,
+   "limit": 90,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "15G",
+   "after": []
+  }
+ ],
+ "bundle": {
+  "version": "v02",
+  "base": "e7_base_v01.tar",
+  "base_sha256": "87872e708552f8b375fe9d9ade50b1face52583472b4f86bb708090013239acd",
+  "base_members_digest": "4f373c0afc90e181cc51482d58ba3b8f32c17bce21778728b701e804a16d5a0f",
+  "state": "e7_state_v02.tar",
+  "state_sha256": "bfefd300cc0d6c56d343b7ec687009cb4b4d6b08349ff520575b606bdc61da4d",
+  "members": 2237,
+  "state_members": 124,
+  "required_files_sha256": "b013077ec613f9174cd432eda042c82a7f065ab8dd3906029643ab289324fbb8",
+  "policy": {
+   "stage_authorized": true,
+   "collection_preflight_authorized": false,
+   "generation_authorized": false,
+   "alignment_preflight_authorized": false,
+   "alignment_authorized": false,
+   "capture_authorized": false,
+   "fit_preflight_authorized": false,
+   "fit_authorized": false,
+   "proxy_authorized": false,
+   "evaluation_preflight_authorized": false,
+   "evaluation_authorized": false,
+   "o1_ar_authorized": false,
+   "o2_tie_passes_authorized": false,
+   "closed_form_preflight_authorized": false,
+   "closed_form_authorized": false,
+   "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 7). Read by common_e7.guard() in every node entry point together with a Slurm allocation check. 2026-11-11 (Amendment A1): flags closed_form_preflight_authorized / closed_form_authorized added (closed-form proxy CF); all flags false at amendment time. 2026-11-11 16:29 IST: stage_authorized -> true (G0; P-E7-1 found Llama-3.2-3B absent)."
+  },
+  "checks": "IMPORT_CHECK_OK BUNDLE_CHECK_OK required_files OK"
+ }
+}

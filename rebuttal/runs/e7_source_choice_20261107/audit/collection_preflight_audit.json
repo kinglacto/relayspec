@@ -1,0 +1,101 @@
+{
+ "passed": true,
+ "problems": [],
+ "contract": "f177371eefced5681cec84e7731e3b2234ee650a6d2392a78d07e1d7e7a1efb4",
+ "rollouts": {
+  "rollouts": 6,
+  "mean_response_tokens": 203.5,
+  "cap_hits": 3,
+  "short_responses": 1
+ },
+ "captures": {
+  "T3": {
+   "records": 5,
+   "skipped": 1,
+   "feature_shapes": [
+    [
+     83,
+     15360,
+     20480
+    ],
+    [
+     160,
+     15360,
+     20480
+    ],
+    [
+     360,
+     15360,
+     20480
+    ],
+    [
+     27,
+     15360,
+     20480
+    ],
+    [
+     44,
+     15360,
+     20480
+    ]
+   ]
+  },
+  "T5": {
+   "records": 5,
+   "skipped": 1,
+   "feature_shapes": [
+    [
+     81,
+     15360,
+     12800
+    ],
+    [
+     158,
+     15360,
+     12800
+    ],
+    [
+     357,
+     15360,
+     12800
+    ],
+    [
+     25,
+     15360,
+     12800
+    ],
+    [
+     42,
+     15360,
+     12800
+    ]
+   ]
+  }
+ },
+ "artifacts": 20,
+ "e7_rendering": {
+  "enable_thinking": false,
+  "date_string": "11 Sep 2026",
+  "source": "experiments/dflash_phase2_remaining_20260915/rollout_vllm/runner_t3.py",
+  "shared_by_pairs": [
+   "T3",
+   "T5"
+  ]
+ },
+ "paper_t3_render": {
+  "paper_records": 4096,
+  "in_e7_cohort": 4096,
+  "missing_from_e7": [],
+  "prompt_id_mismatches": 0,
+  "first_mismatches": [],
+  "tokenizer_files": {
+   "tokenizer.json": "6b9e4e7fb171f92fd137b777cc2714bf87d11576700a1dcd7a399e7bbe39537b",
+   "tokenizer_config.json": "9ddd255c19fe319c8d4e891163540382e9fbda99f394674f2a929efc47d57458",
+   "special_tokens_map.json": "94e708c3f5e64acf85bbe5ad01467a1248faadb73e83b41793087ecced586e8f",
+   "generation_config.json": "8bab06a398ca622f8b941eb0b5f425d71d007080436cfa4f37d6c03c23b756a9"
+  },
+  "passed": true,
+  "job_id": "63961"
+ },
+ "audit_sha256": "404b5a9d7cb3759441757001619f35a7d9f089959cb8edffec9c5e41b26bb2a0"
+}

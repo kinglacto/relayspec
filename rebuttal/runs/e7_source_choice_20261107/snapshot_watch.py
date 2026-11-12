@@ -19,7 +19,7 @@ import common_e7 as E  # noqa: E402
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--pair', choices=E.PAIRS, required=True); ap.add_argument('--preflight', action='store_true')
+    ap = argparse.ArgumentParser(); ap.add_argument('--pair', choices=E.ALL_PAIRS, required=True); ap.add_argument('--preflight', action='store_true')
     a = ap.parse_args()
     import torch
     torch.set_num_threads(1)

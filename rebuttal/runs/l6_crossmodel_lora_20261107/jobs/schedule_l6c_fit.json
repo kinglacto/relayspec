@@ -1,0 +1,66 @@
+{
+ "stage": "l6c_fit",
+ "node": "node08",
+ "overlay": "l6c_overlay_c2.tar",
+ "jobs": 4,
+ "estimated_gpu_hours": 2.27,
+ "time_limit_envelope_gpu_hours": 6.0,
+ "commands": {
+  "c_fit_xavier_map_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_fit.py",
+     "--arm",
+     "xavier_map_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 2,
+   "limit": 90,
+   "est": 34,
+   "after": []
+  },
+  "c_audit_xavier_map_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_export_audit.py",
+     "--arm",
+     "xavier_map_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 0,
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "c_fit_xavier_map_r128_lr1e-4"
+   ]
+  },
+  "c_fit_xavier_map_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_fit.py",
+     "--arm",
+     "xavier_map_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 2,
+   "limit": 90,
+   "est": 34,
+   "after": []
+  },
+  "c_audit_xavier_map_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_export_audit.py",
+     "--arm",
+     "xavier_map_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 0,
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "c_fit_xavier_map_r128_lr1e-3"
+   ]
+  }
+ }
+}

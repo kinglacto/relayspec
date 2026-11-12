@@ -1,0 +1,78 @@
+{
+ "stage": "l6c_eval",
+ "node": "node08",
+ "overlay": "l6c_overlay_c4.tar",
+ "jobs": 4,
+ "estimated_gpu_hours": 0.68,
+ "time_limit_envelope_gpu_hours": 4.42,
+ "commands": {
+  "c_ev_xavier_map_r128_lr1e-3_math": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_eval.py",
+     "--arm",
+     "xavier_map_r128_lr1e-3",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 45,
+   "est": 7.5,
+   "after": []
+  },
+  "c_ev_xavier_map_r128_lr1e-3_gsm": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_eval.py",
+     "--arm",
+     "xavier_map_r128_lr1e-3",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 45,
+   "est": 4,
+   "after": []
+  },
+  "c_ev_xavier_map_r128_lr1e-3_code": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_eval.py",
+     "--arm",
+     "xavier_map_r128_lr1e-3",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 75,
+   "est": 10,
+   "after": []
+  },
+  "c_ev_xavier_map_r128_lr1e-3_chat": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6c_eval.py",
+     "--arm",
+     "xavier_map_r128_lr1e-3",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 100,
+   "est": 19.5,
+   "after": []
+  }
+ }
+}

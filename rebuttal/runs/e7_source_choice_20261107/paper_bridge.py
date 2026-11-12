@@ -24,6 +24,7 @@ import common_e7 as E  # noqa: E402
 EXPECTED = {'evaluate.py': dict(eq=4, ne=0, choices=['T1', 'T2', 'T4']),
             'collect_missing.py': dict(eq=2, ne=1, choices=['4b_math', '4b_kicad', '4b_nanocoder', '8b_math', '8b_codealpaca', 'T1', 'T2', 'T4'])}
 T5_PATH = E.PHASE2 / 'configs/T5.json'
+T6_PATH = E.PHASE2 / 'configs/T6.json'   # Amendment A3: resolves to data/configs/T6.json
 
 
 class _Bridge(ast.NodeTransformer):
@@ -87,11 +88,14 @@ def inverse(name, tree):
 
 def redirect_read(original):
     t5 = E.read(HERE / 'data/configs/T5.json')
+    t6 = E.read(HERE / 'data/configs/T6.json')   # Amendment A3 (E7b)
 
     def read(path):
         p = Path(path)
         if p == T5_PATH or str(p).endswith('experiments/dflash_phase2_20260913/configs/T5.json'):
             return dict(t5)
+        if p == T6_PATH or str(p).endswith('experiments/dflash_phase2_20260913/configs/T6.json'):
+            return dict(t6)
         return original(path)
     return read
 
@@ -105,7 +109,7 @@ def load(name, module_name):
     mod = types.ModuleType(module_name)
     mod.__file__ = str(path)
     mod.__dict__['BRIDGE'] = E.BRIDGE
-    mod.__dict__['PAIRS'] = EXPECTED[name]['choices'] + ['T3', 'T5']
+    mod.__dict__['PAIRS'] = EXPECTED[name]['choices'] + ['T3', 'T5', 'T6']   # T6: Amendment A3
     sys.modules[module_name] = mod
     # `from common import *` must bind paper_expansion's common.py (another 'common' may already be imported, e.g. the
     # Phase-2 common.py imported by the canonical evaluator itself); the previous entry is restored afterwards.

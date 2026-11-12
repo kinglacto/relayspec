@@ -822,3 +822,72 @@ Evaluation only. Construction identical to A4 (`a6.py`, reusing `audit_evals.a4_
 pass-0 contract with `timing_pass = r` and the current wrapper hash; × native as in A4 (the same-campaign native passes 0–2).
 Separate files: `audit/a6_release_audit.json`, `validation/a6_test_plan.json`, `jobs/a6_test/`, `jobs/submit_a6_test.sh`.
 Flag `a6_test_authorized`, false until the A6 release audit passes. node08, at most 3 GPUs.
+
+
+### Amendment A9 (2026-11-11 20:57 IST, new arm `mapsfull_body_r64_split`: maps + drafter-body LoRA r64 trained jointly with one learning rate per parameter group; requested by the user through the lead; written before any A9 output exists)
+
+Numbering: A6 is the body_r128 timing amendment above, A7 is `results_a7.md` (spectra) and A8 is the sibling package
+`../a8_lowrank_truncation_20261111`; this is therefore A9. Code: `a9_joint_r64/` (new files only). No existing L1 file,
+release, plan, fit or evaluation is edited or reused as an output location.
+
+**Question.** The L3 arm (`mapsfull_body_r128`, one shared LR on the original grid, HM 1.433) is below both of its parts
+tuned alone (`maps_full` 1.441, `body_r64` 1.460, extended grid). Hypothesis: one LR is wrong for two parameter groups
+whose tuned LRs differ by up to 10x. A9 trains the joint placement with each group at its own already-selected LR.
+
+**Arm (fixed).** Kind `mapsfull_body_r64`: exactly the L3 wrapper (`l1_fit.build_joint`) with rank 64: the unchanged
+`build('body_r64')` (rank appended to `VARIANTS` as for every `body_rN` arm; LoRA on q/k/v/o/gate/up/down of the 5 draft
+layers, alpha = 2r, LoRA in FP32, base frozen), then `draft.fc = MapProjection(fc.weight, 0)` (identity maps), same order
+as L3. Trainable parameters 32,768,000 (maps) + 18,350,080 (LoRA) = 51,118,080.
+
+**Split-LR rule (fixed; no LR sweep, no dev selection).** AdamW (weight decay 0, fused) with two parameter groups:
+maps parameters (`draft_model.fc.A.*`) at the `maps_full` LR and LoRA parameters (`*lora_*`) at the `body_r64` LR, both
+taken from `selection_a3.json` `chosen_extended` (extended grid, the primary L1 table):
+
+| Target | maps group LR (`maps_full`) | LoRA group LR (`body_r64`) |
+|---|---|---|
+| GSM8K (`math`) | 1e-4 | 1e-3 |
+| KiCad | 3e-3 | 3e-3 |
+| NanoCoder | 1e-4 | 3e-4 |
+
+Each group follows the paper schedule with its own peak: lr_g(k) = peak_g · min(1, k/25.6) · ½(1 + cos(π·max(0, (k−25.6)/486.4))),
+k = 1..512 (5% warmup, cosine to 0). Gradient clipping at 1 on the **total** norm over both groups, as before.
+**Control (secondary, run only after the primary arm):** `mapsfull_body_r64_shared`, the same build with one shared LR
+equal to the `body_r64` LR (both groups at that peak). On KiCad the two LRs are equal (3e-3), so the KiCad control is
+the primary KiCad fit itself (identical configuration); only GSM8K and NanoCoder control fits are made.
+
+**Unchanged (L1 §2.2).** S1 data and manifests (subsets 43 and 44, 4,096 examples, cap 4,096), AUF loss, 32 anchors,
+512 updates, global batch 8 (2 GPUs × microbatch 2 × accumulation 2), seed 42 and anchor seeds, final checkpoint,
+`export()` (merges LoRA layers and `MapProjection`). Implementation: `a9_fit.py` compiles the unchanged `fit_lora.py`
+with L1's AST transformation (`l1_fit.transformed_tree`, imported, not edited) plus three A9 substitutions, each asserted
+to occur exactly once: the `AdamW(parameters, …)` argument becomes the two groups (partition asserted: maps = the fc
+`MapProjection` parameters, LoRA = all other trainable parameters, all named `lora_`); the schedule peak becomes 1 (the
+logged `lr` is the schedule multiplier); `g['lr'] = lr` becomes `g['lr'] = g['peak'] * lr`. The contract and summary
+`lr` field records `{maps, lora}`. The canonical 2-update bounded preflight (`fit_lora.py --preflight`) is used; a
+1-update preflight would need a trainer edit (as in A3).
+
+**Evaluation (L1 §2.5, unchanged).** The canonical evaluator through L1's `l1_eval.py` (imported, not edited), test
+split, the 128 Table-2 prompts, greedy, cap 2,048, BF16 SDPA, seed 0, warmup; one timing pass per checkpoint (the L1
+convention for every arm except `maps_full`, as for L3). Contract gate: every A9 evaluation contract must equal L1's
+audited test template of the same target and method (`validation/eval_templates.json`) except `case.l1_campaign = 'a9'`,
+`case.a9_session`, `timing_pass`, `code['l1/l1_eval.py']` (current wrapper), the added `code['a9/a9_eval.py']` and
+`checkpoint_sha` (must equal the audited A9 export SHA-256).
+**Native in the same session.** One 1-GPU Slurm job per target on node08, sequential on one GPU, GPU UUID logged before
+every evaluation: native (pass 0), the A9 checkpoints (s43, s44; then control s43, s44 where they exist), native (pass 1).
+× unadapted = TPS / mean of the two same-job native passes. Also reported: × L1 native (the L1 original-campaign native
+TPS, 3 passes: 129.22 / 143.89 / 147.34), for reading beside the existing rows, as L1b did.
+
+**Reporting.** `results_a9_joint_r64.md`: per target the mean over subsets 43/44 (both shown) of × unadapted, τ, HM over
+the three targets; parameter counts; the existing rows (`maps_full`, `body_r64`, `body_r128`, L3 r128 joint) reprinted
+from `results_a3.md` (extended grid) beside it; the control if run; every failure, divergence or stopped fit reported.
+A fit that stops on a non-finite loss/gradient is not retried and is reported as such.
+
+**Gates.** Policy `a9_joint_r64/execution_policy.json` (on Turing: `~/spec_decode/rebuttal/a9j/`), flags
+`preflight_authorized`, `fit_authorized`, `control_fit_authorized`, `eval_authorized`, all false at writing. Order:
+(G0) local CPU tests of the AST transform, the parameter-group construction and the export audit; (G1) preflight job:
+three 2-update preflights (one per target, split LRs) + CPU audit (parameter partition and counts, frozen parameters,
+per-group LR in the saved optimizer state, contract, export audit) → releases; (G2) 6 primary fits (2 GPUs, one lane),
+CPU export audit per target; (G3) evaluation sessions; control fits run after the primary fits in the same lane.
+Jobs are named `a9j-*`, run on node08, `--nice=500`, and never hold more than 3 GPUs; the account total stays ≤ 6 GPUs.
+Outputs: node08 `/tmp/yashas.kotre/spec_decode/rebuttal/runs/l1_a9_joint_r64_20261111/`.
+
+**2026-11-11 23:01 IST — Amendment A9 cancelled (user instruction via the lead).** The `mapsfull_body_r64` joint arm is not run: no A9 job was ever submitted (no preflight, relay, fit or evaluation), and no A9 output exists. The files already written under `a9_joint_r64/` are kept as written.

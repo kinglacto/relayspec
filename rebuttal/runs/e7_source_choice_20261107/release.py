@@ -18,6 +18,8 @@ Receipts written (validation/):
                           (O2: timing_pass substituted) and the AR keys (O1: method 'ar', checkpoint None), derived from the
                           audited preflight contracts (--copy required)
   eval                 -> eval_release.json
+  closed_form_preflight -> closed_form_preflight_release.json {runs}            (Amendment A1)
+  closed_form_T3/T5     -> closed_form_<pair>_release.json {folder, CF, sha}    (Amendment A1; read by e7_proxy.py)
 """
 import argparse
 import copy as _copy
@@ -41,7 +43,10 @@ def put(name, value):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--stage', required=True, choices=['collection_preflight', 'generation', 'alignment_preflight', 'alignment_full', 'capture_T3',
-                                                        'capture_T5', 'fit_preflight', 'fit_T3', 'fit_T5', 'proxy', 'eval_preflight', 'eval'])
+                                                        'capture_T5', 'fit_preflight', 'fit_T3', 'fit_T5', 'proxy', 'eval_preflight', 'eval',
+                                                        'closed_form_preflight', 'closed_form_T3', 'closed_form_T5', 'fit_preflight_T3', 'fit_preflight_T5',
+                                                        'proxy_preflight', 'capture_T6', 'closed_form_T6', 'fit_preflight_T6', 'fit_T6',
+                                                        'proxy_T6', 'eval_preflight_T6', 'eval_T6'])
     ap.add_argument('--auditor', required=True)
     ap.add_argument('--note', required=True)
     ap.add_argument('--confirm-zero-unresolved-disagreements', action='store_true', required=True)
@@ -53,6 +58,35 @@ def main():
     base = dict(passed=True, manual_audit=True, stage=a.stage, auditor=a.auditor, note=a.note,
                 timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(), audit_sha256=E.sha(HERE / 'audit' / f'{a.stage}_audit.json'))
     s = a.stage
+    if s == 'proxy_T6':   # Amendment A3.4: lock T6's proxies + every proxy's predicted 3-way ranking (lowest value = best)
+        locked = E.read(HERE / 'validation/proxy_release.json')
+        vals = {p: dict(locked['proxies'][p]) for p in ('T3', 'T5')}
+        vals['T6'] = audit['proxies_T6']
+        names = {'P1': 'P1', 'CF': 'CF', 'P2': 'P2', 'P1_step256': 'P1_step256', 'final_objective': 'final_objective_last10'}
+        rankings = {n: sorted(E.E7B_PAIRS, key=lambda p: vals[p][k]) for n, k in names.items()}
+        put(E.E7B_PROXY_RELEASE, dict(base, proxies=vals, predicted_ranking_best_first=rankings, primary='P1',
+                                      rule='README Amendment A3.5: lower proxy value -> higher final HM TPS and mean tau; scored pairwise with the E7 section 2.5 rule',
+                                      e7_proxy_release_sha256=E.sha(HERE / 'validation/proxy_release.json'),
+                                      proxies_T6_sha256=audit['proxies_T6_sha256']))
+        return
+    if s == 'eval_preflight_T6':   # Amendment A3: pass-0 keys of the four T6 cells only (no O2, no AR)
+        if not a.copy:
+            raise SystemExit('--copy is required')
+        n = 0
+        for f in sorted((Path(a.copy) / 'preflight_eval').glob('*/part0.json')):
+            c = E.read(f)['contract']
+            if c['case']['pair'] != 'T6':
+                continue
+            assert c['timing_pass'] == 0 and c['method'] == 'mapped'
+            key = E.digest(c)
+            put(f'eval_{key}_release.json', dict(base, contract=key, derived_from=f.parent.name,
+                                                 fields=dict(pair='T6', eval=c['case']['eval'], method='mapped', timing_pass=0)))
+            n += 1
+        assert n == 4, n
+        return
+    if s == 'eval_T6':
+        put('eval_T6_release.json', base)
+        return
     if s == 'collection_preflight':
         put(f"pair_collection_{E.GEN_PAIR}_{E.DOMAIN}_{audit['contract']}_release.json", dict(base, contract=audit['contract']))
     elif s == 'generation':
@@ -65,6 +99,11 @@ def main():
         put('T5_alignment_full_release.json', dict(base, pin=audit['pin'], collection_contract=audit['collection_contract'], ineligible=[]))
     elif s.startswith('capture_'):
         put(f'{s}_release.json', dict(base, collection_contract=audit['collection_contract'], pin=audit.get('pin')))
+    elif s.startswith('fit_preflight_'):   # A1: one pair (fit_cross's own gate)
+        pair = s.split('_')[-1]
+        put(f'{E.run_id(pair)}_release.json', dict(base, contract=audit['contract']))
+    elif s == 'proxy_preflight':
+        put('proxy_preflight_release.json', dict(base, proxies=audit['proxies']))
     elif s == 'fit_preflight':
         for pair, contract in audit['contracts'].items():
             put(f'{E.run_id(pair)}_release.json', dict(base, contract=contract))
@@ -73,6 +112,11 @@ def main():
         put(f'export_{pair}_release.json', dict(base, export_sha256=audit['export_sha256'], contract=audit['contract'], run=audit['run']))
     elif s == 'proxy':
         put('proxy_release.json', dict(base, proxies=audit['proxies'], prediction=audit['prediction'], proxies_sha256=audit['proxies_sha256']))
+    elif s == 'closed_form_preflight':   # Amendment A1
+        put('closed_form_preflight_release.json', dict(base, runs=audit['runs']))
+    elif s.startswith('closed_form_'):    # Amendment A1: closed_form_T3 / closed_form_T5
+        pair = s.split('_')[-1]
+        put(f'closed_form_{pair}_release.json', dict(base, **audit['runs'][pair]))
     elif s == 'eval_preflight':
         if not a.copy:
             raise SystemExit('--copy is required for eval_preflight')

@@ -1,0 +1,140 @@
+{
+ "stage": "a2",
+ "node": "node08",
+ "lanes": 4,
+ "tasks": [
+  "math",
+  "gsm",
+  "code",
+  "chat"
+ ],
+ "jobs": 6,
+ "gpu_jobs": 4,
+ "cpu_jobs": 2,
+ "estimated_gpu_hours": 2.95,
+ "time_limit_envelope_gpu_hours": 7.67,
+ "cpu_core_hours": 0.3,
+ "lane_plan": [
+  {
+   "gpus_per_job": 2,
+   "lanes": [],
+   "wall_minutes": 0.0
+  },
+  {
+   "gpus_per_job": 1,
+   "lanes": [
+    [
+     "gen_s00"
+    ],
+    [
+     "gen_s01"
+    ],
+    [
+     "gen_s02"
+    ],
+    [
+     "gen_s03"
+    ]
+   ],
+   "wall_minutes": 44.25
+  },
+  {
+   "gpus_per_job": 0,
+   "lanes": [],
+   "wall_minutes": 0.0
+  }
+ ],
+ "job_table": [
+  {
+   "name": "gen_s00",
+   "est": 44.25,
+   "limit": 115,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "gen_s01",
+   "est": 44.25,
+   "limit": 115,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "gen_s02",
+   "est": 44.25,
+   "limit": 115,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "gen_s03",
+   "est": 44.25,
+   "limit": 115,
+   "gpus": 1,
+   "cpus": 8,
+   "mem": "64G",
+   "after": []
+  },
+  {
+   "name": "gen_finalize",
+   "est": 5,
+   "limit": 30,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "15G",
+   "after": [
+    "gen_s00",
+    "gen_s01",
+    "gen_s02",
+    "gen_s03"
+   ]
+  },
+  {
+   "name": "paper_t3_overlap",
+   "est": 5,
+   "limit": 30,
+   "gpus": 0,
+   "cpus": 2,
+   "mem": "15G",
+   "after": [
+    "gen_finalize"
+   ]
+  }
+ ],
+ "bundle": {
+  "version": "v04",
+  "base": "e7_base_v01.tar",
+  "base_sha256": "87872e708552f8b375fe9d9ade50b1face52583472b4f86bb708090013239acd",
+  "base_members_digest": "4f373c0afc90e181cc51482d58ba3b8f32c17bce21778728b701e804a16d5a0f",
+  "state": "e7_state_v04.tar",
+  "state_sha256": "943e4aebd04200fb42ecf2ec5efabed07c64209e5f1508672dfe39ff0d5e0e58",
+  "members": 2251,
+  "state_members": 138,
+  "required_files_sha256": "dc5adae1e97bdac711e7880a0f80046fba3a9fc8d6703d7ffb05f45b90d62a40",
+  "policy": {
+   "stage_authorized": true,
+   "collection_preflight_authorized": true,
+   "generation_authorized": true,
+   "alignment_preflight_authorized": false,
+   "alignment_authorized": false,
+   "capture_authorized": false,
+   "fit_preflight_authorized": false,
+   "fit_authorized": false,
+   "proxy_authorized": false,
+   "evaluation_preflight_authorized": false,
+   "evaluation_authorized": false,
+   "o1_ar_authorized": false,
+   "o2_tie_passes_authorized": false,
+   "closed_form_preflight_authorized": false,
+   "closed_form_authorized": false,
+   "note": "Prepared 2026-11-07; nothing launched. Every flag stays false until the user authorizes that stage after the previous gate passed (README section 7). Read by common_e7.guard() in every node entry point together with a Slurm allocation check. 2026-11-11 (Amendment A1): flags closed_form_preflight_authorized / closed_form_authorized added (closed-form proxy CF); all flags false at amendment time. 2026-11-11 16:29 IST: stage_authorized -> true (G0; P-E7-1 found Llama-3.2-3B absent). 2026-11-11 16:38 IST: G0 passed (job 63958, receipt pins OK) -> collection_preflight_authorized -> true (G1). 2026-11-11 16:47 IST: G1 released -> generation_authorized -> true (G2)."
+  },
+  "checks": "IMPORT_CHECK_OK BUNDLE_CHECK_OK required_files OK"
+ }
+}

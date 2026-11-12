@@ -1,0 +1,63 @@
+{
+ "rule": "L6 rule (README 3.3): max geometric-mean dev tau over 4 tasks; within 1% -> LR 1e-4",
+ "amendment": "A4 (L6c), 2026-11-11",
+ "reviewer": "lead (main session) for the user",
+ "dev": {
+  "xavier_map_r128_lr1e-4": {
+   "math": {
+    "tau": 6.462035123966942,
+    "tps": 177.56779428760674,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 5.834905660377358,
+    "tps": 166.76462205333115,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 2.554498160131963,
+    "tps": 60.996395374604376,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 1.6792717086834734,
+    "tps": 47.35735706178738,
+    "cap_hits": 2
+   }
+  },
+  "xavier_map_r128_lr1e-3": {
+   "math": {
+    "tau": 6.62281630492324,
+    "tps": 184.74813878412704,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 6.365351629502573,
+    "tps": 183.66715292974496,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 2.9913818722139673,
+    "tps": 70.90872173976675,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 1.9785478547854785,
+    "tps": 54.702380022574964,
+    "cap_hits": 2
+   }
+  }
+ },
+ "geometric_mean_tau": {
+  "xavier_map_r128_lr1e-4": 3.5662142383771007,
+  "xavier_map_r128_lr1e-3": 3.9743936596886917
+ },
+ "selected": {
+  "xavier_map": "xavier_map_r128_lr1e-3"
+ },
+ "failed": {},
+ "export_sha256": {
+  "xavier_map_r128_lr1e-4": "c7f1fa7b6e4f1a0b9c05d0494dd4028688ad09936fdd64c11ea49f4a7138b561",
+  "xavier_map_r128_lr1e-3": "8e32ab2e194d1b1dce4cffdbf60590e70ba293eef72a1d19e57cffc76de1855b"
+ }
+}

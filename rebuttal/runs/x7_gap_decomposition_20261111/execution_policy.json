@@ -1,0 +1,8 @@
+{
+ "preflight_authorized": true,
+ "gaps_authorized": true,
+ "fit_preflight_authorized": true,
+ "fit_authorized": true,
+ "ckpt_gaps_authorized": true,
+ "note": "X7 gates (README Gates/runbook). Flags are set by the X7 operator one stage at a time after the previous gate passed; each change is logged in README Amendments/Execution log. 2026-11-11: CPU tests passed (tests/test_cpu.py) -> preflight_authorized, fit_preflight_authorized. 2026-11-11: fit preflight 63928 passed (checkpoints 0-3 saved by the hook; mse25 preflight with hook bit-identical to T1o's preflight: losses and export sha 9a1479c0; checkpoint u3 == loop export) -> fit_authorized. 2026-11-11: gaps preflight 63929 passed the restated gate (README A1: replay pooled tau within 2% on every preflight set; embedding/head and maps_full non-fc checks true) -> gaps_authorized. 2026-11-11: Part A complete (63931, 63932; replay pooled tau within 0.4% on every set) -> ckpt_gaps_authorized (Part B measurement, runs only on completed fits)."
+}

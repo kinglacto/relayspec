@@ -48,12 +48,17 @@ def build(pair):
          'preflight_only': False, 'collection_contract': gen.name, 'capture_release_sha256': E.sha(HERE / 'validation' / f'capture_{pair}_release.json'),
          'order': 'experiments/dflash_phase2_remaining_20260915/prompts.json rows[:16384] (= paper T3 fit order)',
          'frozen_sha256': E.sha(HERE / 'data/frozen/math_train.json'), 'capture_release_audit': rel.get('audit_sha256')}
-    E.write(manifest_path(pair), m)
+    dest = manifest_path(pair)
+    if dest.exists():   # A3: an existing manifest is verified, never rewritten
+        if E.read(dest) != m:
+            raise RuntimeError(f'{dest} exists with different content')
+        return m
+    E.write(dest, m)
     return m
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument('--pair', choices=E.PAIRS, required=True); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument('--pair', choices=E.ALL_PAIRS, required=True); a = ap.parse_args()
     E.verify_pins()
     m = build(a.pair)
     print(manifest_path(a.pair), len(m['items']))

@@ -491,3 +491,62 @@ After every gate, rebuild and re-upload the bundle (releases live in `validation
 3. At LR 1e-3, the joint clip-1 norm is shared by W and the LoRA. This is the loop's behavior for every multi-tensor cell,
    and a divergence is a result (above).
 4. node08 is saturated by t1o jobs (36 pending on 2026-11-08), so queueing dominates wall time.
+
+### Amendment A4 (2026-11-11 23:16 IST, L6c: Xavier-initialised maps trained jointly with the drafter LoRA; requested by the lead; written before any L6c output exists)
+**Request (lead, 2026-11-11).** One new arm, `xavier_map_r128`, for a rebuttal table. No L6c output exists: node08 holds no
+`T1_l6c_*` run, preflight or audit (read-only check, 2026-11-11 23:15 IST); `squeue` shows only the held `x6b-*` jobs.
+
+**Question.** Arm (b) of A3 (`rectid_map_r128`) trains [I 0]-initialised maps jointly with a drafter-body LoRA r128 under
+AUF. The trainable-maps-with-AUF reference (t1o `e10_auf_*`) and L6's frozen `xavier_r128` arm both start from the maps'
+own seed-42 Xavier init. `xavier_map_r128` closes the square: **Xavier init, maps trainable, + body LoRA r128**.
+- vs `e10_auf_lr1e-3` (maps + AUF, Xavier, no LoRA): what the LoRA adds on top of trained maps;
+- vs `xavier_r128_lr1e-3` (Xavier maps frozen + LoRA): what training the maps adds behind the same LoRA;
+- vs `rectid_map_r128_lr1e-3`: the init of the jointly trained maps (identity vs Xavier).
+
+| Arm | W in front of the frozen fusion | Trained | Trainable entries |
+|---|---|---|---:|
+| `xavier_map_r128_lr{1e-4,1e-3}` | the paper's seed-42 Xavier init (`interfaces.initial_maps`, unchanged, **no rebind**) at step 0, **trained jointly** with the LoRA | LoRA r128 + W | 89,128,960 |
+
+**Identical to A3's `rectid_map_r128`** in everything except the init: the first 8,192 T1 NuminaMath trajectories (t1o S2
+dense cache, node08), the pinned Table 22 AUF loop (unchanged, from its path), 32 anchors, 3,072 updates, global batch 8
+(2 GPUs x 2 x accumulation 2), 5 % warmup + cosine, clip 1, seed 42, final checkpoint; LoRA r 128 / alpha 256 / dropout 0 /
+q,k,v,o,gate,up,down, FP32; one AdamW group (W and LoRA share LR, schedule and the clip-1 norm); PEFT freezes W, which is
+re-enabled after the injection (as in `apply_arm_rectid`); export `l6_fit.export_full`. The template recipe is the paper
+cell's (no `initialization` key, as in the L6 Xavier arms), so the fit cell equals `T1_sweep_auf_n8192_a32_e3` except `id`
+(+ `recipe.lr` at 1e-3) plus the `rebuttal` block. The Xavier W is built by the paper's `Interface` on the GPU (CUDA
+generator, seed 42), the same code path as L6 `xavier_r128` and t1o `e10_auf`; the CPU audit checks that `interface.pt`
+`initial` is bit-identical to L6 `xavier_r128_lr1e-3`'s and t1o `e10_auf_lr1e-3`'s `initial` (node08 copies), and that the
+exported maps equal the trained `fc.W` parameter.
+
+**LR and selection.** {1e-4, 1e-3}, selected by L6's rule (`select_lr.choose`, unchanged): larger geometric-mean pooled dev
+tau over the 4 tasks on the 32-prompt dev subsets (rows[0::4] of each T1 `*_development.json`, pass 0); within 1 %
+relative -> 1e-4. A fit stopped by a non-finite loss is not a candidate. Result in `data/l6c_lr_selection.json` (written
+once). Only the selected LR is evaluated on the confirmation prompts (128 per task, pass 0).
+
+**Evaluation and denominators.** `l6c_eval.py` = `l6_eval.py` plus the two rebinds of `l6b_eval.py` (guard -> L6c flags;
+code map + `l6/l6c_eval.py`, `l6/common_l6c.py`), node08. x native uses the same denominator as `results_l6b.md` (t1o's
+three same-campaign native passes per task, node08; read from `results_l6b.json`), so the row slots into that table.
+Band rule and metrics unchanged (tau primary; x native; HM x native; GM tau; cap hits).
+
+**Gating.** New policy file `execution_policy_l6c.json` (five flags, all false at writing: `l6c_fit_preflight`,
+`l6c_eval_preflight`, `l6c_fit`, `l6c_eval_dev`, `l6c_eval`); `execution_policy.json` and every existing file are not
+edited (L6c lives in new files). Gates: c1 CPU tests (`l6c_test_cpu.py`) -> fit preflight (the loop's own `--preflight`:
+8 examples, 3 updates) + CPU export audit + bounded evaluation preflight (8 prompts x 4 tasks) -> `l6c_audit.py --stage
+l6c_preflight` (fit releases + `validation/l6c_eval_templates.json`); c2 two fits + CPU export audits -> `l6c_audit.py
+--stage l6c_fit` (dev + confirmation releases); c3 8 dev runs -> `l6c_select_lr.py`; c4 4 confirmation runs ->
+`l6c_aggregate.py` -> `results_l6c.{md,json}`.
+
+**Node delivery.** Home is ~99 % full, so the 118 MB L6 bundle is not rebuilt: every L6c job extracts the unchanged
+`~/spec_decode/rebuttal/l6_code_bundle.tar` (all 20 package files verified identical to the local package, 2026-11-11) and
+then a small overlay tar holding only the new L6c files, `execution_policy_l6c.json` and the L6c receipts in `validation/`
+(one new overlay file per gate, never overwritten). Logs: `~/spec_decode/rebuttal/logs/`.
+
+**Files (all new).** `common_l6c.py`, `l6c_fit.py`, `l6c_eval.py`, `l6c_export_audit.py`, `l6c_audit.py`,
+`l6c_select_lr.py`, `l6c_make_jobs.py`, `l6c_test_cpu.py`, `l6c_aggregate.py`, `execution_policy_l6c.json`,
+`jobs/l6c_*`. The README is the only edited file (this amendment, appended).
+
+**GPU-hours (from L6b's recorded times).** Fit preflight + audit + eval preflight 0.15; two fits 2 x 2 x 0.57 = 2.3; dev 8
+runs about 0.5-0.9; confirmation 4 runs about 0.7-1.4. Expected about 3.7-4.7 GPU-h, at most 4 GPUs at once on node08.
+
+**L6c execution log (lead, main session).** 2026-11-12 ~01:05 IST: gate c2. The user approved the release directly in the main session after the permission system denied it to the agent. The lead fetched a read-only copy (audit/export_xavier_map_r128_lr1e-{4,3}.json + runs/<cell>/summary.json), dry-ran, then ran `l6c_audit.py --stage l6c_fit <copy> --arm <arm> --confirm` for both arms (16 evaluation releases: 8 dev, 8 confirmation) and set `l6c_eval_dev_authorized`. Overlay c3 = c2 members + l6c_audit/select/aggregate files + the 16 releases + the updated policy.
+2026-11-12 ~01:50 IST (lead): gate c3. The 8 dev runs (64421–64428) all COMPLETED. `l6c_select_lr.py <copy>` selected **xavier_map_r128_lr1e-3** (dev geometric-mean τ 3.974 vs 3.566 for 1e-4) and wrote `data/l6c_lr_selection.json`. `l6c_eval_authorized` set. Overlay c4 = c3 members + the selection file + the updated policy; the confirmation jobs were rendered with `l6c_make_jobs.py --stage l6c_eval --overlay l6c_overlay_c4.tar`.

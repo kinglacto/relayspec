@@ -40,10 +40,16 @@ def execution_guard(preflight=False):
         return
     E.guard('o2_tie_passes_authorized' if _ARGV.get('--timing-pass') in ('1', '2') else 'evaluation_authorized')
     E.require_release('proxy_release.json')
+    if _ARGV.get('--pair') == 'T6':   # Amendment A3: T6 proxies + 3-way prediction locked before any T6 evaluation output
+        E.require_release(E.E7B_PROXY_RELEASE)
+        if _ARGV.get('--timing-pass') != '0':
+            raise SystemExit('E7b runs no O2 tie passes (A3.3)')
 
 
 def source_hashes():
     extra = {f'e7/{n}': E.sha(HERE / n) for n in ('e7_eval.py', 'common_e7.py', 'paper_bridge.py', 'data/configs/T5.json')}
+    if _ARGV.get('--pair') == 'T6':   # Amendment A3
+        extra['e7/data/configs/T6.json'] = E.sha(HERE / 'data/configs/T6.json')
     return dict(_canonical_hashes(), **extra)
 
 
@@ -51,7 +57,7 @@ def check_argv(argv):
     v = lambda flag: argv[argv.index(flag) + 1] if flag in argv else None
     for f in ('--pair', '--method', '--timing-pass', '--checkpoint', '--temperature'):
         _ARGV[f] = v(f)
-    if v('--pair') not in E.PAIRS or v('--temperature') not in ('0', '0.0') or v('--task') not in E.TASKS:
+    if v('--pair') not in E.ALL_PAIRS or v('--temperature') not in ('0', '0.0') or v('--task') not in E.TASKS:
         raise SystemExit('E7 evaluates --pair T3|T5, the four Llama workloads, at --temperature 0 only')
     if v('--method') == 'mapped':
         if v('--checkpoint') != E.export_rel(v('--pair')):

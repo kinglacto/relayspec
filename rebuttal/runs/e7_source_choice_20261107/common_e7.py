@@ -21,13 +21,14 @@ PHASE2 = ROOT / 'experiments/dflash_phase2_20260913'               # pair config
 P2R = ROOT / 'experiments/dflash_phase2_remaining_20260915'        # the paper's T3 pipeline (reference only) + prompts.json
 
 PY = '/home/yashas.kotre/.venv/bin/python'
-BUNDLE = '/home/yashas.kotre/spec_decode/rebuttal/e7_code_bundle.tar'
-LOGS = '/home/yashas.kotre/spec_decode/rebuttal/logs_e7'
+BUNDLE = '/home/yashas.kotre/spec_decode/rebuttal/e7_code_bundle.tar'   # superseded by BUNDLE_DIR (README Amendment A1)
+BUNDLE_DIR = '/home/yashas.kotre/spec_decode/rebuttal/e7'               # versioned base + state bundles (A1)
+LOGS = '/home/yashas.kotre/spec_decode/rebuttal/logs/e7'                # A1 (was rebuttal/logs_e7)
 LOCK = f'{NODE_ROOT}/.rebuttal-extract.lock'
 
 # ---- pre-registered design (README 2) ----
 PAIRS = ['T3', 'T5']             # T3 = Llama-3.2-3B <- Llama-3.1-8B DFlash (paper); T5 = Llama-3.2-3B <- Qwen3-4B DFlash (new)
-BRIDGE = ('T4', 'T5')            # pairs that use the paper's T4 tokenizer bridge (alignment + cross_generate)
+BRIDGE = ('T4', 'T5', 'T6')      # pairs that use the paper's T4 tokenizer bridge (alignment + cross_generate); T6: Amendment A3
 GEN_PAIR = 'T3'                  # label of the shared target-rollout collection (target-only; identical for both pairs)
 DOMAIN = 'math'
 COUNT = 16384
@@ -41,6 +42,40 @@ LOSS_WINDOW = tuple(range(420, 511, 10))   # secondary proxy: mean logged object
 PROBE = 256                      # probe: first 256 manifest records NOT presented in updates 1..512 (seed-42 epoch-0 order)
 TIE = 0.03                       # |TPS_T3/TPS_T5 - 1| <= 3% -> tie for that workload (O2: two more passes)
 STEPS = 6144
+
+# ---- Amendment A1 (2026-11-11, before any E7 output): closed-form proxy CF (README Amendment A1) ----
+# The paper's own closed-form code (Appendix closed form, Table tab:theory-residual), run UNCHANGED through e7_closed_form.py:
+# regression.py (per-stream record-balanced weighted least squares = the per-stream term of Eq. 5, FP64, eigh pseudo-inverse,
+# rtol 1e-10) on the pair's full 16,384-record fit manifest, then diagnose.py (normalized fused-context error of those maps on
+# the same fitting features). CF = diagnose.py 'fused_context_loss'.
+CF_ROOT = ROOT / 'experiments/dflash_matched_domain_closed_form_20260924'
+CF_PINS = {
+    'experiments/dflash_matched_domain_closed_form_20260924/regression.py': '1401b03b574c02cef6a3db2229e0a0c2782f018407ad01c202e116d2ab9360ec',
+    'experiments/dflash_matched_domain_closed_form_20260924/diagnose.py': 'feeec28e50785eb4a59d874b4cb62dbb17534c7e8732aafe8f81ece84c93e441',
+    'experiments/dflash_matched_domain_closed_form_20260924/common.py': '4eb171c7e682b919c30399d3f0e37f3df70dc37bb56a689631a771a76b8f223b',
+}
+CF_PREFLIGHT_RECORDS = 5        # the G1 capture-preflight records of each pair (5 of 6; the 1-token cap record is skipped)
+
+
+# ---- Amendment A3 (2026-11-11 23:59 IST, E7b, before any T6 output): third candidate T6 = Llama-3.2-3B <- Qwen3-8B DFlash ----
+# E.PAIRS stays ['T3', 'T5'] so every E7 code path (proxy, aggregate, releases) is unchanged; T6 code paths use these names.
+T6 = 'T6'
+ALL_PAIRS = PAIRS + [T6]         # argparse choices of the node entry points
+E7B_PAIRS = ['T3', 'T5', 'T6']   # the 3-way comparison (README Amendment A3)
+E7B_PROXY_RELEASE = 'proxy_release_E7b.json'   # T6 proxies + 3-way predicted rankings, locked before any T6 evaluation output
+# Qwen3-8B tokenizer files are byte-identical to Qwen3-4B's (checked 2026-11-11 23:5x IST on node08 and node09; README A3) -> the
+# released T5 alignment memo (pin of descriptor_t5) is reused for T6; node_check/e7_collect re-check these hashes.
+QWEN_TOKENIZER_FILES = ('tokenizer.json', 'tokenizer_config.json', 'vocab.json', 'merges.txt')
+QWEN_TOKENIZER_SHA = {
+    'tokenizer.json': 'aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4',
+    'tokenizer_config.json': 'd5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101',
+    'vocab.json': 'ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910',
+    'merges.txt': '8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5',
+}
+
+
+def cf_run(pair, preflight=False, attempt=1):
+    return f"{pair}_e7_math_weighted_feature_ls{'_preflight' if preflight else ''}_a{attempt}"
 
 PINS = {   # node-side reused files (unchanged), verified by every job
     'experiments/paper_expansion_20260919/collect_missing.py': 'b4284de45e9d9b37778ec49e3438e5c64103fa9e3995805fe70f26e2e71127d5',
@@ -103,8 +138,9 @@ def sha(path):
     return h.hexdigest()
 
 
-def verify_pins(root=ROOT):
-    bad = {p: 'missing' if not (Path(root) / p).exists() else sha(Path(root) / p) for p, w in PINS.items()
+def verify_pins(root=ROOT, pins=None):
+    pins = PINS if pins is None else pins
+    bad = {p: 'missing' if not (Path(root) / p).exists() else sha(Path(root) / p) for p, w in pins.items()
            if not (Path(root) / p).exists() or sha(Path(root) / p) != w}
     if bad:
         raise RuntimeError(f'Pinned paper files differ: {bad}')
@@ -131,6 +167,8 @@ def require_release(name, **fields):
 
 def config(pair):
     """The pair config exactly as the canonical scripts read it (T3: paper file; T5: this package)."""
+    if pair == 'T6':   # Amendment A3
+        return read(HERE / 'data/configs/T6.json')
     return read(PHASE2 / 'configs/T3.json') if pair == 'T3' else read(HERE / 'data/configs/T5.json')
 
 

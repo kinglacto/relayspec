@@ -47,6 +47,13 @@ def check(role, pair):
         return
     pairs = [pair] if pair else E.PAIRS
     for p in pairs:
+        if p == 'T6':   # Amendment A3: Qwen3-8B source + drafter pins from configs/T2.json; tokenizer files = Qwen3-4B's (memo reuse)
+            for rel, want in E.read(HERE / 'data/configs/T6_provenance.json')['model_pins_from_T2'].items():
+                path = Path(rel) if rel.startswith('/') else E.ROOT / rel
+                assert E.sha(path) == want, rel
+            for f, want in E.QWEN_TOKENIZER_SHA.items():
+                assert E.sha(E.ROOT / 'model_staging/dflash_qwen3_8b/target' / f) == want == E.sha(E.ROOT / 'model_staging/dflash_qwen3_4b/target' / f), f
+            continue
         models(('phase2_llama/llama8-source/', 'phase2_llama/llama8-draft/') if p == 'T3' else ('dflash_qwen3_4b/',))
     if 'T3' in pairs and role in ('capture', 'eval'):
         from transformers import AutoTokenizer
@@ -60,7 +67,7 @@ def check(role, pair):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--role', choices=['stage', 'generate', 'capture', 'align', 'fit', 'proxy', 'eval'], required=True)
-    ap.add_argument('--pair', choices=E.PAIRS)
+    ap.add_argument('--pair', choices=E.ALL_PAIRS)
     a = ap.parse_args()
     for attempt in range(4):
         try:

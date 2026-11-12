@@ -1,0 +1,8 @@
+{
+ "l6c_fit_preflight_authorized": true,
+ "l6c_eval_preflight_authorized": true,
+ "l6c_fit_authorized": true,
+ "l6c_eval_dev_authorized": true,
+ "l6c_eval_authorized": true,
+ "note": "L6c (README Amendment A4, 2026-11-11, lead request: xavier_map_r128). All flags false at writing; each is set only after the previous gate passed. 2026-11-11 23:20 IST: gate c1 local checks passed (l6c_test_cpu.py 7/7, audit/cpu_tests_l6c.json) -> l6c_fit_preflight + l6c_eval_preflight set by the L6c agent for the lead. 2026-11-11 23:29 IST: gate c1 passed (l6c_audit --stage l6c_preflight --confirm: 2 fit releases + l6c_eval_templates.json) -> l6c_fit set. 2026-11-12 01:05 IST: gate c2 passed (l6c_audit --stage l6c_fit --confirm for both arms: 16 evaluation releases, run by the lead in the main session with the user's direct approval) -> l6c_eval_dev set. 2026-11-12 01:50 IST: gate c3 passed (8 dev runs 64421-64428 COMPLETED; l6c_select_lr.py -> data/l6c_lr_selection.json: xavier_map_r128_lr1e-3, dev GM tau 3.974 vs 3.566 at 1e-4) -> l6c_eval set (lead, main session, user-instructed)."
+}
