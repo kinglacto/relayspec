@@ -8,15 +8,16 @@ Thank you for the thorough review and for recognising RelaySpec's practical adap
 
 $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i = F_i(W_i - I)$$
 
-- **Every fusion block of the DFlash drafter was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.** They differ only in parameterization and we have added the direct update to the paper as an equivalent parameterization of RelaySpec.
+- **Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.** They differ only in parameterization and we have added the direct update to the paper as an equivalent parameterization of RelaySpec.
 
-**Table A (new).** Rank and conditioning of the fusion blocks $F_i$ of our DFlash drafters, computed in double precision.
+**Table A (new).** Rank and conditioning of the fusion blocks $F_i$ of our DFlash EAGLE-3 drafters of Table 14 (computed in double precision):
 
 | Drafter | Fusion blocks | Size of each block | Rank of each block | Condition number $\kappa(F_i)$ |
 |---|---:|---:|---:|---:|
 | Qwen3-4B DFlash | 5 | 2,560 × 2,560 | 2,560 (full) | $3.6{\times}10^{4}$ to $1.2{\times}10^{6}$ |
 | Qwen3-8B DFlash | 5 | 4,096 × 4,096 | 4,096 (full) | $2.2{\times}10^{5}$ to $1.6{\times}10^{6}$ |
 | Llama3.1-8B DFlash | 5 | 4,096 × 4,096 | 4,096 (full) | $1.8{\times}10^{4}$ to $8.7{\times}10^{5}$ |
+| Qwen3-4B EAGLE-3 | 3 | 2,560 × 2,560 | 2,560 (full) | $3.2{\times}10^{4}$ to $1.3{\times}10^{5}$ |
 
 - **When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table B):** As you suggested, the Table 21 gap was an optimization effect of the shared learning rate, not a difference between the two forms. We have replaced the single learning rate comparison in the paper with this tuned comparison.
 

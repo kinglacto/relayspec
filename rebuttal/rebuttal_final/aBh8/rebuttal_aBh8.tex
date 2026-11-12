@@ -16,14 +16,14 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{The two combine well:} maps fitted in closed form (per stream term of eq. 5) and then frozen, with a drafter LoRA trained on top with AUF, reaches 0.983 (0.973 with gradient-descent learned maps instead): about 8\% faster than maps alone but costs 70\% more parameters. Since it is built on maps, we see this as a variant of RelaySpec. Most of the gains, however, come from the maps alone. When a projection (Xavier initialisation) and the drafter LoRA are jointly trained with AUF, the result is about 24\% slower than RelaySpec maps alone despite the same 70\% increase in parameter count.
+\item \textbf{The two combine well:} maps fitted in closed form (per stream term of Eq. 5) and then frozen, with a drafter LoRA trained on top with AUF, reaches 0.983 (0.973 with gradient-descent learned maps instead): about 8\% faster than maps alone but costs 70\% more parameters. Since it is built on maps, we see this as a variant of RelaySpec. Most of the gains, however, come from the maps alone. When a projection (Xavier initialization) and the drafter LoRA are jointly trained with AUF, the result is about 24\% slower than RelaySpec maps alone despite the same 70\% increase in parameter count.
 \end{itemize}
 
 \begin{itemize}
 \item Thank you for leading us to this; we have added it and its ablations to the paper (Table A).
 \end{itemize}
 
-\textbf{Table A. Qwen3-4B DFlash -> Qwen3-8B target.} Every row is fitted on the same 8,192 NuminaMath trajectories, so MATH and GSM8K are in domain and Code and Chat are out of domain. The maps are trained with our reconstruction loss (closed form: its per-stream term by least squares; gradient descent: both terms) unless marked AUF. The drafter LoRA (r128) is trained with AUF. Throughput relative to native drafter:
+\textbf{Table A. Qwen3-8B ← Qwen3-4B DFlash.} Every row is fitted on the same 8,192 NuminaMath trajectories, so MATH and GSM8K are in domain and Code and Chat are out of domain. The maps are trained with our reconstruction loss (closed form: its per-stream term by least squares; gradient descent: both terms) unless marked AUF. The drafter LoRA (r128) is trained with AUF. Throughput relative to native drafter:
 
 \begin{center}\small\adjustbox{max width=\linewidth}{%
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.4cm}rrrrrrr}
@@ -122,7 +122,7 @@ Llama3.1-8B ← Qwen3-4B & 1.83× & 1.50× to 2.18× & 0.705 \\
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{The biggest advantage over SD² and OmniDraft is the cross-model case: for a different model with a different hidden dimension, neither applies:} SD² leaves the drafter's input layer unchanged so it still expects the old width, and OmniDraft bridges models through their vocabularies which does not give DFlash the hidden states it needs. \textbf{The only option is to retrain the full drafter for each new model (582M parameters), against 52.4M parameters (for the Qwen3-4B → Qwen3-8B pair) of our maps.}
+\item \textbf{The biggest advantage over SD² and OmniDraft is the cross-model case. For a different model with a different hidden dimension, neither applies to a DFlash drafter:} SD² leaves the drafter's input layer unchanged so it still expects the old width, and OmniDraft bridges models through their vocabularies which does not give DFlash the hidden states it needs. \textbf{The only option is to retrain the full drafter for each new model (582M parameters), against 52.4M parameters (for the Qwen3-8B ← Qwen3-4B pair) of our maps.}
 \end{itemize}
 
 \textbf{Table E.} Speedup over the unadapted drafter on LoRA fine tunes of Qwen3-4B, mean $\pm$ standard deviation over 3 seeds.
@@ -145,7 +145,7 @@ OmniDraft (drafter LoRA r32) (new) & AUF & 9.2M & 1.376 ±.023 & 1.752 ±.077 & 
 
 \begin{itemize}
 \item \textbf{The loss matters for the baselines:} with AUF, SD² with drafter fine tuning and OmniDraft come closer, while SD² with a frozen drafter does not gain.
-\item \textbf{All rows of Table E come from the same runs:} RelaySpec was refitted and timed together with the retrained baselines so the rows are directly comparable. We have updated the paper with these rows.
+\item \textbf{The AUF baselines and RelaySpec were refitted and timed together in new runs}, so they are directly comparable. The original-loss rows are from Table 6 of the paper. We have updated the paper with these rows.
 \end{itemize}
 
 We hope these answers address your concerns. We are happy to clarify anything further.

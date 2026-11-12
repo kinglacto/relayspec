@@ -1,0 +1,43 @@
+{
+ "Qwen3-4B EAGLE-3 (AngelSlim)": {
+  "path": "/tmp/yashas.kotre/spec_decode/model_staging/eagle3_qwen3_4b/model.safetensors",
+  "key": "fc.weight",
+  "fc_shape": [
+   2560,
+   7680
+  ],
+  "dtype_on_disk": "bf16",
+  "blocks": [
+   {
+    "block": 0,
+    "rank": 2560,
+    "size": 2560,
+    "sigma_max": 10.110147421619743,
+    "sigma_min": 0.0003165512035242446,
+    "cond": 31938.4267349513,
+    "rank_rel1e3": 2539,
+    "rank_rel1e4": 2558
+   },
+   {
+    "block": 1,
+    "rank": 2560,
+    "size": 2560,
+    "sigma_max": 9.064431599107456,
+    "sigma_min": 6.862859075186509e-05,
+    "cond": 132079.52399723604,
+    "rank_rel1e3": 2543,
+    "rank_rel1e4": 2558
+   },
+   {
+    "block": 2,
+    "rank": 2560,
+    "size": 2560,
+    "sigma_max": 3.1014961057744523,
+    "sigma_min": 8.387743768053123e-05,
+    "cond": 36976.5242184352,
+    "rank_rel1e3": 2553,
+    "rank_rel1e4": 2559
+   }
+  ]
+ }
+}
