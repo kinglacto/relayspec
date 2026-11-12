@@ -24,10 +24,10 @@ Thank you for the thorough review and for recognising RelaySpec's practical adap
 \[F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i = F_i(W_i - I)\]
 
 \begin{itemize}
-\item \textbf{Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.} They differ only in parameterization and we have added the direct update to the paper as an equivalent parameterization of RelaySpec.
+\item \textbf{Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.} They differ only in parameterization and we have added the direct update to the paper as an equivalent parameterization of RelaySpec (Sections 3.1, 4.8 and Appendix J).
 \end{itemize}
 
-\textbf{Table A (new).} Rank and conditioning of the fusion blocks $F_i$ of our DFlash EAGLE-3 drafters of Table 14 (computed in double precision):
+\textbf{Table A (new).} Rank and conditioning of the fusion blocks $F_i$ of our DFlash and EAGLE-3 drafters (computed in double precision; Table 35 in Appendix J):
 
 \begin{center}\small
 \begin{tabularx}{\linewidth}{lrrrL}
@@ -43,7 +43,7 @@ Qwen3-4B EAGLE-3 & 3 & 2,560 × 2,560 & 2,560 (full) & $3.2{\times}10^{4}$ to $1
 \end{center}
 
 \begin{itemize}
-\item \textbf{When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table B):} As you suggested, the Table 21 gap was an optimization effect of the shared learning rate, not a difference between the two forms. We have replaced the single learning rate comparison in the paper with this tuned comparison.
+\item \textbf{When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table B):} As you suggested, the gap was an optimization effect of the shared learning rate, not a difference between the two forms. We have replaced the single learning rate comparison in the paper with this tuned comparison (Section 4.8, Table 8).
 \end{itemize}
 
 \textbf{Table B (new).} Speedup over the unadapted drafter, each form with its own learning rate (mean of two fits).
@@ -61,7 +61,7 @@ Direct update $F_i + D_i$ & 1.326 & 2.341 & 1.113 & 1.443 \\
 
 \begin{itemize}
 \item \textbf{This equivalence does not lessen our contribution:} our claim is that a linear transformation of the features is enough, and the maps and the direct update are mathematically equivalent ways to apply one. Neither form has a significant advantage over the other, as the tuned comparison shows.
-\item \textbf{Sensitivity to the learning rate (Table C):} each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its own best the two reach the same acceptance length (7.06 vs 7.09). We have added this sweep to the paper.
+\item \textbf{Sensitivity to the learning rate (Table C):} each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its own best the two reach the same acceptance length (7.06 vs 7.09). We have added this sweep to Appendix J (Table 36).
 \end{itemize}
 
 \textbf{Table C (new).} Learning rate sweep on the Qwen3-4B DFlash drafter: acceptance length (mean over three targets) at each learning rate.
@@ -77,11 +77,12 @@ Direct update & 5.78 & 6.14 & 6.62 & \textbf{7.09} & 7.04 \\
 \end{tabular}
 }\end{center}
 
+\medskip\noindent{\color{rsgray}\rule{\linewidth}{0.4pt}}\medskip
 \rpart{\textbf{Weakness 2}}
 \begin{reviewbox}{Reviewer, Weakness 2}Second, the strongest cross-model claims need more independent evaluation. Appendix A.2 explicitly states that the evaluation prompts in Tables 3–4 were used during method development. The fresh-prompt check is reassuring, but it covers only MATH and Chat for Qwen3-8B ← Qwen3-4B; it does not independently test code or the reverse/cross-family transfers. The limitation matters because transfer is sensitive to the fitting domain: for example, a NuminaMath fit achieves 0.777× native throughput on CodeAlpaca for that pair (Table 4), while cross-family transfer can fall substantially further below native. Thus, the near-native result is well supported for matched fitting conditions, but less so as a general claim about transfer.\end{reviewbox}
 
 \begin{itemize}
-\item We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that \textbf{RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:} on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Tables 3 and 4.
+\item We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that \textbf{RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:} on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Tables 3.
 \end{itemize}
 
 \textbf{Table D (new).} Throughput relative to the native drafter on the fresh cohorts and on the original prompts.
@@ -89,7 +90,7 @@ Direct update & 5.78 & 6.14 & 6.62 & \textbf{7.09} & 7.04 \\
 \begin{center}\small\adjustbox{max width=\linewidth}{%
 \begin{tabular}{lrrrr}
 \toprule
-\textbf{Pair} & \textbf{\makecell[b]{Fit →\\evaluation set}} & \textbf{Fresh prompts} & \textbf{\makecell[b]{Original prompts\\(paper, Tables 3/4)}} & \textbf{\makecell[b]{Fresh −\\original}} \\
+\textbf{Pair} & \textbf{\makecell[b]{Fit →\\evaluation set}} & \textbf{Fresh prompts} & \textbf{\makecell[b]{Original prompts\\(paper, Tables 3)}} & \textbf{\makecell[b]{Fresh −\\original}} \\
 \midrule
 Qwen3-8B ← Qwen3-4B & CodeAlpaca → CodeAlpaca & 0.947 & 0.936 & +0.011 \\
  & CodeAlpaca → LiveCodeBench & 0.956 & 0.964 & −0.008 \\
@@ -150,7 +151,7 @@ Mean & 0.923 & 0.912 & −0.011 \\
 \begin{center}\small\adjustbox{max width=\linewidth}{%
 \begin{tabular}{lrrr}
 \toprule
-\textbf{Workload} & \textbf{In-domain fit} & \textbf{Mixed fit} & \textbf{\makecell[b]{Mixed −\\in-domain}} \\
+\textbf{Workload} & \textbf{\makecell[b]{In-domain fit\\(paper Table 3)}} & \textbf{Mixed fit} & \textbf{\makecell[b]{Mixed −\\in-domain}} \\
 \midrule
 MATH & \textbf{0.946} (NuminaMath) & 0.919 & −0.027 \\
 GSM8K & \textbf{0.710} (NuminaMath) & 0.709 & −0.001 \\
@@ -176,8 +177,9 @@ Llama3.1-8B ← Qwen3-4B & 0.705 \\
 \end{tabular}
 }\end{center}
 
-We have added these fresh-prompt results and the mixed fits to the paper.
+We have added these fresh-prompt results to Appendix A.2 (Table 9) and the mixed fits to Appendix C.3 (Tables 15 and 16).
 
+\medskip\noindent{\color{rsgray}\rule{\linewidth}{0.4pt}}\medskip
 \rpart{\textbf{Question 2}}
 \begin{reviewbox}{Reviewer, Question 2}Can you provide a fully untouched evaluation cohort for code and at least one additional transfer direction, with the fitting recipe fixed in advance? It would also help to specify which method-design choices were informed by the prompts used in Tables 3–4. These results would materially affect my confidence in the transfer claims.\end{reviewbox}
 
@@ -203,7 +205,7 @@ Every other pair uses the above recipe & None & No & Yes \\
 \end{tabularx}
 \end{center}
 
-We have added this list to the paper.
+We have added this list to Appendix A.2.
 
 We hope these answers address your concerns. We are happy to clarify anything further.
 

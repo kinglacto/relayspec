@@ -31,7 +31,7 @@ For cross-model targets (Qwen3-8B ← Qwen3-4B, NuminaMath fit), only the loss c
 
 With only the loss changed (Table B), reconstruction beats AUF in-domain and stays far ahead out of domain even though AUF received twice the training compute.
 
-We have replaced the transfer rows of Table 22 in the paper with this loss-only comparison.
+We have replaced the cross-transfer rows of the objective comparison (Table 28 in Appendix I.2) with this loss-only comparison and Section 4.8 summarizes it.
 
 ---
 
@@ -39,7 +39,7 @@ We have replaced the transfer rows of Table 22 in the paper with this loss-only 
 
 We thank the reviewer for this question which led to strengthening the justification of the objective term and overall soundness of the paper.
 
-We found that **matching each feature stream is mainly for transfer performance, not stability.** Fused-context loss is already stable; adding the per-stream term gave a small acceptance length gain that is larger than the seed-to-seed noise and also serves as a regularizer to prevent the per-stream vector's norm from increasing. 
+We found that **matching each feature stream is mainly for transfer performance, not stability.** Fused-context loss is already stable; adding the per-stream term gave a small acceptance length gain that is larger than the seed-to-seed noise and also serves as a regularizer that keeps the map weights and the fused vector's norm before RMSNorm from growing.
 
 We ran an ablation on Qwen3-8B ← Qwen3-4B (Table C).
 
@@ -73,7 +73,7 @@ The gain of combining both terms is several times the seed-to-seed standard devi
 | Both terms (Eq. 5) | 0.86 | 0.97 |
 | Fused context only | 3.75 | 4.9 |
 
-We have added this three-seed ablation of Eq. 5, with the stability and map-scale measurements to the paper.
+We have added this three-seed ablation of Eq. 5 to Appendix I.5 (Table 33), with the stability and map-scale measurements in Table 34.
 
 ---
 
@@ -105,7 +105,7 @@ We thank the reviewer for this practical question that strengthened the paper's 
 | Qwen3-4B DFlash | 0.295 | 1.696 | 3.094 |
 | Qwen3-8B DFlash | 0.290 | 1.624 | 2.993 |
 
-We have added this guidance and the drafter-screening experiment to the paper.
+We have added this guidance and the drafter-screening experiment to Appendix G.
 
 ---
 
@@ -137,6 +137,6 @@ On the original Tables 3/4 prompts, the single mixed fit removes most of the Tab
 
 The mixed fit is within a point of the best single-domain fit on Spec-Bench (Table I).
 
-We have added the mixed fits to the paper.
+We have added the mixed fits to Appendix C.3; the Qwen3-8B ← Qwen3-4B mixed fit is in Table 5 (Section 4.2).
 
 We hope these answers address your concerns. We are happy to clarify anything further.

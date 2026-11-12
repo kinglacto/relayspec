@@ -8,9 +8,9 @@ Thank you for the thorough review and for recognising RelaySpec's practical adap
 
 $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i = F_i(W_i - I)$$
 
-- **Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.** They differ only in parameterization and we have added the direct update to the paper as an equivalent parameterization of RelaySpec.
+- **Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.** They differ only in parameterization and we have added the direct update to the paper as an equivalent parameterization of RelaySpec (Sections 3.1, 4.8 and Appendix J).
 
-**Table A (new).** Rank and conditioning of the fusion blocks $F_i$ of our DFlash EAGLE-3 drafters of Table 14 (computed in double precision):
+**Table A (new).** Rank and conditioning of the fusion blocks $F_i$ of our DFlash and EAGLE-3 drafters (computed in double precision; Table 35 in Appendix J):
 
 | Drafter | Fusion blocks | Size of each block | Rank of each block | Condition number $\kappa(F_i)$ |
 |---|---:|---:|---:|---:|
@@ -19,7 +19,7 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 | Llama3.1-8B DFlash | 5 | 4,096 × 4,096 | 4,096 (full) | $1.8{\times}10^{4}$ to $8.7{\times}10^{5}$ |
 | Qwen3-4B EAGLE-3 | 3 | 2,560 × 2,560 | 2,560 (full) | $3.2{\times}10^{4}$ to $1.3{\times}10^{5}$ |
 
-- **When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table B):** As you suggested, the Table 21 gap was an optimization effect of the shared learning rate, not a difference between the two forms. We have replaced the single learning rate comparison in the paper with this tuned comparison.
+- **When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table B):** As you suggested, the gap was an optimization effect of the shared learning rate, not a difference between the two forms. We have replaced the single learning rate comparison in the paper with this tuned comparison (Section 4.8, Table 8).
 
 **Table B (new).** Speedup over the unadapted drafter, each form with its own learning rate (mean of two fits).
 
@@ -29,7 +29,7 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 | Direct update $F_i + D_i$ | 1.326 | 2.341 | 1.113 | 1.443 |
 
 - **This equivalence does not lessen our contribution:** our claim is that a linear transformation of the features is enough, and the maps and the direct update are mathematically equivalent ways to apply one. Neither form has a significant advantage over the other, as the tuned comparison shows.
-- **Sensitivity to the learning rate (Table C):** each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its own best the two reach the same acceptance length (7.06 vs 7.09). We have added this sweep to the paper.
+- **Sensitivity to the learning rate (Table C):** each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its own best the two reach the same acceptance length (7.06 vs 7.09). We have added this sweep to Appendix J (Table 36).
 
 **Table C (new).** Learning rate sweep on the Qwen3-4B DFlash drafter: acceptance length (mean over three targets) at each learning rate.
 
@@ -42,11 +42,11 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 
 ## **Weakness 2**
 
-- We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that **RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:** on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Tables 3 and 4.
+- We are grateful to the reviewer for pointing this out, which led to an independent evaluation showing that **RelaySpec's transfer gains hold on untouched prompts in all three directions, with the recipe fixed in advance:** on five new cohorts of 128 prompts (MATH, GSM8K, LiveCodeBench, CodeAlpaca and Chat), never used for any design choice, the paper's checkpoints match within 0.02 or exceed their original-prompt throughput in every cell but one (Table D). All evaluations use greedy decoding, and every paper value is from the temperature 0 rows of Tables 3.
 
 **Table D (new).** Throughput relative to the native drafter on the fresh cohorts and on the original prompts.
 
-| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3/4) | Fresh − original |
+| Pair | Fit → evaluation set | Fresh prompts | Original prompts (paper, Tables 3) | Fresh − original |
 |---|---:|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | CodeAlpaca → CodeAlpaca | 0.947 | 0.936 | +0.011 |
 | | CodeAlpaca → LiveCodeBench | 0.956 | 0.964 | −0.008 |
@@ -83,7 +83,7 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 
 **Table G (new).** Llama3.1-8B ← Qwen3-4B, original prompts of Tables 3/4: throughput relative to the native drafter, in-domain fits against one mixed fit. Bold: better of the two.
 
-| Workload | In-domain fit | Mixed fit | Mixed − in-domain |
+| Workload | In-domain fit (paper Table 3) | Mixed fit | Mixed − in-domain |
 |---|---:|---:|---:|
 | MATH | **0.946** (NuminaMath) | 0.919 | −0.027 |
 | GSM8K | **0.710** (NuminaMath) | 0.709 | −0.001 |
@@ -100,7 +100,7 @@ $$F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i
 | Qwen3-4B ← Qwen3-8B | 0.946 |
 | Llama3.1-8B ← Qwen3-4B | 0.705 |
 
-We have added these fresh-prompt results and the mixed fits to the paper.
+We have added these fresh-prompt results to Appendix A.2 (Table 9) and the mixed fits to Appendix C.3 (Tables 15 and 16).
 
 ---
 
@@ -118,6 +118,6 @@ We have added these fresh-prompt results and the mixed fits to the paper.
 | Qwen3-8B ← Qwen3-4B: 4,096, 8,192 or 16,384 training examples, 25%, 50% or 100% position coverage, loss function, identity vs Xavier initialization | Tables 3–4 prompts | Yes | Yes |
 | Every other pair uses the above recipe | None | No | Yes |
 
-We have added this list to the paper.
+We have added this list to Appendix A.2.
 
 We hope these answers address your concerns. We are happy to clarify anything further.

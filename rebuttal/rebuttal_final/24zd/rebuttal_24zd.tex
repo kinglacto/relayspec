@@ -24,11 +24,11 @@ Thank you for the careful review and for recognising our main finding: that a li
 \[F_i + D_i = F_iW_i \qquad\iff\qquad W_i = I + F_i^{-1}D_i \qquad\iff\qquad D_i = F_i(W_i - I)\]
 
 \begin{itemize}
-\item \textbf{Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.} They differ only in parameterization and we have added direct update to the paper as an equivalent parameterization of RelaySpec.
+\item \textbf{Every fusion block of the DFlash and EAGLE-3 drafters was empirically measured to have full rank, i.e. they were invertible; so the equivalence holds for all of them.} They differ only in parameterization and we have added direct update to the paper as an equivalent parameterization of RelaySpec (Introduction, Section 3.1, 4.8 and appendix J).
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table A):} We have replaced the single learning rate comparison in the paper with this tuned comparison.
+\item \textbf{When both have their learning rates tuned on a held-out set, with a log-space learning rate sweep, they match (HM 1.440 vs 1.443) (Table A):} We have replaced the single learning rate comparison in the paper with this tuned comparison (Section 4.8, Table 8).
 \end{itemize}
 
 \textbf{Table A.} Speedup over the unadapted drafter (mean of two fits over two different training subsets).
@@ -49,7 +49,7 @@ Direct update $F_i + D_i$ & 1.326 & 2.341 & 1.113 & 1.443 \\
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{Sensitivity to the learning rate (Table B):} the Table 21 gap came from a learning rate shared by both forms. Each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its own best the two reach the same acceptance length (7.06 vs 7.09). We have added this sweep to the paper.
+\item \textbf{Sensitivity to the learning rate (Table B):} The gap in Table 21 of the submitted version came from a learning rate shared by both forms. Each form has its own best learning rate, $10^{-4}$ for the maps and $10^{-3}$ for the direct update, and at its own best the two reach the same acceptance length (7.06 vs 7.09). We have added this sweep to the paper (appendix J, table 36).
 \end{itemize}
 
 \textbf{Table B.} Learning rate sweep on the Qwen3-4B DFlash drafter: acceptance length (mean over three targets) at each learning rate.
@@ -65,12 +65,13 @@ Direct update & 5.78 & 6.14 & 6.62 & \textbf{7.09} & 7.04 \\
 \end{tabular}
 }\end{center}
 
+\medskip\noindent{\color{rsgray}\rule{\linewidth}{0.4pt}}\medskip
 \rpart{\textbf{Weakness 1 and Question 2}}
 \begin{reviewbox}{Reviewer, Question 2}Objective comparison: Which training settings differ between the objective recipes in Table 22? Do you have a comparison that holds the data, initialization, and optimization schedule fixed while changing only the loss? This would help distinguish evidence for the proposed explanation from evidence that the complete recipes work well.\end{reviewbox}
 
 \begin{itemize}
 \item \textbf{In short: reconstruction is the right loss when a new model replaces the target, and a token-based loss when the target is fine tuned.}
-\item \textbf{Only the loss changed (Table C):} the Table 22 recipes also differed in learning rate, so we reran the transfer comparison with the same data, initialization, schedule, learning rate and updates. Each loss keeps its position coverage (comparable: \textasciitilde{}330 vs up to 480 tokens) since it is characteristic of the loss function and not a control to be ablated. Reconstruction wins clearly overall (HM 0.912 vs 0.710), most of all out of domain, even though the token-based losses trained for twice as long. We have replaced the transfer rows in the paper with this comparison.
+\item \textbf{Only the loss changed (Table C):} The recipes in Table 22 of the submitted version also differed in learning rate, so we reran the transfer comparison with the same data, initialization, schedule, learning rate and updates. Each loss keeps its position coverage (comparable: \textasciitilde{}330 vs up to 480 tokens) since it is characteristic of the loss function and not a control to be ablated. Reconstruction wins clearly overall (HM 0.912 vs 0.710), most of all in out-of-domain even though the token-based losses trained for twice as long. We have replaced the transfer rows in the paper with this comparison (Section 4.8 and Appendix I.2).
 \end{itemize}
 
 \textbf{Table C.} Qwen3-8B ← Qwen3-4B, throughput relative to the native drafter, learning rate $10^{-3}$. The fit uses NuminaMath.
@@ -88,10 +89,10 @@ AUF (32 anchors) & up to 480 tokens (32 blocks × 15) & 0.937 & 0.963 & 0.485 & 
 }\end{center}
 
 \begin{itemize}
-\item \textbf{For LoRA targets, the token-based losses win (Table D):} in Table 22, AUF and decaying CE are nearly matched (HM 1.376 vs 1.353) while reconstruction falls behind (1.052).
+\item \textbf{For LoRA targets, the token-based losses win (Table D):} Table 28 (Appendix I.2), AUF and decaying CE are nearly matched (HM 1.376 vs 1.353) while reconstruction falls behind (1.052).
 \end{itemize}
 
-\textbf{Table D.} The LoRA target rows of Table 22 (Qwen3-4B): speedup over the unadapted drafter.
+\textbf{Table D.} The LoRA target rows of Table 28 (Qwen3-4B): speedup over the unadapted drafter.
 
 \begin{center}\small\adjustbox{max width=\linewidth}{%
 \begin{tabular}{lrrrr}
@@ -114,13 +115,14 @@ Reconstruction & 1.011 & 1.191 & 0.977 & 1.052 \\
 \item \textbf{The kind of supervision matters, not the exact token-based loss:} AUF and decaying CE behave alike in both settings, while switching between feature and token supervision reverses the ranking.
 \end{itemize}
 
+\medskip\noindent{\color{rsgray}\rule{\linewidth}{0.4pt}}\medskip
 \rpart{\textbf{Weakness 2 and Question 3}}
 \begin{reviewbox}{Reviewer, Weakness 2}The independent validation of transfer is narrower than I would like. Near-native performance is most convincing for same-family transfers; for Llama-3.1-8B, Table 3 reports only 66.5\% of native-drafter throughput on chat, although other workloads fare considerably better. Appendix A.2 also states that the evaluation prompts in Tables 3 and 4 were used during method development. The fresh-prompt check is helpful, but covers only one transfer direction and two workloads. This leaves uncertainty about whether the broader transfer results hold beyond the settings used to develop the method.\end{reviewbox}
 
 \begin{reviewbox}{Reviewer, Question 3}Independent evaluation: Which method or hyperparameter choices were made using the evaluation prompts in Tables 3 and 4? Is fresh-prompt evaluation available for the reverse same-family transfer or the cross-family setting? Those results would materially affect my confidence in the generality of the transfer claims.\end{reviewbox}
 
 \begin{itemize}
-\item We thank the reviewer for this point, which led to an independent evaluation. \textbf{On fresh prompts never used anywhere, with the recipe fixed in advance, the transfer results hold in all three directions:} 10 of the 11 fresh results match the original prompts within 0.02 or exceed them (Table E). We have added these results to the paper.
+\item We thank the reviewer for this point, which led to an independent evaluation. \textbf{On fresh prompts never used anywhere, with the recipe fixed in advance, the transfer results hold in all three directions:} 10 of the 11 fresh results match the original prompts within 0.02 or exceed them (Table E). We have added these results to the paper (Appendix A.2, Table 9).
 \end{itemize}
 
 \textbf{Table E.} Throughput relative to the native drafter on fresh prompts and on the original prompts. The paper's checkpoints for Qwen3-4B ← Qwen3-8B were not retained, so we refitted it with the paper's exact recipe; its acceptance length on the original prompts matches the paper's (4.92 vs 4.92, 5.49 vs 5.50).
@@ -150,7 +152,7 @@ Llama3.1-8B ← Qwen3-4B & NuminaMath → MATH & 0.964 & 0.946 & +0.018 \\
 \end{itemize}
 
 \begin{itemize}
-\item \textbf{Only one pair's recipe was decided on Table 3 and 4's prompts:} for Qwen3-8B ← Qwen3-4B, the training set size, position coverage, transfer loss and initialization were checked there. The map design was chosen on 128 separate held-out problems, and every other pair reuses the recipe with no new selection. We have added this list to the paper.
+\item \textbf{Only one pair's recipe was decided on Table 3 and 4's prompts:} for Qwen3-8B ← Qwen3-4B, the training set size, position coverage, transfer loss and initialization were checked there. The map design was chosen on 128 separate held-out problems, and every other pair reuses the recipe with no new selection. We have added this list to the paper (Appendix A.2).
 \end{itemize}
 
 \begin{itemize}

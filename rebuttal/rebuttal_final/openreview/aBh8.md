@@ -6,7 +6,7 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 
 - **The two combine well:** maps fitted in closed form (per stream term of Eq. 5) and then frozen, with a drafter LoRA trained on top with AUF, reaches 0.983 (0.973 with gradient-descent learned maps instead): about 8% faster than maps alone but costs 70% more parameters. Since it is built on maps, we see this as a variant of RelaySpec. Most of the gains, however, come from the maps alone. When a projection (Xavier initialization) and the drafter LoRA are jointly trained with AUF, the result is about 24% slower than RelaySpec maps alone despite the same 70% increase in parameter count.
 
-- Thank you for leading us to this; we have added it and its ablations to the paper (Table A).
+- Thank you for leading us to this; we have added it to Section 4.7 (Table 7) and its ablations to Appendix K.
 
 **Table A. Qwen3-8B ← Qwen3-4B DFlash.** Every row is fitted on the same 8,192 NuminaMath trajectories, so MATH and GSM8K are in domain and Code and Chat are out of domain. The maps are trained with our reconstruction loss (closed form: its per-stream term by least squares; gradient descent: both terms) unless marked AUF. The drafter LoRA (r128) is trained with AUF. Throughput relative to native drafter:
 
@@ -23,7 +23,7 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 | **RelaySpec maps, closed form + drafter LoRA** | **trained with AUF** | **89.1M** | **1.039** | **1.101** | **0.872** | **0.950** | **0.983** |
 | RelaySpec maps, gradient descent + drafter LoRA | trained with AUF | 89.1M | 1.037 | 1.097 | 0.871 | 0.920 | 0.973 |
 
-- **On fine tunes of the same model the two are on par (Table B), and we claim no gain there:** both merge into the drafter for single-target deployment and the maps' advantage is the cross-model case and serving different models from one drafter. We have moved this comparison into the main paper and extended it to the two new targets of Weakness 2.
+- **On fine tunes of the same model the two are on par (Table B), and we claim no gain there:** both merge into the drafter for single-target deployment and the maps' advantage is the cross-model case and serving different models from one drafter. We have summarized this comparison in Section 4.7 and added the full table to Appendix K.
 
 **Table B.** Speedup over the unadapted drafter on LoRA fine tunes of Qwen3-4B. All tuned to their optimal learning rate.
 
@@ -32,9 +32,9 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 | Drafter LoRA (rank 128, 36.7M params) | 1.369 | 2.326 | 1.097 | 2.383 | 1.359 | 1.549 |
 | RelaySpec maps (32.8M params) | 1.386 | 2.191 | 1.105 | 2.416 | 1.360 | 1.547 |
 
-**Serving several targets: RelaySpec handles LoRA targets and target models of different hidden dimension, which S-LoRA and other methods cannot.**
+**Serving several targets: RelaySpec handles LoRA targets and target models of different hidden dimension, which drafter LoRA, SD² and OmniDraft cannot.** Multi-LoRA serving such as S-LoRA only swaps adapters of one base model, not different target models.
 
-- **In vLLM** one Qwen3-4B DFlash drafter served Qwen3-4B, its NanoCoder LoRA and Qwen3-8B together 2.91× to 3.83× faster than autoregressive decoding at 1 to 32 clients. We have added this multi-target serving result to the paper.
+- **In vLLM** one Qwen3-4B DFlash drafter served Qwen3-4B, its NanoCoder LoRA and Qwen3-8B together 2.91× to 3.83× faster than autoregressive decoding at 1 to 32 clients. We have added this multi-target serving result to Section 4.10 (Figure 4) with the numbers in Appendix E.1.
 
 
 ---
@@ -45,7 +45,7 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 
 - **The small gains on code are expected because the drafter was already trained for it:** the released DFlash drafters were trained on CodeAlpaca so it already drafts code well and every method gains least on NanoCoder and CodeAlpaca (Tables C and E).
 
-- **Across models, every Spec-Bench category gains:** one mixed fit per pair is 1.50× to 4.38× faster than autoregressive decoding in every category (Table D). We have added both new targets and these results to the paper.
+- **Across models, every Spec-Bench category gains:** one mixed fit per pair is 1.50× to 4.38× faster than autoregressive decoding in every category (Table D). We have added both new targets to Section 4.2 and Appendix B.1 and these Spec-Bench results to Appendix C.3.
 
 **Table C.** RelaySpec on all seven LoRA targets: speedup over the unadapted drafter (wall clock time).
 
@@ -89,6 +89,6 @@ Thank you for the thorough review, for recognising that one frozen drafter can s
 | **RelaySpec (linear maps)** | AUF | 32.8M | **1.400** ±.014 | **2.154** ±.106 | 1.093 ±.017 | **1.433** ±.023 |
 
 - **The loss matters for the baselines:** with AUF, SD² with drafter fine tuning and OmniDraft come closer, while SD² with a frozen drafter does not gain.
-- **The AUF baselines and RelaySpec were refitted and timed together in new runs**, so they are directly comparable. The original-loss rows are from Table 6 of the paper. We have updated the paper with these rows.
+- **The rows marked (new) and RelaySpec were refitted and timed together in new runs**, so they are directly comparable. The original-loss rows are from Table 6 of the paper. We have added the AUF rows to Table 6 (Section 4.6, details in Appendix A.1).
 
 We hope these answers address your concerns. We are happy to clarify anything further.
