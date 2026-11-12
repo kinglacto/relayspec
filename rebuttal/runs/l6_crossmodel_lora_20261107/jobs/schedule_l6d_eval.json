@@ -1,0 +1,78 @@
+{
+ "stage": "l6d_eval",
+ "node": "node08",
+ "overlay": "l6d_overlay_d4.tar",
+ "jobs": 4,
+ "estimated_gpu_hours": 0.67,
+ "time_limit_envelope_gpu_hours": 4.42,
+ "commands": {
+  "d_ev_gd_r128_lr1e-4_math": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_eval.py",
+     "--arm",
+     "gd_r128_lr1e-4",
+     "--task",
+     "math",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 45,
+   "est": 7.3,
+   "after": []
+  },
+  "d_ev_gd_r128_lr1e-4_gsm": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_eval.py",
+     "--arm",
+     "gd_r128_lr1e-4",
+     "--task",
+     "gsm",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 45,
+   "est": 3.9,
+   "after": []
+  },
+  "d_ev_gd_r128_lr1e-4_code": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_eval.py",
+     "--arm",
+     "gd_r128_lr1e-4",
+     "--task",
+     "code",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 75,
+   "est": 9.8,
+   "after": []
+  },
+  "d_ev_gd_r128_lr1e-4_chat": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_eval.py",
+     "--arm",
+     "gd_r128_lr1e-4",
+     "--task",
+     "chat",
+     "--timing-pass",
+     "0"
+    ]
+   ],
+   "gpus": 1,
+   "limit": 100,
+   "est": 19.2,
+   "after": []
+  }
+ }
+}

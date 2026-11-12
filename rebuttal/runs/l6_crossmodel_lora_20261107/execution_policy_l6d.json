@@ -1,0 +1,8 @@
+{
+ "l6d_fit_preflight_authorized": true,
+ "l6d_eval_preflight_authorized": true,
+ "l6d_fit_authorized": true,
+ "l6d_eval_dev_authorized": true,
+ "l6d_eval_authorized": true,
+ "note": "L6d (README Amendment A5, 2026-11-12, user request relayed by the lead: gd_r128 = RelaySpec GD maps frozen + body LoRA r128). Preflight flags set at writing by the L6d agent under that request (gate d1); every later flag is set only after the previous gate passed. 2026-11-12 20:13 IST: gate d1 passed (fit preflight 64747 + export audit 64748 PASS, eval preflights 64749; l6d_audit --stage l6d_preflight --confirm wrote 2 fit releases + validation/l6d_eval_templates.json) -> l6d_fit set by the L6d agent. 2026-11-12 ~20:50 IST: gate d2 passed (fits 64765/64767 29:04 each, CPU export audits 64766/64768 PASS; l6d_audit --stage l6d_fit --confirm for both arms: 16 evaluation releases, 8 dev + 8 confirmation) -> l6d_eval_dev set by the L6d agent. 2026-11-12 ~21:00 IST: gate d3 passed (8 dev runs 64771-64778 COMPLETED; l6d_select_lr.py -> data/l6d_lr_selection.json: gd_r128_lr1e-4, dev GM tau 5.271 vs 4.995 at 1e-3) -> l6d_eval set by the L6d agent."
+}

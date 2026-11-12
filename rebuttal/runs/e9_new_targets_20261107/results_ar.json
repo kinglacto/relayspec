@@ -1,0 +1,846 @@
+{
+ "targets": {
+  "nacha": {
+   "ar": {
+    "mean_request_tps": 39.81288994762869,
+    "passes": [
+     {
+      "timing_pass": 0,
+      "key": "b3ed4b5e835918b79aab1ca9d1ba44ae83c0aca1708256b950a5383222edc07b",
+      "mean_request_tps": 39.73978494135847,
+      "pooled_tps": 39.72304086721137,
+      "mean_output_tokens": 2034.5,
+      "cap_hits": 124,
+      "prompts": 128,
+      "average_acceptance": 1.0,
+      "gpu_names": [
+       "NVIDIA L40S"
+      ],
+      "job_ids": [
+       "64690",
+       "64691",
+       "64702",
+       "64703",
+       "64714",
+       "64715",
+       "64726",
+       "64727"
+      ],
+      "nodes": [
+       "node09"
+      ],
+      "start": "2026-11-12T19:49:57",
+      "end": "2026-11-12T20:18:15"
+     },
+     {
+      "timing_pass": 1,
+      "key": "dac113955e72c916d0b771086fe88a0942480fe2074bb18db70e9b6ddf7c747e",
+      "mean_request_tps": 39.74090589937709,
+      "pooled_tps": 39.734290709873314,
+      "mean_output_tokens": 2034.5,
+      "cap_hits": 124,
+      "prompts": 128,
+      "average_acceptance": 1.0,
+      "gpu_names": [
+       "NVIDIA L40S"
+      ],
+      "job_ids": [
+       "64692",
+       "64693",
+       "64704",
+       "64705",
+       "64716",
+       "64717",
+       "64728",
+       "64729"
+      ],
+      "nodes": [
+       "node09"
+      ],
+      "start": "2026-11-12T20:18:00",
+      "end": "2026-11-12T21:42:42"
+     },
+     {
+      "timing_pass": 2,
+      "key": "9a6d1ed48ddb4616f4de6fb833719296432c6f712eb9f12964af7bf6df5f1f3d",
+      "mean_request_tps": 39.95797900215051,
+      "pooled_tps": 39.94735377203679,
+      "mean_output_tokens": 2034.5,
+      "cap_hits": 124,
+      "prompts": 128,
+      "average_acceptance": 1.0,
+      "gpu_names": [
+       "NVIDIA L40S"
+      ],
+      "job_ids": [
+       "64694",
+       "64695",
+       "64706",
+       "64707",
+       "64718",
+       "64719",
+       "64730",
+       "64731"
+      ],
+      "nodes": [
+       "node09"
+      ],
+      "start": "2026-11-12T20:46:17",
+      "end": "2026-11-12T21:45:07"
+     }
+    ],
+    "pass_sd": 0.1256520570593507
+   },
+   "native": {
+    "mean_request_tps": 173.99747526631216,
+    "x_ar": 4.370380434457149,
+    "passes": 3
+   },
+   "arms": {
+    "maps_full": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 421.00194490159527,
+       "x_ar": 10.574513567223992,
+       "passes": 3
+      },
+      "44": {
+       "mean_request_tps": 419.8638353166126,
+       "x_ar": 10.545927107248849,
+       "passes": 3
+      }
+     },
+     "x_ar": 10.56022033723642
+    },
+    "body_r128": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 417.21433890607983,
+       "x_ar": 10.479378398676875,
+       "passes": 1
+      },
+      "44": {
+       "mean_request_tps": 412.093558904101,
+       "x_ar": 10.350757240837922,
+       "passes": 1
+      }
+     },
+     "x_ar": 10.415067819757398
+    }
+   }
+  },
+  "medical": {
+   "ar": {
+    "mean_request_tps": 39.46454765638558,
+    "passes": [
+     {
+      "timing_pass": 0,
+      "key": "d2e5729b5906caf1864a071ef06f6d4fb99c091dab370ee2381f99c24f14309e",
+      "mean_request_tps": 39.493853217472996,
+      "pooled_tps": 39.621307185756905,
+      "mean_output_tokens": 575.3828125,
+      "cap_hits": 28,
+      "prompts": 128,
+      "average_acceptance": 1.0,
+      "gpu_names": [
+       "NVIDIA L40S"
+      ],
+      "job_ids": [
+       "64696",
+       "64697",
+       "64708",
+       "64709",
+       "64720",
+       "64721",
+       "64732",
+       "64733"
+      ],
+      "nodes": [
+       "node09"
+      ],
+      "start": "2026-11-12T21:11:32",
+      "end": "2026-11-12T22:05:08"
+     },
+     {
+      "timing_pass": 1,
+      "key": "989f001864b73455719b8ceb36c63cef378b42f3231b1af94dc28699142b8f7e",
+      "mean_request_tps": 39.485082340565306,
+      "pooled_tps": 39.59487867713305,
+      "mean_output_tokens": 575.3828125,
+      "cap_hits": 28,
+      "prompts": 128,
+      "average_acceptance": 1.0,
+      "gpu_names": [
+       "NVIDIA L40S"
+      ],
+      "job_ids": [
+       "64698",
+       "64699",
+       "64710",
+       "64711",
+       "64722",
+       "64723",
+       "64734",
+       "64735"
+      ],
+      "nodes": [
+       "node09"
+      ],
+      "start": "2026-11-12T21:41:58",
+      "end": "2026-11-12T22:06:20"
+     },
+     {
+      "timing_pass": 2,
+      "key": "232b8935ea1f4f931d4e48e315df705bbd61f39ed8374e56b998eba01deb170b",
+      "mean_request_tps": 39.414707411118435,
+      "pooled_tps": 39.4357496564707,
+      "mean_output_tokens": 575.3828125,
+      "cap_hits": 28,
+      "prompts": 128,
+      "average_acceptance": 1.0,
+      "gpu_names": [
+       "NVIDIA L40S"
+      ],
+      "job_ids": [
+       "64700",
+       "64701",
+       "64712",
+       "64713",
+       "64724",
+       "64725",
+       "64737",
+       "64738"
+      ],
+      "nodes": [
+       "node09"
+      ],
+      "start": "2026-11-12T21:43:54",
+      "end": "2026-11-12T22:08:17"
+     }
+    ],
+    "pass_sd": 0.04338513117012837
+   },
+   "native": {
+    "mean_request_tps": 96.3816024025528,
+    "x_ar": 2.4422325384732426,
+    "passes": 3
+   },
+   "arms": {
+    "maps_full": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 129.42076263520025,
+       "x_ar": 3.2794183722072705,
+       "passes": 3
+      },
+      "44": {
+       "mean_request_tps": 132.65974263132867,
+       "x_ar": 3.3614915287104172,
+       "passes": 3
+      }
+     },
+     "x_ar": 3.320454950458844
+    },
+    "body_r128": {
+     "subsets": {
+      "43": {
+       "mean_request_tps": 127.88486516236817,
+       "x_ar": 3.240499961531314,
+       "passes": 1
+      },
+      "44": {
+       "mean_request_tps": 134.05024814424445,
+       "x_ar": 3.3967258236787212,
+       "passes": 1
+      }
+     },
+     "x_ar": 3.3186128926050174
+    }
+   }
+  }
+ },
+ "sessions": {
+  "e9_records": [
+   {
+    "key": "10d0293dba89d1b9a0108dacc1d3a000792e1335d6aa24443fe911b6f8c64e93",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60343",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:28:44",
+    "end": "2026-11-08T04:39:50",
+    "name": "e9-test_nacha_subset43_body_r128_p0"
+   },
+   {
+    "key": "1222ba98fc2a2941aa983f105781015f618391daacd2a755769b8ac047e86e12",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60347",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:50:39",
+    "end": "2026-11-08T05:01:53",
+    "name": "e9-test_nacha_subset44_body_r128_p0"
+   },
+   {
+    "key": "12c617e8d8f6257a2c859935ce6fe236403220f45425fa37222aba7562000553",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60332",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:34:23",
+    "end": "2026-11-08T03:39:52",
+    "name": "e9-test_medical_subset43_body_r128_p0"
+   },
+   {
+    "key": "2608abc49b8405b05e02cefa91f7981a6584909466d3659d08caa60e4120b513",
+    "method": "native",
+    "timing_pass": 2,
+    "job_id": "60331",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:34:12",
+    "end": "2026-11-08T03:41:30",
+    "name": "e9-test_medical_native_p2"
+   },
+   {
+    "key": "27c770cb442a5ae268c7fdf53342071b71a18b0def9af2fef7dffe95f7a4ce0f",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60336",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:45:16",
+    "end": "2026-11-08T03:50:35",
+    "name": "e9-test_medical_subset44_body_r128_p0"
+   },
+   {
+    "key": "300f7ac12b9acc499726255a73e628161c93bd4ee509320b05e10f5bf7f74618",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60333",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:41:30",
+    "end": "2026-11-08T03:47:03",
+    "name": "e9-test_medical_subset43_maps_full_p0"
+   },
+   {
+    "key": "363963260acbae72e9dd7d3cbc745efcb6e22cf434ae409fc7daec101f1cddb2",
+    "method": "mapped",
+    "timing_pass": 2,
+    "job_id": "60335",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:47:03",
+    "end": "2026-11-08T03:52:33",
+    "name": "e9-test_medical_subset43_maps_full_p2"
+   },
+   {
+    "key": "3fbf54e2a721c3f53fb574e2b2d94e2090794b23ec6601c5a359ceaa81bc066a",
+    "method": "mapped",
+    "timing_pass": 2,
+    "job_id": "60339",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:57:51",
+    "end": "2026-11-08T04:03:19",
+    "name": "e9-test_medical_subset44_maps_full_p2"
+   },
+   {
+    "key": "4a2f1e811e88e039e587e130423a6742ee1265b9291935936b470460ae8cf86c",
+    "method": "mapped",
+    "timing_pass": 2,
+    "job_id": "60350",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T05:20:42",
+    "end": "2026-11-08T05:31:43",
+    "name": "e9-test_nacha_subset44_maps_full_p2"
+   },
+   {
+    "key": "4d67903cec7c9d71efde2d3c1cc6ae4bb68257b3698df5e1517e11528a2c44b1",
+    "method": "mapped",
+    "timing_pass": 1,
+    "job_id": "60338",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:50:35",
+    "end": "2026-11-08T03:55:55",
+    "name": "e9-test_medical_subset44_maps_full_p1"
+   },
+   {
+    "key": "5b2704dd757746966107d1dc151764a3a64e1fe4860a1c9f3c23e8184cca7410",
+    "method": "mapped",
+    "timing_pass": 1,
+    "job_id": "60345",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:39:50",
+    "end": "2026-11-08T04:50:39",
+    "name": "e9-test_nacha_subset43_maps_full_p1"
+   },
+   {
+    "key": "645ba4c182b49aef7454b0a90918cfda57833c0bf8e5fd96e2b37f9f7762bdfc",
+    "method": "mapped",
+    "timing_pass": 1,
+    "job_id": "60349",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T05:01:53",
+    "end": "2026-11-08T05:13:00",
+    "name": "e9-test_nacha_subset44_maps_full_p1"
+   },
+   {
+    "key": "7998e5a21ade8c94f7d7072c16914a3def83c78e8b57be5f61456e62bcd4f48b",
+    "method": "mapped",
+    "timing_pass": 1,
+    "job_id": "60334",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:39:52",
+    "end": "2026-11-08T03:45:16",
+    "name": "e9-test_medical_subset43_maps_full_p1"
+   },
+   {
+    "key": "8e6138900b3638462448e913d495a6585d0639f7a4b07c7462a0ea32c8615620",
+    "method": "native",
+    "timing_pass": 1,
+    "job_id": "60341",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:03:20",
+    "end": "2026-11-08T04:28:44",
+    "name": "e9-test_nacha_native_p1"
+   },
+   {
+    "key": "92cfbf4904da88e00d568d90c56590905e6c86c42c4e2fc5566a4c755cc000d0",
+    "method": "native",
+    "timing_pass": 0,
+    "job_id": "60329",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:26:57",
+    "end": "2026-11-08T03:34:12",
+    "name": "e9-test_medical_native_p0"
+   },
+   {
+    "key": "a00cf72973e8a143f4a5b737daecacf49f28b07be79e0788475ed9bda3fea680",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60348",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T05:09:52",
+    "end": "2026-11-08T05:20:42",
+    "name": "e9-test_nacha_subset44_maps_full_p0"
+   },
+   {
+    "key": "a8b7b514f1838660875c5622fe8d41f385ee7a3322e2b829564167573acc7d59",
+    "method": "mapped",
+    "timing_pass": 2,
+    "job_id": "60346",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:58:50",
+    "end": "2026-11-08T05:09:52",
+    "name": "e9-test_nacha_subset43_maps_full_p2"
+   },
+   {
+    "key": "b3d022b33f85d90dc706fa82bea5f57164291df04a556738927f49871fe7efa7",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60337",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:52:33",
+    "end": "2026-11-08T03:57:51",
+    "name": "e9-test_medical_subset44_maps_full_p0"
+   },
+   {
+    "key": "c0743f722fc302ee46d89feef58ea86217775438b664f0f3d8abc5cf9d64df39",
+    "method": "mapped",
+    "timing_pass": 0,
+    "job_id": "60344",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:47:51",
+    "end": "2026-11-08T04:58:50",
+    "name": "e9-test_nacha_subset43_maps_full_p0"
+   },
+   {
+    "key": "c5fbd76c865165a45f7f50e1da5a3e2329718c2d1110d724732f85dac2eb86f2",
+    "method": "native",
+    "timing_pass": 1,
+    "job_id": "60330",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:26:57",
+    "end": "2026-11-08T03:34:23",
+    "name": "e9-test_medical_native_p1"
+   },
+   {
+    "key": "f1218db2f4b59a5732c74366cfe91d241ec247d2db2fc2b5e8aa30eace7eb255",
+    "method": "native",
+    "timing_pass": 2,
+    "job_id": "60342",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T04:22:09",
+    "end": "2026-11-08T04:47:51",
+    "name": "e9-test_nacha_native_p2"
+   },
+   {
+    "key": "f86e29fbef2f7e996f9f078a4ef29958f6da2fc293d5a6f84da36a484575f9a2",
+    "method": "native",
+    "timing_pass": 0,
+    "job_id": "60340",
+    "gpu_name": "NVIDIA L40S",
+    "node": "node09",
+    "start": "2026-11-08T03:55:55",
+    "end": "2026-11-08T04:22:06",
+    "name": "e9-test_nacha_native_p0"
+   }
+  ],
+  "ar": [
+   {
+    "job_id": "64690",
+    "node": "node09",
+    "start": "2026-11-12T19:49:57",
+    "end": "2026-11-12T20:04:31",
+    "name": "e9ar-ar_nacha_p0_w0"
+   },
+   {
+    "job_id": "64691",
+    "node": "node09",
+    "start": "2026-11-12T20:04:31",
+    "end": "2026-11-12T20:18:15",
+    "name": "e9ar-ar_nacha_p0_w4"
+   },
+   {
+    "job_id": "64692",
+    "node": "node09",
+    "start": "2026-11-12T20:18:16",
+    "end": "2026-11-12T20:32:42",
+    "name": "e9ar-ar_nacha_p1_w0"
+   },
+   {
+    "job_id": "64693",
+    "node": "node09",
+    "start": "2026-11-12T20:32:42",
+    "end": "2026-11-12T20:46:32",
+    "name": "e9ar-ar_nacha_p1_w4"
+   },
+   {
+    "job_id": "64694",
+    "node": "node09",
+    "start": "2026-11-12T20:46:32",
+    "end": "2026-11-12T21:00:40",
+    "name": "e9ar-ar_nacha_p2_w0"
+   },
+   {
+    "job_id": "64695",
+    "node": "node09",
+    "start": "2026-11-12T21:00:41",
+    "end": "2026-11-12T21:14:49",
+    "name": "e9ar-ar_nacha_p2_w4"
+   },
+   {
+    "job_id": "64696",
+    "node": "node09",
+    "start": "2026-11-12T21:11:32",
+    "end": "2026-11-12T21:16:54",
+    "name": "e9ar-ar_medical_p0_w0"
+   },
+   {
+    "job_id": "64697",
+    "node": "node09",
+    "start": "2026-11-12T21:11:32",
+    "end": "2026-11-12T21:16:02",
+    "name": "e9ar-ar_medical_p0_w4"
+   },
+   {
+    "job_id": "64698",
+    "node": "node09",
+    "start": "2026-11-12T21:41:58",
+    "end": "2026-11-12T21:47:17",
+    "name": "e9ar-ar_medical_p1_w0"
+   },
+   {
+    "job_id": "64699",
+    "node": "node09",
+    "start": "2026-11-12T21:42:43",
+    "end": "2026-11-12T21:47:13",
+    "name": "e9ar-ar_medical_p1_w4"
+   },
+   {
+    "job_id": "64700",
+    "node": "node09",
+    "start": "2026-11-12T21:43:54",
+    "end": "2026-11-12T21:49:17",
+    "name": "e9ar-ar_medical_p2_w0"
+   },
+   {
+    "job_id": "64701",
+    "node": "node09",
+    "start": "2026-11-12T21:45:07",
+    "end": "2026-11-12T21:49:41",
+    "name": "e9ar-ar_medical_p2_w4"
+   },
+   {
+    "job_id": "64702",
+    "node": "node09",
+    "start": "2026-11-12T19:49:57",
+    "end": "2026-11-12T20:03:41",
+    "name": "e9ar-ar_nacha_p0_w1"
+   },
+   {
+    "job_id": "64703",
+    "node": "node09",
+    "start": "2026-11-12T20:03:42",
+    "end": "2026-11-12T20:18:00",
+    "name": "e9ar-ar_nacha_p0_w5"
+   },
+   {
+    "job_id": "64704",
+    "node": "node09",
+    "start": "2026-11-12T20:18:00",
+    "end": "2026-11-12T20:32:00",
+    "name": "e9ar-ar_nacha_p1_w1"
+   },
+   {
+    "job_id": "64705",
+    "node": "node09",
+    "start": "2026-11-12T20:32:00",
+    "end": "2026-11-12T20:46:15",
+    "name": "e9ar-ar_nacha_p1_w5"
+   },
+   {
+    "job_id": "64706",
+    "node": "node09",
+    "start": "2026-11-12T20:46:17",
+    "end": "2026-11-12T20:59:48",
+    "name": "e9ar-ar_nacha_p2_w1"
+   },
+   {
+    "job_id": "64707",
+    "node": "node09",
+    "start": "2026-11-12T20:59:49",
+    "end": "2026-11-12T21:13:51",
+    "name": "e9ar-ar_nacha_p2_w5"
+   },
+   {
+    "job_id": "64708",
+    "node": "node09",
+    "start": "2026-11-12T21:47:13",
+    "end": "2026-11-12T21:51:55",
+    "name": "e9ar-ar_medical_p0_w1"
+   },
+   {
+    "job_id": "64709",
+    "node": "node09",
+    "start": "2026-11-12T21:47:17",
+    "end": "2026-11-12T21:52:33",
+    "name": "e9ar-ar_medical_p0_w5"
+   },
+   {
+    "job_id": "64710",
+    "node": "node09",
+    "start": "2026-11-12T21:49:17",
+    "end": "2026-11-12T21:54:00",
+    "name": "e9ar-ar_medical_p1_w1"
+   },
+   {
+    "job_id": "64711",
+    "node": "node09",
+    "start": "2026-11-12T21:49:41",
+    "end": "2026-11-12T21:54:50",
+    "name": "e9ar-ar_medical_p1_w5"
+   },
+   {
+    "job_id": "64712",
+    "node": "node09",
+    "start": "2026-11-12T21:51:55",
+    "end": "2026-11-12T21:56:44",
+    "name": "e9ar-ar_medical_p2_w1"
+   },
+   {
+    "job_id": "64713",
+    "node": "node09",
+    "start": "2026-11-12T21:52:34",
+    "end": "2026-11-12T21:57:53",
+    "name": "e9ar-ar_medical_p2_w5"
+   },
+   {
+    "job_id": "64714",
+    "node": "node09",
+    "start": "2026-11-12T19:49:57",
+    "end": "2026-11-12T20:04:16",
+    "name": "e9ar-ar_nacha_p0_w2"
+   },
+   {
+    "job_id": "64715",
+    "node": "node09",
+    "start": "2026-11-12T20:04:16",
+    "end": "2026-11-12T20:18:14",
+    "name": "e9ar-ar_nacha_p0_w6"
+   },
+   {
+    "job_id": "64716",
+    "node": "node09",
+    "start": "2026-11-12T21:13:51",
+    "end": "2026-11-12T21:27:57",
+    "name": "e9ar-ar_nacha_p1_w2"
+   },
+   {
+    "job_id": "64717",
+    "node": "node09",
+    "start": "2026-11-12T21:14:49",
+    "end": "2026-11-12T21:28:49",
+    "name": "e9ar-ar_nacha_p1_w6"
+   },
+   {
+    "job_id": "64718",
+    "node": "node09",
+    "start": "2026-11-12T21:16:02",
+    "end": "2026-11-12T21:29:59",
+    "name": "e9ar-ar_nacha_p2_w2"
+   },
+   {
+    "job_id": "64719",
+    "node": "node09",
+    "start": "2026-11-12T21:16:55",
+    "end": "2026-11-12T21:30:52",
+    "name": "e9ar-ar_nacha_p2_w6"
+   },
+   {
+    "job_id": "64720",
+    "node": "node09",
+    "start": "2026-11-12T21:54:02",
+    "end": "2026-11-12T21:58:30",
+    "name": "e9ar-ar_medical_p0_w2"
+   },
+   {
+    "job_id": "64721",
+    "node": "node09",
+    "start": "2026-11-12T21:54:50",
+    "end": "2026-11-12T21:57:45",
+    "name": "e9ar-ar_medical_p0_w6"
+   },
+   {
+    "job_id": "64722",
+    "node": "node09",
+    "start": "2026-11-12T21:56:44",
+    "end": "2026-11-12T22:01:16",
+    "name": "e9ar-ar_medical_p1_w2"
+   },
+   {
+    "job_id": "64723",
+    "node": "node09",
+    "start": "2026-11-12T21:57:45",
+    "end": "2026-11-12T22:00:40",
+    "name": "e9ar-ar_medical_p1_w6"
+   },
+   {
+    "job_id": "64724",
+    "node": "node09",
+    "start": "2026-11-12T21:57:53",
+    "end": "2026-11-12T22:02:19",
+    "name": "e9ar-ar_medical_p2_w2"
+   },
+   {
+    "job_id": "64725",
+    "node": "node09",
+    "start": "2026-11-12T21:58:30",
+    "end": "2026-11-12T22:01:18",
+    "name": "e9ar-ar_medical_p2_w6"
+   },
+   {
+    "job_id": "64726",
+    "node": "node09",
+    "start": "2026-11-12T19:49:57",
+    "end": "2026-11-12T20:04:30",
+    "name": "e9ar-ar_nacha_p0_w3"
+   },
+   {
+    "job_id": "64727",
+    "node": "node09",
+    "start": "2026-11-12T20:04:31",
+    "end": "2026-11-12T20:18:13",
+    "name": "e9ar-ar_nacha_p0_w7"
+   },
+   {
+    "job_id": "64728",
+    "node": "node09",
+    "start": "2026-11-12T21:27:57",
+    "end": "2026-11-12T21:41:57",
+    "name": "e9ar-ar_nacha_p1_w3"
+   },
+   {
+    "job_id": "64729",
+    "node": "node09",
+    "start": "2026-11-12T21:28:49",
+    "end": "2026-11-12T21:42:42",
+    "name": "e9ar-ar_nacha_p1_w7"
+   },
+   {
+    "job_id": "64730",
+    "node": "node09",
+    "start": "2026-11-12T21:29:59",
+    "end": "2026-11-12T21:43:53",
+    "name": "e9ar-ar_nacha_p2_w3"
+   },
+   {
+    "job_id": "64731",
+    "node": "node09",
+    "start": "2026-11-12T21:30:52",
+    "end": "2026-11-12T21:45:07",
+    "name": "e9ar-ar_nacha_p2_w7"
+   },
+   {
+    "job_id": "64732",
+    "node": "node09",
+    "start": "2026-11-12T22:00:40",
+    "end": "2026-11-12T22:03:49",
+    "name": "e9ar-ar_medical_p0_w3"
+   },
+   {
+    "job_id": "64733",
+    "node": "node09",
+    "start": "2026-11-12T22:01:17",
+    "end": "2026-11-12T22:05:08",
+    "name": "e9ar-ar_medical_p0_w7"
+   },
+   {
+    "job_id": "64734",
+    "node": "node09",
+    "start": "2026-11-12T22:01:21",
+    "end": "2026-11-12T22:04:20",
+    "name": "e9ar-ar_medical_p1_w3"
+   },
+   {
+    "job_id": "64735",
+    "node": "node09",
+    "start": "2026-11-12T22:02:20",
+    "end": "2026-11-12T22:06:20",
+    "name": "e9ar-ar_medical_p1_w7"
+   },
+   {
+    "job_id": "64737",
+    "node": "node09",
+    "start": "2026-11-12T22:03:50",
+    "end": "2026-11-12T22:06:46",
+    "name": "e9ar-ar_medical_p2_w3"
+   },
+   {
+    "job_id": "64738",
+    "node": "node09",
+    "start": "2026-11-12T22:04:21",
+    "end": "2026-11-12T22:08:17",
+    "name": "e9ar-ar_medical_p2_w7"
+   }
+  ]
+ }
+}

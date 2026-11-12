@@ -1,0 +1,63 @@
+{
+ "rule": "L6 rule (README 3.3): max geometric-mean dev tau over 4 tasks; within 1% -> LR 1e-4",
+ "amendment": "A5 (L6d), 2026-11-12",
+ "reviewer": "Claude (L6d agent, under the user's L6d request relayed by the lead)",
+ "dev": {
+  "gd_r128_lr1e-4": {
+   "math": {
+    "tau": 7.865765482552656,
+    "tps": 209.4986156797451,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 6.942937324602432,
+    "tps": 199.5585658053534,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 5.183316168898044,
+    "tps": 127.874661053062,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 2.7279651795429816,
+    "tps": 76.05825517894185,
+    "cap_hits": 2
+   }
+  },
+  "gd_r128_lr1e-3": {
+   "math": {
+    "tau": 7.431244431244432,
+    "tps": 203.58553389803527,
+    "cap_hits": 3
+   },
+   "gsm": {
+    "tau": 6.821691176470588,
+    "tps": 193.46582189800787,
+    "cap_hits": 0
+   },
+   "code": {
+    "tau": 4.755965036617057,
+    "tps": 116.82784092063712,
+    "cap_hits": 2
+   },
+   "chat": {
+    "tau": 2.582116104868914,
+    "tps": 71.3405824303376,
+    "cap_hits": 2
+   }
+  }
+ },
+ "geometric_mean_tau": {
+  "gd_r128_lr1e-4": 5.271481544830135,
+  "gd_r128_lr1e-3": 4.995074905215875
+ },
+ "selected": {
+  "gd": "gd_r128_lr1e-4"
+ },
+ "failed": {},
+ "export_sha256": {
+  "gd_r128_lr1e-4": "b756733551e94670d2a9d231edc18c0298562a5ea3ab1a79952c82f89cbcf3ab",
+  "gd_r128_lr1e-3": "9d9b00c42f117a7e02a95cc5f12c80a2f0ded18d93c0aa3dd586f6144f6dae70"
+ }
+}

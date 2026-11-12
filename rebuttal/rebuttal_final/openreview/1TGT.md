@@ -1,16 +1,15 @@
 We thank the reviewer for the positive and thoughtful review, for recognizing that changing only the feature interface recovers substantial performance, and for the insightful questions which led to new experiments that strengthened the paper.
 
-## Weakness 1
+## **Weakness 1**
 
-Based on our empirical results we find that **feature reconstruction is sufficient when a same-family target replaces the original; output supervision is needed when the target is fine-tuned.**
+Based on empirical results, we find that **feature reconstruction is sufficient when a same-family target replaces the original and output supervision is needed when the target is fine-tuned.**
 
-A replaced target computes different features and reconstruction maps them back into the space that the drafter was trained on, so the drafter predicts tokens similar to how it did with its original target. On same-family pairs this reaches near-native throughput since next-token predictions align at most positions. Because it matches features rather than outputs, its gains hold out of domain as well.
+A replaced target computes different features and the reconstruction loss maps them back into the space that the drafter was trained on; so the drafter predicts tokens similar to how it did with its original target. On same-family pairs this reaches near-native throughput since next-token predictions align at most positions. Because it matches features rather than outputs, its gains hold out of domain as well.
 
-A LoRA-fine-tuned target was trained to change its token predictions, which no feature mapping can recover and thus output
-supervision is needed.
+A LoRA-fine-tuned target was trained to change its token predictions, which no feature mapping can recover and thus output supervision is needed.
 
 A direct comparison of the two losses below illustrates this.
-All evaluations in this reply use greedy decoding (temperature 0).
+All evaluations in this reply use greedy decoding.
 
 For LoRA targets, AUF is 31% faster than reconstruction loss. Throughput relative to the unadapted drafter.
 
@@ -19,22 +18,24 @@ For LoRA targets, AUF is 31% faster than reconstruction loss. Throughput relativ
 | LoRA fine-tuning | HM over GSM8K, KiCad, NanoCoder | 1.052 | **1.376** |
 
 
-For cross-model targets (Qwen3-8B ← Qwen3-4B, NuminaMath fit), only the loss changed (trained on 8,192 trajectories). Position coverage is a characteristic of each loss, not a setting to be held fixed. Reconstruction supervises features at 25% of positions, while AUF supervises 32 anchors per sequence, each of which represents a full drafted block of 16 tokens (of which, 15 tokens receive a loss). AUF therefore received twice the training compute. Throughput relative to the native drafter:
+For cross-model targets (Qwen3-8B ← Qwen3-4B, NuminaMath fit), only the loss changed (trained on 8,192 trajectories). Position coverage is a characteristic of each loss, not a control to be held fixed. Reconstruction supervises features at 25% of positions, while AUF supervises 32 anchors per sequence, each of which represents a full drafted block of 16 tokens (of which, 15 tokens receive a loss). Throughput relative to the native drafter:
 
 | Loss | Supervised per sequence | MATH (in domain) | GSM8K (in domain) | Code (out of domain) | Chat (out of domain) | Training time |
 |---|---:|---:|---:|---:|---:|---:|
 | Reconstruction (25% of positions) | ≈ 330 tokens (feature matched) | **0.993** | **0.979** | **0.831** | **0.867** | **15 min** |
-| AUF (32 anchors) | 480 tokens (32 blocks × 15) | 0.937 | 0.963 | 0.485 | 0.681 | 30 min |
+| AUF (32 anchors) | 480 tokens (32 blocks × 15 tokens) | 0.937 | 0.963 | 0.485 | 0.681 | 30 min |
 
-With only the loss changed, reconstruction beats AUF in domain and stays far ahead out of domain, even though AUF received twice the training compute.
+With only the loss changed, reconstruction marginally beats AUF in-domain and stays far ahead out of domain even though AUF received twice the training compute.
 
-## Weakness 2
+We have replaced the transfer rows of Table 22 in the paper with this loss-only comparison.
+
+## **Weakness 2**
 
 We thank the reviewer for this question which led to strengthening the justification of the objective term and overall soundness of the paper.
 
-We found that **matching each feature stream is mainly for transfer performance, not stability.** Fused-context-only loss is already stable; adding the per-stream term gave a small acceptance gain that is larger than the seed-to-seed noise and also serves as a regulariser to prevent the per-stream vector's norm from increasing. 
+We found that **matching each feature stream is mainly for transfer performance, not stability.** Fused-context loss is already stable; adding the per-stream term gave a small acceptance length gain that is larger than the seed-to-seed noise and also serves as a regulariser to prevent the per-stream vector's norm from increasing. 
 
-We ran an ablation on Qwen3-8B ← Qwen3-4B with the canonical recipe, changing only Eq. 5, and trained with three seeds. Acceptance length (τ) and throughput relative to native drafter (greedy decoding); values are mean ± standard deviation over seeds:
+We ran an ablation on Qwen3-8B ← Qwen3-4B (3 seeds). Acceptance length (τ) and throughput relative to native drafter. Values are mean ± standard deviation over seeds:
 
 | Trained on | MATH τ | GSM8K τ | Code τ | Chat τ | τ (geo. mean) | HM × native |
 |---|---:|---:|---:|---:|---:|---:|
@@ -44,7 +45,7 @@ We ran an ablation on Qwen3-8B ← Qwen3-4B with the canonical recipe, changing 
 
 The gain of combining both terms is several times the seed-to-seed standard deviation of the other two objectives; so empirically both-terms loss was the best.
 
-**Stability:** fused-only and combined training were both smooth under the tested recipe while per-stream-only showed frequent loss spikes. Its error is divided by the norm of the original target's hidden state which likely makes it spiky when that norm is tiny. In combined training, the  fused term makes up most of the loss and the gradient varied far less. (A spike is an update whose loss exceeds twice the median of the previous 100 updates.)
+**Stability:** fused-only and both-terms trained smoothly while per-stream showed frequent loss spikes. Its MSE error is divided by the norm of the original target's hidden state which likely makes it spiky when that norm is tiny. In combined training, the  fused term makes up most of the loss and the gradient varied far less. (A spike is an update whose loss exceeds twice the median of the previous 100 updates.)
 
 Mean over 3 seeds:
 
@@ -54,38 +55,34 @@ Mean over 3 seeds:
 | Both terms (Eq. 5) | 2.7 | 0.70 |
 | Per-stream only | 55.7 | 1.67 |
 
-**The per-stream term acts as a regularizer.** RMSNorm normalises the scale of the fused vector so the fused term does not see its scale. With the fused term alone, nothing stops the maps from learning updates that increase the scale of the learned $W$ matrix values (~3.75x) and thus the scale of the projections $Wh$; in fact, the fused vector before RMSNorm became ~5x without the per-stream term.
+**The per-stream term acts as a regularizer.** RMSNorm normalises the scale of the fused vector so the fused term is oblivious to its scale. With the fused term alone, nothing stops the maps from learning updates that increase the scale of the learned W matrix values (~3.75x) and thus the scale of the projections Wh; in fact, the fused vector before RMSNorm became ~5x without the per-stream term.
 
-Map size ratio is the median over streams of $\lVert W_i \rVert_F$ divided by that of the least-squares maps (the closed-form solution of the per-stream term). The fused-vector norm before RMSNorm is divided by the original target's for the same token (medians over held-out tokens):
+Median over held-out tokens:
 
-| Trained on | Map weights $\lVert W_i \rVert_F$ ÷ least-squares maps | Fused-vector norm ÷ original |
+| Trained on | Map weights $\lVert W_i\rVert_F$ ÷ least-squares maps (closed form solution) | Fused-vector norm ÷ original (Both pre-RMSNorm) |
 |---|---:|---:|
 | Per-stream only | 0.80 | 0.98 |
 | Both terms (Eq. 5) | 0.86 | 0.97 |
 | Fused context only | 3.75 | 4.9 |
 
-## Weakness 3
+We have added this three-seed ablation of Eq. 5, with the stability and map-scale measurements to the paper.
+
+## **Weakness 3**
 
 We thank the reviewer for this practical question that strengthened the paper's deployability. 
 
 **Yes, a same-family drafter is a reasonable default, the strongest available drafter architecture should be preferred, and candidates can be screened without adapting each one.**
 
 1. **Same family first.** Transfer within a family reaches near-native throughput but across families it is lower
-   (Table 3, same-dataset fits):
+   (Table 3, in-domain fits; throughput relative to the native drafter):
 
-| Pair | Family | CodeAlpaca × native | Chat × native |
-|---|---|---:|---:|
-| Qwen3-8B ← Qwen3-4B | same | 0.936 | 0.993 |
-| Qwen3-4B ← Qwen3-8B | same | 0.905 | 0.903 |
-| Llama3.1-8B ← Qwen3-4B | different | 0.761 | 0.665 |
+| Pair | Family | CodeAlpaca | Chat | MATH | GSM8K | HM |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen3-8B ← Qwen3-4B | same | 0.936 | 0.993 | 0.999 | 0.985 | **0.978** |
+| Qwen3-4B ← Qwen3-8B | same | 0.905 | 0.903 | 0.965 | 0.960 | **0.932** |
+| Llama3.1-8B ← Qwen3-4B | different | 0.761 | 0.665 | 0.946 | 0.710 | 0.757 |
 
-2. **Prefer the strongest drafter architecture available.** RelaySpec keeps a transferred drafter close to that
-   drafter's native quality, so the choice of architecture carries over. For the Qwen3-8B target on MATH:
-
-| Drafter adapted from Qwen3-4B | Native drafter for Qwen3-8B (tokens/s) | RelaySpec × native |
-|---|---:|---:|
-| DFlash | 219.8 | 0.999 |
-| EAGLE-3 | 72.2 | 1.08 |
+2. **Prefer the strongest drafter architecture available.** On the Qwen3-8B target (MATH), transferred DFlash and EAGLE-3 drafters both matched their native drafters' throughput (0.999× and 1.08× native). So DFlash which is  ~3× faster natively (219.8 vs 72.2 tokens/s), stays ~3× faster after transfer.
 
 3. **Screen candidates with a closed-form fit.** Fitting the per-stream term of Eq. 5 with closed-form least squares, we find that context error of the resulting maps is a good indicator of transfer quality. With one target (Llama-3.2-3B) and dataset (NuminaMath)/recipe held fixed, it identified the best of three candidate drafters by a wide margin. Two candidates with nearly the same error also performed within 5% of each other with the smaller drafter displaying a slight edge:
 
@@ -95,7 +92,9 @@ We thank the reviewer for this practical question that strengthened the paper's 
 | Qwen3-4B DFlash | 0.295 | 1.696 | 3.094 |
 | Qwen3-8B DFlash | 0.290 | 1.624 | 2.993 |
 
-## Question 1
+We have added this guidance and the drafter-screening experiment to the paper.
+
+## **Question 1**
 
 We thank the reviewer for suggesting this experiment; it showed that a single mixed fit closes most of the Table 4 gap.
 
@@ -118,7 +117,11 @@ On all 480 Spec-Bench prompts (Table 5 protocol), throughput relative to the nat
 | Pair | Math fit | Chat fit | One mixed fit |
 |---|---:|---:|---:|
 | Qwen3-8B ← Qwen3-4B | 0.946 | **0.998** | 0.994 |
-| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.713** | 0.705 |
+| Llama3.1-8B ← Qwen3-4B | 0.621 | **0.712** | 0.705 |
 
 The mixed fit is within a point of the best single-domain fit on
 Spec-Bench.
+
+We have added the mixed fits to the paper.
+
+We hope these answers address your concerns. We are happy to clarify anything further.

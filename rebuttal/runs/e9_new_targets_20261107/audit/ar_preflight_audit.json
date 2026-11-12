@@ -1,0 +1,112 @@
+{
+ "passed": true,
+ "cases": [
+  {
+   "target": "nacha",
+   "key": "b3ed4b5e835918b79aab1ca9d1ba44ae83c0aca1708256b950a5383222edc07b",
+   "problems": [],
+   "ids_equal_native_preflight": true,
+   "inputs_equal_native_preflight": 8,
+   "caps": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "info_outputs_vs_native_preflight": {
+    "identical": 8,
+    "compared": 8,
+    "differing": {}
+   },
+   "gpu_name": "NVIDIA L40S",
+   "job_id": "64687",
+   "tps": [
+    18.696,
+    35.353,
+    38.049,
+    37.893,
+    37.741,
+    37.127,
+    36.641,
+    39.007
+   ],
+   "output_tokens": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "passed": true
+  },
+  {
+   "target": "medical",
+   "key": "d2e5729b5906caf1864a071ef06f6d4fb99c091dab370ee2381f99c24f14309e",
+   "problems": [],
+   "ids_equal_native_preflight": true,
+   "inputs_equal_native_preflight": 8,
+   "caps": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    2048
+   ],
+   "info_outputs_vs_native_preflight": {
+    "identical": 5,
+    "compared": 8,
+    "differing": {
+     "medical/f18bc29215ce6391dc98778cf6f1b7ff8aaa30e40b105bf1538bc567bafff7ed": {
+      "first_divergence": 21,
+      "ar_len": 64,
+      "ref_len": 64
+     },
+     "medical/6f462c9ac3679a5b7b509bc17014b8e0ee81560cb3968d1e223b87ce6c2a64dd": {
+      "first_divergence": 56,
+      "ar_len": 64,
+      "ref_len": 64
+     },
+     "medical/03768ada5f1caf2c8e536510036952df76615c428a20f61b24b497649177a19e": {
+      "first_divergence": 28,
+      "ar_len": 96,
+      "ref_len": 91
+     }
+    }
+   },
+   "gpu_name": "NVIDIA L40S",
+   "job_id": "64686",
+   "tps": [
+    31.198,
+    40.261,
+    40.449,
+    40.233,
+    40.277,
+    40.094,
+    40.313,
+    40.57
+   ],
+   "output_tokens": [
+    1,
+    16,
+    64,
+    64,
+    64,
+    64,
+    64,
+    96
+   ],
+   "passed": true
+  }
+ ],
+ "timestamp": "2026-11-12T14:19:37.561833+00:00"
+}

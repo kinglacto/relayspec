@@ -1,0 +1,61 @@
+{
+ "stage": "ar_preflight",
+ "node": "node09",
+ "lanes": [
+  [
+   "arpf_medical"
+  ],
+  [
+   "arpf_nacha"
+  ]
+ ],
+ "workers": 1,
+ "jobs": 2,
+ "estimated_gpu_hours": 0.13,
+ "time_limit_envelope_gpu_hours": 0.67,
+ "estimated_wall_minutes": 4,
+ "overlay": {
+  "file": "e9_ar_overlay_ar_preflight.tar",
+  "sha256": "12dede8c1741d3e0b0c618e241e49fed9b84de85811716a2dbef16bfcf5fa8c5",
+  "members": {
+   "rebuttal/runs/e9_new_targets_20261107/e9_ar_eval.py": "0e0ec01d6abc91bd3ee36b5d1e2c5e9adb9347ce781fe7d4caf4cd12e8b56966",
+   "rebuttal/runs/e9_new_targets_20261107/execution_policy.json": "0b4700044150526d451407eeb4430ceb267984ec2585b031d96a3e5683016436"
+  }
+ },
+ "bundle": {
+  "path": "/home/yashas.kotre/spec_decode/rebuttal/e9_code_bundle.tar",
+  "sha256": "15d06a4929dc6a38348d39906f7227990091dd9f19fe249bbb6357765f07a589"
+ },
+ "expected_ar_keys": {
+  "nacha/p0": "b3ed4b5e835918b79aab1ca9d1ba44ae83c0aca1708256b950a5383222edc07b",
+  "nacha/p1": "dac113955e72c916d0b771086fe88a0942480fe2074bb18db70e9b6ddf7c747e",
+  "nacha/p2": "9a6d1ed48ddb4616f4de6fb833719296432c6f712eb9f12964af7bf6df5f1f3d",
+  "medical/p0": "d2e5729b5906caf1864a071ef06f6d4fb99c091dab370ee2381f99c24f14309e",
+  "medical/p1": "989f001864b73455719b8ceb36c63cef378b42f3231b1af94dc28699142b8f7e",
+  "medical/p2": "232b8935ea1f4f931d4e48e315df705bbd61f39ed8374e56b998eba01deb170b"
+ },
+ "commands": {
+  "arpf_nacha": [
+   "--domain",
+   "nacha",
+   "--method",
+   "ar",
+   "--temperature",
+   "0",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ],
+  "arpf_medical": [
+   "--domain",
+   "medical",
+   "--method",
+   "ar",
+   "--temperature",
+   "0",
+   "--timing-pass",
+   "0",
+   "--preflight"
+  ]
+ }
+}

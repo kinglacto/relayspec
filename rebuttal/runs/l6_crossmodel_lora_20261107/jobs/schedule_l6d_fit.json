@@ -1,0 +1,66 @@
+{
+ "stage": "l6d_fit",
+ "node": "node08",
+ "overlay": "l6d_overlay_d2.tar",
+ "jobs": 4,
+ "estimated_gpu_hours": 2.07,
+ "time_limit_envelope_gpu_hours": 6.0,
+ "commands": {
+  "d_fit_gd_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_fit.py",
+     "--arm",
+     "gd_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 2,
+   "limit": 90,
+   "est": 31,
+   "after": []
+  },
+  "d_audit_gd_r128_lr1e-4": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_export_audit.py",
+     "--arm",
+     "gd_r128_lr1e-4"
+    ]
+   ],
+   "gpus": 0,
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "d_fit_gd_r128_lr1e-4"
+   ]
+  },
+  "d_fit_gd_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_fit.py",
+     "--arm",
+     "gd_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 2,
+   "limit": 90,
+   "est": 31,
+   "after": []
+  },
+  "d_audit_gd_r128_lr1e-3": {
+   "cmds": [
+    [
+     "rebuttal/runs/l6_crossmodel_lora_20261107/l6d_export_audit.py",
+     "--arm",
+     "gd_r128_lr1e-3"
+    ]
+   ],
+   "gpus": 0,
+   "limit": 60,
+   "est": 15,
+   "after": [
+    "d_fit_gd_r128_lr1e-3"
+   ]
+  }
+ }
+}

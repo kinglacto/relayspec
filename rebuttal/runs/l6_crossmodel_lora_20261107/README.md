@@ -550,3 +550,70 @@ runs about 0.5-0.9; confirmation 4 runs about 0.7-1.4. Expected about 3.7-4.7 GP
 
 **L6c execution log (lead, main session).** 2026-11-12 ~01:05 IST: gate c2. The user approved the release directly in the main session after the permission system denied it to the agent. The lead fetched a read-only copy (audit/export_xavier_map_r128_lr1e-{4,3}.json + runs/<cell>/summary.json), dry-ran, then ran `l6c_audit.py --stage l6c_fit <copy> --arm <arm> --confirm` for both arms (16 evaluation releases: 8 dev, 8 confirmation) and set `l6c_eval_dev_authorized`. Overlay c3 = c2 members + l6c_audit/select/aggregate files + the 16 releases + the updated policy.
 2026-11-12 ~01:50 IST (lead): gate c3. The 8 dev runs (64421–64428) all COMPLETED. `l6c_select_lr.py <copy>` selected **xavier_map_r128_lr1e-3** (dev geometric-mean τ 3.974 vs 3.566 for 1e-4) and wrote `data/l6c_lr_selection.json`. `l6c_eval_authorized` set. Overlay c4 = c3 members + the selection file + the updated policy; the confirmation jobs were rendered with `l6c_make_jobs.py --stage l6c_eval --overlay l6c_overlay_c4.tar`.
+
+### Amendment A5 (2026-11-12 ~20:05 IST, L6d: RelaySpec gradient-descent maps frozen + drafter-body LoRA r128; user request relayed by the lead; written before any L6d output exists)
+**Request (user via lead, 2026-11-12).** One new arm, `gd_r128`: the `lsq_r128` arm with its frozen closed-form maps
+replaced by the RelaySpec gradient-descent maps. No L6d output exists: node08/node09 hold no `T1_l6d_*` run, preflight or
+audit (read-only check, 2026-11-12 ~20:00 IST).
+
+**Question.** `lsq_r128_lr1e-4` (least-squares maps frozen + body LoRA r128, AUF) reached HM ×native 0.983 against 0.912 for
+the RelaySpec maps alone (t1o `e10_mse25_lr1e-3`). `gd_r128` puts the same LoRA recipe behind exactly those RelaySpec
+maps, frozen: (i) vs `ref:e10_mse25_lr1e-3` (same maps, no LoRA): what the body LoRA adds on top of the RelaySpec maps;
+(ii) vs `lsq_r128_lr1e-4`: frozen gradient-descent vs frozen least-squares maps behind the same LoRA; also vs `lsq_only`
+and `xavier_map_r128_lr1e-3` (L6c).
+
+| Arm | W in front of the frozen fusion | Trained | Trainable entries |
+|---|---|---|---:|
+| `gd_r128_lr{1e-4,1e-3}` | RelaySpec maps of t1o cell `T1_mse25_n8192_e3_lr0.001` (= `ref:e10_mse25_lr1e-3`: Eq. 5, both terms, first 8,192 T1 NuminaMath trajectories, LR 1e-3, 3,072 updates), **frozen** | body LoRA r128 | 36,700,160 |
+
+**Map source and binding.** `rebuttal/runs/t1_objectives_20261107/runs/T1_mse25_n8192_e3_lr0.001/`, node08, read-only:
+`interface.pt['maps']` (5 × 2,560 × 4,096, FP32; the loop's own save, the same key L6 reads from the least-squares
+`interface.pt`). Pins: `export/overrides.safetensors` SHA-256 `c57cea12ee070a94…` = t1o's manual fit receipt
+`validation/fit_e10_mse25_lr1e-3_receipt.json` (`export_sha256`); `interface.pt` SHA-256 `13ee5d14227b33e1…` (read on node08
+2026-11-12 ~20:00 IST; the receipt records only the export, so the maps are tied to it by the CPU re-fold check: F_i W_i in
+BF16 must agree with the receipted export on ≥ 99 % of entries, t1o's own audit rule, which reported 99.95 %). Every L6d fit
+checks both SHA-256 values before loading; the L6d export audit repeats them and the re-fold.
+
+**Identical to `lsq_r128` (L6 §3.2, `l6_fit.apply_arm`, unchanged and imported):** the paper-built drafter (Interface
+`fivew` at the seed-42 Xavier init), then the maps copied into W, W frozen, the paper's body LoRA r128 (alpha 256, dropout
+0, q/k/v/o/gate/up/down, FP32) injected; the pinned Table 22 AUF loop (unchanged, from its path); the t1o S2 dense cache
+(first 8,192 records, node08); 32 anchors, 3,072 updates, global batch 8 (2 GPUs × 2 × accumulation 2), 5 % warmup +
+cosine, clip 1, seed 42, final checkpoint; export `l6_fit.export_full`. The template recipe is the paper cell's, so the fit
+cell equals `T1_sweep_auf_n8192_a32_e3` except `id` (+ `recipe.lr` at 1e-3) plus the `rebuttal` block (study `L6d`,
+interface `gd`, interface_trainable false, the map binding).
+
+**LR and selection.** {1e-4, 1e-3}, L6's rule (`select_lr.choose`, unchanged): larger geometric-mean pooled dev τ over the 4
+tasks on the 32-prompt dev subsets (rows[0::4] of each T1 `*_development.json`, pass 0); within 1 % relative → 1e-4. A
+stopped fit is not a candidate. Result in `data/l6d_lr_selection.json` (written once). Only the selected LR is evaluated on
+the confirmation prompts (128 per task, pass 0).
+
+**Evaluation and denominators.** `l6d_eval.py` = `l6_eval.py` plus the two rebinds of `l6c_eval.py` (guard → L6d flags;
+code map + `l6/l6d_eval.py`, `l6/common_l6d.py`), node08. ×native uses the denominator of `results_l6b.md`/`results_l6c.md`
+(t1o's three same-campaign native passes per task, node08, read from `results_l6b.json`), so the row slots into that table.
+Band rule and metrics unchanged.
+
+**Gating (the L6c pattern).** New policy file `execution_policy_l6d.json` (flags `l6d_fit_preflight`, `l6d_eval_preflight`,
+`l6d_fit`, `l6d_eval_dev`, `l6d_eval`, each `_authorized`). d1 fit preflight (the loop's `--preflight`: 8 examples, 3 updates)
++ CPU export audit + bounded evaluation preflight (8 prompts × 4 tasks) → `l6d_audit.py --stage l6d_preflight` (2 fit releases
++ `validation/l6d_eval_templates.json`); d2 two fits + CPU export audits → `l6d_audit.py --stage l6d_fit` (dev + confirmation
+releases); d3 8 dev runs → `l6d_select_lr.py`; d4 4 confirmation runs → `l6d_aggregate.py` → `results_l6d.{md,json}`. Node
+delivery as L6c: the unchanged `~/spec_decode/rebuttal/l6_code_bundle.tar` plus one new small overlay tar per gate
+(`l6d_overlay_d<n>.tar`, new L6d files + policy + receipts), never overwritten. Logs: `~/spec_decode/rebuttal/logs/`.
+
+**Scheduling.** The account cap is 6 GPUs; the E9 AR baseline (E9 Amendment A3) runs on node09 at the same time. The two
+2-GPU fits run concurrently on node08 (4 GPUs) while the AR stage is held to 2 GPUs.
+
+**Files (all new).** `common_l6d.py`, `l6d_fit.py`, `l6d_eval.py`, `l6d_export_audit.py`, `l6d_audit.py`,
+`l6d_select_lr.py`, `l6d_make_jobs.py`, `l6d_aggregate.py`, `execution_policy_l6d.json`, `jobs/l6d_*`. The README is the
+only edited file (this amendment, appended).
+
+**L6d execution log (L6d agent).** 2026-11-12 ~20:07 IST: gate d1 submitted (overlay d1 `c53c566f…`): fit preflight 64747
+(30 s), CPU export audit 64748 PASS (maps frozen bit-exact = t1o `interface.pt`; re-fold vs the receipted t1o export exact on
+99.949 % of entries; the gd fc.weight equals the t1o export bit-exact), evaluation preflights 64749 (4 × 8 rows).
+`l6d_audit.py --stage l6d_preflight --confirm` → 2 fit releases + `validation/l6d_eval_templates.json`; `l6d_fit` set.
+~20:13 IST: overlay d2; fits 64765 (1e-4) / 64767 (1e-3) on node08, delayed (afterany) until two E9 AR shards on node09
+finished so the account stayed ≤ 6 GPUs; both 29:04, CPU audits 64766/64768 PASS (AUF loss first 0.288 → last 0.273 at
+1e-4, 0.286 at 1e-3). `l6d_audit.py --stage l6d_fit --confirm` for both arms → 16 evaluation releases; `l6d_eval_dev` set.
+~20:49 IST: overlay d3; 8 dev runs 64771–64778 COMPLETED. `l6d_select_lr.py` → `data/l6d_lr_selection.json`:
+**gd_r128_lr1e-4** (dev GM τ 5.271 vs 4.995 at 1e-3); `l6d_eval` set. ~21:01 IST: overlay d4; confirmation runs
+64779–64782 (math, gsm, code, chat; pass 0). The receipts and flags were written by the agent without a permission block.

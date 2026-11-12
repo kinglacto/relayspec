@@ -1,0 +1,263 @@
+{
+ "amendment": "A5 (L6d), 2026-11-12",
+ "arm": "gd_r128_lr1e-4",
+ "export_sha256": "b756733551e94670d2a9d231edc18c0298562a5ea3ab1a79952c82f89cbcf3ab",
+ "tasks": {
+  "math": {
+   "x_native": 1.0370523916180638,
+   "tau": 8.309386520465072,
+   "tps": 228.27266131245455,
+   "cap_hits": 8,
+   "output_tokens": 88033,
+   "native_tps": [
+    220.15696014776196,
+    219.59982916620433,
+    220.5936322002974
+   ],
+   "key": "cb5da9c9e293fb52771e219dbd3c01ee109d6dfbcdce05a28574f460eb5c0bf9"
+  },
+  "gsm": {
+   "x_native": 1.09737976846091,
+   "tau": 6.903875671527245,
+   "tps": 195.2281459322028,
+   "cap_hits": 1,
+   "output_tokens": 36111,
+   "native_tps": [
+    178.32624286116837,
+    177.51814078468334,
+    177.86733095777979
+   ],
+   "key": "5f2fc67b3da67c93e18d6028a0cb5f9ce96d1e08aefdfb6999098630c90361f0"
+  },
+  "code": {
+   "x_native": 0.8706643848064107,
+   "tau": 4.941584366463543,
+   "tps": 131.68134625017052,
+   "cap_hits": 3,
+   "output_tokens": 70679,
+   "native_tps": [
+    150.90800474859475,
+    151.45931950445902,
+    151.35978994187025
+   ],
+   "key": "8b50bc993a34a28c75da2b5f45c620a4d2a094b9efd8a02d25d4c2c7b1f0510f"
+  },
+  "chat": {
+   "x_native": 0.9197733994209886,
+   "tau": 2.9185466482154925,
+   "tps": 81.83741371944399,
+   "cap_hits": 4,
+   "output_tokens": 90816,
+   "native_tps": [
+    89.37081318967459,
+    87.85406538988882,
+    89.70199853265323
+   ],
+   "key": "4eeeaeb92801abaad25394e93c43d774f16884e57f54fb5d8b1711c96e4394e0"
+  }
+ },
+ "summary": {
+  "hm_x_native": 0.9729269707035865,
+  "gm_tau": 5.363196313825389
+ },
+ "selection": {
+  "rule": "L6 rule (README 3.3): max geometric-mean dev tau over 4 tasks; within 1% -> LR 1e-4",
+  "amendment": "A5 (L6d), 2026-11-12",
+  "reviewer": "Claude (L6d agent, under the user's L6d request relayed by the lead)",
+  "dev": {
+   "gd_r128_lr1e-4": {
+    "math": {
+     "tau": 7.865765482552656,
+     "tps": 209.4986156797451,
+     "cap_hits": 3
+    },
+    "gsm": {
+     "tau": 6.942937324602432,
+     "tps": 199.5585658053534,
+     "cap_hits": 0
+    },
+    "code": {
+     "tau": 5.183316168898044,
+     "tps": 127.874661053062,
+     "cap_hits": 2
+    },
+    "chat": {
+     "tau": 2.7279651795429816,
+     "tps": 76.05825517894185,
+     "cap_hits": 2
+    }
+   },
+   "gd_r128_lr1e-3": {
+    "math": {
+     "tau": 7.431244431244432,
+     "tps": 203.58553389803527,
+     "cap_hits": 3
+    },
+    "gsm": {
+     "tau": 6.821691176470588,
+     "tps": 193.46582189800787,
+     "cap_hits": 0
+    },
+    "code": {
+     "tau": 4.755965036617057,
+     "tps": 116.82784092063712,
+     "cap_hits": 2
+    },
+    "chat": {
+     "tau": 2.582116104868914,
+     "tps": 71.3405824303376,
+     "cap_hits": 2
+    }
+   }
+  },
+  "geometric_mean_tau": {
+   "gd_r128_lr1e-4": 5.271481544830135,
+   "gd_r128_lr1e-3": 4.995074905215875
+  },
+  "selected": {
+   "gd": "gd_r128_lr1e-4"
+  },
+  "failed": {},
+  "export_sha256": {
+   "gd_r128_lr1e-4": "b756733551e94670d2a9d231edc18c0298562a5ea3ab1a79952c82f89cbcf3ab",
+   "gd_r128_lr1e-3": "9d9b00c42f117a7e02a95cc5f12c80a2f0ded18d93c0aa3dd586f6144f6dae70"
+  }
+ },
+ "reading": {
+  "gd_r128_lr1e-4 vs ref:e10_mse25_lr1e-3": {
+   "question": "what the body LoRA adds on top of the same frozen RelaySpec maps",
+   "per_task": {
+    "math": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.043589635395196225,
+     "relative_delta_tau": 0.04225352112676051
+    },
+    "gsm": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.11857189807534796,
+     "relative_delta_tau": 0.1128165771297005
+    },
+    "code": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.03981575522226333,
+     "relative_delta_tau": 0.05365272816418032
+    },
+    "chat": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.05270435100878712,
+     "relative_delta_tau": 0.04170823544556357
+    }
+   },
+   "hm_x_native": [
+    0.9729269707035865,
+    0.9121735205670455
+   ]
+  },
+  "gd_r128_lr1e-4 vs lsq_r128_lr1e-4": {
+   "question": "frozen gradient-descent vs frozen least-squares maps behind the same LoRA",
+   "per_task": {
+    "math": {
+     "label": "matches",
+     "delta_x_native": -0.0020545332554597895,
+     "relative_delta_tau": 0.003119387465734036
+    },
+    "gsm": {
+     "label": "matches",
+     "delta_x_native": -0.003126401893807751,
+     "relative_delta_tau": -0.004029163468917907
+    },
+    "code": {
+     "label": "matches",
+     "delta_x_native": -0.0008570198252324523,
+     "relative_delta_tau": -0.008685298031799404
+    },
+    "chat": {
+     "label": "lsq_r128_lr1e-4 leads",
+     "delta_x_native": -0.030390609109979705,
+     "relative_delta_tau": -0.029768609403662327
+    }
+   },
+   "hm_x_native": [
+    0.9729269707035865,
+    0.9825821878576536
+   ]
+  },
+  "gd_r128_lr1e-4 vs lsq_only": {
+   "question": "vs least-squares maps alone",
+   "per_task": {
+    "math": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.07199271242890193,
+     "relative_delta_tau": 0.05009925323754616
+    },
+    "gsm": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.15115704039114364,
+     "relative_delta_tau": 0.11473522640061407
+    },
+    "code": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.0471473989972403,
+     "relative_delta_tau": 0.05050080549134961
+    },
+    "chat": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.028056891242296933,
+     "relative_delta_tau": 0.009815595533099408
+    }
+   },
+   "hm_x_native": [
+    0.9729269707035865,
+    0.9031841554091858
+   ]
+  },
+  "gd_r128_lr1e-4 vs xavier_map_r128_lr1e-3": {
+   "question": "vs Xavier maps trained jointly with the LoRA (L6c)",
+   "per_task": {
+    "math": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.11801946672573771,
+     "relative_delta_tau": 0.15729274978731445
+    },
+    "gsm": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.1305627455554852,
+     "relative_delta_tau": 0.12970069071373747
+    },
+    "code": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.4050938328800474,
+     "relative_delta_tau": 0.7485466134341949
+    },
+    "chat": {
+     "label": "gd_r128_lr1e-4 leads",
+     "delta_x_native": 0.2407813885899035,
+     "relative_delta_tau": 0.35915424967013165
+    }
+   },
+   "hm_x_native": [
+    0.9729269707035865,
+    0.6964884773903742
+   ]
+  }
+ },
+ "issues": [],
+ "denominator": "t1o native passes 0-2 per task (node08), as in results_l6b.json",
+ "fit": {
+  "first_loss": 0.2875727415084839,
+  "last_loss": 0.27306753396987915,
+  "training_seconds": 1717.0260596100707,
+  "gd_source": {
+   "source": "t1o e10_mse25_lr1e-3",
+   "cell": "T1_mse25_n8192_e3_lr0.001",
+   "interface": "rebuttal/runs/t1_objectives_20261107/runs/T1_mse25_n8192_e3_lr0.001/interface.pt",
+   "interface_sha256": "13ee5d14227b33e1002fbb3e204ec230e3daf4c7c917b63d12359d0b8d4f1b91",
+   "export": "rebuttal/runs/t1_objectives_20261107/runs/T1_mse25_n8192_e3_lr0.001/export/overrides.safetensors",
+   "export_sha256": "c57cea12ee070a94fc7e44524475aab9c0488155d18e51b6b7d58284bf002e47",
+   "receipt": "rebuttal/runs/t1_objectives_20261107/validation/fit_e10_mse25_lr1e-3_receipt.json",
+   "recipe": "Eq. 5 (per-stream + fused), first 8,192 T1 NuminaMath trajectories, LR 1e-3, 3,072 updates",
+   "refold_exact_fraction": 0.9994899034500122,
+   "fc_equals_t1o_export_bit_exact": true
+  }
+ }
+}

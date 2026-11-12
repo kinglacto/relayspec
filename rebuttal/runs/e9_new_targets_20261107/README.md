@@ -288,3 +288,51 @@ dependency could no longer be met) were resubmitted unchanged. node09 model stag
 G5 decision: O1 (extra body-LoRA timing passes) and O2 (optional fusion_delta / maps+LoRA arms) are NOT run. Arms stay
 maps_full and body_r128 at the paper's LR (1e-4), i.e. the paper's single-LR protocol; L1 reports the per-arm tuned
 comparison on the paper's three targets. E9 fits run on node09 between E4's SD²-FT fits and its RelaySpec refits.
+
+### Amendment A3 (2026-11-12, AR baseline; written before any AR output)
+Purpose: E9 never timed the LoRA targets with plain autoregressive decoding, so its throughputs exist only as
+x-native. A3 adds the AR baseline of `4b_nacha` and `4b_medical` so that the existing native, `maps_full` and
+`body_r128` records can be stated as x-AR (their tokens/s ÷ AR tokens/s). Nothing in §2 changes and no existing
+record, release or script is modified; all additions are new files or appended text.
+- **Method.** The canonical `evaluate.py --method ar` (block size 1, no drafter loaded, `dflash_generate` with the
+  stats timer), the method of the paper's and E7's (O1) AR baselines, unchanged. Wrapper: new `e9_ar_eval.py`, which
+  imports `e9_eval.py` as a module (same AST change, same `resolve_case`/`HERE`/code map) and rebinds only
+  `execution_guard` (new flags `ar_preflight_authorized`, `ar_authorized`) and `source_hashes` (+ `e9/e9_ar_eval.py`).
+  LoRA merged into the target (as in every E9 run), greedy, seed 0, cap 2,048, BF16 SDPA, the same 128 evaluation
+  prompts and the same two 64-token warmups (run by every shard process before its timed prompts).
+- **Passes and shards.** 3 timing passes per target (as native). Each pass is split into 8 shards of 16 prompts
+  (`--worker w --workers 8`, the evaluator's own strided sharding; `workers` is not part of the contract, so all shards
+  of a pass share one key and write `evaluations/<key>/part<w>.json`). Metric = the paper's `aggregate.metrics`
+  (mean per-request tokens/s) over the 128 merged rows of a pass; AR tokens/s = mean over the 3 passes.
+- **Node.** Every E9 test record (native, `maps_full`, `body_r128`; jobs 60329–60350, 2026-11-08 03:26–05:31 IST
+  session) ran on **node09** (L40S), per Amendment A1, so the AR runs also run on node09 (4 L40S; at most 4 concurrent
+  AR jobs, 4 lanes). The AR runs are a different session (2026-11-12) from the E9 records; x-AR therefore mixes
+  sessions on the same node and GPU type, which `results_ar.md` states.
+- **Gates.** (1) Bounded AR preflight per target (`--preflight`: the evaluator's 8 length-stratified prompts, one shard).
+  (2) `audit_ar.py --stage preflight <copy>`: complete bounded run, positive timings; contract == the audited E9 native
+  template of the same target (`validation/eval_templates.json`) with exactly `method` = `ar` and the added code-map
+  entry `e9/e9_ar_eval.py` (= the local file); prompt IDs equal the native preflight's; AR outputs vs. the E9 native
+  preflight outputs reported (info: greedy speculative decoding should reproduce AR up to BF16 numerics). Only then
+  does it write the three `eval_<key>_release.json` per target (new files). (3) Full runs. (4) `audit_ar.py --stage
+  full <copy>`: 8 complete shards per pass, 128 distinct prompt IDs equal to the evaluation file, keys = released,
+  GPU name and Slurm job IDs recorded; `aggregate_ar.py` → `results_ar.json`, `results_ar.md`. E9's own records are used
+  unchanged (`results.json`, `mean_request_tps`).
+- **Deployment.** A small overlay tar (the new wrapper, the policy with the new flags and, after gate 2, the AR
+  releases) is extracted on node09 by one CPU prep job right after the unchanged `e9_code_bundle.tar`
+  (SHA-256 15d06a49…), both under the package's extraction lock and both SHA-256-checked; the evaluation jobs do not
+  extract anything, they re-check the SHA-256 of the overlay members on the node before running (no extraction race).
+  Logs: `~/spec_decode/rebuttal/logs/`.
+
+**A3 execution log (L6d/E9 agent).** 2026-11-12 19:47 IST: AR preflights 64686 (medical) / 64687 (nacha), node09, after
+prep 64685 (bundle + overlay SHA-256 OK). `audit_ar.py --stage preflight`: both PASS (contract = native template with
+method=ar + the e9/e9_ar_eval.py entry; prompts and caps = E9 native preflight; outputs identical to the native preflight
+8/8 nacha, 5/8 medical, the other 3 diverge at tokens 21/28/56, BF16 numerics of block vs single-token verification) →
+6 AR releases. 19:49 IST: prep 64689 + 48 shards 64690–64738 on node09 (4 lanes). 20:08 IST: lanes 2 and 3 held after
+their running shards (`scontrol hold 64716 64728`) so the account stays within 6 GPUs while the two L6d fits (L6 README
+Amendment A5) use 4 GPUs on node08; they are released when the L6d GPU work no longer needs them.
+2026-11-12 21:11 IST: L6d confirmation stage reduced to one GPU, so the remaining AR jobs were un-chained
+(`scontrol update dependency=`), medical shards set to nice 100 (NACHA first) and the holds released; at most 4 AR
+jobs ran on node09 at once. 22:08 IST: all 48 shards COMPLETED (52 E9 A3 jobs in total, 0 failures). `audit_ar.py --stage
+full`: 6/6 passes PASS (8 complete shards each, 128 distinct prompt IDs = evaluation file, contracts = released keys).
+`aggregate_ar.py` → `results_ar.json`, `results_ar.md` (the caveats include a medical output-divergence note: AR output
+equals E9 native output on 20/128 medical prompts vs 127/128 NACHA; medical AR mean output 575.4 tokens vs 448.5).
