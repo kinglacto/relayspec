@@ -41,7 +41,7 @@ With the chosen recipes, a fit takes 4.6 minutes on average on two L40S GPUs for
 
 \subsection{\rev{Maps versus a drafter LoRA}}\label{sec:drafter-lora}
 \begin{revblock}
-A drafter LoRA cannot read the features of a model of a different width. For Qwen3-8B $\leftarrow$ Qwen3-4B, training a drafter LoRA on top of frozen RelaySpec maps, a variant of RelaySpec, gives the highest throughput (0.983 of native, Table~\ref{tab:drafter-lora}). The maps alone reach 0.912, and a drafter LoRA behind a projection trained jointly with it reaches 0.696. On LoRA fine-tunes of Qwen3-4B, the maps and a drafter LoRA are on par (HM 1.547 and 1.549). Appendix~\ref{app:drafter-lora} gives the full comparison.
+A drafter LoRA cannot read the features of a model of a different width. For Qwen3-8B $\leftarrow$ Qwen3-4B, training a drafter LoRA on top of frozen RelaySpec maps, a variant of RelaySpec, gives the highest throughput (0.983 of native, Table~\ref{tab:drafter-lora}). The maps (with reconstruction loss) alone reach 0.912. A drafter LoRA behind a projection trained jointly with AUF does well in domain but falls out of domain, to 0.466 on code and 0.679 on chat (HM 0.696), just as the maps trained with AUF do (Table~\ref{tab:drafter-lora-full}). On LoRA fine-tunes of Qwen3-4B, the maps and a drafter LoRA are on par (HM 1.547 and 1.549). Appendix~\ref{app:drafter-lora} gives the full comparison.
 \end{revblock}
 \begin{table}[!htbp]\centering
 \caption{\rev{Qwen3-4B drafter reused for Qwen3-8B: throughput relative to the native drafter. Every row is fitted on the same 8,192 NuminaMath trajectories, so MATH and GSM8K are in domain and Code and Chat are out of domain. The drafter LoRA has rank 128 and is trained with AUF. In the last row the maps are fitted in closed form and frozen before the drafter LoRA is trained.}}
@@ -57,10 +57,11 @@ RelaySpec maps + drafter LoRA & 89.1 & \textbf{1.039} & \textbf{1.101} & \textbf
 \end{revblock}
 \end{table}
 
+\needspace{4\baselineskip}
 \subsection{Architecture and objective ablations}\label{sec:ablations}
 \begin{revblock}
 \textbf{An equivalent parameterization.}
-The maps and a direct update of the fusion are equivalent for targets of the same width (Section~\ref{sec:method-inputs}). When each is trained with its own learning rate, selected on held-out prompts, they give similar throughput (HM 1.440 and 1.443, Table~\ref{tab:tuned-direct}). Appendix~\ref{app:equivalence} gives the learning rate sweep.
+The maps and a direct update of the fusion are equivalent for targets of the same width (Section~\ref{sec:method-inputs}). When each is trained with its own learning rate, selected on held-out prompts, they give similar throughput (HM 1.440 and 1.443, Table~\ref{tab:tuned-direct}; learning rate sweep in Appendix~\ref{app:equivalence}).
 \end{revblock}
 \begin{table}[!htbp]\centering
 \caption{\rev{Speedup over the unadapted drafter on the Qwen3-4B LoRA targets, each form with its own learning rate, tuned on a held-out set with a log-space sweep (mean of two fits over two different training subsets). Both forms have the same number of trained parameters.}}
@@ -81,10 +82,10 @@ Adding a nonlinear branch to each map, an MLP $W_ih+B_i\operatorname{SiLU}(A_ih)
 \textbf{Which loss trains the maps.}
 For LoRA targets, AUF has the highest HM (1.376 against 1.353 for decaying cross-entropy~\citep{chen2026dflash} and 1.052 for reconstruction), while for cross-model transfer reconstruction is far better (\rev{HM 0.912 against 0.710 of native throughput for AUF, with only the loss changed}, Appendix~\ref{app:objective}).
 
-\textbf{A closed-form fit.}\label{sec:domain} The feature term of Equation~\ref{eq:mse} is a least-squares problem per stream with solution $W_i=C_iA_i^{\dagger}$. On the in-domain features, it keeps 97.0--99.6\% of the iterative maps' throughput (Appendix~\ref{app:expansion-domain}).
+\textbf{A closed-form fit.}\label{sec:domain} The feature term of Equation~\ref{eq:mse} is a least-squares problem per stream with solution $W_i=C_iA_i^{\dagger}$. It keeps 97.0--99.6\% of the iterative maps' in-domain throughput (Appendix~\ref{app:expansion-domain}).
 
 \subsection{Generalization to a second drafter family}\label{sec:eagle}
-With three input maps on a frozen EAGLE-3 drafter, throughput on the LoRA-fine-tuned Qwen3-4B targets rises 1.47--2.05$\times$ over the unadapted drafter (Table~\ref{tab:eagle-main} in Appendix~\ref{app:eagle-results}), and the Qwen3-4B EAGLE-3 drafter transferred to Qwen3-8B matches or beats the native one (103--108\% of native throughput, Table~\ref{tab:eagle}).
+With three input maps on a frozen EAGLE-3 drafter, throughput on the LoRA-fine-tuned Qwen3-4B targets rises 1.47--2.05$\times$ over the unadapted drafter (Table~\ref{tab:eagle-main}), and the Qwen3-4B EAGLE-3 drafter transferred to Qwen3-8B matches or beats the native one (103--108\% of its throughput, Table~\ref{tab:eagle}).
 
 \subsection{\rev{Serving different models from one drafter}}\label{sec:serving}
 \rev{In vLLM~\citep{kwon2023vllm}, one frozen Qwen3-4B DFlash drafter serves Qwen3-4B, its NanoCoder LoRA and Qwen3-8B together, with each request routed to its target and map. From 1 to 32 concurrent clients, aggregate throughput is 2.91--3.83$\times$ that of AR (Figure~\ref{fig:multimodel}). A drafter LoRA, SD$^2$ and OmniDraft cannot serve Qwen3-8B from this drafter, because its hidden width differs. When the same drafter serves three LoRA fine-tunes of Qwen3-4B, aggregate throughput at 32 clients is 1.77$\times$ that of the unadapted drafter (Appendix~\ref{app:audit-serving}).}
